@@ -685,6 +685,19 @@
     "T13",
     "T15"
    ]
+  },
+  "admin.resources": {
+   "observed": "ADMIN-RESOURCES: named durable ADMIN auth_session, current platform.resources.manage; MFA, mutation freshness <=5min, exact Origin/CSRF. Account CAS, finite budgets, preserved spent/reserved, promotional-only credit, immutable idempotency receipt and mandatory named audit in one transaction. Verified email only, explicit MULTI Account selection; no API key/legacy admin/campaign bypass.",
+   "target": "Named MFA administrator controls own or verified-email Account numeric ceilings and own grants; parent expansion explicit, no status/lifetime/feature/financial-lock bypass.",
+   "follow_up": [
+    "AUTH-CERT"
+   ],
+   "threats": [
+    "T01",
+    "T02",
+    "T05",
+    "T11"
+   ]
   }
  },
  "entries": {
@@ -8414,6 +8427,83 @@
    ],
    "canonical_operation": "apps.api.routers.documentation:list_print_documents_route",
    "admission": "authorize-before-operation"
+  },
+  "api:POST:/v1/admin/resources/lookup": {
+   "policy": "admin.resources",
+   "stage": "platform",
+   "stage_namespace": "service",
+   "resource": "Account resource policy/budgets/credit",
+   "effects": [
+    "read"
+   ],
+   "canonical_operation": "api:POST:/v1/admin/resources/lookup",
+   "admission": "named ADMIN auth_session + MFA; writes fresh MFA/CSRF/CAS/idempotency/mandatory audit"
+  },
+  "api:GET:/v1/admin/resources/accounts/{account_id}": {
+   "policy": "admin.resources",
+   "stage": "platform",
+   "stage_namespace": "service",
+   "resource": "Account resource policy/budgets/credit",
+   "effects": [
+    "read"
+   ],
+   "canonical_operation": "api:GET:/v1/admin/resources/accounts/{account_id}",
+   "admission": "named ADMIN auth_session + MFA; writes fresh MFA/CSRF/CAS/idempotency/mandatory audit"
+  },
+  "api:POST:/v1/admin/resources/accounts/{account_id}/allocations": {
+   "policy": "admin.resources",
+   "stage": "platform",
+   "stage_namespace": "service",
+   "resource": "Account resource policy/budgets/credit",
+   "effects": [
+    "write"
+   ],
+   "canonical_operation": "api:POST:/v1/admin/resources/accounts/{account_id}/allocations",
+   "admission": "named ADMIN auth_session + MFA; writes fresh MFA/CSRF/CAS/idempotency/mandatory audit"
+  },
+  "page:standalone:/admin/resources": {
+   "policy": "admin.resources",
+   "stage": "platform",
+   "stage_namespace": "service",
+   "resource": "Account resource policy/budgets/credit",
+   "effects": [
+    "navigation"
+   ],
+   "canonical_operation": "page:standalone:/admin/resources",
+   "admission": "named ADMIN auth_session + MFA; writes fresh MFA/CSRF/CAS/idempotency/mandatory audit"
+  },
+  "page:embedded:/admin/resources": {
+   "policy": "admin.resources",
+   "stage": "platform",
+   "stage_namespace": "service",
+   "resource": "Account resource policy/budgets/credit",
+   "effects": [
+    "navigation"
+   ],
+   "canonical_operation": "page:embedded:/admin/resources",
+   "admission": "named ADMIN auth_session + MFA; writes fresh MFA/CSRF/CAS/idempotency/mandatory audit"
+  },
+  "internal_operation:admin.resources.allocate": {
+   "policy": "admin.resources",
+   "stage": "platform",
+   "stage_namespace": "service",
+   "resource": "Account resource allocation",
+   "effects": [
+    "write"
+   ],
+   "canonical_operation": "account.resources.admin",
+   "admission": "Trusted transaction, named ADMIN/MFA, mandatory audit and immutable receipt; explicit migration CLI"
+  },
+  "storage:admin.resources.0038": {
+   "policy": "admin.resources",
+   "stage": "platform",
+   "stage_namespace": "service",
+   "resource": "Account resource allocation",
+   "effects": [
+    "write"
+   ],
+   "canonical_operation": "account.resources.admin",
+   "admission": "Trusted transaction, named ADMIN/MFA, mandatory audit and immutable receipt; explicit migration CLI"
   }
  },
  "extra_surfaces": [
@@ -9375,9 +9465,38 @@
      "symbol": "local/plan/run/issue, task-scoped certification"
     }
    ]
+  },
+  {
+   "id": "internal_operation:admin.resources.allocate",
+   "kind": "internal_operation",
+   "method": "INTERNAL",
+   "path": "Atomic Account/grant caps and promotional wallet credit",
+   "operation": "internal_operation:admin.resources.allocate",
+   "evidence": [
+    {
+     "source": "apps/api/billing/resource_admin.py",
+     "line": 1,
+     "symbol": "ResourceAdminService.allocate"
+    }
+   ]
+  },
+  {
+   "id": "storage:admin.resources.0038",
+   "kind": "storage",
+   "method": "INTERNAL",
+   "path": "Additive policy and immutable command receipt",
+   "operation": "storage:admin.resources.0038",
+   "evidence": [
+    {
+     "source": "apps/api/migrations/0038_admin_resources.sql",
+     "line": 1,
+     "symbol": "0038_admin_resources"
+    }
+   ]
   }
  ],
  "reviewed_sources": [
+  ".github/workflows/admin_resources.yml",
   ".github/workflows/auth00.yml",
   ".github/workflows/auth11.yml",
   ".github/workflows/auth12.yml",
@@ -9400,6 +9519,7 @@
   "apps/api/accounts/entitlements.py",
   "apps/api/accounts/lifecycle.py",
   "apps/api/accounts/ownership_migration.py",
+  "apps/api/accounts/resource_limits.py",
   "apps/api/admin_logs.py",
   "apps/api/auth.py",
   "apps/api/authentication/api_key_contract.py",
@@ -9430,6 +9550,9 @@
   "apps/api/authentication/providers/oidc.py",
   "apps/api/authentication/session_migrations.py",
   "apps/api/authentication/sessions.py",
+  "apps/api/billing/resource_admin.py",
+  "apps/api/billing/resource_contract.py",
+  "apps/api/billing/resource_migrations.py",
   "apps/api/delivery_outbox.py",
   "apps/api/document_jobs.py",
   "apps/api/document_lifecycle.py",
@@ -9453,6 +9576,7 @@
   "apps/api/migrations/0034_auth22_topups.sql",
   "apps/api/migrations/0036_personal_demo.sql",
   "apps/api/migrations/0037_demo_admin_notifications.sql",
+  "apps/api/migrations/0038_admin_resources.sql",
   "apps/api/model_execution.py",
   "apps/api/model_jobs.py",
   "apps/api/ownership.py",
@@ -9461,6 +9585,7 @@
   "apps/api/print_render_payload.py",
   "apps/api/report_snapshot.py",
   "apps/api/requirements.txt",
+  "apps/api/routers/admin_resources.py",
   "apps/api/routers/authentication.py",
   "apps/api/routers/documentation.py",
   "apps/api/security_audit.py",
@@ -9503,6 +9628,8 @@
   "deployment/cisstat-stack/docker-compose.renderer-uds.yml",
   "deployment/cisstat-stack/docker-compose.yml",
   "docs/ROLES_AND_PLANS_SPEC.md",
+  "docs/admin_resources.md",
+  "docs/admin_resources_vm.md",
   "docs/auth00/operation_variants.md",
   "docs/auth00/threat_model.md",
   "docs/auth01/design.md",
@@ -9556,6 +9683,8 @@
   "docs/pgv_png_ssr.md",
   "docs/pgv_png_ssr_vm.md",
   "packages/ui/components/AccountScreen.tsx",
+  "packages/ui/components/AdminResources.test.tsx",
+  "packages/ui/components/AdminResources.tsx",
   "packages/ui/components/BillingPanel.tsx",
   "packages/ui/components/DatasetPassportPanel.tsx",
   "packages/ui/components/DatasetViewEditor.tsx",
@@ -9631,6 +9760,7 @@
   "packages/ui/lib/access-contract.generated.ts",
   "packages/ui/lib/admin.ts",
   "packages/ui/lib/adminLogs.ts",
+  "packages/ui/lib/adminResources.ts",
   "packages/ui/lib/apiClient.ts",
   "packages/ui/lib/authClient.ts",
   "packages/ui/lib/billing.ts",
@@ -9654,6 +9784,8 @@
   "packages/ui/print/printSchema.ts",
   "packages/ui/server/firstPartyProxy.ts",
   "packages/ui/server/proxy-routes.generated.json",
+  "scripts/admin_resources/check_routes.py",
+  "scripts/admin_resources/verify_postgres.py",
   "scripts/auth00/check_committed.py",
   "scripts/auth01/generate.py",
   "scripts/auth02/migrate.py",
@@ -9761,6 +9893,7 @@
   "tests/fixtures/pgv_png_ssr/upload.chart.series.json",
   "tests/fixtures/pgv_png_ssr/upload.distribution.histogram.json",
   "tests/fixtures/pgv_png_ssr/upload.overview.tech_table.json",
+  "tests/integration/test_admin_resources.py",
   "tests/integration/test_auth12_ledger.py",
   "tests/integration/test_auth15_demo.py",
   "tests/integration/test_auth16_lifecycle.py",
@@ -9774,6 +9907,8 @@
   "tests/integration/test_personal_demo_upload_e2e.py",
   "tests/integration/test_pgv_png_fix.py",
   "tests/integration/test_pgv_png_ssr.py",
+  "tests/unit/test_admin_resources.py",
+  "tests/unit/test_admin_resources_gates.py",
   "tests/unit/test_auth00_inventory.py",
   "tests/unit/test_auth00_local_output.py",
   "tests/unit/test_auth00_precommit.py",

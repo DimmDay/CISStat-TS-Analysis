@@ -54,7 +54,7 @@
   jest    (jest.yml,     push/PR)   npm ci + test:ci + renderer build + typecheck:all
   pytest  (test.yml,     ТОЛЬКО develop/refactor/*) полный python -m pytest tests/
 
-По умолчанию (пуш в main): pgv-png-ssr + pgv-png + pgv16 + pgv1314cert + pgv14 + personal-demo + kabinet-demo-cert + warmup + authcert + auth25 + auth24 + auth23 + auth22 + auth21 + auth20 + auth19 + auth18 + auth17 + auth16 + auth15 + auth14 + auth13 + auth12 + auth11 + auth10 + auth09 + auth08 + auth06 + auth07 + auth05 + auth04 + auth03 + auth02 + auth01 + auth00 + rules + jest. Для пуша в
+По умолчанию (пуш в main): admin-resources + pgv-png-ssr + pgv-png + pgv16 + pgv1314cert + pgv14 + personal-demo + kabinet-demo-cert + warmup + authcert + auth25 + auth24 + auth23 + auth22 + auth21 + auth20 + auth19 + auth18 + auth17 + auth16 + auth15 + auth14 + auth13 + auth12 + auth11 + auth10 + auth09 + auth08 + auth06 + auth07 + auth05 + auth04 + auth03 + auth02 + auth01 + auth00 + rules + jest. Для пуша в
 develop/refactor добавьте --with-pytest. Гейты идут от быстрых к
 тяжёлым; по умолчанию все выбранные выполняются, итог — сводка и
 exit code. Использование в VS Code: интегрированный терминал (Ctrl+`),
@@ -82,6 +82,14 @@ RULES_CHECK = (
 
 # (имя, происхождение в CI, описание, команды)
 GATES: list[tuple[str, str, str, list[list[str]]]] = [
+    ("admin-resources", "admin_resources.yml contracts", "Named administrator self/email quotas, exact CU, idempotency and reviewed routes", [
+        [sys.executable, "-m", "unittest", "tests.unit.test_admin_resources", "tests.unit.test_admin_resources_gates", "-v"],
+        ["node", "node_modules/jest/bin/jest.js", "--runInBand", "--runTestsByPath", "packages/ui/components/AdminResources.test.tsx"],
+        [sys.executable, "scripts/admin_resources/check_routes.py"],
+    ]),
+    ("admin-resources-postgres", "admin_resources.yml postgres", "Real named MFA, exhausted trial, ordinary quotas, wallet/audit rollback and uncertain PNG holds", [
+        [sys.executable, "scripts/admin_resources/verify_postgres.py"],
+    ]),
     ("pgv-png-ssr", "pgv_png_ssr.yml contracts", "Canonical backend snapshots through print layout and compiled SSR worker", [
         ["node", "node_modules/jest/bin/jest.js", "--runInBand", "--runTestsByPath", "apps/print-renderer/src/backendPayload.test.tsx"],
         ["npm", "run", "build", "--workspace=@cisstat/print-renderer"],
@@ -532,6 +540,7 @@ def main() -> int:
                         help="добавить PostgreSQL MFA/bootstrap/recovery проверки")
     parser.add_argument("--with-auth04-postgres", action="store_true",
                         help="добавить PostgreSQL session/HTTP/fault проверки; нужен disposable CISSTAT_AUTH_TEST_DSN")
+    parser.add_argument("--with-admin-resources-postgres", action="store_true", help="native admin quotas; requires disposable CISSTAT_AUTH_TEST_DSN")
     parser.add_argument("--with-pgv-png-ssr-postgres", action="store_true", help="native Python to Node SSR boundary; disposable CISSTAT_AUTH_TEST_DSN")
     parser.add_argument("--with-pgv-png-postgres", action="store_true",
                         help="native fresh-upload PNG regression; disposable CISSTAT_AUTH_TEST_DSN required")
@@ -583,6 +592,8 @@ def main() -> int:
     args = parser.parse_args()
 
     excluded = set()
+    if not args.with_admin_resources_postgres:
+        excluded.add("admin-resources-postgres")
     if not args.with_pgv_png_ssr_postgres:
         excluded.add("pgv-png-ssr-postgres")
     if not args.with_pgv_png_postgres:

@@ -1,0 +1,262 @@
+Локальные гейты (база af3c3d93, AUTH-00 target=INDEX): admin-resources, auth24, auth21, auth12, auth08, auth06, auth01
+
+=== ГЕЙТ admin-resources (admin_resources.yml contracts) — Named administrator self/email quotas, exact CU, idempotency and reviewed routes
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest tests.unit.test_admin_resources tests.unit.test_admin_resources_gates -v
+test_credit_expiry_requires_credit (tests.unit.test_admin_resources.ResourceContracts.test_credit_expiry_requires_credit) ... ok
+test_self_or_normalized_email_exclusive (tests.unit.test_admin_resources.ResourceContracts.test_self_or_normalized_email_exclusive) ... ok
+test_strict_numeric_limits_and_no_client_authority (tests.unit.test_admin_resources.ResourceContracts.test_strict_numeric_limits_and_no_client_authority) ... ok
+test_missing_dsn_fails (tests.unit.test_admin_resources_gates.StrictGate.test_missing_dsn_fails) ... Set CISSTAT_AUTH_TEST_DSN to a disposable PostgreSQL database; no tests ran.
+ok
+test_skips_and_empty_are_not_green (tests.unit.test_admin_resources_gates.StrictGate.test_skips_and_empty_are_not_green) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK
+    $ node node_modules/jest/bin/jest.js --runInBand --runTestsByPath packages/ui/components/AdminResources.test.tsx
+Test Suites: 1 passed, 1 total
+Tests:       4 passed, 4 total
+Snapshots:   0 total
+Time:        2.452 s
+Ran all test suites within paths "packages/ui/components/AdminResources.test.tsx".
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/admin_resources/check_routes.py
+DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using python library for writing JSON byte strings
+{"status": "ok", "actual_api": 288, "inventory_api": 288, "registry_bindings": 292, "inventory_entries": 676, "added": [], "missing": []}
+{"status": "ok", "added": ["api:GET:/v1/admin/resources/accounts/{account_id}", "api:POST:/v1/admin/resources/accounts/{account_id}/allocations", "api:POST:/v1/admin/resources/lookup", "page:embedded:/admin/resources", "page:standalone:/admin/resources"], "existing_route_semantics_preserved": true}
+--- admin-resources: PASS (9.3 c)
+
+=== ГЕЙТ auth24 (auth24.yml contracts) — AUTH-24 wallet READ/lifecycle contracts
+    (установка зависимостей пропущена: --skip-install)
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests/unit -p test_auth24*.py -v
+test_lot_projection_has_no_secret_columns (test_auth24_wallet_views.LedgerViewTests.test_lot_projection_has_no_secret_columns) ... ok
+test_owner_ledger_carries_money_and_safe_projections (test_auth24_wallet_views.LedgerViewTests.test_owner_ledger_carries_money_and_safe_projections) ... ok
+test_posting_projection_is_integral_deltas_only (test_auth24_wallet_views.LedgerViewTests.test_posting_projection_is_integral_deltas_only) ... ok
+test_demo_and_internal_accounts_cannot_purchase (test_auth24_wallet_views.LifecycleFlagTests.test_demo_and_internal_accounts_cannot_purchase) ... ok
+test_expired_subscription_preserves_balance_and_reports_reason (test_auth24_wallet_views.LifecycleFlagTests.test_expired_subscription_preserves_balance_and_reports_reason) ... ok
+test_locked_wallet_blocks_spend_with_reason (test_auth24_wallet_views.LifecycleFlagTests.test_locked_wallet_blocks_spend_with_reason) ... ok
+test_member_cannot_purchase_even_on_paid_multi (test_auth24_wallet_views.LifecycleFlagTests.test_member_cannot_purchase_even_on_paid_multi) ... ok
+test_mono_owner_reads_wallet_but_cannot_purchase (test_auth24_wallet_views.LifecycleFlagTests.test_mono_owner_reads_wallet_but_cannot_purchase) ... ok
+test_member_and_owner_agree_on_usage_totals (test_auth24_wallet_views.MemberPrivacyTests.test_member_and_owner_agree_on_usage_totals) ... ok
+test_member_projection_is_usage_only (test_auth24_wallet_views.MemberPrivacyTests.test_member_projection_is_usage_only) ... ok
+test_owner_projection_has_breakdown_and_flags (test_auth24_wallet_views.MemberPrivacyTests.test_owner_projection_has_breakdown_and_flags) ... ok
+test_owner_sees_refund_pending_in_projection (test_auth24_wallet_views.MemberPrivacyTests.test_owner_sees_refund_pending_in_projection) ... ok
+test_member_message_leads_to_owner (test_auth24_wallet_views.WalletSurfaceTests.test_member_message_leads_to_owner) ... ok
+test_router_registers_two_read_routes (test_auth24_wallet_views.WalletSurfaceTests.test_router_registers_two_read_routes) ... ok
+test_safe_codes_are_member_safe_and_translated (test_auth24_wallet_views.WalletSurfaceTests.test_safe_codes_are_member_safe_and_translated) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.123s
+
+OK
+--- auth24: PASS (0.4 c)
+
+=== ГЕЙТ auth21 (auth21.yml contracts) — AUTH-21 wallet/credit-lot contracts
+    (установка зависимостей пропущена: --skip-install)
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests/unit -p test_auth21*.py -v
+test_exact_sum_without_loss (test_auth21_wallet.AllocateSplit.test_exact_sum_without_loss) ... ok
+test_insufficient_raises_domain_error (test_auth21_wallet.AllocateSplit.test_insufficient_raises_domain_error) ... ok
+test_last_lot_carries_full_remainder (test_auth21_wallet.AllocateSplit.test_last_lot_carries_full_remainder) ... ok
+test_zero_units_is_rejected (test_auth21_wallet.AllocateSplit.test_zero_units_is_rejected) ... ok
+test_equal_expiry_source_rank_then_lot_id (test_auth21_wallet.FefoOrdering.test_equal_expiry_source_rank_then_lot_id) ... ok
+test_expired_lot_is_not_spendable (test_auth21_wallet.FefoOrdering.test_expired_lot_is_not_spendable) ... ok
+test_nearest_expiry_first (test_auth21_wallet.FefoOrdering.test_nearest_expiry_first) ... ok
+test_no_expiry_is_last (test_auth21_wallet.FefoOrdering.test_no_expiry_is_last) ... ok
+test_included_requires_future_expiry_and_ref (test_auth21_wallet.IssueValidation.test_included_requires_future_expiry_and_ref) ... ok
+test_promotional_requires_origin_ref (test_auth21_wallet.IssueValidation.test_promotional_requires_origin_ref) ... ok
+test_purchased_has_no_expiry_in_v1 (test_auth21_wallet.IssueValidation.test_purchased_has_no_expiry_in_v1) ... ok
+test_purchased_requires_origin_order (test_auth21_wallet.IssueValidation.test_purchased_requires_origin_order) ... ok
+test_units_must_be_finite_positive_integers (test_auth21_wallet.IssueValidation.test_units_must_be_finite_positive_integers) ... ok
+test_actual_never_exceeds_pinned (test_auth21_wallet.SettleDistribution.test_actual_never_exceeds_pinned) ... ok
+test_fefo_consumption_and_tail (test_auth21_wallet.SettleDistribution.test_fefo_consumption_and_tail) ... ok
+test_tail_after_expiry_classified_expired (test_auth21_wallet.SettleDistribution.test_tail_after_expiry_classified_expired) ... ok
+test_tail_before_expiry_stays_available (test_auth21_wallet.SettleDistribution.test_tail_before_expiry_stays_available) ... ok
+test_sources_and_rank_match_spec_13_2 (test_auth21_wallet.SourceTaxonomy.test_sources_and_rank_match_spec_13_2) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.001s
+
+OK
+--- auth21: PASS (0.2 c)
+
+=== ГЕЙТ auth12 (auth12.yml contracts) — AUTH-12 atomic ledger/reservation contracts
+    (установка зависимостей пропущена: --skip-install)
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests/unit -p test_auth12*.py -v
+test_admission_cannot_supply_budget_chain_or_price_float (test_auth12_ledger.LedgerContracts.test_admission_cannot_supply_budget_chain_or_price_float) ... ok
+test_cu_cannot_skip_concurrency (test_auth12_ledger.LedgerContracts.test_cu_cannot_skip_concurrency) ... ok
+test_digest_is_canonical_and_finite (test_auth12_ledger.LedgerContracts.test_digest_is_canonical_and_finite) ... ok
+test_money_is_bounded_integer_never_float_or_bool (test_auth12_ledger.LedgerContracts.test_money_is_bounded_integer_never_float_or_bool) ... ok
+test_month_is_explicit_utc_not_browser_clock (test_auth12_ledger.LedgerContracts.test_month_is_explicit_utc_not_browser_clock) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+--- auth12: PASS (0.1 c)
+
+=== ГЕЙТ auth08 (auth08.yml contracts) — AUTH-08 Account-effective capabilities / lifecycle / me
+    (установка зависимостей пропущена: --skip-install)
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests/unit -p test_auth08*.py -v
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_admin_and_staff_do_not_upgrade_account_plan (test_auth08_entitlements.AccountEntitlementTests.test_admin_and_staff_do_not_upgrade_account_plan) ... /workspace/scratch/495ea0f1cb98/CISStat-RESOURCES-af3c3d9/tests/unit/test_auth08_entitlements.py:32: DeprecationWarning: deprecated
+  self.assertFalse(caps.can_train_models)
+ok
+test_bound_principal_without_effective_projection_never_role_falls_back (test_auth08_entitlements.AccountEntitlementTests.test_bound_principal_without_effective_projection_never_role_falls_back) ... ok
+test_downgrade_next_resolution_and_no_shared_mutable_caps (test_auth08_entitlements.AccountEntitlementTests.test_downgrade_next_resolution_and_no_shared_mutable_caps) ... ok
+test_exact_expiry_and_unknown_plan_fail_closed (test_auth08_entitlements.AccountEntitlementTests.test_exact_expiry_and_unknown_plan_fail_closed) ... ok
+test_internal_is_account_entitlement_not_admin_permission (test_auth08_entitlements.AccountEntitlementTests.test_internal_is_account_entitlement_not_admin_permission) ... ok
+test_legacy_adapter_is_explicitly_preserved (test_auth08_entitlements.AccountEntitlementTests.test_legacy_adapter_is_explicitly_preserved) ... ok
+test_lifecycle_actions_are_mandatory_and_operator_cli_in_image (test_auth08_entitlements.AccountEntitlementTests.test_lifecycle_actions_are_mandatory_and_operator_cli_in_image) ... ok
+test_no_dsn_runner_and_noninteractive_writer_fail (test_auth08_entitlements.AccountEntitlementTests.test_no_dsn_runner_and_noninteractive_writer_fail) ... ok
+test_patch_input_is_strict_and_cannot_edit_seats_or_owner (test_auth08_entitlements.AccountEntitlementTests.test_patch_input_is_strict_and_cannot_edit_seats_or_owner) ... ok
+test_real_me_returns_account_effective_dto_without_secrets (test_auth08_entitlements.AccountEntitlementTests.test_real_me_returns_account_effective_dto_without_secrets) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.140s
+
+OK
+--- auth08: PASS (0.4 c)
+
+=== ГЕЙТ auth06 (auth06.yml contracts) — AUTH-06 proxy / CSRF / login UI
+    (установка зависимостей пропущена: --skip-install)
+    (установка зависимостей пропущена: --skip-install)
+    $ node node_modules/jest/bin/jest.js --ci --runInBand packages/ui/server/firstPartyProxy.test.ts packages/ui/lib/browserTransport.test.ts packages/ui/lib/authClient.test.ts packages/ui/lib/auth06SourceBoundary.test.ts packages/ui/components/LoginScreen.test.tsx packages/ui/context/AuthContext.test.tsx
+
+Test Suites: 6 passed, 6 total
+Tests:       29 passed, 29 total
+Snapshots:   0 total
+Time:        3.549 s
+Ran all test suites matching packages/ui/server/firstPartyProxy.test.ts|packages/ui/lib/browserTransport.test.ts|packages/ui/lib/authClient.test.ts|packages/ui/lib/auth06SourceBoundary.test.ts|packages/ui/components/LoginScreen.test.tsx|packages/ui/context/AuthContext.test.tsx.
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests/unit -p test_auth06*.py -v
+test_cors_exact_allowlist (test_auth06_csrf.Auth06Contracts.test_cors_exact_allowlist) ... ok
+test_csrf_reuse_is_bound_to_sid (test_auth06_csrf.Auth06Contracts.test_csrf_reuse_is_bound_to_sid) ... ok
+test_me_contract_is_generated (test_auth06_csrf.Auth06Contracts.test_me_contract_is_generated) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.014s
+
+OK
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/auth06/generate_proxy_routes.py --check
+{"status": "ok", "api_routes": 288}
+--- auth06: PASS (6.5 c)
+
+=== ГЕЙТ auth01 (auth01.yml) — AUTH-01 registry / OpenAPI / generated TS parity
+    (установка зависимостей пропущена: --skip-install)
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests/unit -p test_auth01_registry.py -v
+test_aliases_share_canonical_decision (test_auth01_registry.RegistryTests.test_aliases_share_canonical_decision) ... ok
+test_all_six_scientific_stages_accessible_for_demo (test_auth01_registry.RegistryTests.test_all_six_scientific_stages_accessible_for_demo) ... ok
+test_analytical_caps_never_authorize_admin_or_scoped_service (test_auth01_registry.RegistryTests.test_analytical_caps_never_authorize_admin_or_scoped_service) ... ok
+test_application_aliases_and_monitoring_namespaces (test_auth01_registry.RegistryTests.test_application_aliases_and_monitoring_namespaces) ... ok
+test_baseline_model_allowlist_exact_and_case_sensitive (test_auth01_registry.RegistryTests.test_baseline_model_allowlist_exact_and_case_sensitive) ... ok
+test_bindings_cover_all_api_and_task_aliases_of_auth00 (test_auth01_registry.RegistryTests.test_bindings_cover_all_api_and_task_aliases_of_auth00) ... ok
+test_demo_starter_split_without_reinterpreting_legacy_flag (test_auth01_registry.RegistryTests.test_demo_starter_split_without_reinterpreting_legacy_flag) ... /workspace/scratch/495ea0f1cb98/CISStat-RESOURCES-af3c3d9/tests/unit/test_auth01_registry.py:33: DeprecationWarning: deprecated
+  self.assertFalse(caps.can_train_models)
+ok
+test_effective_dataset_ceiling_is_intersected_with_baseline_ceiling (test_auth01_registry.RegistryTests.test_effective_dataset_ceiling_is_intersected_with_baseline_ceiling) ... ok
+test_finite_baseline_bounds_exact_boundary (test_auth01_registry.RegistryTests.test_finite_baseline_bounds_exact_boundary) ... ok
+test_generated_contract_drift_gate (test_auth01_registry.RegistryTests.test_generated_contract_drift_gate) ... ok
+test_generated_file_tampering_fails_read_only_check (test_auth01_registry.RegistryTests.test_generated_file_tampering_fails_read_only_check) ... ok
+test_generic_jobs_are_tuning_and_legacy_aliases_cannot_bypass (test_auth01_registry.RegistryTests.test_generic_jobs_are_tuning_and_legacy_aliases_cannot_bypass) ... ok
+test_inventory_gate_rejects_new_or_removed_entry (test_auth01_registry.RegistryTests.test_inventory_gate_rejects_new_or_removed_entry) ... ok
+test_legacy_constructed_caps_fail_closed_for_new_flags (test_auth01_registry.RegistryTests.test_legacy_constructed_caps_fail_closed_for_new_flags) ... ok
+test_model_selector_is_mandatory_and_rejects_mixed_advanced_for_demo (test_auth01_registry.RegistryTests.test_model_selector_is_mandatory_and_rejects_mixed_advanced_for_demo) ... ok
+test_openapi_install_has_dtos_versions_and_route_binding_without_new_route (test_auth01_registry.RegistryTests.test_openapi_install_has_dtos_versions_and_route_binding_without_new_route) ... /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+ok
+test_principal_capabilities_are_copies_and_staff_compatibility_explicit (test_auth01_registry.RegistryTests.test_principal_capabilities_are_copies_and_staff_compatibility_explicit) ... ok
+test_raw_json_duplicate_keys_are_rejected (test_auth01_registry.RegistryTests.test_raw_json_duplicate_keys_are_rejected) ... ok
+test_registry_rejects_invalid_references_duplicates_and_unknown_capabilities (test_auth01_registry.RegistryTests.test_registry_rejects_invalid_references_duplicates_and_unknown_capabilities) ... ok
+test_saved_model_outputs_and_selection_need_same_fit_context (test_auth01_registry.RegistryTests.test_saved_model_outputs_and_selection_need_same_fit_context) ... ok
+test_serialized_restrictions_have_stable_order (test_auth01_registry.RegistryTests.test_serialized_restrictions_have_stable_order) ... ok
+test_stage_selector_cannot_introduce_unknown_or_application_stage (test_auth01_registry.RegistryTests.test_stage_selector_cannot_introduce_unknown_or_application_stage) ... ok
+test_tuning_custom_and_placeholder_do_not_use_baseline_flag (test_auth01_registry.RegistryTests.test_tuning_custom_and_placeholder_do_not_use_baseline_flag) ... ok
+test_unknown_operation_and_version_are_denied_for_every_plan (test_auth01_registry.RegistryTests.test_unknown_operation_and_version_are_denied_for_every_plan) ... ok
+test_unknown_stage_or_namespace_denied_even_with_empty_restrictions (test_auth01_registry.RegistryTests.test_unknown_stage_or_namespace_denied_even_with_empty_restrictions) ... ok
+test_untrusted_workload_types_and_empty_model_sets_rejected (test_auth01_registry.RegistryTests.test_untrusted_workload_types_and_empty_model_sets_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.322s
+
+OK
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/auth01/windows_locale_check.py
+AUTH-01 Path.read_text default encoding=cp1251
+test_aliases_share_canonical_decision (test_auth01_registry.RegistryTests.test_aliases_share_canonical_decision) ... ok
+test_all_six_scientific_stages_accessible_for_demo (test_auth01_registry.RegistryTests.test_all_six_scientific_stages_accessible_for_demo) ... ok
+test_analytical_caps_never_authorize_admin_or_scoped_service (test_auth01_registry.RegistryTests.test_analytical_caps_never_authorize_admin_or_scoped_service) ... ok
+test_application_aliases_and_monitoring_namespaces (test_auth01_registry.RegistryTests.test_application_aliases_and_monitoring_namespaces) ... ok
+test_baseline_model_allowlist_exact_and_case_sensitive (test_auth01_registry.RegistryTests.test_baseline_model_allowlist_exact_and_case_sensitive) ... ok
+test_bindings_cover_all_api_and_task_aliases_of_auth00 (test_auth01_registry.RegistryTests.test_bindings_cover_all_api_and_task_aliases_of_auth00) ... ok
+test_demo_starter_split_without_reinterpreting_legacy_flag (test_auth01_registry.RegistryTests.test_demo_starter_split_without_reinterpreting_legacy_flag) ... ok
+test_effective_dataset_ceiling_is_intersected_with_baseline_ceiling (test_auth01_registry.RegistryTests.test_effective_dataset_ceiling_is_intersected_with_baseline_ceiling) ... ok
+test_finite_baseline_bounds_exact_boundary (test_auth01_registry.RegistryTests.test_finite_baseline_bounds_exact_boundary) ... ok
+test_generated_contract_drift_gate (test_auth01_registry.RegistryTests.test_generated_contract_drift_gate) ... ok
+test_generated_file_tampering_fails_read_only_check (test_auth01_registry.RegistryTests.test_generated_file_tampering_fails_read_only_check) ... ok
+test_generic_jobs_are_tuning_and_legacy_aliases_cannot_bypass (test_auth01_registry.RegistryTests.test_generic_jobs_are_tuning_and_legacy_aliases_cannot_bypass) ... ok
+test_inventory_gate_rejects_new_or_removed_entry (test_auth01_registry.RegistryTests.test_inventory_gate_rejects_new_or_removed_entry) ... ok
+test_legacy_constructed_caps_fail_closed_for_new_flags (test_auth01_registry.RegistryTests.test_legacy_constructed_caps_fail_closed_for_new_flags) ... ok
+test_model_selector_is_mandatory_and_rejects_mixed_advanced_for_demo (test_auth01_registry.RegistryTests.test_model_selector_is_mandatory_and_rejects_mixed_advanced_for_demo) ... ok
+test_openapi_install_has_dtos_versions_and_route_binding_without_new_route (test_auth01_registry.RegistryTests.test_openapi_install_has_dtos_versions_and_route_binding_without_new_route) ... /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+ok
+test_principal_capabilities_are_copies_and_staff_compatibility_explicit (test_auth01_registry.RegistryTests.test_principal_capabilities_are_copies_and_staff_compatibility_explicit) ... ok
+test_raw_json_duplicate_keys_are_rejected (test_auth01_registry.RegistryTests.test_raw_json_duplicate_keys_are_rejected) ... ok
+test_registry_rejects_invalid_references_duplicates_and_unknown_capabilities (test_auth01_registry.RegistryTests.test_registry_rejects_invalid_references_duplicates_and_unknown_capabilities) ... ok
+test_saved_model_outputs_and_selection_need_same_fit_context (test_auth01_registry.RegistryTests.test_saved_model_outputs_and_selection_need_same_fit_context) ... ok
+test_serialized_restrictions_have_stable_order (test_auth01_registry.RegistryTests.test_serialized_restrictions_have_stable_order) ... ok
+test_stage_selector_cannot_introduce_unknown_or_application_stage (test_auth01_registry.RegistryTests.test_stage_selector_cannot_introduce_unknown_or_application_stage) ... ok
+test_tuning_custom_and_placeholder_do_not_use_baseline_flag (test_auth01_registry.RegistryTests.test_tuning_custom_and_placeholder_do_not_use_baseline_flag) ... ok
+test_unknown_operation_and_version_are_denied_for_every_plan (test_auth01_registry.RegistryTests.test_unknown_operation_and_version_are_denied_for_every_plan) ... ok
+test_unknown_stage_or_namespace_denied_even_with_empty_restrictions (test_auth01_registry.RegistryTests.test_unknown_stage_or_namespace_denied_even_with_empty_restrictions) ... ok
+test_untrusted_workload_types_and_empty_model_sets_rejected (test_auth01_registry.RegistryTests.test_untrusted_workload_types_and_empty_model_sets_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.373s
+
+OK
+AUTH-01 Path.read_text default encoding=cp1252
+test_aliases_share_canonical_decision (test_auth01_registry.RegistryTests.test_aliases_share_canonical_decision) ... ok
+test_all_six_scientific_stages_accessible_for_demo (test_auth01_registry.RegistryTests.test_all_six_scientific_stages_accessible_for_demo) ... ok
+test_analytical_caps_never_authorize_admin_or_scoped_service (test_auth01_registry.RegistryTests.test_analytical_caps_never_authorize_admin_or_scoped_service) ... ok
+test_application_aliases_and_monitoring_namespaces (test_auth01_registry.RegistryTests.test_application_aliases_and_monitoring_namespaces) ... ok
+test_baseline_model_allowlist_exact_and_case_sensitive (test_auth01_registry.RegistryTests.test_baseline_model_allowlist_exact_and_case_sensitive) ... ok
+test_bindings_cover_all_api_and_task_aliases_of_auth00 (test_auth01_registry.RegistryTests.test_bindings_cover_all_api_and_task_aliases_of_auth00) ... ok
+test_demo_starter_split_without_reinterpreting_legacy_flag (test_auth01_registry.RegistryTests.test_demo_starter_split_without_reinterpreting_legacy_flag) ... ok
+test_effective_dataset_ceiling_is_intersected_with_baseline_ceiling (test_auth01_registry.RegistryTests.test_effective_dataset_ceiling_is_intersected_with_baseline_ceiling) ... ok
+test_finite_baseline_bounds_exact_boundary (test_auth01_registry.RegistryTests.test_finite_baseline_bounds_exact_boundary) ... ok
+test_generated_contract_drift_gate (test_auth01_registry.RegistryTests.test_generated_contract_drift_gate) ... ok
+test_generated_file_tampering_fails_read_only_check (test_auth01_registry.RegistryTests.test_generated_file_tampering_fails_read_only_check) ... ok
+test_generic_jobs_are_tuning_and_legacy_aliases_cannot_bypass (test_auth01_registry.RegistryTests.test_generic_jobs_are_tuning_and_legacy_aliases_cannot_bypass) ... ok
+test_inventory_gate_rejects_new_or_removed_entry (test_auth01_registry.RegistryTests.test_inventory_gate_rejects_new_or_removed_entry) ... ok
+test_legacy_constructed_caps_fail_closed_for_new_flags (test_auth01_registry.RegistryTests.test_legacy_constructed_caps_fail_closed_for_new_flags) ... ok
+test_model_selector_is_mandatory_and_rejects_mixed_advanced_for_demo (test_auth01_registry.RegistryTests.test_model_selector_is_mandatory_and_rejects_mixed_advanced_for_demo) ... ok
+test_openapi_install_has_dtos_versions_and_route_binding_without_new_route (test_auth01_registry.RegistryTests.test_openapi_install_has_dtos_versions_and_route_binding_without_new_route) ... ok
+test_principal_capabilities_are_copies_and_staff_compatibility_explicit (test_auth01_registry.RegistryTests.test_principal_capabilities_are_copies_and_staff_compatibility_explicit) ... ok
+test_raw_json_duplicate_keys_are_rejected (test_auth01_registry.RegistryTests.test_raw_json_duplicate_keys_are_rejected) ... ok
+test_registry_rejects_invalid_references_duplicates_and_unknown_capabilities (test_auth01_registry.RegistryTests.test_registry_rejects_invalid_references_duplicates_and_unknown_capabilities) ... ok
+test_saved_model_outputs_and_selection_need_same_fit_context (test_auth01_registry.RegistryTests.test_saved_model_outputs_and_selection_need_same_fit_context) ... ok
+test_serialized_restrictions_have_stable_order (test_auth01_registry.RegistryTests.test_serialized_restrictions_have_stable_order) ... ok
+test_stage_selector_cannot_introduce_unknown_or_application_stage (test_auth01_registry.RegistryTests.test_stage_selector_cannot_introduce_unknown_or_application_stage) ... ok
+test_tuning_custom_and_placeholder_do_not_use_baseline_flag (test_auth01_registry.RegistryTests.test_tuning_custom_and_placeholder_do_not_use_baseline_flag) ... ok
+test_unknown_operation_and_version_are_denied_for_every_plan (test_auth01_registry.RegistryTests.test_unknown_operation_and_version_are_denied_for_every_plan) ... ok
+test_unknown_stage_or_namespace_denied_even_with_empty_restrictions (test_auth01_registry.RegistryTests.test_unknown_stage_or_namespace_denied_even_with_empty_restrictions) ... ok
+test_untrusted_workload_types_and_empty_model_sets_rejected (test_auth01_registry.RegistryTests.test_untrusted_workload_types_and_empty_model_sets_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.182s
+
+OK
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/auth01/generate.py --check
+AUTH-01 generated OpenAPI/TS parity OK
+--- auth01: PASS (1.3 c)
+
+=== СВОДКА ===
+  PASS  admin-resources     9.3 c
+  PASS  auth24      0.4 c
+  PASS  auth21      0.2 c
+  PASS  auth12      0.1 c
+  PASS  auth08      0.4 c
+  PASS  auth06      6.5 c
+  PASS  auth01      1.3 c
+
+ИТОГ: выбранные гейты зелёные; live PostgreSQL не проверен: auth06, auth08, auth12, auth21 (нужны соответствующие --with-authXX-postgres; native CI отдельно)

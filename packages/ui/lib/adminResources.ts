@@ -1,0 +1,146 @@
+import { apiFetch, csrfProof } from "./browserTransport";
+export type ResourceAccount = {
+  account_id: string;
+  account_type: string;
+  plan: string;
+  status: string;
+  entitlement_version: number;
+  plan_expires_at: string | null;
+};
+export type Limits = {
+  max_dataset_rows: number | null;
+  max_api_calls_per_month: number | null;
+  max_analyses_total: number | null;
+};
+export type Budget = {
+  scope_id: string;
+  scope_kind: string;
+  own: boolean;
+  metric: string;
+  period: string;
+  limit_units: string | null;
+  spent: string;
+  reserved: string;
+  available: string | null;
+};
+export type ResourceView = {
+  account: ResourceAccount;
+  managed: boolean;
+  can_allocate: boolean;
+  api_period: string;
+  limits: Limits;
+  effective_limits: Limits;
+  concurrency: number;
+  budgets: Budget[];
+  scopes: {
+    scope_id: string;
+    kind: string;
+    status: string;
+    ends_at: string | null;
+  }[];
+  wallet: {
+    enabled: boolean;
+    status: string;
+    available_micro_cu: string;
+    reserved_micro_cu: string;
+  };
+  jobs: {
+    worker_id: string;
+    external_id: string;
+    kind: string;
+    state: string;
+    error_code: string | null;
+  }[];
+};
+export class ResourceFailure extends Error {
+  constructor(
+    readonly code: string,
+    message: string,
+  ) {
+    super(message);
+  }
+}
+const messages: Record<string, string> = {
+  resource_account_not_found:
+    "Подтверждённый пользователь или доступный аккаунт не найден.",
+  resource_email_ambiguous:
+    "Адрес связан с несколькими личностями. Требуется исправление привязки адреса.",
+  resource_policy_conflict:
+    "Параметры аккаунта изменились. Обновите состояние и повторите изменение.",
+  resource_parent_budget_limited:
+    "Вышестоящий бюджет ограничивает выдачу. Проверьте бюджеты и явно разрешите их увеличение.",
+  resource_limit_below_usage:
+    "Лимит меньше уже использованных и зарезервированных ресурсов.",
+  resource_period_changed: "Начался новый месяц. Обновите состояние аккаунта.",
+  resource_wallet_locked: "Кошелёк заблокирован. Начисление недоступно.",
+  resource_account_inactive: "Аккаунт или срок доступа неактивен.",
+  resource_forum_managed:
+    "Общий форумный доступ управляется через демо-кампании.",
+  mfa_required: "Подтвердите личный вход с MFA.",
+  recent_login_required:
+    "Для изменения ресурсов подтвердите вход с MFA заново.",
+  idempotency_conflict:
+    "Параметры повторного запроса отличаются. Обновите состояние.",
+};
+export async function resourcesRequest<T>(
+  path: string,
+  body?: unknown,
+): Promise<T> {
+  const headers: Record<string, string> = {};
+  if (body !== undefined) {
+    headers["X-CSRF-Token"] = await csrfProof();
+    headers["Content-Type"] = "application/json";
+  }
+  let response: Response;
+  try {
+    response = await apiFetch("/api/v1/admin/resources" + path, {
+      method: body === undefined ? "GET" : "POST",
+      credentials: "same-origin",
+      cache: "no-store",
+      redirect: "error",
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+  } catch {
+    throw new ResourceFailure(
+      "network",
+      "Ответ не получен. Повторите отправку: повторное начисление защищено от дублирования.",
+    );
+  }
+  if (!response.ok) {
+    let code = "";
+    try {
+      const data = await response.json();
+      code = data.detail?.code ?? data.code ?? "";
+    } catch {}
+    throw new ResourceFailure(
+      code,
+      messages[code] ??
+        (response.status === 401
+          ? "Требуется личный вход."
+          : response.status === 403
+            ? "Доступ запрещён. Требуются права администратора и MFA."
+            : response.status === 422
+              ? "Проверьте числовые значения и срок начисления."
+              : "Управление ресурсами временно недоступно."),
+    );
+  }
+  return response.json();
+}
+export function microCu(value: string): number {
+  const s = value.trim().replace(",", ".") || "0";
+  if (!/^\d+(?:\.\d{1,6})?$/.test(s))
+    throw new Error(
+      "CU: укажите неотрицательное число с точностью до 6 знаков.",
+    );
+  const [whole, fraction = ""] = s.split(".");
+  const units =
+    BigInt(whole) * BigInt(1000000) + BigInt(fraction.padEnd(6, "0"));
+  if (units > BigInt(1000000000000))
+    throw new Error("За одну операцию доступно не более 1 000 000 CU.");
+  return Number(units);
+}
+export function cu(value: string) {
+  const n = BigInt(value);
+  return `${n / BigInt(1000000)}.${(n % BigInt(1000000)).toString().padStart(6, "0")}`;
+}

@@ -1,0 +1,14 @@
+reformatted apps/api/billing/policy.py
+reformatted apps/api/authentication/api_keys.py
+reformatted apps/api/authentication/context.py
+reformatted tests/integration/test_admin_resources.py
+
+All done! ✨ 🍰 ✨
+4 files reformatted.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+packages/ui/components/AdminResources.test.tsx 116ms
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

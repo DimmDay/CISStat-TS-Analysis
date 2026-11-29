@@ -26,7 +26,30 @@ def account_is_active(account, *, now=None):
     return deadline is None or now < deadline
 
 
-def account_capabilities(account, *, now=None):
+def resource_limits(connection, account_id):
+    """Optional additive schema: old deployment keeps its tariff defaults."""
+    from .resource_limits import ResourceLimits
+
+    if not connection.execute(
+        "SELECT to_regclass('auth_account_resource_limits') AS present"
+    ).fetchone()["present"]:
+        return ResourceLimits()
+    from apps.api.billing.resource_migrations import VERSION, CHECKSUM
+    from apps.api.authentication.errors import AuthSchemaNotReady
+
+    version = connection.execute(
+        "SELECT checksum FROM auth_schema_versions WHERE version=%s", (VERSION,)
+    ).fetchone()
+    if not version or version["checksum"] != CHECKSUM:
+        raise AuthSchemaNotReady()
+    row = connection.execute(
+        "SELECT limits FROM auth_account_resource_limits WHERE account_id=%s",
+        (account_id,),
+    ).fetchone()
+    return ResourceLimits.model_validate(row["limits"] if row else {})
+
+
+def account_capabilities(account, *, now=None, connection=None):
     if not account_is_active(account, now=now):
         raise ValueError("inactive account")
     caps = (
@@ -35,4 +58,12 @@ def account_capabilities(account, *, now=None):
         else PLAN_DEFINITIONS[PlanName(account.plan)]
     )
     # No shared mutable policy objects between requests or consumers.
-    return caps.model_copy(deep=True)
+    effective = caps.model_copy(deep=True)
+    if connection is not None:
+        for name, value in (
+            resource_limits(connection, account.account_id)
+            .model_dump(exclude_none=True)
+            .items()
+        ):
+            setattr(effective, name, value)
+    return effective

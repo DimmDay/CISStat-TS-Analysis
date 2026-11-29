@@ -1,0 +1,268 @@
+{
+  "task": "ADMIN-RESOURCES",
+  "base": "af3c3d9371cf8dfed533d7d1cabd73c3abefa6c4",
+  "status": "PASS",
+  "default_local_gates": {
+    "admin-resources": {
+      "passed": true,
+      "seconds": 9.5
+    },
+    "pgv-png-ssr": {
+      "passed": true,
+      "seconds": 6.7
+    },
+    "pgv-png": {
+      "passed": true,
+      "seconds": 12.8
+    },
+    "pgv16": {
+      "passed": true,
+      "seconds": 5.0
+    },
+    "pgv1314cert": {
+      "passed": true,
+      "seconds": 163.1
+    },
+    "pgv14": {
+      "passed": true,
+      "seconds": 48.1
+    },
+    "personal-demo": {
+      "passed": true,
+      "seconds": 3.5
+    },
+    "kabinet-demo-cert": {
+      "passed": true,
+      "seconds": 14.7
+    },
+    "warmup": {
+      "passed": true,
+      "seconds": 2.4
+    },
+    "authcert": {
+      "passed": true,
+      "seconds": 0.0
+    },
+    "auth25": {
+      "passed": true,
+      "seconds": 0.3
+    },
+    "auth24": {
+      "passed": true,
+      "seconds": 0.4
+    },
+    "auth23": {
+      "passed": true,
+      "seconds": 0.3
+    },
+    "auth22": {
+      "passed": true,
+      "seconds": 0.3
+    },
+    "auth21": {
+      "passed": true,
+      "seconds": 0.2
+    },
+    "auth20": {
+      "passed": true,
+      "seconds": 0.2
+    },
+    "auth19": {
+      "passed": true,
+      "seconds": 0.4
+    },
+    "auth18": {
+      "passed": true,
+      "seconds": 0.2
+    },
+    "auth17": {
+      "passed": true,
+      "seconds": 0.2
+    },
+    "auth16": {
+      "passed": true,
+      "seconds": 0.2
+    },
+    "auth15": {
+      "passed": true,
+      "seconds": 0.2
+    },
+    "auth14": {
+      "passed": true,
+      "seconds": 5.1
+    },
+    "auth13": {
+      "passed": true,
+      "seconds": 1.4
+    },
+    "auth12": {
+      "passed": true,
+      "seconds": 0.1
+    },
+    "auth11": {
+      "passed": true,
+      "seconds": 2.2
+    },
+    "auth10": {
+      "passed": true,
+      "seconds": 0.3
+    },
+    "auth09": {
+      "passed": true,
+      "seconds": 0.7
+    },
+    "auth08": {
+      "passed": true,
+      "seconds": 0.4
+    },
+    "auth06": {
+      "passed": true,
+      "seconds": 7.2
+    },
+    "auth07": {
+      "passed": true,
+      "seconds": 6.8
+    },
+    "auth05": {
+      "passed": true,
+      "seconds": 0.5
+    },
+    "auth04": {
+      "passed": true,
+      "seconds": 2.1
+    },
+    "auth03": {
+      "passed": true,
+      "seconds": 0.6
+    },
+    "auth02": {
+      "passed": true,
+      "seconds": 0.1
+    },
+    "auth01": {
+      "passed": true,
+      "seconds": 1.3
+    },
+    "auth00": {
+      "passed": true,
+      "seconds": 47.5
+    },
+    "rules": {
+      "passed": true,
+      "seconds": 0.4
+    },
+    "jest": {
+      "passed": true,
+      "seconds": 85.0
+    }
+  },
+  "node": "v22.23.5",
+  "native_postgres": {
+    "new_cases": 13,
+    "png_regression_cases": 5,
+    "passed": 18,
+    "skipped": 0,
+    "zip_overlay_passed": 13
+  },
+  "jest": {
+    "numTotalTests": 3044,
+    "numPassedTests": 3042,
+    "numFailedTests": 0,
+    "numPendingTests": 2
+  },
+  "pgv_full_ci": {
+    "passed": true,
+    "jest": 367,
+    "pytest": 168,
+    "both_web_builds": true,
+    "source_fingerprints": 1022,
+    "task_certification": {
+      "PGV-13": false,
+      "PGV-14": false
+    }
+  },
+  "routes": {
+    "actual_api": 288,
+    "registry_bindings": 292,
+    "inventory_entries": 676,
+    "added_api": 3,
+    "added_pages": 2,
+    "removed": 0,
+    "old_semantics_preserved": true
+  },
+  "clean_exact_base_zip_overlay": true,
+  "original_head_index_refs_preserved": true,
+  "production_deployed": false,
+  "commit_push": false,
+  "manifest": "scripts/admin_resources/files.txt",
+  "file_sha256": {
+    ".github/workflows/admin_resources.yml": "2ffd8ae5ae10a912e217a76ad00dfe63c3a87cc43a65bed466376968d6576cad",
+    "apps/api/access_registry.v1.json": "4f6aefc614ce2bc4c6d6f7a18e0f655dbcf1713987c51dbf20d3a8b8341847b3",
+    "apps/api/accounts/entitlements.py": "b5bc54e97a358d043c065776a431d478a6aa31669c21fd6daa8524b588d7b35d",
+    "apps/api/accounts/resource_limits.py": "418e6832cdfbca700ce66ba8103268ed4e7af7c058085818b659c50b61a37b8f",
+    "apps/api/authentication/api_keys.py": "0de8999d2f6e39653e4536ff679e7c47c9c5bd568cb9c708ca6410984669fbe9",
+    "apps/api/authentication/context.py": "607048045390a0158cdb427588eaadfd16d3577f6602dff6145fb063b9f61e6a",
+    "apps/api/authentication/personal_demo.py": "46fe433b1cf1d742a26c695b8d1ddc99d57d0eeb9a295f3b715e35bf66ad3b35",
+    "apps/api/billing/coordinator.py": "317536b36e8bb97476d1953c63c70e3fe648d301629ff588b93c1be483d2ebba",
+    "apps/api/billing/policy.py": "0f7f4d15cf387d77fdbaa56575a98d9fa23bdb37a27e187be9b6406fae95bfae",
+    "apps/api/billing/resource_admin.py": "485157d093184ac7fff6738b34cb135b7864062751cad49dfba2317163ab9040",
+    "apps/api/billing/resource_contract.py": "8ec00602ee05ecdfa72588a0beb15a0b193e2fe526629fcb63791e8094ab97a9",
+    "apps/api/billing/resource_migrations.py": "1f30c6793ce32ef5ed23e91f11054eaf3b536f361b3059f9d4ab9b70e666f60d",
+    "apps/api/main.py": "7c17ffae4173347d49a83f51c20d214e1ce22d09e856e56d94879f4f98469221",
+    "apps/api/migrations/0038_admin_resources.sql": "1fb26211fcc7842a633d686decbd74bfab3694fd38251221510ffa0e78eb2f29",
+    "apps/api/routers/admin_resources.py": "3b21bbe7e08c85f11f834b274eb51bb5b9cf6057785407ddaff0af6e5f5c8abb",
+    "apps/embedded/app/admin/resources/page.tsx": "e902d4d3d0852c6ff451dc9bbfc240efa525c73b06cdd15fb2ec4c140b66037c",
+    "apps/standalone/app/admin/resources/page.tsx": "e902d4d3d0852c6ff451dc9bbfc240efa525c73b06cdd15fb2ec4c140b66037c",
+    "config/visual_registry.json": "241ef58ea4d984602a6677fb609beb8eb139221e3f9923429868bf9169ab65fe",
+    "docs/admin_resources.md": "0fb1a0864e4f261b79cda750b2f9b01a0f26dc517571a9024eb5454bc2da0e20",
+    "docs/admin_resources_vm.md": "f4e51ab4993df0c05d438639883615f54d7b9d7ab61ac23d6a1f51be0b50e9d6",
+    "docs/auth00/inventory.json": "f5eacac4809d4af93b575531193203754db38c17ad877b5adbc07ab6bbfcd7eb",
+    "docs/auth00/inventory.md": "a0308ba5735191ce0944ae28bfa2c3bcd3fbd8562d1f9b5ec88e1a4234194102",
+    "docs/auth00/policy_review.json": "5a8c8259a86480a8fe8a04996181ed25bd3e76b9fb4ade2f229c23b4945a5472",
+    "docs/auth01/openapi.json": "65fb75463afbdbac1d6b60c3276cdcb4231300ed4df9553c50514f88940d7700",
+    "packages/ui/components/AdminHome.tsx": "2caa1bc37204316b9558c2021254c05c7b84a89de3f0006559ffdf60fded6092",
+    "packages/ui/components/AdminResources.test.tsx": "a42be2ccc232b51b39487d57221d419752b6c174a863d338b3628b9d96d88071",
+    "packages/ui/components/AdminResources.tsx": "6f9715a76ef52e96eead705afe515e71d9d27da1206a34b5b7421b17c273289c",
+    "packages/ui/lib/access-contract.generated.ts": "700bbae74f3ddc3a94758dc7966b4677f3d3e444a2e0b6393a106ca038b0bb11",
+    "packages/ui/lib/adminResources.ts": "eb423517aa7dedc2b9e85eb93f601e1d96a74be2f8caf8da50244eafb6d4b639",
+    "packages/ui/lib/authClient.ts": "88892a783340c42bfce9f4e61e0c3c4f94b7174be07a4d51500a34262a444903",
+    "packages/ui/lib/visualExportRegistry.ts": "9677654d0b865bf802321cf5d1909d35aae60ab19a94e74dbfaab5395cf65f59",
+    "packages/ui/server/proxy-routes.generated.json": "c116a2ed7973c4424fc0161cf22146fa60db216822b1b3223e0c178c5442458b",
+    "scripts/admin_resources/check_routes.py": "b42cfbae16b1f4b0be60f0ea2adbbcee3e249bc5ba9776b7d1ebf71d71a0f35b",
+    "scripts/admin_resources/files.txt": "d74b4132e1e40738faad4ec77e5c913afa7ea64e564ed5a47bc616b0ee0cf337",
+    "scripts/admin_resources/protocols/contracts-first.txt": "889a24e4bcf5aee521944a7d68d3200b08c435151a65f62236f62da53809715b",
+    "scripts/admin_resources/protocols/dependencies.txt": "b31b55a20297e276e32d7413670cbc38cc122677d780536d9b6783e2c37792eb",
+    "scripts/admin_resources/protocols/format-final.txt": "0bb81c654533e14d366cd04d41bb35f5deec73993c967129030191609dad7bb0",
+    "scripts/admin_resources/protocols/format.txt": "cffb7945353aec9c53fcfc908ddd42589ed3dcb89abc6125ec38f2920ae07fe9",
+    "scripts/admin_resources/protocols/generate.txt": "2b0fdfadfb91e80e63d9833a89c2cfaec97e2119bae63b4f1a44c602fb26b1c0",
+    "scripts/admin_resources/protocols/generated-final.txt": "698de6fefce20d79f6f3d6c12d1071fffee478f8502bc79fb0775e4eee5d1636",
+    "scripts/admin_resources/protocols/green-ui.txt": "eee06af946e765f5ba8512ef694b7f7af02f18fb41570d470b08f84dc0ddb011",
+    "scripts/admin_resources/protocols/green-unit.txt": "b36175d35575d023fd33cf0402aa689efd72b35519f9dc7c780e96c208d6ed16",
+    "scripts/admin_resources/protocols/inventory-final.txt": "ff52ba246bb43ed9ed70949c15aa45592f0da598cdd1ed1634d63e409a83b9d4",
+    "scripts/admin_resources/protocols/jest-evidence.zip": "997e6287ebe2f027d58bc906240ff39230c2407506a631874bed4bb854ee1b39",
+    "scripts/admin_resources/protocols/local-evidence-first.zip": "d2d4df6d47987e87c348eaefb3306ecd1b7ddc583b23f036f198cb57148e5a17",
+    "scripts/admin_resources/protocols/local-evidence.zip": "8e8d7264fef8d74afa085a8ab9d354fc6748751db22c59d784ce7abb3e26e1f7",
+    "scripts/admin_resources/protocols/local-gates-first.txt": "147312a31bdb012d92f686a52c89e300fa3182baaf1f6625cad6d88c65829193",
+    "scripts/admin_resources/protocols/local-gates-full.txt": "6784ee20ca23223b73e4a6c573f2f2a8545ca6167ffcad9bd36ae6ad33eec9b2",
+    "scripts/admin_resources/protocols/native-final.txt": "7c45fcb92df5ec62112becd2a145f67a0c3d840ca3633d5273e1f29749ad74f4",
+    "scripts/admin_resources/protocols/native-first.txt": "9f34dfb8405bf92f9c42110cbcd2598942bbf57a1933465b476a08313ad5ff56",
+    "scripts/admin_resources/protocols/native-gate-final.txt": "fe580daba9f0e7444eafee8323ed5102a5cba94a41caf41ac60f81ee75befbe3",
+    "scripts/admin_resources/protocols/native-second.txt": "42b9105b8d72a18da5c4515d0d4f2ed01c2da111db3ca7e8eea883a68e1e1885",
+    "scripts/admin_resources/protocols/native-third.txt": "aa9706a66d02e47af91ccdd5b7b89f92033c3d7d79421228e086ab9d8f19b83c",
+    "scripts/admin_resources/protocols/overlay-evidence.txt": "3b70280f20c0a1bfec6b0b4c2aa7416d67ccdc9d01f5d22140f73dedb9d979f2",
+    "scripts/admin_resources/protocols/overlay-index.txt": "26db1cdbba37fec796b1c0464ee39d5854544d0f278e3212daf0ec5447ed53e6",
+    "scripts/admin_resources/protocols/overlay-native.txt": "68cfbefd6d830754da1bf1b37265a7450f03322e186dcfdf272e0f82c53c66a2",
+    "scripts/admin_resources/protocols/overlay-routes.txt": "f8e0b316220e0397656abc02b98eb3e44ca6600a521e95628b87bd69915c23f9",
+    "scripts/admin_resources/protocols/pgv-ops-table-green.txt": "f8a3a7f7651f0b31c3cd524ff459a20605fa48a6634780794360c8bac59cb375",
+    "scripts/admin_resources/protocols/red-ui.txt": "a89d667515372f77ec6acc77a296f2cbd7b08651a9233867958cdff6954dd376",
+    "scripts/admin_resources/protocols/red-unit.txt": "dfb8f4e5274cdf8548a4f29bc52fa958332e52a6e6ad830a685ec42149f49ffa",
+    "scripts/admin_resources/protocols/routes-final.txt": "f8e0b316220e0397656abc02b98eb3e44ca6600a521e95628b87bd69915c23f9",
+    "scripts/admin_resources/verify_postgres.py": "54bd75352dbb4825cb9741623fd4c5df0274dc41aaa147d059f00e99bfd79bb8",
+    "scripts/local_gates.md": "8aa2f294d4a4d5a6b362c6bfec9671ae7a4af130dda74018b07128b30d3ad9cd",
+    "scripts/local_gates.py": "8e78b021dc0f9884f9f9cf37bd68e23a0951d2db597d00047a1db7bc5b1f6353",
+    "tests/integration/test_admin_resources.py": "407628713114f15067c074d4192e6c2e8f17a26e30b47c2d1493ab7a012ce3ae",
+    "tests/unit/test_admin_resources.py": "3a8fad1275c0e4c1aa5102cd235c389ff2f5f6e865a330a5717e8434e4283eef",
+    "tests/unit/test_admin_resources_gates.py": "227376957a4db449c5f923c2fad683e3496ac999bb286b7b5c231d861f7b83bd",
+    "worklog/worklog12.md": "07c277ad245474ae7b214c1ad1117937f4b5665b166d7ad206cbf9d1302c1971"
+  }
+}

@@ -1,0 +1,27 @@
+reformatted apps/api/accounts/resource_limits.py
+reformatted /workspace/scratch/495ea0f1cb98/CISStat-RESOURCES-af3c3d9/scripts/admin_resources/verify_postgres.py
+reformatted apps/api/billing/resource_contract.py
+reformatted apps/api/accounts/entitlements.py
+reformatted apps/api/billing/resource_migrations.py
+reformatted tests/unit/test_admin_resources.py
+reformatted tests/unit/test_admin_resources_gates.py
+reformatted apps/api/routers/admin_resources.py
+reformatted /workspace/scratch/495ea0f1cb98/CISStat-RESOURCES-af3c3d9/scripts/admin_resources/check_routes.py
+reformatted apps/api/authentication/personal_demo.py
+reformatted tests/integration/test_admin_resources.py
+reformatted apps/api/billing/resource_admin.py
+
+All done! ✨ 🍰 ✨
+12 files reformatted.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+packages/ui/lib/adminResources.ts 83ms
+packages/ui/components/AdminResources.tsx 55ms
+packages/ui/components/AdminResources.test.tsx 16ms
+packages/ui/components/AdminHome.tsx 6ms
+apps/standalone/app/admin/resources/page.tsx 2ms (unchanged)
+apps/embedded/app/admin/resources/page.tsx 1ms (unchanged)
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

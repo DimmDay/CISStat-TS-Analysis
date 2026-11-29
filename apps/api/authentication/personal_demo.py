@@ -69,7 +69,9 @@ def metadata(store=None):
                     and now < row["signup_ends_at"]
                     and count < row["max_trials"]
                 )
-    except Exception:  # noqa: BLE001 -- public availability is bounded; no driver details
+    except (
+        Exception
+    ):  # noqa: BLE001 -- public availability is bounded; no driver details
         return result
     return result
 
@@ -189,6 +191,7 @@ def enroll(c, store, subject, account, email, now):
         ),
     )
     from .demo_admin_notifications import enqueue
+
     enqueue(c, subject, email, now, expires, profile(pool))
     audit(
         c,
@@ -232,7 +235,20 @@ async def govern_upload(request, admission, handler):
                 "SELECT 1 FROM auth_personal_trials WHERE account_id=%s",
                 (admission.context.account_id,),
             ).fetchone()
-        if trial:
+        managed = False
+        if c.execute(
+            "SELECT to_regclass('auth_account_resource_limits') AS present"
+        ).fetchone()["present"]:
+            from apps.api.accounts.entitlements import resource_limits
+
+            resource_limits(c, admission.context.account_id)  # checksum/type guard
+            managed = bool(
+                c.execute(
+                    "SELECT 1 FROM auth_account_resource_limits WHERE account_id=%s",
+                    (admission.context.account_id,),
+                ).fetchone()
+            )
+        if trial or managed:
             from .demo_lifecycle import REQUEST
 
             token = REQUEST.set(request)
@@ -278,7 +294,11 @@ def prepare_analysis(request):
             idempotency_key="personal:" + run,
             payload={"run": run},
             cost=Cost(micro_cu=0, version="personal-analysis/1"),
-            deadline=min(now + timedelta(seconds=60), ctx.plan_expires_at),
+            deadline=(
+                min(now + timedelta(seconds=60), ctx.plan_expires_at)
+                if ctx.plan_expires_at
+                else now + timedelta(seconds=60)
+            ),
             slots=0,
         ),
     )

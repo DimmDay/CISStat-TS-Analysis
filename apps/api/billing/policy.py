@@ -1,4 +1,4 @@
-"""Trusted operator provisioning, CAS + existing mandatory audit outbox. No HTTP API."""
+"""Trusted operator provisioning, CAS + existing mandatory audit outbox. Trusted primitives; HTTP orchestration requires its own named authority."""
 
 from datetime import UTC, datetime
 from uuid import UUID, uuid4
@@ -12,8 +12,9 @@ from .migrations import check_schema
 
 
 class BudgetPolicy:
-    def __init__(self, store=None):
+    def __init__(self, store=None, *, actor="operator:local", tenant=None):
         self.store = store if store is not None else PostgresAccessStore.from_env()
+        self.actor, self.tenant = actor, tenant
 
     @staticmethod
     def _reason(reason):
@@ -60,6 +61,8 @@ class BudgetPolicy:
                 c,
                 "auth_budget_changed",
                 sid,
+                actor=self.actor,
+                tenant=self.tenant,
                 details={"command": "scope_created", "kind": kind, "reason": reason},
             )
             return row
@@ -85,6 +88,8 @@ class BudgetPolicy:
                 c,
                 "auth_budget_changed",
                 scope_id,
+                actor=self.actor,
+                tenant=self.tenant,
                 details={"command": "scope_status", "status": status, "reason": reason},
             )
             return row
@@ -147,6 +152,8 @@ class BudgetPolicy:
                 c,
                 "auth_budget_changed",
                 row["budget_id"],
+                actor=self.actor,
+                tenant=self.tenant,
                 details={
                     "command": "budget_policy",
                     "metric": metric,

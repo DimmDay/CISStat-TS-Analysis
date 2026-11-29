@@ -275,8 +275,9 @@ app.include_router(doc_profiles.router, prefix="/v1/documentation", tags=["doc-p
 app.include_router(logs.router, prefix="/v1/logs", tags=["logs"])
 app.include_router(authentication.router, prefix="/v1/auth", tags=["auth"])
 from apps.api.routers import accounts
-from apps.api.routers import billing
+from apps.api.routers import billing, admin_resources
 app.include_router(billing.router, prefix="/v1/billing", tags=["billing"])
+app.include_router(admin_resources.router, prefix="/v1/admin/resources", tags=["admin-resources"])
 app.include_router(accounts.router, prefix="/v1/accounts", tags=["accounts"])
 app.include_router(demo.router, prefix="/v1", tags=["demo"])
 app.include_router(api_keys.router, prefix="/v1/api-keys", tags=["api-keys"])

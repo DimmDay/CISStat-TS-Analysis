@@ -11,16 +11,16 @@
 
 | Вид | Число |
 |---|---:|
-| api | 285 |
+| api | 288 |
 | framework | 8 |
-| internal_operation | 39 |
+| internal_operation | 40 |
 | legacy_authority | 1 |
 | legacy_widget | 250 |
-| page | 41 |
+| page | 43 |
 | proxy | 2 |
 | renderer | 4 |
 | static_asset | 1 |
-| storage | 18 |
+| storage | 19 |
 | task_alias | 4 |
 | transport | 3 |
 | worker | 13 |
@@ -32,6 +32,7 @@
 | account.team | AUTH-17 personal opaque session/current membership; OWNER commands with CAS/idempotency/mandatory audit. Recipient target binding and atomic seat admission; Account switch rotates SID without extending lifetime. Seat confirmation is trusted operator only; no browser purchase flag. | One current Account/tenant, no admin bypass or demo team management; last OWNER/capacity/replay protected; provider saga AUTH-18. | AUTH-18, AUTH-CERT |
 | account.team.operator | AUTH-17 explicit migration and trusted interactive capacity confirmation; no HTTP approval endpoint, unique confirmed entitlement reference and mandatory audit; no CU credit or reset. | Only trusted operator/verified AUTH-18 provider handoff may apply a pending OWNER intent; never browser payment claims. | AUTH-18, AUTH-20 |
 | admin.key | AUTH-03 shared request context with AUTH-07 migration: named admin session (auth_session) requires platform_role=admin AND mfa_verified_at (403 admin_role_required/mfa_required otherwise); ADMIN API-key stays as programmatic channel until AUTH-10; missing/invalid credential 401, unavailable authority 503. | Named platform-admin permission + fresh MFA + scoped action + mandatory audit where sensitive. | AUTH-03, AUTH-05, AUTH-07, AUTH-20 |
+| admin.resources | ADMIN-RESOURCES: named durable ADMIN auth_session, current platform.resources.manage; MFA, mutation freshness <=5min, exact Origin/CSRF. Account CAS, finite budgets, preserved spent/reserved, promotional-only credit, immutable idempotency receipt and mandatory named audit in one transaction. Verified email only, explicit MULTI Account selection; no API key/legacy admin/campaign bypass. | Named MFA administrator controls own or verified-email Account numeric ceilings and own grants; parent expansion explicit, no status/lifetime/feature/financial-lock bypass. | AUTH-CERT |
 | api.key | AUTH-10 protected durable PostgreSQL verifier; current Identity/Account/membership and can_use_api; explicit programmatic operation/scope ceiling. ENV only dev compatibility, never csk_ fallback. Full scientific object admission and atomic budgets remain AUTH-11/12. AUTH-11 also enforces current operation workload and kernel inputs on all scientific alternatives. | Valid account-bound API credential + scopes + can_use_api + object/stage/atomic budgets. | AUTH-12 |
 | api.model_key | AUTH-11 operation-aware baseline/tune/custom admission over AUTH-10 durable key, scope and current Account; kernel fence checks actual inputs. Deprecated can_train_models adapter applies only to unbound dev compatibility. | Operation/model-aware split baseline/tune/custom, API/account scopes, atomic compute reservation. | AUTH-12, AUTH-13 |
 | auth.api_keys | AUTH-10 personal self/current Account only; named session + Origin/CSRF mutations; fresh authentication for issue/rotate; hash-only durable keys, immutable history, CAS rotation/revoke and mandatory outbox atomic. Keys cannot manage keys. Interactive trusted CLI for existing service membership. | Preserve stable subject/account across rotation and terminal revoke across lifecycle changes. No scope/admin delegation beyond reviewed programmatic operations. | AUTH-11, AUTH-12, AUTH-17, AUTH-20 |
@@ -81,12 +82,13 @@
 
 | ID / метод и путь | Operation / stage | Policy / resource | Источник |
 |---|---|---|---|
-| api:GET:/health | apps.api.main:health / service:platform | public.metadata / request metadata | apps/api/main.py:300 |
-| api:GET:/health/ops | apps.api.main:health_ops / service:platform | ops.diagnostics / safe ops projection | apps/api/main.py:305 |
+| api:GET:/health | apps.api.main:health / service:platform | public.metadata / request metadata | apps/api/main.py:301 |
+| api:GET:/health/ops | apps.api.main:health_ops / service:platform | ops.diagnostics / safe ops projection | apps/api/main.py:306 |
 | api:GET:/v1/accounts | apps.api.routers.accounts:list_accounts / service:platform | account.team / current Account/membership/confirmed capacity | apps/api/routers/accounts.py:41 |
 | api:GET:/v1/accounts/{account_id} | apps.api.routers.accounts:account / service:platform | account.team / current Account/membership/confirmed capacity | apps/api/routers/accounts.py:46 |
 | api:GET:/v1/admin/demo-campaigns | apps.api.routers.demo:campaigns / service:platform | demo.admin / campaign policy | apps/api/routers/demo.py:153 |
 | api:GET:/v1/admin/demo-campaigns/{campaign_id}/usage | apps.api.routers.demo:usage / service:platform | demo.admin / campaign policy | apps/api/routers/demo.py:242 |
+| api:GET:/v1/admin/resources/accounts/{account_id} | apps.api.routers.admin_resources:show / service:platform | admin.resources / Account resource policy/budgets/credit | apps/api/routers/admin_resources.py:48 |
 | api:GET:/v1/api-keys | apps.api.routers.api_keys:list_api_keys / service:platform | auth.api_keys / own API keys in current session Account | apps/api/routers/api_keys.py:33 |
 | api:GET:/v1/auth/csrf | apps.api.routers.authentication:csrf / service:platform | auth.entry / self authentication session | apps/api/routers/authentication.py:136 |
 | api:GET:/v1/auth/demo/limits | apps.api.routers.demo:limits / service:platform | demo.entry / private demo grant | apps/api/routers/demo.py:269 |
@@ -225,6 +227,8 @@
 | api:POST:/v1/admin/demo-campaigns/{campaign_id}/resume | apps.api.routers.demo:resume_campaign / service:platform | demo.admin / campaign policy | apps/api/routers/demo.py:206 |
 | api:POST:/v1/admin/demo-campaigns/{campaign_id}/revoke | apps.api.routers.demo:revoke / service:platform | demo.admin / campaign policy | apps/api/routers/demo.py:218 |
 | api:POST:/v1/admin/demo-campaigns/{campaign_id}/rotate-credential | apps.api.routers.demo:rotate / service:platform | demo.admin / campaign policy | apps/api/routers/demo.py:230 |
+| api:POST:/v1/admin/resources/accounts/{account_id}/allocations | apps.api.routers.admin_resources:allocate / service:platform | admin.resources / Account resource policy/budgets/credit | apps/api/routers/admin_resources.py:53 |
+| api:POST:/v1/admin/resources/lookup | apps.api.routers.admin_resources:lookup / service:platform | admin.resources / Account resource policy/budgets/credit | apps/api/routers/admin_resources.py:41 |
 | api:POST:/v1/api-keys | apps.api.routers.api_keys:issue_api_key / service:platform | auth.api_keys / own API keys in current session Account | apps/api/routers/api_keys.py:39 |
 | api:POST:/v1/api-keys/{key_id}/revoke | apps.api.routers.api_keys:revoke_api_key / service:platform | auth.api_keys / own API keys in current session Account | apps/api/routers/api_keys.py:53 |
 | api:POST:/v1/api-keys/{key_id}/rotate | apps.api.routers.api_keys:rotate_api_key / service:platform | auth.api_keys / own API keys in current session Account | apps/api/routers/api_keys.py:46 |
@@ -418,6 +422,7 @@
 | execution:worker.publication | execution:worker.publication / service:platform | worker.authority / atomic current-access result projection, settlement and audit | apps/api/workers/authority.py:585 |
 | execution:worker.reconciliation | execution:worker.reconciliation / service:platform | worker.authority / unknown worker outcomes and retained reservation holds | apps/api/workers/authority.py:744 |
 | execution:worker.service | execution:worker.service / service:platform | worker.authority / opaque worker service credential and allowed worker kind | apps/api/workers/services.py:23 |
+| internal_operation:admin.resources.allocate | internal_operation:admin.resources.allocate / service:platform | admin.resources / Account resource allocation | apps/api/billing/resource_admin.py:1 |
 | internal_operation:pgv13.coordinated_release | pgv13.release / service:platform | ops.renderer_release / api/web/renderer images and dedicated IPC volumes | scripts/pgv13release/release.py:415 |
 | internal_operation:pgv13.document_acceptance | pgv13.documents / service:platform | ops.document_acceptance / isolated document test database, dedicated renderer candidate and image/OCR evidence | scripts/pgv13accept/verify_vm.py:403 |
 | personal_demo.enroll | personal_demo.enroll / service:platform | auth.personal_trial / verified identity own MONO starter account | apps/api/authentication/personal_demo.py:77 |
@@ -695,6 +700,7 @@
 | page:embedded:/admin/demo-campaigns | ui:embedded:/admin/demo-campaigns / service:platform | demo.admin / campaign policy | apps/embedded/app/admin/demo-campaigns/page.tsx:1 |
 | page:embedded:/admin/logs | ui:embedded:/admin/logs / service:admin/logs | ui.admin / UI navigation only | apps/embedded/app/admin/logs/page.tsx:1 |
 | page:embedded:/admin/progress | ui:embedded:/admin/progress / service:admin/progress | ui.admin / UI navigation only | apps/embedded/app/admin/progress/page.tsx:1 |
+| page:embedded:/admin/resources | ui:embedded:/admin/resources / service:platform | admin.resources / Account resource policy/budgets/credit | apps/embedded/app/admin/resources/page.tsx:1 |
 | page:embedded:/analytics/ts-analysis | ui:embedded:/analytics/ts-analysis / service:analytics/ts-analysis | ui.page / UI navigation only | apps/embedded/app/analytics/ts-analysis/page.tsx:1 |
 | page:embedded:/demo | ui:embedded:/demo / service:platform | demo.entry / private demo grant | apps/embedded/app/demo/page.tsx:1 |
 | page:embedded:/eda | ui:embedded:/eda / scientific:eda | ui.page / UI navigation only | apps/embedded/app/eda/page.tsx:1 |
@@ -712,6 +718,7 @@
 | page:standalone:/admin/demo-campaigns | ui:standalone:/admin/demo-campaigns / service:platform | demo.admin / campaign policy | apps/standalone/app/admin/demo-campaigns/page.tsx:1 |
 | page:standalone:/admin/logs | ui:standalone:/admin/logs / service:admin/logs | ui.admin / UI navigation only | apps/standalone/app/admin/logs/page.tsx:1 |
 | page:standalone:/admin/progress | ui:standalone:/admin/progress / service:admin/progress | ui.admin / UI navigation only | apps/standalone/app/admin/progress/page.tsx:1 |
+| page:standalone:/admin/resources | ui:standalone:/admin/resources / service:platform | admin.resources / Account resource policy/budgets/credit | apps/standalone/app/admin/resources/page.tsx:1 |
 | page:standalone:/dashboard | ui:standalone:/dashboard / service:dashboard | ui.page / UI navigation only | apps/standalone/app/dashboard/page.tsx:1 |
 | page:standalone:/dashboard/ts-analysis | ui:standalone:/dashboard/ts-analysis / service:dashboard/ts-analysis | ui.page / UI navigation only | apps/standalone/app/dashboard/ts-analysis/page.tsx:1 |
 | page:standalone:/demo | ui:standalone:/demo / service:platform | demo.entry / private demo grant | apps/standalone/app/demo/page.tsx:1 |
@@ -761,6 +768,7 @@
 | compute.cache | compute.cache / service:platform | compute.calibrated / current-authority signed content-addressed compute result replay | apps/api/billing/compute_cache.py:46 |
 | demo.lifecycle.cleanup | demo.lifecycle.cleanup / service:platform | demo.entry / private demo authority | apps/api/authentication/demo_cleanup.py:14 |
 | demo.lifecycle.schema | demo.lifecycle.schema / service:platform | demo.entry / private demo authority | apps/api/authentication/demo_lifecycle_migrations.py:18 |
+| storage:admin.resources.0038 | storage:admin.resources.0038 / service:platform | admin.resources / Account resource allocation | apps/api/migrations/0038_admin_resources.sql:1 |
 | storage:artifacts | storage:artifacts / service:storage | storage.internal / snapshot/artifact/rendition bytes | apps/api/artifact_store.py:321 |
 | storage:auth.accounts | auth.repository.account / service:platform | auth.storage / Account/tenant/membership/versions | apps/api/accounts/repository.py:6 |
 | storage:auth.billing | storage:auth.billing / service:platform | billing.provider / durable provider authority / immutable quote / included allocation | apps/api/billing/subscription_migrations.py:20 |

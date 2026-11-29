@@ -1,0 +1,8 @@
+test_credit_expiry_requires_credit (tests.unit.test_admin_resources.ResourceContracts.test_credit_expiry_requires_credit) ... ok
+test_self_or_normalized_email_exclusive (tests.unit.test_admin_resources.ResourceContracts.test_self_or_normalized_email_exclusive) ... ok
+test_strict_numeric_limits_and_no_client_authority (tests.unit.test_admin_resources.ResourceContracts.test_strict_numeric_limits_and_no_client_authority) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK

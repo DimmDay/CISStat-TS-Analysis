@@ -1,0 +1,57 @@
+"""Named administration of research ceilings and grants; no science payload."""
+
+from uuid import UUID
+from fastapi import APIRouter, Depends, Request
+from apps.api.authentication.context import resolve_request_context, auth_error
+from apps.api.authentication.csrf import auth_cookie
+from apps.api.routers.authentication import SafeAuthRoute
+from apps.api.routers.demo import _origin
+from apps.api.billing.resource_contract import Lookup, Allocation
+from apps.api.billing.resource_admin import ResourceAdminService
+
+
+def named_resource_admin(request: Request):
+    ctx = resolve_request_context(request)
+    if (
+        ctx.auth_method != "auth_session"
+        or "platform.resources.manage" not in ctx.platform_permissions
+    ):
+        auth_error(
+            403 if ctx.is_authenticated else 401,
+            (
+                "admin_role_required"
+                if ctx.is_authenticated
+                else "authentication_required"
+            ),
+        )
+    return ctx
+
+
+router = APIRouter(
+    route_class=SafeAuthRoute, dependencies=[Depends(named_resource_admin)]
+)
+
+
+def service(request):
+    return getattr(
+        request.app.state, "auth_resource_admin_service", None
+    ) or ResourceAdminService(getattr(request.app.state, "auth_access_store", None))
+
+
+@router.post("/lookup")
+def lookup(request: Request, payload: Lookup):
+    return service(request).lookup(
+        auth_cookie(request), _origin(request, True), payload
+    )
+
+
+@router.get("/accounts/{account_id}")
+def show(request: Request, account_id: UUID):
+    return service(request).show(auth_cookie(request), _origin(request), account_id)
+
+
+@router.post("/accounts/{account_id}/allocations")
+def allocate(request: Request, account_id: UUID, payload: Allocation):
+    return service(request).allocate(
+        auth_cookie(request), _origin(request, True), account_id, payload
+    )

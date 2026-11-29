@@ -115,7 +115,9 @@ class APIKeyService:
             auth_error(401, "invalid_credential")
         if (
             require_api
-            and not account_capabilities(Account(**a), now=self._now(c)).can_use_api
+            and not account_capabilities(
+                Account(**a), now=self._now(c), connection=c
+            ).can_use_api
         ):
             auth_error(403, "api_not_allowed")
         return u, a
@@ -156,9 +158,9 @@ class APIKeyService:
         record = build_audit_record(
             "auth_api_key_changed",
             "allowed",
-            actor_subject=str(u["subject_id"])
-            if via == "auth_session"
-            else "operator:local",
+            actor_subject=(
+                str(u["subject_id"]) if via == "auth_session" else "operator:local"
+            ),
             actor_via=via,
             tenant_id=str(a["tenant_id"]),
             resource_kind="api_key",

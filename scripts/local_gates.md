@@ -891,3 +891,18 @@ htmlWorker на backend fixtures; отсутствующий warnings не ве�
 disposable `CISSTAT_AUTH_TEST_DSN`, zero/skip/absent DSN означают FAIL.
 CI PG16/18 генерирует payload реальным Python upload/freeze/export и вызывает
 compiled Node worker. Нужны npm ci и API/native dependencies.
+
+## ADMIN-RESOURCES
+
+Default `admin-resources` runs contracts, shared UI and actual OpenAPI/AUTH00 route
+parity including the exact 3 API + 2 page delta from af3c3d9. Native suite requires
+all API + scripts/authcert requirements and a disposable PostgreSQL DSN:
+
+```bash
+python scripts/local_gates.py --only admin-resources --skip-install
+python scripts/local_gates.py --only admin-resources-postgres --skip-install
+```
+
+The native gate fails on missing DSN, zero tests or any skipped test. CI runs
+contracts on Linux/Windows with Node22 and PostgreSQL16/18 native matrices.
+`--with-admin-resources-postgres` also includes it in the default run.

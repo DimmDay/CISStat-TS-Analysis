@@ -17,7 +17,12 @@ const SECTIONS: ReadonlyArray<{
   title: string;
   description: string;
 }> = [
-  {href:"/admin/demo-campaigns",title:"Демо-кампании",description:"Общая пара для самообслуживания или организатора, отдельные участники, конечные сроки и ресурсные бюджеты."},
+  {
+    href: "/admin/demo-campaigns",
+    title: "Демо-кампании",
+    description:
+      "Общая пара для самообслуживания или организатора, отдельные участники, конечные сроки и ресурсные бюджеты.",
+  },
   {
     href: "/admin/progress",
     title: "Прогресс запусков",
@@ -34,13 +39,18 @@ const SECTIONS: ReadonlyArray<{
 
 export function AdminHome() {
   return (
-    <section className="mx-auto max-w-3xl space-y-4 p-6" aria-label="Панель администрирования">
+    <section
+      className="mx-auto max-w-3xl space-y-4 p-6"
+      aria-label="Панель администрирования"
+    >
       <header>
-        <h2 className="text-lg font-bold text-neutral-900">Администрирование</h2>
+        <h2 className="text-lg font-bold text-neutral-900">
+          Администрирование
+        </h2>
         <p className="mt-1 text-xs text-neutral-500">
-          Платформенные разделы (AUTH-07). Доступ -- личный вход
-          администратора: named-сессия с подтверждением MFA; роль
-          проверяется сервером на каждом запросе.
+          Платформенные разделы (AUTH-07). Доступ -- личный вход администратора:
+          named-сессия с подтверждением MFA; роль проверяется сервером на каждом
+          запросе.
         </p>
       </header>
       <ul className="grid gap-3 md:grid-cols-2">

@@ -25,6 +25,10 @@
   },
   {
     "method": "GET",
+    "path": "/v1/admin/resources/accounts/{account_id}"
+  },
+  {
+    "method": "GET",
     "path": "/v1/api-keys"
   },
   {
@@ -574,6 +578,14 @@
   {
     "method": "POST",
     "path": "/v1/admin/demo-campaigns/{campaign_id}/rotate-credential"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/admin/resources/accounts/{account_id}/allocations"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/admin/resources/lookup"
   },
   {
     "method": "POST",

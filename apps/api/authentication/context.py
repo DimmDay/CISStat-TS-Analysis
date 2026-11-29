@@ -112,6 +112,17 @@ class RequestContext:
 
 
 _MESSAGES = {
+    "resource_account_not_found": "Аккаунт пользователя не найден",
+    "resource_email_ambiguous": "Email связан с несколькими учётными записями; требуется уточнение",
+    "resource_forum_managed": "Общий демо-доступ управляется в разделе демо-кампаний",
+    "resource_account_inactive": "Аккаунт или бюджет неактивен либо срок доступа истёк",
+    "resource_policy_conflict": "Ресурсы изменились; обновите состояние и повторите",
+    "resource_limit_below_usage": "Лимит не может быть ниже использованного и зарезервированного объёма",
+    "resource_parent_budget_limited": "Общий бюджет ограничивает выдачу; разрешите его расширение явно",
+    "resource_period_changed": "Расчётный месяц изменился; обновите состояние",
+    "resource_internal_credit_unavailable": "Служебный аккаунт использует технические квоты без коммерческого кошелька",
+    "resource_wallet_locked": "Кошелёк заблокирован; начисление не снимает финансовую блокировку",
+    "resource_invalid_allocation": "Некорректный объём ресурсов или срок начисления",
     "personal_demo_unavailable": "Личный демо-доступ сейчас недоступен. Попробуйте позже или войдите в существующий аккаунт.",
     "billing_not_configured": "Оплата ещё не настроена",
     "billing_unavailable": "Оплата недоступна для этого аккаунта",
@@ -356,7 +367,7 @@ def resolve_verified_context(evidence, *, store=None, request_id=""):
             plan = PlanName(account.plan) if account.plan != "internal" else None
             from .demo import restrict_capabilities
             effective_caps, demo_grant_id = restrict_capabilities(
-                tx.connection, account, account_capabilities(account, now=now), now
+                tx.connection, account, account_capabilities(account, now=now, connection=tx.connection), now
             )
             return RequestContext(
                 demo_grant_id=demo_grant_id,
@@ -373,7 +384,10 @@ def resolve_verified_context(evidence, *, store=None, request_id=""):
                 plan_expires_at=account.plan_expires_at,
                 account_capabilities=effective_caps,
                 scopes=evidence.scopes,
-                platform_permissions=frozenset({"platform.admin", "platform.demo.manage"})
+                platform_permissions=frozenset(
+                    {"platform.admin", "platform.demo.manage"}
+                    | ({"platform.resources.manage"} if evidence.auth_method == "auth_session" else set())
+                )
                 if role == Role.ADMIN
                 else frozenset(),
                 auth_method=evidence.auth_method,

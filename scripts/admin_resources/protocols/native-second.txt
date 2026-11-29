@@ -1,0 +1,473 @@
+test_additive_schema_idempotence_and_checksum_fail_closed (tests.integration.test_admin_resources.AdminResourceTests.test_additive_schema_idempotence_and_checksum_fail_closed) ... INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.artifact_store:ArtifactRegistry: Postgres backend selected
+INFO:apps.api.report_snapshot:SnapshotRegistry: Postgres backend selected
+INFO:apps.api.document_jobs:DocumentRegistry: Postgres backend selected
+INFO:apps.api.main:Startup: required-режим хранения -- фабрики проверены
+INFO:uvicorn.error:Storage warmup: primed (mode=required)
+INFO:apps.api.main:Startup: durable-слои прогреты (F-CERT-H1)
+INFO:apps.api.workers.bootstrap:Worker credential bootstrap: present
+INFO:apps.api.delivery_worker:Delivery worker: отключён CISSTAT_DELIVERY_WORKER_ENABLED
+INFO:apps.api.document_render_worker:Document render worker: отключён CISSTAT_DOCUMENT_RENDER_WORKER_ENABLED
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/login "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/enroll "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/verify "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/lookup "HTTP/1.1 503 Service Unavailable"
+ok
+test_audit_failure_rolls_back_caps_budgets_credit_and_command (tests.integration.test_admin_resources.AdminResourceTests.test_audit_failure_rolls_back_caps_budgets_credit_and_command) ... INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.artifact_store:ArtifactRegistry: Postgres backend selected
+INFO:apps.api.report_snapshot:SnapshotRegistry: Postgres backend selected
+INFO:apps.api.document_jobs:DocumentRegistry: Postgres backend selected
+INFO:apps.api.main:Startup: required-режим хранения -- фабрики проверены
+INFO:uvicorn.error:Storage warmup: primed (mode=required)
+INFO:apps.api.main:Startup: durable-слои прогреты (F-CERT-H1)
+INFO:apps.api.workers.bootstrap:Worker credential bootstrap: present
+INFO:apps.api.delivery_worker:Delivery worker: отключён CISSTAT_DELIVERY_WORKER_ENABLED
+INFO:apps.api.document_render_worker:Document render worker: отключён CISSTAT_DOCUMENT_RENDER_WORKER_ENABLED
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/login "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/enroll "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/verify "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/admin/resources/accounts/1f4b6073-bbf8-4b9d-8289-a43165dc2131 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+WARNING:apps.api.authentication.sessions:Auth operation failed operation=allocate category=AuthSchemaNotReady
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/accounts/1f4b6073-bbf8-4b9d-8289-a43165dc2131/allocations "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/admin/resources/accounts/1f4b6073-bbf8-4b9d-8289-a43165dc2131 "HTTP/1.1 200 OK"
+ok
+test_concurrent_duplicate_credit_issues_once (tests.integration.test_admin_resources.AdminResourceTests.test_concurrent_duplicate_credit_issues_once) ... INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.artifact_store:ArtifactRegistry: Postgres backend selected
+INFO:apps.api.report_snapshot:SnapshotRegistry: Postgres backend selected
+INFO:apps.api.document_jobs:DocumentRegistry: Postgres backend selected
+INFO:apps.api.main:Startup: required-режим хранения -- фабрики проверены
+INFO:uvicorn.error:Storage warmup: primed (mode=required)
+INFO:apps.api.main:Startup: durable-слои прогреты (F-CERT-H1)
+INFO:apps.api.workers.bootstrap:Worker credential bootstrap: present
+INFO:apps.api.delivery_worker:Delivery worker: отключён CISSTAT_DELIVERY_WORKER_ENABLED
+INFO:apps.api.document_render_worker:Document render worker: отключён CISSTAT_DOCUMENT_RENDER_WORKER_ENABLED
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/login "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/enroll "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/verify "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/admin/resources/accounts/42081170-939a-4229-b4bc-ad7bddfc04e3 "HTTP/1.1 200 OK"
+ok
+test_exhausted_personal_trial_10_to_20_and_future_api (tests.integration.test_admin_resources.AdminResourceTests.test_exhausted_personal_trial_10_to_20_and_future_api) ... INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.artifact_store:ArtifactRegistry: Postgres backend selected
+INFO:apps.api.report_snapshot:SnapshotRegistry: Postgres backend selected
+INFO:apps.api.document_jobs:DocumentRegistry: Postgres backend selected
+INFO:apps.api.main:Startup: required-режим хранения -- фабрики проверены
+INFO:uvicorn.error:Storage warmup: primed (mode=required)
+INFO:apps.api.main:Startup: durable-слои прогреты (F-CERT-H1)
+INFO:apps.api.workers.bootstrap:Worker credential bootstrap: present
+INFO:apps.api.delivery_worker:Delivery worker: отключён CISSTAT_DELIVERY_WORKER_ENABLED
+INFO:apps.api.document_render_worker:Document render worker: отключён CISSTAT_DOCUMENT_RENDER_WORKER_ENABLED
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/email/start "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/email/consume "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-D0D4AD8AA6A8423B831C3BE7C4084188 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-D0D4AD8AA6A8423B831C3BE7C4084188 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-D0D4AD8AA6A8423B831C3BE7C4084188 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-D0D4AD8AA6A8423B831C3BE7C4084188 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/internal/upload "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-D0D4AD8AA6A8423B831C3BE7C4084188 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-D0D4AD8AA6A8423B831C3BE7C4084188 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-D0D4AD8AA6A8423B831C3BE7C4084188 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-D0D4AD8AA6A8423B831C3BE7C4084188 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-D512C8B66C8F4590B5A5E01989D8B7B3 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-D512C8B66C8F4590B5A5E01989D8B7B3 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-D512C8B66C8F4590B5A5E01989D8B7B3 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-D512C8B66C8F4590B5A5E01989D8B7B3 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/internal/upload "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-D512C8B66C8F4590B5A5E01989D8B7B3 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-D512C8B66C8F4590B5A5E01989D8B7B3 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-D512C8B66C8F4590B5A5E01989D8B7B3 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-D512C8B66C8F4590B5A5E01989D8B7B3 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C4131FF6D45C47CEBE3FD20C369CF6AA action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C4131FF6D45C47CEBE3FD20C369CF6AA action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C4131FF6D45C47CEBE3FD20C369CF6AA action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C4131FF6D45C47CEBE3FD20C369CF6AA action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/internal/upload "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C4131FF6D45C47CEBE3FD20C369CF6AA action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C4131FF6D45C47CEBE3FD20C369CF6AA action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C4131FF6D45C47CEBE3FD20C369CF6AA action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C4131FF6D45C47CEBE3FD20C369CF6AA action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-E81184953A0E4C0EADBF12A3CC372EF9 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-E81184953A0E4C0EADBF12A3CC372EF9 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-E81184953A0E4C0EADBF12A3CC372EF9 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-E81184953A0E4C0EADBF12A3CC372EF9 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/internal/upload "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-E81184953A0E4C0EADBF12A3CC372EF9 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-E81184953A0E4C0EADBF12A3CC372EF9 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-E81184953A0E4C0EADBF12A3CC372EF9 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-E81184953A0E4C0EADBF12A3CC372EF9 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-16C2598C2F71459FACE3BC9773AC8650 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-16C2598C2F71459FACE3BC9773AC8650 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-16C2598C2F71459FACE3BC9773AC8650 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-16C2598C2F71459FACE3BC9773AC8650 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/internal/upload "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-16C2598C2F71459FACE3BC9773AC8650 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-16C2598C2F71459FACE3BC9773AC8650 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-16C2598C2F71459FACE3BC9773AC8650 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-16C2598C2F71459FACE3BC9773AC8650 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F15A505E2A434B9FA155724317B9A7F3 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F15A505E2A434B9FA155724317B9A7F3 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F15A505E2A434B9FA155724317B9A7F3 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F15A505E2A434B9FA155724317B9A7F3 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/internal/upload "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F15A505E2A434B9FA155724317B9A7F3 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F15A505E2A434B9FA155724317B9A7F3 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F15A505E2A434B9FA155724317B9A7F3 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F15A505E2A434B9FA155724317B9A7F3 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-6BFA60A3F5BA40D5A136A7B3AADFF485 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-6BFA60A3F5BA40D5A136A7B3AADFF485 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-6BFA60A3F5BA40D5A136A7B3AADFF485 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-6BFA60A3F5BA40D5A136A7B3AADFF485 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/internal/upload "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-6BFA60A3F5BA40D5A136A7B3AADFF485 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-6BFA60A3F5BA40D5A136A7B3AADFF485 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-6BFA60A3F5BA40D5A136A7B3AADFF485 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-6BFA60A3F5BA40D5A136A7B3AADFF485 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-E8D6B1DA9E714B068CAE386121DECD96 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-E8D6B1DA9E714B068CAE386121DECD96 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-E8D6B1DA9E714B068CAE386121DECD96 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-E8D6B1DA9E714B068CAE386121DECD96 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/internal/upload "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-E8D6B1DA9E714B068CAE386121DECD96 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-E8D6B1DA9E714B068CAE386121DECD96 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-E8D6B1DA9E714B068CAE386121DECD96 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-E8D6B1DA9E714B068CAE386121DECD96 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-7141F75BCB6143EEA3109F2D348470C0 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-7141F75BCB6143EEA3109F2D348470C0 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-7141F75BCB6143EEA3109F2D348470C0 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-7141F75BCB6143EEA3109F2D348470C0 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/internal/upload "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-7141F75BCB6143EEA3109F2D348470C0 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-7141F75BCB6143EEA3109F2D348470C0 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-7141F75BCB6143EEA3109F2D348470C0 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-7141F75BCB6143EEA3109F2D348470C0 action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-30858B34641844E1B9C049ECD044E8FA action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-30858B34641844E1B9C049ECD044E8FA action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-30858B34641844E1B9C049ECD044E8FA action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-30858B34641844E1B9C049ECD044E8FA action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/internal/upload "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-30858B34641844E1B9C049ECD044E8FA action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-30858B34641844E1B9C049ECD044E8FA action=read subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/internal/upload "HTTP/1.1 402 Payment Required"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/login "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/enroll "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/verify "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/admin/resources/accounts/3180e1f0-24a7-483b-ad89-72a85bbc9d80 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/accounts/3180e1f0-24a7-483b-ad89-72a85bbc9d80/allocations "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/admin/resources/accounts/3180e1f0-24a7-483b-ad89-72a85bbc9d80 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/login "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-11CC2C5D6D1C44409EF5020843790A27 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-11CC2C5D6D1C44409EF5020843790A27 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-11CC2C5D6D1C44409EF5020843790A27 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-11CC2C5D6D1C44409EF5020843790A27 action=write subject=ea0d3845-7f7e-415b-bb18-fc8cdb06e583 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/internal/upload "HTTP/1.1 200 OK"
+ok
+test_multiple_accounts_and_csrf (tests.integration.test_admin_resources.AdminResourceTests.test_multiple_accounts_and_csrf) ... INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.artifact_store:ArtifactRegistry: Postgres backend selected
+INFO:apps.api.report_snapshot:SnapshotRegistry: Postgres backend selected
+INFO:apps.api.document_jobs:DocumentRegistry: Postgres backend selected
+INFO:apps.api.main:Startup: required-режим хранения -- фабрики проверены
+INFO:uvicorn.error:Storage warmup: primed (mode=required)
+INFO:apps.api.main:Startup: durable-слои прогреты (F-CERT-H1)
+INFO:apps.api.workers.bootstrap:Worker credential bootstrap: present
+INFO:apps.api.delivery_worker:Delivery worker: отключён CISSTAT_DELIVERY_WORKER_ENABLED
+INFO:apps.api.document_render_worker:Document render worker: отключён CISSTAT_DOCUMENT_RENDER_WORKER_ENABLED
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/login "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/enroll "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/verify "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/lookup "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/lookup "HTTP/1.1 403 Forbidden"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/lookup "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/lookup "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/lookup "HTTP/1.1 200 OK"
+ok
+test_parent_expansion_explicit_and_below_usage_rejected (tests.integration.test_admin_resources.AdminResourceTests.test_parent_expansion_explicit_and_below_usage_rejected) ... INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.artifact_store:ArtifactRegistry: Postgres backend selected
+INFO:apps.api.report_snapshot:SnapshotRegistry: Postgres backend selected
+INFO:apps.api.document_jobs:DocumentRegistry: Postgres backend selected
+INFO:apps.api.main:Startup: required-режим хранения -- фабрики проверены
+INFO:uvicorn.error:Storage warmup: primed (mode=required)
+INFO:apps.api.main:Startup: durable-слои прогреты (F-CERT-H1)
+INFO:apps.api.workers.bootstrap:Worker credential bootstrap: present
+INFO:apps.api.delivery_worker:Delivery worker: отключён CISSTAT_DELIVERY_WORKER_ENABLED
+INFO:apps.api.document_render_worker:Document render worker: отключён CISSTAT_DOCUMENT_RENDER_WORKER_ENABLED
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/email/start "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/email/consume "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/login "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/enroll "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/verify "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/admin/resources/accounts/67e674f2-c903-4d80-9e41-03f9227c1f8f "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/accounts/67e674f2-c903-4d80-9e41-03f9227c1f8f/allocations "HTTP/1.1 409 Conflict"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/accounts/67e674f2-c903-4d80-9e41-03f9227c1f8f/allocations "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/admin/resources/accounts/67e674f2-c903-4d80-9e41-03f9227c1f8f "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/admin/resources/accounts/67e674f2-c903-4d80-9e41-03f9227c1f8f "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/login "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-03A82EE171FF4D2398BB0152509AFDB7 action=write subject=816d8d83-a6d2-4c52-afdd-e84b2729cb99 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-03A82EE171FF4D2398BB0152509AFDB7 action=write subject=816d8d83-a6d2-4c52-afdd-e84b2729cb99 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-03A82EE171FF4D2398BB0152509AFDB7 action=write subject=816d8d83-a6d2-4c52-afdd-e84b2729cb99 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-03A82EE171FF4D2398BB0152509AFDB7 action=write subject=816d8d83-a6d2-4c52-afdd-e84b2729cb99 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/internal/upload "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/accounts/67e674f2-c903-4d80-9e41-03f9227c1f8f/allocations "HTTP/1.1 401 Unauthorized"
+FAIL
+test_self_numeric_analysis_cap_enforced_without_trial_and_no_failed_charge (tests.integration.test_admin_resources.AdminResourceTests.test_self_numeric_analysis_cap_enforced_without_trial_and_no_failed_charge) ... INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.artifact_store:ArtifactRegistry: Postgres backend selected
+INFO:apps.api.report_snapshot:SnapshotRegistry: Postgres backend selected
+INFO:apps.api.document_jobs:DocumentRegistry: Postgres backend selected
+INFO:apps.api.main:Startup: required-режим хранения -- фабрики проверены
+INFO:uvicorn.error:Storage warmup: primed (mode=required)
+INFO:apps.api.main:Startup: durable-слои прогреты (F-CERT-H1)
+INFO:apps.api.workers.bootstrap:Worker credential bootstrap: present
+INFO:apps.api.delivery_worker:Delivery worker: отключён CISSTAT_DELIVERY_WORKER_ENABLED
+INFO:apps.api.document_render_worker:Document render worker: отключён CISSTAT_DOCUMENT_RENDER_WORKER_ENABLED
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/login "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/enroll "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/verify "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/lookup "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/admin/resources/accounts/ba39a2dd-3a8f-4c89-8c66-3bc36989d1e6 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/accounts/ba39a2dd-3a8f-4c89-8c66-3bc36989d1e6/allocations "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/internal/upload "HTTP/1.1 402 Payment Required"
+FAIL
+test_stale_mfa_expired_account_and_locked_wallet (tests.integration.test_admin_resources.AdminResourceTests.test_stale_mfa_expired_account_and_locked_wallet) ... INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.artifact_store:ArtifactRegistry: Postgres backend selected
+INFO:apps.api.report_snapshot:SnapshotRegistry: Postgres backend selected
+INFO:apps.api.document_jobs:DocumentRegistry: Postgres backend selected
+INFO:apps.api.main:Startup: required-режим хранения -- фабрики проверены
+INFO:uvicorn.error:Storage warmup: primed (mode=required)
+INFO:apps.api.main:Startup: durable-слои прогреты (F-CERT-H1)
+INFO:apps.api.workers.bootstrap:Worker credential bootstrap: present
+INFO:apps.api.delivery_worker:Delivery worker: отключён CISSTAT_DELIVERY_WORKER_ENABLED
+INFO:apps.api.document_render_worker:Document render worker: отключён CISSTAT_DOCUMENT_RENDER_WORKER_ENABLED
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/login "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/enroll "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/verify "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/admin/resources/accounts/4c5b75cb-6c8a-4c39-b332-636b17ee9640 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/accounts/4c5b75cb-6c8a-4c39-b332-636b17ee9640/allocations "HTTP/1.1 403 Forbidden"
+ERROR
+test_uncertain_png_hold_preserved_and_new_slot_usable (tests.integration.test_admin_resources.AdminResourceTests.test_uncertain_png_hold_preserved_and_new_slot_usable) ... INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.artifact_store:ArtifactRegistry: Postgres backend selected
+INFO:apps.api.report_snapshot:SnapshotRegistry: Postgres backend selected
+INFO:apps.api.document_jobs:DocumentRegistry: Postgres backend selected
+INFO:apps.api.main:Startup: required-режим хранения -- фабрики проверены
+INFO:uvicorn.error:Storage warmup: primed (mode=required)
+INFO:apps.api.main:Startup: durable-слои прогреты (F-CERT-H1)
+INFO:apps.api.workers.bootstrap:Worker credential bootstrap: present
+INFO:apps.api.delivery_worker:Delivery worker: отключён CISSTAT_DELIVERY_WORKER_ENABLED
+INFO:apps.api.document_render_worker:Document render worker: отключён CISSTAT_DOCUMENT_RENDER_WORKER_ENABLED
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/login "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/enroll "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/verify "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/lookup "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A8CAA59B action=write subject=c99920f9-6872-48b0-8703-74f022cb94ab via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A8CAA59B action=write subject=c99920f9-6872-48b0-8703-74f022cb94ab via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A8CAA59B action=write subject=c99920f9-6872-48b0-8703-74f022cb94ab via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A8CAA59B action=write subject=c99920f9-6872-48b0-8703-74f022cb94ab via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/internal/upload "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A8CAA59B action=read subject=c99920f9-6872-48b0-8703-74f022cb94ab via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A8CAA59B action=read subject=c99920f9-6872-48b0-8703-74f022cb94ab via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A8CAA59B action=read subject=c99920f9-6872-48b0-8703-74f022cb94ab via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A8CAA59B action=read subject=c99920f9-6872-48b0-8703-74f022cb94ab via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A8CAA59B action=write subject=c99920f9-6872-48b0-8703-74f022cb94ab via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/session/date-column "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A8CAA59B action=read subject=c99920f9-6872-48b0-8703-74f022cb94ab via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A8CAA59B action=read subject=c99920f9-6872-48b0-8703-74f022cb94ab via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A8CAA59B action=read subject=c99920f9-6872-48b0-8703-74f022cb94ab via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A8CAA59B action=read subject=c99920f9-6872-48b0-8703-74f022cb94ab via=auth_session reason=account_member
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/progress/trace "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A8CAA59B action=write subject=c99920f9-6872-48b0-8703-74f022cb94ab via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A8CAA59B action=write subject=c99920f9-6872-48b0-8703-74f022cb94ab via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A8CAA59B action=write subject=c99920f9-6872-48b0-8703-74f022cb94ab via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A8CAA59B action=write subject=c99920f9-6872-48b0-8703-74f022cb94ab via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/documentation/runs/RUN-A8CAA59B/visuals "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A8CAA59B action=write subject=c99920f9-6872-48b0-8703-74f022cb94ab via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A8CAA59B action=write subject=c99920f9-6872-48b0-8703-74f022cb94ab via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A8CAA59B action=write subject=c99920f9-6872-48b0-8703-74f022cb94ab via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A8CAA59B action=write subject=c99920f9-6872-48b0-8703-74f022cb94ab via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/documentation/runs/RUN-A8CAA59B/visuals "HTTP/1.1 429 Too Many Requests"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/admin/resources/accounts/7d604e3f-e65e-4e68-a0c8-ba38cb0f5a1f "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/accounts/7d604e3f-e65e-4e68-a0c8-ba38cb0f5a1f/allocations "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A8CAA59B action=write subject=c99920f9-6872-48b0-8703-74f022cb94ab via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A8CAA59B action=write subject=c99920f9-6872-48b0-8703-74f022cb94ab via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A8CAA59B action=write subject=c99920f9-6872-48b0-8703-74f022cb94ab via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/documentation/runs/RUN-A8CAA59B/visuals "HTTP/1.1 202 Accepted"
+ok
+test_unverified_ambiguous_email_and_owner_denied (tests.integration.test_admin_resources.AdminResourceTests.test_unverified_ambiguous_email_and_owner_denied) ... INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.artifact_store:ArtifactRegistry: Postgres backend selected
+INFO:apps.api.report_snapshot:SnapshotRegistry: Postgres backend selected
+INFO:apps.api.document_jobs:DocumentRegistry: Postgres backend selected
+INFO:apps.api.main:Startup: required-режим хранения -- фабрики проверены
+INFO:uvicorn.error:Storage warmup: primed (mode=required)
+INFO:apps.api.main:Startup: durable-слои прогреты (F-CERT-H1)
+INFO:apps.api.workers.bootstrap:Worker credential bootstrap: present
+INFO:apps.api.delivery_worker:Delivery worker: отключён CISSTAT_DELIVERY_WORKER_ENABLED
+INFO:apps.api.document_render_worker:Document render worker: отключён CISSTAT_DOCUMENT_RENDER_WORKER_ENABLED
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/login "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/enroll "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/verify "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/lookup "HTTP/1.1 404 Not Found"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/lookup "HTTP/1.1 409 Conflict"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/login "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/lookup "HTTP/1.1 403 Forbidden"
+ok
+test_verified_email_credit_replay_conflict_cas_and_immutable_receipt (tests.integration.test_admin_resources.AdminResourceTests.test_verified_email_credit_replay_conflict_cas_and_immutable_receipt) ... INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.artifact_store:ArtifactRegistry: Postgres backend selected
+INFO:apps.api.report_snapshot:SnapshotRegistry: Postgres backend selected
+INFO:apps.api.document_jobs:DocumentRegistry: Postgres backend selected
+INFO:apps.api.main:Startup: required-режим хранения -- фабрики проверены
+INFO:uvicorn.error:Storage warmup: primed (mode=required)
+INFO:apps.api.main:Startup: durable-слои прогреты (F-CERT-H1)
+INFO:apps.api.workers.bootstrap:Worker credential bootstrap: present
+INFO:apps.api.delivery_worker:Delivery worker: отключён CISSTAT_DELIVERY_WORKER_ENABLED
+INFO:apps.api.document_render_worker:Document render worker: отключён CISSTAT_DOCUMENT_RENDER_WORKER_ENABLED
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/login "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/enroll "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/verify "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/lookup "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/admin/resources/accounts/2655bd03-1fb2-4715-a7b9-aba5bc762eac "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/accounts/2655bd03-1fb2-4715-a7b9-aba5bc762eac/allocations "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/accounts/2655bd03-1fb2-4715-a7b9-aba5bc762eac/allocations "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/accounts/2655bd03-1fb2-4715-a7b9-aba5bc762eac/allocations "HTTP/1.1 409 Conflict"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/accounts/2655bd03-1fb2-4715-a7b9-aba5bc762eac/allocations "HTTP/1.1 409 Conflict"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/admin/resources/accounts/2655bd03-1fb2-4715-a7b9-aba5bc762eac "HTTP/1.1 200 OK"
+ok
+
+======================================================================
+ERROR: test_stale_mfa_expired_account_and_locked_wallet (tests.integration.test_admin_resources.AdminResourceTests.test_stale_mfa_expired_account_and_locked_wallet)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/495ea0f1cb98/CISStat-RESOURCES-af3c3d9/tests/integration/test_admin_resources.py", line 159, in test_stale_mfa_expired_account_and_locked_wallet
+    with self.dep.store.transaction() as tx:tx.connection.execute("UPDATE auth_wallets SET status='locked',locked_reason='test' WHERE account_id=%s",(account.account_id,))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/workspace/scratch/495ea0f1cb98/CISStat-RESOURCES-af3c3d9/apps/api/authentication/storage.py", line 92, in transaction
+    with self._connection(readonly) as conn:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/workspace/scratch/495ea0f1cb98/CISStat-RESOURCES-af3c3d9/apps/api/authentication/storage.py", line 77, in _connection
+    raise RepositoryConflict() from None
+apps.api.authentication.errors.RepositoryConflict: auth_storage_constraint_violation
+
+======================================================================
+FAIL: test_parent_expansion_explicit_and_below_usage_rejected (tests.integration.test_admin_resources.AdminResourceTests.test_parent_expansion_explicit_and_below_usage_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/495ea0f1cb98/CISStat-RESOURCES-af3c3d9/tests/integration/test_admin_resources.py", line 137, in test_parent_expansion_explicit_and_below_usage_rejected
+    self.assertEqual(self.allocate(c,v,limits={**v['limits'],'max_analyses_total':0}).status_code,409)
+AssertionError: 401 != 409
+
+======================================================================
+FAIL: test_self_numeric_analysis_cap_enforced_without_trial_and_no_failed_charge (tests.integration.test_admin_resources.AdminResourceTests.test_self_numeric_analysis_cap_enforced_without_trial_and_no_failed_charge)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/495ea0f1cb98/CISStat-RESOURCES-af3c3d9/tests/integration/test_admin_resources.py", line 51, in test_self_numeric_analysis_cap_enforced_without_trial_and_no_failed_charge
+    self.assertEqual(self.raw_upload(c,4).status_code,403)
+AssertionError: 402 != 403
+
+----------------------------------------------------------------------
+Ran 11 tests in 17.780s
+
+FAILED (failures=2, errors=1)
+Disposable leftover databases: []

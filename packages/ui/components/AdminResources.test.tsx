@@ -1,0 +1,199 @@
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import "@testing-library/jest-dom";
+import { AdminResources } from "./AdminResources";
+const transport = jest.fn();
+jest.mock("../lib/browserTransport", () => ({
+  apiFetch: (...args: unknown[]) => transport(...args),
+  csrfProof: async () => "proof",
+}));
+const account = {
+  account_id: "account-1",
+  account_type: "mono",
+  plan: "starter",
+  status: "active",
+  entitlement_version: 3,
+  plan_expires_at: null,
+};
+const base = {
+  account,
+  managed: true,
+  can_allocate: true,
+  api_period: "2026-11",
+  limits: {
+    max_dataset_rows: null,
+    max_api_calls_per_month: null,
+    max_analyses_total: null,
+  },
+  effective_limits: {
+    max_dataset_rows: 50000,
+    max_api_calls_per_month: 1000,
+    max_analyses_total: null,
+  },
+  concurrency: 2,
+  scopes: [
+    { scope_id: "account-1", kind: "account", status: "active", ends_at: null },
+    { scope_id: "grant-1", kind: "grant", status: "active", ends_at: null },
+  ],
+  budgets: [
+    {
+      scope_id: "grant-1",
+      scope_kind: "grant",
+      own: true,
+      metric: "analysis",
+      period: "lifetime",
+      limit_units: "10",
+      spent: "10",
+      reserved: "0",
+      available: "0",
+    },
+  ],
+  wallet: {
+    enabled: true,
+    status: "active",
+    available_micro_cu: "100000000",
+    reserved_micro_cu: "0",
+  },
+  jobs: [
+    {
+      worker_id: "worker-1",
+      external_id: "document-1",
+      kind: "render",
+      state: "uncertain",
+      error_code: "worker_uncertain",
+    },
+  ],
+};
+const reply = (status: number, body: unknown) => ({
+  ok: status >= 200 && status < 300,
+  status,
+  json: async () => body,
+});
+function server() {
+  transport.mockImplementation(async (url: string, init?: RequestInit) => {
+    if (url.endsWith("/lookup"))
+      return reply(200, {
+        label: JSON.parse(String(init?.body)).email ?? "Мой текущий аккаунт",
+        accounts: [account],
+      });
+    if (url.endsWith("/allocations"))
+      return reply(200, { entitlement_version: 4 });
+    return reply(200, base);
+  });
+}
+beforeEach(() => transport.mockReset());
+test("self and email expose used grant/held job and post real quota command", async () => {
+  server();
+  render(<AdminResources />);
+  await screen.findByText("Лимиты и начисления");
+  expect(screen.getByLabelText("Всего исследований")).toHaveValue(10);
+  expect(
+    screen.getByText(/Остановка исполнителя ещё не подтверждена/),
+  ).toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText("Email пользователя"), {
+    target: { value: "person@example.test" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Найти пользователя" }));
+  await screen.findByText("person@example.test");
+  await screen.findByText("Лимиты и начисления");
+  fireEvent.change(screen.getByLabelText("Всего исследований"), {
+    target: { value: "25" },
+  });
+  fireEvent.change(screen.getByLabelText("Основание изменения"), {
+    target: { value: "Индивидуальная выдача" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Применить ресурсы" }));
+  await screen.findByText(/Изменения сохранены/);
+  const [url, init] = transport.mock.calls.find(([url]) =>
+    url.endsWith("/allocations"),
+  );
+  expect(url).toBe("/api/v1/admin/resources/accounts/account-1/allocations");
+  const body = JSON.parse(init.body);
+  expect(body).toMatchObject({
+    expected_version: 3,
+    concurrency: 2,
+    credit_micro_cu: 0,
+    limits: { max_analyses_total: 25 },
+    reason: "Индивидуальная выдача",
+  });
+  expect(body).not.toHaveProperty("actor_id");
+  expect(body).not.toHaveProperty("reserved");
+});
+test("lost response reuses exact credit idempotency key and decimal micro-CU", async () => {
+  server();
+  const normal = transport.getMockImplementation()!;
+  let n = 0;
+  transport.mockImplementation(async (u: string, i?: RequestInit) => {
+    if (u.endsWith("/allocations") && n++ === 0) throw new Error("lost");
+    return normal(u, i);
+  });
+  render(<AdminResources />);
+  await screen.findByText("Лимиты и начисления");
+  fireEvent.change(screen.getByLabelText("Добавить CU"), {
+    target: { value: "1,000001" },
+  });
+  fireEvent.change(screen.getByLabelText("Основание изменения"), {
+    target: { value: "Новая выдача" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Применить ресурсы" }));
+  await screen.findByRole("alert");
+  fireEvent.click(screen.getByRole("button", { name: "Применить ресурсы" }));
+  await screen.findByText(/Изменения сохранены/);
+  const bodies = transport.mock.calls
+    .filter(([u]) => u.endsWith("/allocations"))
+    .map(([, i]) => JSON.parse(i.body));
+  expect(bodies).toHaveLength(2);
+  expect(bodies[0]).toEqual(bodies[1]);
+  expect(bodies[0].credit_micro_cu).toBe(1000001);
+});
+test("email with multiple accounts requires explicit selection", async () => {
+  server();
+  const normal = transport.getMockImplementation()!;
+  transport.mockImplementation(async (u: string, i?: RequestInit) =>
+    u.endsWith("/lookup") && JSON.parse(String(i?.body)).email
+      ? reply(200, {
+          label: "multi@example.test",
+          accounts: [
+            account,
+            { ...account, account_id: "account-2", account_type: "multi" },
+          ],
+        })
+      : normal(u, i),
+  );
+  render(<AdminResources />);
+  await screen.findByText("Лимиты и начисления");
+  fireEvent.change(screen.getByLabelText("Email пользователя"), {
+    target: { value: "multi@example.test" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Найти пользователя" }));
+  await screen.findByLabelText("Аккаунт");
+  expect(
+    screen.queryByRole("button", { name: "Применить ресурсы" }),
+  ).not.toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText("Аккаунт"), {
+    target: { value: "account-2" },
+  });
+  await screen.findByText("Лимиты и начисления");
+  expect(
+    transport.mock.calls.some(([u]) => u.endsWith("/accounts/account-2")),
+  ).toBe(true);
+});
+test("fresh MFA refusal provides a safe login return link", async () => {
+  transport.mockResolvedValue(
+    reply(403, {
+      detail: { code: "mfa_required", message: "Подтвердите вход" },
+    }),
+  );
+  render(<AdminResources />);
+  await screen.findByRole("alert");
+  expect(
+    screen.getByRole("link", { name: "Подтвердить вход заново" }),
+  ).toHaveAttribute("href", "/login?return_to=%2Fadmin%2Fresources");
+});
+
+import { microCu } from "../lib/adminResources";
+test("CU parsing is exact, finite and bounded", () => {
+  expect(microCu("0.000001")).toBe(1);
+  expect(microCu("1000000")).toBe(1000000000000);
+  for (const value of ["-1", "1e6", "1.0000001", "1000000.000001", "NaN"])
+    expect(() => microCu(value)).toThrow();
+});
