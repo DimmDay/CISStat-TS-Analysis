@@ -86,11 +86,11 @@ class GuardedChromium(unittest.TestCase):
             png_renderer=PngRendererClient(base_url=url or self.url, enabled=True),
         )
 
-    def prepare(self, c, height=300):
+    def prepare(self, c, height=354):
         _, trace = self.fixture.prepare(c)
         r = c.get("/v1/session/dataset/timeseries?column=value&date_column=date")
         self.assertEqual(r.status_code, 200)
-        svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="600" height="{height}"><path d="M20 240 L300 30 L580 180" stroke="#2563eb" fill="none" stroke-width="4"/><text x="20" y="285" font-size="36">Синтетический ряд</text></svg>'
+        svg = f'<svg xmlns="http://www.w3.org/2000/svg" class="recharts-surface" width="926" height="{height}" viewBox="0 0 926 {height}" style="width:100%;height:100%"><path d="M20 240 L450 30 L900 180" stroke="var(--chart-blue)" fill="none" stroke-width="4"/><text x="20" y="285" font-size="36" fill="var(--chart-axis-text)">Синтетический ряд</text></svg>'
         r = self.fixture.export(c, trace, "upload.chart.series", svg)
         self.assertEqual(r.status_code, 202, r.text)
         return trace, r.json()["job"]["job_id"]

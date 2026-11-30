@@ -29,6 +29,8 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { deflateSync } from "node:zlib";
 import { pngCrc32 } from "./pngCrc32";
+import { frozenSvgViewport } from "./frozenSvgViewport";
+import { CHART_VARS_LIGHT } from "../../../packages/ui/lib/chartVars";
 
 import type { PrintProfileId, UnitDeclaration, VisualPrintSnapshotV1 } from "../../../packages/ui/print/printSchema";
 import { PRINT_PROFILE_CATALOG, resolvePrintProfile } from "../../../packages/ui/print/printSchema";
@@ -725,6 +727,7 @@ function renderSectionElement(
       ),
     );
   }
+  const viewport = frozenSvgViewport(sanitized.xml);
   return React.createElement(PrintChartSection, {
     key: section.section_id,
     spec: {
@@ -740,7 +743,10 @@ function renderSectionElement(
     // Frozen SVG already declares its viewport. Do not invent 900px of blank space.
     heightPx: section.height_px ?? null,
     children: React.createElement("div", {
-      style: { width: "100%", maxWidth: "100%" },
+      style: {
+        ...Object.fromEntries(Object.entries(CHART_VARS_LIGHT).map(([name, value]) => ["--" + name, value])),
+        ...(viewport ? { width: viewport.width, height: viewport.height } : { width: "100%", maxWidth: "100%" }),
+      },
       // dangerouslySetInnerHTML осознанно: вход — санитизированный frozen
       // SVG producer'а (AC19: sanitizeFrozenSvg + JS-off + CSP + request-block).
       dangerouslySetInnerHTML: { __html: sanitized.xml },

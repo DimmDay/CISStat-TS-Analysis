@@ -43,3 +43,31 @@ test("remote completion binds raw UTF8 request bytes and exact request identity"
     renderCompletion("one", raw, "render_content_overflow").payload_sha256,
   );
 });
+
+test("responsive Recharts viewport stays at frozen926x354 and its XML is unchanged", () => {
+  const input = JSON.parse(JSON.stringify(payload));
+  const xml = '<svg xmlns="http://www.w3.org/2000/svg" class="recharts-surface" width="926" height="354" viewBox="0 0 926 354" style="width:100%;height:100%"><path d="M20 320 L900 20" stroke="var(--chart-blue)" fill="none"/></svg>';
+  input.sections[0].svg_xml = xml;
+  const before = JSON.stringify(input);
+  const html = buildPrintHtml(input, 1, 1);
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const svg = doc.querySelector('svg')!;
+  const viewport = svg.parentElement as HTMLElement;
+  expect(viewport.style.width).toBe('926px');
+  expect(viewport.style.height).toBe('354px');
+  expect(viewport.style.getPropertyValue('--chart-blue')).toBe('#2563EB');
+  expect(svg.getAttribute('style')).toBe('width:100%;height:100%');
+  expect(svg.getAttribute('viewBox')).toBe('0 0 926 354');
+  expect(svg.querySelector('path')!.getAttribute('d')).toBe('M20 320 L900 20');
+  expect(html).toContain(xml);
+  expect(JSON.stringify(input)).toBe(before);
+});
+
+
+test("viewport reads only numeric root dimensions and never guesses from descendants", () => {
+  const { frozenSvgViewport } = require("../../apps/print-renderer/src/frozenSvgViewport");
+  expect(frozenSvgViewport('<svg width="926" height="354"/>')).toEqual({width:926,height:354});
+  expect(frozenSvgViewport("<svg height='354px' width='926.5px'/>" )).toEqual({width:926.5,height:354});
+  expect(frozenSvgViewport('<svg data-note="quoted > text" width="926" height="354"/>')).toEqual({width:926,height:354});
+  for (const xml of ['<svg viewBox="0 0 926 354"/>','<svg><rect width="926" height="354"/></svg>', '<svg width="100%" height="354"/>','<svg width="926" height="0"/>','<svg width="-926" height="354"/>','<svg width="Infinity" height="354"/>','<svg width="1e999" height="354"/>', '<svg width="926mm" height="354"/>']) expect(frozenSvgViewport(xml)).toBeNull();
+});

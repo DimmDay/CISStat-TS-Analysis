@@ -918,3 +918,11 @@ the actual isolated Python child through the production renderer HTTP handler
 and PostgreSQL publication/recovery. Missing prerequisites/zero/skips fail.
 Host browser launch is a test adapter; final Docker/UDS/security certification
 is separate. CI has Linux/Windows contracts and PostgreSQL16/18 native jobs.
+
+PGV frozen viewport (base8675abc): existing pgv-png-overflow gate includes
+root926×354 percentage-style SVG preservation/palette tests. Existing optional
+pgv-png-overflow-native also executes scripts/pgv_png_viewport/chromium.cjs
+(real926×354/too-wide/too-tall, dimensions/300ppi/paths/fonts/colors) before the
+strict four native PG cases, which now use responsive Recharts-format SVG and
+CSS-var pixels. No new default gate or catalog relaxation. New oracle is .cjs,
+covered by the portable AUTH00 text normalization already fixed in8675abc.

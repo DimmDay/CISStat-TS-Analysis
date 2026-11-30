@@ -90,6 +90,7 @@ GATES: list[tuple[str, str, str, list[list[str]]]] = [
     ("pgv-png-overflow-native", "pgv_png_overflow.yml native", "Real Chromium frame and native PG guarded child/rejection/recovery; explicit browser and DSN", [
         ["npm","run","build","--workspace=@cisstat/print-renderer"],
         ["node","scripts/pgv_png_overflow/chromium.cjs"],
+        ["node","scripts/pgv_png_viewport/chromium.cjs"],
         [sys.executable,"scripts/pgv_png_overflow/verify_postgres.py"],
     ]),
     ("admin-resources", "admin_resources.yml contracts", "Named administrator self/email quotas, exact CU, idempotency and reviewed routes", [

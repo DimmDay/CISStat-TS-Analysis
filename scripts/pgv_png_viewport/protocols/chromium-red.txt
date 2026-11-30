@@ -1,0 +1,5 @@
+{"stage":"measured","name":"observed_responsive_926x354","expected_fit":true,"page_width":2400,"page_height":1500,"content_width":2400,"content_height":1860,"svg_width":2114.5625,"svg_height":808.359375,"viewBox":"0 0 926 354","path":"M20 324 L906 20","stroke":"none","min_frame_font":35.4167,"header":true,"footer":true}
+observed_responsive_926x354 overflow
+
+false !== true
+

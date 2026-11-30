@@ -166,3 +166,59 @@ INDEX с точными двумя CRLF-хешами лога тимлида PAS
 изменённых AUTH00 test modules.
 Поставляется дополнительный patch поверх исходного PNG ZIP; старые evidence
 сохранены, новые raw source-bound evidence упакованы отдельно.
+
+---
+
+## Task ID: PGV frozen Recharts viewport, база8675abc (30.11.2026)
+
+VM release bundle /opt/cisstat/releases/pgv-png-overflow-8675abc-20261130T093111Z,
+release490805cdd38d: candidate/recreate/live UDS PASS, 0038 ready unchanged,
+external API/web200, worker credentials present/ready. Старый Nov30hold уже
+terminal. UI реальный V01 job djob-ad4e0d48974d423a9a6287adc28129b3 failed,
+worker failed; явный413 page2400×1500/content2400×1860. Final certification нет.
+
+Без данных/секретов VM metadata: SVG926×354, width:100%;height:100%, Recharts,
+section height null, title36/subtitle95, warnings0. Native Chromium на исходной
+8675 с синтетическим рядом и ТОЧНЫМ форматом root SVG получил ровно1860;
+реальный SVG box2114.5625×808.359375 вместо926×354. Предыдущие tiny plain SVG
+регрессии не покрывали процентный Recharts CSS — упущение предыдущей поставки.
+Дополнительно доказано: stroke var(--chart-blue) без экранной темы был none.
+
+Исправление: embedding viewport из уже зафиксированных finite positive numeric
+root width/height; исходный XML/viewBox/paths/text не переписываются, artifact
+не меняется, масштаба под страницу/обрезки/уменьшения шрифтов нет. В embedding
+подключена существующая light chart-variable map, scientific var strokes теперь
+видимы. Нет root numeric pair — размер не фабрикуется, прежний fallback/guard.
+Строгий overflow остаётся: responsive4000×354 и926×3000 честно не помещаются.
+TDD Jest/Chromium RED, затем GREEN: исходный926×354 печатается как926×354 на
+полной1500page, stroke RGB37/99/235, исходныеpaths/viewBox/шрифтыheader/footer
+сохранены. Native PG/AUTH13 тесты теперь передают responsive CSS-var SVG;
+проверяется blue ink в реально скачанном PNG и очередной export/settle/rollback.
+
+Existing default pgv-png-overflow и native gate расширены; CI уже вызывает их.
+Новых HTTP/page/DTO/schema/worker/quota изменений нет; AUTH00 fingerprint/review
+обновлён для нового чистого SVG helper и .cjs oracle. Полные gates/routes/builds,
+source fence, exact PGV catalogs и task-only ZIP фиксируются в viewport delivery.
+VM инструкции docs/pgv_png_viewport_vm.md: новый coherent3image bundle, исходные
+frozen результаты можно повторно экспортировать. No commit/push/VM secrets.
+
+Уточнение проверки окружения: исходный full local39 прогон обнаружил ссылку
+node_modules на соседний checkout и остановил PGV1314 workspace_dependencies.
+Сообщение об успехе PGV до просмотра этого отчёта было преждевременным. Guard
+сохранён; для чистого delivery8675abc+overlay выполнен отдельный npm ci и заново
+полный PGV CI procedure. Исходный FAIL не переписывается, финальные результаты
+и raw source-bound evidence приводятся в viewport delivery.json/protocols.
+
+Финал viewport fix:38 default gates прошли в первом полном прогоне, PGV1314
+отказал только на workspace symlink; после собственного npm ci на clean exact
+8675abc+task overlay полный PGV CI procedure PASS (192.9s):168pytest/367Jest/
+fonts18/CP1252/routes/inventory/typecheck/renderer+обе Next builds/source fence/
+evidence validation. Все39 default gates имеют успешный final result; исходный
+FAIL сохранён отдельно. Общий Jest3050 PASS/3052 total,2 прежних optional skipped.
+Native PG22 PASS; strict native gate PASS (existing6+responsive3 Chromium cases
+и4 PG cases). Native RED ровно1860, GREEN1500; XML/viewBox/paths и исходный
+viewport926×354 сохранены, CSS-var stroke видим. Exact route semantics288API/
+292bindings/678 entries, new routes0. Task-only ZIP поверх8675abc, исходный
+Git INDEX/HEAD/refs сохранены, commit/push не выполнялись. Проверка конкретного
+пользовательского PNG после новой VM поставки остаётся обязательной; полной
+PGV13/14 certification и production deployment этого fix пока нет.

@@ -169,7 +169,7 @@
    ]
   },
   "renderer.service": {
-   "observed": "Four unchanged HTTP routes. TCP compatibility remains unauthenticated; selected UDS deployment binds only filesystem socket, network:none/no ports. IPC admission and hardening are reviewed under renderer.ipc; API remains job/publication authority. PGV overflow: terminal 413 completion is emitted only after awaited render cleanup; binds exact request ID and raw payload SHA256. No completion on timeout, disconnect or generic failure.",
+   "observed": "Four unchanged HTTP routes. TCP compatibility remains unauthenticated; selected UDS deployment binds only filesystem socket, network:none/no ports. IPC admission and hardening are reviewed under renderer.ipc; API remains job/publication authority. PGV overflow: terminal 413 completion is emitted only after awaited render cleanup; binds exact request ID and raw payload SHA256. No completion on timeout, disconnect or generic failure. Frozen Recharts SVG is embedded at recorded finite positive root width/height; XML/viewBox/scientific paths remain unchanged, no fit scaling. Existing light chart-variable map is supplied on the SVG embedding element. Numeric native checks cover the observed926x354 percentage-style viewport and real oversize refusals.",
    "target": "Private service boundary + authenticated authorized caller/operation context; revoke/budget before job start and output.",
    "follow_up": [
     "AUTH-03",
@@ -9676,6 +9676,7 @@
   "apps/print-renderer/build/deployment/docker-compose.yml",
   "apps/print-renderer/build/entrypoint.sh",
   "apps/print-renderer/src/backendPayload.test.tsx",
+  "apps/print-renderer/src/frozenSvgViewport.ts",
   "apps/print-renderer/src/healthcheck.ts",
   "apps/print-renderer/src/pageSet.test.ts",
   "apps/print-renderer/src/pageSet.ts",
@@ -9961,6 +9962,7 @@
   "scripts/pgv_png_overflow/verify_postgres.py",
   "scripts/pgv_png_ssr/verify_postgres.py",
   "scripts/pgv_png_ssr/verify_ssr.js",
+  "scripts/pgv_png_viewport/chromium.cjs",
   "spec_auth.md",
   "spec_auth_architecture.md",
   "spec_billing_accounts.md",
