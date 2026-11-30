@@ -222,3 +222,41 @@ viewport926×354 сохранены, CSS-var stroke видим. Exact route sema
 Git INDEX/HEAD/refs сохранены, commit/push не выполнялись. Проверка конкретного
 пользовательского PNG после новой VM поставки остаётся обязательной; полной
 PGV13/14 certification и production deployment этого fix пока нет.
+
+---
+
+## Task ID: SVIS-PLAN - источник научной визуализации → frozen результат → PNG (30.11.2026)
+
+База main@d5462c8413a1beb6e5757c5c3a2d53ca75872c95. По поручению тимлида
+исследован контур до печати: корректность самого экранного графика/таблицы,
+его метаданных и представления, затем фиксация и перенос в PNG. Реализация
+улучшений в этой задаче не запрашивалась и не выполнялась.
+
+Подготовлен корневой upgrade_science_visual.md: 17 находок/рисков с различением
+CODE/синтетической пробы/PNG и 17 задач SVIS-00…15 + SVIS-CERT, зависимости,
+точки изменения, RED→GREEN критерии и приёмки SOURCE/FREEZE/PRINT. Охват
+проверен по реестру:92 sites,68 ordinary V01 export,16 static demo и8 passport
+sites; subviews/mixed требуют дальнейшей scene-by-scene baseline в SVIS-00.
+
+Ключевые подтверждения: у линейного экрана нет постоянных axes labels/legend;
+ISO XAxis использует default category Recharts2.15.4; Legend — HTML вне SVG.
+Фактические исходники закреплённой Recharts версии проверены через GitHub.
+Snapshot axes не используются SSR, chart spec получает пустые axes/legend.
+Синтетические прямые вызовы текущих Python functions подтверждают: NaN/NaT
+удаляются без gap markers и с original_count после очистки; дубли дат остаются
+одним списком; bridge допускает3headers/4cells и не переносит axes в chart
+content. Это не browser/native/production сертификация всех визуализаций.
+
+План: доверенные dataset/source/units/counts → временная и panel семантика →
+общие экранные presenters → SOURCE pilot Upload → точный result-bound freeze
+и shared print presenter → A4 portrait35–40%plot height → остальной охват.
+Старые frozen bytes, AUTH13 proof/uncertain holds, учёт ресурсов, ACL и sandbox
+сохраняются. Новые методы/научные пересчёты ради экспорта не предусматриваются.
+
+Runtime/routes/DDL/images не менялись. Strict AUTH00 HEAD-parity PASS:
+608 discovery surfaces, full inventory/source parity. Actual ASGI check_routes
+попытка остановилась на отсутствующем statsmodels при импорте main, PASS ей
+не приписан; baseline inventory678/API288/bindings292. Полные tests/builds/VM
+для документационного плана не запускались. Ссылки/структура плана проверены.
+Task-only ZIP содержит только upgrade_science_visual.md и этот worklog13.md;
+отдельный план доступен в download/. Commit/push/VM secrets не выполнялись.
