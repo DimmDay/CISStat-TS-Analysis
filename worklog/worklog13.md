@@ -140,7 +140,7 @@ evidence в protocols/local-evidence.zip. Full VM команды —
 docs/pgv_png_overflow_vm.md. Существующий отдельный baseline AUTH13 MD503 и
 production/native certification ограничения явно сохранены в delivery.json.
 
-### 30.11.2026 — PGV-PNG-OVERFLOW / AUTH00 Windows CJS parity
+### Task ID: PGV-PNG-OVERFLOW / AUTH00 Windows CJS parity
 
 Локальный прогон тимлида:38 default gates PASS, только AUTH00 INDEX FAIL.
 Приложенный auth00(9).log не указывает на смысловой drift: оба actualSHA точно
@@ -260,3 +260,50 @@ Runtime/routes/DDL/images не менялись. Strict AUTH00 HEAD-parity PASS:
 для документационного плана не запускались. Ссылки/структура плана проверены.
 Task-only ZIP содержит только upgrade_science_visual.md и этот worklog13.md;
 отдельный план доступен в download/. Commit/push/VM secrets не выполнялись.
+
+---
+
+## Task ID: SVIS-PLAN-REV1 — общий колонтитул и скачивание каждого паспорта (30.11.2026)
+
+По прямому указанию тимлида получена точная база
+3f9e1c5e8a86ea0b6116a551c0a15b6199e1530e, подтверждена GitHub connector.
+Для сохранения предыдущего рабочего дерева создан отдельный detached checkout;
+его HEAD не менялся. Между d5462c8 и3f9e1c5 runtime прежний, изменения docs/image.
+AGENTS изучен. Задача — корректировка плана, runtime не реализуется.
+
+upgrade_science_visual.md дополнен дословным текстом верхнего колонтитула,
+его обязательностью для каждого самостоятельного научного шаблона и каждой
+физической страницы V01/P01/P02, включая продолжения/gaps. Он должен работать
+при headerMode=none у паспортов, резервироваться до пагинации, иметь общий
+канонический источник и versioned identity. Старые frozen bytes не меняются.
+
+Углублённо исследованы четыре DatasetPassportPanel, отдельный panel workflow,
+PassportDocumentsPanel/PrintDocumentsPanel, history/comparison/builders,
+wire/pageSet/format publication и metadata projection. Зафиксировано:
+существует путь Документы→Паспорта свойств→single/set/compare→PNG-job→ready
+PNG либо ZIP страниц +JSON. На остановках прямого скачивания паспорта и
+сравнения нет; UI не передаёт profileId, default figure-landscape. Set UI
+требует checkpoint, хотя API поддерживает явные refs. Отдельное подтверждение
+reused snapshot необходимо сохранить без фабрикации нового паспорта.
+Metadata после reload требует отдельного контроля: sidecar и main-job listing
+собираются разными путями. Это не заявление о выполненном live скачивании.
+
+Добавлены §5.4/5.5, находкиF18…F22 и отдельная задачаSVIS-16 с полной
+SOURCE/FREEZE/PRINT приёмкой каждого паспорта/сравнения, включая panel/history/
+reused, A4portrait, все группы/дельты, PNG/ZIP/JSON и колонтитул. Ранее паспортная
+регрессия заменена явной вертикалью. Всего18задач,22находки; старыеID сохранены.
+PDF/DOCX/CSV дляP01/P02 не обещаются: PRINT_RENDITION_FORMATS={'png'},
+ZIP/JSON формирует pipeline, одиночный паспорт может занять несколько страниц.
+
+Прямые synthetic pure builders→wire:21PASS (15single=5stages×3profiles,
+3set,3compare); контент переносится, input immutable, profile identity разная,
+page_set=true. Это не HTTP/DB/Chromium/VM proof. Strict AUTH00 HEAD-parity PASS:
+608discovery surfaces и full inventory/source parity. Actual ASGI check_routes
+повторно BLOCKED отсутствующим statsmodels при импорте main; PASS не заявлен.
+Registry292bindings перечитан; runtime/routes/DDL/images прежние. Сборки и
+полные тесты не нужны для этой документной корректировки и не запускались.
+
+Проверены точность колонтитула,18ID задач/22ID находок, сохранение17 прежних
+findings, ссылки и diff whitespace. Task-only ZIP включает только план и этот
+worklog13.md; отдельные файлы доступны в download/svis_revision_3f9e1c5/.
+Commit/push/VM mutations/извлечение секретов не выполнялись.
