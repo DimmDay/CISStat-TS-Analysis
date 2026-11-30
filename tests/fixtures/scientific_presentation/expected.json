@@ -1,0 +1,98 @@
+{
+  "valid": [
+    "valid_chart_timeseries.json",
+    "valid_table_basic.json",
+    "valid_heatmap_signed.json",
+    "valid_cards_metrics.json"
+  ],
+  "invalid": {
+    "invalid_units_value_and_reason.json": [
+      "SP_V005_UNITS_XOR"
+    ],
+    "invalid_units_neither.json": [
+      "SP_V005_UNITS_XOR"
+    ],
+    "invalid_notice_corrupted.json": [
+      "SP_V007_NOTICE_MISMATCH"
+    ],
+    "invalid_legend_unknown_series.json": [
+      "SP_V010_LEGEND_UNKNOWN_SERIES"
+    ],
+    "invalid_counts_ladder.json": [
+      "SP_V014_COUNTS_LADDER"
+    ],
+    "invalid_series_duplicate_id.json": [
+      "SP_V009_ID_DUPLICATE",
+      "SP_V010_LEGEND_UNKNOWN_SERIES"
+    ],
+    "invalid_table_missing_columns.json": [
+      "SP_V020_TABLE_COLUMNS_EMPTY"
+    ],
+    "invalid_timestamps_xor.json": [
+      "SP_V017_TIMESTAMP_XOR"
+    ],
+    "invalid_wrong_kind_section.json": [
+      "SP_V004_SECTION_CONFLICT"
+    ],
+    "invalid_unsafe_source_description.json": [
+      "SP_V023_SOURCE_DESCRIPTION_UNSAFE"
+    ],
+    "invalid_unknown_field.json": [
+      "SP_V027_FIELD_UNKNOWN"
+    ],
+    "invalid_axis_missing_units.json": [
+      "SP_V013_AXIS_UNITS_MISSING"
+    ],
+    "invalid_domain_inverted.json": [
+      "SP_V019_DOMAIN_INVERTED"
+    ],
+    "invalid_precision_negative.json": [
+      "SP_V021_PRECISION_INVALID"
+    ],
+    "invalid_selection_not_allowlisted.json": [
+      "SP_V026_SELECTION_NOT_ALLOWLISTED"
+    ],
+    "invalid_series_empty.json": [
+      "SP_V008_SERIES_EMPTY",
+      "SP_V010_LEGEND_UNKNOWN_SERIES"
+    ],
+    "invalid_timestamp_format.json": [
+      "SP_V016_TIMESTAMP_FORMAT"
+    ],
+    "invalid_range_incomplete.json": [
+      "SP_V018_RANGE_INCOMPLETE"
+    ],
+    "invalid_enum_unknown.json": [
+      "SP_V024_ENUM_UNKNOWN"
+    ],
+    "invalid_id_malformed.json": [
+      "SP_V010_LEGEND_UNKNOWN_SERIES",
+      "SP_V028_ID_MALFORMED"
+    ],
+    "invalid_label_empty.json": [
+      "SP_V029_LABEL_EMPTY"
+    ],
+    "invalid_count_negative.json": [
+      "SP_V030_COUNT_NEGATIVE"
+    ],
+    "invalid_xor_generic.json": [
+      "SP_V034_VALUE_REASON_XOR"
+    ],
+    "invalid_interpolation_note_required.json": [
+      "SP_V031_INTERPOLATION_NOTE_REQUIRED"
+    ],
+    "invalid_reference_unknown.json": [
+      "SP_V032_REFERENCE_UNKNOWN"
+    ],
+    "invalid_structure_contradiction.json": [
+      "SP_V033_STRUCTURE_CONTRADICTION"
+    ],
+    "invalid_type_invalid.json": [
+      "SP_V025_FIELD_TYPE_INVALID"
+    ]
+  },
+  "legacy": [
+    "legacy_visual_result_v1.json",
+    "legacy_print_snapshot_v1.json"
+  ]
+}

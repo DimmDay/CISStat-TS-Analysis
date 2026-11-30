@@ -124,6 +124,37 @@ Producer adapter фиксирует print input при фиксации резу
 
 У таблицы/схемы axes_applicability=not_applicable: нужны row/column headings, единицы и легенда обозначений/цвета. Не выдумывать единицы и timestamps. Analyst annotation — отдельный versioned текст, не silent edit canonical result.
 
+### 6.1 Научный контракт представления pgv.scientific_presentation/1 (SVIS-01)
+
+SVIS-01 (`upgrade_science_visual.md` §5.1/§5.4/§6, ADR `docs/svis01_contract_adr.md`)
+фиксирует версионированный контракт научного представления — развитие
+VisualResult/1 и VisualPrintSnapshot/1, а не параллельная система результатов:
+
+- источники истины: TS `packages/ui/print/scientificPresentation.ts` (типы,
+  закрытые наборы, 34 кода `SP_V001…SP_V034`, валидатор, legacy-readers),
+  JSON twin `config/scientific_presentation.json` (генератор
+  `scripts/svis01/export_contract.ts`), Python-зеркало
+  `apps/api/scientific_presentation.py`;
+- паритет держится общим корпусом фикстур `tests/fixtures/scientific_presentation`
+  (manifest `expected.json`), прогоняемым одинаково Jest- и unittest-корпусами,
+  default gate `svis-contract`;
+- обязательность: kind-секции (chart→series/axes/legend с причиной пустой
+  легенды, table→колонки с column-IDs и знаменателями, heatmap→домен/центр/
+  палитра/NA-политика/размерности, cards→карточки), XOR «значение/причина»
+  для единиц/времени/identity, лестница counts без возрастания, canonical IDs,
+  панель требует entity-факты, `monotone`-интерполяция требует пояснения;
+- колонтитул платформы §5.4 закреплён как обязательное поле
+  `platform_notice{version:"platform_notice/1", text}` с посимвольной сверкой;
+- malformed/противоречивые единицы, подписи, количества и шкалы отвергаются;
+  legacy v1 читается явно (mapped/unresolved) без фабрикации значений и без
+  колонтитула задним числом.
+
+Runtime v1, wire-форматы, маршруты и DDL этим контрактом не меняются;
+интеграция presenters и перевод producers — SVIS-04/09/10. Требования §4.1/§7
+о переиспользовании screen/print геометрии сохраняются: контракт описывает
+научное содержание представления, перенос в общий печатный presenter остаётся
+задачей SVIS-10.
+
 ## 7. PNG и печатная композиция
 
 Профили: figure-landscape и A4 portrait/landscape. A4 при 300 ppi — 2480×3508 либо 3508×2480 px. Это физический профиль, не увеличение информативности выборки. Manifest хранит intended size и pixels; PNG содержит pHYs density. UI предлагает «Рисунок»/«Лист A4», не произвольный HTML viewport.

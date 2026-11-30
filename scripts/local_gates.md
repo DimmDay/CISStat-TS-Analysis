@@ -1,5 +1,25 @@
 # Локальные гейты перед передачей в GitHub
 
+## SVIS-CONTRACT (30.11.2026)
+
+База7d027f3, manifest `scripts/svis01/`. Новый default gate `svis-contract`
+(зеркало `svis_contract.yml`, Ubuntu/Windows): unittest
+`tests.unit.test_svis01_contract` + Jest
+`packages/ui/print/scientificPresentation.test.ts`. Гейт держит паритет
+контракта научного представления `pgv.scientific_presentation/1`
+(SVIS-01, upgrade_science_visual.md §6): канон TS
+`packages/ui/print/scientificPresentation.ts`, JSON-twin
+`config/scientific_presentation.json` (генератор
+`scripts/svis01/export_contract.ts`), Python-зеркало
+`apps/api/scientific_presentation.py`, общий корпус фикстур
+`tests/fixtures/scientific_presentation` c manifest `expected.json`.
+Одинаковые наборы кодов нарушений SP_V001…SP_V034 в обоих прогонах;
+дословный колонтитул platform_notice/1; честное чтение legacy v1 без
+фабрикации. Runtime/wire/DDL/маршруты не меняются; AUTH-00 fingerprints
+обновлены (`python scripts/auth00/inventory.py --write`). После staging
+manifest: `python scripts/local_gates.py --only svis-contract,auth00 --skip-install`.
+Пересборка образов на VM для этой задачи не требуется.
+
 ## PGV-PNG-DATE (26.11.2026)
 
 База804d411; manifest `scripts/pgv_png_date/files.txt`. Default pgv-png теперь

@@ -936,6 +936,194 @@
     "PGV13-VIS-01: целевая шкала типа (основной 9–10 pt, служебный ~8 pt) физическая читаемость @300ppi: тело ≥ 9 pt (37.5 px), служебная ≥ 8 pt (33.33 px)"
   ],
   [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 contract parity manifest covers every fixture file"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 contract parity platform notice is byte-exact and matches the twin"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 contract parity twin is versioned and generated from the TS source"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 contract parity violation codes match the JSON twin exactly"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 identity scope rules comparison scope requires run and comparison refs"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 identity scope rules demo scope passes with demo dataset id and honest refusals"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 identity scope rules research scope requires context and data revision"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 legacy v1 reading is explicit print snapshot v1 maps identity/object/method/timestamps without fabrication"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 legacy v1 reading is explicit visual result v1 maps known fields without fabrication"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 legacy v1 reading is explicit visual result v1 rejects unknown schema"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected absent notice block rejected"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected invalid_axis_missing_units.json rejected with exact codes"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected invalid_count_negative.json rejected with exact codes"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected invalid_counts_ladder.json rejected with exact codes"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected invalid_domain_inverted.json rejected with exact codes"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected invalid_enum_unknown.json rejected with exact codes"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected invalid_id_malformed.json rejected with exact codes"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected invalid_interpolation_note_required.json rejected with exact codes"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected invalid_label_empty.json rejected with exact codes"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected invalid_legend_unknown_series.json rejected with exact codes"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected invalid_notice_corrupted.json rejected with exact codes"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected invalid_precision_negative.json rejected with exact codes"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected invalid_range_incomplete.json rejected with exact codes"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected invalid_reference_unknown.json rejected with exact codes"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected invalid_selection_not_allowlisted.json rejected with exact codes"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected invalid_series_duplicate_id.json rejected with exact codes"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected invalid_series_empty.json rejected with exact codes"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected invalid_structure_contradiction.json rejected with exact codes"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected invalid_table_missing_columns.json rejected with exact codes"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected invalid_timestamp_format.json rejected with exact codes"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected invalid_timestamps_xor.json rejected with exact codes"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected invalid_type_invalid.json rejected with exact codes"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected invalid_units_neither.json rejected with exact codes"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected invalid_units_value_and_reason.json rejected with exact codes"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected invalid_unknown_field.json rejected with exact codes"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected invalid_unsafe_source_description.json rejected with exact codes"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected invalid_wrong_kind_section.json rejected with exact codes"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected invalid_xor_generic.json rejected with exact codes"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected missing schema_version rejected"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 malformed inputs are rejected non-object input rejected"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 section rules chart kind forbids table section"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 section rules heatmap kind forbids series"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 section rules single labelled series allows direct label instead of legend"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 valid fixtures valid_cards_metrics.json passes without violations"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 valid fixtures valid_chart_timeseries.json passes without violations"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 valid fixtures valid_heatmap_signed.json passes without violations"
+  ],
+  [
+    "packages/ui/print/scientificPresentation.test.ts",
+    "SVIS-01 valid fixtures valid_table_basic.json passes without violations"
+  ],
+  [
     "scripts/pgv07cert/probe_dead_branch.test.tsx",
     "p7cert-probe-dead D1 вложенный applicable:false — фактические строки"
   ],

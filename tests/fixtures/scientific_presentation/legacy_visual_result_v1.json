@@ -1,0 +1,54 @@
+{
+  "schema_version": "pgv.visual_result/1",
+  "view_id": "upload.chart.series",
+  "payload": {
+    "kind": "recharts_svg",
+    "series_cap": 500,
+    "digest": "a1b2c3d4e5f6a7b8a1b2c3d4e5f6a7b8a1b2c3d4e5f6a7b8a1b2c3d4e5f6a7b8",
+    "digest_reason": null,
+    "data": {
+      "series": [
+        {
+          "date": "2024-01-01",
+          "value": 10
+        },
+        {
+          "date": "2024-02-01",
+          "value": 12
+        }
+      ],
+      "was_resorted": true,
+      "column": "sales",
+      "date_column": "date"
+    }
+  },
+  "parameters": {
+    "origin": "producer_freeze",
+    "method": "timeseries_line",
+    "parameters": {
+      "date_column": "date",
+      "value_column": "sales"
+    }
+  },
+  "units": [
+    {
+      "value": null,
+      "reason": "legacy_unknown"
+    }
+  ],
+  "sampling": {
+    "applicable": false,
+    "mode": "full",
+    "point_cap": null,
+    "reason": null
+  },
+  "warnings": [
+    "исторический результат: original_count не сохранён"
+  ],
+  "execution": {
+    "execution_ref": "producer:pgv-03/upload.chart.series",
+    "result_ref": "vr-0123456789abcdef0123456789abcdef",
+    "computed_at": null,
+    "computed_at_reason": "producer_not_reported"
+  }
+}

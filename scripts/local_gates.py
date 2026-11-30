@@ -49,12 +49,16 @@
   auth08  (auth08.yml, push/PR)    Account entitlements / lifecycle / me contracts
   auth08-postgres (auth08.yml)    native PG CAS/expiry/revoke/audit fault proof
   rules   (test_rules.yml, push/PR) sanity-проверка валидационных правил
+  svis-contract (svis_contract.yml, push/PR) SVIS-01 контракт научного
+                                     представления: паритет TS/Python/JSON-twin,
+                                     отвержение malformed с точными кодами,
+                                     дословный колонтитул и честный legacy v1
   session-postgres (test.yml + V2.3) live PG session backend: CAS/TTL/REST;
                                      нужен disposable CISSTAT_TEST_PG_DSN
   jest    (jest.yml,     push/PR)   npm ci + test:ci + renderer build + typecheck:all
   pytest  (test.yml,     ТОЛЬКО develop/refactor/*) полный python -m pytest tests/
 
-По умолчанию (пуш в main): pgv-png-overflow + admin-resources + pgv-png-ssr + pgv-png + pgv16 + pgv1314cert + pgv14 + personal-demo + kabinet-demo-cert + warmup + authcert + auth25 + auth24 + auth23 + auth22 + auth21 + auth20 + auth19 + auth18 + auth17 + auth16 + auth15 + auth14 + auth13 + auth12 + auth11 + auth10 + auth09 + auth08 + auth06 + auth07 + auth05 + auth04 + auth03 + auth02 + auth01 + auth00 + rules + jest. Для пуша в
+По умолчанию (пуш в main): svis-contract + pgv-png-overflow + admin-resources + pgv-png-ssr + pgv-png + pgv16 + pgv1314cert + pgv14 + personal-demo + kabinet-demo-cert + warmup + authcert + auth25 + auth24 + auth23 + auth22 + auth21 + auth20 + auth19 + auth18 + auth17 + auth16 + auth15 + auth14 + auth13 + auth12 + auth11 + auth10 + auth09 + auth08 + auth06 + auth07 + auth05 + auth04 + auth03 + auth02 + auth01 + auth00 + rules + jest. Для пуша в
 develop/refactor добавьте --with-pytest. Гейты идут от быстрых к
 тяжёлым; по умолчанию все выбранные выполняются, итог — сводка и
 exit code. Использование в VS Code: интегрированный терминал (Ctrl+`),
@@ -82,6 +86,10 @@ RULES_CHECK = (
 
 # (имя, происхождение в CI, описание, команды)
 GATES: list[tuple[str, str, str, list[list[str]]]] = [
+    ("svis-contract", "svis_contract.yml contracts", "SVIS-01 scientific presentation contract: TS/Python/JSON-twin parity, malformed rejection with exact codes, verbatim platform notice and honest legacy v1 reading", [
+        [sys.executable, "-m", "unittest", "tests.unit.test_svis01_contract", "-v"],
+        ["node", "node_modules/jest/bin/jest.js", "--runInBand", "--runTestsByPath", "packages/ui/print/scientificPresentation.test.ts"],
+    ]),
     ("pgv-png-overflow", "pgv_png_overflow.yml contracts", "Real frozen SVG geometry, bound terminal refusal and durable job navigation", [
         [sys.executable,"-m","unittest","tests.unit.test_pgv_png_overflow","tests.unit.test_pgv_png_overflow_recovery","-v"],
         ["node","node_modules/jest/bin/jest.js","--runInBand","--runTestsByPath","scripts/pgv_png_overflow/layout.test.tsx","scripts/pgv_png_overflow/navigation.test.tsx"],

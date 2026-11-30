@@ -1,0 +1,115 @@
+{
+  "schema_version": "pgv.visual_print_snapshot/1",
+  "view_id": "upload.chart.series",
+  "scope": "research",
+  "refs": {
+    "context_id": "ctx-1001",
+    "data_revision": "7",
+    "target_column": "sales",
+    "date_column": "date"
+  },
+  "result": {
+    "result_artifact_id": "art-1",
+    "result_ref": "vr-0123456789abcdef0123456789abcdef",
+    "result_schema_version": "pgv.visual_result/1",
+    "result_digest": "a1b2c3d4e5f6a7b8a1b2c3d4e5f6a7b8a1b2c3d4e5f6a7b8a1b2c3d4e5f6a7b8",
+    "result_digest_reason": null,
+    "screen_svg_sha256": "deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef"
+  },
+  "data_artifact": {
+    "artifact_id": "art-1",
+    "artifact_version": "7",
+    "source_hash": "a1b2c3d4e5f6a7b8a1b2c3d4e5f6a7b8a1b2c3d4e5f6a7b8a1b2c3d4e5f6a7b8",
+    "hash_algorithm": "sha256(canonical_json)",
+    "hash_reason": null
+  },
+  "expected_context": {
+    "context_id": "ctx-1001",
+    "data_revision": "7"
+  },
+  "times": {
+    "computed_at": null,
+    "computed_at_reason": "producer_not_reported",
+    "captured_at": "2026-11-30T10:00:00+00:00",
+    "captured_at_reason": null,
+    "render_requested_at": null,
+    "render_requested_at_reason": null,
+    "timezone": "UTC",
+    "locale": "ru-RU"
+  },
+  "checkpoint": {
+    "reused": false
+  },
+  "display": {
+    "title": "Ряд",
+    "subtitle": "требует confident date column",
+    "detail_level": "expanded",
+    "sections": [
+      {
+        "section_id": "chart",
+        "renderer_kind": "recharts_svg",
+        "title": "Ряд",
+        "units": [
+          {
+            "value": null,
+            "reason": "legacy_unknown"
+          }
+        ],
+        "axes": [
+          {
+            "name": "Время ряда",
+            "units": {
+              "value": null,
+              "reason": "legacy_unknown"
+            },
+            "scale": "linear",
+            "limits": null
+          }
+        ],
+        "legend_ordering": [],
+        "table_headings": null,
+        "heatmap_scale": null,
+        "screen_svg": "<svg/>",
+        "screen_svg_sha256": "deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef"
+      }
+    ]
+  },
+  "method": {
+    "origin": "producer_freeze",
+    "method": "timeseries_line",
+    "parameters": {}
+  },
+  "selection": {
+    "allowlist": [],
+    "values": {}
+  },
+  "sampling": {
+    "applicable": false,
+    "mode": "full",
+    "point_cap": null,
+    "reason": null
+  },
+  "dimensions": {
+    "mode": "univariate",
+    "entity_column": null,
+    "entity_id": null
+  },
+  "print": {
+    "profile_id": "figure-landscape",
+    "page_count": 1,
+    "theme": "light-print"
+  },
+  "renderer_env": {
+    "dependency_status": "unknown",
+    "unavailable_reason": null,
+    "renderer_version": "print-renderer/1",
+    "font_profile": "print-fonts-dejavu/1"
+  },
+  "sensitive": {
+    "raw_data_included": false,
+    "sensitive_fields_policy": "metadata-only"
+  },
+  "annotations": {
+    "revision": 0
+  }
+}

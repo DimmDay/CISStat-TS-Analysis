@@ -307,3 +307,92 @@ Registry292bindings перечитан; runtime/routes/DDL/images прежние
 findings, ссылки и diff whitespace. Task-only ZIP включает только план и этот
 worklog13.md; отдельные файлы доступны в download/svis_revision_3f9e1c5/.
 Commit/push/VM mutations/извлечение секретов не выполнялись.
+
+---
+
+## Task ID: SVIS-01 — Контракт научного представления и правила оформления (30.11.2026)
+
+База main@7d027f3c (SVIS-PLAN-REV1). Синхронизация по прямому указанию
+тимлида; AGENTS.md соблюдён: TDD RED→GREEN, AUTH-00, сборка, task-only ZIP,
+worklog, без commit/push и без извлечения VM секретов. Изучены
+upgrade_science_visual.md (полностью), действующая PGV-спецификация, контур
+PGV (visual_producers/visual_exports/print_render_payload/print_schema,
+registry TS+JSON, rendererCore, local_gates), хвост worklog13.
+
+Реализован контракт pgv.scientific_presentation/1 по паттерну PGV-00/01:
+канон TS packages/ui/print/scientificPresentation.ts (34 кода SP_V001…034,
+валидатор, legacy-readers), JSON twin config/scientific_presentation.json
+(генератор scripts/svis01/export_contract.ts), Python-зеркало
+apps/api/scientific_presentation.py (чистый stdlib), общий корпус фикстур
+tests/fixtures/scientific_presentation (4 валидных, 27 malformed, 2 legacy,
+manifest expected.json). Обязательность по kind, строгий XOR «значение/
+причина» для единиц/времени/identity с закрытым набором причин, лестница
+counts, canonical IDs, панель-факты, monotone требует пояснения, точный
+колонтитул platform_notice/1 (267 символов, извлечён программно из §5.4 и
+сверен byte-exact во всех источниках). Malformed единицы/подписи/количества/
+шкалы отвергаются точными кодами; legacy v1 читается явно (mapped/unresolved)
+без фабрикации series/axes/legend/датасета/колонтитула задним числом;
+subject=result_slice снимает смешение digest'а результата и датасета (F17).
+SVIS-00 не выполнен: per-kind обязательность подвидов остаётся открытой и
+уточняется совместимо (ADR §5).
+
+TDD: Python RED (отсутствующий модуль) → 29 PASS; Jest RED → 47 PASS; общие
+фикстуры дают идентичные наборы кодов в обоих рантаймах. typecheck:all PASS.
+Обновлены PGV-спецификация (§6.1 без противоречия §4.1/§7), ADR
+docs/svis01_contract_adr.md, scripts/local_gates.py/.md: новый default gate
+svis-contract (unittest + Jest) + .github/workflows/svis_contract.yml
+(Ubuntu/Windows), гейт локально PASS.
+
+Роуты не затронуты: фактический ASGI check_routes PASS (actual288 =
+inventory288, bindings292, entries678, added/missing пусты — впервые в этой
+среде, после установки apps/api/requirements.txt), inventory.py --check PASS,
+unittest auth00 63/63, pgv01 35/35, pgv10 46/46 (после средовой установки
+зависимостей; прежние ошибки — отсутствующие pywt/pandera в песочнице, не
+дельта). AUTH-00: новые surfaces отсутствуют; обновлены только fingerprints
+и reviewed_sources (+4: контракт TS/JSON/генератор, workflow);
+policy_review.json правлен точечной дельтой (+4 строки, формат indent=1
+сохранён). Регрессии printSchema/registry coverage/backendPayload 69/69 PASS.
+
+Runtime/wire/DDL/образы VM не меняются: контракт не импортируется
+действующими runtime-путями, пересборка образов для этой задачи не требуется.
+Первая реализационная поставка плана (SVIS-00+01) частично закрыта: 01 готов,
+00 остаётся обязательным знаменателем. Task-only ZIP по
+scripts/svis01/files.txt выложен в download/; commit/push/VM secrets — не
+выполнялись.
+
+### Task ID: SVIS-01 / hotfix1 — три FAIL local_gates у тимлида (30.11.2026)
+
+Прогон scripts/local_gates.py после git add на Windows-машине тимлида:
+FAIL svis-contract (0.2s), pgv1314cert (57.9s), jest (151.3s); auth00 и
+остальные 36 гейтов PASS. Воспроизведено на чистом exact 7d027f3 + исходный
+ZIP overlay в песочнице. Две независимые ошибки первой поставки, Runtime/
+роуты/DDL/образы прежние.
+
+Причина 1 — поставка: фикстура invalid_unsafe_source_description.json
+(SP_V023_SOURCE_DESCRIPTION_UNSAFE) отсутствовала в ZIP и files.txt, хотя
+expected.json её объявляет. Python-тест: FileNotFoundError по фикстуре +
+assert манифеста; Jest-тест "manifest covers every fixture file" падал тем же
+расхождением (declared 32 против файлов 31); в pgv1314cert это уронило
+print_jest на 57.9s. Исправлено: фикстура восстановлена генератором
+детерминированно (32 прежние фикстуры побайтно не изменились), files.txt
+дополнен (50 строк, манифест самореферентен: files.txt и delivery.json в
+списке).
+
+Причина 2 — каталог: scripts/pgv1314cert/jest-cases.json не был дополнен
+новыми SVIS-01 кейсами. При восстановленной фикстуре все 10 проверок
+pgv1314cert прошли, но строгая evidence_validation поймала расхождение
+(expected=367, observed=414, missing=0, unexpected=47 — все 47 из
+scientificPresentation.test.ts). Каталог перегенерирован строго из observed
+jest.json зелёного print_jest: прежние 367 — точное подмножество, потерь и
+переименований нет. Fingerprint jest-cases.json в inventory.json обновлён
+(LF-нормализация, sha256), policy_review.json не менялся (файл уже
+reviewed). inventory.py --check PASS: 678 entries, counts прежние.
+
+Ревалидация на Node22.23.5 (совпадает с машиной тимлида): svis-contract PASS
+(29 unittest OK); полный jest test:ci PASS — 286 suites, 3097 tests,
+2 прежних optional skipped, failures 0; полный pgv1314cert PASS — все 10
+проверок (workspace_dependencies, renderer_build, pytest, print_jest 414,
+typography 18, windows_parity, routes, inventory, typecheck, web_builds) и
+evidence_validation; task_certification PGV-13/14 остаются false по
+определению локальных прогонов. Повторный полный ZIP (50 файлов ровно по
+files.txt) заменяет прежний; commit/push/VM secrets не выполнялись.

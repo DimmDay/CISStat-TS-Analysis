@@ -1,0 +1,75 @@
+{
+  "task": "SVIS-01",
+  "title": "Контракт научного представления и правила оформления",
+  "base": "7d027f3c",
+  "contract_schema_version": "pgv.scientific_presentation/1",
+  "contract_version": "1",
+  "platform_notice_version": "platform_notice/1",
+  "platform_notice_chars": 267,
+  "production_deployed": false,
+  "runtime_changed": false,
+  "ddl_required": false,
+  "new_http_routes": 0,
+  "deliverables": {
+    "canonical_ts": "packages/ui/print/scientificPresentation.ts",
+    "json_twin": "config/scientific_presentation.json",
+    "twin_generator": "scripts/svis01/export_contract.ts",
+    "python_mirror": "apps/api/scientific_presentation.py",
+    "fixtures": "tests/fixtures/scientific_presentation/ (33 payloads + expected.json manifest)",
+    "python_tests": "tests/unit/test_svis01_contract.py",
+    "jest_tests": "packages/ui/print/scientificPresentation.test.ts",
+    "adr": "docs/svis01_contract_adr.md",
+    "spec_update": "spec_passport_graphics_visual.md §6.1",
+    "gate": "scripts/local_gates.py svis-contract + .github/workflows/svis_contract.yml",
+    "worklog": "worklog/worklog13.md"
+  },
+  "validation": {
+    "tdd": "RED (missing module) -> GREEN on both runtimes",
+    "python_tests": 29,
+    "jest_tests": 47,
+    "fixture_valid": 4,
+    "fixture_invalid": 27,
+    "fixture_legacy": 2,
+    "violation_codes": 34,
+    "typecheck_all": "PASS",
+    "adjacent_jest": "printSchema + registry coverage + backendPayload = 69 PASS",
+    "pgv01_print_schema_pytest": 35,
+    "pgv10_visual_exports_pytest": 46,
+    "auth00_unit_tests": 63,
+    "svis_contract_gate": "PASS",
+    "routes": {
+      "actual_asgi_check": "PASS (после установки apps/api/requirements.txt в среде)",
+      "actual_api": 288,
+      "inventory_api": 288,
+      "registry_bindings": 292,
+      "inventory_entries": 678,
+      "added": [],
+      "missing": []
+    },
+    "auth00_inventory": "inventory.py --check PASS; fingerprints + reviewed_sources(+4) обновлены",
+    "environment_notes": "прежние pgv10/py ошибки — отсутствующие в песочнице pywt/pandera/statsmodels, устранены установкой apps/api/requirements.txt; не дельта поставки"
+  },
+  "compatibility": {
+    "legacy_read": "pgv.visual_result/1 и pgv.visual_print_snapshot/1 читаются явно (mapped/unresolved), без фабрикации значений",
+    "legacy_notice_backfill": false,
+    "mixed_renderer_kind": "unresolved до SVIS-04/10",
+    "svis00_status": "не выполнен; per-kind обязательность подвидов остаётся открытой, уточняется совместимо"
+  },
+  "vm_images": "пересборка не требуется: контракт не импортируется runtime-путями; следующий coherent release подхватит файлы автоматически",
+  "commit_push": false,
+  "vm_secrets_accessed": false,
+  "hotfix1": {
+    "trigger": "прогон local_gates тимлида после git add: FAIL svis-contract (0.2s), pgv1314cert (57.9s), jest (151.3s); auth00 и остальные 36 гейтов PASS",
+    "root_cause_1": "фикстура invalid_unsafe_source_description.json (SP_V023_SOURCE_DESCRIPTION_UNSAFE) отсутствовала в ZIP и files.txt: expected.json её объявляет, Python-тест падал FileNotFoundError + manifest-assert, Jest-тест 'manifest covers every fixture file' падал тем же расхождением; в pgv1314cert это уронило print_jest до evidence_validation (57.9s)",
+    "root_cause_2": "scripts/pgv1314cert/jest-cases.json не был дополнен 47 новыми SVIS-01 кейсами: все 10 проверок pgv1314cert прошли, но строгая evidence_validation поймала расхождение каталога (expected=367, observed=414, missing=0, unexpected=47)",
+    "fix": "фикстура восстановлена генератором байт-в-байт детерминированно (32 прежние фикстуры не изменились); files.txt +1 строка; jest-cases.json перегенерирован из observed доказательства зелёного print_jest (367→414, прежний каталог — точное подмножество); fingerprint jest-cases.json в docs/auth00/inventory.json обновлён, inventory.py --check PASS (678 entries)",
+    "revalidation": {
+      "node": "v22.23.5",
+      "svis_contract": "PASS (29 unittest OK)",
+      "jest_full": "PASS: 286 suites, 3097 tests passed, 2 existing optional skipped, failures 0",
+      "pgv1314cert": "PASS: полный CI procedure (workspace_dependencies, renderer_build, pytest, print_jest 414, typography 18, windows_parity, routes, inventory, typecheck, web_builds) + evidence_validation",
+      "task_certification": "PGV-13/PGV-14 остаются false: локальные прогоны сертификатов не выдают"
+    },
+    "package": "полный ZIP поставки заменяет прежний: 51 файл ровно по строкам scripts/svis01/files.txt (манифест самореферентен: включает files.txt и delivery.json)"
+  }
+}

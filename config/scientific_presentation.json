@@ -1,0 +1,161 @@
+{
+  "schema_version": "pgv.scientific_presentation/1",
+  "contract_version": "1",
+  "generated_from": "packages/ui/print/scientificPresentation.ts",
+  "pgv_task": "SVIS-01",
+  "violation_codes": [
+    "SP_V001_SCHEMA_VERSION_UNKNOWN",
+    "SP_V002_KIND_UNKNOWN",
+    "SP_V003_KIND_SECTION_MISSING",
+    "SP_V004_SECTION_CONFLICT",
+    "SP_V005_UNITS_XOR",
+    "SP_V006_UNITS_REASON_UNKNOWN",
+    "SP_V007_NOTICE_MISMATCH",
+    "SP_V008_SERIES_EMPTY",
+    "SP_V009_ID_DUPLICATE",
+    "SP_V010_LEGEND_UNKNOWN_SERIES",
+    "SP_V011_LEGEND_EMPTY_WITHOUT_REASON",
+    "SP_V012_AXES_EMPTY",
+    "SP_V013_AXIS_UNITS_MISSING",
+    "SP_V014_COUNTS_LADDER",
+    "SP_V015_EXCLUSION_INVALID",
+    "SP_V016_TIMESTAMP_FORMAT",
+    "SP_V017_TIMESTAMP_XOR",
+    "SP_V018_RANGE_INCOMPLETE",
+    "SP_V019_DOMAIN_INVERTED",
+    "SP_V020_TABLE_COLUMNS_EMPTY",
+    "SP_V021_PRECISION_INVALID",
+    "SP_V022_IDENTITY_REF_MISSING",
+    "SP_V023_SOURCE_DESCRIPTION_UNSAFE",
+    "SP_V024_ENUM_UNKNOWN",
+    "SP_V025_FIELD_TYPE_INVALID",
+    "SP_V026_SELECTION_NOT_ALLOWLISTED",
+    "SP_V027_FIELD_UNKNOWN",
+    "SP_V028_ID_MALFORMED",
+    "SP_V029_LABEL_EMPTY",
+    "SP_V030_COUNT_NEGATIVE",
+    "SP_V031_INTERPOLATION_NOTE_REQUIRED",
+    "SP_V032_REFERENCE_UNKNOWN",
+    "SP_V033_STRUCTURE_CONTRADICTION",
+    "SP_V034_VALUE_REASON_XOR"
+  ],
+  "platform_notice": {
+    "version": "platform_notice/1",
+    "text": "Исследование проводится на платформе CISStat DataTime Lab. Лаборатория предоставляет инструментарий - единое аналитическое пространство для исследования временных рядов. Результат зависит от последовательности используемых аналитиком методов и алгоритмов исследования"
+  },
+  "kinds": [
+    "chart",
+    "table",
+    "heatmap",
+    "cards"
+  ],
+  "scopes": [
+    "demo",
+    "research",
+    "passport",
+    "comparison"
+  ],
+  "unit_reason_tokens": [
+    "dimensionless",
+    "unknown",
+    "not_applicable",
+    "legacy_unknown",
+    "producer_not_reported"
+  ],
+  "enums": {
+    "digest_subjects": [
+      "dataset_bytes",
+      "dataset_extract",
+      "result_slice"
+    ],
+    "frequency_origins": [
+      "declared",
+      "inferred",
+      "inferred_and_confirmed"
+    ],
+    "frequency_statuses": [
+      "confirmed",
+      "inferred",
+      "unknown"
+    ],
+    "sampling_modes": [
+      "full",
+      "downsampled",
+      "windowed",
+      "aggregated",
+      "truncated"
+    ],
+    "sorting_orders": [
+      "asc",
+      "desc"
+    ],
+    "duplicates_policies": [
+      "kept",
+      "deduplicated",
+      "aggregated",
+      "unknown"
+    ],
+    "gaps_policies": [
+      "kept_breaks",
+      "connected",
+      "unknown"
+    ],
+    "orientations": [
+      "x",
+      "y"
+    ],
+    "axis_scales": [
+      "linear",
+      "time",
+      "log",
+      "category",
+      "point"
+    ],
+    "interpolations": [
+      "none",
+      "linear",
+      "monotone"
+    ],
+    "missing_policies": [
+      "connect",
+      "break",
+      "unknown"
+    ],
+    "series_roles": [
+      "actual",
+      "forecast",
+      "interval_lower",
+      "interval_upper",
+      "anomaly",
+      "component",
+      "auxiliary"
+    ],
+    "column_types": [
+      "date",
+      "datetime",
+      "number",
+      "string",
+      "boolean",
+      "unknown"
+    ],
+    "value_kinds": [
+      "number",
+      "string",
+      "boolean",
+      "unknown"
+    ],
+    "heatmap_palettes": [
+      "sequential",
+      "diverging",
+      "categorical"
+    ],
+    "null_policies": [
+      "distinct",
+      "absent"
+    ],
+    "method_origins": [
+      "producer_freeze",
+      "producer_first_export"
+    ]
+  }
+}

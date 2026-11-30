@@ -1,0 +1,194 @@
+{
+  "schema_version": "pgv.scientific_presentation/1",
+  "kind": "chart",
+  "platform_notice": {
+    "version": "platform_notice/1",
+    "text": "Исследование проводится на платформе CISStat DataTime Lab. Лаборатория предоставляет инструментарий - единое аналитическое пространство для исследования временных рядов. Результат зависит от последовательности используемых аналитиком методов и алгоритмов исследования"
+  },
+  "identity": {
+    "view_id": "upload.chart.series",
+    "scope": "research",
+    "producer_schema_version": "pgv.visual_result/1",
+    "producer_schema_version_reason": null,
+    "result_ref": "vr-0123456789abcdef0123456789abcdef",
+    "result_ref_reason": null,
+    "context_id": "ctx-1001",
+    "data_revision": "7",
+    "data_revision_reason": null,
+    "research_run_id": "run-2002",
+    "demo_dataset_id": null,
+    "comparison_id": null,
+    "data_digest": {
+      "value": "a1b2c3d4e5f6a7b8a1b2c3d4e5f6a7b8a1b2c3d4e5f6a7b8a1b2c3d4e5f6a7b8",
+      "algorithm": "sha256(canonical_json)",
+      "subject": "result_slice",
+      "reason": null
+    }
+  },
+  "dataset": {
+    "name": "Продажи за 2020–2024",
+    "name_reason": null,
+    "source_type": "file",
+    "source_type_reason": null,
+    "source_description": "Загруженный аналитиком файл данных",
+    "synthetic": false,
+    "synthetic_reason": null
+  },
+  "research_object": {
+    "goal": "Оценить динамику показателя во времени",
+    "goal_reason": null,
+    "feature_column": "sales",
+    "feature_column_reason": null,
+    "feature_display_name": "Продажи, шт",
+    "date_column": "date",
+    "entity_column": null,
+    "entities": [],
+    "entities_reason": "односерийный ряд без сущностей",
+    "structure": "univariate"
+  },
+  "time": {
+    "observed_start": "2020-01-01",
+    "observed_end": "2024-12-01",
+    "observed_range_reason": null,
+    "selected_start": null,
+    "selected_end": null,
+    "selected_range_reason": "показан полный наблюдаемый диапазон",
+    "frequency": {
+      "value": "MS",
+      "origin": "inferred_and_confirmed",
+      "status": "confirmed",
+      "reason": null
+    },
+    "timezone": "UTC",
+    "timezone_reason": null,
+    "granularity": "month",
+    "granularity_reason": null
+  },
+  "preparation": {
+    "counts": {
+      "input_rows": 62,
+      "input_rows_reason": null,
+      "valid_pairs": 60,
+      "valid_pairs_reason": null,
+      "selected_rows": 60,
+      "selected_rows_reason": null,
+      "displayed_points": 60,
+      "displayed_points_reason": null
+    },
+    "exclusions": [
+      {
+        "count": 2,
+        "reason": "строки с пустым значением признака"
+      }
+    ],
+    "sorting": {
+      "column": "date",
+      "order": "asc",
+      "was_resorted": false,
+      "reason": null
+    },
+    "duplicates_policy": "deduplicated",
+    "duplicates_policy_reason": null,
+    "gaps_policy": "kept_breaks",
+    "gaps_policy_reason": null,
+    "sampling": {
+      "applicable": false,
+      "mode": "full",
+      "point_cap": null,
+      "reason": null
+    }
+  },
+  "series": 5,
+  "axes": [
+    {
+      "id": "x_time",
+      "label": "Время ряда",
+      "orientation": "x",
+      "units": {
+        "value": null,
+        "reason": "not_applicable"
+      },
+      "scale": "time",
+      "scale_reason": null,
+      "domain": null,
+      "domain_reason": null,
+      "interpolation": "none",
+      "interpolation_note": null,
+      "missing_policy": "break"
+    },
+    {
+      "id": "y_value",
+      "label": "Значение",
+      "orientation": "y",
+      "units": {
+        "value": "шт",
+        "reason": null
+      },
+      "scale": "linear",
+      "scale_reason": null,
+      "domain": null,
+      "domain_reason": null,
+      "interpolation": null,
+      "interpolation_note": null,
+      "missing_policy": null
+    }
+  ],
+  "legend": {
+    "ordering": [
+      "actual",
+      "smoothed"
+    ],
+    "reason": null,
+    "style_note": "штрих обозначает вспомогательный ряд"
+  },
+  "table": null,
+  "heatmap": null,
+  "cards": null,
+  "method": {
+    "name": "timeseries_line",
+    "name_reason": null,
+    "method_version": null,
+    "method_version_reason": "версия метода источником не записана",
+    "origin": "producer_freeze",
+    "origin_reason": null,
+    "parameters": {
+      "date_column": "date",
+      "value_column": "sales"
+    },
+    "interval": {
+      "level": null,
+      "level_reason": "интервал не применим",
+      "type": null,
+      "method": null,
+      "reason": "без доверительного интервала"
+    },
+    "protocol": null,
+    "applicability": null,
+    "limitations": [
+      "подготовка удаляет строки без значения признака"
+    ]
+  },
+  "timestamps": {
+    "computed_at": "2026-11-30T09:00:00+00:00",
+    "computed_at_reason": null,
+    "prepared_at": null,
+    "prepared_at_reason": "время подготовки представления не записано",
+    "frozen_at": "2026-11-30T09:05:00+00:00",
+    "frozen_at_reason": null,
+    "print_requested_at": null,
+    "print_requested_at_reason": "запрос печати ещё не выполнялся",
+    "timezone": "UTC",
+    "timezone_reason": null
+  },
+  "selection": {
+    "allowlist": [
+      "date_column"
+    ],
+    "values": {
+      "date_column": "date"
+    }
+  },
+  "warnings": [
+    "исторические результаты не пересчитываются при экспорте"
+  ]
+}
