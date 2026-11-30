@@ -1,3 +1,4 @@
+import {renderCompletion} from "./renderCompletion";
 // apps/print-renderer/src/server.ts
 //
 // PGV-08 — Sandboxed renderer container: HTTP-сервис рендера PNG.
@@ -287,13 +288,13 @@ async function handleRender(req: IncomingMessage, res: ServerResponse): Promise<
       return;
     }
     if (error instanceof PageSetError) {
-      sendJson(res,413,buildErrorBody(error.code,error.message),{"X-Render-Retryable":"false"});return;
+      sendJson(res,413,{...buildErrorBody(error.code,error.message),completion:renderCompletion(payload.request_id,raw,error.code)},{"X-Render-Retryable":"false"});return;
     }
     if (error instanceof RenderContentOverflowError) {
       // PGV13-VIS-01: контент не умещается в страницу при обязательной
       // типографике — явный отказ (§7 «Превышение … без скрытого усечения»).
       log("warn", "render_content_overflow", { request_id: payload.request_id, code: error.code });
-      sendJson(res, RENDER_CONTENT_OVERFLOW_HTTP_STATUS, buildErrorBody(error.code, error.message), {
+      sendJson(res, RENDER_CONTENT_OVERFLOW_HTTP_STATUS, {...buildErrorBody(error.code, error.message), completion:renderCompletion(payload.request_id,raw,error.code)}, {
         "X-Render-Retryable": "false",
       });
       return;

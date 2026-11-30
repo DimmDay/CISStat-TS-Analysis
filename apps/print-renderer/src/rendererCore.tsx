@@ -737,7 +737,8 @@ function renderSectionElement(
       heatmap_scale: null,
       units: [],
     },
-    heightPx: section.height_px ?? 900,
+    // Frozen SVG already declares its viewport. Do not invent 900px of blank space.
+    heightPx: section.height_px ?? null,
     children: React.createElement("div", {
       style: { width: "100%", maxWidth: "100%" },
       // dangerouslySetInnerHTML осознанно: вход — санитизированный frozen

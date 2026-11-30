@@ -5,7 +5,7 @@
   "counts": {
     "api": 288,
     "framework": 8,
-    "internal_operation": 40,
+    "internal_operation": 42,
     "legacy_authority": 1,
     "legacy_widget": 250,
     "page": 43,
@@ -185,7 +185,7 @@
       ]
     },
     "renderer.service": {
-      "observed": "Four unchanged HTTP routes. TCP compatibility remains unauthenticated; selected UDS deployment binds only filesystem socket, network:none/no ports. IPC admission and hardening are reviewed under renderer.ipc; API remains job/publication authority.",
+      "observed": "Four unchanged HTTP routes. TCP compatibility remains unauthenticated; selected UDS deployment binds only filesystem socket, network:none/no ports. IPC admission and hardening are reviewed under renderer.ipc; API remains job/publication authority. PGV overflow: terminal 413 completion is emitted only after awaited render cleanup; binds exact request ID and raw payload SHA256. No completion on timeout, disconnect or generic failure.",
       "target": "Private service boundary + authenticated authorized caller/operation context; revoke/budget before job start and output.",
       "follow_up": [
         "AUTH-03",
@@ -252,7 +252,7 @@
       ]
     },
     "worker.authority": {
-      "observed": "AUTH-13/14 protected workers use durable service credentials, current delegated authority, finite subprocess/lease/deadline, fences, transactional projection/settle/audit and positive-stop reconciliation. Optional measured CU quote is pinned at admission; unknown outcomes retain holds. No monetary wallet/automatic commercial launch.",
+      "observed": "AUTH-13/14 protected workers use durable service credentials, current delegated authority, finite subprocess/lease/deadline, fences, transactional projection/settle/audit and positive-stop reconciliation. Optional measured CU quote is pinned at admission; unknown outcomes retain holds. No monetary wallet/automatic commercial launch. PGV overflow: only the owned print target, joined child and matching terminal renderer rejection can settle failed and release a hold; signed completion survives restart. Unacknowledged remote results remain uncertain.",
       "target": "Service credential/context where remote; recheck account/grant/revoke/reservation/deadline, fence settle/publication.",
       "follow_up": [
         "AUTH-03",
@@ -714,6 +714,18 @@
         "T05",
         "T11"
       ]
+    },
+    "ops.pgv_overflow_recovery": {
+      "observed": "Trusted host CLI only, no HTTP route. Reads selected Docker metadata/logs from exact original 98e8018 images and shared read-only IPC mount; requires one original request-correlated terminal overflow event within attempt, matching signed local joined-child proof, current service/attempt/account locks. Atomic failed projection, settlement and mandatory audit; idempotent. Preserves original proof and all other holds. Diagnostic rerenders and elapsed TTL cannot prove completion. Test-only host Chromium launcher is isolated from production deployment and makes no sandbox certification claim.",
+      "target": "Maintain bounded incident recovery with positive physical stop evidence, no blanket refunds or exposed credentials.",
+      "follow_up": [
+        "AUTH-13"
+      ],
+      "threats": [
+        "T08",
+        "T12",
+        "T15"
+      ]
     }
   },
   "source_fingerprints": {
@@ -730,6 +742,7 @@
     ".github/workflows/pgv1314cert.yml": "b1b9036272e76465ee55ee5e3862f090e6db04c0b35bee5cd4a3770a3d20614b",
     ".github/workflows/pgv14.yml": "16baca570cc17e6fdf18cc450d025d71aeef601bc0064792a27881881a0470ad",
     ".github/workflows/pgv_png_fix.yml": "0afbc9aaf63e35f5a623d88e3b860852bba85b4cee93dc3363a8fd750f2e46bd",
+    ".github/workflows/pgv_png_overflow.yml": "3c4d3aa5627f40c089fd9fc9009a1a9322fbeeade7c0091002a18616bbe14216",
     ".github/workflows/pgv_png_ssr.yml": "91fa942dee2ce4f178c741fe361d97834a0579b8f8c954dd32405a66bd3e9bf4",
     "app.py": "5c8fd3d483efea1b51f4c1d24e3cfc2aa45d6e8415b880b7397682e20d74a57d",
     "app/core/auth.py": "485c28c6ed572e08ab66d2c2337114651f29e21d06561f475de4ade0fd53f57f",
@@ -837,9 +850,9 @@
     "apps/api/delivery_outbox.py": "2d72a3b44b62e4648af50d6376a7abe076a0c0a06d9f736216478f07c804d554",
     "apps/api/delivery_worker.py": "050a0f2d7c40bf735c3d267f04ec0615f3632886c625a6efed9cddd3a16bea88",
     "apps/api/doc_profiles.py": "a509c667b1ddc95990878a602ce1b86d50b25cd5b78f76c3cf05988bd7615cc3",
-    "apps/api/document_jobs.py": "d4d6467b8f17f5a00ad4a63e86ccf6f39e61b01603c23b20161f562e10fc0873",
+    "apps/api/document_jobs.py": "3d727b6c8a2f0da30f1ea35bfef705de6e52a5743813f5a9e467c62b3ee7fa18",
     "apps/api/document_lifecycle.py": "ef6484e43e159d85ada7fa5d36cefce17b6e3db302a5bc6b01a2433eb25bdf54",
-    "apps/api/document_render_worker.py": "07704e5c79b820463df8cf33fb1bf802edf904d7f9952299cbb0767908745ad8",
+    "apps/api/document_render_worker.py": "c61a5d63de6ff7eb73bfbb6e7d19764ee8e786410efa723e436054220b1e4254",
     "apps/api/document_renditions.py": "b61bac80c0141b931375b6438041bfbc2e9bb5d0b21fcaa0c60dae90a80d44ea",
     "apps/api/eda_correlation.py": "35d746def1aa07e022408cc351e83fe1c8206b53045ef834dd17c07b4b552bdb",
     "apps/api/eda_distribution.py": "3b1e856e183acf9f2fe84e282123bbbb37dbc0bacddbdaa86b80a6ba32d09946",
@@ -925,7 +938,7 @@
     "apps/api/passport_documents.py": "4fb636d16dda6c1aa9f6056ca158559b039ce598efdc25f261c5b79bac322360",
     "apps/api/passport_history.py": "e0cbdc25b7d6a17986dd89c56b7c8837ee2e7e8583761211c208459c2bd4b071",
     "apps/api/plans.py": "ef91f6dbdbef412d4422432d5da85a24c22fa5086fdf4df26a0ec8cf1a23caea",
-    "apps/api/png_renderer_client.py": "2793ae6c74bdc46acf34d182b10efb30b36f8cd4f18b7ca93aae79acd8d46d46",
+    "apps/api/png_renderer_client.py": "4cdff830fce5223045675d529cb56bc7ee952063fe320a218eddc6312329eec0",
     "apps/api/preprocessing_decomposition.py": "1dfc0f30dc8c5949aa3dce7e64a14147b661fe3284ff9d68497479e6b3e43a37",
     "apps/api/preprocessing_feature_engineering.py": "f65918aa845b1e87b676cd5a9458dc9dc710a600aa4cb16dbf034c7efaee078b",
     "apps/api/preprocessing_scaling.py": "2f3051d505031e18a54fb2cc4a87ee390d14b6b3bb27604b48f8700a4d8887be",
@@ -990,18 +1003,18 @@
     "apps/api/visual_producers.py": "bd96c3b9a4c37aa7f8881b6f8e65c3ebbc0e85ae1252667cd2f711804d943b7f",
     "apps/api/volatility_contract.py": "06b3797b819b2b23b1b81861134615477a530e3aa9c251a604133ecb8c2508e2",
     "apps/api/workers/__init__.py": "ee70622c30146a1d9ead84e0400e61f15458998a6380753fb89757052f273482",
-    "apps/api/workers/authority.py": "0b4d55d31ac7026fcece3c4a169b2be2571ad86a881add02c9bff878daf7d491",
+    "apps/api/workers/authority.py": "4dd6d01b3e12cae93b9d69626c4c9b1627449c62c391ea4d117364a05e48f9e4",
     "apps/api/workers/bootstrap.py": "b589dff581dab806b166bd9121b0095bd4dda0c251e0d99bbd5185a76837f067",
     "apps/api/workers/bridge.py": "19911b9f84cfe46cb0fdd499639fc71c5abfacc23a56baf362f4be5349b6a59f",
     "apps/api/workers/child.py": "055d747987c7e2359b10c8cafaae6cbb4ff36567bada4f47cf6cf8f124068eac",
     "apps/api/workers/connection.py": "7824385a597ff8bced431debd0978231b048ee3b1a3565f567d78d078c318234",
     "apps/api/workers/delivery.py": "6df0089da4ff5ff67840a6ffb7d02c40dc15b6a2c13facc60f07118a7802d1d9",
-    "apps/api/workers/execution.py": "2d58ae852411d3859675a5e82f7280e4b1b6f309a891f989c919ba64f6e3e026",
+    "apps/api/workers/execution.py": "36ba8602f1fa7be42dc1a44e7f654f415533bc747538c50388d764d778db9a46",
     "apps/api/workers/migrations.py": "abb02312820a48746f32cc5516e233d2e553516e5a3a7a634dbec077f007d98c",
     "apps/api/workers/process.py": "3d23b39fe8f09933c99bf066b9104ffecf3f3c13bac36578f000d5fb63b09bbc",
     "apps/api/workers/render.py": "f9636195c149e2c216e81b534011eb30ad2e9f2327905806e4c2c2f322c82e6f",
     "apps/api/workers/services.py": "e28f69d699c02cbfa88e1a27350cb7370fdadf56c6b3097c2803511251047701",
-    "apps/api/workers/spool.py": "4427cff745c3ab1bdb117a769ae3142a53484b0de9f4fbbd5130863f52690c4a",
+    "apps/api/workers/spool.py": "c98940666e34c763b862041992b4c1e3665b5ebaf210c6f3846846ecc74a0bea",
     "apps/embedded/app/account/page.tsx": "29f18a6f3f8097214cfb73a9dca933dad614e3eaa018004458eb64eb4db19df5",
     "apps/embedded/app/admin/demo-campaigns/page.tsx": "0e12399e1d1e2435922e79792a1d1a970cb2cadcc1a5a79080f86b351b7ae031",
     "apps/embedded/app/admin/logs/page.tsx": "f0d27b4c204f5ab9b919872542c7c0015fa841ac2430ab43af35002fcdbceba7",
@@ -1038,9 +1051,10 @@
     "apps/print-renderer/src/pageSet.test.ts": "33a24c2fd4f448fc66818027dbf1c6edf523fbc78e44da5d77a8310ee98fae08",
     "apps/print-renderer/src/pageSet.ts": "cb3a8a6e954dbee7a4cf9204637b84da89ef7446f74d16afe0a782d03612eb34",
     "apps/print-renderer/src/pageSetWorker.test.ts": "fd318a6e92bf0b519fc92853e34b5db1b1d5e9ab044ccc98f1c8047c2fef1716",
+    "apps/print-renderer/src/renderCompletion.ts": "b8d93f35a68bb4d1f060468f0942c37913b30376bde2ad43ae60853d6837483e",
     "apps/print-renderer/src/renderWorker.ts": "ac7a6fb0527fc2c8507ff74509dffb0e40c2211442000b7e00bcd790a984bee2",
-    "apps/print-renderer/src/rendererCore.tsx": "01609d766f4b685735f628ef3dca810b44fe2c7d19829516b6e5d8961721c235",
-    "apps/print-renderer/src/server.ts": "6f9405b9a634945292f73e5934d4da7ea8783b561e8343f89c7a7ba9e82841e2",
+    "apps/print-renderer/src/rendererCore.tsx": "b75c53ecb2f096cee4b7326f4e1267c0bafe06c148a917915070e56cb869c7f9",
+    "apps/print-renderer/src/server.ts": "fcdefabb7f888a3d63dead1df5e1fb92f37aa68a618f6aa002ad951f3745fdd0",
     "apps/print-renderer/src/socketTransport.test.ts": "f6b61a54b5f4d52fa3c34d86416a361a3f733e26589b01533e8857f93a1e46f3",
     "apps/print-renderer/src/socketTransport.ts": "51a524136021fb04ded0c1b5ecc30e86e88987bb32f60802e1e1f8ddfc20b34e",
     "apps/print-renderer/src/transportCancel.test.ts": "86908cae19ec4b4a49f93e5f79acaaf93b68e14c74a1d3232a63e0901a869ac5",
@@ -1170,7 +1184,7 @@
     "packages/ui/components/PreprocessingSpectralPipeline.tsx": "957fc0a0e2c591c64122bbf8af7fd0670388f3dcb645ae11563c583ad4ad2013",
     "packages/ui/components/PreprocessingStationarityPipeline.tsx": "82f8c69abe1e7e06124be8efcf58537e950c98194df8e1c7dc8429f7e38f1ab0",
     "packages/ui/components/PreprocessingVariancePipeline.tsx": "986743b29beac9bd54b13c0566e33400f6d3f0c691027ebfabf6fe34f4f3db99",
-    "packages/ui/components/PrintDocumentsPanel.tsx": "ab84747676bafd9e2d2c526e97ad8fdcd6c5de91a41504d4f352b1cea9f38e2e",
+    "packages/ui/components/PrintDocumentsPanel.tsx": "0584b728f505ffd188a4759af0496e61fa92526af9dc9f607155debf80f9a628",
     "packages/ui/components/ProgressCheckpointBar.tsx": "0ddd476d6154c4b549379cade3c0dd428057b3a2e5ae0dce4789b68b894f05ca",
     "packages/ui/components/ProgressDrawer.tsx": "4d7d56a4708a73e3412155ca5b9c9012c48d321eb81297b90066a873c3f02080",
     "packages/ui/components/ResidualDiagnosticsPanel.tsx": "164473f0d1680cf695577a6c4bc76511c96f3678b7f77a545f5781e7119b6da2",
@@ -1220,12 +1234,12 @@
     "packages/ui/lib/browserTransport.ts": "a94d267277e8af475ab27860f319adaf79f338ef2a39d81e71d777b5ca50c07e",
     "packages/ui/lib/demo-cert.test.ts": "87d4d561e85900d6b5d7a8aedbf60fb686fbd3f278b324f48149fd0e86476f96",
     "packages/ui/lib/demo.ts": "3b4003af24b400a09ebf27a830de69c1874d7fe6f78abac6fd7fa2536116c6a7",
-    "packages/ui/lib/documentation.ts": "216e9ceff93448a62d385400484debb2e25fd2f3b5ad950e311d965544c44892",
+    "packages/ui/lib/documentation.ts": "23d1a3febdda34984e9b2b82ad248140e67d90db930636e3b923b32aeeb0b62d",
     "packages/ui/lib/exportErrors.ts": "4f982700e93df27b407efa3ef6be3fa226c83d4c8997f8ce18e4222f1ff8b421",
     "packages/ui/lib/forecasting.ts": "5d86c0b1727f120fc5149332d4727f6d9f5778a2df24b6f791d8ce1c544acc5a",
     "packages/ui/lib/mentor.ts": "be9e0e4d85bc089eaa164d3f3a240cef804e603f2646f598f42d2bbb16b8eff5",
     "packages/ui/lib/monitoring.ts": "177e44ab9147054e4f25489ac5f85864d09c327d45c93bd75056282289ab8f6f",
-    "packages/ui/lib/passportDocuments.ts": "4737856199ae8f5f7af89c17c4b5b0b87d8a8736d669609980b2d9bc8d35c2ce",
+    "packages/ui/lib/passportDocuments.ts": "07f3b0b7ff25172b4383e645c7e42af46ab43a11c3c3bf1fa6daa0ee5e51654f",
     "packages/ui/lib/plans.ts": "b4f400ac01e99ae323c14f9292d513b41677fa3853d6c5dd05ebd3496b579587",
     "packages/ui/lib/researchOwnership.ts": "7ce2623276a2cd8eac26372d7e2ff68a49a9af83a2d4765a6146bcba7eb8dd9b",
     "packages/ui/lib/task-stops.ts": "a287b2ded2af72f92b58d1c2affc167ff5e729a209eb8dd82b0ba7a1bd10eab5",
@@ -1272,8 +1286,8 @@
     "scripts/demo_admin/manage.py": "4fb2d26ddd77c7fb019b106401843c0e83700ad847c5ad20cea8b229f2054646",
     "scripts/demo_admin/migrate.py": "7671f7ede3147e3017fde152cf0eb27cf6bd3d71025cd255568a32f570e734cc",
     "scripts/email_upload_fix/demo_files.js": "68f93512bb115a3b6d9f874128f324f1120c8ebe8b9a3e5e51e24dfd53be82f7",
-    "scripts/local_gates.md": "8aa2f294d4a4d5a6b362c6bfec9671ae7a4af130dda74018b07128b30d3ad9cd",
-    "scripts/local_gates.py": "8e78b021dc0f9884f9f9cf37bd68e23a0951d2db597d00047a1db7bc5b1f6353",
+    "scripts/local_gates.md": "599070e713564e0fbe7c4aa48748a5880893f992dafe3b9dd3d6022320320642",
+    "scripts/local_gates.py": "74de2fe2688e879c389e8d15949c926d511aaa4e614ad6fe13483af8aa905f8a",
     "scripts/personal_demo/manage.py": "959b0b0eff2709835c4790fc1960ef8c544d81555a1e8c13530428b6eabcddba",
     "scripts/personal_demo/migrate.py": "43dc907ac5cf03629891a9f28d99271181e30ae9c1e54fea67e40692a31544f2",
     "scripts/personal_demo/requirements.txt": "308192db4c425a3dd616a762632f3e01d4ca97efa7973b63b4fb99cb4e0a1d40",
@@ -1335,6 +1349,14 @@
     "scripts/pgv_png_fix/requirements.txt": "0a5a0b4c84a3655b1b8fa93e5e7b902c92d997987ecc187ee727b639f34eae82",
     "scripts/pgv_png_fix/verify_postgres.py": "8a1cb639eec31fc95cf7def6d07d745ec354756ded9005d2896ba32419f13758",
     "scripts/pgv_png_ops/worker_ops.py": "626f21b5185e1f3f2005b300308e599f30f1152345f036d343bb655efe557118",
+    "scripts/pgv_png_overflow/check_routes.py": "896055d426e2605f0475c3cb9b827c20ad4b4f8edf33d6b7ca3108ec9e05bd9f",
+    "scripts/pgv_png_overflow/chromium.cjs": "221b496cf82fc5914bac8d88814db810405ada0558c6a0c7738b9aefa9a28a4a",
+    "scripts/pgv_png_overflow/host_renderer.cjs": "1ebbe54f7282038044d167ff98fe3aeb569ca716c758ca8ff4d17f6692409ba5",
+    "scripts/pgv_png_overflow/layout.test.tsx": "df640fcffb11afa759ad60c9a195689c5c6c2012772d5faba3f77e589598b4e2",
+    "scripts/pgv_png_overflow/navigation.test.tsx": "e3c00b5f38ba50a3cb60ea3c12077b7eac6402e36479bfd106c6c1553b43f8f8",
+    "scripts/pgv_png_overflow/recover_refusal.py": "43f1bf600e2e266174a9b732699d7818714f411bd98bff716f17e2cdecd3c55b",
+    "scripts/pgv_png_overflow/recovery.py": "558f473f33414da7199abca4d3720716b65a9a411356ccf9ac0cc5fd777c4ff4",
+    "scripts/pgv_png_overflow/verify_postgres.py": "9f9aac00f13c6d28c99862b67acfcc2ecefbe5c286348dd801f3682b1e905710",
     "scripts/pgv_png_ssr/verify_postgres.py": "338d4c5744236bb408d3e2e788846f2ed25b8342038dde99bb7634cc3be2f6c6",
     "scripts/pgv_png_ssr/verify_ssr.js": "c238c0cf568b5bcbec574eae49299afc08222e81eefe615ed7a4391c0cacbc41",
     "spec_auth.md": "d72c4ee23293d126aadbfd65ab410262af032ef8560f2fc9c14ee7b82fb8596a",
@@ -1360,12 +1382,13 @@
     "tests/integration/test_personal_demo_http.py": "0c72de66aab295778588c1e5f417bd02b616ee6fc3750a517c7226ceae8167f2",
     "tests/integration/test_personal_demo_upload_e2e.py": "eaccb67a430b8e5c784905dda1c5cb77e0b4082e158dde1d119cbaffbb8f9ba2",
     "tests/integration/test_pgv_png_fix.py": "d18f4d5c9741058b987a4537d1ac2074f8d49342004d542ebcf4a67923bc37ba",
+    "tests/integration/test_pgv_png_overflow.py": "ec42aff9f67b8038f85eaf567ea6ca08ae6cf0ab1bc46f2a8d5711e58fefa52a",
     "tests/integration/test_pgv_png_ssr.py": "aeac6fbbc790f60176c953e97841d0933ef00073aa46caa4eae4d13942d60947",
     "tests/unit/test_admin_resources.py": "3a8fad1275c0e4c1aa5102cd235c389ff2f5f6e865a330a5717e8434e4283eef",
     "tests/unit/test_admin_resources_gates.py": "227376957a4db449c5f923c2fad683e3496ac999bb286b7b5c231d861f7b83bd",
-    "tests/unit/test_auth00_inventory.py": "06c8d47ecab909bfac49e696d41bd6d9140210633511062f35d012096c9f70ba",
+    "tests/unit/test_auth00_inventory.py": "6bbf427a56886676f01bc89bd9bc84b104a8f8f321a2ee7c2a63beec1c1a2821",
     "tests/unit/test_auth00_local_output.py": "d1126bdb8c0f089f9b91b6e404209a5191b9586e8c8d4c37a44c31640a49d9cf",
-    "tests/unit/test_auth00_precommit.py": "75799d1035f3b67a4fa71d8a088ed891895f009b466862bc85887d31774b0513",
+    "tests/unit/test_auth00_precommit.py": "b80a8d2b9c145bf7dcfb1afb4b65170b29f8a1520b3546ca3b86671286cd76be",
     "tests/unit/test_auth04_routes.py": "535359903a609048b1e26b6479775b23430b845df356612b31dc6c2203193955",
     "tests/unit/test_auth11_scientific.py": "0136d5c7d3c261ed6a410d0b0412a28c1f994978511079358fa9f02185749b84",
     "tests/unit/test_auth12_ledger.py": "b518586f946dcd2a7b3171ee88e8c4a05ece7a361a6940561c51786c3f652340",
@@ -1392,6 +1415,8 @@
     "tests/unit/test_pgv14_accept.py": "a1afb4bf4b03111d91fae9db474c91089904a660376fa58894824ca414063a19",
     "tests/unit/test_pgv_png_gates.py": "0f8871e845eda200a43afd88ed12b37609e73b19c00084222e9d5a5f75e077a0",
     "tests/unit/test_pgv_png_ops.py": "4ec91a3e66f351399b3c6b1ee06781fc72ac6fbc71f8f3193b8733d976a33e10",
+    "tests/unit/test_pgv_png_overflow.py": "dc0bde58f480807e457a9fc23c7dc117c9c1cba5bfa9a5d49b8f81f13cb0b160",
+    "tests/unit/test_pgv_png_overflow_recovery.py": "cf156fbfbba650ce40a8a88356b9e6927fdc92220f4c084a6729168202cf675c",
     "tests/unit/test_pgv_png_ssr_gates.py": "7a2d3e0cc59599ebcec45cc0f30b5ba2dad1b247d4d3bcea69fde57c0f910dad",
     "validation/engine.py": "2c5c190e2e80726c756ba700b73f18e1dc8adc1dd46991cc83c0e540041baac4"
   },
@@ -13244,6 +13269,60 @@
       "admission": "privileged host operator; fresh labelled disposable resources only; no production DSN or public port; exact case/source/image/evidence fences; explicit hash-bound visual review"
     },
     {
+      "id": "internal_operation:pgv_png_overflow.native",
+      "kind": "internal_operation",
+      "method": "TEST",
+      "path": "pgv_png_overflow/host_renderer.cjs",
+      "operation": "internal_operation:pgv_png_overflow.native",
+      "evidence": [
+        {
+          "source": "scripts/pgv_png_overflow/host_renderer.cjs",
+          "line": 1,
+          "symbol": "test-only host launcher"
+        }
+      ],
+      "discovery": "manual-reviewed",
+      "policy": "ops.pgv_overflow_recovery",
+      "stage": "platform",
+      "stage_namespace": "service",
+      "resource": "isolated native test fixture",
+      "effects": [
+        "image_build",
+        "service_recreate",
+        "ipc_lifecycle",
+        "baseline_restore"
+      ],
+      "canonical_operation": "internal_operation:pgv_png_overflow.native",
+      "admission": "Explicit disposable PostgreSQL and host Chromium test process; not production launcher"
+    },
+    {
+      "id": "internal_operation:pgv_png_overflow.refusal_recovery",
+      "kind": "internal_operation",
+      "method": "CLI",
+      "path": "pgv_png_overflow/recover_refusal.py",
+      "operation": "internal_operation:pgv_png_overflow.refusal_recovery",
+      "evidence": [
+        {
+          "source": "scripts/pgv_png_overflow/recover_refusal.py",
+          "line": 1,
+          "symbol": "main"
+        }
+      ],
+      "discovery": "manual-reviewed",
+      "policy": "ops.pgv_overflow_recovery",
+      "stage": "platform",
+      "stage_namespace": "service",
+      "resource": "incident render attempt",
+      "effects": [
+        "image_build",
+        "service_recreate",
+        "ipc_lifecycle",
+        "baseline_restore"
+      ],
+      "canonical_operation": "internal_operation:pgv_png_overflow.refusal_recovery",
+      "admission": "Trusted operator CLI with pinned original Docker evidence and signed local stop proof; no HTTP access"
+    },
+    {
       "id": "legacy:app.py:10025:button",
       "kind": "legacy_widget",
       "method": "RERUN",
@@ -20702,7 +20781,7 @@
       "evidence": [
         {
           "source": "apps/print-renderer/src/server.ts",
-          "line": 328,
+          "line": 329,
           "symbol": "createRendererServer"
         }
       ],
@@ -20726,7 +20805,7 @@
       "evidence": [
         {
           "source": "apps/print-renderer/src/server.ts",
-          "line": 332,
+          "line": 333,
           "symbol": "createRendererServer"
         }
       ],
@@ -20750,7 +20829,7 @@
       "evidence": [
         {
           "source": "apps/print-renderer/src/server.ts",
-          "line": 349,
+          "line": 350,
           "symbol": "createRendererServer"
         }
       ],
@@ -20775,7 +20854,7 @@
       "evidence": [
         {
           "source": "apps/print-renderer/src/server.ts",
-          "line": 353,
+          "line": 354,
           "symbol": "createRendererServer"
         }
       ],
@@ -21470,7 +21549,7 @@
       "stage_namespace": "service"
     },
     {
-      "id": "worker:apps/api/document_render_worker.py:721",
+      "id": "worker:apps/api/document_render_worker.py:730",
       "kind": "worker",
       "method": "DISPATCH",
       "path": "run",
@@ -21478,7 +21557,7 @@
       "evidence": [
         {
           "source": "apps/api/document_render_worker.py",
-          "line": 721,
+          "line": 730,
           "symbol": "run"
         }
       ],
@@ -21495,7 +21574,7 @@
       "admission": "managed AUTH-13 path remains fenced; legacy print worker has cancellation/deadline monitoring, backend remains publisher"
     },
     {
-      "id": "worker:apps/api/document_render_worker.py:758",
+      "id": "worker:apps/api/document_render_worker.py:767",
       "kind": "worker",
       "method": "DISPATCH",
       "path": "target",
@@ -21503,7 +21582,7 @@
       "evidence": [
         {
           "source": "apps/api/document_render_worker.py",
-          "line": 758,
+          "line": 767,
           "symbol": "target"
         }
       ],
@@ -21519,7 +21598,7 @@
       "admission": "recheck revoke/grant/reservation + fencing before execution and publication"
     },
     {
-      "id": "worker:apps/api/document_render_worker.py:780",
+      "id": "worker:apps/api/document_render_worker.py:789",
       "kind": "worker",
       "method": "DISPATCH",
       "path": "self._loop",
@@ -21527,7 +21606,7 @@
       "evidence": [
         {
           "source": "apps/api/document_render_worker.py",
-          "line": 780,
+          "line": 789,
           "symbol": "self._loop"
         }
       ],
@@ -21543,7 +21622,7 @@
       "admission": "recheck revoke/grant/reservation + fencing before execution and publication"
     },
     {
-      "id": "worker:apps/api/png_renderer_client.py:398",
+      "id": "worker:apps/api/png_renderer_client.py:495",
       "kind": "worker",
       "method": "DISPATCH",
       "path": "watch",
@@ -21551,7 +21630,7 @@
       "evidence": [
         {
           "source": "apps/api/png_renderer_client.py",
-          "line": 398,
+          "line": 495,
           "symbol": "watch"
         }
       ],

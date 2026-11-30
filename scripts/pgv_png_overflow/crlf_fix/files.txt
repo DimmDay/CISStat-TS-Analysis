@@ -1,0 +1,13 @@
+docs/auth00/inventory.json
+scripts/auth00/inventory.py
+scripts/pgv_png_overflow/crlf_fix/README.md
+scripts/pgv_png_overflow/crlf_fix/delivery.json
+scripts/pgv_png_overflow/crlf_fix/files.txt
+scripts/pgv_png_overflow/crlf_fix/protocols/gates.txt
+scripts/pgv_png_overflow/crlf_fix/protocols/green.txt
+scripts/pgv_png_overflow/crlf_fix/protocols/incident-index.txt
+scripts/pgv_png_overflow/crlf_fix/protocols/local-evidence.zip
+scripts/pgv_png_overflow/crlf_fix/protocols/red.txt
+tests/unit/test_auth00_inventory.py
+tests/unit/test_auth00_precommit.py
+worklog/worklog12.md

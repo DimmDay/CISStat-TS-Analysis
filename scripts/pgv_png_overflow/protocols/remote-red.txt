@@ -1,0 +1,19 @@
+test_pgv_png_overflow (unittest.loader._FailedTest.test_pgv_png_overflow) ... ERROR
+
+======================================================================
+ERROR: test_pgv_png_overflow (unittest.loader._FailedTest.test_pgv_png_overflow)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_pgv_png_overflow
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/495ea0f1cb98/CISStat-PNG-OVERFLOW-98e8018/tests/unit/test_pgv_png_overflow.py", line 10, in <module>
+    from apps.api.png_renderer_client import RendererPageSetRefused, verified_rejection
+ImportError: cannot import name 'verified_rejection' from 'apps.api.png_renderer_client' (/workspace/scratch/495ea0f1cb98/CISStat-PNG-OVERFLOW-98e8018/apps/api/png_renderer_client.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

@@ -581,6 +581,10 @@ class DocumentRegistry(ABC):
     def list_jobs(self, run_id: str) -> list[DocumentJobRecord]:  # pragma: no cover
         raise NotImplementedError
 
+    def render_execution_states(self, run_id: str) -> dict[str, str]:
+        """Optional AUTH13 metadata, after the service verified run read access."""
+        return {}
+
     def list_open_jobs(self, limit: int = 100) -> list[DocumentJobRecord]:  # pragma: no cover
         """DOCLOG-5 (§11/§18): открытые (queued/rendering) jobs всего
         контура в порядке FIFO -- очередь воркера + backpressure."""
@@ -1521,6 +1525,14 @@ class PostgresDocumentRegistry(DocumentRegistry):
             rows = cur.fetchall()
         return [self._job_from_row(row) for row in rows]
 
+    def render_execution_states(self, run_id: str) -> dict[str, str]:
+        with self._connect() as conn, conn.cursor() as cur:
+            cur.execute("SELECT to_regclass('auth_worker_jobs')")
+            if not cur.fetchone()[0]:
+                return {}
+            cur.execute("SELECT external_id,state FROM auth_worker_jobs WHERE kind='render' AND run_id=%s", (run_id,))
+            return dict(cur.fetchall())
+
     def list_open_jobs(self, limit: int = 100) -> list[DocumentJobRecord]:
         with self._connect() as conn, conn.cursor() as cur:
             cur.execute(
@@ -2055,7 +2067,11 @@ class DocumentDeliveryService:
 
         pairs = self.list_print_documents(run_id, subject, session_id=session_id)
         renditions_by_revision: dict[str, list[DocumentRenditionRecord]] = {}
-        for job in self.registry.list_jobs(run_id):
+        latest_jobs: dict[str, dict[str, Any]] = {}
+        execution_states = self.registry.render_execution_states(run_id)
+        for job in sorted(self.registry.list_jobs(run_id), key=lambda item: (item.created_at, item.job_id)):
+            if job.print_revision_id:
+                latest_jobs[job.print_revision_id] = {**job.to_dict(), "rendition": None, "execution_state": execution_states.get(job.job_id)}
             if not job.print_revision_id or not job.rendition_id:
                 continue
             rendition = self.registry.get_rendition(job.rendition_id)
@@ -2083,6 +2099,7 @@ class DocumentDeliveryService:
                         "basis_kind": revision.basis_kind,
                         "basis_artifact_ids": list(revision.basis_artifact_ids),
                         "basis_fingerprint": revision.basis_fingerprint,
+                        "latest_job": latest_jobs.get(revision.print_revision_id),
                         "created_by": revision.created_by,
                         "created_at": revision.created_at,
                         "renditions": [

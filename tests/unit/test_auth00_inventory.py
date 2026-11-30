@@ -260,6 +260,21 @@ class InventoryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.mod.check(self.root)
 
+    def test_reviewed_cjs_crlf_is_portable_but_content_change_fails(self):
+        self.snapshot_fixture()
+        name = 'scripts/pgv_png_overflow/native.cjs'
+        self.put(name, 'const limit = 1;\nmodule.exports = limit;\n')
+        self.edit_review(lambda r: r['reviewed_sources'].append(name))
+        report = self.mod.build(self.root)
+        self.put('docs/auth00/inventory.json', self.mod.json_text(report))
+        self.put('docs/auth00/inventory.md', self.mod.markdown(report))
+        path = self.root / name
+        path.write_bytes(path.read_bytes().replace(b'\n', b'\r\n'))
+        self.mod.check(self.root)
+        path.write_bytes(path.read_bytes().replace(b'limit = 1', b'limit = 2'))
+        with self.assertRaises(ValueError):
+            self.mod.check(self.root)
+
     def test_binary_fingerprint_does_not_normalize_crlf(self):
         self.snapshot_fixture()
         path = self.root / 'payload.bin'

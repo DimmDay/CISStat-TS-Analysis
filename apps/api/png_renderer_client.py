@@ -110,6 +110,7 @@ class RendererPayloadTooLarge(RendererClientError):
 
 class RendererPageSetRefused(RendererPayloadTooLarge):
     """Terminal layout/page budget refusal; retain renderer machine code."""
+
     code = "render_content_overflow"
 
 
@@ -136,6 +137,46 @@ class RendererCancelled(RendererClientError):
 
 class RendererUnavailable(RendererClientError):
     """Сеть/refused/прочие 5xx (transient -- AC24)."""
+
+
+def verified_rejection(error, payload):
+    """Only a full request-bound terminal reply is positive remote stop evidence.
+
+    The parent rechecks this after the joined pure-child transfer. A status code,
+    error class, socket close or a retryable header alone proves no remote stop.
+    """
+    import hashlib
+
+    if not isinstance(error, RendererPageSetRefused) or not isinstance(payload, dict):
+        return None
+    value = getattr(error, "completion", None)
+    keys = {
+        "schema_version",
+        "request_id",
+        "payload_sha256",
+        "stopped",
+        "outcome",
+        "code",
+    }
+    if not isinstance(value, dict) or set(value) != keys:
+        return None
+    try:
+        digest = hashlib.sha256(
+            json.dumps(payload, ensure_ascii=False, allow_nan=False).encode("utf-8")
+        ).hexdigest()
+    except (TypeError, ValueError):
+        return None
+    if (
+        value["schema_version"] != "pgv.render_completion/1"
+        or value["request_id"] != payload.get("request_id")
+        or value["payload_sha256"] != digest
+        or value["stopped"] is not True
+        or value["outcome"] != "rejected"
+        or value["code"] != error.code
+        or value["code"] not in {"render_content_overflow", "export_too_large"}
+    ):
+        return None
+    return dict(value)
 
 
 def _error_code_of(body: bytes) -> str:
@@ -175,12 +216,21 @@ def renderer_timeout_from_env(env: dict | None = None) -> float:
         value = float(raw)
     except ValueError:
         return DEFAULT_TIMEOUT_S
-    return min(value, DEFAULT_TIMEOUT_S) if math.isfinite(value) and value > 0 else DEFAULT_TIMEOUT_S
+    return (
+        min(value, DEFAULT_TIMEOUT_S)
+        if math.isfinite(value) and value > 0
+        else DEFAULT_TIMEOUT_S
+    )
 
 
 def _ipc_path(path: str) -> str:
-    if (not path or "\0" in path or not posixpath.isabs(path)
-            or posixpath.normpath(path) != path or len(os.fsencode(path)) > 100):
+    if (
+        not path
+        or "\0" in path
+        or not posixpath.isabs(path)
+        or posixpath.normpath(path) != path
+        or len(os.fsencode(path)) > 100
+    ):
         raise RendererDependencyUnavailable("renderer_ipc_invalid_path")
     return path
 
@@ -196,10 +246,16 @@ def _validate_unix_endpoint(path: str) -> None:
         raise RendererDependencyUnavailable("renderer_ipc_symlink_directory")
     directory = parent.lstat()
     endpoint = os.lstat(path)
-    if (not stat.S_ISDIR(directory.st_mode) or directory.st_uid != 10001
-            or directory.st_gid != 10001 or stat.S_IMODE(directory.st_mode) != 0o750
-            or not stat.S_ISSOCK(endpoint.st_mode) or endpoint.st_uid != 10001
-            or endpoint.st_gid != 10001 or stat.S_IMODE(endpoint.st_mode) != 0o660):
+    if (
+        not stat.S_ISDIR(directory.st_mode)
+        or directory.st_uid != 10001
+        or directory.st_gid != 10001
+        or stat.S_IMODE(directory.st_mode) != 0o750
+        or not stat.S_ISSOCK(endpoint.st_mode)
+        or endpoint.st_uid != 10001
+        or endpoint.st_gid != 10001
+        or stat.S_IMODE(endpoint.st_mode) != 0o660
+    ):
         raise RendererDependencyUnavailable("renderer_ipc_unsafe_permissions")
 
 
@@ -258,12 +314,13 @@ class PngRendererClient:
         env: dict | None = None,
     ) -> None:
         source = os.environ if env is None else env
-        self.ipc_socket = (str(source.get(ENV_RENDERER_IPC, "")).strip()
-                           if ipc_socket is None else ipc_socket)
+        self.ipc_socket = (
+            str(source.get(ENV_RENDERER_IPC, "")).strip()
+            if ipc_socket is None
+            else ipc_socket
+        )
         self.base_url = (
-            base_url
-            if base_url is not None
-            else renderer_url_from_env(env)
+            base_url if base_url is not None else renderer_url_from_env(env)
         ).rstrip("/")
         self.timeout_s = (
             timeout_s if timeout_s is not None else renderer_timeout_from_env(env)
@@ -273,7 +330,10 @@ class PngRendererClient:
         )
 
     def render_page(
-        self, payload: dict, *, timeout_s: float | None = None,
+        self,
+        payload: dict,
+        *,
+        timeout_s: float | None = None,
         cancel_event: threading.Event | None = None,
     ) -> bytes:
         """POST /v1/render -> PNG-байты страницы (проверены по подписи).
@@ -295,9 +355,9 @@ class PngRendererClient:
         # transient-переоткладывание. Сообщение несёт только тип
         # дефекта (AC21: payload в job-записи не хранится).
         try:
-            body = json.dumps(
-                payload, ensure_ascii=False, allow_nan=False
-            ).encode("utf-8")
+            body = json.dumps(payload, ensure_ascii=False, allow_nan=False).encode(
+                "utf-8"
+            )
         except (TypeError, ValueError) as exc:
             raise RendererPayloadInvalid(
                 "invalid_payload: payload не сериализуем в JSON "
@@ -311,7 +371,14 @@ class PngRendererClient:
         )
         try:
             if self.ipc_socket:
-                data = self._unix_request("POST", "/v1/render", body, effective_timeout, MAX_PNG_BYTES, cancel_event)
+                data = self._unix_request(
+                    "POST",
+                    "/v1/render",
+                    body,
+                    effective_timeout,
+                    MAX_PNG_BYTES,
+                    cancel_event,
+                )
             else:
                 request = urllib.request.Request(
                     url,
@@ -322,14 +389,18 @@ class PngRendererClient:
                     },
                     method="POST",
                 )
-                with urllib.request.urlopen(request, timeout=effective_timeout) as response:
+                with urllib.request.urlopen(
+                    request, timeout=effective_timeout
+                ) as response:
                     data = response.read(MAX_PNG_BYTES + 1)
                     if len(data) > MAX_PNG_BYTES:
-                        raise RendererBadOutput("renderer_bad_output: response cap50MiB")
+                        raise RendererBadOutput(
+                            "renderer_bad_output: response cap50MiB"
+                        )
         except urllib.error.HTTPError as exc:
             detail = b""
             try:
-                detail = exc.read()
+                detail = exc.read(MAX_CONTROL_BYTES + 1)
             except Exception:  # noqa: BLE001 -- тело может быть нечитаемо
                 detail = b""
             code = _error_code_of(detail)
@@ -337,8 +408,22 @@ class PngRendererClient:
                 raise RendererPayloadInvalid(
                     f"invalid_payload: контейнер отклонил payload ({code or exc.code})"
                 ) from None
-            if exc.code == 413 and code in ("export_too_large", "render_content_overflow"):
-                raise (RendererExportTooLarge if code == "export_too_large" else RendererPageSetRefused)(code + ": page set refused") from None
+            if exc.code == 413 and code in (
+                "export_too_large",
+                "render_content_overflow",
+            ):
+                error = (
+                    RendererExportTooLarge
+                    if code == "export_too_large"
+                    else RendererPageSetRefused
+                )(code + ": page set refused")
+                if len(detail) <= MAX_CONTROL_BYTES:
+                    try:
+                        error.completion = json.loads(detail).get("completion")
+                    except (ValueError, AttributeError):
+                        pass
+                    error.completion = verified_rejection(error, payload)
+                raise error from None
             if exc.code == 413 or code == "payload_too_large":
                 raise RendererPayloadTooLarge(
                     "payload_too_large: payload превышает лимит контейнера (§7)"
@@ -371,7 +456,13 @@ class PngRendererClient:
                 f"renderer_unavailable: контейнер недоступен ({type(reason).__name__})"
             ) from None
         # §11: битые байты не выдаются за валидные -- гейт до staging.
-        if not (data.startswith(PNG_SIGNATURE) or (payload.get("options", {}).get("page_set") is True and data.startswith(b"PK\x03\x04"))):
+        if not (
+            data.startswith(PNG_SIGNATURE)
+            or (
+                payload.get("options", {}).get("page_set") is True
+                and data.startswith(b"PK\x03\x04")
+            )
+        ):
             raise RendererBadOutput(
                 "renderer_bad_output: ответ контейнера не PNG (протокольное "
                 "нарушение; байты не stage'ятся)"
@@ -389,44 +480,77 @@ class PngRendererClient:
         stop = threading.Event()
         reason = []
         deadline = time.monotonic() + budget
+
         def watch():
             while not stop.wait(0.01):
                 if cancel_event is not None and cancel_event.is_set():
-                    reason.append("cancel");connection.abort();return
+                    reason.append("cancel")
+                    connection.abort()
+                    return
                 if time.monotonic() >= deadline:
-                    reason.append("timeout");connection.abort();return
-        watcher = threading.Thread(target=watch, name="cisstat-render-ipc-deadline", daemon=True)
+                    reason.append("timeout")
+                    connection.abort()
+                    return
+
+        watcher = threading.Thread(
+            target=watch, name="cisstat-render-ipc-deadline", daemon=True
+        )
         watcher.start()
         response = None
         try:
-            connection.request(method, target, body=body, headers={
-                "Host": "renderer.local", "Content-Type": "application/json",
-                "Accept": "image/png, application/zip, application/json", "Connection": "close",
-            })
+            connection.request(
+                method,
+                target,
+                body=body,
+                headers={
+                    "Host": "renderer.local",
+                    "Content-Type": "application/json",
+                    "Accept": "image/png, application/zip, application/json",
+                    "Connection": "close",
+                },
+            )
             response = connection.getresponse()
             cap = limit if response.status == 200 else MAX_CONTROL_BYTES
             data = response.read(cap + 1)
             if reason or time.monotonic() >= deadline:
                 raise TimeoutError()
             if len(data) > cap:
-                raise RendererBadOutput("renderer_bad_output: bounded response exceeded")
+                raise RendererBadOutput(
+                    "renderer_bad_output: bounded response exceeded"
+                )
             if response.status != 200:
-                raise urllib.error.HTTPError("http://renderer.local" + target,
-                    response.status, "renderer response", response.headers, io.BytesIO(data))
+                raise urllib.error.HTTPError(
+                    "http://renderer.local" + target,
+                    response.status,
+                    "renderer response",
+                    response.headers,
+                    io.BytesIO(data),
+                )
             return data
         except urllib.error.HTTPError:
             raise
-        except (OSError, ValueError, http.client.HTTPException, RendererCancelled) as exc:
-            if reason == ["cancel"] or (cancel_event is not None and cancel_event.is_set()):
+        except (
+            OSError,
+            ValueError,
+            http.client.HTTPException,
+            RendererCancelled,
+        ) as exc:
+            if reason == ["cancel"] or (
+                cancel_event is not None and cancel_event.is_set()
+            ):
                 raise RendererCancelled("render_cancelled") from None
             if reason == ["timeout"] or isinstance(exc, TimeoutError):
                 raise RendererTimeout("render_timeout: absolute IPC deadline") from None
-            raise RendererUnavailable(f"renderer_unavailable: IPC {type(exc).__name__}") from None
+            raise RendererUnavailable(
+                f"renderer_unavailable: IPC {type(exc).__name__}"
+            ) from None
         finally:
-            stop.set();connection.abort()
+            stop.set()
+            connection.abort()
             if response is not None:
                 response.close()
-            connection.close();watcher.join(timeout=0.2)
+            connection.close()
+            watcher.join(timeout=0.2)
 
     def readiness(self) -> dict:
         """GET /readyz контейнера (ops-диагностика; НЕ участвует в
@@ -436,22 +560,23 @@ class PngRendererClient:
             raise RendererDependencyUnavailable("renderer_disabled")
         if self.ipc_socket:
             try:
-                return json.loads(self._unix_request("GET", "/readyz", None,
-                    self.timeout_s, MAX_CONTROL_BYTES, None).decode("utf-8"))
+                return json.loads(
+                    self._unix_request(
+                        "GET", "/readyz", None, self.timeout_s, MAX_CONTROL_BYTES, None
+                    ).decode("utf-8")
+                )
             except urllib.error.HTTPError as exc:
                 raise RendererClientError(f"readyz ответил {exc.code}") from None
             except (OSError, ValueError, http.client.HTTPException) as exc:
-                raise RendererUnavailable(f"renderer_unavailable: {type(exc).__name__}") from None
-        request = urllib.request.Request(
-            f"{self.base_url}/readyz", method="GET"
-        )
+                raise RendererUnavailable(
+                    f"renderer_unavailable: {type(exc).__name__}"
+                ) from None
+        request = urllib.request.Request(f"{self.base_url}/readyz", method="GET")
         try:
             with urllib.request.urlopen(request, timeout=self.timeout_s) as response:
                 return json.loads(response.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
-            raise RendererClientError(
-                f"readyz ответил {exc.code}"
-            ) from None
+            raise RendererClientError(f"readyz ответил {exc.code}") from None
         except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
             raise RendererUnavailable(
                 f"renderer_unavailable: контейнер недоступен ({type(exc).__name__})"

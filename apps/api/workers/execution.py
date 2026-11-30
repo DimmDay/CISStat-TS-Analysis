@@ -20,6 +20,7 @@ class Execution:
         self.proof = authority.seal_stop(claim, StopProof(True, None, 0, "not_started"))
         self.published = False
         self.remote = False
+        self.failure_code = None
 
     def run(self, target, *args, remote=False, **kwargs):
         from apps.api.scientific import ACTIVE_ADMISSION, ScientificAdmission
@@ -73,9 +74,30 @@ class Execution:
             save(self.claim, self.proof)
             return result
         except WorkFailed as exc:
-            self.proof = self.authority.seal_stop(
-                self.claim, exc.proof, remote_unknown=remote
-            )
+            completion = None
+            if remote and args:
+                from .render import print_bytes
+                from apps.api.png_renderer_client import verified_rejection
+
+                if (
+                    target is print_bytes
+                    and exc.proof.stopped
+                    and exc.proof.exit_code == 0
+                    and exc.proof.outcome == "completed"
+                ):
+                    completion = verified_rejection(exc.error, args[0])
+            if completion is not None:
+                self.failure_code = completion["code"]
+                self.proof = self.authority.seal_stop(
+                    self.claim,
+                    exc.proof,
+                    remote_unknown=False,
+                    remote_completion=completion,
+                )
+            else:
+                self.proof = self.authority.seal_stop(
+                    self.claim, exc.proof, remote_unknown=remote
+                )
             from .spool import save
 
             save(self.claim, self.proof)
@@ -120,7 +142,9 @@ class Execution:
                     self.claim.worker_id, expected_fence=self.claim.fence
                 )
             else:
-                self.authority.stopped(self.claim, self.proof, code=code)
+                self.authority.stopped(
+                    self.claim, self.proof, code=self.failure_code or code
+                )
         except Exception:
             pass
 

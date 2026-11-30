@@ -1,0 +1,181 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+Verified Node v22.23.5
+Локальные гейты (база 98e80182, AUTH-00 target=INDEX): pgv-png-overflow, pgv1314cert, auth00
+
+=== ГЕЙТ pgv-png-overflow (pgv_png_overflow.yml contracts) — Real frozen SVG geometry, bound terminal refusal and durable job navigation
+    $ /workspace/scratch/495ea0f1cb98/overflow-venv/bin/python -m unittest tests.unit.test_pgv_png_overflow tests.unit.test_pgv_png_overflow_recovery -v
+test_bound_ack_round_trips_the_real_child_error_protocol (tests.unit.test_pgv_png_overflow.RejectionProof.test_bound_ack_round_trips_the_real_child_error_protocol) ... ok
+test_only_owned_print_call_and_bound_completion_can_settle (tests.unit.test_pgv_png_overflow.RejectionProof.test_only_owned_print_call_and_bound_completion_can_settle) ... ok
+test_only_one_original_request_rejection_is_evidence (tests.unit.test_pgv_png_overflow_recovery.LegacyRefusalEvidence.test_only_one_original_request_rejection_is_evidence) ... ok
+test_empty_or_skipped_cases_are_not_a_pass (tests.unit.test_pgv_png_overflow_recovery.StrictNativeGate.test_empty_or_skipped_cases_are_not_a_pass) ... ok
+test_missing_runtime_is_not_a_pass (tests.unit.test_pgv_png_overflow_recovery.StrictNativeGate.test_missing_runtime_is_not_a_pass) ... Disposable CISSTAT_AUTH_TEST_DSN and real CISSTAT_TEST_CHROMIUM_PATH required; no tests ran.
+Disposable CISSTAT_AUTH_TEST_DSN and real CISSTAT_TEST_CHROMIUM_PATH required; no tests ran.
+Disposable CISSTAT_AUTH_TEST_DSN and real CISSTAT_TEST_CHROMIUM_PATH required; no tests ran.
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.009s
+
+OK
+    $ node node_modules/jest/bin/jest.js --runInBand --runTestsByPath scripts/pgv_png_overflow/layout.test.tsx scripts/pgv_png_overflow/navigation.test.tsx
+(node:50) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Test Suites: 2 passed, 2 total
+Tests:       6 passed, 6 total
+Snapshots:   0 total
+Time:        4.973 s
+Ran all test suites within paths "scripts/pgv_png_overflow/layout.test.tsx", "scripts/pgv_png_overflow/navigation.test.tsx".
+    $ /workspace/scratch/495ea0f1cb98/overflow-venv/bin/python scripts/pgv_png_overflow/check_routes.py
+DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using python library for writing JSON byte strings
+{"status": "ok", "actual_api": 288, "inventory_api": 288, "registry_bindings": 292, "inventory_entries": 678, "added": [], "missing": []}
+{"status": "ok", "added": [], "removed": [], "existing_route_semantics_preserved": true, "response_change": "optional latest_job metadata per print revision; existing GET"}
+--- pgv-png-overflow: PASS (12.7 c)
+
+=== ГЕЙТ pgv1314cert (pgv1314cert.yml controls + local-evidence) — PGV13/14 controls and full Node22 CI pipeline, including both production builds
+    (установка зависимостей пропущена: --skip-install)
+    $ /workspace/scratch/495ea0f1cb98/overflow-venv/bin/python -m unittest tests.unit.test_pgv1314_certification tests.unit.test_pgv1314_ci -v
+test_changed_runtime_cannot_reuse_prebuilt_images (tests.unit.test_pgv1314_certification.CertificationTests.test_changed_runtime_cannot_reuse_prebuilt_images) ... ok
+test_delivery_manifest_is_host_only_after_docs_commit (tests.unit.test_pgv1314_certification.CertificationTests.test_delivery_manifest_is_host_only_after_docs_commit)
+A docs/cert commit may ship the root delivery manifest; runtime bytes cannot. ... ok
+test_evidence_paths_are_confined_and_hashes_required (tests.unit.test_pgv1314_certification.CertificationTests.test_evidence_paths_are_confined_and_hashes_required) ... ok
+test_expectations_preserve_known_numeric_and_reused_oracles (tests.unit.test_pgv1314_certification.CertificationTests.test_expectations_preserve_known_numeric_and_reused_oracles) ... ok
+test_foreign_image_revision_volume_and_compiled_substitution_fail (tests.unit.test_pgv1314_certification.CertificationTests.test_foreign_image_revision_volume_and_compiled_substitution_fail) ... ok
+test_issue_revalidates_pages_and_writes_an_immutable_scoped_certificate (tests.unit.test_pgv1314_certification.CertificationTests.test_issue_revalidates_pages_and_writes_an_immutable_scoped_certificate) ... ok
+test_jest_exact_multiset_remains_required_with_duplicate_parameter_titles (tests.unit.test_pgv1314_certification.CertificationTests.test_jest_exact_multiset_remains_required_with_duplicate_parameter_titles) ... ok
+test_jest_mismatch_names_the_case_delta_and_counts (tests.unit.test_pgv1314_certification.CertificationTests.test_jest_mismatch_names_the_case_delta_and_counts) ... ok
+test_jest_rejects_pending_empty_wrong_selection_and_zero_exit_lie (tests.unit.test_pgv1314_certification.CertificationTests.test_jest_rejects_pending_empty_wrong_selection_and_zero_exit_lie) ... ok
+test_limits_need_exact_terminal_error_and_same_candidate (tests.unit.test_pgv1314_certification.CertificationTests.test_limits_need_exact_terminal_error_and_same_candidate) ... ok
+test_missing_case_duplicate_case_and_missing_worker_checks_fail (tests.unit.test_pgv1314_certification.CertificationTests.test_missing_case_duplicate_case_and_missing_worker_checks_fail) ... ok
+test_native_metrics_mutant_is_rejected (tests.unit.test_pgv1314_certification.CertificationTests.test_native_metrics_mutant_is_rejected) ... ok
+test_native_refusal_harness_rejects_wrong_http_code_retryability_and_png_success (tests.unit.test_pgv1314_certification.CertificationTests.test_native_refusal_harness_rejects_wrong_http_code_retryability_and_png_success) ... ok
+test_old_capture_is_not_native_evidence (tests.unit.test_pgv1314_certification.CertificationTests.test_old_capture_is_not_native_evidence) ... ok
+test_resume_prints_the_existing_capture_chain_without_executing_apply (tests.unit.test_pgv1314_certification.CertificationTests.test_resume_prints_the_existing_capture_chain_without_executing_apply) ... ok
+test_scientific_session_and_remaining_holds_fail (tests.unit.test_pgv1314_certification.CertificationTests.test_scientific_session_and_remaining_holds_fail) ... ok
+test_strict_junit_rejects_skips_xfail_missing_duplicates_and_substitutes (tests.unit.test_pgv1314_certification.CertificationTests.test_strict_junit_rejects_skips_xfail_missing_duplicates_and_substitutes) ... ok
+test_task_flags_cannot_be_issued_without_native_validation (tests.unit.test_pgv1314_certification.CertificationTests.test_task_flags_cannot_be_issued_without_native_validation) ... ok
+test_valid_context_is_task_scoped (tests.unit.test_pgv1314_certification.CertificationTests.test_valid_context_is_task_scoped) ... ok
+test_weakening_document_ocr_expectations_is_not_allowed (tests.unit.test_pgv1314_certification.CertificationTests.test_weakening_document_ocr_expectations_is_not_allowed) ... ok
+test_default_gate_runs_full_ci_pipeline_and_has_its_dependencies (tests.unit.test_pgv1314_ci.CIParityTests.test_default_gate_runs_full_ci_pipeline_and_has_its_dependencies) ... ok
+test_diagnostics_show_reason_but_redact_credentials_and_bound_output (tests.unit.test_pgv1314_ci.CIParityTests.test_diagnostics_show_reason_but_redact_credentials_and_bound_output) ... ok
+test_driver_rejects_wrong_node_major_before_claiming_parity (tests.unit.test_pgv1314_ci.CIParityTests.test_driver_rejects_wrong_node_major_before_claiming_parity) ... ok
+test_driver_runs_same_pipeline_outside_checkout_and_keeps_failure (tests.unit.test_pgv1314_ci.CIParityTests.test_driver_runs_same_pipeline_outside_checkout_and_keeps_failure) ... ok
+test_evidence_validation_failure_has_a_real_hashed_diagnostic_log (tests.unit.test_pgv1314_ci.CIParityTests.test_evidence_validation_failure_has_a_real_hashed_diagnostic_log) ... ok
+test_node22_driver_preserves_an_explicit_output_path (tests.unit.test_pgv1314_ci.CIParityTests.test_node22_driver_preserves_an_explicit_output_path) ... ok
+test_route_failure_keeps_stderr_diagnostics_and_nonzero_exit (tests.unit.test_pgv1314_ci.CIParityTests.test_route_failure_keeps_stderr_diagnostics_and_nonzero_exit) ... ok
+test_route_stderr_is_separate_hashed_evidence_and_stdout_is_strict_json (tests.unit.test_pgv1314_ci.CIParityTests.test_route_stderr_is_separate_hashed_evidence_and_stdout_is_strict_json) ... ok
+test_route_stdout_noise_is_still_rejected_even_with_valid_json_last (tests.unit.test_pgv1314_ci.CIParityTests.test_route_stdout_noise_is_still_rejected_even_with_valid_json_last) ... ok
+test_timeout_has_a_stage_and_diagnostic_log (tests.unit.test_pgv1314_ci.CIParityTests.test_timeout_has_a_stage_and_diagnostic_log) ... ok
+test_web_build_error_is_visible_and_cannot_become_pass (tests.unit.test_pgv1314_ci.CIParityTests.test_web_build_error_is_visible_and_cannot_become_pass) ... ok
+test_workflow_uses_one_absolute_runner_temp_path_for_run_and_upload (tests.unit.test_pgv1314_ci.CIParityTests.test_workflow_uses_one_absolute_runner_temp_path_for_run_and_upload) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.038s
+
+OK
+    $ /workspace/scratch/495ea0f1cb98/overflow-venv/bin/python scripts/pgv1314cert/cifix/verify_ci_local.py
+{"node": "v22.23.5", "local_evidence": "/workspace/scratch/495ea0f1cb98/pgv1314-local-q0v3n9mj/evidence", "scope": "complete CI procedure, not controls only"}
+PGV13/14 local: workspace_dependencies
+PGV13/14 local: renderer_build
+PGV13/14 local: pytest
+PGV13/14 local: print_jest
+PGV13/14 local: typography
+PGV13/14 local: windows_parity
+PGV13/14 local: routes
+PGV13/14 local: inventory
+PGV13/14 local: typecheck
+PGV13/14 local: web_builds
+{"state": "PASS", "passed": true, "task_certification": {"PGV-13": false, "PGV-14": false}}
+--- pgv1314cert: PASS (179.9 c)
+
+=== ГЕЙТ auth00 (auth00.yml) — AUTH-00 inventory + Git snapshot parity (default INDEX)
+    AUTH-00 full log: /workspace/scratch/495ea0f1cb98/CISStat-PNG-OVERFLOW-98e8018/logs/local_gates/auth00.log
+    $ /workspace/scratch/495ea0f1cb98/overflow-venv/bin/python scripts/auth00/check_committed.py --target index
+auth00 INDEX-parity: ok (608 discovery surfaces; full reviewed inventory/source parity)
+    $ /workspace/scratch/495ea0f1cb98/overflow-venv/bin/python -m unittest discover -s tests/unit -p test_auth00*.py -v
+test_auth06_migration_manifest_contains_only_application_sources (test_auth00_inventory.InventoryTests.test_auth06_migration_manifest_contains_only_application_sources) ... ok
+test_binary_fingerprint_does_not_normalize_crlf (test_auth00_inventory.InventoryTests.test_binary_fingerprint_does_not_normalize_crlf) ... ok
+test_binding_threat_reference_must_exist (test_auth00_inventory.InventoryTests.test_binding_threat_reference_must_exist) ... ok
+test_changed_next_proxy_requires_review (test_auth00_inventory.InventoryTests.test_changed_next_proxy_requires_review) ... ok
+test_crlf_checkout_does_not_change_source_fingerprints (test_auth00_inventory.InventoryTests.test_crlf_checkout_does_not_change_source_fingerprints) ... ok
+test_disabled_docs_do_not_invent_framework_routes (test_auth00_inventory.InventoryTests.test_disabled_docs_do_not_invent_framework_routes) ... ok
+test_duplicate_method_path_fails (test_auth00_inventory.InventoryTests.test_duplicate_method_path_fails) ... ok
+test_dynamic_path_is_not_silently_ignored (test_auth00_inventory.InventoryTests.test_dynamic_path_is_not_silently_ignored) ... ok
+test_factory_expands_both_mounts_without_losing_key_gate (test_auth00_inventory.InventoryTests.test_factory_expands_both_mounts_without_losing_key_gate) ... ok
+test_foreign_asgi_root_requires_review (test_auth00_inventory.InventoryTests.test_foreign_asgi_root_requires_review) ... ok
+test_foreign_http_server_requires_review (test_auth00_inventory.InventoryTests.test_foreign_http_server_requires_review) ... ok
+test_functional_route_registration_is_not_silently_skipped (test_auth00_inventory.InventoryTests.test_functional_route_registration_is_not_silently_skipped) ... ok
+test_generic_model_jobs_are_classified_as_tuning (test_auth00_inventory.InventoryTests.test_generic_model_jobs_are_classified_as_tuning) ... ok
+test_guard_body_change_invalidates_snapshot (test_auth00_inventory.InventoryTests.test_guard_body_change_invalidates_snapshot) ... ok
+test_installed_typescript_does_not_change_repository_inventory (test_auth00_inventory.InventoryTests.test_installed_typescript_does_not_change_repository_inventory) ... ok
+test_invalid_methods_cannot_be_split_into_characters (test_auth00_inventory.InventoryTests.test_invalid_methods_cannot_be_split_into_characters) ... ok
+test_manual_extra_cannot_invent_an_http_route (test_auth00_inventory.InventoryTests.test_manual_extra_cannot_invent_an_http_route) ... ok
+test_method_path_prefix_and_dependencies (test_auth00_inventory.InventoryTests.test_method_path_prefix_and_dependencies) ... ok
+test_named_bypass_surfaces_are_present (test_auth00_inventory.InventoryTests.test_named_bypass_surfaces_are_present) ... ok
+test_nested_router_and_multiple_methods (test_auth00_inventory.InventoryTests.test_nested_router_and_multiple_methods) ... ok
+test_new_registration_form_requires_collector_review (test_auth00_inventory.InventoryTests.test_new_registration_form_requires_collector_review) ... ok
+test_new_route_cannot_inherit_a_generic_allow_classification (test_auth00_inventory.InventoryTests.test_new_route_cannot_inherit_a_generic_allow_classification) ... ok
+test_pgv09_pgv10_documentation_surfaces_are_honestly_classified (test_auth00_inventory.InventoryTests.test_pgv09_pgv10_documentation_surfaces_are_honestly_classified) ... ok
+test_pgv13_uds_watchdog_is_control_not_render_authority (test_auth00_inventory.InventoryTests.test_pgv13_uds_watchdog_is_control_not_render_authority) ... ok
+test_policy_drift_and_unclassified_entry_are_rejected (test_auth00_inventory.InventoryTests.test_policy_drift_and_unclassified_entry_are_rejected) ... ok
+test_policy_threat_reference_must_exist (test_auth00_inventory.InventoryTests.test_policy_threat_reference_must_exist) ... ok
+test_real_new_route_has_no_review_binding (test_auth00_inventory.InventoryTests.test_real_new_route_has_no_review_binding) ... ok
+test_repository_snapshot_and_all_entries_classified (test_auth00_inventory.InventoryTests.test_repository_snapshot_and_all_entries_classified) ... ok
+test_review_cannot_overwrite_a_discovered_path (test_auth00_inventory.InventoryTests.test_review_cannot_overwrite_a_discovered_path) ... ok
+test_reviewed_application_source_change_still_invalidates_snapshot (test_auth00_inventory.InventoryTests.test_reviewed_application_source_change_still_invalidates_snapshot) ... ok
+test_reviewed_cjs_crlf_is_portable_but_content_change_fails (test_auth00_inventory.InventoryTests.test_reviewed_cjs_crlf_is_portable_but_content_change_fails) ... ok
+test_reviewed_dependency_sources_require_catalogue_correction (test_auth00_inventory.InventoryTests.test_reviewed_dependency_sources_require_catalogue_correction) ... ok
+test_reviewed_dockerfile_crlf_is_portable_but_content_drift_fails (test_auth00_inventory.InventoryTests.test_reviewed_dockerfile_crlf_is_portable_but_content_drift_fails) ... ok
+test_reviewed_env_example_crlf_portable_content_change_fails (test_auth00_inventory.InventoryTests.test_reviewed_env_example_crlf_portable_content_change_fails) ... ok
+test_reviewed_password_blocklist_fingerprint_is_checkout_portable (test_auth00_inventory.InventoryTests.test_reviewed_password_blocklist_fingerprint_is_checkout_portable) ... ok
+test_reviewed_sql_fingerprint_is_checkout_portable (test_auth00_inventory.InventoryTests.test_reviewed_sql_fingerprint_is_checkout_portable) ... ok
+test_shared_next_proxy_discovery (test_auth00_inventory.InventoryTests.test_shared_next_proxy_discovery) ... ok
+test_trailing_slash_is_a_distinct_route (test_auth00_inventory.InventoryTests.test_trailing_slash_is_a_distinct_route) ... ok
+test_unmounted_router_fails (test_auth00_inventory.InventoryTests.test_unmounted_router_fails) ... ok
+test_utf8_bom_is_supported (test_auth00_inventory.InventoryTests.test_utf8_bom_is_supported) ... ok
+test_auth00_checks_prepared_snapshot_before_slow_unit_suite (test_auth00_local_output.LocalOutputTests.test_auth00_checks_prepared_snapshot_before_slow_unit_suite) ... ok
+test_failed_step_and_unicode_output_saved_without_losing_exit (test_auth00_local_output.LocalOutputTests.test_failed_step_and_unicode_output_saved_without_losing_exit) ... ok
+test_other_gate_keeps_original_execution_and_creates_no_auth00_log (test_auth00_local_output.LocalOutputTests.test_other_gate_keeps_original_execution_and_creates_no_auth00_log) ... ok
+test_passed_auth00_log_contains_all_steps (test_auth00_local_output.LocalOutputTests.test_passed_auth00_log_contains_all_steps) ... ok
+test_real_cp1252_console_supports_heading_child_output_and_failure_summary (test_auth00_local_output.LocalOutputTests.test_real_cp1252_console_supports_heading_child_output_and_failure_summary) ... ok
+test_summary_does_not_prescribe_staging_for_worktree_drift (test_auth00_local_output.LocalOutputTests.test_summary_does_not_prescribe_staging_for_worktree_drift) ... ok
+test_summary_repeats_snapshot_failure_and_manual_staging_hint (test_auth00_local_output.LocalOutputTests.test_summary_repeats_snapshot_failure_and_manual_staging_hint) ... ok
+test_cjs_line_endings_match_both_ways_without_staging_or_hiding_drift (test_auth00_precommit.PrecommitTests.test_cjs_line_endings_match_both_ways_without_staging_or_hiding_drift) ... ok
+test_crlf_index_dockerfile_matches_lf_worktree (test_auth00_precommit.PrecommitTests.test_crlf_index_dockerfile_matches_lf_worktree) ... ok
+test_crlf_index_env_example_matches_lf_worktree_without_staging (test_auth00_precommit.PrecommitTests.test_crlf_index_env_example_matches_lf_worktree_without_staging) ... ok
+test_crlf_worktree_matches_lf_index (test_auth00_precommit.PrecommitTests.test_crlf_worktree_matches_lf_index) ... ok
+test_empty_index_is_not_pass (test_auth00_precommit.PrecommitTests.test_empty_index_is_not_pass) ... ok
+test_format_only_drift_is_explicit_and_still_fails (test_auth00_precommit.PrecommitTests.test_format_only_drift_is_explicit_and_still_fails) ... ok
+test_head_does_not_silently_fall_back_to_index (test_auth00_precommit.PrecommitTests.test_head_does_not_silently_fall_back_to_index) ... ok
+test_ignored_page_still_blocks_pass (test_auth00_precommit.PrecommitTests.test_ignored_page_still_blocks_pass) ... ok
+test_index_drift_names_partial_staging_and_source (test_auth00_precommit.PrecommitTests.test_index_drift_names_partial_staging_and_source) ... ok
+test_invalid_inventory_drift_has_context_without_traceback (test_auth00_precommit.PrecommitTests.test_invalid_inventory_drift_has_context_without_traceback) ... ok
+test_local_gate_target_is_explicit_and_does_not_mutate_commands (test_auth00_precommit.PrecommitTests.test_local_gate_target_is_explicit_and_does_not_mutate_commands) ... ok
+test_partially_staged_source_with_old_inventory_fails (test_auth00_precommit.PrecommitTests.test_partially_staged_source_with_old_inventory_fails) ... ok
+test_staged_before_first_commit_passes_without_changing_index (test_auth00_precommit.PrecommitTests.test_staged_before_first_commit_passes_without_changing_index) ... ok
+test_unstaged_guard_change_with_same_routes_fails (test_auth00_precommit.PrecommitTests.test_unstaged_guard_change_with_same_routes_fails) ... ok
+test_untracked_reviewed_helper_cannot_be_left_out (test_auth00_precommit.PrecommitTests.test_untracked_reviewed_helper_cannot_be_left_out) ... ok
+test_worktree_drift_names_source_before_index_is_checked (test_auth00_precommit.PrecommitTests.test_worktree_drift_names_source_before_index_is_checked) ... ok
+
+----------------------------------------------------------------------
+Ran 63 tests in 29.259s
+
+OK
+    $ /workspace/scratch/495ea0f1cb98/overflow-venv/bin/python scripts/auth00/inventory.py --check
+{"status": "ok", "counts": {"api": 288, "framework": 8, "internal_operation": 42, "legacy_authority": 1, "legacy_widget": 250, "page": 43, "proxy": 2, "renderer": 4, "static_asset": 1, "storage": 19, "task_alias": 4, "transport": 3, "worker": 13}, "entries": 678}
+    $ /workspace/scratch/495ea0f1cb98/overflow-venv/bin/python scripts/auth00/check_committed.py --target index
+auth00 INDEX-parity: ok (608 discovery surfaces; full reviewed inventory/source parity)
+--- auth00: PASS (48.6 c)
+
+=== СВОДКА ===
+  PASS  pgv-png-overflow    12.7 c
+  PASS  pgv1314cert   179.9 c
+  PASS  auth00     48.6 c
+
+ИТОГ: выбранные гейты зелёные
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

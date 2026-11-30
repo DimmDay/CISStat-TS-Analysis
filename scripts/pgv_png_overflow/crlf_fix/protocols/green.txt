@@ -1,0 +1,7 @@
+test_reviewed_cjs_crlf_is_portable_but_content_change_fails (tests.unit.test_auth00_inventory.InventoryTests.test_reviewed_cjs_crlf_is_portable_but_content_change_fails) ... ok
+test_cjs_line_endings_match_both_ways_without_staging_or_hiding_drift (tests.unit.test_auth00_precommit.PrecommitTests.test_cjs_line_endings_match_both_ways_without_staging_or_hiding_drift) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.280s
+
+OK

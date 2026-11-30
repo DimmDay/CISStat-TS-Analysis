@@ -1,0 +1,49 @@
+test_reviewed_cjs_crlf_is_portable_but_content_change_fails (tests.unit.test_auth00_inventory.InventoryTests.test_reviewed_cjs_crlf_is_portable_but_content_change_fails) ... ERROR
+test_cjs_line_endings_match_both_ways_without_staging_or_hiding_drift (tests.unit.test_auth00_precommit.PrecommitTests.test_cjs_line_endings_match_both_ways_without_staging_or_hiding_drift) ... 
+  test_cjs_line_endings_match_both_ways_without_staging_or_hiding_drift (tests.unit.test_auth00_precommit.PrecommitTests.test_cjs_line_endings_match_both_ways_without_staging_or_hiding_drift) (index_crlf=True) ... FAIL
+  test_cjs_line_endings_match_both_ways_without_staging_or_hiding_drift (tests.unit.test_auth00_precommit.PrecommitTests.test_cjs_line_endings_match_both_ways_without_staging_or_hiding_drift) (index_crlf=False) ... FAIL
+
+======================================================================
+ERROR: test_reviewed_cjs_crlf_is_portable_but_content_change_fails (tests.unit.test_auth00_inventory.InventoryTests.test_reviewed_cjs_crlf_is_portable_but_content_change_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/495ea0f1cb98/CISStat-PNG-OVERFLOW-98e8018/tests/unit/test_auth00_inventory.py", line 273, in test_reviewed_cjs_crlf_is_portable_but_content_change_fails
+    self.mod.check(self.root)
+  File "/workspace/scratch/495ea0f1cb98/CISStat-PNG-OVERFLOW-98e8018/scripts/auth00/inventory.py", line 420, in check
+    raise ValueError('Inventory drift: ' + str(DEST / name))
+ValueError: Inventory drift: docs/auth00/inventory.json
+
+======================================================================
+FAIL: test_cjs_line_endings_match_both_ways_without_staging_or_hiding_drift (tests.unit.test_auth00_precommit.PrecommitTests.test_cjs_line_endings_match_both_ways_without_staging_or_hiding_drift) (index_crlf=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/495ea0f1cb98/CISStat-PNG-OVERFLOW-98e8018/tests/unit/test_auth00_precommit.py", line 227, in test_cjs_line_endings_match_both_ways_without_staging_or_hiding_drift
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 1 != 0 : auth00 INDEX-parity: FAIL
+INDEX inventory check failed:
+Inventory drift: docs/auth00/inventory.json
+Reviewed source differs: scripts/pgv_png_overflow/native.cjs
+  expected SHA-256: 5b3b1e9db10deeeefc000380cee8a7fb1d760b59326b7834f1c2b74c7eb0b5c5
+  actual SHA-256:   14ce22ad1062aab63bad095ade32e1c09289b260604cf024410599c27938587c
+INDEX may be stale or partially staged. Review the delivery manifests, explicitly git add all matching sources/maps, then retry. No automatic staging or commit was performed.
+
+
+======================================================================
+FAIL: test_cjs_line_endings_match_both_ways_without_staging_or_hiding_drift (tests.unit.test_auth00_precommit.PrecommitTests.test_cjs_line_endings_match_both_ways_without_staging_or_hiding_drift) (index_crlf=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/495ea0f1cb98/CISStat-PNG-OVERFLOW-98e8018/tests/unit/test_auth00_precommit.py", line 227, in test_cjs_line_endings_match_both_ways_without_staging_or_hiding_drift
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 1 != 0 : auth00 INDEX-parity: FAIL
+WORKTREE inventory check failed:
+Inventory drift: docs/auth00/inventory.json
+Reviewed source differs: scripts/pgv_png_overflow/native.cjs
+  expected SHA-256: 5b3b1e9db10deeeefc000380cee8a7fb1d760b59326b7834f1c2b74c7eb0b5c5
+  actual SHA-256:   14ce22ad1062aab63bad095ade32e1c09289b260604cf024410599c27938587c
+WORKTREE failed before the Git snapshot check; git add alone cannot repair WORKTREE drift. Review/restore the named sources and the matching delivered map. Do not regenerate the inventory merely to silence this failure. No files or index were changed.
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.158s
+
+FAILED (failures=2, errors=1)

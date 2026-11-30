@@ -455,7 +455,7 @@ class WorkerAuthority:
             self._check(c, row, claim)
             return True
 
-    def seal_stop(self, claim, proof, *, remote_unknown=False):
+    def seal_stop(self, claim, proof, *, remote_unknown=False, remote_completion=None):
         if not proof.stopped:
             auth_error(409, "worker_uncertain")
         body = {
@@ -468,6 +468,10 @@ class WorkerAuthority:
             "stopped": True,
             "remote_unknown": bool(remote_unknown),
         }
+        if remote_completion is not None:
+            if claim.kind != "render" or remote_unknown or proof.exit_code != 0 or proof.outcome != "completed":
+                auth_error(409, "worker_uncertain")
+            body["remote_completion"] = remote_completion
         if proof.usage is not None:
             body["usage"] = proof.usage
         if proof.metrics is not None:
@@ -720,6 +724,9 @@ class WorkerAuthority:
         # Positive supervisor evidence, not lease expiry. Can settle after revoke/expiry,
         # but never publishes a result. A cancel/reaper fence can supersede this claim.
         self._proof(claim, proof)
+        completion = proof.get("remote_completion")
+        if code == "worker_stopped" and isinstance(completion, dict) and completion.get("code") in {"render_content_overflow", "export_too_large"}:
+            code = completion["code"]
         with self.store.transaction() as tx:
             c = tx.connection
             self._service(c, claim.kind)
@@ -737,6 +744,8 @@ class WorkerAuthority:
                 or row["attempt_fence"] != claim.fence
             ):
                 auth_error(409, "worker_fenced")
+            if isinstance(completion, dict) and completion.get("request_id") != "pgv:" + row["external_id"]:
+                auth_error(409, "worker_uncertain")
             if row["descriptor"].get("compute_quote"):
                 from apps.api.billing.compute_runtime import saved_charge
 

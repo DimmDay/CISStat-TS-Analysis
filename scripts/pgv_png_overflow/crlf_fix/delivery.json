@@ -1,0 +1,42 @@
+{
+  "task": "PGV PNG OVERFLOW CJS CRLF portability fix",
+  "apply_after": "cisstat-pgv-png-overflow-98e8018.zip",
+  "runtime_changed": false,
+  "new_vm_images_required_for_this_patch": false,
+  "validation": {
+    "gates": [
+      "pgv-png-overflow",
+      "pgv1314cert",
+      "auth00"
+    ],
+    "state": "PASS",
+    "real_original_crlf_index_replay": "PASS",
+    "scoped_pytest": 168,
+    "scoped_jest": 367,
+    "typography": 18,
+    "actual_api": 288,
+    "registry_bindings": 292,
+    "inventory_entries": 678,
+    "route_changes": [],
+    "binary_hashes_remain_exact": true,
+    "index_not_automatically_staged": true
+  },
+  "task_certification": {
+    "PGV-13": false,
+    "PGV-14": false
+  },
+  "files": {
+    "docs/auth00/inventory.json": "d0e1e43aee77407ca146e527c59a58702d3d5f89b8d1d9691ba0e9473fdf3dcc",
+    "scripts/auth00/inventory.py": "31ff45f15baff13cedbdfe53e7a7693f182e20e990d4dd7f58e0908124ff5f57",
+    "scripts/pgv_png_overflow/crlf_fix/README.md": "fc5079dd1ef9535ba4a13ea58512e023ea349d5b81afcfc11e6437c6b95d7252",
+    "scripts/pgv_png_overflow/crlf_fix/files.txt": "e0e20e4b99ef61a29509e352aa58e35a022788f3c139b1edabb7df32be0159fb",
+    "scripts/pgv_png_overflow/crlf_fix/protocols/gates.txt": "370c8a3bf2f2645d762bb32e4b215cd8748e03b8f169d2da3aa453ce96d80243",
+    "scripts/pgv_png_overflow/crlf_fix/protocols/green.txt": "fea9462bcc19d94652c01d90d59c93f6026f1249770541f1882b753d6bee393a",
+    "scripts/pgv_png_overflow/crlf_fix/protocols/incident-index.txt": "26db1cdbba37fec796b1c0464ee39d5854544d0f278e3212daf0ec5447ed53e6",
+    "scripts/pgv_png_overflow/crlf_fix/protocols/local-evidence.zip": "72c917c68486bf6899f19d8db4b554f1356c9418b7872fb0e050430084463499",
+    "scripts/pgv_png_overflow/crlf_fix/protocols/red.txt": "0006b391de12d68e2790eec4bb305343e51079eb14d87ea6398dfce12a205c09",
+    "tests/unit/test_auth00_inventory.py": "6bbf427a56886676f01bc89bd9bc84b104a8f8f321a2ee7c2a63beec1c1a2821",
+    "tests/unit/test_auth00_precommit.py": "b80a8d2b9c145bf7dcfb1afb4b65170b29f8a1520b3546ca3b86671286cd76be",
+    "worklog/worklog12.md": "1367a7c5c103f2913759af1c95814b1c995a90afd68021be9bd645cd176467da"
+  }
+}

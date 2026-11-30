@@ -372,7 +372,7 @@ def build(root=ROOT):
         # suffix. Git/Windows may
         # store CRLF in INDEX even when the delivered worktree bytes are LF.
         # Normalize only known text formats; binary hashes stay byte-exact.
-        if Path(path).name in {'Dockerfile', '.env.example'} or Path(path).suffix in {'.py', '.ts', '.tsx', '.js', '.mjs', '.md', '.json', '.yml', '.yaml', '.sql', '.txt'}:
+        if Path(path).name in {'Dockerfile', '.env.example'} or Path(path).suffix in {'.py', '.ts', '.tsx', '.js', '.mjs', '.cjs', '.md', '.json', '.yml', '.yaml', '.sql', '.txt'}:
             data = data.replace(b'\r\n', b'\n')
         return hashlib.sha256(data).hexdigest()
     fingerprints = {p: source_digest(p) for p in sorted(source_files)}

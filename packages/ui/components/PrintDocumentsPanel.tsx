@@ -130,8 +130,8 @@ export function PrintDocumentsPanel({
 
   useEffect(() => releaseObjectUrl, [releaseObjectUrl]);
 
-  const load = useCallback(async () => {
-    setPhase("loading");
+  const load = useCallback(async (quiet = false) => {
+    if (!quiet) setPhase("loading");
     setErrorText(null);
     const result = await listPrintDocuments(runId);
     if (!result.ok) {
@@ -144,10 +144,18 @@ export function PrintDocumentsPanel({
     const all = result.data?.documents ?? [];
     const familyDocs = all.filter((document) => document.family === family);
     setDocuments(familyDocs);
+    setJobs(previous => {
+      const next = {...previous};
+      for (const document of familyDocs) for (const revision of document.revisions) {
+        if (revision.latest_job) next[revision.print_revision_id] = revision.latest_job;
+      }
+      return next;
+    });
     setPhase(familyDocs.length === 0 ? "empty" : "ready");
   }, [runId, family]);
 
   useEffect(() => {
+    setJobs({});
     void load();
   }, [load]);
 
@@ -155,7 +163,7 @@ export function PrintDocumentsPanel({
   const activeJobEntry = useMemo(
     () =>
       Object.entries(jobs).find(
-        ([, job]) => job.state === "queued" || job.state === "rendering",
+        ([, job]) => (job.state === "queued" || job.state === "rendering") && job.execution_state !== "uncertain",
       ),
     [jobs],
   );
@@ -166,7 +174,7 @@ export function PrintDocumentsPanel({
       const result = await getJob(job.job_id);
       if (result.ok && result.data) {
         setJobs((previous) => ({ ...previous, [revisionId]: result.data!.job }));
-        if (result.data.job.state === "ready") void load();
+        void load(true);
       } else if (result.status !== null && result.status >= 400) {
         setJobError(passportDocumentErrorText(result.status, null));
         setJobs((previous) => {
@@ -404,7 +412,10 @@ export function PrintDocumentsPanel({
                               Запросить PNG
                             </button>
                           )}
-                          {job && (job.state === "queued" || job.state === "rendering") && (
+                          {job?.execution_state === "uncertain" && <span role="alert">Остановка исполнителя не подтверждена. Обратитесь к администратору.</span>}
+                          {job?.state === "failed" && <span role="alert">{job.error_code === "render_content_overflow" ? "График не помещается в выбранный размер страницы." : job.error_code === "export_too_large" ? "Превышен допустимый объём печатного экспорта." : "Не удалось создать PNG."}</span>}
+                          {job?.state === "cancelled" && <span role="status">Экспорт отменён.</span>}
+                          {job && job.execution_state !== "uncertain" && (job.state === "queued" || job.state === "rendering") && (
                             <span role="status" className="text-neutral-500">
                               {job.state === "queued" ? "В очереди…" : "Рендеринг…"}
                             </span>

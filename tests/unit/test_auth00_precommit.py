@@ -208,6 +208,30 @@ class PrecommitTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.git("ls-files", "--stage").stdout, before)
 
+    def test_cjs_line_endings_match_both_ways_without_staging_or_hiding_drift(self):
+        name = "scripts/pgv_png_overflow/native.cjs"
+        self.fixture.put(name, "const limit = 1;\nmodule.exports = limit;\n")
+        self.fixture.edit_review(lambda r: r["reviewed_sources"].append(name))
+        self.refresh()
+        path = self.root / name
+        lf = path.read_bytes()
+        for index_crlf in (True, False):
+            with self.subTest(index_crlf=index_crlf):
+                path.write_bytes(lf.replace(b"\n", b"\r\n") if index_crlf else lf)
+                self.stage()
+                blob = self.git("show", ":" + name).stdout
+                self.assertEqual(b"\r\n" in blob, index_crlf)
+                path.write_bytes(lf if index_crlf else lf.replace(b"\n", b"\r\n"))
+                before = self.git("ls-files", "--stage").stdout
+                result = self.run_check()
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(self.git("ls-files", "--stage").stdout, before)
+                path.write_bytes(path.read_bytes().replace(b"limit = 1", b"limit = 2"))
+                result = self.run_check()
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(name, result.stderr)
+                self.assertEqual(self.git("ls-files", "--stage").stdout, before)
+
     def test_head_does_not_silently_fall_back_to_index(self):
         self.stage()
         result = self.run_check("head")

@@ -108,6 +108,7 @@ export interface SnapshotPayload {
 }
 
 export interface JobPayload {
+  execution_state?: string | null;
   job_id: string;
   run_id: string;
   snapshot_id: string;

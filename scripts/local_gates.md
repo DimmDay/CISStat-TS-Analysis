@@ -906,3 +906,15 @@ python scripts/local_gates.py --only admin-resources-postgres --skip-install
 The native gate fails on missing DSN, zero tests or any skipped test. CI runs
 contracts on Linux/Windows with Node22 and PostgreSQL16/18 native matrices.
 `--with-admin-resources-postgres` also includes it in the default run.
+
+## PGV-PNG-OVERFLOW
+
+Default `pgv-png-overflow`: proof/correlation tests, layout/navigation Jest, actual
+AUTH00 routes and unchanged API/page semantics. `pgv-png-overflow-native` (or
+`--with-pgv-png-overflow-native`) additionally requires a real test Chromium path
+in `CISSTAT_TEST_CHROMIUM_PATH` and disposable `CISSTAT_AUTH_TEST_DSN`. It builds
+the real renderer, verifies six Chromium fit/non-fit/probe cases and executes
+the actual isolated Python child through the production renderer HTTP handler
+and PostgreSQL publication/recovery. Missing prerequisites/zero/skips fail.
+Host browser launch is a test adapter; final Docker/UDS/security certification
+is separate. CI has Linux/Windows contracts and PostgreSQL16/18 native jobs.

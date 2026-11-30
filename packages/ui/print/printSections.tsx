@@ -42,7 +42,7 @@ export interface PrintChartSectionProps {
   /** Научная геометрия экранного графика (Recharts-элемент и т.п.). */
   children?: React.ReactNode;
   /** Высота поверхности рисунка (px при scale=1). */
-  heightPx?: number;
+  heightPx?: number | null;
 }
 
 /**
@@ -71,7 +71,7 @@ export function PrintChartSection({ spec, children, heightPx = 900 }: PrintChart
         style={{
           flex: "1 1 auto",
           minHeight: 0,
-          height: `${heightPx}px`,
+          height: heightPx === null ? "auto" : `${heightPx}px`,
           border: `1px solid ${PRINT_PALETTE.border}`,
           backgroundColor: PRINT_PALETTE.page_background,
         }}

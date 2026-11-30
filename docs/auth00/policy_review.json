@@ -169,7 +169,7 @@
    ]
   },
   "renderer.service": {
-   "observed": "Four unchanged HTTP routes. TCP compatibility remains unauthenticated; selected UDS deployment binds only filesystem socket, network:none/no ports. IPC admission and hardening are reviewed under renderer.ipc; API remains job/publication authority.",
+   "observed": "Four unchanged HTTP routes. TCP compatibility remains unauthenticated; selected UDS deployment binds only filesystem socket, network:none/no ports. IPC admission and hardening are reviewed under renderer.ipc; API remains job/publication authority. PGV overflow: terminal 413 completion is emitted only after awaited render cleanup; binds exact request ID and raw payload SHA256. No completion on timeout, disconnect or generic failure.",
    "target": "Private service boundary + authenticated authorized caller/operation context; revoke/budget before job start and output.",
    "follow_up": [
     "AUTH-03",
@@ -236,7 +236,7 @@
    ]
   },
   "worker.authority": {
-   "observed": "AUTH-13/14 protected workers use durable service credentials, current delegated authority, finite subprocess/lease/deadline, fences, transactional projection/settle/audit and positive-stop reconciliation. Optional measured CU quote is pinned at admission; unknown outcomes retain holds. No monetary wallet/automatic commercial launch.",
+   "observed": "AUTH-13/14 protected workers use durable service credentials, current delegated authority, finite subprocess/lease/deadline, fences, transactional projection/settle/audit and positive-stop reconciliation. Optional measured CU quote is pinned at admission; unknown outcomes retain holds. No monetary wallet/automatic commercial launch. PGV overflow: only the owned print target, joined child and matching terminal renderer rejection can settle failed and release a hold; signed completion survives restart. Unacknowledged remote results remain uncertain.",
    "target": "Service credential/context where remote; recheck account/grant/revoke/reservation/deadline, fence settle/publication.",
    "follow_up": [
     "AUTH-03",
@@ -697,6 +697,18 @@
     "T02",
     "T05",
     "T11"
+   ]
+  },
+  "ops.pgv_overflow_recovery": {
+   "observed": "Trusted host CLI only, no HTTP route. Reads selected Docker metadata/logs from exact original 98e8018 images and shared read-only IPC mount; requires one original request-correlated terminal overflow event within attempt, matching signed local joined-child proof, current service/attempt/account locks. Atomic failed projection, settlement and mandatory audit; idempotent. Preserves original proof and all other holds. Diagnostic rerenders and elapsed TTL cannot prove completion. Test-only host Chromium launcher is isolated from production deployment and makes no sandbox certification claim.",
+   "target": "Maintain bounded incident recovery with positive physical stop evidence, no blanket refunds or exposed credentials.",
+   "follow_up": [
+    "AUTH-13"
+   ],
+   "threats": [
+    "T08",
+    "T12",
+    "T15"
    ]
   }
  },
@@ -7709,28 +7721,6 @@
    "admission": "recheck revoke/grant/reservation + fencing before execution and publication",
    "stage_namespace": "service"
   },
-  "worker:apps/api/document_render_worker.py:758": {
-   "policy": "worker.authority",
-   "stage": "platform",
-   "stage_namespace": "service",
-   "resource": "queued operation",
-   "effects": [
-    "thread_dispatch"
-   ],
-   "canonical_operation": "apps/api/document_render_worker.py:_target via _run_with_deadline",
-   "admission": "recheck revoke/grant/reservation + fencing before execution and publication"
-  },
-  "worker:apps/api/document_render_worker.py:780": {
-   "policy": "worker.authority",
-   "stage": "platform",
-   "stage_namespace": "service",
-   "resource": "queued operation",
-   "effects": [
-    "thread_dispatch"
-   ],
-   "canonical_operation": "apps/api/document_render_worker.py:self._loop",
-   "admission": "recheck revoke/grant/reservation + fencing before execution and publication"
-  },
   "worker:apps/api/workers/process.py:176": {
    "policy": "compute.calibrated",
    "stage": "platform",
@@ -8364,30 +8354,6 @@
    "canonical_operation": "renderer.ipc",
    "admission": "operator-selected private socket; no TCP fallback/redirect/proxy; service filesystem capability only, end-user authorization remains API responsibility"
   },
-  "worker:apps/api/document_render_worker.py:721": {
-   "policy": "worker.authority",
-   "stage": "platform",
-   "stage_namespace": "service",
-   "resource": "authorized frozen print input",
-   "effects": [
-    "thread_dispatch",
-    "private_renderer_request"
-   ],
-   "canonical_operation": "renderer.ipc.render",
-   "admission": "managed AUTH-13 path remains fenced; legacy print worker has cancellation/deadline monitoring, backend remains publisher"
-  },
-  "worker:apps/api/png_renderer_client.py:398": {
-   "policy": "renderer.ipc",
-   "stage": "platform",
-   "stage_namespace": "service",
-   "resource": "request-owned IPC connection",
-   "effects": [
-    "cancel_socket",
-    "deadline"
-   ],
-   "canonical_operation": "renderer.ipc.deadline",
-   "admission": "fixed configured endpoint only; helper cannot execute science or publish a rendition"
-  },
   "internal_operation:pgv13.coordinated_release": {
    "policy": "ops.renderer_release",
    "stage": "platform",
@@ -8504,6 +8470,80 @@
    ],
    "canonical_operation": "account.resources.admin",
    "admission": "Trusted transaction, named ADMIN/MFA, mandatory audit and immutable receipt; explicit migration CLI"
+  },
+  "internal_operation:pgv_png_overflow.refusal_recovery": {
+   "policy": "ops.pgv_overflow_recovery",
+   "stage": "platform",
+   "stage_namespace": "service",
+   "resource": "incident render attempt",
+   "effects": [
+    "image_build",
+    "service_recreate",
+    "ipc_lifecycle",
+    "baseline_restore"
+   ],
+   "canonical_operation": "internal_operation:pgv_png_overflow.refusal_recovery",
+   "admission": "Trusted operator CLI with pinned original Docker evidence and signed local stop proof; no HTTP access"
+  },
+  "internal_operation:pgv_png_overflow.native": {
+   "policy": "ops.pgv_overflow_recovery",
+   "stage": "platform",
+   "stage_namespace": "service",
+   "resource": "isolated native test fixture",
+   "effects": [
+    "image_build",
+    "service_recreate",
+    "ipc_lifecycle",
+    "baseline_restore"
+   ],
+   "canonical_operation": "internal_operation:pgv_png_overflow.native",
+   "admission": "Explicit disposable PostgreSQL and host Chromium test process; not production launcher"
+  },
+  "worker:apps/api/document_render_worker.py:730": {
+   "policy": "worker.authority",
+   "stage": "platform",
+   "stage_namespace": "service",
+   "resource": "authorized frozen print input",
+   "effects": [
+    "thread_dispatch",
+    "private_renderer_request"
+   ],
+   "canonical_operation": "renderer.ipc.render",
+   "admission": "managed AUTH-13 path remains fenced; legacy print worker has cancellation/deadline monitoring, backend remains publisher"
+  },
+  "worker:apps/api/document_render_worker.py:767": {
+   "policy": "worker.authority",
+   "stage": "platform",
+   "stage_namespace": "service",
+   "resource": "queued operation",
+   "effects": [
+    "thread_dispatch"
+   ],
+   "canonical_operation": "apps/api/document_render_worker.py:_target via _run_with_deadline",
+   "admission": "recheck revoke/grant/reservation + fencing before execution and publication"
+  },
+  "worker:apps/api/document_render_worker.py:789": {
+   "policy": "worker.authority",
+   "stage": "platform",
+   "stage_namespace": "service",
+   "resource": "queued operation",
+   "effects": [
+    "thread_dispatch"
+   ],
+   "canonical_operation": "apps/api/document_render_worker.py:self._loop",
+   "admission": "recheck revoke/grant/reservation + fencing before execution and publication"
+  },
+  "worker:apps/api/png_renderer_client.py:495": {
+   "policy": "renderer.ipc",
+   "stage": "platform",
+   "stage_namespace": "service",
+   "resource": "request-owned IPC connection",
+   "effects": [
+    "cancel_socket",
+    "deadline"
+   ],
+   "canonical_operation": "renderer.ipc.deadline",
+   "admission": "fixed configured endpoint only; helper cannot execute science or publish a rendition"
   }
  },
  "extra_surfaces": [
@@ -9493,6 +9533,34 @@
      "symbol": "0038_admin_resources"
     }
    ]
+  },
+  {
+   "id": "internal_operation:pgv_png_overflow.refusal_recovery",
+   "kind": "internal_operation",
+   "method": "CLI",
+   "path": "pgv_png_overflow/recover_refusal.py",
+   "operation": "internal_operation:pgv_png_overflow.refusal_recovery",
+   "evidence": [
+    {
+     "source": "scripts/pgv_png_overflow/recover_refusal.py",
+     "line": 1,
+     "symbol": "main"
+    }
+   ]
+  },
+  {
+   "id": "internal_operation:pgv_png_overflow.native",
+   "kind": "internal_operation",
+   "method": "TEST",
+   "path": "pgv_png_overflow/host_renderer.cjs",
+   "operation": "internal_operation:pgv_png_overflow.native",
+   "evidence": [
+    {
+     "source": "scripts/pgv_png_overflow/host_renderer.cjs",
+     "line": 1,
+     "symbol": "test-only host launcher"
+    }
+   ]
   }
  ],
  "reviewed_sources": [
@@ -9509,6 +9577,7 @@
   ".github/workflows/pgv1314cert.yml",
   ".github/workflows/pgv14.yml",
   ".github/workflows/pgv_png_fix.yml",
+  ".github/workflows/pgv_png_overflow.yml",
   ".github/workflows/pgv_png_ssr.yml",
   "app/core/auth.py",
   "app/data/db_connectors.py",
@@ -9611,6 +9680,7 @@
   "apps/print-renderer/src/pageSet.test.ts",
   "apps/print-renderer/src/pageSet.ts",
   "apps/print-renderer/src/pageSetWorker.test.ts",
+  "apps/print-renderer/src/renderCompletion.ts",
   "apps/print-renderer/src/renderWorker.ts",
   "apps/print-renderer/src/rendererCore.tsx",
   "apps/print-renderer/src/socketTransport.test.ts",
@@ -9881,6 +9951,14 @@
   "scripts/pgv_png_fix/requirements.txt",
   "scripts/pgv_png_fix/verify_postgres.py",
   "scripts/pgv_png_ops/worker_ops.py",
+  "scripts/pgv_png_overflow/check_routes.py",
+  "scripts/pgv_png_overflow/chromium.cjs",
+  "scripts/pgv_png_overflow/host_renderer.cjs",
+  "scripts/pgv_png_overflow/layout.test.tsx",
+  "scripts/pgv_png_overflow/navigation.test.tsx",
+  "scripts/pgv_png_overflow/recover_refusal.py",
+  "scripts/pgv_png_overflow/recovery.py",
+  "scripts/pgv_png_overflow/verify_postgres.py",
   "scripts/pgv_png_ssr/verify_postgres.py",
   "scripts/pgv_png_ssr/verify_ssr.js",
   "spec_auth.md",
@@ -9906,6 +9984,7 @@
   "tests/integration/test_personal_demo_http.py",
   "tests/integration/test_personal_demo_upload_e2e.py",
   "tests/integration/test_pgv_png_fix.py",
+  "tests/integration/test_pgv_png_overflow.py",
   "tests/integration/test_pgv_png_ssr.py",
   "tests/unit/test_admin_resources.py",
   "tests/unit/test_admin_resources_gates.py",
@@ -9938,6 +10017,8 @@
   "tests/unit/test_pgv14_accept.py",
   "tests/unit/test_pgv_png_gates.py",
   "tests/unit/test_pgv_png_ops.py",
+  "tests/unit/test_pgv_png_overflow.py",
+  "tests/unit/test_pgv_png_overflow_recovery.py",
   "tests/unit/test_pgv_png_ssr_gates.py",
   "validation/engine.py"
  ]

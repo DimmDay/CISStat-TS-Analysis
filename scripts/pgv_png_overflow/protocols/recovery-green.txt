@@ -1,0 +1,6 @@
+test_only_one_original_request_rejection_is_evidence (tests.unit.test_pgv_png_overflow_recovery.LegacyRefusalEvidence.test_only_one_original_request_rejection_is_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

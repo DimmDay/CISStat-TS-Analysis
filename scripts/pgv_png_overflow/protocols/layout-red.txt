@@ -1,0 +1,23 @@
+FAIL scripts/pgv_png_overflow/layout.test.tsx
+  ● frozen SVG uses its existing intrinsic geometry instead of an invented 900px spacer
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "auto"
+    Received: "900px"
+
+       7 |  const section=document.querySelector('[data-testid="print-chart-section"]')!;
+       8 |  const box=section.querySelector('svg')!.parentElement!.parentElement! as HTMLElement;
+    >  9 |  expect(box.style.height).toBe('auto');
+         |                           ^
+      10 |  expect(section.querySelector('svg')!.getAttribute('width')).toBe('600');
+      11 |  expect(section.querySelector('svg')!.getAttribute('height')).toBe('300');
+      12 |  expect(section.querySelector('path')!.getAttribute('d')).toBe('M0 200 L600 0');
+
+      at Object.<anonymous> (scripts/pgv_png_overflow/layout.test.tsx:9:27)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 2 passed, 3 total
+Snapshots:   0 total
+Time:        3.382 s
+Ran all test suites within paths "scripts/pgv_png_overflow/layout.test.tsx".

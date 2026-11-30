@@ -54,7 +54,7 @@
   jest    (jest.yml,     push/PR)   npm ci + test:ci + renderer build + typecheck:all
   pytest  (test.yml,     ТОЛЬКО develop/refactor/*) полный python -m pytest tests/
 
-По умолчанию (пуш в main): admin-resources + pgv-png-ssr + pgv-png + pgv16 + pgv1314cert + pgv14 + personal-demo + kabinet-demo-cert + warmup + authcert + auth25 + auth24 + auth23 + auth22 + auth21 + auth20 + auth19 + auth18 + auth17 + auth16 + auth15 + auth14 + auth13 + auth12 + auth11 + auth10 + auth09 + auth08 + auth06 + auth07 + auth05 + auth04 + auth03 + auth02 + auth01 + auth00 + rules + jest. Для пуша в
+По умолчанию (пуш в main): pgv-png-overflow + admin-resources + pgv-png-ssr + pgv-png + pgv16 + pgv1314cert + pgv14 + personal-demo + kabinet-demo-cert + warmup + authcert + auth25 + auth24 + auth23 + auth22 + auth21 + auth20 + auth19 + auth18 + auth17 + auth16 + auth15 + auth14 + auth13 + auth12 + auth11 + auth10 + auth09 + auth08 + auth06 + auth07 + auth05 + auth04 + auth03 + auth02 + auth01 + auth00 + rules + jest. Для пуша в
 develop/refactor добавьте --with-pytest. Гейты идут от быстрых к
 тяжёлым; по умолчанию все выбранные выполняются, итог — сводка и
 exit code. Использование в VS Code: интегрированный терминал (Ctrl+`),
@@ -82,6 +82,16 @@ RULES_CHECK = (
 
 # (имя, происхождение в CI, описание, команды)
 GATES: list[tuple[str, str, str, list[list[str]]]] = [
+    ("pgv-png-overflow", "pgv_png_overflow.yml contracts", "Real frozen SVG geometry, bound terminal refusal and durable job navigation", [
+        [sys.executable,"-m","unittest","tests.unit.test_pgv_png_overflow","tests.unit.test_pgv_png_overflow_recovery","-v"],
+        ["node","node_modules/jest/bin/jest.js","--runInBand","--runTestsByPath","scripts/pgv_png_overflow/layout.test.tsx","scripts/pgv_png_overflow/navigation.test.tsx"],
+        [sys.executable,"scripts/pgv_png_overflow/check_routes.py"],
+    ]),
+    ("pgv-png-overflow-native", "pgv_png_overflow.yml native", "Real Chromium frame and native PG guarded child/rejection/recovery; explicit browser and DSN", [
+        ["npm","run","build","--workspace=@cisstat/print-renderer"],
+        ["node","scripts/pgv_png_overflow/chromium.cjs"],
+        [sys.executable,"scripts/pgv_png_overflow/verify_postgres.py"],
+    ]),
     ("admin-resources", "admin_resources.yml contracts", "Named administrator self/email quotas, exact CU, idempotency and reviewed routes", [
         [sys.executable, "-m", "unittest", "tests.unit.test_admin_resources", "tests.unit.test_admin_resources_gates", "-v"],
         ["node", "node_modules/jest/bin/jest.js", "--runInBand", "--runTestsByPath", "packages/ui/components/AdminResources.test.tsx"],
@@ -540,6 +550,7 @@ def main() -> int:
                         help="добавить PostgreSQL MFA/bootstrap/recovery проверки")
     parser.add_argument("--with-auth04-postgres", action="store_true",
                         help="добавить PostgreSQL session/HTTP/fault проверки; нужен disposable CISSTAT_AUTH_TEST_DSN")
+    parser.add_argument("--with-pgv-png-overflow-native",action="store_true",help="strict real Chromium and disposable PG regression")
     parser.add_argument("--with-admin-resources-postgres", action="store_true", help="native admin quotas; requires disposable CISSTAT_AUTH_TEST_DSN")
     parser.add_argument("--with-pgv-png-ssr-postgres", action="store_true", help="native Python to Node SSR boundary; disposable CISSTAT_AUTH_TEST_DSN")
     parser.add_argument("--with-pgv-png-postgres", action="store_true",
@@ -592,6 +603,8 @@ def main() -> int:
     args = parser.parse_args()
 
     excluded = set()
+    if not args.with_pgv_png_overflow_native:
+        excluded.add("pgv-png-overflow-native")
     if not args.with_admin_resources_postgres:
         excluded.add("admin-resources-postgres")
     if not args.with_pgv_png_ssr_postgres:

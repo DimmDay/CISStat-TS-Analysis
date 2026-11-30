@@ -453,7 +453,16 @@ class DocumentRenderWorker:
         from apps.api.workers.bridge import enabled
         if enabled():
             from apps.api.workers.render import process
-            return process(self,job)
+            from apps.api.png_renderer_client import RendererPageSetRefused
+            try:
+                return process(self, job)
+            except RendererPageSetRefused as exc:
+                current = self._delivery_service().registry.get_job(job.job_id)
+                if current is not None and current.state == "failed" and current.error_code == exc.code:
+                    return "failed"
+                if current is not None and current.state == "cancelled":
+                    return "cancelled"
+                raise
         if job.print_revision_id:
             return self._process_print_job(job)
         service = self._delivery_service()

@@ -88,6 +88,7 @@ export interface PrintRevisionSummary {
   created_by: string | null;
   created_at: string | null;
   renditions: PrintRenditionSummary[];
+  latest_job?: import("./documentation").JobPayload | null;
 }
 
 /** Печатный документ семейства (V01/P01/P02; <=1 документ на вид/run). */
@@ -196,6 +197,7 @@ export function listPrintDocuments(
 ): Promise<ApiResult<{ run_id: string; documents: PrintDocumentSummary[] }>> {
   return requestJson(
     documentationApiUrl(`/runs/${encodeURIComponent(runId)}/print-documents`),
+    {cache:"no-store"},
   );
 }
 

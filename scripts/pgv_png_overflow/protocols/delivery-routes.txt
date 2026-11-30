@@ -1,0 +1,4 @@
+DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using python library for writing JSON byte strings
+{"status": "ok", "actual_api": 288, "inventory_api": 288, "registry_bindings": 292, "inventory_entries": 678, "added": [], "missing": []}
+{"status": "ok", "added": [], "removed": [], "existing_route_semantics_preserved": true, "response_change": "optional latest_job metadata per print revision; existing GET"}

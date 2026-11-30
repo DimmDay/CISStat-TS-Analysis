@@ -1,0 +1,119 @@
+{
+  "task": "PGV-PNG-OVERFLOW",
+  "base": "98e80182159a6816b79ae1f09248089ddc8e92ef",
+  "production_deployed": false,
+  "final_task_certification": {
+    "PGV-13": false,
+    "PGV-14": false
+  },
+  "changed_files": 57,
+  "original_overflow": {
+    "page_width": 2400,
+    "page_height": 1500,
+    "content_width": 2400,
+    "content_height": 1948,
+    "guard_calculation": "1500 + (959 - 511) = 1948",
+    "cause": "forced 900px chart viewport; intrinsic frozen SVG is 600x300"
+  },
+  "validation": {
+    "default_gates_pass": 39,
+    "jest_global": {
+      "total": 3050,
+      "passed": 3048,
+      "optional_skipped": 2
+    },
+    "node": "22.23.5",
+    "scoped_pgv_pytest": 168,
+    "scoped_pgv_jest": 367,
+    "typography": 18,
+    "native_pg_combined_tests": 22,
+    "strict_native_gate": "PASS on independent exact-base overlay: Chromium6 + PG4",
+    "routes": {
+      "actual_api": 288,
+      "registry_bindings": 292,
+      "inventory_entries": 678,
+      "added": [],
+      "removed": []
+    },
+    "builds": [
+      "renderer",
+      "standalone",
+      "embedded"
+    ],
+    "separate_index_source_parity": "PASS",
+    "original_git_index_and_refs_preserved": true
+  },
+  "known_baseline_failure": {
+    "test": "tests.integration.test_auth13_workers.WorkerSQLTests.test_actual_sync_render_ready_and_settled_once",
+    "result": "MD content GET503, expected200; also fails isolated on clean98e8018",
+    "evidence": [
+      "protocols/auth13-baseline.txt",
+      "protocols/auth13-isolated.txt"
+    ],
+    "not_part_of_new_native_gate": true
+  },
+  "operational_notes": [
+    "Recover only the Nov30 original overflow attempt before replacing original98e8018 containers; check then repair",
+    "Nov27 unknown hold is preserved",
+    "Rebuild and coherently activate API/web/renderer; no new SQL migration",
+    "Follow docs/pgv_png_overflow_vm.md; no credentials or raw proof/log output"
+  ],
+  "files": {
+    ".github/workflows/pgv_png_overflow.yml": "3c4d3aa5627f40c089fd9fc9009a1a9322fbeeade7c0091002a18616bbe14216",
+    "apps/api/document_jobs.py": "3d727b6c8a2f0da30f1ea35bfef705de6e52a5743813f5a9e467c62b3ee7fa18",
+    "apps/api/document_render_worker.py": "c61a5d63de6ff7eb73bfbb6e7d19764ee8e786410efa723e436054220b1e4254",
+    "apps/api/png_renderer_client.py": "4cdff830fce5223045675d529cb56bc7ee952063fe320a218eddc6312329eec0",
+    "apps/api/workers/authority.py": "4dd6d01b3e12cae93b9d69626c4c9b1627449c62c391ea4d117364a05e48f9e4",
+    "apps/api/workers/execution.py": "36ba8602f1fa7be42dc1a44e7f654f415533bc747538c50388d764d778db9a46",
+    "apps/api/workers/spool.py": "c98940666e34c763b862041992b4c1e3665b5ebaf210c6f3846846ecc74a0bea",
+    "apps/print-renderer/src/renderCompletion.ts": "b8d93f35a68bb4d1f060468f0942c37913b30376bde2ad43ae60853d6837483e",
+    "apps/print-renderer/src/rendererCore.tsx": "b75c53ecb2f096cee4b7326f4e1267c0bafe06c148a917915070e56cb869c7f9",
+    "apps/print-renderer/src/server.ts": "fcdefabb7f888a3d63dead1df5e1fb92f37aa68a618f6aa002ad951f3745fdd0",
+    "docs/auth00/inventory.json": "3f1674d4160e59197b1df5f3746245756327f33225b01c4cd61ffa5cea029e85",
+    "docs/auth00/inventory.md": "19c65810d08d1b3673b90c9bb7dc65c32c0eb9385c39a156365991ed7d4b20b0",
+    "docs/auth00/policy_review.json": "33f9860e3866e57d669c07bdf023e316a3b1c7454abcad948516355ba10ed61c",
+    "docs/pgv_png_overflow_fix.md": "c721e938c2682c61f5d30dace12d0952402b00d5240b4d9dd17886d711582c4b",
+    "docs/pgv_png_overflow_vm.md": "52e47af2e90141ff45a1941fdf7ea34bf40618e8665ad1dfb0fb5c61508cfba8",
+    "packages/ui/components/PrintDocumentsPanel.tsx": "0584b728f505ffd188a4759af0496e61fa92526af9dc9f607155debf80f9a628",
+    "packages/ui/lib/documentation.ts": "23d1a3febdda34984e9b2b82ad248140e67d90db930636e3b923b32aeeb0b62d",
+    "packages/ui/lib/passportDocuments.ts": "07f3b0b7ff25172b4383e645c7e42af46ab43a11c3c3bf1fa6daa0ee5e51654f",
+    "packages/ui/print/printSections.tsx": "af0f3ded92eb4a94492b98137d3d6fed16934b4f46ed6c93f11048236231511f",
+    "scripts/local_gates.md": "599070e713564e0fbe7c4aa48748a5880893f992dafe3b9dd3d6022320320642",
+    "scripts/local_gates.py": "74de2fe2688e879c389e8d15949c926d511aaa4e614ad6fe13483af8aa905f8a",
+    "scripts/pgv_png_overflow/check_routes.py": "896055d426e2605f0475c3cb9b827c20ad4b4f8edf33d6b7ca3108ec9e05bd9f",
+    "scripts/pgv_png_overflow/chromium.cjs": "221b496cf82fc5914bac8d88814db810405ada0558c6a0c7738b9aefa9a28a4a",
+    "scripts/pgv_png_overflow/files.txt": "4052a5311f7bc78a6c3e3ffe1f8cbd7bb3fc8bb604a8e2531cf1eecfc912d3ee",
+    "scripts/pgv_png_overflow/host_renderer.cjs": "1ebbe54f7282038044d167ff98fe3aeb569ca716c758ca8ff4d17f6692409ba5",
+    "scripts/pgv_png_overflow/layout.test.tsx": "df640fcffb11afa759ad60c9a195689c5c6c2012772d5faba3f77e589598b4e2",
+    "scripts/pgv_png_overflow/navigation.test.tsx": "e3c00b5f38ba50a3cb60ea3c12077b7eac6402e36479bfd106c6c1553b43f8f8",
+    "scripts/pgv_png_overflow/protocols/auth13-baseline.txt": "bf7967791fcebb85646303a438187477bae2679b204aa9bd7bdf74d11349323e",
+    "scripts/pgv_png_overflow/protocols/auth13-isolated.txt": "6c1d78d81906efbc856205243ea9ad3efa5a04fa48851fa55e9b6cb5f2327f66",
+    "scripts/pgv_png_overflow/protocols/chromium-final.txt": "cfe1550cb5b46a88660e87024c71efdb572e05c33454bf6d3169e2af1197aed9",
+    "scripts/pgv_png_overflow/protocols/chromium-green.txt": "96cfa9aa113cafc8d91f8262fd0c9b3f270a569d51633986a5253c709fce8d0d",
+    "scripts/pgv_png_overflow/protocols/chromium-red.txt": "d1ce3d7626caf1590f1aa9e1d06cb63616aa6d932e86407734180c16d6769a97",
+    "scripts/pgv_png_overflow/protocols/delivery-evidence.txt": "cb063e3ee1431d8e20a70d78d9870b54848671273ab6220474641d000d08200a",
+    "scripts/pgv_png_overflow/protocols/delivery-index.txt": "26db1cdbba37fec796b1c0464ee39d5854544d0f278e3212daf0ec5447ed53e6",
+    "scripts/pgv_png_overflow/protocols/delivery-routes.txt": "efb25b6343c52aee7d9da7af80dafa2c4da7f8ba49fa99e2126c96b2b60fc4cb",
+    "scripts/pgv_png_overflow/protocols/jest-all.json": "80e9e1c3d299657d102e85cf88e78778322564d9313645f4afe16ca823f0a509",
+    "scripts/pgv_png_overflow/protocols/layout-green.txt": "f805d5677f9e1f99f2eff43e7eeeb513a745f832f2d7d466ff2a267a971bfb91",
+    "scripts/pgv_png_overflow/protocols/layout-red.txt": "8a6d117980fb7bf5421ca1c7d9c912ded0125df969f871ebafa18ea83e76634e",
+    "scripts/pgv_png_overflow/protocols/local-evidence.zip": "4e16bcaee29c4fe893082d02e44c32a613bfe531b5eba97ba26f9792183e4e4e",
+    "scripts/pgv_png_overflow/protocols/local-gates-full.txt": "89465117e44021a0f6dc7e5ec8e804abfab0c1774636fb0b333144f83ae2dd3c",
+    "scripts/pgv_png_overflow/protocols/native-final.txt": "905a1d87b4ae84ecb2391eacb6660ab91a4be3c0e731739669b8ab15017e2219",
+    "scripts/pgv_png_overflow/protocols/native-gate-overlay.txt": "603e90a86d8d7c21614dfb4568d3737e31d08a16b509d2e637500bd2523901b1",
+    "scripts/pgv_png_overflow/protocols/native-release.txt": "806fdb73f58f15ca8d8c58898731ed3562c15c7878fd41fd3aaf116665c82377",
+    "scripts/pgv_png_overflow/protocols/navigation-first.txt": "f34cbff83e5bf4ca2b5532be1f39c2ce9f25e8973924176af83e8ddf655f23d0",
+    "scripts/pgv_png_overflow/protocols/navigation-green.txt": "5c8b98c15396136776a4750ee5e40f4dbf5f684bc1f6bcec5cf73ea488bab5ca",
+    "scripts/pgv_png_overflow/protocols/recovery-green.txt": "efa522db8d79c34fdfc887c27d308f7ee785ab15fcbc91a222690e98e6d285f2",
+    "scripts/pgv_png_overflow/protocols/recovery-red.txt": "d9b91d82b3a35a4f5f4a508a998ab83c31e9c78200ddfd6ad1d3c9db5334277b",
+    "scripts/pgv_png_overflow/protocols/remote-green.txt": "3fe204b22bff1bf8dd9e03485a99c3e44b4695ee99a48c947f9fac30e8a8e25a",
+    "scripts/pgv_png_overflow/protocols/remote-red.txt": "bb0ba17ad0f64346d1f94a3157c2a0de5073a9dae40ce2d615b5ceab669b2a39",
+    "scripts/pgv_png_overflow/recover_refusal.py": "43f1bf600e2e266174a9b732699d7818714f411bd98bff716f17e2cdecd3c55b",
+    "scripts/pgv_png_overflow/recovery.py": "558f473f33414da7199abca4d3720716b65a9a411356ccf9ac0cc5fd777c4ff4",
+    "scripts/pgv_png_overflow/verify_postgres.py": "9f9aac00f13c6d28c99862b67acfcc2ecefbe5c286348dd801f3682b1e905710",
+    "tests/integration/test_pgv_png_overflow.py": "ec42aff9f67b8038f85eaf567ea6ca08ae6cf0ab1bc46f2a8d5711e58fefa52a",
+    "tests/unit/test_pgv_png_overflow.py": "dc0bde58f480807e457a9fc23c7dc117c9c1cba5bfa9a5d49b8f81f13cb0b160",
+    "tests/unit/test_pgv_png_overflow_recovery.py": "cf156fbfbba650ce40a8a88356b9e6927fdc92220f4c084a6729168202cf675c",
+    "worklog/worklog12.md": "08052fd3fdeee67c310d29749858819b3fa83fbc04360d22a8f5aca5c7c47aa8"
+  }
+}

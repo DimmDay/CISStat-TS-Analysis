@@ -1,0 +1,18 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_actual_sync_render_ready_and_settled_once (tests.integration.test_auth13_workers.WorkerSQLTests.test_actual_sync_render_ready_and_settled_once) ... DATABASE_URL scheme 'user=postgres connect_timeout=2 dbname=postgres host=127.0.0.1 port=48755 options=-csearch_path=auth09_b1918852b83a40799e392cddac363ad9:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+FAIL
+
+======================================================================
+FAIL: test_actual_sync_render_ready_and_settled_once (tests.integration.test_auth13_workers.WorkerSQLTests.test_actual_sync_render_ready_and_settled_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/495ea0f1cb98/CISStat-PNG-OVERFLOW-98e8018/tests/integration/test_auth13_workers.py", line 590, in test_actual_sync_render_ready_and_settled_once
+    self.assertEqual(
+AssertionError: 503 != 200
+
+----------------------------------------------------------------------
+Ran 1 test in 3.453s
+
+FAILED (failures=1)
+Disposable leftover databases: []

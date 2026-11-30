@@ -1,0 +1,1 @@
+Independent exact98 + task overlay: complete raw evidence hashes, source fingerprints and all ten CI procedure checks PASS; task certificates remain false

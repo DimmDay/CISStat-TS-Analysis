@@ -63,11 +63,22 @@ def reconcile(authority, *, limit=100, kinds=None):
             if row["state"] in ("completed", "failed", "cancelled"):
                 remove(claim)
                 continue
+            completion = value["proof"].get("remote_completion")
+            terminal_rejection = (
+                isinstance(completion, dict)
+                and completion.get("schema_version") == "pgv.render_completion/1"
+                and completion.get("outcome") == "rejected"
+                and completion.get("stopped") is True
+                and completion.get("code")
+                in {"render_content_overflow", "export_too_large"}
+            )
             if (
-                row["state"] != "uncertain"
+                not terminal_rejection
+                and row["state"] != "uncertain"
                 and datetime.now(claim.deadline.tzinfo) < claim.lease_until
             ):
                 continue
+            # stopped verifies the full signed proof, service and attempt; no TTL refund.
             authority.stopped(claim, value["proof"])
             remove(claim)
             count += 1
