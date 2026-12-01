@@ -1,0 +1,12 @@
+WARNING  apps.api.identity:identity.py:394 Run access: DENY run=RUN-D5A89976 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING  apps.api.promotion_integration:promotion_integration.py:87 Artifact promotion failed (durable receipt recorded): run=RUN-D5A89976 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING  apps.api.identity:identity.py:394 Run access: DENY run=RUN-D5A89976 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING  apps.api.promotion_integration:promotion_integration.py:87 Artifact promotion failed (durable receipt recorded): run=RUN-D5A89976 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+=========================== short test summary info ============================
+FAILED tests/api/test_svis03_timeseries_api.py::AdditiveFieldsContract::test_additive_fields_present
+FAILED tests/api/test_svis03_timeseries_api.py::AdditiveFieldsContract::test_duplicates_render_scatter_via_http
+FAILED tests/api/test_svis03_timeseries_api.py::AdditiveFieldsContract::test_gaps_reported_via_http
+FAILED tests/api/test_svis03_timeseries_api.py::AdditiveFieldsContract::test_points_carry_numeric_time
+FAILED tests/api/test_svis03_timeseries_api.py::AdditiveFieldsContract::test_year_only_time_kind_via_http
+FAILED tests/api/test_svis03_timeseries_api.py::FreezeBridgeParity::test_route_with_promotion_freeze_succeeds
+========================= 6 failed, 2 passed in 4.01s ==========================

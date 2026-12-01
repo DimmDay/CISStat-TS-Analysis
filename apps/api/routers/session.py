@@ -215,6 +215,7 @@ from apps.api.schemas import (
     TextQualityProfileItemOut,
     TargetColumnRequest,
     TargetColumnResponse,
+    TimeSeriesGap,
     TimeSeriesPoint,
     TimeSeriesResponse,
     TypeConversionResultOut,
@@ -1793,6 +1794,22 @@ def get_dataset_timeseries(column: str, date_column: str, request: Request, resp
         sampling_method=result["sampling_method"],
         original_count=result["original_count"],
         was_resorted=result["was_resorted"],
+        # SVIS-03: честная временная геометрия (аддитивно, роут прежний)
+        input_count=result["input_count"],
+        valid_count=result["valid_count"],
+        excluded_bad_date=result["excluded_bad_date"],
+        excluded_missing_value=result["excluded_missing_value"],
+        excluded_non_finite_value=result["excluded_non_finite_value"],
+        time_kind=result["time_kind"],
+        duplicate_date_count=result["duplicate_date_count"],
+        duplicate_row_count=result["duplicate_row_count"],
+        render_mode=result["render_mode"],
+        gaps=[TimeSeriesGap(**g) for g in result["gaps"]],
+        gap_rule=result["gap_rule"],
+        median_interval_days=result["median_interval_days"],
+        displayed_count=result["displayed_count"],
+        lttb_kept_count=result["lttb_kept_count"],
+        forced_extra_count=result["forced_extra_count"],
     )
     # PGV-03: freeze линейного графика ряда (best-effort)
     _promotion.notify_visual_result(

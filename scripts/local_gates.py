@@ -58,12 +58,18 @@
                                      секции mixed/состояния, честные статусы
                                      SOURCE/FREEZE/PRINT, каталог §8, корпус
                                      датасетов, паспортная матрица §5.5
+  svis-temporal (svis_temporal.yml, push/PR) SVIS-03 временная геометрия:
+                                     числовая ось UTC, честные counts с
+                                     причинами исключений, разрывы по явному
+                                     правилу, дубли/панель -- scatter без
+                                     усреднения, границы gap при LTTB и
+                                     x-spacing измерение неравных интервалов
   session-postgres (test.yml + V2.3) live PG session backend: CAS/TTL/REST;
                                      нужен disposable CISSTAT_TEST_PG_DSN
   jest    (jest.yml,     push/PR)   npm ci + test:ci + renderer build + typecheck:all
   pytest  (test.yml,     ТОЛЬКО develop/refactor/*) полный python -m pytest tests/
 
-По умолчанию (пуш в main): svis-scenes + svis-contract + pgv-png-overflow + admin-resources + pgv-png-ssr + pgv-png + pgv16 + pgv1314cert + pgv14 + personal-demo + kabinet-demo-cert + warmup + authcert + auth25 + auth24 + auth23 + auth22 + auth21 + auth20 + auth19 + auth18 + auth17 + auth16 + auth15 + auth14 + auth13 + auth12 + auth11 + auth10 + auth09 + auth08 + auth06 + auth07 + auth05 + auth04 + auth03 + auth02 + auth01 + auth00 + rules + jest. Для пуша в
+По умолчанию (пуш в main): svis-temporal + svis-scenes + svis-contract + pgv-png-overflow + admin-resources + pgv-png-ssr + pgv-png + pgv16 + pgv1314cert + pgv14 + personal-demo + kabinet-demo-cert + warmup + authcert + auth25 + auth24 + auth23 + auth22 + auth21 + auth20 + auth19 + auth18 + auth17 + auth16 + auth15 + auth14 + auth13 + auth12 + auth11 + auth10 + auth09 + auth08 + auth06 + auth07 + auth05 + auth04 + auth03 + auth02 + auth01 + auth00 + rules + jest. Для пуша в
 develop/refactor добавьте --with-pytest. Гейты идут от быстрых к
 тяжёлым; по умолчанию все выбранные выполняются, итог — сводка и
 exit code. Использование в VS Code: интегрированный терминал (Ctrl+`),
@@ -102,6 +108,10 @@ GATES: list[tuple[str, str, str, list[list[str]]]] = [
     ("svis-dataset-meta", "svis_dataset_meta.yml meta", "SVIS-02 dataset provenance/units/lifecycle metadata: honest file/db/demo origin with safe descriptions, trusted analyst metadata layer with CAS versioning, preprocessing provenance without unconditional inheritance, source->freeze dataset identity and shared parity corpus", [
         [sys.executable, "-m", "unittest", "tests.unit.test_svis02_dataset_meta", "-v"],
         ["node", "node_modules/jest/bin/jest.js", "--runInBand", "--runTestsByPath", "packages/ui/lib/scientificDatasetMeta.test.ts"],
+    ]),
+    ("svis-temporal", "svis_temporal.yml temporal", "SVIS-03 honest temporal geometry: numeric UTC time axis (epoch-ms points), input/valid/displayed counts with per-reason exclusions, explicit-rule gaps without fabricated points, duplicate/panel scatter mode without averaging, LTTB gap-boundary preservation and DOM x-spacing proof for unequal intervals", [
+        [sys.executable, "-m", "unittest", "tests.unit.test_svis03_temporal_geometry", "tests.api.test_svis03_timeseries_api", "-v"],
+        ["node", "node_modules/jest/bin/jest.js", "--runInBand", "--runTestsByPath", "packages/ui/components/TimeSeriesLineChart.test.tsx"],
     ]),
     ("pgv-png-overflow", "pgv_png_overflow.yml contracts", "Real frozen SVG geometry, bound terminal refusal and durable job navigation", [
         [sys.executable,"-m","unittest","tests.unit.test_pgv_png_overflow","tests.unit.test_pgv_png_overflow_recovery","-v"],

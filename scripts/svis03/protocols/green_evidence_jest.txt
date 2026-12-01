@@ -1,0 +1,24 @@
+PASS packages/ui/components/TimeSeriesLineChart.test.tsx
+  SVIS-03 numeric time axis (x-spacing)
+    ✓ unequal time intervals produce proportional pixel spacing (82 ms)
+    ✓ axis tick labels are deterministic UTC dates regardless of locale (48 ms)
+  SVIS-03 gaps (no continuous signal)
+    ✓ buildPlotData inserts a null marker between gap boundaries only (1 ms)
+    ✓ rendered curve breaks at the gap (separate subpaths) (12 ms)
+  SVIS-03 duplicates/panel (scatter, no joins)
+    ✓ scatter mode renders dots and no connecting stroke (14 ms)
+  SVIS-03 deterministic UTC ticks
+    ✓ computeUtcTicks aligns to step, bounded count, deterministic (1 ms)
+    ✓ degenerate range returns the single tick
+  SVIS-03 honest counts badge
+    ✓ reports shown/valid/input, exclusions, gaps and duplicates (12 ms)
+    ✓ reports scatter mode for duplicates without averaging
+    ✓ resorted note is kept
+  SVIS-03 legacy fallback parses ISO as UTC
+    ✓ date-only and naive ISO are interpreted as UTC (no TZ shift)
+
+Test Suites: 1 passed, 1 total
+Tests:       11 passed, 11 total
+Snapshots:   0 total
+Time:        1.924 s, estimated 3 s
+Ran all test suites within paths "packages/ui/components/TimeSeriesLineChart.test.tsx".

@@ -1,0 +1,18 @@
+E
+======================================================================
+ERROR: test_svis03_temporal_geometry (unittest.loader._FailedTest.test_svis03_temporal_geometry)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_svis03_temporal_geometry
+Traceback (most recent call last):
+  File "/home/z/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/my-project/CISStat-TS-Analysis/tests/unit/test_svis03_temporal_geometry.py", line 50, in <module>
+    from apps.api.chart_data import (  # noqa: E402
+ImportError: cannot import name 'GAP_RATIO_THRESHOLD' from 'apps.api.chart_data' (/home/z/my-project/CISStat-TS-Analysis/apps/api/chart_data.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

@@ -17,7 +17,8 @@
 // dataset_id chart-refresh-1, панель 2 сущности x 4 даты;
 // ответы /dataset/timeseries и /dataset/distribution -- ПО СЧЁТЧИКУ
 // вызовов (1-й вызов -- панель 8 точек, 2-й и далее -- преобразованный
-// ряд 4 точки): футер графика обязан показать «4 точек».
+// ряд 4 точки): футер графика обязан показать «Показано 4 из 4 точек»
+// (SVIS-03 честный бейдж counts).
 
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import "@testing-library/jest-dom";
@@ -383,7 +384,7 @@ describe("UPLOAD-RECOMP-2-FIX: сценарий 1 -- «Фильтр сущнос
 
     // Аналитик знакомится с графиком ПАНЕЛИ (8 точек обеих сущностей).
     fireEvent.click(screen.getByRole("button", { name: /^График/ }));
-    await waitFor(() => expect(screen.getByText("8 точек")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Показано 8 из 8 точек/)).toBeInTheDocument());
 
     // «Структура»: путь через «Фильтр сущности» + подтверждение структуры.
     await applyEntityFilterAndConfirm();
@@ -391,7 +392,7 @@ describe("UPLOAD-RECOMP-2-FIX: сценарий 1 -- «Фильтр сущнос
     // Возврат на «График»: график обязан показать ОБНОВЛЁННЫЙ датасет
     // (4 точки преобразованного одномерного ряда).
     fireEvent.click(screen.getByRole("button", { name: /^График/ }));
-    await waitFor(() => expect(screen.getByText("4 точек")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Показано 4 из 4 точек/)).toBeInTheDocument());
 
     // Оракул выборки: /dataset/timeseries запрошен повторно ПОСЛЕ apply
     // (те же column/date_column -- содержимое датасета изменилось).
@@ -408,13 +409,13 @@ describe("UPLOAD-RECOMP-2-FIX: сценарий 2 -- «Агрегация по �
     const { timeseriesUrls } = await renderPanelDataset();
 
     fireEvent.click(screen.getByRole("button", { name: /^График/ }));
-    await waitFor(() => expect(screen.getByText("8 точек")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Показано 8 из 8 точек/)).toBeInTheDocument());
 
     // «Структура»: путь через «Агрегацию по времени» + подтверждение.
     await applyAggregateAndConfirm();
 
     fireEvent.click(screen.getByRole("button", { name: /^График/ }));
-    await waitFor(() => expect(screen.getByText("4 точек")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Показано 4 из 4 точек/)).toBeInTheDocument());
 
     expect(timeseriesUrls.length).toBeGreaterThanOrEqual(2);
     expect(timeseriesUrls[1]).toContain("column=revenue");

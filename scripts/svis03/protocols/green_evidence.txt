@@ -1,0 +1,186 @@
+/home/z/my-project/CISStat-TS-Analysis/app/data/detectors.py:116: UserWarning: The argument 'infer_datetime_format' is deprecated and will be removed in a future version. A strict version of it is now the default, see https://pandas.pydata.org/pdeps/0004-consistent-to-datetime-parsing.html. You can safely remove this argument.
+  test_parse = pd.to_datetime(sample_vals, infer_datetime_format=True, errors='coerce')
+/home/z/my-project/CISStat-TS-Analysis/app/data/detectors.py:177: UserWarning: The argument 'infer_datetime_format' is deprecated and will be removed in a future version. A strict version of it is now the default, see https://pandas.pydata.org/pdeps/0004-consistent-to-datetime-parsing.html. You can safely remove this argument.
+  return pd.to_datetime(series, infer_datetime_format=True, errors='coerce')
+...................................../home/z/my-project/CISStat-TS-Analysis/app/data/detectors.py:116: UserWarning: The argument 'infer_datetime_format' is deprecated and will be removed in a future version. A strict version of it is now the default, see https://pandas.pydata.org/pdeps/0004-consistent-to-datetime-parsing.html. You can safely remove this argument.
+  test_parse = pd.to_datetime(sample_vals, infer_datetime_format=True, errors='coerce')
+/home/z/my-project/CISStat-TS-Analysis/app/data/detectors.py:116: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
+  test_parse = pd.to_datetime(sample_vals, infer_datetime_format=True, errors='coerce')
+/home/z/my-project/CISStat-TS-Analysis/app/data/detectors.py:177: UserWarning: The argument 'infer_datetime_format' is deprecated and will be removed in a future version. A strict version of it is now the default, see https://pandas.pydata.org/pdeps/0004-consistent-to-datetime-parsing.html. You can safely remove this argument.
+  return pd.to_datetime(series, infer_datetime_format=True, errors='coerce')
+/home/z/my-project/CISStat-TS-Analysis/app/data/detectors.py:177: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
+  return pd.to_datetime(series, infer_datetime_format=True, errors='coerce')
+..DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using orjson library for writing JSON byte strings
+DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:409]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.identity:Run access: DENY run=RUN-A3869ECF action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-A3869ECF operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-A3869ECF action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-A3869ECF operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-A3869ECF action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-A3869ECF operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-A3869ECF action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-A3869ECF operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A3869ECF action=write subject=subj-4d4f709212a73a43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/timeseries?column=price&date_column=date "HTTP/1.1 200 OK"
+.DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:203]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.identity:Run access: DENY run=RUN-804AF1BA action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-804AF1BA operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-804AF1BA action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-804AF1BA operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-804AF1BA action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-804AF1BA operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-804AF1BA action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-804AF1BA operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-804AF1BA action=write subject=subj-46768152d10327fb via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/timeseries?column=price&date_column=date "HTTP/1.1 200 OK"
+.DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:535]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.identity:Run access: DENY run=RUN-38305464 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-38305464 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-38305464 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-38305464 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-38305464 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-38305464 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-38305464 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-38305464 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-38305464 action=write subject=subj-28bf9b26fd56e297 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/timeseries?column=price&date_column=date "HTTP/1.1 200 OK"
+.DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:184]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.identity:Run access: DENY run=RUN-75B96697 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-75B96697 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-75B96697 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-75B96697 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-75B96697 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-75B96697 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-75B96697 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-75B96697 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-75B96697 action=write subject=subj-959723085bdb5339 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/timeseries?column=price&date_column=date "HTTP/1.1 200 OK"
+.DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:220]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.identity:Run access: DENY run=RUN-BB53E072 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-BB53E072 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-BB53E072 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-BB53E072 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-BB53E072 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-BB53E072 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-BB53E072 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-BB53E072 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/timeseries?column=missing&date_column=date "HTTP/1.1 404 Not Found"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/timeseries?column=price&date_column=missing "HTTP/1.1 404 Not Found"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/timeseries?column=label&date_column=date "HTTP/1.1 422 Unprocessable Entity"
+.DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:429]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-A481ED4C operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-A481ED4C operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-A481ED4C operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-A481ED4C operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A481ED4C action=write subject=subj-d81e50616a9b775b via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/timeseries?column=price&date_column=Year "HTTP/1.1 200 OK"
+.DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:269]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.identity:Run access: DENY run=RUN-4F84257E action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-4F84257E operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-4F84257E action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-4F84257E operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-4F84257E action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-4F84257E operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-4F84257E action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-4F84257E operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4F84257E action=write subject=subj-347a1593e7cc23b1 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/timeseries?column=price&date_column=date "HTTP/1.1 200 OK"
+..
+----------------------------------------------------------------------
+Ran 47 tests in 3.195s
+
+OK

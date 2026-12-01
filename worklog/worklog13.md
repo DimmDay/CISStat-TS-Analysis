@@ -589,3 +589,110 @@ SVIS-04/05+; полное сквозное restore-приемка — SVIS-13. �
 дополнена §6.3; ADR docs/svis02_dataset_meta_adr.md. Task-only ZIP по
 scripts/svis02/files.txt выложен в download/; commit/push/VM secrets не
 выполнялись.
+
+---
+
+## Task ID: SVIS-03 — Правильная временная геометрия, пропуски и панель (01.12.2026)
+
+База main@728cd2c (SVIS-02). Синхронизация по прямому указанию тимлида;
+работа в рабочем дереве клона, основной INDEX/HEAD/refs не изменялись,
+commit/push и извлечение VM секретов не выполнялись. AGENTS.md соблюдён:
+проектирование → точки изменения → риски → TDD RED→GREEN → AUTH-00/роуты
+→ регрессии/сборки → task-only ZIP → worklog13.
+
+Точки изменения по плану §6 (chart_data, response DTO, session routes,
+экранные time-series компоненты). Реализована честная временная геометрия
+`build_timeseries_points` (apps/api/chart_data.py, прежние ключи ответа
+сохранены): числовая временная ось — каждая точка несёт `t` (epoch-ms
+UTC; наивные даты = UTC, tz-aware → tz_convert) при прежнем ISO `x`;
+лестница наблюдений `input_count → valid_count → displayed_count` с
+раздельными причинами исключений (bad_date/missing_value/non_finite —
+сумма сходится с input; проба A RED→GREEN); честный `time_kind`
+(year_only/date_only/datetime/tz_aware/unknown — по фактическому
+паттерну валидных дат); разрывы по ЯВНОМУ правилу «интервал > 1.5 ×
+медианный интервал» (константы GAP_RATIO_THRESHOLD/MIN_INTERVALS_FOR_GAP,
+`gap_rule`/`median_interval_days` сообщаются; при < 2 интервалов и при
+дублях дат разрывы НЕ объявляются — честное отсутствие утверждения);
+`points` содержат ТОЛЬКО подлинные наблюдения — null-маркеры разрывов
+живут в отрисовке, frozen visual_result получает чистые данные; дубли
+дат/панель (проба B RED→GREEN): `duplicate_date_count`/
+`duplicate_row_count` и `render_mode line|scatter` — при дублях точки
+без соединения, среднее НЕ вычисляется, разные сущности не соединяются;
+LTTB дополнительно сохраняет границы gap (как min/max/IQR), честные
+`lttb_kept_count`/`forced_extra_count`; сортировка стабильная mergesort.
+
+DTO аддитивен (schemas.py): `TimeSeriesPoint.t`, новый `TimeSeriesGap`,
+16 новых полей TimeSeriesResponse с Field-описаниями; routers/session.py
+прокидывает поля — путь/метод/параметры/статусы ошибок прежние.
+Экранный компонент TimeSeriesLineChart.tsx: `XAxis type="number"` по `t`
+с детерминированными UTC-тиками (`computeUtcTicks` — лестница шагов,
+`formatUtcAxisLabel` — без toLocaleDateString/TZ-зависимости; fallback
+`parseIsoAsUtcMs` для старых данных трактует ISO без суффикса как UTC
+ЯВНО), разрыв линии на gaps (`buildPlotData` + connectNulls=false),
+scatter-режим при дублях (точки без соединяющего stroke), честный бейдж
+`describeCounts` (показано/валидные/исходные, исключения по причинам,
+разрывы с правилом, дубли с честной формулировкой «агрегация и выбор
+сущности не выполнялись», единицы времени). Бейдж приведён к формату
+«Показано X из Y точек» — как у существующего «Распределения».
+
+### TDD
+RED сохранён: scripts/svis03/protocols/red_evidence.txt (ImportError
+GAP_RATIO_THRESHOLD, unit) и red_evidence_api.txt (6 KeyError аддитивных
+полей; 2 контрактных инварианта моста проходят как не-RED). GREEN:
+unittest tests.unit.test_svis03_temporal_geometry 39/39 (пробы A/B,
+counts-сходимость, time_kind, tz-aware epoch, gaps — включая
+missing-year 731 день и честный отказ при 1 интервале, LTTB-границы
+gap, первая/последняя точки, стабильность сортировки, типы payload);
+tests.api.test_svis03_timeseries_api 8/8 (аддитивные поля HTTP, scatter
+через HTTP, gaps через HTTP, прежние 404/422 семантики, year_only,
+адаптер _timeseries_data потребляет новый payload, freeze-мост 200);
+Jest TimeSeriesLineChart.test.tsx 11/11 — включая DoD-пробу x-spacing:
+неравные интервалы 1:8:10 дней дают пропорциональные пиксельные
+расстояния, измеренные по фактическому DOM-пути кривой (monotone
+Безье-сегменты) при явных размерах в jsdom; разрыв кривой ≥ 2
+подпутями; scatter — dots 4/4 без stroke; детерминизм UTC-тиков и
+форматтера; честные тексты бейджа. Честная граница: реальный Chromium
+в песочнице недоступен (ProcessSingleton EPERM) — x-spacing доказан
+реальным рендером Recharts в jsdom, пиксельные приёмки остаются за
+VM/native гейтами.
+
+### Роуты не затронуты
+Фактический ASGI check_routes PASS: actual 288 = inventory 288,
+bindings 292, entries 678, added/missing пусты. AUTH-00: новых
+discovery-surfaces нет; fingerprints обновлены inventory.py --write;
+policy_review.json — точечная дельта +5 reviewed_sources (ADR, workflow,
+unittest unit/API, Jest-корпус), формат сохранён; unittest auth00
+63/63; inventory --check PASS, counts прежние.
+
+Гейты: новый default svis-temporal (unittest unit+API + Jest) после
+svis-dataset-meta, зеркальный CI .github/workflows/svis_temporal.yml
+(Ubuntu/Windows; pip requirements + npm ci), docstring/local_gates.md
+обновлены. Гейт локально PASS. Смежные регрессии:
+test_chart_timeseries_decomposition + test_svis03 47/47 unittest;
+pytest test_timeseries_decomposition + test_pgv03_producer_adapters
+90 PASS; test_pgv10/11/12_visual_exports 120 PASS;
+test_auth09_visual_export + test_upload 7 PASS; npm run typecheck:all
+PASS (после честного фикса типа Tooltip formatter под ValueType
+Recharts). Полный Jest: сериальный прогон (maxWorkers=1) — 3140
+тестов, 3138 PASS + 2 предсуществующих optional skipped, реальных
+failure 0; в песочнице ограниченной памяти каждый из трёх полных
+прогонов терял один случайный сьют на OOM-SIGKILL воркера (прогон 1:
+NavigatorValidationRanges + preprocessing-missing-manual-toggle +
+upload-panel-chart-refresh; прогон 2: три других; сериальный:
+EdaIhOverview) — ВСЕ затронутые сьюты индивидуально GREEN
+(33+33+49+5+10 тестов), что согласуется с примечанием local_gates
+«на 4 ГБ RAM OOM-killer убивает воркера; CI-раннеры 16 ГБ не
+страдают». upload-panel-chart-refresh(.cert-oracles) получили честное
+обновление 8 ассертов на новый формат бейджа без ослабления
+инварианта (счётчик точек после ре-фетча). Каталоги pgv1314cert не
+затронуты: новый Jest-файл вне print_jest-выборки
+(packages/ui/print + apps/print-renderer/src), новые unittest вне
+pytest SELECTION.
+
+Runtime-wire v1/маршруты/DDL/миграции не меняются: ответ аддитивен,
+старые клиенты читают прежние поля; producer-адаптер upload.chart.series
+переносит points как раньше (валидатор visual_result проверяет только
+envelope); существующие frozen-артефакты не переписываются. Спецификация
+дополнена §6.4; ADR docs/svis03_temporal_geometry_adr.md. Task-only ZIP
+по scripts/svis03/files.txt выложен в download/; пересборка образов VM
+для этой задачи не требуется; commit/push/VM secrets не выполнялись.

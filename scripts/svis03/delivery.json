@@ -1,0 +1,57 @@
+{
+  "task": "SVIS-03",
+  "title": "Правильная временная геометрия, пропуски и панель",
+  "base": "728cd2c",
+  "schema_version": "additive TimeSeriesResponse/TimeSeriesPoint (wire v1 не менялся)",
+  "production_deployed": false,
+  "runtime_changed": true,
+  "runtime_changed_scope": "presentation-слой chart_data + аддитивный DTO + экранный компонент; научные kernels не переписывались",
+  "wire_v1_changed": false,
+  "ddl_required": false,
+  "new_http_routes": 0,
+  "deliverables": {
+    "temporal_geometry": "apps/api/chart_data.py::build_timeseries_points (t=epoch-ms UTC, лестница counts, причины исключений, time_kind, gaps по явному правилу, дубли/render_mode, LTTB gap-boundaries, mergesort)",
+    "dto": "apps/api/schemas.py (TimeSeriesPoint.t, TimeSeriesGap, 16 аддитивных полей TimeSeriesResponse)",
+    "route_passthrough": "apps/api/routers/session.py (GET /dataset/timeseries — путь/метод/параметры/статусы прежние)",
+    "screen_component": "packages/ui/components/TimeSeriesLineChart.tsx (XAxis type=number по t, computeUtcTicks/formatUtcAxisLabel — детерминированный UTC, buildPlotData null-маркеры разрывов, scatter при дублях, describeCounts)",
+    "python_tests": "tests/unit/test_svis03_temporal_geometry.py (39) + tests/api/test_svis03_timeseries_api.py (8)",
+    "jest_tests": "packages/ui/components/TimeSeriesLineChart.test.tsx (11, включая x-spacing 1:8:10 по DOM-пути кривой)",
+    "honest_test_updates": "packages/ui/components/upload-panel-chart-refresh(.cert-oracles).test.tsx — 8 ассертов на формат «Показано X из Y точек» (инвариант счётчика сохранён)",
+    "gate": "scripts/local_gates.py svis-temporal + .github/workflows/svis_temporal.yml",
+    "adr": "docs/svis03_temporal_geometry_adr.md",
+    "spec_update": "spec_passport_graphics_visual.md §6.4",
+    "auth00": "docs/auth00/inventory.json/inventory.md (fingerprints --write) + policy_review.json (+5 reviewed_sources)",
+    "worklog": "worklog/worklog13.md"
+  },
+  "probe_fixes": {
+    "probe_a": "4 строки → input_count=4, valid_count=2, excluded_bad_date=1, excluded_missing_value=1; исключённые строки не теряются молча; gap-фреймворк с явным правилом",
+    "probe_b": "дубли дат → duplicate_date_count=2, duplicate_row_count=4, render_mode=scatter, все 4 сырых значения на экране, среднее не вычисляется"
+  },
+  "validation": {
+    "tdd": "RED (ImportError GAP_RATIO_THRESHOLD: protocols/red_evidence.txt; 6 KeyError аддитивных полей: protocols/red_evidence_api.txt) -> GREEN (protocols/green_evidence*.txt)",
+    "python_tests": 47,
+    "jest_tests": 11,
+    "typecheck_all": "PASS (обе оболочки; Tooltip formatter приведён к ValueType Recharts)",
+    "svis_temporal_gate": "PASS",
+    "adjacent_regressions": "test_chart_timeseries_decomposition 8, test_timeseries_decomposition+pgv03 90, pgv10/11/12 120, auth09_visual+upload 7, auth00 63/63; полный Jest сериально (maxWorkers=1): 3140 тестов — 3138 PASS + 2 предсуществующих optional skip, реальных failure 0; в песочнице ограниченной памяти каждый из трёх полных прогонов терял один случайный сьют на OOM-SIGKILL (разные сьюты; все индивидуально GREEN — 33+33+49+5+10), согласуется с примечанием local_gates про 4 ГБ RAM/CI 16 ГБ",
+    "routes": "actual 288 = inventory 288, bindings 292, entries 678, added/missing=[] (scripts/admin_resources/check_routes.py)",
+    "auth00_inventory": "counts прежние, fingerprints обновлены, unittest auth00 63/63",
+    "pgv1314cert_catalogs": "не затронуты (новый Jest вне print_jest-выборки, unittest вне pytest SELECTION)"
+  },
+  "compatibility": {
+    "dto_additive": "преждние поля и x сохранены; старые клиенты совместимы",
+    "badge_text": "бейдж timeseries выровнен с форматом «Распределения» («Показано X из Y точек») — 2 теста обновлены честно",
+    "frozen_layer": "points — только подлинные наблюдения; existing frozen артефакты не переписываются; producer_key идемпотентность сохранена",
+    "fallback": "parseIsoAsUtcMs для старых данных без t: ISO без суффикса трактуется как UTC ЯВНО (не локальная TZ)"
+  },
+  "boundaries": [
+    "x-spacing доказан реальным DOM-рендером Recharts в jsdom с явными размерами; реальный Chromium в песочнице недоступен (ProcessSingleton EPERM) — пиксельные/браузерные приёмки VM не заявляются",
+    "разрывы при < 2 интервалов и при дублях дат не объявляются — честное отсутствие утверждения, не ноль",
+    "выбор записи/агрегация/фасеты для панельных данных — SVIS-05/08, в этой задаче не реализуются",
+    "это не production-certification и не полная PGV-CERT"
+  ],
+  "vm_images": "пересборка образов не требуется (runtime-изменение войдёт в очередной штатный coherent release api+web)",
+  "commit_push": "не выполнялись (AGENTS.md)",
+  "vm_secrets_accessed": false,
+  "zip": "scripts/svis03/files.txt"
+}

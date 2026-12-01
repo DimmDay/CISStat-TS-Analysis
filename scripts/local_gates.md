@@ -1,5 +1,34 @@
 # Локальные гейты перед передачей в GitHub
 
+## SVIS-TEMPORAL (01.12.2026)
+
+База 728cd2c, manifest `scripts/svis03/`. Новый default gate `svis-temporal`
+(зеркало `svis_temporal.yml`, Ubuntu/Windows): unittest
+`tests.unit.test_svis03_temporal_geometry` + `tests.api.test_svis03_timeseries_api`
++ Jest `packages/ui/components/TimeSeriesLineChart.test.tsx`. Гейт держит
+правильную временную геометрию линейного графика (SVIS-03,
+upgrade_science_visual.md §6, пробы A/B): числовая временная ось
+(`points[].t` = epoch-ms UTC при прежнем `x`), честная лестница наблюдений
+`input/valid/displayed` с раздельными причинами исключений (bad_date/
+missing_value/non_finite — сумма сходится), разрывы gaps по ЯВНОМУ правилу
+«интервал > 1.5 × медианный интервал» (`gap_rule`/`median_interval_days`,
+points без служебных null — frozen-слой получает чистые данные), дубли дат
+и панельные данные (`duplicate_date_count`/`duplicate_row_count`,
+`render_mode="scatter"` — точки без соединения, среднее не вычисляется),
+LTTB с сохранением границ gap и фактическими `lttb_kept`/`forced_extra`,
+стабильная mergesort-сортировка. Экранный компонент
+`TimeSeriesLineChart.tsx` строит `XAxis type="number"` по t с
+детерминированными UTC-тиками (без `toLocaleDateString` — без TZ-сдвига),
+обрывает линию на разрывах (`connectNulls=false`) и честно печатает
+counts; DoD-проба x-spacing для неравных интервалов — измерение
+фактического DOM-пути кривой в jsdom с явными размерами (честная граница:
+реальный Chromium в песочнице недоступен, пиксельные приёмки — VM).
+Runtime-роуты НЕ затронуты (actual 288 = inventory 288, bindings 292,
+entries 678, added/missing пусты; ответ аддитивен); AUTH-00 fingerprints
+обновлены (`python scripts/auth00/inventory.py --write`). После staging
+manifest: `python scripts/local_gates.py --only svis-temporal,auth00
+--skip-install`. Пересборка образов на VM для этой задачи не требуется.
+
 ## SVIS-DATASET-META (01.12.2026)
 
 База 996b9e8, manifest `scripts/svis02/`. Новый default gate

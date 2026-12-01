@@ -30,6 +30,18 @@ FULL_POINTS_THRESHOLD = 3000  # до этого числа точек -- рис�
 TARGET_SAMPLED_POINTS = 1500  # целевое число точек после LTTB
 MAX_ZOOM_POINTS = 5000  # защитный потолок даже при явном zoom-запросе диапазона
 
+# ── SVIS-03: временная геометрия (upgrade_science_visual.md §6) ──
+# Разрывы (gaps): ЯВНОЕ правило, сообщаемое клиенту в gap_rule --
+# интервал между соседними датами считается разрывом, если он больше
+# GAP_RATIO_THRESHOLD x медианного интервала. Границы gap -- это факт
+# отсутствия данных между двумя подлинными наблюдениями, а не выдумка;
+# правило единообразно применяется и полностью раскрыто в ответе.
+GAP_RATIO_THRESHOLD = 1.5
+# Медиана считается минимум по этому числу интервалов: при одном
+# интервале правило не определено -- честное отсутствие утверждения
+# о разрывах (gap_rule=None, median_interval_days=None).
+MIN_INTERVALS_FOR_GAP = 2
+
 # ── Вторичные потолки detail_level=expanded (Task 97.3, Этап 3) ──
 # spec_max_graf_fix.md §6.2/§7.4: раскрытие графика даёт более плотную
 # отрисовку БЕЗ изменения методологии расчёта -- различается только объём
@@ -120,6 +132,81 @@ def _iqr_outlier_positions(y: np.ndarray) -> np.ndarray:
     return np.where((y < lower) | (y > upper))[0]
 
 
+def _is_tz_aware(series: pd.Series) -> bool:
+    """dtypes с таймзоной (pandas 2.x: DatetimeTZDtype)."""
+    try:
+        return isinstance(series.dtype, pd.DatetimeTZDtype)
+    except (AttributeError, TypeError):
+        return False
+
+
+def _detect_time_kind(raw_dates: pd.Series, parsed: pd.Series) -> str:
+    """Честная маркировка единиц времени -- по фактическому паттерну
+    валидных дат, без фабрикации:
+      - "tz_aware"  -- исходная колонка несёт таймзону (ось рендерится в UTC);
+      - "datetime"  -- исходный datetime-dtype либо есть ненулевое время суток;
+      - "year_only" -- все валидные даты -- полночь 1 января и годы различны
+        (например, конвертированная колонка целых годов 1994..2023);
+      - "date_only" -- все валидные даты -- полночь, но есть не-1 января
+        (строчные даты без времени);
+      - "unknown"   -- ни одной валидной даты.
+    Любой из видов рендерится на числовой оси UTC -- date-only/годовые
+    метки не сдвигаются из-за таймзоны браузера/машины (SVIS-03)."""
+    if parsed.notna().sum() == 0:
+        return "unknown"
+    if _is_tz_aware(raw_dates):
+        return "tz_aware"
+    if pd.api.types.is_datetime64_any_dtype(raw_dates):
+        return "datetime"
+    valid = parsed.dropna()
+    midnight = (valid.dt.hour.eq(0) & valid.dt.minute.eq(0) & valid.dt.second.eq(0)).all()
+    if not midnight:
+        return "datetime"
+    jan1 = (valid.dt.month.eq(1) & valid.dt.day.eq(1)).all()
+    if jan1 and valid.dt.year.nunique() > 1:
+        return "year_only"
+    return "date_only"
+
+
+def _epoch_ms_utc(ts: pd.Series) -> pd.Series:
+    """Epoch-миллисекунды UTC для числовой оси. Наивные даты
+    интерпретируются как UTC (их .value и так отсчитывается от epoch --
+    никакого локального сдвига); tz-aware конвертируются в UTC явно.
+    Числовой t -- та же единица, что Date.UTC()/Date.getTime() в
+    браузере, поэтому экранный рендер детерминирован независимо от
+    таймзоны машины."""
+    if _is_tz_aware(ts):
+        ts = ts.dt.tz_convert("UTC").dt.tz_localize(None)
+    return (ts.astype("int64") // 10**6).astype("int64")
+
+
+def _detect_gaps(dates_ns: np.ndarray) -> tuple[list[dict], float | None]:
+    """Разрывы по ЯВНОМУ правилу: interval > 1.5 x медианный интервал.
+    Возвращает (gaps, median_interval_days). При < MIN_INTERVALS_FOR_GAP
+    интервалов правило не определено -- честное отсутствие утверждения
+    (пустой список, None), НЕ нулевой медианы и НЕ fabricated gaps."""
+    intervals = np.diff(dates_ns)
+    if len(intervals) < MIN_INTERVALS_FOR_GAP:
+        return [], None
+    median_ns = float(np.median(intervals))
+    if median_ns <= 0:
+        return [], None
+    threshold_ns = median_ns * GAP_RATIO_THRESHOLD
+    day_ns = 86_400_000_000_000.0
+    gaps: list[dict] = []
+    for i in range(len(intervals)):
+        if intervals[i] > threshold_ns:
+            gaps.append({
+                "prev_x": None,  # заполняется вызывающей стороной (ISO)
+                "next_x": None,
+                "prev_t": int(dates_ns[i] // 10**6),
+                "next_t": int(dates_ns[i + 1] // 10**6),
+                "interval_days": float(intervals[i] / day_ns),
+                "ratio": float(intervals[i] / median_ns),
+            })
+    return gaps, median_ns / day_ns
+
+
 def build_timeseries_points(
     dates: pd.Series,
     values: pd.Series,
@@ -133,17 +220,42 @@ def build_timeseries_points(
     очищенном ряде -- для точечного графика распределения), здесь x --
     подлинная временная ось, обязательная для честного line chart.
 
-    dates/values -- ОДИНАКОВОЙ длины, выровненные по позиции (строки с
-    NaN в любой из двух серий отбрасываются вместе). Сортирует по дате
-    для отображения хронологии слева направо -- если исходный порядок
-    строк в файле уже был не хронологическим, was_resorted=True в
-    ответе (честно сообщить фронту/аналитику, а не молча переставить).
+    SVIS-03 (upgrade_science_visual.md §6) -- правильная временная
+    геометрия, пропуски и панель; прежние ключи ответа сохранены
+    (обратная совместимость фронта/frozen-слоя), добавлены:
 
-    Дубли дат (например, панельные данные: несколько стран на один год)
-    НЕ агрегируются здесь -- см. докстринг build_decomposition в этом же
-    модуле: агрегация/выбор сущности -- отдельное решение, не для
-    line chart «сырых» точек (сырые точки валидны и для панельных
-    данных -- просто несколько точек на одну дату по вертикали).
+      - числовая временная ось: каждая точка несёт t = epoch-миллисекунды
+        UTC при прежнем x (ISO-строка). Экранный рендер обязан строить
+        XAxis type="number" по t -- тогда реальные интервалы времени
+        сохраняются (категориальная ось Recharts рисовала неравные
+        интервалы равными), а date-only/годовые метки не сдвигаются
+        из-за таймзоны браузера;
+      - лестница наблюдений: input_count (исходные строки) ->
+        valid_count (валидные пары) -> displayed_count (точки на экране);
+        причины исключений раздельны и в сумме дают input_count:
+        excluded_bad_date (дата не парсится), excluded_missing_value
+        (значение null/NaN), excluded_non_finite_value (+/-inf);
+        nothing dropped silently (проба A §4);
+      - разрывы: gaps по ЯВНОМУ правилу «интервал > 1.5 x медианный
+        интервал» (gap_rule/median_interval_days сообщаются фактически);
+        points содержат ТОЛЬКО подлинные наблюдения -- служебные
+        null-маркеры не добавляются, чтобы frozen-слой (visual_result)
+        получал чистые данные; фронт строит визуальный разрыв по gaps;
+      - дубли дат (панельные данные): duplicate_date_count /
+        duplicate_row_count и render_mode: "line" при уникальных датах,
+        "scatter" при дублях -- точки рисуются без соединения, БЕЗ
+        неявной средней и без соединения разных сущностей (проба B §4);
+        при дублях утверждение о разрывах НЕ выдаётся (частота не
+        подтверждена без entity-семантики);
+      - сэмплинг: LTTB дополнительно сохраняет границы gap (последняя
+        точка до разрыва и первая после -- разрыв не «зарастает»),
+        lttb_kept_count / forced_extra_count сообщаются фактически.
+
+    dates/values -- ОДИНАКОВОЙ длины, выровненные по позиции. Сортировка
+    СТАБИЛЬНАЯ (mergesort): порядок строк с одинаковой датой сохраняется
+    детерминированно; was_resorted=True, если исходный порядок строк был
+    не хронологическим (честно сообщить фронту/аналитику, а не молча
+    переставить).
 
     smart_to_datetime (не голый pd.to_datetime) -- РЕГРЕСС-БАГ (найден
     пользователем 2026-08-14): голый pd.to_datetime(1994) без format
@@ -151,41 +263,147 @@ def build_timeseries_points(
     (int64, напр. Year: 1994..2023) ВСЕ точки схлопывались в 01.01.1970
     на линейном графике. smart_to_datetime определяет реальный формат
     (year_only/unix_s/...) и конвертирует правильно."""
-    df = pd.DataFrame({"date": smart_to_datetime(dates), "value": pd.to_numeric(values, errors="coerce")})
-    df = df.dropna(subset=["date", "value"])
-    n = len(df)
+    input_count = int(len(dates))
+    # Паритет со старым поведением: DatetimeIndex/ndarray допустимы
+    if not isinstance(dates, pd.Series):
+        dates = pd.Series(dates)
+    if not isinstance(values, pd.Series):
+        values = pd.Series(values)
+    parsed_dates = smart_to_datetime(dates)
+    numeric_values = pd.to_numeric(values, errors="coerce")
 
-    if n == 0:
+    bad_date_mask = parsed_dates.isna().to_numpy()
+    missing_value_mask = (~bad_date_mask) & numeric_values.isna().to_numpy()
+    finite_values = numeric_values.to_numpy(dtype=float, na_value=np.nan) \
+        if hasattr(numeric_values, "to_numpy") else np.asarray(numeric_values, dtype=float)
+    non_finite_mask = np.zeros(input_count, dtype=bool)
+    non_finite_mask[~bad_date_mask & ~missing_value_mask] = ~np.isfinite(
+        finite_values[~bad_date_mask & ~missing_value_mask]
+    )
+    valid_mask = ~(bad_date_mask | missing_value_mask | non_finite_mask)
+
+    excluded_bad_date = int(bad_date_mask.sum())
+    excluded_missing_value = int(missing_value_mask.sum())
+    excluded_non_finite_value = int(non_finite_mask.sum())
+    valid_count = int(valid_mask.sum())
+
+    honest_empty = {
+        "points": [], "sampled": False, "sampling_method": None,
+        "original_count": valid_count, "was_resorted": False,
+        "input_count": input_count, "valid_count": valid_count,
+        "excluded_bad_date": excluded_bad_date,
+        "excluded_missing_value": excluded_missing_value,
+        "excluded_non_finite_value": excluded_non_finite_value,
+        "time_kind": _detect_time_kind(dates, parsed_dates),
+        "duplicate_date_count": 0, "duplicate_row_count": 0,
+        "render_mode": "line",
+        "gaps": [], "gap_rule": None, "median_interval_days": None,
+        "displayed_count": 0,
+        "lttb_kept_count": None, "forced_extra_count": 0,
+    }
+    if valid_count == 0:
+        return honest_empty
+
+    df = pd.DataFrame({
+        "date": parsed_dates[valid_mask].reset_index(drop=True),
+        "value": numeric_values[valid_mask].reset_index(drop=True),
+    })
+    # СТАБИЛЬНАЯ сортировка: порядок строк с одинаковой датой сохраняется
+    was_resorted = not df["date"].is_monotonic_increasing
+    df = df.sort_values("date", kind="mergesort").reset_index(drop=True)
+
+    t_ms = _epoch_ms_utc(df["date"])
+    time_kind = _detect_time_kind(dates, parsed_dates)
+
+    # ── Дубли дат (панельные данные): честные счётчики и режим ──
+    date_counts = df["date"].value_counts()
+    duplicate_date_count = int((date_counts > 1).sum())
+    duplicate_row_count = int(date_counts[date_counts > 1].sum())
+    render_mode = "scatter" if duplicate_date_count > 0 else "line"
+
+    # ── Разрывы: только при уникальных датах (частота подтверждаема) ──
+    gaps: list[dict] = []
+    median_interval_days: float | None = None
+    gap_rule: str | None = None
+    dates_ns = None
+    date_index: dict[int, int] = {}
+    if render_mode == "line":
+        dates_ns = df["date"].to_numpy(dtype="datetime64[ns]").astype("int64")
+        date_index = {int(ts // 10**6): i for i, ts in enumerate(dates_ns)}
+        gaps, median_interval_days = _detect_gaps(dates_ns)
+        # ISO-строки границ разрыва -- по подлинным соседним датам
+        for gap in gaps:
+            gap["prev_x"] = df["date"].iloc[date_index[gap["prev_t"]]].isoformat()
+            gap["next_x"] = df["date"].iloc[date_index[gap["next_t"]]].isoformat()
+        if gaps or median_interval_days is not None:
+            gap_rule = (
+                f"интервал > {GAP_RATIO_THRESHOLD} x медианный интервал "
+                f"(медиана {median_interval_days:.3g} дн.)"
+            )
+
+    def _point(i: int) -> dict:
         return {
-            "points": [], "sampled": False, "sampling_method": None,
-            "original_count": 0, "was_resorted": False,
+            "x": df["date"].iloc[i].isoformat(),
+            "t": int(t_ms.iloc[i]),
+            "y": float(df["value"].iloc[i]),
         }
 
-    was_resorted = not df["date"].is_monotonic_increasing
-    df = df.sort_values("date").reset_index(drop=True)
-
+    n = valid_count
     if n <= full_threshold:
-        points = [{"x": d.isoformat(), "y": float(v)} for d, v in zip(df["date"], df["value"])]
+        points = [_point(i) for i in range(n)]
         return {
             "points": points, "sampled": False, "sampling_method": None,
             "original_count": n, "was_resorted": was_resorted,
+            "input_count": input_count, "valid_count": n,
+            "excluded_bad_date": excluded_bad_date,
+            "excluded_missing_value": excluded_missing_value,
+            "excluded_non_finite_value": excluded_non_finite_value,
+            "time_kind": time_kind,
+            "duplicate_date_count": duplicate_date_count,
+            "duplicate_row_count": duplicate_row_count,
+            "render_mode": render_mode,
+            "gaps": gaps, "gap_rule": gap_rule,
+            "median_interval_days": median_interval_days,
+            "displayed_count": len(points),
+            "lttb_kept_count": None, "forced_extra_count": 0,
         }
 
     # Тот же LTTB + сохранение экстремумов/выбросов, что и в
     # build_scatter_series, только x -- наносекундные timestamp (число,
-    # нужное _lttb_indices), не позиция.
+    # нужное _lttb_indices), не позиция. SVIS-03: границы gap добавлены
+    # к forced extras -- сэмплинг не должен «зарастать» разрыв (последняя
+    # точка до разрыва и первая после остаются на экране).
     x_numeric = df["date"].to_numpy(dtype="datetime64[ns]").astype("int64").astype(float)
     y = df["value"].to_numpy(dtype=float)
 
     kept = _lttb_indices(x_numeric, y, max_points)
-    extra = {int(np.argmin(y)), int(np.argmax(y))}
-    extra.update(int(i) for i in _iqr_outlier_positions(y))
-    all_indices = np.union1d(kept, np.array(sorted(extra), dtype=np.int64))
+    forced = {int(np.argmin(y)), int(np.argmax(y))}
+    forced.update(int(i) for i in _iqr_outlier_positions(y))
+    if gaps:
+        for gap in gaps:
+            for key in ("prev_t", "next_t"):
+                idx = date_index.get(gap[key])
+                if idx is not None:
+                    forced.add(idx)
+    all_indices = np.union1d(kept, np.array(sorted(forced), dtype=np.int64))
 
-    points = [{"x": df["date"].iloc[i].isoformat(), "y": float(y[i])} for i in all_indices]
+    points = [_point(i) for i in all_indices]
     return {
         "points": points, "sampled": True, "sampling_method": "lttb",
         "original_count": n, "was_resorted": was_resorted,
+        "input_count": input_count, "valid_count": n,
+        "excluded_bad_date": excluded_bad_date,
+        "excluded_missing_value": excluded_missing_value,
+        "excluded_non_finite_value": excluded_non_finite_value,
+        "time_kind": time_kind,
+        "duplicate_date_count": duplicate_date_count,
+        "duplicate_row_count": duplicate_row_count,
+        "render_mode": render_mode,
+        "gaps": gaps, "gap_rule": gap_rule,
+        "median_interval_days": median_interval_days,
+        "displayed_count": len(points),
+        "lttb_kept_count": int(len(kept)),
+        "forced_extra_count": int(len(all_indices) - len(kept)),
     }
 
 

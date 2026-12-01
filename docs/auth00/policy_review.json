@@ -10040,6 +10040,11 @@
     "tests/unit/test_pgv_png_ssr_gates.py",
     "tests/unit/test_svis00_scenes.py",
     "tests/unit/test_svis02_dataset_meta.py",
-    "validation/engine.py"
+    "validation/engine.py",
+    ".github/workflows/svis_temporal.yml",
+    "docs/svis03_temporal_geometry_adr.md",
+    "tests/unit/test_svis03_temporal_geometry.py",
+    "tests/api/test_svis03_timeseries_api.py",
+    "packages/ui/components/TimeSeriesLineChart.test.tsx"
   ]
 }

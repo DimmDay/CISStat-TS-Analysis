@@ -995,8 +995,21 @@ class DistributionChartResponse(BaseModel):
 # датасета» и «Распределение», линейный график + бейджи декомпозиции) ──
 
 class TimeSeriesPoint(BaseModel):
-    x: str = Field(..., description="ISO-дата точки")
+    x: str = Field(..., description="ISO-дата точки (прежняя форма, UTC)")
+    t: int = Field(..., description="epoch-миллисекунды UTC -- числовая временная ось (SVIS-03)")
     y: float
+
+
+class TimeSeriesGap(BaseModel):
+    """Разрыв между соседними наблюдениями (SVIS-03): факт отсутствия
+    данных по ЯВНОМУ правилу gap_rule, а не выдуманная точка. prev/next --
+    подлинные соседние наблюдения, между которыми данных нет."""
+    prev_x: str = Field(..., description="ISO-дата последнего наблюдения перед разрывом")
+    prev_t: int
+    next_x: str = Field(..., description="ISO-дата первого наблюдения после разрыва")
+    next_t: int
+    interval_days: float = Field(..., description="Длительность разрыва в сутках")
+    ratio: float = Field(..., description="interval / медианный интервал")
 
 
 class TimeSeriesResponse(BaseModel):
@@ -1004,7 +1017,15 @@ class TimeSeriesResponse(BaseModel):
     признака с РЕАЛЬНЫМИ датами на оси X (в отличие от /dataset/distribution,
     где x -- позиция в очищенном ряде). was_resorted=True, если исходный
     порядок строк в файле был не хронологическим -- график всегда рисует
-    слева направо по возрастанию даты, честно предупреждая об этом."""
+    слева направо по возрастанию даты, честно предупреждая об этом.
+
+    SVIS-03 (аддитивно): лестница наблюдений input/valid/displayed с
+    раздельными причинами исключений, time_kind (year_only/date_only/
+    datetime/tz_aware/unknown), дубли дат (панельные данные) с честным
+    render_mode="scatter" (точки без соединения; среднее не вычисляется),
+    разрывы gaps по ЯВНОМУ правилу (points не содержат служебных
+    null-маркеров -- frozen-слой получает только подлинные наблюдения),
+    счётчики сэмплинга lttb_kept/forced_extra."""
     column: str
     date_column: str
     points: List[TimeSeriesPoint]
@@ -1012,6 +1033,24 @@ class TimeSeriesResponse(BaseModel):
     sampling_method: Optional[str] = None
     original_count: int
     was_resorted: bool = Field(..., description="Исходный порядок строк был не хронологическим")
+    input_count: int = Field(0, description="Исходное число строк датасета")
+    valid_count: int = Field(0, description="Валидные пары (дата распарсена + конечное число)")
+    excluded_bad_date: int = Field(0, description="Строки с непарсимой датой")
+    excluded_missing_value: int = Field(0, description="Строки с null/NaN значением")
+    excluded_non_finite_value: int = Field(0, description="Строки с +/-inf значением")
+    time_kind: str = Field("unknown", description="year_only|date_only|datetime|tz_aware|unknown")
+    duplicate_date_count: int = Field(0, description="Дат с несколькими наблюдениями")
+    duplicate_row_count: int = Field(0, description="Строки, участвующие в дублях дат")
+    render_mode: str = Field(
+        "line",
+        description="line -- уникальные даты; scatter -- есть дубли (точки без соединения)",
+    )
+    gaps: List[TimeSeriesGap] = Field(default_factory=list)
+    gap_rule: Optional[str] = Field(None, description="Явное правило разрывов; None -- правило не определено")
+    median_interval_days: Optional[float] = None
+    displayed_count: int = Field(0, description="Число точек данных в ответе")
+    lttb_kept_count: Optional[int] = Field(None, description="Точек выбрал LTTB; None -- без сэмплинга")
+    forced_extra_count: int = Field(0, description="Точек добавлено сверх LTTB (экстремумы/выбросы/границы gap)")
 
 
 class DecompositionResponse(BaseModel):

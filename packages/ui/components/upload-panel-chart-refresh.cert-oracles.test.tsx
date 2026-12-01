@@ -10,7 +10,8 @@
 //   * выборки данных по СЧЁТЧИКУ вызовов: 1-й вызов -- панель (10 точек,
 //     y=100..109), 2-й и далее -- преобразованный ряд (5 точек, mean-агрегат
 //     y=205..213 -- честная ручная арифметика (200+2i+210+2i)/2 = 205+2i);
-//   * маркеры -- честные тексты модуля: футер графика «10 точек»/«5 точек»,
+//   * маркеры -- честные тексты модуля: футер графика «Показано 10 из 10
+//     точек»/«Показано 5 из 5 точек» (SVIS-03 честный бейдж counts),
 //     бейдж сэмплинга распределения, футер «Весь датасет»;
 //   * ОРАКУЛ СВЯЗКИ ФАКТОВ (UPLOAD-RECOMP-2a): тело POST /date-column --
 //     ровно {column: "day", confirmed: true} (запись ТОЛЬКО POST-тел);
@@ -385,12 +386,12 @@ describe("UPLOAD-RECOMP-2-CERT: сценарий 1 -- «Фильтр сущно�
     const stopsBefore = mocks.getStopsReports();
 
     fireEvent.click(screen.getByRole("button", { name: /^График/ }));
-    await waitFor(() => expect(screen.getByText("10 точек")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Показано 10 из 10 точек/)).toBeInTheDocument());
 
     await applyEntityFilterWh1AndConfirm();
 
     fireEvent.click(screen.getByRole("button", { name: /^График/ }));
-    await waitFor(() => expect(screen.getByText("5 точек")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Показано 5 из 5 точек/)).toBeInTheDocument());
 
     expect(timeseriesUrls.length).toBeGreaterThanOrEqual(2);
     expect(timeseriesUrls[0]).toContain("column=sales");
@@ -414,12 +415,12 @@ describe("UPLOAD-RECOMP-2-CERT: сценарий 2 -- «Агрегация по 
     const { timeseriesUrls } = await renderKubanPanel();
 
     fireEvent.click(screen.getByRole("button", { name: /^График/ }));
-    await waitFor(() => expect(screen.getByText("10 точек")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Показано 10 из 10 точек/)).toBeInTheDocument());
 
     await applyAggregateAndConfirm();
 
     fireEvent.click(screen.getByRole("button", { name: /^График/ }));
-    await waitFor(() => expect(screen.getByText("5 точек")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Показано 5 из 5 точек/)).toBeInTheDocument());
 
     expect(timeseriesUrls.length).toBeGreaterThanOrEqual(2);
     expect(timeseriesUrls[1]).toContain("column=sales");
