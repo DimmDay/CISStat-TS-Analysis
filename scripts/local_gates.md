@@ -1,5 +1,34 @@
 # Локальные гейты перед передачей в GitHub
 
+## SVIS-PRIMITIVES (01.12.2026)
+
+База 6cb9773, manifest `scripts/svis04/`. Новый default gate
+`svis-primitives` (зеркало `svis_primitives.yml`, Ubuntu/Windows): Jest
+`packages/ui/lib/scientificPresenters.test.ts` + компонентные сьюты
+`packages/ui/components/scientific/` (FigureFrame, ScientificChart,
+ScientificTable, ScientificHeatmap, ScientificCards — 62 теста). Гейт
+держит общие экранные primitives научных представлений (SVIS-04,
+upgrade_science_visual.md §5.2/§5.4/§6): дословный колонтитул
+platform_notice/1 в FigureFrame над КАЖДЫМ самостоятельным представлением,
+составная форма (FigureSection) не дублирует его; постоянный смысл без
+наведения (оси с единицами, легенда из реальных серий, caption/coverage/
+warnings — Tooltip дополнительный); единый набор серий/цветов/штрихов/
+маркеров compact/expanded/print — hex ТОЛЬКО из светлой карты chartVars
+(паритет printTheme/chartVars гвардится тестами), ролевые штрихи
+actual/forecast/bounds/anomaly; детерминированные UTC-инстанты и ru-числа
+без зависимости от таймзоны машины (паритет printLayout.formatNumberRu/
+describeSampling общим корпусом); лестница counts с раздельными
+причинами; view-модели таблиц (число отдельно от текста, data-value),
+теплокарт (fixed domain, честный зажим, diverging требует центр — без
+фабрикации середины, отдельный цвет/штрих NA, absent не рисуется) и
+карточек. Доступность: tabIndex/aria/фокус, текстовая альтернатива
+(sr-only) со значениями и честными недоборами. Компоненты НЕ подключены
+к действующим runtime-путям и barrel'у (миграция 92 сайтов — SVIS-05+):
+роуты не затронуты, фактический check_routes PASS; AUTH-00 fingerprints
+обновлены (`python scripts/auth00/inventory.py --write`). После staging
+manifest: `python scripts/local_gates.py --only svis-primitives,auth00
+--skip-install`. Пересборка образов на VM для этой задачи не требуется.
+
 ## SVIS-TEMPORAL (01.12.2026)
 
 База 728cd2c, manifest `scripts/svis03/`. Новый default gate `svis-temporal`

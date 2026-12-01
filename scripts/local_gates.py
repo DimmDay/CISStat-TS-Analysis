@@ -64,12 +64,20 @@
                                      правилу, дубли/панель -- scatter без
                                      усреднения, границы gap при LTTB и
                                      x-spacing измерение неравных интервалов
+  svis-primitives (svis_primitives.yml, push/PR) SVIS-04 общие экранные
+                                     primitives: дословный колонтитул
+                                     FigureFrame (один на составную форму),
+                                     постоянные оси/легенда без tooltip,
+                                     единый набор серий с паритетом светлой
+                                     карты экран/печать, UTC/ru-формат без
+                                     TZ машины, лестница counts, таблицы/
+                                     теплокарты/карточки с честным NA
   session-postgres (test.yml + V2.3) live PG session backend: CAS/TTL/REST;
                                      нужен disposable CISSTAT_TEST_PG_DSN
   jest    (jest.yml,     push/PR)   npm ci + test:ci + renderer build + typecheck:all
   pytest  (test.yml,     ТОЛЬКО develop/refactor/*) полный python -m pytest tests/
 
-По умолчанию (пуш в main): svis-temporal + svis-scenes + svis-contract + pgv-png-overflow + admin-resources + pgv-png-ssr + pgv-png + pgv16 + pgv1314cert + pgv14 + personal-demo + kabinet-demo-cert + warmup + authcert + auth25 + auth24 + auth23 + auth22 + auth21 + auth20 + auth19 + auth18 + auth17 + auth16 + auth15 + auth14 + auth13 + auth12 + auth11 + auth10 + auth09 + auth08 + auth06 + auth07 + auth05 + auth04 + auth03 + auth02 + auth01 + auth00 + rules + jest. Для пуша в
+По умолчанию (пуш в main): svis-primitives + svis-temporal + svis-dataset-meta + svis-scenes + svis-contract + pgv-png-overflow + admin-resources + pgv-png-ssr + pgv-png + pgv16 + pgv1314cert + pgv14 + personal-demo + kabinet-demo-cert + warmup + authcert + auth25 + auth24 + auth23 + auth22 + auth21 + auth20 + auth19 + auth18 + auth17 + auth16 + auth15 + auth14 + auth13 + auth12 + auth11 + auth10 + auth09 + auth08 + auth06 + auth07 + auth05 + auth04 + auth03 + auth02 + auth01 + auth00 + rules + jest. Для пуша в
 develop/refactor добавьте --with-pytest. Гейты идут от быстрых к
 тяжёлым; по умолчанию все выбранные выполняются, итог — сводка и
 exit code. Использование в VS Code: интегрированный терминал (Ctrl+`),
@@ -112,6 +120,9 @@ GATES: list[tuple[str, str, str, list[list[str]]]] = [
     ("svis-temporal", "svis_temporal.yml temporal", "SVIS-03 honest temporal geometry: numeric UTC time axis (epoch-ms points), input/valid/displayed counts with per-reason exclusions, explicit-rule gaps without fabricated points, duplicate/panel scatter mode without averaging, LTTB gap-boundary preservation and DOM x-spacing proof for unequal intervals", [
         [sys.executable, "-m", "unittest", "tests.unit.test_svis03_temporal_geometry", "tests.api.test_svis03_timeseries_api", "-v"],
         ["node", "node_modules/jest/bin/jest.js", "--runInBand", "--runTestsByPath", "packages/ui/components/TimeSeriesLineChart.test.tsx"],
+    ]),
+    ("svis-primitives", "svis_primitives.yml primitives", "SVIS-04 common scientific screen primitives: verbatim platform-notice FigureFrame with single-notice composite rule, persistent axes/legend meaning without tooltip, one series style set with light-map parity for screen/print, TZ-independent UTC formatting and ru numbers with printLayout parity, honest counts ladder, table/heatmap/cards view models with fixed domains and distinct NA", [
+        ["node", "node_modules/jest/bin/jest.js", "--runInBand", "--runTestsByPath", "packages/ui/lib/scientificPresenters.test.ts", "packages/ui/components/scientific/FigureFrame.test.tsx", "packages/ui/components/scientific/ScientificChart.test.tsx", "packages/ui/components/scientific/ScientificTable.test.tsx", "packages/ui/components/scientific/ScientificHeatmap.test.tsx", "packages/ui/components/scientific/ScientificCards.test.tsx"],
     ]),
     ("pgv-png-overflow", "pgv_png_overflow.yml contracts", "Real frozen SVG geometry, bound terminal refusal and durable job navigation", [
         [sys.executable,"-m","unittest","tests.unit.test_pgv_png_overflow","tests.unit.test_pgv_png_overflow_recovery","-v"],

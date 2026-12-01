@@ -1778,6 +1778,26 @@ export const VISUAL_RENDER_SITE_EXCLUSIONS: VisualExclusionRecord[] = [
     reason_class: "operational_list",
     reason: "Пикер/листинг печатных документов PGV-15 (версии печатных ревизий, durable-источники паспортов, статусы jobs/renditions) -- операционные таблицы документного слоя; научная геометрия P01/P02/V01 рендерится print-renderer'ом из frozen inputs (PGV-13/14), а не этими панелями.",
   },
+  {
+    // SVIS-04: общие экранные primitives научных представлений --
+    // переиспользуемые компоненты БЕЗ собственной сцены: не смонтированы
+    // ни в один view реестра, данные и сцены приходят из будущих
+    // подключений (SVIS-05+). Паттерны совпадают по техническим причинам:
+    // recharts у ScientificChart (общий график), <table> у FigureFrame/
+    // ScientificTable/ScientificChart -- sr-only ТЕКСТОВЫЕ альтернативы
+    // (доступность, не научный рендер), inline-svg у ScientificHeatmap
+    // (отрисовка по view-модели). Появление МОНТИРОВАННОЙ сцены на этих
+    // компонентах обязано получить свою запись реестра в соответствующей
+    // задаче SVIS-05+ -- pattern-скан это ловит и после монтажа.
+    targets: [
+      "packages/ui/components/scientific/FigureFrame.tsx",
+      "packages/ui/components/scientific/ScientificChart.tsx",
+      "packages/ui/components/scientific/ScientificHeatmap.tsx",
+      "packages/ui/components/scientific/ScientificTable.tsx",
+    ],
+    reason_class: "placeholder_soon",
+    reason: "SVIS-04: переиспользуемые primitives научных представлений (FigureFrame/ScientificChart/ScientificHeatmap/ScientificTable) без собственной сцены -- не смонтированы ни в один view реестра; таблицы внутри -- sr-only текстовые альтернативы доступности, не научный рендер; регистрация конкретных сцен происходит при подключении семейств SVIS-05+ (каждая сцена получит свою запись реестра).",
+  },
 ];
 
 // ── Хелперы ──────────────────────────────────────────────────────

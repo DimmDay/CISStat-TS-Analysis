@@ -1,0 +1,65 @@
+FAIL packages/ui/components/scientific/ScientificCards.test.tsx
+  ● Test suite failed to run
+
+    [96mpackages/ui/components/scientific/ScientificCards.test.tsx[0m:[93m9[0m:[93m47[0m - [91merror[0m[90m TS2307: [0mCannot find module './ScientificCards' or its corresponding type declarations.
+
+    [7m9[0m import { ScientificCards, type CardsVM } from "./ScientificCards";
+    [7m [0m [91m                                              ~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL packages/ui/components/scientific/ScientificHeatmap.test.tsx
+  ● Test suite failed to run
+
+    [96mpackages/ui/components/scientific/ScientificHeatmap.test.tsx[0m:[93m10[0m:[93m51[0m - [91merror[0m[90m TS2307: [0mCannot find module './ScientificHeatmap' or its corresponding type declarations.
+
+    [7m10[0m import { ScientificHeatmap, type HeatmapVM } from "./ScientificHeatmap";
+    [7m  [0m [91m                                                  ~~~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL packages/ui/components/scientific/ScientificTable.test.tsx
+  ● Test suite failed to run
+
+    [96mpackages/ui/components/scientific/ScientificTable.test.tsx[0m:[93m10[0m:[93m47[0m - [91merror[0m[90m TS2307: [0mCannot find module './ScientificTable' or its corresponding type declarations.
+
+    [7m10[0m import { ScientificTable, type TableVM } from "./ScientificTable";
+    [7m  [0m [91m                                              ~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL packages/ui/components/scientific/ScientificChart.test.tsx
+  ● Test suite failed to run
+
+    [96mpackages/ui/components/scientific/ScientificChart.test.tsx[0m:[93m18[0m:[93m47[0m - [91merror[0m[90m TS2307: [0mCannot find module './ScientificChart' or its corresponding type declarations.
+
+    [7m18[0m import { ScientificChart, type ChartVM } from "./ScientificChart";
+    [7m  [0m [91m                                              ~~~~~~~~~~~~~~~~~~~[0m
+    [96mpackages/ui/components/scientific/ScientificChart.test.tsx[0m:[93m19[0m:[93m56[0m - [91merror[0m[90m TS2307: [0mCannot find module '../../lib/scientificPresenters' or its corresponding type declarations.
+
+    [7m19[0m import { computeTimeTicksMs, type SpSeriesStyle } from "../../lib/scientificPresenters";
+    [7m  [0m [91m                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL packages/ui/components/scientific/FigureFrame.test.tsx
+  ● Test suite failed to run
+
+    [96mpackages/ui/components/scientific/FigureFrame.test.tsx[0m:[93m15[0m:[93m44[0m - [91merror[0m[90m TS2307: [0mCannot find module './FigureFrame' or its corresponding type declarations.
+
+    [7m15[0m import { FigureFrame, FigureSection } from "./FigureFrame";
+    [7m  [0m [91m                                           ~~~~~~~~~~~~~~~[0m
+
+FAIL packages/ui/lib/scientificPresenters.test.ts
+  ● Test suite failed to run
+
+    [96mpackages/ui/lib/scientificPresenters.test.ts[0m:[93m42[0m:[93m8[0m - [91merror[0m[90m TS2307: [0mCannot find module './scientificPresenters' or its corresponding type declarations.
+
+    [7m42[0m } from "./scientificPresenters";
+    [7m  [0m [91m       ~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96mpackages/ui/lib/scientificPresenters.test.ts[0m:[93m66[0m:[93m20[0m - [91merror[0m[90m TS2339: [0mProperty 'length' does not exist on type 'unknown'.
+
+    [7m66[0m       expect(label.length).toBeGreaterThan(0);
+    [7m  [0m [91m                   ~~~~~~[0m
+    [96mpackages/ui/lib/scientificPresenters.test.ts[0m:[93m68[0m:[93m48[0m - [91merror[0m[90m TS2345: [0mArgument of type 'unknown' is not assignable to parameter of type 'string'.
+
+    [7m68[0m       expect(/единиц|безразмерн|непримен/.test(label)).toBe(true);
+    [7m  [0m [91m                                               ~~~~~[0m
+
+Test Suites: 6 failed, 6 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        3.71 s
+Ran all test suites within paths "packages/ui/lib/scientificPresenters.test.ts", "packages/ui/components/scientific/FigureFrame.test.tsx", "packages/ui/components/scientific/ScientificChart.test.tsx", "packages/ui/components/scientific/ScientificTable.test.tsx", "packages/ui/components/scientific/ScientificHeatmap.test.tsx", "packages/ui/components/scientific/ScientificCards.test.tsx".

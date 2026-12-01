@@ -189,7 +189,11 @@ describe("PGV-00-FIX / F-P0C4: navigator.upload.preview.schema", () => {
     // диагностики -- смонтированная поверхность workflow-обзора.
     // PGV-15: +1 -- пикер/листинг печатных семейств (Passport/Print
     // DocumentsPanel) -- операционные таблицы документного слоя.
-    expect(VISUAL_RENDER_SITE_EXCLUSIONS.length).toBe(11);
+    // SVIS-04: +1 -- переиспользуемые primitives
+    // (packages/ui/components/scientific/) без собственной сцены:
+    // не смонтированы ни в один view; <table> внутри -- sr-only
+    // текстовые альтернативы; регистрация сцен -- SVIS-05+.
+    expect(VISUAL_RENDER_SITE_EXCLUSIONS.length).toBe(12);
   });
 });
 

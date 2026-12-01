@@ -696,3 +696,138 @@ envelope); существующие frozen-артефакты не перепи�
 дополнена §6.4; ADR docs/svis03_temporal_geometry_adr.md. Task-only ZIP
 по scripts/svis03/files.txt выложен в download/; пересборка образов VM
 для этой задачи не требуется; commit/push/VM secrets не выполнялись.
+
+---
+
+## Task ID: SVIS-04 — Общие экранные primitives для научных представлений (01.12.2026)
+
+База main@6cb9773 (SVIS-03). Синхронизация по прямому указанию тимлида;
+работа в рабочем дереве клона, основной INDEX/HEAD/refs не изменялись,
+commit/push и извлечение VM секретов не выполнялись. AGENTS.md соблюдён:
+проектирование → точки изменения → риски → TDD RED→GREEN → AUTH-00/роуты
+→ регрессии/сборки → task-only ZIP → worklog13.
+
+Реализованы общие экранные primitives (§5.2/§5.4/§6 SVIS-04) без
+миграции 92 сайтов — DoD «это ещё не миграция всех 92 сайтов» соблюдён,
+действующие runtime-пути не затронуты. Чистый presenter-слой
+pgv.scientific_presenters/1 (packages/ui/lib/scientificPresenters.ts):
+XOR-честные единицы с человекочитаемыми подписями закрытого набора причин
+SVIS-01; ru-числа (паритет printLayout.formatNumberRu общим корпусом,
+precision=null — без сфабрикованного округления); явный UTC
+(formatUtcInstant/formatIsoAsUtcMs — канон ISO-без-суффикса-как-UTC из
+SVIS-03) и детерминированные лестницы тиков (1/2/5×10^n и канон шагов
+SVIS-03); ЕДИНЫЙ набор серий/цветов/штрихов/маркеров
+compact/expanded/print — hex ТОЛЬКО из светлой карты chartVars
+(fail-fast хелпер), паритет printTheme/chartVars гвардится тестами,
+ролевые штрихи actual/forecast/bounds/anomaly, явные hex-цвет/штрих/
+маркер серии уважаются, нераспознанные — честный откат к стилю роли;
+легенда только из подписанных серий (пустых легенд нет — SP_V011);
+лестница counts input→valid→selected→displayed с раздельными причинами
+и XOR-пропусками как «неизвестно (причина)» (сэмплинг семантически
+паритетен printLayout.describeSampling — общий корпус в тесте);
+view-модели chart/table/heatmap/cards — значения producer'а передаются
+ОТДЕЛЬНЫМИ аргументами (identity у producers, SVIS-02/09).
+
+Компоненты packages/ui/components/scientific/ без view-specific if-ов:
+FigureFrame несёт ДОСЛОВНЫЙ колонтитул platform_notice/1 §5.4 из канона
+SVIS-01 (PLATFORM_NOTICE_TEXT не дублируется) над каждым самостоятельным
+представлением; FigureSection — секция составной формы БЕЗ колонтитула
+(§5.4: составная форма получает один общий блок); caption/coverage/
+warnings видимы на экране — Tooltip дополнительный, не единственный
+источник смысла; фокус с клавиатурой (tabIndex=0), aria-имя, текстовая
+альтернатива (sr-only таблица). ScientificChart: постоянные оси с
+единицами, легенда из реальных серий, missing_policy=break рвёт линию
+null-маркерами, connect — ТОЛЬКО по явной декларации, renderMode=points
+— маркеры без соединяющей линии (stroke="none"), детерминированные
+UTC-тики. ScientificTable: column-ID/порядок/заголовки с
+единицами/precision/NA, число отдельно от текста (data-value + text),
+row identity — th scope="row", честный NA с причиной. ScientificHeatmap:
+фиксированный domain, честный зажим со счётчиком, diverging требует
+center (середина не фабрикуется), палитры sequential/diverging/
+categorical из той же светлой карты, NA — отдельный цвет+штриховой
+паттерн (distinct) либо ячейка не рисуется (absent) — отсутствие ≠ ноль,
+continuous/discrete легенда. ScientificCards: value_kind/precision,
+честные единицы и отсутствие значения. Гейт: новый default
+svis-primitives (Jest 62 теста) после svis-temporal + зеркальный CI
+.github/workflows/svis_primitives.yml (Ubuntu/Windows), docstring/
+local_gates.md обновлены. Заодно честно отремонтирован дрейф docstring
+local_gates.py: строка «По умолчанию» не содержала svis-dataset-meta
+(упущение SVIS-02); добавлены svis-dataset-meta и svis-primitives.
+
+### TDD
+RED сохранён: scripts/svis04/protocols/red_evidence_jest.txt (6 сьютов,
+TS2307 отсутствующих модулей). GREEN: scientificPresenters.test.ts
+(34) + FigureFrame (9) + ScientificChart (11) + ScientificTable (5) +
+ScientificHeatmap (5) + ScientificCards (2) — итого 62/62 PASS
+(protocols/green_evidence_jest.txt). Покрыты DoD-пробы: паритет
+палитры/чисел/сэмплинга с печатью на общих корпусах; штриховые различия
+ролей и рендер по явному hex; разрыв по missing_policy; детерминизм
+UTC/тиков; long-label целиком в DOM; узкий экран — меньше тиков при
+меньшем target; фокус/aria/альтернатива. Честная граница: реальный
+Chromium в песочнице недоступен (ProcessSingleton EPERM) — DOM-пробы в
+jsdom с явными размерами (прецедент SVIS-03), пиксельные приёмки —
+VM/native гейты. strict:false jest-tsconfig не сужает положительную
+ветвь boolean-дискриминанта — тесты отказов читают error явно.
+
+### Роуты не затронуты
+Фактический ASGI check_routes PASS: actual 288 = inventory 288,
+bindings 292, entries 678, added/missing пусты (после установки
+apps/api/requirements.txt в среде — прежняя средовая граница, не дельта).
+AUTH-00: новых discovery-surfaces нет; reviewed_sources +14 (12 новых
+source-файлов primitives, workflow, ADR), fingerprints обновлены
+inventory.py --write, --check PASS (counts прежние), unittest auth00
+63/63. Новый Jest вне выборки print_jest pgv1314cert (не
+packages/ui/print и не apps/print-renderer/src) — каталоги
+сертификации не затронуты; новых Python-тестов нет, pytest SELECTION
+без изменений.
+
+Смежные регрессии: svis-contract/svis-scenes/svis-dataset-meta PASS;
+svis-temporal — FAIL в первом прогоне с БАЗОВЫМ воспроизведением на
+чистой 6cb9773 без оверлея (7 failures): DATABASE_URL песочницы
+(file:.../custom.db) парсится psycopg при импорте apps.api.main —
+средовой артефакт инфраструктуры, не дельта; с env -u DATABASE_URL
+гейт PASS (VM-урок «env -u» применим к песочнице). npm run
+typecheck:all PASS; renderer build + обе Next production builds PASS.
+Полный Jest сериально (maxWorkers=1) и его итог — ниже в финале
+поставки.
+
+Runtime-wire v1/маршруты/DDL/образы VM не меняются: новые модули не
+экспортируются barrel'ом packages/ui/index.ts и не импортируются
+действующими runtime-путями, пересборка образов не требуется.
+Спецификация дополнена §6.5; ADR docs/svis04_presenters_adr.md.
+Task-only ZIP по scripts/svis04/files.txt выложен в download/;
+commit/push/VM secrets не выполнялись.
+
+### Финал SVIS-04
+Полный Jest — сериальный прогон 10 батчами (runInBand, Node22.23.5,
+env -u DATABASE_URL): 3207 тестов — 3205 PASS + 2 прежних optional
+skipped (p10cert RED), failures 0 (протоколы батчей в delivery.json).
+Два реальных находочных среза гейтов во время полного прогона, оба
+закрыты честно: (1) PGV-00 coverage-оракул — новые файлы с научными
+render-паттернами обязаны быть классифицированы; в реестр добавлено
+явное исключение класса placeholder_soon (прецедент ResidualDiagnosticsPanel):
+primitives не смонтированы ни в один view, <table> внутри — sr-only
+текстовые альтернативы доступности; JSON-twin config/visual_registry.json
+перегенерирован штатным scripts/pgv00/export_registry.ts (92 sites,
+12 exclusions), пины 11→12 обновлены с явными комментариями в
+visualExportRegistry.coverage.test.ts и visualExportRegistry.pgv00fix.test.ts;
+(2) DKT-3-инвариант «нет сырых hex в графовом коде» — ScientificHeatmap
+переведён на var(--chart-border)/var(--chart-surface); цвета данных
+остаются вычисляемыми из светлой карты. pgv1314cert PASS на Node22.23.5
+(246.8с: точные каталоги pytest/Jest print_jest, typography, CP1252,
+роуты, inventory, typecheck, renderer + обе Next builds, source fence,
+evidence validation — новый Jest вне print_jest-выборки, каталоги не
+затронуты). pgv16 gate PASS; svis-contract/svis-scenes/svis-dataset-meta/
+svis-temporal/svis-primitives/pgv-png PASS на Node22.23.5. AUTH-00:
+фактический ASGI check_routes PASS (actual 288 = inventory 288, bindings
+292, entries 678, added/missing пусты), unittest auth00 63/63,
+inventory --check PASS после --write, policy_review.json +14
+reviewed_sources (12 новых source-файлов, workflow, ADR). Честно
+зафиксированы и не переписывались: базовый FAIL svis-temporal в песочнице
+(DATABASE_URL=file:... артефакт инфраструктуры — те же 7 failures на
+чистой 6cb9773; с env -u PASS) и предсуществующий дрейф
+scripts/pgv00/check_documents.py (358/362: пины «93 сайта»/«forecasting 8»
+в §5 спецификации против реестра 92/7 — воспроизведён на чистой базе,
+вне дельты задачи, не входит ни в один гейт). Пересборка образов VM не
+требуется. Task-only ZIP (29 файлов ровно по files.txt, CRC побайтно)
+в download/; commit/push/VM secrets не выполнялись.

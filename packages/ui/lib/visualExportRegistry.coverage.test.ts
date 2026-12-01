@@ -341,7 +341,11 @@ describe("PGV-00: coverage-оракул — unknown scientific site blocks CERT"
     // PGV-15: +1 -- пикер/листинг печатных семейств (Passport/Print
     // DocumentsPanel) -- операционные таблицы документного слоя; научная
     // геометрия P01/P02/V01 -- print-renderer из frozen inputs.
-    expect(VISUAL_RENDER_SITE_EXCLUSIONS.length).toBe(11);
+    // SVIS-04: +1 -- переиспользуемые primitives научных представлений
+    // (packages/ui/components/scientific/) без собственной сцены: не
+    // смонтированы ни в один view; <table> внутри -- sr-only текстовые
+    // альтернативы доступности. Регистрация сцен -- SVIS-05+.
+    expect(VISUAL_RENDER_SITE_EXCLUSIONS.length).toBe(12);
     for (const exclusion of VISUAL_RENDER_SITE_EXCLUSIONS) {
       expect(exclusion.reason).toMatch(/\S/);
       expect(exclusion.reason_class.length).toBeGreaterThan(0);

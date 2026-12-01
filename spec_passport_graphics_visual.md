@@ -286,6 +286,53 @@ LTTB при сэмплинге сохраняет границы gap (после
 chart_data); HTTP-роуты не менялись (actual 288 = inventory 288, bindings
 292, entries 678, added/missing=[]), ответ аддитивен.
 
+### 6.5 Общие экранные primitives для научных представлений (SVIS-04)
+
+Экранная основа семейств SVIS — чистый presenter-слой
+`pgv.scientific_presenters/1` (`packages/ui/lib/scientificPresenters.ts`,
+ADR `docs/svis04_presenters_adr.md`) и компоненты
+`packages/ui/components/scientific/` (FigureFrame/FigureSection,
+ScientificChart, ScientificTable, ScientificHeatmap, ScientificCards),
+применяемые к графику/таблице/матрице/карточкам БЕЗ view-specific if-ов:
+поведение определяется view-моделью из секций контракта
+`pgv.scientific_presentation/1` + данных producer'а (значения передаются
+отдельными аргументами — identity у producers, SVIS-02/09).
+
+Единство оформления: колонтитул `platform_notice/1` выводится
+FigureFrame ДОСЛОВНО из канона SVIS-01 над каждым самостоятельным
+научным представлением; составная форма получает один общий блок —
+FigureSection (секции/subplot/ряды) его не дублирует (§5.4). Один набор
+серий/цветов/штрихов/маркеров для compact/expanded/print: hex ТОЛЬКО из
+светлой карты chartVars (паритет printTheme гвардится тестами), ролевые
+штрихи actual/forecast/bounds/anomaly; детерминированные UTC-инстанты и
+ru-числа без зависимости от таймзоны машины (паритет
+printLayout.formatNumberRu/describeSampling общим корпусом). Смысл виден
+БЕЗ наведения: постоянные оси с единицами, легенда из реальных серий
+(пустых легенд нет), caption/coverage (лестница counts с раздельными
+причинами)/warnings; Tooltip — дополнительный слой. Доступность: фокус
+с клавиатуры, aria-имя, текстовая альтернатива (sr-only) со значениями
+и честными недоборами.
+
+Таблицы: column-ID/порядок/заголовки с единицами/precision/NA; числовые
+значения сохраняются отдельно от formatted text (`data-value` + текст);
+row identity — `th scope="row"`; NA — честная причина, не ноль и не
+пустая ячейка. Теплокарты: фиксированный meaningful domain из контракта,
+вне диапазона — честный зажим со счётчиком; diverging требует center —
+середина не фабрикуется; sequential/diverging/categorical палитры из той
+же светлой карты; NA — отдельный цвет и штриховой паттерн
+(null_policy=distinct) либо ячейка не рисуется (absent) — отсутствие ≠
+ноль; легенда continuous (min/центр/max) или discrete (цвет+подпись).
+Карточки: value_kind/precision/честные единицы и отсутствие значения.
+
+Границы: модули НЕ экспортируются barrel'ом `packages/ui/index.ts` и не
+импортируются действующими runtime-путями — миграция 92 сайтов остаётся
+за SVIS-05+ (SOURCE-приёмки семейств), печатный presenter (SVIS-10)
+потребляет те же view-модели и палитру. Роуты не затронуты (actual 288 =
+inventory 288, bindings 292, entries 678); wire v1/DDL не меняются.
+Гейт `svis-primitives` (Jest 62 теста, `svis_primitives.yml`) +
+AUTH-00 fingerprints. Честная граница среды: DOM-пробы в jsdom с явными
+размерами; реальные браузерные размеры/пиксели — VM/native гейты.
+
 ## 7. PNG и печатная композиция
 
 Профили: figure-landscape и A4 portrait/landscape. A4 при 300 ppi — 2480×3508 либо 3508×2480 px. Это физический профиль, не увеличение информативности выборки. Manifest хранит intended size и pixels; PNG содержит pHYs density. UI предлагает «Рисунок»/«Лист A4», не произвольный HTML viewport.
