@@ -1,0 +1,13 @@
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.EE.E.ssssEEEEFE
+======================================================================
+ERROR: test_cas_conflict_keeps_previous_record (tests.unit.test_svis02_dataset_meta.TestColumnMetadata.test_cas_conflict_keeps_previous_record)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/z/my-project/CISStat-TS-Analysis/tests/unit/test_svis02_dataset_meta.py", line 437, in test_cas_conflict_keeps_previous_record
+    from apps.api.scientific_dataset_meta import (
+ModuleNotFoundError: No module named 'apps.api.scientific_dataset_meta'
+
+Счёт: 50 тестов = 42 error (ModuleNotFoundError: apps.api.scientific_dataset_meta;
+column_metadata/CAS; source_kind в DatasetInfo) + 1 failure (register_uploaded_dataframe
+без source_kind) + 4 skipped (паритет-фикстуры не сгенерированы до GREEN).
+Python 3.12.16, база 996b9e85.

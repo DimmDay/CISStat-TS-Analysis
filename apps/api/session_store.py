@@ -179,6 +179,18 @@ class DatasetInfo:
     # слоя data/uploads/ для restore (§5.3). Пусто у старых сессий и
     # источников без файла; вычисляется при загрузке/демо.
     dataset_fingerprint: str = ""
+    # SVIS-02 (upgrade_science_visual.md §6): безопасное происхождение
+    # "file"|"db"|"demo"; "" -- legacy-датасеты без поля (честное
+    # неизвестно, НЕ угадывается по имени/содержимому; правила --
+    # apps/api/scientific_dataset_meta.py). Заполняется в точках
+    # регистрации: handle_upload -> file, routers/upload_db.py -> db,
+    # routers/session.py::load_demo_dataset -> demo, restore -- из меты
+    # файлового слоя (resolve_restore_source_kind).
+    source_kind: str = ""
+    # SVIS-02: безопасное описание источника (канонические формулировки
+    # safe_source_description; SP_V023-паритет -- без DSN/SQL/путей).
+    # Имя файла НЕ подменяет первоисточник (§5.1).
+    source_description: str = ""
 
 
 @dataclass
@@ -311,6 +323,15 @@ class AnalysisSession:
     # предобработки. Ключ — имя созданной колонки; значение содержит
     # source/method/lambda и версионируется вместе с сессией.
     preprocessing_transformations: dict[str, dict[str, Any]] = field(default_factory=dict)
+    # SVIS-02 (upgrade_science_visual.md §6): доверенный metadata-слой
+    # единиц/display names колонок: {имя: {display_name?, units?,
+    # authority="analyst", version, updated_at, updated_by}}. Заполняется
+    # ТОЛЬКО явным ручным workflow (scientific_dataset_meta.set_column_meta,
+    # CAS по expected_version); единицы не выводятся из значений колонок;
+    # неизвестное честно маркируется (column_units -> reason).
+    # Персистится (сериализация ниже, урок F1: несериализованное поле
+    # терялось бы на каждом save->get Redis-пути); set_dataset сбрасывает.
+    column_metadata: dict[str, dict[str, Any]] = field(default_factory=dict)
     # Реестр происхождения колонок (PROGR-24-ORIGIN-A,
     # spec_status_original_series.md): {имя: {stage, source, created_at}}.
     # Заполняется ЕДИНСТВЕННОЙ точкой -- apps/api/column_origin.py::
@@ -499,6 +520,10 @@ class AnalysisSession:
         # PROGR-24-ORIGIN-A: новый датасет = новый анализ -- производных
         # колонок у нового файла ещё нет, реестр происхождения пуст.
         self.derived_columns = {}
+        # SVIS-02: новый датасет = новая вселенная метаданных -- описания
+        # единиц/display names колонок не переносятся молча на другой
+        # файл (правила слоя -- apps/api/scientific_dataset_meta.py).
+        self.column_metadata = {}
         self.preprocessing_spectral_selection = {}
         self.preprocessing_feature_generation = {}
         self.preprocessing_scaling_recipe = {}
@@ -907,6 +932,10 @@ def session_to_dict(session: AnalysisSession) -> dict[str, Any]:
         "preprocessing_transformations": dict(session.preprocessing_transformations),
         # PROGR-24-ORIGIN-A: реестр происхождения колонок (v3 схемы)
         "derived_columns": deepcopy(session.derived_columns),
+        # SVIS-02: доверенный metadata-слой колонок переживает
+        # персистенцию (урок F1: Redis-путь терял бы описания на каждом
+        # save->get; «после F5/restore» -- обязательный сценарий DoD).
+        "column_metadata": deepcopy(session.column_metadata),
         "preprocessing_spectral_selection": dict(session.preprocessing_spectral_selection),
         "preprocessing_feature_generation": dict(session.preprocessing_feature_generation),
         "preprocessing_scaling_recipe": dict(session.preprocessing_scaling_recipe),
@@ -952,6 +981,15 @@ def session_from_dict(d: dict[str, Any]) -> AnalysisSession:
         )
     dataset = _dataset_from_dict(d["dataset"]) if d.get("dataset") else None
     df = _dataframe_from_json(d["dataframe_json"]) if d.get("dataframe_json") is not None else None
+    # SVIS-02: доверенный metadata-слой колонок. BACKCOMPAT: старые
+    # документы без ключа читаются пустым слоем (честное отсутствие);
+    # коррапт-запись (не dict) -- честный пустой слой, не сырой сбой.
+    raw_column_metadata = d.get("column_metadata")
+    column_metadata: dict[str, dict[str, Any]] = {}
+    if isinstance(raw_column_metadata, dict):
+        for name, record in raw_column_metadata.items():
+            if isinstance(record, dict):
+                column_metadata[str(name)] = dict(record)
     document_schema_version = int(d.get("session_schema_version", 0))
     if document_schema_version > SESSION_SCHEMA_VERSION:
         # Rolling back-deploy: документ из БОЛЕЕ нового приложения.  Чтение
@@ -1016,6 +1054,8 @@ def session_from_dict(d: dict[str, Any]) -> AnalysisSession:
             for name, entry in (d.get("derived_columns", {}) or {}).items()
             if isinstance(entry, dict)
         },
+        # SVIS-02: доверенный metadata-слой колонок (персистенция, урок F1).
+        column_metadata=column_metadata,
         preprocessing_spectral_selection=dict(d.get("preprocessing_spectral_selection", {})),
         preprocessing_feature_generation=dict(d.get("preprocessing_feature_generation", {})),
         preprocessing_scaling_recipe=dict(d.get("preprocessing_scaling_recipe", {})),

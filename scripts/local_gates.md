@@ -1,5 +1,33 @@
 # Локальные гейты перед передачей в GitHub
 
+## SVIS-DATASET-META (01.12.2026)
+
+База 996b9e8, manifest `scripts/svis02/`. Новый default gate
+`svis-dataset-meta` (зеркало `svis_dataset_meta.yml`, Ubuntu/Windows):
+unittest `tests.unit.test_svis02_dataset_meta` + Jest
+`packages/ui/lib/scientificDatasetMeta.test.ts`. Гейт держит слой
+происхождения датасета, единиц и lifecycle-метаданных (SVIS-02,
+upgrade_science_visual.md §6): модуль `apps/api/scientific_dataset_meta.py`
+(чистый stdlib, строит блок `dataset` контракта SVIS-01), аддитивные поля
+DatasetInfo (`source_kind`/`source_description`) в точках регистрации
+(`upload_common` file/db, `routers/session.py` demo, `routers/progress.py`
+restore из меты файлового слоя), доверенный metadata-слой колонок
+(`session.column_metadata`: authority=analyst, versioned, CAS по
+`expected_version`, персистенция, честное unknown; единицы не выводятся
+из значений), аддитивные поля provenance в реестре происхождения
+(`column_origin.register_derived_columns`: source_columns/method/
+units_after — без безусловного наследования свойств датасета), снимок
+dataset identity в момент сохранённого ответа и его перенос в refs
+durable-артефакта (`visual_producers`/`visual_artifacts`, payload
+VisualResult/1 не меняется). Паритет-корпус
+`tests/fixtures/scientific_dataset_meta` (4 валидных + 4 мутации +
+`expected.json`, одинаковые коды SP_V023/SP_V024/SP_V025/SP_V034 в обоих
+рантаймах), генератор `scripts/svis02/make_fixtures.py`. Runtime-wire
+v1, маршруты и DDL не меняются; AUTH-00 fingerprints обновлены
+(`python scripts/auth00/inventory.py --write`). После staging manifest:
+`python scripts/local_gates.py --only svis-dataset-meta,auth00 --skip-install`.
+Пересборка образов на VM для этой задачи не требуется.
+
 ## SVIS-SCENES (01.12.2026)
 
 База1c09b5d, manifest `scripts/svis00/`. Новый default gate `svis-scenes`

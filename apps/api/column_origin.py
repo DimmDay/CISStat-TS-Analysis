@@ -29,7 +29,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
-from typing import Any, Iterable
+from typing import Any, Iterable, Optional
 
 import pandas as pd
 
@@ -42,6 +42,9 @@ def register_derived_columns(
     before_columns: list[str],
     stage: str,
     source: str,
+    source_columns: Optional[list[str]] = None,
+    method: Optional[str] = None,
+    units_after: Optional[dict[str, Any]] = None,
 ) -> list[str]:
     """ЕДИНАЯ ТОЧКА регистрации происхождения колонок (спека §Реализация п.1).
 
@@ -51,6 +54,20 @@ def register_derived_columns(
     Колонки НЕ угадываются по суффиксу имени -- только факт появления в
     результате apply.
 
+    SVIS-02 (upgrade_science_visual.md §6, provenance предобработки) --
+    аддитивные опциональные поля записи; все 21 существующая точка вызова
+    работают без изменений (без аргументов -- прежняя форма записи):
+      - source_columns: исходные колонки преобразования (явный факт
+        операции, а не разбор строки source);
+      - method: метод преобразования (например "moving_average(3)");
+      - units_after: масштаб/единицы после преобразования в XOR-форме
+        {value}|{reason}; НЕ наследуется автоматически из свойств
+        датасета или слоя описаний колонок -- только явная декларация
+        операции (правило «история не наследует безусловно свойства
+        текущего датасета»; shape-проверка -- lazily
+        scientific_dataset_meta.normalize_units_after, без цикла
+        модулей для основного пути без units_after).
+
     Args:
         session: сессия, у которой apply уже присвоил новый ``dataframe``.
         before_columns: список колонок датафрейма ДО операции (вызывающий
@@ -59,6 +76,10 @@ def register_derived_columns(
             "missing", "validation").
         source: человекочитаемое описание происхождения (метод/операция/
             исходные колонки) для аудита и группировки мастера (задача B).
+        source_columns: SVIS-02 -- исходные колонки преобразования.
+        method: SVIS-02 -- метод преобразования.
+        units_after: SVIS-02 -- единицы после преобразования ({value} XOR
+            {reason}; reason -- из SP_UNIT_REASON_TOKENS).
 
     Returns:
         Список фактически добавленных имён колонок (порядок датафрейма).
@@ -70,13 +91,26 @@ def register_derived_columns(
     added = [str(name) for name in df.columns if str(name) not in before]
     if not added:
         return []
+    enrichment: dict[str, Any] = {}
+    if source_columns:
+        enrichment["source_columns"] = [str(name) for name in source_columns]
+    if method:
+        enrichment["method"] = str(method)
+    if units_after is not None:
+        from apps.api.scientific_dataset_meta import normalize_units_after
+
+        # Ленивая валидация формы XOR (причины -- закрытый набор SVIS-01):
+        # неканоничная декларация -- честный отказ, не тихая запись.
+        enrichment["units_after"] = normalize_units_after(units_after)
     created_at = datetime.now(timezone.utc).isoformat()
     for name in added:
-        session.derived_columns[name] = {
+        entry: dict[str, Any] = {
             "stage": stage,
             "source": source,
             "created_at": created_at,
         }
+        entry.update(enrichment)
+        session.derived_columns[name] = entry
     return added
 
 

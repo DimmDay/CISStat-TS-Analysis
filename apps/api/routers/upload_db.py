@@ -239,6 +239,9 @@ def _register(app_router: APIRouter) -> None:
             # size_label БД-источника -- объём загруженного фрейма в памяти
             # (размер файла-источника неприменим; честная размерность).
             size_label = format_size_label(int(df.memory_usage(deep=True).sum()))
+            # SVIS-02: БД-дорожка -- честное происхождение "db"; описание
+            # каноническое безопасное (без DSN/учётных данных; вендор/база
+            # в имени, не в происхождении).
             return register_uploaded_dataframe(
                 df,
                 name=_source_name(connection, spec),
@@ -246,6 +249,7 @@ def _register(app_router: APIRouter) -> None:
                 request=request,
                 response=response,
                 extra_parse_warnings=extra_warnings,
+                source_kind="db",
             )
         finally:
             _release_connection(conn_obj, password)

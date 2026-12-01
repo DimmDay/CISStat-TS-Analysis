@@ -1,0 +1,22 @@
+{
+  "valid": [
+    "valid_file.json",
+    "valid_db.json",
+    "valid_demo.json",
+    "valid_legacy.json"
+  ],
+  "invalid": {
+    "invalid_source_description_dsn.json": [
+      "SP_V023_SOURCE_DESCRIPTION_UNSAFE"
+    ],
+    "invalid_source_type_unknown.json": [
+      "SP_V024_ENUM_UNKNOWN"
+    ],
+    "invalid_dataset_missing.json": [
+      "SP_V025_FIELD_TYPE_INVALID"
+    ],
+    "invalid_synthetic_xor.json": [
+      "SP_V034_VALUE_REASON_XOR"
+    ]
+  }
+}

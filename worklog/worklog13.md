@@ -479,3 +479,113 @@ pending — эта поставка строит знаменатель и кр�
 закрытие — SVIS-CERT. Спецификация дополнена §6.2; ADR
 docs/svis00_scenes_adr.md. Task-only ZIP по scripts/svis00/files.txt выложен
 в download/; commit/push/VM secrets не выполнялись.
+
+---
+
+## Task ID: SVIS-02 — Происхождение датасета, единицы и lifecycle метаданных (01.12.2026)
+
+База main@996b9e8 (SVIS-00). Синхронизация по прямому указанию тимлида;
+работа в рабочем дереве клона в detached checkout 996b9e8, основной
+INDEX/HEAD/refs не изменялись, commit/push и извлечение VM секретов не
+выполнялись. AGENTS.md соблюдён: проектирование → точки изменения → риски
+→ TDD RED→GREEN → AUTH-00/роуты → регрессии/сборки → task-only ZIP →
+worklog13.
+
+Реализован доверенный метаданные-слой pgv.scientific_dataset_meta/1
+(SVIS-02, §5.1 «Датасет и происхождение»/«Единицы»): модуль
+apps/api/scientific_dataset_meta.py (чистый stdlib) — normalize_source_kind
+(закрытый набор file/db/demo, "" — честное legacy-неизвестно),
+is_safe_source_description (паритет SP_V023 зеркала SVIS-01 + SVIS-02-
+расширение: простой SQL и user/login-паттерны), safe_source_description
+(канонические безопасные описания; имя файла не выдаётся за
+экономический/организационный первоисточник), build_dataset_block (блок
+`dataset` контракта SVIS-01 с XOR-полями; demo → synthetic=true как
+платформенный факт, file/db → synthetic_reason not_declared, legacy →
+legacy_unknown; небезопасное описание останавливает сборку блока),
+dataset_identity_block/identity_mismatches (канонический снимок
+{dataset_id, name, source_kind, fingerprint, data_revision, data_digest}),
+resolve_restore_source_kind (мета файлового слоя: upload→file,
+builtin_demo→demo), доверенный слой описаний колонок (set/get_column_meta,
+column_meta_block, column_units, reset_column_meta: authority=analyst,
+монотонная версия, CAS по expected_version — ColumnMetadataConflict при
+расхождении, UnknownColumnError вне датафрейма; единицы НЕ выводятся из
+значений — слой значения колонок не читает), provenance-чтение
+(derived_provenance) и явная декларация единиц после преобразования
+(record_derived_units_after + normalize_units_after: XOR
+{value}|{reason}, причины — SP_UNIT_REASON_TOKENS).
+
+Интеграция: DatasetInfo + source_kind/source_description (аддитивные
+дефолты — старые Redis/JSON-документы читаются; HTTP-схемы не меняются —
+DatasetSummaryOut сериализует явный список полей); точки регистрации:
+upload_common.register_uploaded_dataframe (параметр source_kind; handle_upload
+→ file, routers/upload_db.py → db; описание — каноническое безопасное),
+routers/session.py::load_demo_dataset → demo, routers/progress.py restore —
+из меты файлового слоя (db-restore не фабрикуется: БД-источники без файла
+не имеют restore-сценария §5.3). SessionStore: поле column_metadata
+(персистируется session_to_dict/from_dict с backcompat-чтением — урок F1;
+set_dataset сбрасывает слой — новый датасет = новая вселенная метаданных).
+column_origin.register_derived_columns — аддитивные опциональные
+source_columns/method/units_after (21 существующая точка вызова без
+изменений; ленивая валидация units_after без цикла модулей); правило
+«история не наследует безусловно свойства текущего датасета»: units_after
+не копируется из слоя описаний/свойств датасета, отсутствующее — честное
+not_declared; legacy-записи {stage, source, created_at} читаются без ломки.
+Freeze-цепочка (DoD «совпадение dataset identity через source→freeze→print»):
+SavedVisualResponse.dataset_identity — снимок момента ответа
+(best-effort, сбой → None без заглушек); freeze_saved_visual переносит
+известные значения в refs durable-артефакта (dataset_fingerprint/
+dataset_source_kind) через аддитивный параметр extra_refs в
+freeze_visual_from_response/freeze_visual_result; payload VisualResult/1
+НЕ расширяется (wire v1 заморожен SVIS-01), идемпотентность producer_key
+сохранена, существующие артефакты не переписываются (§8), legacy-записи
+кэша без снимка — отсутствие ключей, не фабрикация. Print-легка DoD
+обеспечена общим result_ref frozen-артефакта; явное включение блока в
+печатные payload'ы — SVIS-09/10.
+
+TDD: RED на отсутствующем модуле и сигнатуре без source_kind сохранён в
+scripts/svis02/protocols/red_evidence.txt/red_evidence_full.txt (50 тестов:
+42 error + 1 failure + 4 skipped паритет-фикстур), затем GREEN:
+unittest tests.unit.test_svis02_dataset_meta 50 PASS (плюс 4 паритет-теста
+фикстур из skip), Jest packages/ui/lib/scientificDatasetMeta.test.ts 10
+PASS. Паритет-корпус tests/fixtures/scientific_dataset_meta (генератор
+scripts/svis02/make_fixtures.py, валидация Python-зеркалом до записи):
+4 валидных презентации (file/db/demo/legacy — блоки `dataset`, построенные
+слоем) + 4 мутации (DSN в описании → SP_V023, выдуманный source_type →
+SP_V024, отсутствие блока → SP_V025, противоречивая синтетика → SP_V034),
+одинаковые коды в обоих рантаймах (Python-зеркало SVIS-01 и TS-канон).
+
+Роуты не затронуты: фактический ASGI check_routes PASS (actual288 =
+inventory288, bindings292, entries678, added/missing пусты; сигнатуры
+HTTP-обработчиков не менялись, средовая установка apps/api/requirements.txt
+в среде — прежняя граница, не дельта). AUTH-00: новых discovery-surfaces
+нет; reviewed_sources +5 (Jest-корпус, генератор фикстур, unittest,
+workflow, ADR), fingerprints обновлены inventory.py --write, --check PASS,
+unittest auth00 63/63. Новый default gate svis-dataset-meta
+(unittest + Jest) зарегистрирован после svis-scenes,
+.github/workflows/svis_dataset_meta.yml (Ubuntu/Windows; pip install
+requirements.txt + apps/api/requirements.txt — тесты сессии импортируют
+pandas/fastapi), docstring/local_gates.md обновлены. Гейт локально PASS
+(4.6s). Смежные регрессии: svis-contract+svis-scenes PASS, pytest
+test_session_store/test_upload/test_dataset_derived_columns(+_delete) 134
+PASS, test_pgv02+test_pgv03 140 PASS, test_pgv04/12/13+doclog1+auth09 183
+PASS, test_progress_audit_1a/5b/7a 75 PASS, 6a/6b/6c PASS, pgv01 print
+schema 35 PASS, pgv16 coverage_gate PASS + unittest 14 OK, Jest
+printSchema+registry coverage+backendPayload 59 PASS, unittest SVIS
+00+01+02+auth00 146 OK, npm run typecheck:all PASS. test_doclog_pdf_full_
+upload_e2e::test_health_ops_reports_render_environment падает идентично на
+чистой базе 996b9e8 (среда без render-runtime песочницы) — не дельта
+задачи. Каталоги pgv1314cert не затронуты: новый Jest вне выборки
+print_jest (414-файловый явный список), новый unittest вне pytest
+SELECTION.
+
+Runtime-wire v1/маршруты/DDL/образы VM не меняются: аддитивные поля сессии
+schemaless (Redis/JSON, refs JSONB), HTTP-схемы фиксированы явными
+списками полей, пересборка образов не требуется. Совместимость: старые
+документы читаются (дефолты DatasetInfo, backcompat column_metadata),
+rolling back-deploy — штатный механизм Task 143 (warning + честный сброс
+сессии). Существующие миграции immutable. Ограничения: UI-поверхность
+ручного описания и HTTP-поле — SVIS-05; потребление блока/слоя producers —
+SVIS-04/05+; полное сквозное restore-приемка — SVIS-13. Спецификация
+дополнена §6.3; ADR docs/svis02_dataset_meta_adr.md. Task-only ZIP по
+scripts/svis02/files.txt выложен в download/; commit/push/VM secrets не
+выполнялись.

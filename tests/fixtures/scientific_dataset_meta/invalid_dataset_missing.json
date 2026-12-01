@@ -1,0 +1,83 @@
+{
+  "schema_version": "pgv.scientific_presentation/1",
+  "kind": "table",
+  "platform_notice": {
+    "version": "platform_notice/1",
+    "text": "Исследование проводится на платформе CISStat DataTime Lab. Лаборатория предоставляет инструментарий - единое аналитическое пространство для исследования временных рядов. Результат зависит от последовательности используемых аналитиком методов и алгоритмов исследования"
+  },
+  "identity": {
+    "view_id": "upload.overview.tech_table",
+    "scope": "research",
+    "producer_schema_version": "pgv.visual_result/1",
+    "result_ref": "vr-00000000000000000000000000000000",
+    "context_id": "ctx-svis02",
+    "data_revision": "3"
+  },
+  "research_object": {
+    "goal": "Оценить динамику показателя",
+    "feature_column": "sales",
+    "entities": [],
+    "entities_reason": "односерийный ряд",
+    "structure": "univariate"
+  },
+  "time": {
+    "observed_start": "2024-01-01",
+    "observed_end": "2024-01-06",
+    "selected_range_reason": "полный диапазон",
+    "timezone": "UTC",
+    "granularity": "day"
+  },
+  "preparation": {
+    "counts": {
+      "input_rows": 6,
+      "valid_pairs": 6,
+      "selected_rows": 6,
+      "displayed_points": 6
+    },
+    "duplicates_policy": "kept",
+    "gaps_policy": "kept_breaks",
+    "sampling": {
+      "applicable": false,
+      "mode": "full"
+    }
+  },
+  "table": {
+    "columns": [
+      {
+        "id": "date",
+        "label": "Дата",
+        "type": "date",
+        "units": {
+          "value": null,
+          "reason": "not_applicable"
+        }
+      },
+      {
+        "id": "sales",
+        "label": "Продажи",
+        "type": "number",
+        "units": {
+          "value": null,
+          "reason": "unknown"
+        }
+      }
+    ]
+  },
+  "method": {
+    "name": "dataset_preview",
+    "method_version": "1",
+    "origin": "producer_freeze"
+  },
+  "timestamps": {
+    "computed_at": "2026-12-01T09:00:00Z",
+    "prepared_at_reason": "producer_not_reported",
+    "frozen_at_reason": "producer_not_reported",
+    "print_requested_at_reason": "producer_not_reported",
+    "timezone": "UTC"
+  },
+  "selection": {
+    "allowlist": [],
+    "values": {}
+  },
+  "warnings": []
+}

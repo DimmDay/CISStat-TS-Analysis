@@ -1,0 +1,10 @@
+Ran 50 tests in 0.525s
+
+OK
+Test Suites: 1 passed, 1 total
+Tests:       10 passed, 10 total
+
+Python 3.12.16, Node v24.22.3, база 996b9e85. Паритет-корпус: 4 валидных
+фикстуры (file/db/demo/legacy) приняты обоими рантаймами; 4 мутации
+отвергнуты одними кодами SP_V023/SP_V024/SP_V025/SP_V034 (Python-зеркало
+и TS-канон). RED->GREEN цикл зафиксирован в red_evidence_full.txt.

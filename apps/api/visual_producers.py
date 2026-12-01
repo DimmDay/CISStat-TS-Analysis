@@ -2346,7 +2346,14 @@ class SavedVisualResponse:
     изолированный глубокой копией от источника (PGV-03-FIX, F-P3C3).
     computed_at -- время фиксации: от производителя; None -- честно «не
     сообщено», подстановка wall-clock запрещена (PGV-03-FIX, F-P3C2);
-    для прямых вызовов кэша без времени -- момент сохранения."""
+    для прямых вызовов кэша без времени -- момент сохранения.
+
+    SVIS-02: dataset_identity -- канонический снимок идентичности
+    датасета (dataset_id/name/source_kind/fingerprint/revision/digest)
+    в момент ответа (dataset_identity_block). DoD «совпадение dataset
+    identity через source->freeze»: снимок сравнивается с состоянием
+    сессии при freeze и переносится в refs durable-артефакта; legacy-
+    записи кэша без поля -- честное None (refs не фабрикуются)."""
 
     run_id: str
     session_id: str
@@ -2357,6 +2364,7 @@ class SavedVisualResponse:
     data_revision: Optional[int]
     computed_at: Optional[str]
     view_ids: tuple[str, ...] = ()
+    dataset_identity: Optional[dict[str, Any]] = None
 
 
 VISUAL_RESPONSE_CACHE_MAX_ENTRIES = 256
@@ -2430,6 +2438,7 @@ def save_visual_response(
         data_revision=_session_data_revision(session),
         computed_at=entry_computed_at,
         view_ids=tuple(view_ids),
+        dataset_identity=_captured_dataset_identity(session),
     )
     _VISUAL_RESPONSE_CACHE.pop(ref, None)
     _VISUAL_RESPONSE_CACHE[ref] = entry
@@ -2467,6 +2476,34 @@ def _session_data_revision(session: Any) -> Optional[int]:
     if isinstance(revision, bool) or not isinstance(revision, int):
         return None
     return revision
+
+
+def _captured_dataset_identity(session: Any) -> Optional[dict[str, Any]]:
+    """SVIS-02: снимок идентичности датасета в момент ответа
+    (best-effort: любой сбой слоя -- честное None, кэш не ломается;
+    подстановка заглушек запрещена)."""
+    try:
+        from apps.api.scientific_dataset_meta import dataset_identity_block
+
+        return dataset_identity_block(session)
+    except Exception:  # pragma: no cover -- честная деградация
+        return None
+
+
+def _dataset_identity_refs(identity: Optional[dict[str, Any]]) -> dict[str, str]:
+    """SVIS-02: refs-ключи durable-артефакта из снимка идентичности.
+    Только известные значения: причина вместо fingerprint/kind -- ключ
+    НЕ создаётся (никаких заглушек в durable-метаданных)."""
+    if not isinstance(identity, dict):
+        return {}
+    refs: dict[str, str] = {}
+    fingerprint = identity.get("dataset_fingerprint")
+    if isinstance(fingerprint, dict) and isinstance(fingerprint.get("value"), str) and fingerprint.get("value"):
+        refs["dataset_fingerprint"] = fingerprint["value"]
+    kind = identity.get("source_kind")
+    if isinstance(kind, dict) and isinstance(kind.get("value"), str) and kind.get("value"):
+        refs["dataset_source_kind"] = kind["value"]
+    return refs
 
 
 # ── Сборка payload VisualResult/1 (зеркало правил PGV-01) ────────────
@@ -2561,11 +2598,17 @@ def freeze_visual_from_response(
     expected_data_revision: Optional[int] = None,
     created_by: Optional[str] = None,
     warnings: Optional[list[Any]] = None,
+    extra_refs: Optional[dict[str, Any]] = None,
 ) -> Any:
     """Freeze VisualResult из фактического ответа (producer_freeze /
     producer_first_export): сборка payload -> freeze_visual_result
     (PGV-02) с CAS по явным expected_* (AC07: расхождение -> 409
-    context_changed, ничего не регистрируется)."""
+    context_changed, ничего не регистрируется).
+
+    extra_refs -- SVIS-02: аддитивные refs-ключи durable-метаданных
+    (dataset_fingerprint/dataset_source_kind из снимка идентичности
+    момента ответа); payload VisualResult/1 не меняется (wire v1
+    заморожен SVIS-01), идемпотентность producer_key сохраняется."""
     payload = build_visual_result_payload(
         view_id,
         response,
@@ -2585,6 +2628,7 @@ def freeze_visual_from_response(
         expected_context_id=expected_context_id,
         expected_data_revision=expected_data_revision,
         created_by=created_by,
+        extra_refs=extra_refs,
     )
 
 
@@ -2655,6 +2699,11 @@ def freeze_saved_visual(
         expected_context_id=saved.context_id,
         expected_data_revision=saved.data_revision,
         created_by=created_by,
+        # SVIS-02 (DoD «совпадение dataset identity через source->freeze»):
+        # идентичность момента ответа переносится в refs durable-
+        # артефакта; legacy-записи кэша без снимка -- честное отсутствие
+        # ключей (не фабрикация). Payload v1 не меняется.
+        extra_refs=_dataset_identity_refs(saved.dataset_identity),
     )
 
 

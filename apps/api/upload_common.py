@@ -142,6 +142,7 @@ def register_uploaded_dataframe(
     response: Response,
     dataset_fingerprint: str = "",
     extra_parse_warnings: Optional[list] = None,
+    source_kind: str = "",
 ) -> UploadResponse:
     """ЕДИНАЯ регистрация DataFrame как датасета сессии (UPLOAD-DB-4).
 
@@ -160,8 +161,17 @@ def register_uploaded_dataframe(
     _compute_parse_warnings (например, честная пометка усечения выборки
     row_limit'ом у БД-дорожки; без новых полей схемы и новых событий
     трассы).
-    """
+
+    source_kind -- SVIS-02: честное происхождение "file"|"db" (пусто --
+    legacy-дорожки без маркировки). Описание источника заполняется
+    канонической безопасной формулировкой scientific_dataset_meta
+    (без DSN/SQL/локальных путей; имя файла НЕ подменяет первоисточник,
+    §5.1). Неизвестный kind -- честное "" без выдуманного описания."""
     from apps.api.scientific import enforce_dataframe
+    from apps.api.scientific_dataset_meta import (
+        normalize_source_kind,
+        safe_source_description,
+    )
 
     enforce_dataframe(request, df)
     head_rows = df.head(5).values.tolist()
@@ -180,6 +190,9 @@ def register_uploaded_dataframe(
     # first-write-wins, идемпотентно (restore-наследование не
     # перезаписывается). Сохраняется вместе с сессией (урок F1).
     session.ensure_owner_binding()
+    # SVIS-02: происхождение нормализуется единой точкой; неизвестный
+    # kind -- "" (честное неизвестно) и без выдуманного описания.
+    provenance_kind = normalize_source_kind(source_kind)
     session.set_dataset(
         DatasetInfo(
             dataset_id=dataset_id,
@@ -188,6 +201,8 @@ def register_uploaded_dataframe(
             columns=len(df.columns),
             size_label=size_label,
             dataset_fingerprint=dataset_fingerprint,
+            source_kind=provenance_kind,
+            source_description=safe_source_description(provenance_kind) or "",
         ),
         df,
     )
@@ -312,6 +327,7 @@ async def handle_upload(
         # Регистрация датасета (preview/сессия/авто-фиксация/ответ) --
         # единая точка register_uploaded_dataframe (UPLOAD-DB-4):
         # БД-дорожка routers/upload_db.py переиспользует ту же семантику.
+        # SVIS-02: файловая дорожка -- честное происхождение "file".
         return register_uploaded_dataframe(
             df,
             name=file.filename,
@@ -319,6 +335,7 @@ async def handle_upload(
             request=request,
             response=response,
             dataset_fingerprint=fingerprint,
+            source_kind="file",
         )
     except HTTPException:
         raise

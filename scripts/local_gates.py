@@ -99,6 +99,10 @@ GATES: list[tuple[str, str, str, list[list[str]]]] = [
         [sys.executable, "-m", "unittest", "tests.unit.test_svis00_scenes", "-v"],
         ["node", "node_modules/jest/bin/jest.js", "--runInBand", "--runTestsByPath", "packages/ui/lib/scientificScenes.test.ts"],
     ]),
+    ("svis-dataset-meta", "svis_dataset_meta.yml meta", "SVIS-02 dataset provenance/units/lifecycle metadata: honest file/db/demo origin with safe descriptions, trusted analyst metadata layer with CAS versioning, preprocessing provenance without unconditional inheritance, source->freeze dataset identity and shared parity corpus", [
+        [sys.executable, "-m", "unittest", "tests.unit.test_svis02_dataset_meta", "-v"],
+        ["node", "node_modules/jest/bin/jest.js", "--runInBand", "--runTestsByPath", "packages/ui/lib/scientificDatasetMeta.test.ts"],
+    ]),
     ("pgv-png-overflow", "pgv_png_overflow.yml contracts", "Real frozen SVG geometry, bound terminal refusal and durable job navigation", [
         [sys.executable,"-m","unittest","tests.unit.test_pgv_png_overflow","tests.unit.test_pgv_png_overflow_recovery","-v"],
         ["node","node_modules/jest/bin/jest.js","--runInBand","--runTestsByPath","scripts/pgv_png_overflow/layout.test.tsx","scripts/pgv_png_overflow/navigation.test.tsx"],

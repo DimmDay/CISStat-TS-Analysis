@@ -827,11 +827,19 @@ def freeze_visual_result(
     expected_context_id: Optional[str] = None,
     expected_data_revision: Optional[int] = None,
     created_by: Optional[str] = None,
+    extra_refs: Optional[dict[str, Any]] = None,
 ) -> Any:
     """Freeze VisualResult/1: нормализованные данные УЖЕ вычисленного
     результата переносятся в durable слой идемпотентно (§6). Валидация
     payload обязательна; CAS -- по явным expected_* (producer_freeze в
-    момент фиксации результата; None = без CAS, первый explicit export)."""
+    момент фиксации результата; None = без CAS, первый explicit export).
+
+    extra_refs -- SVIS-02: аддитивные refs-ключи durable-метаданных
+    (dataset_fingerprint/dataset_source_kind из снимка идентичности
+    момента ответа, DoD «совпадение dataset identity через source->
+    freeze»). Payload v1 не меняется (wire заморожен SVIS-01);
+    идемпотентность producer_key -- по payload, extra_refs в ключ не
+    входят; существующие артефакты не переписываются (§8)."""
     service, run = _authorized_run(run_id, subject, session_id)
     _check_context_cas(
         run,
@@ -839,6 +847,15 @@ def freeze_visual_result(
         expected_data_revision=expected_data_revision,
         source="freeze_visual_result",
     )
+    refs: dict[str, Any] = {
+        "view_id": payload.get("view_id"),
+        "result_ref": _rec(payload.get("execution")).get("result_ref"),
+    }
+    if extra_refs:
+        # Аддитивные ключи поверх базовых; конфликты имён не ожидаемы,
+        # но честно не затирают базовые view_id/result_ref.
+        for key, value in extra_refs.items():
+            refs.setdefault(key, value)
     return service.persist_visual_artifact(
         run_id,
         subject,
@@ -848,10 +865,7 @@ def freeze_visual_result(
         session_id=session_id,
         context_id=getattr(run, "context_id", None),
         data_revision=getattr(run, "data_revision", None),
-        refs={
-            "view_id": payload.get("view_id"),
-            "result_ref": _rec(payload.get("execution")).get("result_ref"),
-        },
+        refs=refs,
         created_by=created_by,
     )
 

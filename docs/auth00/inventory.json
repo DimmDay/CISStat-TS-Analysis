@@ -745,6 +745,7 @@
     ".github/workflows/pgv_png_overflow.yml": "3c4d3aa5627f40c089fd9fc9009a1a9322fbeeade7c0091002a18616bbe14216",
     ".github/workflows/pgv_png_ssr.yml": "91fa942dee2ce4f178c741fe361d97834a0579b8f8c954dd32405a66bd3e9bf4",
     ".github/workflows/svis_contract.yml": "e57b4def794a7ab85b3de0fcf1cc837a83b4948da3937ecce8ca07185353930b",
+    ".github/workflows/svis_dataset_meta.yml": "863b9b2083886017f78c692916665e7b3da09c22aad73f8d020c4a5eb7c8fd61",
     ".github/workflows/svis_scenes.yml": "16fe3bf8cde74fb5f3bbb0862dac2d1a7c310d7a26711b07e5ad337de67124fa",
     "app.py": "5c8fd3d483efea1b51f4c1d24e3cfc2aa45d6e8415b880b7397682e20d74a57d",
     "app/core/auth.py": "485c28c6ed572e08ab66d2c2337114651f29e21d06561f475de4ade0fd53f57f",
@@ -844,7 +845,7 @@
     "apps/api/billing/wallet_migrations.py": "e4f15d4d57f5b13cfd2079936e527e07edcdb9e2f324769cb82f867f4ec6d391",
     "apps/api/billing/wallet_views.py": "2d67833f9d3a24ca56080a11fd3489f6c540e2735a3ef5b426a07af877484e40",
     "apps/api/chart_data.py": "71e49c5f4eda7cb75b9ffed7b1378205a5b3aaf78d3679e6926c436625f51728",
-    "apps/api/column_origin.py": "acbbae22ab59b348959d658abbf479f28b7065390334a1d6286f9a5182b72051",
+    "apps/api/column_origin.py": "f4fc1cfa99b2237dce631c8a2eb6df8f939cbb773e4b98c56f69b7790e850cc7",
     "apps/api/consistency_correction.py": "84d931a97b0931fe28a0de936d1fd9b0da342a7873bbae7c163863126e281731",
     "apps/api/cv.py": "5349940b34ef17431c25cf42d262475c54a9eada346ac5c9e80ab9a62e106d4a",
     "apps/api/data_context.py": "88a604b533e4a0686564da416df06a574dc53c82e63443c44ab03de1652bae99",
@@ -978,18 +979,19 @@
     "apps/api/routers/modeling_session.py": "d5b2f08f9e7892f7a72f87af8c381f7db305d1afd1667be28bc5e6044c7fdc66",
     "apps/api/routers/models.py": "8bc6f5f8999ccbf070b7bfdf29a2329241d6d31cac5cfb07ad79f63c25000e18",
     "apps/api/routers/monitoring.py": "c4c9d804d3c622e1ac72049dc0803d9d94e2e2b47fcd0c2cf9e3abd9c91afb79",
-    "apps/api/routers/progress.py": "aaa03337f710af42d882d0008162733cda411872b5e570d53543f98536c77865",
+    "apps/api/routers/progress.py": "385d916a42019b0f713209a930209934dadbbca3fcb873e81918c9e40239a4e5",
     "apps/api/routers/public.py": "3a342cecaa7f41e529e0cf700d3456edd2227aae7802e97ca259ccbf3470d197",
-    "apps/api/routers/session.py": "10a0bb771705066be7bbe9b48682a9e9cddb8a714badf3b48508f8c54f265046",
+    "apps/api/routers/session.py": "4ed6a8a5887627039335e65bb0031420971a08aae82006506ee2b97b0b3f51f9",
     "apps/api/routers/tasks_session.py": "41dc051b9fa354117044a6e7e13a5527a130e9f299f9c9a5f3b4348e453a8123",
-    "apps/api/routers/upload_db.py": "a850f675671474126ff32214846d095682cfaa74cbef92b8b7cf9def0290df1c",
+    "apps/api/routers/upload_db.py": "dd08308f37cd5ed31667c10f5348788cfaa96ec692321a479e78c5b21dfeecab",
     "apps/api/schemas.py": "324c460ef3bbfbcb1b42b6d740fdf35895a2c4849889a07e544c9fe206dde1ae",
     "apps/api/scientific.py": "0d9495f4c60e03e65bd7f0c69857317a69d2747522237e9d4a35bb09d2465c7b",
+    "apps/api/scientific_dataset_meta.py": "bc252cf50583d67a788bce91efbe2c0a777843b09275feaa9cc359b225443821",
     "apps/api/scientific_presentation.py": "d596a529f587104350a8413ce2590ceee7ba0917804134b5c0b4d2371a2a8ea3",
     "apps/api/scientific_scenes.py": "9c0439e0efc9033afd7ce293771342770531a1e29b796db6351bd3f9f97d38ca",
     "apps/api/scientific_workload.py": "2ed318efb029c0d67d0c64f2e738d55be4252e56136cf07c71d32a0a3c67d290",
     "apps/api/security_audit.py": "8da74cda5fe83070c23a868c0a1f0af4ec143a4137720ec5f97af6986b62f244",
-    "apps/api/session_store.py": "309148e5c2fa913fd6a5829d94bfe8a457e1d535b2f868cddd9fc9d7e865ca12",
+    "apps/api/session_store.py": "2e9e8ce1bee160665e7698a51d7a0844638d4ddb7b665ea24e9ebd5c80b1ee94",
     "apps/api/snapshot_builder.py": "8117db4da7e6b92706c3bef4819122f30c12cae1f349a21a413cfc97742e50ff",
     "apps/api/storage_diagnostics.py": "44b4348989c5c605f243772010969916e5893351abdd9859c8a8a20e4a0715ef",
     "apps/api/storage_warmup.py": "f4f8dd803b86c3b27f3a907813a3ba756233134b87185de3e1042258ba0c528e",
@@ -1001,10 +1003,10 @@
     "apps/api/trace_hook.py": "9602855e297297756e4f4378c0b6f782ee0b83f6495f2bc21d736622cf35fb93",
     "apps/api/type_conversion.py": "c2a7ad440f3d1c48bfb940ebd0369aed35aa76cb916e563943dcc3a9e046c5a9",
     "apps/api/uniqueness_correction.py": "306cf1bb356f79819859cbc56ad453b16ad14c3999a439eb6df70179f2c85f21",
-    "apps/api/upload_common.py": "edd93f04f8b27052402c4b03f3062e551b44c5ec81239c6b35d17094384e0272",
-    "apps/api/visual_artifacts.py": "77d72d9778567cbe7ba91f2b169f47b2d6d2bba0a26d8c29b2a84e25f60be851",
+    "apps/api/upload_common.py": "09fd70200a63903ea7d4bcd16762f5fc34f470ddf1d90b71b0a9854e12a8c82e",
+    "apps/api/visual_artifacts.py": "259a7f4f5fe017d82ed87e8cb492b812396d4e26f979f6932c5eaa21e258a02e",
     "apps/api/visual_exports.py": "49b052c649bf0e0cb321fa8f2476fbeb8fe98915eaa0af05f712ef0238f8da9b",
-    "apps/api/visual_producers.py": "bd96c3b9a4c37aa7f8881b6f8e65c3ebbc0e85ae1252667cd2f711804d943b7f",
+    "apps/api/visual_producers.py": "35b6a598502071b82415df0a43e7590ca6260daeb2567d0c8160adde741ddfae",
     "apps/api/volatility_contract.py": "06b3797b819b2b23b1b81861134615477a530e3aa9c251a604133ecb8c2508e2",
     "apps/api/workers/__init__.py": "ee70622c30146a1d9ead84e0400e61f15458998a6380753fb89757052f273482",
     "apps/api/workers/authority.py": "4dd6d01b3e12cae93b9d69626c4c9b1627449c62c391ea4d117364a05e48f9e4",
@@ -1157,6 +1159,7 @@
     "docs/pgv_png_ssr.md": "185962583c43952d5038724b05c1aab111e5e60e943e67821ebfa0163f24a766",
     "docs/pgv_png_ssr_vm.md": "0608f4ef4a8fe01038a87076ad375d89ec5672941045eaae71e7e3e45d724697",
     "docs/svis00_scenes_adr.md": "8263b95bb6aa4333e87959844dfff50d214e74d8ae84cf574bb12cc251d5b02d",
+    "docs/svis02_dataset_meta_adr.md": "10fe4f57f2b19d598bf82efd5f509dc7aeef01fc9a42a93ba92c3d030acdb34e",
     "packages/ui/components/AccountScreen.tsx": "fb22d5d37f612fab3419c30775ea23a26003a1c5b842522b53a1861d45651144",
     "packages/ui/components/AdminResources.test.tsx": "a42be2ccc232b51b39487d57221d419752b6c174a863d338b3628b9d96d88071",
     "packages/ui/components/AdminResources.tsx": "6f9715a76ef52e96eead705afe515e71d9d27da1206a34b5b7421b17c273289c",
@@ -1250,6 +1253,7 @@
     "packages/ui/lib/passportDocuments.ts": "07f3b0b7ff25172b4383e645c7e42af46ab43a11c3c3bf1fa6daa0ee5e51654f",
     "packages/ui/lib/plans.ts": "b4f400ac01e99ae323c14f9292d513b41677fa3853d6c5dd05ebd3496b579587",
     "packages/ui/lib/researchOwnership.ts": "7ce2623276a2cd8eac26372d7e2ff68a49a9af83a2d4765a6146bcba7eb8dd9b",
+    "packages/ui/lib/scientificDatasetMeta.test.ts": "36bd8a14c861f90d0eb6bf7cffe5ba961b1a055253a4b4fe55f13f77786884f7",
     "packages/ui/lib/scientificScenes.test.ts": "8c9b9778b84adf68266d00a88c233210b2c1d989c82a0c57a11b6fe4dff44f64",
     "packages/ui/lib/scientificScenes.ts": "16d56dc50669a89e5820547ed9f0e96fd62e3a2411222d8cec2c34ea067760f5",
     "packages/ui/lib/task-stops.ts": "a287b2ded2af72f92b58d1c2affc167ff5e729a209eb8dd82b0ba7a1bd10eab5",
@@ -1297,8 +1301,8 @@
     "scripts/demo_admin/manage.py": "4fb2d26ddd77c7fb019b106401843c0e83700ad847c5ad20cea8b229f2054646",
     "scripts/demo_admin/migrate.py": "7671f7ede3147e3017fde152cf0eb27cf6bd3d71025cd255568a32f570e734cc",
     "scripts/email_upload_fix/demo_files.js": "68f93512bb115a3b6d9f874128f324f1120c8ebe8b9a3e5e51e24dfd53be82f7",
-    "scripts/local_gates.md": "f1706741116af90d178d6fa333b0df60f8eb4220c66d955962c9aa4f86d0e73e",
-    "scripts/local_gates.py": "544c8b978923ddbe35ab86b336b94a471c1f5bfc77ffeef08af3c647a5c8ea6f",
+    "scripts/local_gates.md": "736c2ac5931b7124d34c64112f293e7f541d4fd5736f5554db7cdae3fc498f9b",
+    "scripts/local_gates.py": "b54514fe6f8cae9c1fcc164113f62a243b2da9b7773b6afa1752c5aebc245967",
     "scripts/personal_demo/manage.py": "959b0b0eff2709835c4790fc1960ef8c544d81555a1e8c13530428b6eabcddba",
     "scripts/personal_demo/migrate.py": "43dc907ac5cf03629891a9f28d99271181e30ae9c1e54fea67e40692a31544f2",
     "scripts/personal_demo/requirements.txt": "308192db4c425a3dd616a762632f3e01d4ca97efa7973b63b4fb99cb4e0a1d40",
@@ -1374,6 +1378,7 @@
     "scripts/svis00/export_inventory.ts": "0513217871c3ade6531fb9ca5d7767fd7bdfdcb478edb93a09eb6d6fc0460551",
     "scripts/svis00/make_mutation_fixtures.py": "2feb2cdab29eacf20b61a7c1a5834b0f9911ab64a4c63a6d4b78939dfc600dc6",
     "scripts/svis01/export_contract.ts": "cb43b9beb9ab6184eb925687fff476729fa95da0994019f615ef601c1581f72b",
+    "scripts/svis02/make_fixtures.py": "45a1c3fab885d98c678f1573c4bdca85a6808d242cacc7c72a085060f3d8d739",
     "spec_auth.md": "d72c4ee23293d126aadbfd65ab410262af032ef8560f2fc9c14ee7b82fb8596a",
     "spec_auth_architecture.md": "74a9864baf48d2694c83032803680668280fdd3b42e45b8502cbf69a730dfd6f",
     "spec_billing_accounts.md": "eb2aadbce2b5b1052d4a524ddf1acfa8134507e31dd4230c9e96cb8a4d61938c",
@@ -1434,6 +1439,7 @@
     "tests/unit/test_pgv_png_overflow_recovery.py": "cf156fbfbba650ce40a8a88356b9e6927fdc92220f4c084a6729168202cf675c",
     "tests/unit/test_pgv_png_ssr_gates.py": "7a2d3e0cc59599ebcec45cc0f30b5ba2dad1b247d4d3bcea69fde57c0f910dad",
     "tests/unit/test_svis00_scenes.py": "345085254fee2f1e60cfba3fc496322f9395947158b47c25587d116401b9d5c9",
+    "tests/unit/test_svis02_dataset_meta.py": "be0bdf5c0c50eea955582a680f04481cab0681d50e663f415b3cee224f746a24",
     "validation/engine.py": "2c5c190e2e80726c756ba700b73f18e1dc8adc1dd46991cc83c0e540041baac4"
   },
   "entries": [
@@ -3133,7 +3139,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/progress.py",
-          "line": 2552,
+          "line": 2565,
           "symbol": "get_case_bank_candidates"
         },
         {
@@ -3167,7 +3173,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/progress.py",
-          "line": 2504,
+          "line": 2517,
           "symbol": "get_admin_overview"
         },
         {
@@ -3236,7 +3242,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/progress.py",
-          "line": 1787,
+          "line": 1800,
           "symbol": "list_run_delivery"
         },
         {
@@ -3271,7 +3277,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/progress.py",
-          "line": 1824,
+          "line": 1837,
           "symbol": "get_operation_delivery"
         },
         {
@@ -3306,7 +3312,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/progress.py",
-          "line": 2167,
+          "line": 2180,
           "symbol": "get_mentor_next_step"
         },
         {
@@ -3342,7 +3348,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/progress.py",
-          "line": 2268,
+          "line": 2281,
           "symbol": "get_run_report"
         },
         {
@@ -3578,7 +3584,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 667,
+          "line": 671,
           "symbol": "get_session_dataset"
         },
         {
@@ -3616,7 +3622,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4842,
+          "line": 4846,
           "symbol": "get_dataset_consistency_profile"
         },
         {
@@ -3655,7 +3661,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 1804,
+          "line": 1808,
           "symbol": "get_dataset_decomposition"
         },
         {
@@ -3693,7 +3699,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 1844,
+          "line": 1848,
           "symbol": "get_dataset_decomposition_series"
         },
         {
@@ -3731,7 +3737,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 765,
+          "line": 769,
           "symbol": "get_dataset_derived_columns"
         },
         {
@@ -3769,7 +3775,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 1573,
+          "line": 1577,
           "symbol": "get_dataset_distribution"
         },
         {
@@ -3807,7 +3813,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 960,
+          "line": 964,
           "symbol": "get_dataset_eda_correlation"
         },
         {
@@ -3845,7 +3851,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 1109,
+          "line": 1113,
           "symbol": "get_dataset_eda_distribution"
         },
         {
@@ -3883,7 +3889,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 1191,
+          "line": 1195,
           "symbol": "get_dataset_eda_feature_selection"
         },
         {
@@ -3921,7 +3927,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 993,
+          "line": 997,
           "symbol": "get_dataset_eda_ih"
         },
         {
@@ -3959,7 +3965,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 1269,
+          "line": 1273,
           "symbol": "get_dataset_eda_model_matrix"
         },
         {
@@ -3997,7 +4003,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 1035,
+          "line": 1039,
           "symbol": "get_dataset_eda_seasonality"
         },
         {
@@ -4035,7 +4041,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 1072,
+          "line": 1076,
           "symbol": "get_dataset_eda_stationarity"
         },
         {
@@ -4073,7 +4079,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 1146,
+          "line": 1150,
           "symbol": "get_dataset_eda_structural_breaks"
         },
         {
@@ -4111,7 +4117,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 1223,
+          "line": 1227,
           "symbol": "get_dataset_eda_validation_strategy"
         },
         {
@@ -4149,7 +4155,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 2210,
+          "line": 2214,
           "symbol": "get_dataset_format_profile"
         },
         {
@@ -4188,7 +4194,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3444,
+          "line": 3448,
           "symbol": "get_dataset_inclusion_profile"
         },
         {
@@ -4227,7 +4233,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 2517,
+          "line": 2521,
           "symbol": "get_dataset_missing_correlation"
         },
         {
@@ -4265,7 +4271,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 2537,
+          "line": 2541,
           "symbol": "get_dataset_missing_distribution"
         },
         {
@@ -4303,7 +4309,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 2657,
+          "line": 2661,
           "symbol": "get_dataset_missing_editor_rows"
         },
         {
@@ -4341,7 +4347,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 2494,
+          "line": 2498,
           "symbol": "get_dataset_missing_matrix"
         },
         {
@@ -4379,7 +4385,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 2387,
+          "line": 2391,
           "symbol": "get_dataset_missing_profile"
         },
         {
@@ -4418,7 +4424,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3410,
+          "line": 3414,
           "symbol": "get_dataset_outlier_boxplot"
         },
         {
@@ -4456,7 +4462,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3393,
+          "line": 3397,
           "symbol": "get_dataset_outlier_density"
         },
         {
@@ -4495,7 +4501,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 2892,
+          "line": 2896,
           "symbol": "get_dataset_outlier_editor_rows"
         },
         {
@@ -4533,7 +4539,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3360,
+          "line": 3364,
           "symbol": "get_dataset_outlier_histogram"
         },
         {
@@ -4571,7 +4577,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3311,
+          "line": 3315,
           "symbol": "get_dataset_outlier_line"
         },
         {
@@ -4609,7 +4615,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3110,
+          "line": 3114,
           "symbol": "get_dataset_outlier_profile"
         },
         {
@@ -4648,7 +4654,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 1309,
+          "line": 1313,
           "symbol": "get_panel_balance"
         },
         {
@@ -4686,7 +4692,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 5980,
+          "line": 5984,
           "symbol": "compare_dataset_passports"
         },
         {
@@ -4727,7 +4733,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 5936,
+          "line": 5940,
           "symbol": "get_dataset_passport_status"
         },
         {
@@ -4765,7 +4771,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 2441,
+          "line": 2445,
           "symbol": "get_dataset_preprocessing_check_modes"
         },
         {
@@ -4803,7 +4809,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3950,
+          "line": 3954,
           "symbol": "get_dataset_preprocessing_decomposition_profile"
         },
         {
@@ -4841,7 +4847,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4532,
+          "line": 4536,
           "symbol": "get_dataset_preprocessing_feature_generation_profile"
         },
         {
@@ -4879,7 +4885,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3846,
+          "line": 3850,
           "symbol": "get_dataset_preprocessing_regularity_intervals"
         },
         {
@@ -4917,7 +4923,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3804,
+          "line": 3808,
           "symbol": "get_dataset_preprocessing_regularity_profile"
         },
         {
@@ -4956,7 +4962,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3865,
+          "line": 3869,
           "symbol": "get_dataset_preprocessing_regularity_timeline"
         },
         {
@@ -4994,7 +5000,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4656,
+          "line": 4660,
           "symbol": "get_dataset_preprocessing_scaling_profile"
         },
         {
@@ -5032,7 +5038,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4185,
+          "line": 4189,
           "symbol": "get_dataset_preprocessing_smoothing_profile"
         },
         {
@@ -5070,7 +5076,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4436,
+          "line": 4440,
           "symbol": "get_dataset_preprocessing_spectral_profile"
         },
         {
@@ -5108,7 +5114,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4316,
+          "line": 4320,
           "symbol": "get_dataset_preprocessing_stationarity_profile"
         },
         {
@@ -5146,7 +5152,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4073,
+          "line": 4077,
           "symbol": "get_dataset_preprocessing_variance_profile"
         },
         {
@@ -5184,7 +5190,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 2300,
+          "line": 2304,
           "symbol": "get_dataset_range_profile"
         },
         {
@@ -5223,7 +5229,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3531,
+          "line": 3535,
           "symbol": "get_dataset_referential_profile"
         },
         {
@@ -5262,7 +5268,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3718,
+          "line": 3722,
           "symbol": "get_dataset_regularity_profile"
         },
         {
@@ -5302,7 +5308,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 719,
+          "line": 723,
           "symbol": "get_dataset_rows"
         },
         {
@@ -5340,7 +5346,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 899,
+          "line": 903,
           "symbol": "get_dataset_stats"
         },
         {
@@ -5378,7 +5384,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 1694,
+          "line": 1698,
           "symbol": "get_structure_detection"
         },
         {
@@ -5416,7 +5422,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4739,
+          "line": 4743,
           "symbol": "get_dataset_sufficiency_profile"
         },
         {
@@ -5455,7 +5461,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3625,
+          "line": 3629,
           "symbol": "get_dataset_text_quality_profile"
         },
         {
@@ -5494,7 +5500,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 1757,
+          "line": 1761,
           "symbol": "get_dataset_timeseries"
         },
         {
@@ -5532,7 +5538,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4933,
+          "line": 4937,
           "symbol": "get_dataset_uniqueness_profile"
         },
         {
@@ -5571,7 +5577,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 1926,
+          "line": 1930,
           "symbol": "get_dataset_validate"
         },
         {
@@ -5615,7 +5621,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 2159,
+          "line": 2163,
           "symbol": "get_dataset_validation_check_modes"
         },
         {
@@ -5653,7 +5659,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 2148,
+          "line": 2152,
           "symbol": "get_dataset_validation_rules"
         },
         {
@@ -5691,7 +5697,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 5762,
+          "line": 5766,
           "symbol": "get_date_column"
         },
         {
@@ -6131,7 +6137,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 5609,
+          "line": 5613,
           "symbol": "get_target_column"
         },
         {
@@ -9308,7 +9314,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/progress.py",
-          "line": 2348,
+          "line": 2361,
           "symbol": "run_mentor_sanity_check"
         },
         {
@@ -9816,7 +9822,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4862,
+          "line": 4866,
           "symbol": "correct_dataset_consistency"
         },
         {
@@ -9856,7 +9862,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 5452,
+          "line": 5456,
           "symbol": "convert_dataset_types"
         },
         {
@@ -9900,7 +9906,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 810,
+          "line": 814,
           "symbol": "delete_dataset_derived_columns"
         },
         {
@@ -9940,7 +9946,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 1364,
+          "line": 1368,
           "symbol": "filter_dataset_by_entity"
         },
         {
@@ -9979,7 +9985,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 2229,
+          "line": 2233,
           "symbol": "correct_dataset_formats"
         },
         {
@@ -10019,7 +10025,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3460,
+          "line": 3464,
           "symbol": "correct_dataset_inclusion"
         },
         {
@@ -10059,7 +10065,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 2558,
+          "line": 2562,
           "symbol": "correct_dataset_missing"
         },
         {
@@ -10099,7 +10105,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 2730,
+          "line": 2734,
           "symbol": "apply_dataset_missing_manual_corrections"
         },
         {
@@ -10139,7 +10145,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3180,
+          "line": 3184,
           "symbol": "correct_dataset_outliers"
         },
         {
@@ -10179,7 +10185,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 2970,
+          "line": 2974,
           "symbol": "apply_dataset_outlier_manual_corrections"
         },
         {
@@ -10221,7 +10227,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 1478,
+          "line": 1482,
           "symbol": "aggregate_dataset_by_date"
         },
         {
@@ -10260,7 +10266,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 6100,
+          "line": 6104,
           "symbol": "capture_dataset_passport"
         },
         {
@@ -10301,7 +10307,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4006,
+          "line": 4010,
           "symbol": "create_dataset_preprocessing_decomposition_outputs"
         },
         {
@@ -10340,7 +10346,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4577,
+          "line": 4581,
           "symbol": "create_dataset_preprocessing_feature_generation"
         },
         {
@@ -10379,7 +10385,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3888,
+          "line": 3892,
           "symbol": "correct_dataset_preprocessing_regularity"
         },
         {
@@ -10418,7 +10424,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4701,
+          "line": 4705,
           "symbol": "create_dataset_preprocessing_scaling_recipe"
         },
         {
@@ -10456,7 +10462,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4242,
+          "line": 4246,
           "symbol": "create_dataset_preprocessing_smoothing_transformation"
         },
         {
@@ -10495,7 +10501,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4494,
+          "line": 4498,
           "symbol": "save_dataset_preprocessing_spectral_selection"
         },
         {
@@ -10533,7 +10539,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4370,
+          "line": 4374,
           "symbol": "create_dataset_preprocessing_stationarity_transformation"
         },
         {
@@ -10572,7 +10578,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4126,
+          "line": 4130,
           "symbol": "create_dataset_preprocessing_variance_transformation"
         },
         {
@@ -10611,7 +10617,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 2319,
+          "line": 2323,
           "symbol": "correct_dataset_ranges"
         },
         {
@@ -10651,7 +10657,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3554,
+          "line": 3558,
           "symbol": "correct_dataset_referential"
         },
         {
@@ -10691,7 +10697,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3744,
+          "line": 3748,
           "symbol": "correct_dataset_regularity"
         },
         {
@@ -10731,7 +10737,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4769,
+          "line": 4773,
           "symbol": "save_dataset_sufficiency_plan"
         },
         {
@@ -10771,7 +10777,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3647,
+          "line": 3651,
           "symbol": "correct_dataset_text_quality"
         },
         {
@@ -10811,7 +10817,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4952,
+          "line": 4956,
           "symbol": "correct_dataset_uniqueness"
         },
         {
@@ -10851,7 +10857,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 5770,
+          "line": 5774,
           "symbol": "set_date_column"
         },
         {
@@ -11974,7 +11980,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 6239,
+          "line": 6243,
           "symbol": "set_stage"
         },
         {
@@ -12012,7 +12018,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 5643,
+          "line": 5647,
           "symbol": "set_target_column"
         },
         {
@@ -12050,7 +12056,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 2457,
+          "line": 2461,
           "symbol": "save_dataset_preprocessing_check_modes"
         },
         {
@@ -12088,7 +12094,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 5423,
+          "line": 5427,
           "symbol": "save_dataset_type_schema"
         },
         {
@@ -12126,7 +12132,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 2174,
+          "line": 2178,
           "symbol": "save_dataset_validation_check_modes"
         },
         {
@@ -12164,7 +12170,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 5020,
+          "line": 5024,
           "symbol": "save_dataset_validation_rules"
         },
         {

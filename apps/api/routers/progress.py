@@ -1570,6 +1570,17 @@ def restore_run(request: Request, response: Response, run_id: str) -> RestoreRes
     new_session_id = uuid4().hex
     session = AnalysisSession(session_id=new_session_id)
     size_label = str(source.meta.get("size_label") or format_size_label(len(source.data)))
+    # SVIS-02: происхождение при restore восстанавливается из меты
+    # файлового слоя (upload -> file, builtin_demo -> demo); старая мета
+    # без поля -- честное неизвестно, не угаданное file. Описание --
+    # каноническая безопасная формулировка (без путей; путь демо в мете
+    # в описание не попадает).
+    from apps.api.scientific_dataset_meta import (
+        resolve_restore_source_kind,
+        safe_source_description,
+    )
+
+    restore_kind = resolve_restore_source_kind(source.meta)
     session.set_dataset(
         DatasetInfo(
             dataset_id=str(uuid4()),
@@ -1578,6 +1589,8 @@ def restore_run(request: Request, response: Response, run_id: str) -> RestoreRes
             columns=len(df.columns),
             size_label=size_label,
             dataset_fingerprint=run.dataset_fingerprint,
+            source_kind=restore_kind,
+            source_description=safe_source_description(restore_kind) or "",
         ),
         df,
     )

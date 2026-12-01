@@ -649,6 +649,10 @@ def load_demo_dataset(request: Request, response: Response):
             columns=len(df.columns),
             size_label=demo_size_label,
             dataset_fingerprint=fingerprint,
+            # SVIS-02: демо-датасет -- честное происхождение "demo";
+            # синтетика -- платформенный факт (build_dataset_block).
+            source_kind="demo",
+            source_description="Встроенный демонстрационный датасет платформы",
         ),
         df,
     )

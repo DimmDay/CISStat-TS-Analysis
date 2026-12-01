@@ -195,6 +195,58 @@ Registry coverage (PGV-00/PGV-16) остаётся гейтом классифи
 выдаётся за проверку научного качества. Runtime v1, wire-форматы, маршруты и
 DDL этим инвентарём не меняются; новые HTTP-маршруты не вводятся.
 
+### 6.3 Происхождение датасета, единицы и lifecycle метаданных pgv.scientific_dataset_meta/1 (SVIS-02)
+
+SVIS-02 (`upgrade_science_visual.md` §5.1/§6, ADR `docs/svis02_dataset_meta_adr.md`)
+строит доверенный метаданные-слой между источниками фактов и потребителями
+(producers SVIS-05+, presenters SVIS-04/10); результат — метаданные доступны
+при построении источника, после F5/restore и в frozen результате:
+
+- происхождение: `DatasetInfo.source_kind` ("file"/"db"/"demo"/"" — честное
+  legacy-неизвестно) и `source_description` заполняются в точках регистрации
+  (`upload_common` file/db, `routers/session.py` demo, restore — из меты
+  файлового слоя `resolve_restore_source_kind`); имя файла не подменяет
+  экономический/организационный первоисточник; синтетика — платформенный
+  факт (demo → true, file/db → `not_declared`);
+- безопасность: описания источников проходят SP_V023-паритет плюс
+  SVIS-02-расширение (SQL/credentials) — DSN/SQL/локальные пути не попадают
+  в export; нарушающее описание останавливает сборку блока;
+- единицы и display names: `session.column_metadata` — ручной persisted
+  workflow с authority=analyst, монотонной версией и CAS по
+  `expected_version` (`ColumnMetadataConflict`); единицы не выводятся из
+  значений колонок; неизвестное маркируется закрытыми токенами SVIS-01;
+  слой персистируется (урок F1) и сбрасывается `set_dataset` (новый датасет
+  = новая вселенная метаданных);
+- блок `dataset` контракта SVIS-01: `build_dataset_block(session)` строит
+  XOR-поля с честными причинами (`legacy_unknown`, `not_declared`,
+  `unspecified`) и отклоняется при небезопасном описании;
+- provenance предобработки: реестр происхождения колонок (PROGR-24)
+  дополнен аддитивными `source_columns`/`method`/`units_after`; правило
+  «история не наследует безусловно свойства текущего датасета» — единицы
+  после преобразования только явная декларация операции
+  (`record_derived_units_after`), отсутствующая — честное `not_declared`;
+- dataset identity: `dataset_identity_block` — канонический снимок
+  {dataset_id, name, source_kind, fingerprint, data_revision,
+  data_digest}; снимок момента ответа (`SavedVisualResponse.
+  dataset_identity`) переносится в refs durable-артефакта
+  (`dataset_fingerprint`/`dataset_source_kind`) при freeze — DoD
+  «совпадение dataset identity через source→freeze→print»; payload
+  VisualResult/1 не расширяется (wire v1 заморожен SVIS-01), идемпотентность
+  и §8 «старые артефакты не переписываются» сохранены;
+- паритет: общий корпус `tests/fixtures/scientific_dataset_meta`
+  (4 валидных сценария file/db/demo/legacy + 4 мутации с кодами
+  SP_V023/SP_V024/SP_V025/SP_V034) прогоняется Python-зеркалом
+  (`apps/api/scientific_dataset_meta.py`, `tests/unit/
+  test_svis02_dataset_meta.py`) и TS-каноном SVIS-01
+  (`packages/ui/lib/scientificDatasetMeta.test.ts`); default gate
+  `svis-dataset-meta` (`.github/workflows/svis_dataset_meta.yml`).
+
+Сессия — аддитивные поля с дефолтами (старые Redis/JSON-документы читаются);
+HTTP-схемы не меняются (`DatasetSummaryOut` сериализует явный список полей).
+DDL не требуется (сессия и refs schemaless для аддитивных ключей), новые
+HTTP-маршруты не вводятся; UI-поверхность ручного описания — SVIS-05,
+перенос producers на научное представление — SVIS-04/09/10.
+
 ## 7. PNG и печатная композиция
 
 Профили: figure-landscape и A4 portrait/landscape. A4 при 300 ppi — 2480×3508 либо 3508×2480 px. Это физический профиль, не увеличение информативности выборки. Manifest хранит intended size и pixels; PNG содержит pHYs density. UI предлагает «Рисунок»/«Лист A4», не произвольный HTML viewport.

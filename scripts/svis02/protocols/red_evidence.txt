@@ -1,0 +1,6 @@
+AssertionError: 'source_kind' not found in ('df', 'name', 'size_label', 'request', 'response', 'dataset_fingerprint', 'extra_parse_warnings', 'enforce_dataframe', 'head_rows', 'tail_rows', 'row', 'cell', 'head', 'tail', 'col', 'dataset_id', 'session_id', 'store', 'session', '_promotion', 'parse_warnings', 'payload')
+
+----------------------------------------------------------------------
+Ran 50 tests in 0.452s
+
+FAILED (failures=1, errors=42, skipped=4)

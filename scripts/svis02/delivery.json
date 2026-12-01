@@ -1,0 +1,87 @@
+{
+  "task": "SVIS-02",
+  "title": "Происхождение датасета, единицы и lifecycle метаданных",
+  "base": "996b9e8",
+  "schema_version": "pgv.scientific_dataset_meta/1",
+  "production_deployed": false,
+  "runtime_changed": false,
+  "wire_v1_changed": false,
+  "ddl_required": false,
+  "new_http_routes": 0,
+  "deliverables": {
+    "metadata_layer": "apps/api/scientific_dataset_meta.py",
+    "dataset_info_provenance": "apps/api/session_store.py (DatasetInfo.source_kind/source_description)",
+    "registration_points": "apps/api/upload_common.py (file/db), apps/api/routers/session.py (demo), apps/api/routers/upload_db.py (db), apps/api/routers/progress.py (restore из меты файлового слоя)",
+    "column_metadata_layer": "AnalysisSession.column_metadata (CAS, versioned, authority=analyst, персистенция, сброс set_dataset)",
+    "derived_provenance": "apps/api/column_origin.py (аддитивные source_columns/method/units_after)",
+    "freeze_identity": "apps/api/visual_producers.py (SavedVisualResponse.dataset_identity, extra_refs) + apps/api/visual_artifacts.py (freeze_visual_result extra_refs; refs dataset_fingerprint/dataset_source_kind)",
+    "parity_fixtures": "tests/fixtures/scientific_dataset_meta/ (4 валидных + 4 мутации + expected.json)",
+    "fixture_generator": "scripts/svis02/make_fixtures.py",
+    "python_tests": "tests/unit/test_svis02_dataset_meta.py (50)",
+    "jest_tests": "packages/ui/lib/scientificDatasetMeta.test.ts (10)",
+    "adr": "docs/svis02_dataset_meta_adr.md",
+    "spec_update": "spec_passport_graphics_visual.md §6.3",
+    "gate": "scripts/local_gates.py svis-dataset-meta + .github/workflows/svis_dataset_meta.yml",
+    "worklog": "worklog/worklog13.md"
+  },
+  "dod_scenarios": {
+    "file": "handle_upload → source_kind=file, каноническое безопасное описание",
+    "db": "routers/upload_db.py → source_kind=db, описание без DSN/учётных данных",
+    "demo": "load_demo_dataset → source_kind=demo, synthetic=true (платформенный факт)",
+    "restore": "progress.py — resolve_restore_source_kind из меты файлового слоя (upload→file, builtin_demo→demo, прочее→честное неизвестно)",
+    "f5": "column_metadata и identity переживают session_to_dict/from_dict (урок F1)",
+    "target_switch": "set_dataset сбрасывает слой описаний (новый датасет = новая вселенная)",
+    "derived_column": "register_derived_columns(+source_columns/method/units_after); units_after не наследуется — только явная декларация",
+    "identity_chain": "identity в момент ответа == identity сессии; fingerprint/kind → refs durable-артефакта; payload VisualResult/1 не меняется"
+  },
+  "validation": {
+    "tdd": "RED (отсутствующий модуль/сигнатура, protocols/red_evidence.txt) -> GREEN (protocols/green_evidence.txt)",
+    "python_tests": 50,
+    "jest_tests": 10,
+    "parity_fixtures": 8,
+    "mutation_codes": ["SP_V023_SOURCE_DESCRIPTION_UNSAFE", "SP_V024_ENUM_UNKNOWN", "SP_V025_FIELD_TYPE_INVALID", "SP_V034_VALUE_REASON_XOR"],
+    "typecheck_all": "PASS",
+    "svis_dataset_meta_gate": "PASS (4.6s)",
+    "adjacent_regressions": {
+      "svis_contract_svis_scenes_gates": "PASS",
+      "pytest_session_store_upload_derived": "134 PASS",
+      "pytest_pgv02_pgv03": "140 PASS",
+      "pytest_pgv04_12_13_doclog1_auth09": "183 PASS",
+      "pytest_progress_audit_restore": "75 + 6a/6b/6c PASS",
+      "pytest_pgv01_print_schema": "35 PASS",
+      "pgv16_coverage_gate": "PASS + unittest 14 OK",
+      "jest_print_schema_registry_backendPayload": "59 PASS",
+      "unittest_svis00_01_02_auth00": "146 OK",
+      "auth00_unittest": "63 PASS",
+      "env_note": "test_doclog_pdf_full_upload_e2e::test_health_ops_reports_render_environment падает идентично на чистой базе 996b9e8 (среда без render-runtime) — не дельта задачи"
+    },
+    "routes": {
+      "actual_asgi_check": "PASS (после установки apps/api/requirements.txt в среде)",
+      "actual_api": 288,
+      "inventory_api": 288,
+      "registry_bindings": 292,
+      "inventory_entries": 678,
+      "added": [],
+      "missing": []
+    },
+    "auth00_inventory": "inventory.py --write + --check PASS; reviewed_sources +5; новые discovery-surfaces отсутствуют",
+    "pgv1314cert_catalogs": "не затронуты: новый Jest вне явного списка print_jest (414), новый unittest вне pytest SELECTION"
+  },
+  "compatibility": {
+    "session_docs": "аддитивные поля DatasetInfo с дефолтами и backcompat column_metadata — старые Redis/JSON-документы читаются; rolling back-deploy — штатный механизм Task 143 (warning + честный сброс)",
+    "http_schemas": "не меняются: DatasetSummaryOut/SessionStateResponse сериализуют явный список полей; OpenAPI/TS/proxy не затронуты",
+    "wire_v1": "pgv.visual_result/1, pgv.visual_print_snapshot/1, pgv.render_payload/1 не расширяются; identity — только в refs durable-метаданных (JSONB)",
+    "legacy_frozen": "существующие артефакты не переписываются (§8); producer_key идемпотентность сохранена; legacy-записи кэша/реестра читаются с честными not_declared",
+    "migrations": "существующие immutable; DDL не требуется"
+  },
+  "boundaries": {
+    "ui_manual_workflow": "HTTP-поле и UI ручного описания — SVIS-05 (если понадобятся HTTP-поля/маршруты: OpenAPI/registry/proxy/AUTH-00 обновления обязательны)",
+    "producers_migration": "потребление блока dataset и слоя единиц producers — SVIS-04/05+",
+    "print_payloads": "явный блок dataset в печатных payload'ах — SVIS-09/10",
+    "full_restore_acceptance": "сквозной restore-сценарий — SVIS-13"
+  },
+  "vm_images": "пересборка не требуется: runtime-wire/маршруты/DDL не меняются; следующий coherent release подхватит файлы автоматически",
+  "commit_push": false,
+  "vm_secrets_accessed": false,
+  "zip": "download/CISStat-SVIS02-dataset-meta.zip (ровно по files.txt, побайтная сверка)"
+}
