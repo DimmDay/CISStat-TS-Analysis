@@ -1,6 +1,31 @@
 # Локальные гейты перед передачей в GitHub
 
+## SVIS-SCENES (01.12.2026)
+
+База1c09b5d, manifest `scripts/svis00/`. Новый default gate `svis-scenes`
+(зеркало `svis_scenes.yml`, Ubuntu/Windows): unittest
+`tests.unit.test_svis00_scenes` + Jest
+`packages/ui/lib/scientificScenes.test.ts`. Гейт держит инвентарь научных
+сцен `pgv.scientific_scene_inventory/1` (SVIS-00, upgrade_science_visual.md
+§6/§8): канон TS `packages/ui/lib/scientificScenes.ts` (самодостаточен,
+реестр передаётся параметром), JSON-twin `config/scientific_scenes.json`
+(генератор `scripts/svis00/export_inventory.ts`), Python-зеркало
+`apps/api/scientific_scenes.py`, общий корпус мутаций
+`tests/fixtures/scientific_scenes` (26 фикстур + `expected.json`, одинаковые
+точные коды SC_V001…SC_V026 в обоих рантаймах). Полный знаменатель: 92 сайта
+реестра 1:1 + подвид `upload.overview.preview#full`; 86 секций 16 mixed-сайтов;
+переключаемые состояния (ACF/PACF/table, decomposition, expanded ×30, панель);
+честные статусы SOURCE/FREEZE/PRINT (демо — not_applicable, паспорта — через
+P01/P02); каталог §8 sc01…sc23 с покрытием; корпус 14 именованных датасетов;
+паспортная матрица §5.5 (18 строк). Registry coverage (PGV-00/16) остаётся
+гейтом классификации маунтов, не научного качества. Runtime/wire/DDL/маршруты
+не меняются; AUTH-00 fingerprints обновлены
+(`python scripts/auth00/inventory.py --write`). После staging manifest:
+`python scripts/local_gates.py --only svis-scenes,auth00 --skip-install`.
+Пересборка образов на VM для этой задачи не требуется.
+
 ## SVIS-CONTRACT (30.11.2026)
+
 
 База7d027f3, manifest `scripts/svis01/`. Новый default gate `svis-contract`
 (зеркало `svis_contract.yml`, Ubuntu/Windows): unittest

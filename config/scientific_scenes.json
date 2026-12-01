@@ -1,0 +1,5912 @@
+{
+  "schema_version": "pgv.scientific_scene_inventory/1",
+  "inventory_version": "sv00-b10287ba49a6eb91",
+  "generated_from": "packages/ui/lib/scientificScenes.ts",
+  "pgv_task": "SVIS-00",
+  "acceptance_ladder": [
+    "SOURCE",
+    "FREEZE",
+    "PRINT"
+  ],
+  "status_values": [
+    "pending",
+    "accepted",
+    "not_applicable"
+  ],
+  "scene_kinds": [
+    "view",
+    "subview"
+  ],
+  "section_kinds": [
+    "recharts_svg",
+    "inline_svg",
+    "html_table",
+    "html_heatmap",
+    "html_cards"
+  ],
+  "future_task_ids": [
+    "SVIS-00",
+    "SVIS-01",
+    "SVIS-02",
+    "SVIS-03",
+    "SVIS-04",
+    "SVIS-05",
+    "SVIS-06",
+    "SVIS-07",
+    "SVIS-08",
+    "SVIS-09",
+    "SVIS-10",
+    "SVIS-11",
+    "SVIS-12",
+    "SVIS-13",
+    "SVIS-14",
+    "SVIS-15",
+    "SVIS-16",
+    "SVIS-CERT"
+  ],
+  "violation_codes": [
+    "SC_V001_SCHEMA_VERSION_UNKNOWN",
+    "SC_V002_SCENE_ID_DUPLICATE",
+    "SC_V003_SCENE_ID_MALFORMED",
+    "SC_V004_VIEW_REF_UNKNOWN",
+    "SC_V005_REGISTRY_VIEW_UNCOVERED",
+    "SC_V006_STATUS_UNKNOWN",
+    "SC_V007_STATUS_REASON_MISSING",
+    "SC_V008_CRITERIA_EMPTY",
+    "SC_V009_CRITERIA_REF_UNKNOWN",
+    "SC_V010_MIXED_SECTIONS_INVALID",
+    "SC_V011_SECTION_KIND_UNKNOWN",
+    "SC_V012_SECTION_ID_DUPLICATE",
+    "SC_V013_CORPUS_RECORD_INVALID",
+    "SC_V014_CORPUS_SOURCE_UNKNOWN",
+    "SC_V015_SCENARIO_COVERED_BY_UNKNOWN",
+    "SC_V016_SCENARIO_CATALOG_INVALID",
+    "SC_V017_PASSPORT_MATRIX_INCOMPLETE",
+    "SC_V018_PASSPORT_ROW_INVALID",
+    "SC_V019_COUNTERS_MISMATCH",
+    "SC_V020_FIELD_TYPE_INVALID",
+    "SC_V021_FIELD_UNKNOWN",
+    "SC_V022_ADAPTER_REF_UNKNOWN",
+    "SC_V023_COMPONENT_REF_INVALID",
+    "SC_V024_STATE_AXIS_INVALID",
+    "SC_V025_DEMO_EXPORT_FORBIDDEN",
+    "SC_V026_INVENTORY_VERSION_MISMATCH"
+  ],
+  "counters": {
+    "registry_sites": 92,
+    "view_scenes": 92,
+    "subview_scenes": 1,
+    "mixed_sites": 16,
+    "mixed_sections": 86,
+    "expandable_panel_views": 30,
+    "corpus_datasets": 14,
+    "passport_matrix_rows": 18,
+    "scenarios": 23,
+    "acceptance": {
+      "source": {
+        "pending": 111,
+        "accepted": 0,
+        "not_applicable": 0
+      },
+      "freeze": {
+        "pending": 87,
+        "accepted": 0,
+        "not_applicable": 24
+      },
+      "print": {
+        "pending": 95,
+        "accepted": 0,
+        "not_applicable": 16
+      }
+    }
+  },
+  "scenes": [
+    {
+      "scene_id": "navigator.upload.chart.series",
+      "scene_kind": "view",
+      "view_id": "navigator.upload.chart.series",
+      "module_id": "navigator",
+      "renderer_kind": "recharts_svg",
+      "applicability": "static_demo",
+      "component": "packages/ui/components/NavigatorChartPreview.tsx#series",
+      "response_source": "pgv-03/navigator_demo",
+      "semantic_owner": "packages/ui/lib/demoDatasets.ts::DEMO_DATASETS (static demo, не результат исследования)",
+      "view_params": [
+        "static_layout"
+      ],
+      "required_refs": [
+        "demo_dataset_id"
+      ],
+      "print_sections": [
+        "chart"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "not_applicable",
+        "print": "not_applicable",
+        "reasons": {
+          "freeze": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)",
+          "print": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)"
+        }
+      },
+      "criteria": [
+        "sc06"
+      ],
+      "tests": [
+        "packages/ui/components/NavigatorChartPreview.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "navigator.upload.distribution.scatter",
+      "scene_kind": "view",
+      "view_id": "navigator.upload.distribution.scatter",
+      "module_id": "navigator",
+      "renderer_kind": "recharts_svg",
+      "applicability": "static_demo",
+      "component": "packages/ui/components/NavigatorDistributionPreview.tsx#scatter",
+      "response_source": "pgv-03/navigator_demo",
+      "semantic_owner": "packages/ui/lib/demoDatasets.ts::DEMO_DATASETS (static demo, не результат исследования)",
+      "view_params": [
+        "static_layout"
+      ],
+      "required_refs": [
+        "demo_dataset_id"
+      ],
+      "print_sections": [
+        "chart"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "not_applicable",
+        "print": "not_applicable",
+        "reasons": {
+          "freeze": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)",
+          "print": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)"
+        }
+      },
+      "criteria": [
+        "sc06"
+      ],
+      "tests": [
+        "packages/ui/components/NavigatorDistributionPreview.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ],
+      "renderer_component": "packages/ui/components/DistributionCharts.tsx#ScatterDistributionChart"
+    },
+    {
+      "scene_id": "navigator.upload.distribution.histogram",
+      "scene_kind": "view",
+      "view_id": "navigator.upload.distribution.histogram",
+      "module_id": "navigator",
+      "renderer_kind": "recharts_svg",
+      "applicability": "static_demo",
+      "component": "packages/ui/components/NavigatorDistributionPreview.tsx#histogram",
+      "response_source": "pgv-03/navigator_demo",
+      "semantic_owner": "packages/ui/lib/demoDatasets.ts::DEMO_DATASETS (static demo, не результат исследования)",
+      "view_params": [
+        "static_layout"
+      ],
+      "required_refs": [
+        "demo_dataset_id"
+      ],
+      "print_sections": [
+        "chart"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "not_applicable",
+        "print": "not_applicable",
+        "reasons": {
+          "freeze": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)",
+          "print": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)"
+        }
+      },
+      "criteria": [
+        "sc06"
+      ],
+      "tests": [
+        "packages/ui/components/NavigatorDistributionPreview.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ],
+      "renderer_component": "packages/ui/components/DistributionCharts.tsx#HistogramDistributionChart"
+    },
+    {
+      "scene_id": "navigator.upload.distribution.kde",
+      "scene_kind": "view",
+      "view_id": "navigator.upload.distribution.kde",
+      "module_id": "navigator",
+      "renderer_kind": "recharts_svg",
+      "applicability": "static_demo",
+      "component": "packages/ui/components/NavigatorDistributionPreview.tsx#kde",
+      "response_source": "pgv-03/navigator_demo",
+      "semantic_owner": "packages/ui/lib/demoDatasets.ts::DEMO_DATASETS (static demo, не результат исследования)",
+      "view_params": [
+        "static_layout"
+      ],
+      "required_refs": [
+        "demo_dataset_id"
+      ],
+      "print_sections": [
+        "chart"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "not_applicable",
+        "print": "not_applicable",
+        "reasons": {
+          "freeze": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)",
+          "print": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)"
+        }
+      },
+      "criteria": [
+        "sc06"
+      ],
+      "tests": [
+        "packages/ui/components/NavigatorDistributionPreview.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ],
+      "renderer_component": "packages/ui/components/DistributionCharts.tsx#KdeDistributionChart"
+    },
+    {
+      "scene_id": "navigator.upload.passport.groups",
+      "scene_kind": "view",
+      "view_id": "navigator.upload.passport.groups",
+      "module_id": "navigator",
+      "renderer_kind": "mixed",
+      "applicability": "static_demo",
+      "component": "packages/ui/components/NavigatorPassportPreview.tsx#groups",
+      "response_source": "pgv-03/navigator_demo",
+      "semantic_owner": "packages/ui/lib/demoDatasets.ts::DEMO_DATASETS (static demo, не результат исследования)",
+      "view_params": [
+        "static_layout"
+      ],
+      "required_refs": [
+        "demo_dataset_id"
+      ],
+      "print_sections": [
+        "cards"
+      ],
+      "states": [],
+      "sections": [
+        {
+          "section_id": "header",
+          "kind": "html_cards",
+          "title": "Заголовок паспорта и код фиксации POST /dataset/passport/start"
+        },
+        {
+          "section_id": "readiness_grid",
+          "kind": "html_cards",
+          "title": "4 предусловия расчёта паспорта с честными отказами"
+        },
+        {
+          "section_id": "pipeline_steps",
+          "kind": "html_cards",
+          "title": "4 шага пайплайна фиксации (prepare → fingerprint → calculate → append)"
+        },
+        {
+          "section_id": "property_stats",
+          "kind": "html_cards",
+          "title": "Группа «Статистика ряда»: basic_stats, infer_freq"
+        },
+        {
+          "section_id": "property_structure_trend",
+          "kind": "html_cards",
+          "title": "Группа «Структура и тренд»: ADF, R², slope, корреляции"
+        },
+        {
+          "section_id": "property_autocorr_season",
+          "kind": "html_cards",
+          "title": "Группа «Автокорреляция и сезонность»: Ljung-Box, STL, ACF"
+        },
+        {
+          "section_id": "property_distribution_spectrum",
+          "kind": "html_cards",
+          "title": "Группа «Распределение и спектр»: Jarque-Bera, Хёрст, FFT"
+        },
+        {
+          "section_id": "snapshot_chain",
+          "kind": "html_cards",
+          "title": "Цепочка снимков v1.0 → история паспортов"
+        },
+        {
+          "section_id": "errors_block",
+          "kind": "html_cards",
+          "title": "Честные отказы расчёта (короткий ряд, без изменений)"
+        },
+        {
+          "section_id": "caption",
+          "kind": "html_cards",
+          "title": "Честный статус применимости свойств"
+        }
+      ],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "not_applicable",
+        "print": "not_applicable",
+        "reasons": {
+          "freeze": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)",
+          "print": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)"
+        }
+      },
+      "criteria": [
+        "sc06"
+      ],
+      "tests": [
+        "packages/ui/components/NavigatorPassportPreview.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ],
+      "notes": "Находка SVIS-00: registry renderer_kind=mixed, фактическая разметка — только html_cards (0 графиков/таблиц); реестр не менялся, печатные секции cards"
+    },
+    {
+      "scene_id": "navigator.upload.preview.schema",
+      "scene_kind": "view",
+      "view_id": "navigator.upload.preview.schema",
+      "module_id": "navigator",
+      "renderer_kind": "html_cards",
+      "applicability": "static_demo",
+      "component": "packages/ui/components/UploadAutoPreviewPipeline.tsx",
+      "response_source": "pgv-03/navigator_demo",
+      "semantic_owner": "packages/ui/lib/demoDatasets.ts::DEMO_DATASETS (static demo, не результат исследования)",
+      "view_params": [
+        "static_layout"
+      ],
+      "required_refs": [
+        "demo_dataset_id"
+      ],
+      "print_sections": [
+        "cards"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "not_applicable",
+        "print": "not_applicable",
+        "reasons": {
+          "freeze": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)",
+          "print": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)"
+        }
+      },
+      "criteria": [
+        "sc06"
+      ],
+      "tests": [
+        "packages/ui/components/UploadAutoPreviewPipeline.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "navigator.upload.preview_5_5.rows",
+      "scene_kind": "view",
+      "view_id": "navigator.upload.preview_5_5.rows",
+      "module_id": "navigator",
+      "renderer_kind": "html_table",
+      "applicability": "static_demo",
+      "component": "packages/ui/components/NavigatorPreview55Preview.tsx#rows",
+      "response_source": "pgv-03/navigator_demo",
+      "semantic_owner": "packages/ui/lib/demoDatasets.ts::DEMO_DATASETS (static demo, не результат исследования)",
+      "view_params": [
+        "static_layout"
+      ],
+      "required_refs": [
+        "demo_dataset_id"
+      ],
+      "print_sections": [
+        "table"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "not_applicable",
+        "print": "not_applicable",
+        "reasons": {
+          "freeze": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)",
+          "print": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)"
+        }
+      },
+      "criteria": [
+        "sc06"
+      ],
+      "tests": [
+        "packages/ui/components/NavigatorPreview55Preview.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "navigator.upload.tech_info.columns",
+      "scene_kind": "view",
+      "view_id": "navigator.upload.tech_info.columns",
+      "module_id": "navigator",
+      "renderer_kind": "html_cards",
+      "applicability": "static_demo",
+      "component": "packages/ui/components/NavigatorTechInfoPreview.tsx#columns",
+      "response_source": "pgv-03/navigator_demo",
+      "semantic_owner": "packages/ui/lib/demoDatasets.ts::DEMO_DATASETS (static demo, не результат исследования)",
+      "view_params": [
+        "static_layout"
+      ],
+      "required_refs": [
+        "demo_dataset_id"
+      ],
+      "print_sections": [
+        "cards"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "not_applicable",
+        "print": "not_applicable",
+        "reasons": {
+          "freeze": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)",
+          "print": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)"
+        }
+      },
+      "criteria": [
+        "sc06"
+      ],
+      "tests": [
+        "packages/ui/components/NavigatorTechInfoPreview.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "navigator.upload.structure_confirm.detection",
+      "scene_kind": "view",
+      "view_id": "navigator.upload.structure_confirm.detection",
+      "module_id": "navigator",
+      "renderer_kind": "html_cards",
+      "applicability": "static_demo",
+      "component": "packages/ui/components/NavigatorStructureConfirmPreview.tsx#detection",
+      "response_source": "pgv-03/navigator_demo",
+      "semantic_owner": "packages/ui/lib/demoDatasets.ts::DEMO_DATASETS (static demo, не результат исследования)",
+      "view_params": [
+        "static_layout"
+      ],
+      "required_refs": [
+        "demo_dataset_id"
+      ],
+      "print_sections": [
+        "cards"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "not_applicable",
+        "print": "not_applicable",
+        "reasons": {
+          "freeze": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)",
+          "print": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)"
+        }
+      },
+      "criteria": [
+        "sc06"
+      ],
+      "tests": [
+        "packages/ui/components/NavigatorStructureConfirmPreview.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "navigator.upload.quality_teaser.counters",
+      "scene_kind": "view",
+      "view_id": "navigator.upload.quality_teaser.counters",
+      "module_id": "navigator",
+      "renderer_kind": "html_cards",
+      "applicability": "static_demo",
+      "component": "packages/ui/components/NavigatorQualityTeaserPreview.tsx#counters",
+      "response_source": "pgv-03/navigator_demo",
+      "semantic_owner": "packages/ui/lib/demoDatasets.ts::DEMO_DATASETS (static demo, не результат исследования)",
+      "view_params": [
+        "static_layout"
+      ],
+      "required_refs": [
+        "demo_dataset_id"
+      ],
+      "print_sections": [
+        "cards"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "not_applicable",
+        "print": "not_applicable",
+        "reasons": {
+          "freeze": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)",
+          "print": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)"
+        }
+      },
+      "criteria": [
+        "sc06"
+      ],
+      "tests": [
+        "packages/ui/components/NavigatorQualityTeaserPreview.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "navigator.upload.source.card",
+      "scene_kind": "view",
+      "view_id": "navigator.upload.source.card",
+      "module_id": "navigator",
+      "renderer_kind": "html_cards",
+      "applicability": "static_demo",
+      "component": "packages/ui/components/NavigatorSourceFileDbPreview.tsx#card",
+      "response_source": "pgv-03/navigator_demo",
+      "semantic_owner": "packages/ui/lib/demoDatasets.ts::DEMO_DATASETS (static demo, не результат исследования)",
+      "view_params": [
+        "static_layout"
+      ],
+      "required_refs": [
+        "demo_dataset_id"
+      ],
+      "print_sections": [
+        "cards"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "not_applicable",
+        "print": "not_applicable",
+        "reasons": {
+          "freeze": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)",
+          "print": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)"
+        }
+      },
+      "criteria": [
+        "sc06"
+      ],
+      "tests": [
+        "packages/ui/components/NavigatorSourceFileDbPreview.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "navigator.upload.formats.volume",
+      "scene_kind": "view",
+      "view_id": "navigator.upload.formats.volume",
+      "module_id": "navigator",
+      "renderer_kind": "html_cards",
+      "applicability": "static_demo",
+      "component": "packages/ui/components/NavigatorFormatsVolumePreview.tsx#volume",
+      "response_source": "pgv-03/navigator_demo",
+      "semantic_owner": "packages/ui/lib/demoDatasets.ts::DEMO_DATASETS (static demo, не результат исследования)",
+      "view_params": [
+        "static_layout"
+      ],
+      "required_refs": [
+        "demo_dataset_id"
+      ],
+      "print_sections": [
+        "cards"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "not_applicable",
+        "print": "not_applicable",
+        "reasons": {
+          "freeze": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)",
+          "print": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)"
+        }
+      },
+      "criteria": [
+        "sc06"
+      ],
+      "tests": [
+        "packages/ui/components/NavigatorFormatsVolumePreview.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "navigator.validation.data_types.matrix",
+      "scene_kind": "view",
+      "view_id": "navigator.validation.data_types.matrix",
+      "module_id": "navigator",
+      "renderer_kind": "html_cards",
+      "applicability": "static_demo",
+      "component": "packages/ui/components/NavigatorValidationDataTypesPreview.tsx#matrix",
+      "response_source": "pgv-03/navigator_demo",
+      "semantic_owner": "packages/ui/lib/demoDatasets.ts::DEMO_DATASETS (static demo, не результат исследования)",
+      "view_params": [
+        "static_layout"
+      ],
+      "required_refs": [
+        "demo_dataset_id"
+      ],
+      "print_sections": [
+        "cards"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "not_applicable",
+        "print": "not_applicable",
+        "reasons": {
+          "freeze": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)",
+          "print": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)"
+        }
+      },
+      "criteria": [
+        "sc06"
+      ],
+      "tests": [
+        "packages/ui/components/NavigatorValidationDataTypesPreview.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "navigator.validation.formats.mask",
+      "scene_kind": "view",
+      "view_id": "navigator.validation.formats.mask",
+      "module_id": "navigator",
+      "renderer_kind": "html_cards",
+      "applicability": "static_demo",
+      "component": "packages/ui/components/NavigatorValidationFormatsPreview.tsx#mask",
+      "response_source": "pgv-03/navigator_demo",
+      "semantic_owner": "packages/ui/lib/demoDatasets.ts::DEMO_DATASETS (static demo, не результат исследования)",
+      "view_params": [
+        "static_layout"
+      ],
+      "required_refs": [
+        "demo_dataset_id"
+      ],
+      "print_sections": [
+        "cards"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "not_applicable",
+        "print": "not_applicable",
+        "reasons": {
+          "freeze": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)",
+          "print": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)"
+        }
+      },
+      "criteria": [
+        "sc06"
+      ],
+      "tests": [
+        "packages/ui/components/NavigatorValidationFormatsPreview.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "navigator.validation.ranges.bounds",
+      "scene_kind": "view",
+      "view_id": "navigator.validation.ranges.bounds",
+      "module_id": "navigator",
+      "renderer_kind": "html_cards",
+      "applicability": "static_demo",
+      "component": "packages/ui/components/NavigatorValidationRangesPreview.tsx#bounds",
+      "response_source": "pgv-03/navigator_demo",
+      "semantic_owner": "packages/ui/lib/demoDatasets.ts::DEMO_DATASETS (static demo, не результат исследования)",
+      "view_params": [
+        "static_layout"
+      ],
+      "required_refs": [
+        "demo_dataset_id"
+      ],
+      "print_sections": [
+        "cards"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "not_applicable",
+        "print": "not_applicable",
+        "reasons": {
+          "freeze": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)",
+          "print": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)"
+        }
+      },
+      "criteria": [
+        "sc06"
+      ],
+      "tests": [
+        "packages/ui/components/NavigatorValidationRangesPreview.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "navigator.validation.consistency.rules",
+      "scene_kind": "view",
+      "view_id": "navigator.validation.consistency.rules",
+      "module_id": "navigator",
+      "renderer_kind": "html_cards",
+      "applicability": "static_demo",
+      "component": "packages/ui/components/NavigatorValidationConsistencyPreview.tsx#rules",
+      "response_source": "pgv-03/navigator_demo",
+      "semantic_owner": "packages/ui/lib/demoDatasets.ts::DEMO_DATASETS (static demo, не результат исследования)",
+      "view_params": [
+        "static_layout"
+      ],
+      "required_refs": [
+        "demo_dataset_id"
+      ],
+      "print_sections": [
+        "cards"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "not_applicable",
+        "print": "not_applicable",
+        "reasons": {
+          "freeze": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)",
+          "print": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)"
+        }
+      },
+      "criteria": [
+        "sc06"
+      ],
+      "tests": [
+        "packages/ui/components/NavigatorValidationConsistencyPreview.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "upload.overview.preview",
+      "scene_kind": "view",
+      "view_id": "upload.overview.preview",
+      "module_id": "upload",
+      "renderer_kind": "html_table",
+      "applicability": "univariate",
+      "component": "packages/ui/components/TsAnalysisUpload.tsx#overview",
+      "response_source": "pgv-03/upload_preview",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[upload.overview.preview]",
+      "view_params": [
+        "preview_rows",
+        "selected_column"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "table"
+      ],
+      "states": [
+        {
+          "axis_id": "overview_tab",
+          "values": [
+            "preview",
+            "full"
+          ],
+          "default": [
+            "preview"
+          ],
+          "note": "вкладка «Типы колонок» — отдельная сцена upload.overview.tech_table"
+        }
+      ],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc07",
+        "sc10",
+        "sc13",
+        "sc17"
+      ],
+      "tests": [
+        "packages/ui/components/TsAnalysisUpload.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "upload.overview.tech_table",
+      "scene_kind": "view",
+      "view_id": "upload.overview.tech_table",
+      "module_id": "upload",
+      "renderer_kind": "html_table",
+      "applicability": "univariate",
+      "component": "packages/ui/components/TsAnalysisUpload.tsx#overview-tech",
+      "response_source": "pgv-03/upload_preview",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[upload.overview.tech_table]",
+      "view_params": [
+        "selected_column"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "table"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc05",
+        "sc10",
+        "sc13"
+      ],
+      "tests": [
+        "packages/ui/components/TsAnalysisUpload.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "upload.chart.series",
+      "scene_kind": "view",
+      "view_id": "upload.chart.series",
+      "module_id": "upload",
+      "renderer_kind": "recharts_svg",
+      "applicability": "univariate",
+      "component": "packages/ui/components/TsAnalysisUpload.tsx#chart",
+      "response_source": "pgv-03/upload_timeseries",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[upload.chart.series]",
+      "view_params": [
+        "selected_column",
+        "window",
+        "zoom"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "chart"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc01",
+        "sc02",
+        "sc03",
+        "sc04",
+        "sc05",
+        "sc07",
+        "sc13",
+        "sc15",
+        "sc17"
+      ],
+      "tests": [
+        "packages/ui/components/TsAnalysisUpload.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ],
+      "renderer_component": "packages/ui/components/TimeSeriesLineChart.tsx"
+    },
+    {
+      "scene_id": "upload.chart.decomposition_shares",
+      "scene_kind": "view",
+      "view_id": "upload.chart.decomposition_shares",
+      "module_id": "upload",
+      "renderer_kind": "html_cards",
+      "applicability": "univariate",
+      "component": "packages/ui/components/TsAnalysisUpload.tsx#chart",
+      "response_source": "pgv-03/upload_decomposition",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[upload.chart.decomposition_shares]",
+      "view_params": [
+        "selected_column"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "cards"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc08",
+        "sc13"
+      ],
+      "tests": [
+        "packages/ui/components/TsAnalysisUpload.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ],
+      "renderer_component": "packages/ui/components/DecompositionBadges.tsx"
+    },
+    {
+      "scene_id": "upload.chart.decomposition_series",
+      "scene_kind": "view",
+      "view_id": "upload.chart.decomposition_series",
+      "module_id": "upload",
+      "renderer_kind": "recharts_svg",
+      "applicability": "univariate",
+      "component": "packages/ui/components/TsAnalysisUpload.tsx#chart",
+      "response_source": "pgv-03/upload_decomposition",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[upload.chart.decomposition_series]",
+      "view_params": [
+        "selected_column"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "chart"
+      ],
+      "states": [
+        {
+          "axis_id": "components",
+          "values": [
+            "trend",
+            "seasonal",
+            "cyclical",
+            "resid"
+          ],
+          "default": [
+            "trend",
+            "seasonal"
+          ],
+          "note": "decomposition-toggle-*: видимые компоненты; скрытые не попадают в SVG/легенду"
+        }
+      ],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc08",
+        "sc13",
+        "sc15"
+      ],
+      "tests": [
+        "packages/ui/components/TsAnalysisUpload.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ],
+      "renderer_component": "packages/ui/components/DecompositionSeriesChart.tsx"
+    },
+    {
+      "scene_id": "upload.distribution.scatter",
+      "scene_kind": "view",
+      "view_id": "upload.distribution.scatter",
+      "module_id": "upload",
+      "renderer_kind": "recharts_svg",
+      "applicability": "univariate",
+      "component": "packages/ui/components/TsAnalysisUpload.tsx#distribution",
+      "response_source": "pgv-03/upload_distribution",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[upload.distribution.scatter]",
+      "view_params": [
+        "selected_column",
+        "sampling"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "chart"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc07",
+        "sc13",
+        "sc15"
+      ],
+      "tests": [
+        "packages/ui/components/TsAnalysisUpload.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ],
+      "renderer_component": "packages/ui/components/DistributionCharts.tsx#ScatterDistributionChart"
+    },
+    {
+      "scene_id": "upload.distribution.histogram",
+      "scene_kind": "view",
+      "view_id": "upload.distribution.histogram",
+      "module_id": "upload",
+      "renderer_kind": "recharts_svg",
+      "applicability": "univariate",
+      "component": "packages/ui/components/TsAnalysisUpload.tsx#distribution",
+      "response_source": "pgv-03/upload_distribution",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[upload.distribution.histogram]",
+      "view_params": [
+        "selected_column",
+        "sampling",
+        "bins"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "chart"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc07",
+        "sc10",
+        "sc13",
+        "sc15"
+      ],
+      "tests": [
+        "packages/ui/components/TsAnalysisUpload.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ],
+      "renderer_component": "packages/ui/components/DistributionCharts.tsx#HistogramDistributionChart"
+    },
+    {
+      "scene_id": "upload.distribution.kde",
+      "scene_kind": "view",
+      "view_id": "upload.distribution.kde",
+      "module_id": "upload",
+      "renderer_kind": "recharts_svg",
+      "applicability": "univariate",
+      "component": "packages/ui/components/TsAnalysisUpload.tsx#distribution",
+      "response_source": "pgv-03/upload_distribution",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[upload.distribution.kde]",
+      "view_params": [
+        "selected_column",
+        "sampling"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "chart"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc07",
+        "sc11",
+        "sc13",
+        "sc15"
+      ],
+      "tests": [
+        "packages/ui/components/TsAnalysisUpload.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ],
+      "renderer_component": "packages/ui/components/DistributionCharts.tsx#KdeDistributionChart"
+    },
+    {
+      "scene_id": "upload.structure.schema",
+      "scene_kind": "view",
+      "view_id": "upload.structure.schema",
+      "module_id": "upload",
+      "renderer_kind": "html_table",
+      "applicability": "univariate+panel",
+      "component": "packages/ui/components/StructuralClassSchema.tsx",
+      "response_source": "pgv-03/upload_structure",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[upload.structure.schema]",
+      "view_params": [
+        "detection_confidence"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "date_column",
+        "grouping_column",
+        "frequency_hint"
+      ],
+      "print_sections": [
+        "table"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc03",
+        "sc13"
+      ],
+      "tests": [
+        "packages/ui/components/TsAnalysisUpload.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "upload.quality.teaser",
+      "scene_kind": "view",
+      "view_id": "upload.quality.teaser",
+      "module_id": "upload",
+      "renderer_kind": "html_cards",
+      "applicability": "univariate+panel",
+      "component": "packages/ui/components/TsAnalysisUpload.tsx#quality",
+      "response_source": "pgv-03/upload_quality",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[upload.quality.teaser]",
+      "view_params": [
+        "selected_column"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "cards"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc02",
+        "sc13"
+      ],
+      "tests": [
+        "packages/ui/components/TsAnalysisUpload.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "upload.passport.panel",
+      "scene_kind": "view",
+      "view_id": "upload.passport.panel",
+      "module_id": "upload",
+      "renderer_kind": "html_table",
+      "applicability": "univariate",
+      "component": "packages/ui/components/DatasetPassportPanel.tsx#panel",
+      "response_source": "pgv-04/passport_checkpoint",
+      "semantic_owner": "apps/api/passport_checkpoints.py::build_passport_checkpoint_payload",
+      "view_params": [
+        "passport_stage"
+      ],
+      "required_refs": [
+        "context_id",
+        "snapshot_id",
+        "data_revision",
+        "schema_version"
+      ],
+      "print_sections": [
+        "passport_record"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "not_applicable",
+        "print": "pending",
+        "reasons": {
+          "freeze": "паспорта фиксируются durable-слоем снимков/checkpoints (PGV-04/13); V01-freeze не применяется; приёмка SOURCE/FREEZE/PRINT — паспортная вертикаль SVIS-16 (passport_matrix)"
+        }
+      },
+      "criteria": [
+        "sc18",
+        "sc21"
+      ],
+      "tests": [
+        "packages/ui/components/DatasetPassportPanel.test.tsx",
+        "packages/ui/components/TsAnalysisUpload.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "upload.passport.comparison",
+      "scene_kind": "view",
+      "view_id": "upload.passport.comparison",
+      "module_id": "upload",
+      "renderer_kind": "html_table",
+      "applicability": "univariate",
+      "component": "packages/ui/components/DatasetPassportPanel.tsx#compare",
+      "response_source": "pgv-13/p02_comparison",
+      "semantic_owner": "apps/api/passport_comparison.py::compare_passports_via_engine",
+      "view_params": [
+        "from_stage",
+        "to_stage"
+      ],
+      "required_refs": [
+        "context_id",
+        "snapshot_id",
+        "data_revision",
+        "schema_version"
+      ],
+      "print_sections": [
+        "passport_comparison"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "not_applicable",
+        "print": "pending",
+        "reasons": {
+          "freeze": "паспорта фиксируются durable-слоем снимков/checkpoints (PGV-04/13); V01-freeze не применяется; приёмка SOURCE/FREEZE/PRINT — паспортная вертикаль SVIS-16 (passport_matrix)"
+        }
+      },
+      "criteria": [
+        "sc19",
+        "sc20"
+      ],
+      "tests": [
+        "packages/ui/components/DatasetPassportPanel.test.tsx",
+        "packages/ui/components/TsAnalysisUpload.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "validation.data_types.matrix",
+      "scene_kind": "view",
+      "view_id": "validation.data_types.matrix",
+      "module_id": "validation",
+      "renderer_kind": "html_table",
+      "applicability": "univariate+panel",
+      "component": "packages/ui/components/ValidationTypeMatrix.tsx",
+      "response_source": "pgv-03/validation_profile",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[validation.data_types.matrix]",
+      "view_params": [
+        "selected_column"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "table"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc10",
+        "sc13"
+      ],
+      "tests": [
+        "packages/ui/components/ValidationTypeMatrix.test.tsx",
+        "packages/ui/components/TsAnalysisValidation.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "validation.formats.chart",
+      "scene_kind": "view",
+      "view_id": "validation.formats.chart",
+      "module_id": "validation",
+      "renderer_kind": "recharts_svg",
+      "applicability": "univariate+panel",
+      "component": "packages/ui/components/TsAnalysisValidation.tsx#fallback-chart",
+      "response_source": "pgv-03/validation_profile",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[validation.formats.chart]",
+      "view_params": [
+        "selected_column"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "chart"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc01",
+        "sc04",
+        "sc13",
+        "sc15"
+      ],
+      "tests": [
+        "packages/ui/components/ValidationCheckChart.test.tsx",
+        "packages/ui/components/TsAnalysisValidation.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ],
+      "renderer_component": "packages/ui/components/ValidationCheckChart.tsx"
+    },
+    {
+      "scene_id": "validation.ranges.overview",
+      "scene_kind": "view",
+      "view_id": "validation.ranges.overview",
+      "module_id": "validation",
+      "renderer_kind": "html_table",
+      "applicability": "univariate+panel",
+      "component": "packages/ui/components/ValidationRangeOverview.tsx",
+      "response_source": "pgv-03/validation_profile",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[validation.ranges.overview]",
+      "view_params": [
+        "selected_column",
+        "denominators"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "table"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc10",
+        "sc13"
+      ],
+      "tests": [
+        "packages/ui/components/ValidationRangeOverview.test.tsx",
+        "packages/ui/components/TsAnalysisValidation.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "validation.consistency.overview",
+      "scene_kind": "view",
+      "view_id": "validation.consistency.overview",
+      "module_id": "validation",
+      "renderer_kind": "html_table",
+      "applicability": "univariate+panel",
+      "component": "packages/ui/components/ValidationConsistencyOverview.tsx",
+      "response_source": "pgv-03/validation_profile",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[validation.consistency.overview]",
+      "view_params": [
+        "denominators"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "table"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc10",
+        "sc13"
+      ],
+      "tests": [
+        "packages/ui/components/ValidationConsistencyOverview.test.tsx",
+        "packages/ui/components/TsAnalysisValidation.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "validation.uniqueness.overview",
+      "scene_kind": "view",
+      "view_id": "validation.uniqueness.overview",
+      "module_id": "validation",
+      "renderer_kind": "html_table",
+      "applicability": "univariate+panel",
+      "component": "packages/ui/components/ValidationUniquenessOverview.tsx",
+      "response_source": "pgv-03/validation_profile",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[validation.uniqueness.overview]",
+      "view_params": [
+        "denominators"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "table"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc10",
+        "sc13"
+      ],
+      "tests": [
+        "packages/ui/components/ValidationUniquenessOverview.test.tsx",
+        "packages/ui/components/TsAnalysisValidation.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "validation.inclusion.overview",
+      "scene_kind": "view",
+      "view_id": "validation.inclusion.overview",
+      "module_id": "validation",
+      "renderer_kind": "html_table",
+      "applicability": "univariate+panel",
+      "component": "packages/ui/components/ValidationInclusionOverview.tsx",
+      "response_source": "pgv-03/validation_profile",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[validation.inclusion.overview]",
+      "view_params": [
+        "denominators"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "table"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc10",
+        "sc13"
+      ],
+      "tests": [
+        "packages/ui/components/ValidationInclusionOverview.test.tsx",
+        "packages/ui/components/TsAnalysisValidation.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "validation.referential.overview",
+      "scene_kind": "view",
+      "view_id": "validation.referential.overview",
+      "module_id": "validation",
+      "renderer_kind": "html_table",
+      "applicability": "univariate+panel",
+      "component": "packages/ui/components/ValidationReferentialOverview.tsx",
+      "response_source": "pgv-03/validation_profile",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[validation.referential.overview]",
+      "view_params": [
+        "denominators"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "table"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc10",
+        "sc13"
+      ],
+      "tests": [
+        "packages/ui/components/ValidationReferentialOverview.test.tsx",
+        "packages/ui/components/TsAnalysisValidation.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "validation.text_quality.overview",
+      "scene_kind": "view",
+      "view_id": "validation.text_quality.overview",
+      "module_id": "validation",
+      "renderer_kind": "html_table",
+      "applicability": "univariate+panel",
+      "component": "packages/ui/components/ValidationTextQualityOverview.tsx",
+      "response_source": "pgv-03/validation_profile",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[validation.text_quality.overview]",
+      "view_params": [
+        "denominators"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "table"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc10",
+        "sc13"
+      ],
+      "tests": [
+        "packages/ui/components/ValidationTextQualityOverview.test.tsx",
+        "packages/ui/components/TsAnalysisValidation.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "validation.regularity.overview",
+      "scene_kind": "view",
+      "view_id": "validation.regularity.overview",
+      "module_id": "validation",
+      "renderer_kind": "html_table",
+      "applicability": "univariate+panel",
+      "component": "packages/ui/components/ValidationRegularityOverview.tsx",
+      "response_source": "pgv-03/validation_profile",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[validation.regularity.overview]",
+      "view_params": [
+        "denominators",
+        "per_entity"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "table"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc01",
+        "sc02",
+        "sc10",
+        "sc13"
+      ],
+      "tests": [
+        "packages/ui/components/ValidationRegularityOverview.test.tsx",
+        "packages/ui/components/TsAnalysisValidation.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "validation.sufficiency.overview",
+      "scene_kind": "view",
+      "view_id": "validation.sufficiency.overview",
+      "module_id": "validation",
+      "renderer_kind": "html_table",
+      "applicability": "univariate+panel",
+      "component": "packages/ui/components/ValidationSufficiencyOverview.tsx",
+      "response_source": "pgv-03/validation_profile",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[validation.sufficiency.overview]",
+      "view_params": [
+        "denominators",
+        "per_entity"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "table"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc10",
+        "sc13"
+      ],
+      "tests": [
+        "packages/ui/components/ValidationSufficiencyOverview.test.tsx",
+        "packages/ui/components/TsAnalysisValidation.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "validation.passport.panel",
+      "scene_kind": "view",
+      "view_id": "validation.passport.panel",
+      "module_id": "validation",
+      "renderer_kind": "html_table",
+      "applicability": "univariate",
+      "component": "packages/ui/components/DatasetPassportPanel.tsx#panel",
+      "response_source": "pgv-04/passport_checkpoint",
+      "semantic_owner": "apps/api/passport_checkpoints.py::build_passport_checkpoint_payload",
+      "view_params": [
+        "passport_stage"
+      ],
+      "required_refs": [
+        "context_id",
+        "snapshot_id",
+        "data_revision",
+        "schema_version"
+      ],
+      "print_sections": [
+        "passport_record"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "not_applicable",
+        "print": "pending",
+        "reasons": {
+          "freeze": "паспорта фиксируются durable-слоем снимков/checkpoints (PGV-04/13); V01-freeze не применяется; приёмка SOURCE/FREEZE/PRINT — паспортная вертикаль SVIS-16 (passport_matrix)"
+        }
+      },
+      "criteria": [
+        "sc18",
+        "sc21"
+      ],
+      "tests": [
+        "packages/ui/components/DatasetPassportPanel.test.tsx",
+        "packages/ui/components/TsAnalysisValidation.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "validation.passport.comparison",
+      "scene_kind": "view",
+      "view_id": "validation.passport.comparison",
+      "module_id": "validation",
+      "renderer_kind": "html_table",
+      "applicability": "univariate",
+      "component": "packages/ui/components/DatasetPassportPanel.tsx#compare",
+      "response_source": "pgv-13/p02_comparison",
+      "semantic_owner": "apps/api/passport_comparison.py::compare_passports_via_engine",
+      "view_params": [
+        "from_stage",
+        "to_stage"
+      ],
+      "required_refs": [
+        "context_id",
+        "snapshot_id",
+        "data_revision",
+        "schema_version"
+      ],
+      "print_sections": [
+        "passport_comparison"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "not_applicable",
+        "print": "pending",
+        "reasons": {
+          "freeze": "паспорта фиксируются durable-слоем снимков/checkpoints (PGV-04/13); V01-freeze не применяется; приёмка SOURCE/FREEZE/PRINT — паспортная вертикаль SVIS-16 (passport_matrix)"
+        }
+      },
+      "criteria": [
+        "sc19",
+        "sc20"
+      ],
+      "tests": [
+        "packages/ui/components/DatasetPassportPanel.test.tsx",
+        "packages/ui/components/TsAnalysisValidation.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "preprocessing.missing.overview",
+      "scene_kind": "view",
+      "view_id": "preprocessing.missing.overview",
+      "module_id": "preprocessing",
+      "renderer_kind": "html_table",
+      "applicability": "univariate+panel",
+      "component": "packages/ui/components/PreprocessingMissingOverview.tsx",
+      "response_source": "pgv-03/preprocessing_profile",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.missing.overview]",
+      "view_params": [
+        "selected_column",
+        "denominators"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "table"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc02",
+        "sc10",
+        "sc15"
+      ],
+      "tests": [
+        "packages/ui/components/PreprocessingMissingOverview.test.tsx",
+        "packages/ui/components/TsAnalysisPreprocessing.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "preprocessing.missing.coverage_matrix",
+      "scene_kind": "view",
+      "view_id": "preprocessing.missing.coverage_matrix",
+      "module_id": "preprocessing",
+      "renderer_kind": "html_heatmap",
+      "applicability": "univariate+panel",
+      "component": "packages/ui/components/PreprocessingMissingVisualizations.tsx#matrix",
+      "response_source": "pgv-03/preprocessing_profile",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.missing.coverage_matrix]",
+      "view_params": [
+        "bins",
+        "row_window"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "heatmap"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc10",
+        "sc11",
+        "sc12"
+      ],
+      "tests": [
+        "packages/ui/components/PreprocessingMissingVisualizations.test.tsx",
+        "packages/ui/components/TsAnalysisPreprocessing.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "preprocessing.missing.correlation",
+      "scene_kind": "view",
+      "view_id": "preprocessing.missing.correlation",
+      "module_id": "preprocessing",
+      "renderer_kind": "html_table",
+      "applicability": "univariate+panel",
+      "component": "packages/ui/components/PreprocessingMissingVisualizations.tsx#correlation-table",
+      "response_source": "pgv-03/preprocessing_profile",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.missing.correlation]",
+      "view_params": [
+        "selected_column",
+        "indicator_column"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "table"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc10",
+        "sc11"
+      ],
+      "tests": [
+        "packages/ui/components/PreprocessingMissingVisualizations.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "preprocessing.outliers.overview",
+      "scene_kind": "view",
+      "view_id": "preprocessing.outliers.overview",
+      "module_id": "preprocessing",
+      "renderer_kind": "html_table",
+      "applicability": "univariate+panel",
+      "component": "packages/ui/components/PreprocessingOutliersOverview.tsx",
+      "response_source": "pgv-03/preprocessing_profile",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.outliers.overview]",
+      "view_params": [
+        "method",
+        "strategy",
+        "denominators"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "table"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc10",
+        "sc13"
+      ],
+      "tests": [
+        "packages/ui/components/PreprocessingOutliersOverview.test.tsx",
+        "packages/ui/components/TsAnalysisPreprocessing.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "preprocessing.outliers.series_profile",
+      "scene_kind": "view",
+      "view_id": "preprocessing.outliers.series_profile",
+      "module_id": "preprocessing",
+      "renderer_kind": "mixed",
+      "applicability": "univariate",
+      "component": "packages/ui/components/PreprocessingOutliersVisualizations.tsx",
+      "response_source": "pgv-03/preprocessing_profile",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.outliers.series_profile]",
+      "view_params": [
+        "method",
+        "strategy",
+        "selected_column"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "chart"
+      ],
+      "states": [],
+      "sections": [
+        {
+          "section_id": "outlier_line",
+          "kind": "recharts_svg",
+          "title": "Ряд с пунктирными границами метода (Line + ReferenceLine ×2)"
+        },
+        {
+          "section_id": "outlier_histogram",
+          "kind": "recharts_svg",
+          "title": "Гистограмма с границами метода (Bar + ReferenceLine ×2)"
+        },
+        {
+          "section_id": "outlier_density",
+          "kind": "recharts_svg",
+          "title": "Плотность KDE (Area, gradient)"
+        },
+        {
+          "section_id": "outlier_boxplot",
+          "kind": "inline_svg",
+          "title": "BoxAndWhiskers ×2 («Выброс»/«Норма»), общий домен"
+        }
+      ],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc10",
+        "sc12",
+        "sc13"
+      ],
+      "tests": [
+        "packages/ui/components/PreprocessingOutliersVisualizations.test.tsx",
+        "packages/ui/components/TsAnalysisPreprocessing.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "preprocessing.regularity.overview",
+      "scene_kind": "view",
+      "view_id": "preprocessing.regularity.overview",
+      "module_id": "preprocessing",
+      "renderer_kind": "html_table",
+      "applicability": "univariate+panel",
+      "component": "packages/ui/components/PreprocessingRegularityOverview.tsx",
+      "response_source": "pgv-03/preprocessing_profile",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.regularity.overview]",
+      "view_params": [
+        "per_entity"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "table"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc01",
+        "sc02",
+        "sc10"
+      ],
+      "tests": [
+        "packages/ui/components/PreprocessingRegularityOverview.test.tsx",
+        "packages/ui/components/TsAnalysisPreprocessing.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "preprocessing.regularity.gap_map",
+      "scene_kind": "view",
+      "view_id": "preprocessing.regularity.gap_map",
+      "module_id": "preprocessing",
+      "renderer_kind": "mixed",
+      "applicability": "univariate+panel",
+      "component": "packages/ui/components/PreprocessingRegularityVisualizations.tsx",
+      "response_source": "pgv-03/preprocessing_profile",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.regularity.gap_map]",
+      "view_params": [
+        "per_entity"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "chart"
+      ],
+      "states": [],
+      "sections": [
+        {
+          "section_id": "regularity_intervals",
+          "kind": "recharts_svg",
+          "title": "Распределение интервалов + порог разрыва (модальный ×1.5)"
+        },
+        {
+          "section_id": "regularity_timeline",
+          "kind": "recharts_svg",
+          "title": "Таймлайн нарушений gap/duplicate/sort_violation (Scatter)"
+        }
+      ],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc01",
+        "sc02",
+        "sc12"
+      ],
+      "tests": [
+        "packages/ui/components/PreprocessingRegularityVisualizations.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ],
+      "notes": "Находка SVIS-00: обе секции recharts_svg; registry renderer_kind=mixed оставлен без изменений"
+    },
+    {
+      "scene_id": "preprocessing.decomposition.overview",
+      "scene_kind": "view",
+      "view_id": "preprocessing.decomposition.overview",
+      "module_id": "preprocessing",
+      "renderer_kind": "recharts_svg",
+      "applicability": "univariate",
+      "component": "packages/ui/components/PreprocessingDecompositionOverview.tsx",
+      "response_source": "pgv-03/preprocessing_decomposition",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.decomposition.overview]",
+      "view_params": [
+        "model",
+        "period",
+        "selected_column"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "chart"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc08",
+        "sc13",
+        "sc15"
+      ],
+      "tests": [
+        "packages/ui/components/PreprocessingDecompositionOverview.test.tsx",
+        "packages/ui/components/TsAnalysisPreprocessing.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "preprocessing.variance_stab.series",
+      "scene_kind": "view",
+      "view_id": "preprocessing.variance_stab.series",
+      "module_id": "preprocessing",
+      "renderer_kind": "recharts_svg",
+      "applicability": "univariate",
+      "component": "packages/ui/components/PreprocessingVarianceOverview.tsx#view=series",
+      "response_source": "pgv-03/preprocessing_variance",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.variance_stab.series]",
+      "view_params": [
+        "selected_method",
+        "lambda_value"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "chart"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc08",
+        "sc11",
+        "sc15"
+      ],
+      "tests": [
+        "packages/ui/components/PreprocessingVarianceOverview.test.tsx",
+        "packages/ui/components/TsAnalysisPreprocessing.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "preprocessing.variance_stab.rolling",
+      "scene_kind": "view",
+      "view_id": "preprocessing.variance_stab.rolling",
+      "module_id": "preprocessing",
+      "renderer_kind": "recharts_svg",
+      "applicability": "univariate",
+      "component": "packages/ui/components/PreprocessingVarianceOverview.tsx#view=rolling",
+      "response_source": "pgv-03/preprocessing_variance",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.variance_stab.rolling]",
+      "view_params": [
+        "selected_method",
+        "window"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "chart"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc08",
+        "sc11",
+        "sc15"
+      ],
+      "tests": [
+        "packages/ui/components/PreprocessingVarianceOverview.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "preprocessing.variance_stab.methods",
+      "scene_kind": "view",
+      "view_id": "preprocessing.variance_stab.methods",
+      "module_id": "preprocessing",
+      "renderer_kind": "recharts_svg",
+      "applicability": "univariate",
+      "component": "packages/ui/components/PreprocessingVarianceOverview.tsx#view=methods",
+      "response_source": "pgv-03/preprocessing_variance",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.variance_stab.methods]",
+      "view_params": [
+        "selected_method"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "chart"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc08",
+        "sc15"
+      ],
+      "tests": [
+        "packages/ui/components/PreprocessingVarianceOverview.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "preprocessing.variance_stab.distribution",
+      "scene_kind": "view",
+      "view_id": "preprocessing.variance_stab.distribution",
+      "module_id": "preprocessing",
+      "renderer_kind": "recharts_svg",
+      "applicability": "univariate",
+      "component": "packages/ui/components/PreprocessingVarianceOverview.tsx#view=distribution",
+      "response_source": "pgv-03/preprocessing_variance",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.variance_stab.distribution]",
+      "view_params": [
+        "selected_method",
+        "bins"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "chart"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc08",
+        "sc11",
+        "sc15"
+      ],
+      "tests": [
+        "packages/ui/components/PreprocessingVarianceOverview.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "preprocessing.variance_stab.diagnostics",
+      "scene_kind": "view",
+      "view_id": "preprocessing.variance_stab.diagnostics",
+      "module_id": "preprocessing",
+      "renderer_kind": "html_cards",
+      "applicability": "univariate",
+      "component": "packages/ui/components/PreprocessingVarianceOverview.tsx#view=diagnostics",
+      "response_source": "pgv-03/preprocessing_variance",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.variance_stab.diagnostics]",
+      "view_params": [
+        "selected_method"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "cards"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc10",
+        "sc11"
+      ],
+      "tests": [
+        "packages/ui/components/PreprocessingVarianceOverview.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "preprocessing.smoothing.overview",
+      "scene_kind": "view",
+      "view_id": "preprocessing.smoothing.overview",
+      "module_id": "preprocessing",
+      "renderer_kind": "recharts_svg",
+      "applicability": "univariate",
+      "component": "packages/ui/components/PreprocessingSmoothingOverview.tsx",
+      "response_source": "pgv-03/preprocessing_smoothing",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.smoothing.overview]",
+      "view_params": [
+        "method",
+        "window",
+        "selected_column"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "chart"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc08",
+        "sc12",
+        "sc15"
+      ],
+      "tests": [
+        "packages/ui/components/PreprocessingSmoothingOverview.test.tsx",
+        "packages/ui/components/TsAnalysisPreprocessing.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "preprocessing.stationarity.overview",
+      "scene_kind": "view",
+      "view_id": "preprocessing.stationarity.overview",
+      "module_id": "preprocessing",
+      "renderer_kind": "mixed",
+      "applicability": "univariate",
+      "component": "packages/ui/components/PreprocessingStationarityOverview.tsx",
+      "response_source": "pgv-03/preprocessing_stationarity",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.stationarity.overview]",
+      "view_params": [
+        "test",
+        "selected_column"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "cards",
+        "chart",
+        "table"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [
+        {
+          "section_id": "header_summary",
+          "kind": "html_cards",
+          "title": "Консенсус до/после, ось/частота/метод, рекомендации"
+        },
+        {
+          "section_id": "series",
+          "kind": "recharts_svg",
+          "title": "Исходный уровень и ряд после преобразования (Line ×2)"
+        },
+        {
+          "section_id": "rolling",
+          "kind": "recharts_svg",
+          "title": "Rolling mean/σ до-после (Line ×4)"
+        },
+        {
+          "section_id": "tests",
+          "kind": "recharts_svg",
+          "title": "p-значения ADF/PP/ZA/KPSS до/после (Bar ×2) + α"
+        },
+        {
+          "section_id": "acf",
+          "kind": "recharts_svg",
+          "title": "ACF(1) до/после (Bar ×2) + доверительная граница"
+        },
+        {
+          "section_id": "candidates",
+          "kind": "html_table",
+          "title": "Таблица сравнения преобразований (метод/консенсус/потери/p)"
+        }
+      ],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc02",
+        "sc10",
+        "sc12",
+        "sc15"
+      ],
+      "tests": [
+        "packages/ui/components/PreprocessingStationarityOverview.test.tsx",
+        "packages/ui/components/TsAnalysisPreprocessing.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "preprocessing.spectral.periodogram",
+      "scene_kind": "view",
+      "view_id": "preprocessing.spectral.periodogram",
+      "module_id": "preprocessing",
+      "renderer_kind": "mixed",
+      "applicability": "univariate",
+      "component": "packages/ui/components/PreprocessingSpectralOverview.tsx",
+      "response_source": "pgv-03/preprocessing_spectral",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.spectral.periodogram]",
+      "view_params": [
+        "window",
+        "selected_column"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "cards",
+        "chart",
+        "heatmap",
+        "table"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [
+        {
+          "section_id": "header_summary",
+          "kind": "html_cards",
+          "title": "Чипы P*/подтверждение/энтропия + методология"
+        },
+        {
+          "section_id": "global",
+          "kind": "recharts_svg",
+          "title": "FFT-амплитуды и Hann-периодограмма (Line + Scatter пиков)"
+        },
+        {
+          "section_id": "welch",
+          "kind": "recharts_svg",
+          "title": "Welch PSD + доли мощности по диапазонам (Bar)"
+        },
+        {
+          "section_id": "wavelet",
+          "kind": "html_heatmap",
+          "title": "Скалограмма CWT (CSS-grid) + 3-ступенчатая легенда"
+        },
+        {
+          "section_id": "phase",
+          "kind": "recharts_svg",
+          "title": "Средняя фаза + 95% границы (Composed)"
+        },
+        {
+          "section_id": "candidates",
+          "kind": "html_table",
+          "title": "Таблица периодов-кандидатов (Power/SNR/ACF/сила/решение)"
+        }
+      ],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc08",
+        "sc11",
+        "sc12"
+      ],
+      "tests": [
+        "packages/ui/components/PreprocessingSpectralOverview.test.tsx",
+        "packages/ui/components/TsAnalysisPreprocessing.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ],
+      "notes": "Находка SVIS-00: глобальный спектр Line+Scatter (Composed); Bar — только Welch-диапазоны"
+    },
+    {
+      "scene_id": "preprocessing.feature_eng.overview",
+      "scene_kind": "view",
+      "view_id": "preprocessing.feature_eng.overview",
+      "module_id": "preprocessing",
+      "renderer_kind": "mixed",
+      "applicability": "univariate",
+      "component": "packages/ui/components/PreprocessingFeatureEngineeringOverview.tsx",
+      "response_source": "pgv-03/preprocessing_feature_eng",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.feature_eng.overview]",
+      "view_params": [
+        "feature_family",
+        "selected_column"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "cards",
+        "chart",
+        "table"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [
+        {
+          "section_id": "header_summary",
+          "kind": "html_cards",
+          "title": "Чипы признаков/lookback/спектр + рекомендация"
+        },
+        {
+          "section_id": "preview",
+          "kind": "recharts_svg",
+          "title": "Target + лаг/rolling/Fourier на правой оси (Line ×4)"
+        },
+        {
+          "section_id": "lags",
+          "kind": "recharts_svg",
+          "title": "Pearson corr по лагам с подкраской выбранных (Bar)"
+        },
+        {
+          "section_id": "availability",
+          "kind": "recharts_svg",
+          "title": "Покрытие признаков после warm-up top-20 (Bar)"
+        },
+        {
+          "section_id": "cycles",
+          "kind": "recharts_svg",
+          "title": "Календарные/Fourier циклы (Line ×N, панель при данных)"
+        },
+        {
+          "section_id": "catalog",
+          "kind": "html_table",
+          "title": "Каталог признаков: формула/lookback/known_in_advance/coverage"
+        }
+      ],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc05",
+        "sc10",
+        "sc12"
+      ],
+      "tests": [
+        "packages/ui/components/PreprocessingFeatureEngineeringOverview.test.tsx",
+        "packages/ui/components/TsAnalysisPreprocessing.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "preprocessing.scaling.overview",
+      "scene_kind": "view",
+      "view_id": "preprocessing.scaling.overview",
+      "module_id": "preprocessing",
+      "renderer_kind": "mixed",
+      "applicability": "univariate",
+      "component": "packages/ui/components/PreprocessingScalingOverview.tsx",
+      "response_source": "pgv-03/preprocessing_scaling",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.scaling.overview]",
+      "view_params": [
+        "scaler",
+        "selected_column"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "cards",
+        "chart",
+        "table"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [
+        {
+          "section_id": "header_summary",
+          "kind": "html_cards",
+          "title": "Чипы рецепта/разброса/метода + рекомендация"
+        },
+        {
+          "section_id": "preview",
+          "kind": "recharts_svg",
+          "title": "Исходная и scaled серия (Line ×2, dual-axis)"
+        },
+        {
+          "section_id": "ranges",
+          "kind": "recharts_svg",
+          "title": "log10 σ до/после по колонкам (Bar ×2)"
+        },
+        {
+          "section_id": "distribution",
+          "kind": "recharts_svg",
+          "title": "Плотность до/после (Line ×2)"
+        },
+        {
+          "section_id": "correlations",
+          "kind": "html_table",
+          "title": "Изменение парных корреляций (Пара/До/После/Δ)"
+        },
+        {
+          "section_id": "methods",
+          "kind": "html_table",
+          "title": "Сравнение методов масштабирования (центр-масштаб/выбросы/контракт)"
+        }
+      ],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc05",
+        "sc08",
+        "sc12",
+        "sc15"
+      ],
+      "tests": [
+        "packages/ui/components/PreprocessingScalingOverview.test.tsx",
+        "packages/ui/components/TsAnalysisPreprocessing.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "preprocessing.passport.panel",
+      "scene_kind": "view",
+      "view_id": "preprocessing.passport.panel",
+      "module_id": "preprocessing",
+      "renderer_kind": "html_table",
+      "applicability": "univariate",
+      "component": "packages/ui/components/DatasetPassportPanel.tsx#panel",
+      "response_source": "pgv-04/passport_checkpoint",
+      "semantic_owner": "apps/api/passport_checkpoints.py::build_passport_checkpoint_payload",
+      "view_params": [
+        "passport_stage"
+      ],
+      "required_refs": [
+        "context_id",
+        "snapshot_id",
+        "data_revision",
+        "schema_version"
+      ],
+      "print_sections": [
+        "passport_record"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "not_applicable",
+        "print": "pending",
+        "reasons": {
+          "freeze": "паспорта фиксируются durable-слоем снимков/checkpoints (PGV-04/13); V01-freeze не применяется; приёмка SOURCE/FREEZE/PRINT — паспортная вертикаль SVIS-16 (passport_matrix)"
+        }
+      },
+      "criteria": [
+        "sc18",
+        "sc21"
+      ],
+      "tests": [
+        "packages/ui/components/DatasetPassportPanel.test.tsx",
+        "packages/ui/components/TsAnalysisPreprocessing.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "preprocessing.passport.comparison",
+      "scene_kind": "view",
+      "view_id": "preprocessing.passport.comparison",
+      "module_id": "preprocessing",
+      "renderer_kind": "html_table",
+      "applicability": "univariate",
+      "component": "packages/ui/components/DatasetPassportPanel.tsx#compare",
+      "response_source": "pgv-13/p02_comparison",
+      "semantic_owner": "apps/api/passport_comparison.py::compare_passports_via_engine",
+      "view_params": [
+        "from_stage",
+        "to_stage"
+      ],
+      "required_refs": [
+        "context_id",
+        "snapshot_id",
+        "data_revision",
+        "schema_version"
+      ],
+      "print_sections": [
+        "passport_comparison"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "not_applicable",
+        "print": "pending",
+        "reasons": {
+          "freeze": "паспорта фиксируются durable-слоем снимков/checkpoints (PGV-04/13); V01-freeze не применяется; приёмка SOURCE/FREEZE/PRINT — паспортная вертикаль SVIS-16 (passport_matrix)"
+        }
+      },
+      "criteria": [
+        "sc19",
+        "sc20"
+      ],
+      "tests": [
+        "packages/ui/components/DatasetPassportPanel.test.tsx",
+        "packages/ui/components/TsAnalysisPreprocessing.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "eda.descriptive.stats",
+      "scene_kind": "view",
+      "view_id": "eda.descriptive.stats",
+      "module_id": "eda",
+      "renderer_kind": "html_table",
+      "applicability": "univariate",
+      "component": "packages/ui/components/EdaDescriptiveOverview.tsx#stats",
+      "response_source": "pgv-03/eda_descriptive",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.descriptive.stats]",
+      "view_params": [
+        "selected_column",
+        "comparison_stage"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "table"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc05",
+        "sc10",
+        "sc13"
+      ],
+      "tests": [
+        "packages/ui/components/EdaDescriptiveOverview.test.tsx",
+        "packages/ui/components/TsAnalysisEDA.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "eda.descriptive.distribution.scatter",
+      "scene_kind": "view",
+      "view_id": "eda.descriptive.distribution.scatter",
+      "module_id": "eda",
+      "renderer_kind": "recharts_svg",
+      "applicability": "univariate",
+      "component": "packages/ui/components/EdaDescriptiveOverview.tsx#distribution-scatter",
+      "response_source": "pgv-03/eda_descriptive",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.descriptive.distribution.scatter]",
+      "view_params": [
+        "selected_column",
+        "sampling"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "chart"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc07",
+        "sc11",
+        "sc13",
+        "sc15"
+      ],
+      "tests": [
+        "packages/ui/components/EdaDescriptiveOverview.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ],
+      "renderer_component": "packages/ui/components/DistributionCharts.tsx#ScatterDistributionChart"
+    },
+    {
+      "scene_id": "eda.descriptive.distribution.histogram",
+      "scene_kind": "view",
+      "view_id": "eda.descriptive.distribution.histogram",
+      "module_id": "eda",
+      "renderer_kind": "recharts_svg",
+      "applicability": "univariate",
+      "component": "packages/ui/components/EdaDescriptiveOverview.tsx#distribution-histogram",
+      "response_source": "pgv-03/eda_descriptive",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.descriptive.distribution.histogram]",
+      "view_params": [
+        "selected_column",
+        "bins",
+        "sampling"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "chart"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc07",
+        "sc10",
+        "sc11",
+        "sc13",
+        "sc15"
+      ],
+      "tests": [
+        "packages/ui/components/EdaDescriptiveOverview.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ],
+      "renderer_component": "packages/ui/components/DistributionCharts.tsx#HistogramDistributionChart"
+    },
+    {
+      "scene_id": "eda.descriptive.distribution.kde",
+      "scene_kind": "view",
+      "view_id": "eda.descriptive.distribution.kde",
+      "module_id": "eda",
+      "renderer_kind": "recharts_svg",
+      "applicability": "univariate",
+      "component": "packages/ui/components/EdaDescriptiveOverview.tsx#distribution-kde",
+      "response_source": "pgv-03/eda_descriptive",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.descriptive.distribution.kde]",
+      "view_params": [
+        "selected_column",
+        "sampling"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "chart"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc07",
+        "sc11",
+        "sc13",
+        "sc15"
+      ],
+      "tests": [
+        "packages/ui/components/EdaDescriptiveOverview.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ],
+      "renderer_component": "packages/ui/components/DistributionCharts.tsx#KdeDistributionChart"
+    },
+    {
+      "scene_id": "eda.correlation.acf_pacf",
+      "scene_kind": "view",
+      "view_id": "eda.correlation.acf_pacf",
+      "module_id": "eda",
+      "renderer_kind": "mixed",
+      "applicability": "univariate",
+      "component": "packages/ui/components/EdaCorrelationOverview.tsx",
+      "response_source": "pgv-03/eda_correlation",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.correlation.acf_pacf]",
+      "view_params": [
+        "lags",
+        "selected_column"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "cards",
+        "chart",
+        "table"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        },
+        {
+          "axis_id": "display",
+          "values": [
+            "acf",
+            "pacf",
+            "table"
+          ],
+          "default": [
+            "acf"
+          ],
+          "note": "переключаемое представление; секции acf/pacf/table"
+        },
+        {
+          "axis_id": "max_lags",
+          "values": [
+            "20",
+            "40",
+            "60",
+            "100"
+          ],
+          "default": [
+            "20"
+          ],
+          "note": "параметр расчёта ACF/PACF"
+        }
+      ],
+      "sections": [
+        {
+          "section_id": "header_summary",
+          "kind": "html_cards",
+          "title": "Порядок/частота/n + select макс. лага + предупреждения"
+        },
+        {
+          "section_id": "acf",
+          "kind": "recharts_svg",
+          "title": "ACF по лагам + 95% границы (Composed, Cell-подкраска)"
+        },
+        {
+          "section_id": "pacf",
+          "kind": "recharts_svg",
+          "title": "PACF по лагам + 95% границы (Composed)"
+        },
+        {
+          "section_id": "table",
+          "kind": "html_table",
+          "title": "Значения ACF/PACF и статусы по лагам"
+        }
+      ],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc08",
+        "sc09",
+        "sc11",
+        "sc12",
+        "sc15"
+      ],
+      "tests": [
+        "packages/ui/components/EdaCorrelationOverview.test.tsx",
+        "packages/ui/components/TsAnalysisEDA.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "eda.ih.metrics_table",
+      "scene_kind": "view",
+      "view_id": "eda.ih.metrics_table",
+      "module_id": "eda",
+      "renderer_kind": "html_table",
+      "applicability": "univariate",
+      "component": "packages/ui/components/EdaIhOverview.tsx#metrics-table",
+      "response_source": "pgv-03/eda_ih",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.ih.metrics_table]",
+      "view_params": [
+        "factor_column",
+        "bins"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "table"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc10",
+        "sc11"
+      ],
+      "tests": [
+        "packages/ui/components/EdaIhOverview.test.tsx",
+        "packages/ui/components/TsAnalysisEDA.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "eda.ih.conditional_map",
+      "scene_kind": "view",
+      "view_id": "eda.ih.conditional_map",
+      "module_id": "eda",
+      "renderer_kind": "html_table",
+      "applicability": "univariate",
+      "component": "packages/ui/components/EdaIhOverview.tsx#conditional-map",
+      "response_source": "pgv-03/eda_ih",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.ih.conditional_map]",
+      "view_params": [
+        "factor_column",
+        "bins"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "ih_conditional"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc10",
+        "sc11"
+      ],
+      "tests": [
+        "packages/ui/components/EdaIhOverview.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "eda.ih.results",
+      "scene_kind": "view",
+      "view_id": "eda.ih.results",
+      "module_id": "eda",
+      "renderer_kind": "mixed",
+      "applicability": "univariate",
+      "component": "packages/ui/components/EdaIhOverview.tsx#results",
+      "response_source": "pgv-03/eda_ih",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.ih.results]",
+      "view_params": [
+        "factor_column"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "cards",
+        "chart",
+        "table"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [
+        {
+          "section_id": "header_summary",
+          "kind": "html_cards",
+          "title": "H(Y)/факторы/перестановки + 4 параметра расчёта"
+        },
+        {
+          "section_id": "ranking",
+          "kind": "recharts_svg",
+          "title": "R(Y|X) и R adj. со значимостью (Bar ×2)"
+        },
+        {
+          "section_id": "synergy",
+          "kind": "recharts_svg",
+          "title": "Прирост и ΔR взаимодействия до 8 пар (Bar ×2)"
+        },
+        {
+          "section_id": "table",
+          "kind": "html_table",
+          "title": "ResultsTable: Фактор/Тип/N/R/R adj./MI/H(X)/Бины/p-q (FDR)"
+        }
+      ],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc08",
+        "sc10",
+        "sc12"
+      ],
+      "tests": [
+        "packages/ui/components/EdaIhOverview.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "eda.seasonality.spectrum",
+      "scene_kind": "view",
+      "view_id": "eda.seasonality.spectrum",
+      "module_id": "eda",
+      "renderer_kind": "mixed",
+      "applicability": "univariate",
+      "component": "packages/ui/components/EdaSeasonalityOverview.tsx",
+      "response_source": "pgv-03/eda_seasonality",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.seasonality.spectrum]",
+      "view_params": [
+        "window",
+        "selected_column"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "cards",
+        "chart",
+        "table"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [
+        {
+          "section_id": "header_summary",
+          "kind": "html_cards",
+          "title": "Порядок/частота/n/detrend/Hann + параметры"
+        },
+        {
+          "section_id": "fft",
+          "kind": "recharts_svg",
+          "title": "FFT-амплитуды с пиками (Composed)"
+        },
+        {
+          "section_id": "periodogram",
+          "kind": "recharts_svg",
+          "title": "Мощность периодограммы с пиками (Composed)"
+        },
+        {
+          "section_id": "phase",
+          "kind": "recharts_svg",
+          "title": "Средняя фаза + 95% границы (панель при кандидате)"
+        },
+        {
+          "section_id": "candidates",
+          "kind": "html_table",
+          "title": "Таблица периодов: энергия/SNR/ACF/сила/статус"
+        }
+      ],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc04",
+        "sc08",
+        "sc12"
+      ],
+      "tests": [
+        "packages/ui/components/EdaSeasonalityOverview.test.tsx",
+        "packages/ui/components/TsAnalysisEDA.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "eda.stationarity.tests",
+      "scene_kind": "view",
+      "view_id": "eda.stationarity.tests",
+      "module_id": "eda",
+      "renderer_kind": "mixed",
+      "applicability": "univariate",
+      "component": "packages/ui/components/EdaStationarityOverview.tsx",
+      "response_source": "pgv-03/eda_stationarity",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.stationarity.tests]",
+      "view_params": [
+        "test",
+        "selected_column"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "cards",
+        "chart",
+        "table"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [
+        {
+          "section_id": "header_summary",
+          "kind": "html_cards",
+          "title": "Консенсус + α/окно + предупреждения KPSS"
+        },
+        {
+          "section_id": "series",
+          "kind": "recharts_svg",
+          "title": "Ряд + rolling μ с ZA-разрывом (Composed)"
+        },
+        {
+          "section_id": "rolling_std",
+          "kind": "recharts_svg",
+          "title": "Rolling σ с границей разрыва"
+        },
+        {
+          "section_id": "pvalues",
+          "kind": "recharts_svg",
+          "title": "p-значения тестов с подкраской решения (Bar) + α"
+        },
+        {
+          "section_id": "tests",
+          "kind": "html_table",
+          "title": "ADF/PP/ZA/KPSS: H0/статистика/p/лаги/решение"
+        }
+      ],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc08",
+        "sc10",
+        "sc12",
+        "sc15"
+      ],
+      "tests": [
+        "packages/ui/components/EdaStationarityOverview.test.tsx",
+        "packages/ui/components/TsAnalysisEDA.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ],
+      "notes": "Находка SVIS-00: фактически BarChart×1 p-значений + Line×2; note реестра «Bar×3» расходится"
+    },
+    {
+      "scene_id": "eda.distribution.tests",
+      "scene_kind": "view",
+      "view_id": "eda.distribution.tests",
+      "module_id": "eda",
+      "renderer_kind": "mixed",
+      "applicability": "univariate",
+      "component": "packages/ui/components/EdaDistributionOverview.tsx",
+      "response_source": "pgv-03/eda_distribution",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.distribution.tests]",
+      "view_params": [
+        "selected_column",
+        "bins"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "cards",
+        "chart",
+        "table"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [
+        {
+          "section_id": "header_summary",
+          "kind": "html_cards",
+          "title": "Бейдж нормальности + форма/асимметрия/эксцесс + α/bins"
+        },
+        {
+          "section_id": "histogram",
+          "kind": "recharts_svg",
+          "title": "Гистограмма + нормальная форма (Composed)"
+        },
+        {
+          "section_id": "density",
+          "kind": "recharts_svg",
+          "title": "KDE + нормальная плотность (Line ×2)"
+        },
+        {
+          "section_id": "qq",
+          "kind": "recharts_svg",
+          "title": "QQ-plot: опорная прямая + квантили (Scatter)"
+        },
+        {
+          "section_id": "cdf",
+          "kind": "recharts_svg",
+          "title": "Эмпирическая CDF + нормальная (Line ×2)"
+        },
+        {
+          "section_id": "tests",
+          "kind": "html_table",
+          "title": "Shapiro/Jarque-Bera/Lilliefors: статистика/p/Холм/решение"
+        }
+      ],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc09",
+        "sc11",
+        "sc12",
+        "sc15"
+      ],
+      "tests": [
+        "packages/ui/components/EdaDistributionOverview.test.tsx",
+        "packages/ui/components/TsAnalysisEDA.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ],
+      "notes": "Находка SVIS-00: фактический набор тестов shapiro/jarque_bera/lilliefors (KS отсутствует)"
+    },
+    {
+      "scene_id": "eda.structural.breakpoints",
+      "scene_kind": "view",
+      "view_id": "eda.structural.breakpoints",
+      "module_id": "eda",
+      "renderer_kind": "mixed",
+      "applicability": "univariate",
+      "component": "packages/ui/components/EdaStructuralBreaksOverview.tsx",
+      "response_source": "pgv-03/eda_structural_breaks",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.structural.breakpoints]",
+      "view_params": [
+        "method",
+        "selected_column"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "cards",
+        "chart",
+        "table"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [
+        {
+          "section_id": "header_summary",
+          "kind": "html_cards",
+          "title": "CUSUM p/кандидаты/поддержано + α/сегмент/PELT-штраф"
+        },
+        {
+          "section_id": "regimes",
+          "kind": "recharts_svg",
+          "title": "Ряд + кусочно-линейная аппроксимация (Composed)"
+        },
+        {
+          "section_id": "cusum",
+          "kind": "recharts_svg",
+          "title": "CUSUM остатков + границы (Line ×3)"
+        },
+        {
+          "section_id": "sensitivity",
+          "kind": "recharts_svg",
+          "title": "PELT-точки × множитель штрафа (Scatter)"
+        },
+        {
+          "section_id": "segments",
+          "kind": "html_table",
+          "title": "Сегменты: период/N/среднее/σ/наклон"
+        },
+        {
+          "section_id": "candidates",
+          "kind": "html_table",
+          "title": "Кандидаты: Δ уровня/Δ наклона/RSS/p Холма/устойчивость"
+        }
+      ],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc08",
+        "sc10",
+        "sc12"
+      ],
+      "tests": [
+        "packages/ui/components/EdaStructuralBreaksOverview.test.tsx",
+        "packages/ui/components/TsAnalysisEDA.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "eda.feature_select.scores",
+      "scene_kind": "view",
+      "view_id": "eda.feature_select.scores",
+      "module_id": "eda",
+      "renderer_kind": "recharts_svg",
+      "applicability": "univariate+panel",
+      "component": "packages/ui/components/EdaFeatureSelectionOverview.tsx#scores",
+      "response_source": "pgv-03/eda_feature_selection",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.feature_select.scores]",
+      "view_params": [
+        "method",
+        "selected_column"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "chart"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc08",
+        "sc11"
+      ],
+      "tests": [
+        "packages/ui/components/EdaFeatureSelectionOverview.test.tsx",
+        "packages/ui/components/TsAnalysisEDA.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "eda.feature_select.matrix",
+      "scene_kind": "view",
+      "view_id": "eda.feature_select.matrix",
+      "module_id": "eda",
+      "renderer_kind": "html_heatmap",
+      "applicability": "univariate+panel",
+      "component": "packages/ui/components/EdaFeatureSelectionOverview.tsx#matrix",
+      "response_source": "pgv-03/eda_feature_selection",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.feature_select.matrix]",
+      "view_params": [
+        "method",
+        "selected_column"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "heatmap"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc11",
+        "sc12"
+      ],
+      "tests": [
+        "packages/ui/components/EdaFeatureSelectionOverview.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "eda.validation_strategy.windows",
+      "scene_kind": "view",
+      "view_id": "eda.validation_strategy.windows",
+      "module_id": "eda",
+      "renderer_kind": "mixed",
+      "applicability": "univariate+panel",
+      "component": "packages/ui/components/EdaValidationStrategyOverview.tsx",
+      "response_source": "pgv-03/eda_validation_strategy",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.validation_strategy.windows]",
+      "view_params": [
+        "strategy",
+        "horizon",
+        "gap"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "cards",
+        "chart",
+        "table"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [
+        {
+          "section_id": "header_summary",
+          "kind": "html_cards",
+          "title": "Стратегия/h/folds/gap + 5 selects + методология"
+        },
+        {
+          "section_id": "folds",
+          "kind": "html_cards",
+          "title": "CSS-таймлайн полос Train/Gap/Test по каждому fold"
+        },
+        {
+          "section_id": "train",
+          "kind": "recharts_svg",
+          "title": "train_size по folds (Bar)"
+        },
+        {
+          "section_id": "alternatives",
+          "kind": "html_cards",
+          "title": "Карточки expanding/sliding/single с причинами"
+        },
+        {
+          "section_id": "table",
+          "kind": "html_table",
+          "title": "Границы folds (Fold/Train/N/Gap/Test/N)"
+        }
+      ],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc08",
+        "sc10",
+        "sc12"
+      ],
+      "tests": [
+        "packages/ui/components/EdaValidationStrategyOverview.test.tsx",
+        "packages/ui/components/TsAnalysisEDA.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ],
+      "notes": "Находка SVIS-00: фактически BarChart×1 + CSS-таймлайн folds; note реестра «Bar×3» расходится"
+    },
+    {
+      "scene_id": "eda.model_matrix.applicability",
+      "scene_kind": "view",
+      "view_id": "eda.model_matrix.applicability",
+      "module_id": "eda",
+      "renderer_kind": "mixed",
+      "applicability": "univariate+panel",
+      "component": "packages/ui/components/EdaModelMatrixOverview.tsx",
+      "response_source": "pgv-03/eda_model_matrix",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.model_matrix.applicability]",
+      "view_params": [
+        "family_filter"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "cards",
+        "heatmap",
+        "chart",
+        "table"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [
+        {
+          "section_id": "header_summary",
+          "kind": "html_cards",
+          "title": "Задача/горизонт/spec_version + методология"
+        },
+        {
+          "section_id": "matrix",
+          "kind": "html_heatmap",
+          "title": "Матрица моделей×критерии со статус-ячейками + легенда"
+        },
+        {
+          "section_id": "families",
+          "kind": "recharts_svg",
+          "title": "Стек по семействам: candidates/conditional/blocked (Bar ×3)"
+        },
+        {
+          "section_id": "shortlist",
+          "kind": "html_cards",
+          "title": "Карточки shortlist: совместимость/backend/оговорки"
+        },
+        {
+          "section_id": "details",
+          "kind": "html_table",
+          "title": "Детальные выводы: модель/статус/блокирует/оговорки/backend"
+        }
+      ],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc08",
+        "sc10",
+        "sc12"
+      ],
+      "tests": [
+        "packages/ui/components/EdaModelMatrixOverview.test.tsx",
+        "packages/ui/components/TsAnalysisEDA.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "eda.passport.panel",
+      "scene_kind": "view",
+      "view_id": "eda.passport.panel",
+      "module_id": "eda",
+      "renderer_kind": "html_table",
+      "applicability": "univariate",
+      "component": "packages/ui/components/DatasetPassportPanel.tsx#panel",
+      "response_source": "pgv-04/passport_checkpoint",
+      "semantic_owner": "apps/api/passport_checkpoints.py::build_passport_checkpoint_payload",
+      "view_params": [
+        "passport_stage"
+      ],
+      "required_refs": [
+        "context_id",
+        "snapshot_id",
+        "data_revision",
+        "schema_version"
+      ],
+      "print_sections": [
+        "passport_record"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "not_applicable",
+        "print": "pending",
+        "reasons": {
+          "freeze": "паспорта фиксируются durable-слоем снимков/checkpoints (PGV-04/13); V01-freeze не применяется; приёмка SOURCE/FREEZE/PRINT — паспортная вертикаль SVIS-16 (passport_matrix)"
+        }
+      },
+      "criteria": [
+        "sc18",
+        "sc21"
+      ],
+      "tests": [
+        "packages/ui/components/DatasetPassportPanel.test.tsx",
+        "packages/ui/components/TsAnalysisEDA.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "eda.passport.comparison",
+      "scene_kind": "view",
+      "view_id": "eda.passport.comparison",
+      "module_id": "eda",
+      "renderer_kind": "html_table",
+      "applicability": "univariate",
+      "component": "packages/ui/components/DatasetPassportPanel.tsx#compare",
+      "response_source": "pgv-13/p02_comparison",
+      "semantic_owner": "apps/api/passport_comparison.py::compare_passports_via_engine",
+      "view_params": [
+        "from_stage",
+        "to_stage"
+      ],
+      "required_refs": [
+        "context_id",
+        "snapshot_id",
+        "data_revision",
+        "schema_version"
+      ],
+      "print_sections": [
+        "passport_comparison"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "not_applicable",
+        "print": "pending",
+        "reasons": {
+          "freeze": "паспорта фиксируются durable-слоем снимков/checkpoints (PGV-04/13); V01-freeze не применяется; приёмка SOURCE/FREEZE/PRINT — паспортная вертикаль SVIS-16 (passport_matrix)"
+        }
+      },
+      "criteria": [
+        "sc19",
+        "sc20"
+      ],
+      "tests": [
+        "packages/ui/components/DatasetPassportPanel.test.tsx",
+        "packages/ui/components/TsAnalysisEDA.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "modeling.workflow.overview",
+      "scene_kind": "view",
+      "view_id": "modeling.workflow.overview",
+      "module_id": "modeling",
+      "renderer_kind": "html_table",
+      "applicability": "univariate+panel",
+      "component": "packages/ui/components/ModelingWorkflowOverview.tsx",
+      "response_source": "pgv-03/modeling_workflow",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[modeling.workflow.overview]",
+      "view_params": [
+        "family_filter",
+        "cohort"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column"
+      ],
+      "print_sections": [
+        "table"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc10",
+        "sc13"
+      ],
+      "tests": [
+        "packages/ui/components/ModelingWorkflowOverview.test.tsx",
+        "packages/ui/components/TsAnalysisModeling.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "modeling.traceability.cards",
+      "scene_kind": "view",
+      "view_id": "modeling.traceability.cards",
+      "module_id": "modeling",
+      "renderer_kind": "html_cards",
+      "applicability": "univariate+panel",
+      "component": "packages/ui/components/ModelingTraceabilityOverview.tsx",
+      "response_source": "pgv-03/modeling_traceability",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[modeling.traceability.cards]",
+      "view_params": [
+        "node_filter"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "checkpoint_id"
+      ],
+      "print_sections": [
+        "cards"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc10",
+        "sc13"
+      ],
+      "tests": [
+        "packages/ui/components/ModelingTraceabilityOverview.test.tsx",
+        "packages/ui/components/TsAnalysisModeling.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "modeling.backtest.comparison",
+      "scene_kind": "view",
+      "view_id": "modeling.backtest.comparison",
+      "module_id": "modeling",
+      "renderer_kind": "recharts_svg",
+      "applicability": "univariate",
+      "component": "packages/ui/components/BacktestComparisonChart.tsx",
+      "response_source": "pgv-03/modeling_backtest",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[modeling.backtest.comparison]",
+      "view_params": [
+        "metric",
+        "models",
+        "folds"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column"
+      ],
+      "print_sections": [
+        "chart"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc08",
+        "sc09"
+      ],
+      "tests": [
+        "packages/ui/components/BacktestComparisonChart.test.tsx",
+        "packages/ui/components/TsAnalysisModeling.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "modeling.backtest.oof",
+      "scene_kind": "view",
+      "view_id": "modeling.backtest.oof",
+      "module_id": "modeling",
+      "renderer_kind": "recharts_svg",
+      "applicability": "univariate",
+      "component": "packages/ui/components/BacktestOofChart.tsx",
+      "response_source": "pgv-03/modeling_backtest",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[modeling.backtest.oof]",
+      "view_params": [
+        "fold",
+        "window"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column"
+      ],
+      "print_sections": [
+        "chart"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc08",
+        "sc09",
+        "sc13"
+      ],
+      "tests": [
+        "packages/ui/components/BacktestOofChart.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "modeling.panel.metrics",
+      "scene_kind": "view",
+      "view_id": "modeling.panel.metrics",
+      "module_id": "modeling",
+      "renderer_kind": "html_table",
+      "applicability": "panel",
+      "component": "packages/ui/components/TsAnalysisModeling.tsx#panel-entity-metrics",
+      "response_source": "pgv-03/modeling_panel",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[modeling.panel.metrics]",
+      "view_params": [
+        "entity"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "panel_model_id",
+        "entity_column"
+      ],
+      "print_sections": [
+        "table"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_contour",
+          "values": [
+            "collapsed",
+            "open"
+          ],
+          "default": [
+            "collapsed"
+          ],
+          "note": "PanelContourSection: свёрнут/развёрнут"
+        }
+      ],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc03",
+        "sc08",
+        "sc10"
+      ],
+      "tests": [
+        "packages/ui/components/TsAnalysisModeling.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "modeling.diagnostics.residuals",
+      "scene_kind": "view",
+      "view_id": "modeling.diagnostics.residuals",
+      "module_id": "modeling",
+      "renderer_kind": "html_table",
+      "applicability": "univariate",
+      "component": "packages/ui/components/ModelingWorkflowOverview.tsx#diagnostics-report",
+      "response_source": "pgv-03/modeling_diagnostics",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[modeling.diagnostics.residuals]",
+      "view_params": [
+        "model"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "backtest_run_id"
+      ],
+      "print_sections": [
+        "table"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc09",
+        "sc10"
+      ],
+      "tests": [
+        "packages/ui/components/ResidualDiagnosticsPanel.test.tsx",
+        "packages/ui/components/ModelingWorkflowOverview.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "forecasting.forecast.chart",
+      "scene_kind": "view",
+      "view_id": "forecasting.forecast.chart",
+      "module_id": "forecasting",
+      "renderer_kind": "recharts_svg",
+      "applicability": "univariate",
+      "component": "packages/ui/components/ForecastChart.tsx",
+      "response_source": "pgv-03/forecast_chart",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[forecasting.forecast.chart]",
+      "view_params": [
+        "origin",
+        "horizon",
+        "alpha",
+        "intervals",
+        "history_window"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "forecast_artifact_ref"
+      ],
+      "print_sections": [
+        "chart"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc09",
+        "sc13",
+        "sc15",
+        "sc17"
+      ],
+      "tests": [
+        "packages/ui/components/ForecastChart.test.tsx",
+        "packages/ui/components/TsAnalysisForecasting.test.tsx",
+        "packages/ui/components/ForecastExportMenu.vars.test.ts",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "forecasting.forecast.panel_chart",
+      "scene_kind": "view",
+      "view_id": "forecasting.forecast.panel_chart",
+      "module_id": "forecasting",
+      "renderer_kind": "recharts_svg",
+      "applicability": "panel",
+      "component": "packages/ui/components/TsAnalysisForecasting.tsx#panel-chart",
+      "response_source": "pgv-03/forecast_chart",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[forecasting.forecast.panel_chart]",
+      "view_params": [
+        "entity",
+        "origin",
+        "horizon"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "panel_model_id",
+        "entity_column"
+      ],
+      "print_sections": [
+        "chart"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_section",
+          "values": [
+            "collapsed",
+            "open"
+          ],
+          "default": [
+            "collapsed"
+          ],
+          "note": "PanelForecastSection: свёрнут/развёрнут"
+        },
+        {
+          "axis_id": "entities_visible",
+          "values": [
+            "subset",
+            "all"
+          ],
+          "default": [
+            "subset"
+          ],
+          "note": "visibleEntities: по-сущностные линии панели; по умолчанию первые 3"
+        }
+      ],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc03",
+        "sc08",
+        "sc09"
+      ],
+      "tests": [
+        "packages/ui/components/TsAnalysisForecasting.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "forecasting.forecast.panel_table",
+      "scene_kind": "view",
+      "view_id": "forecasting.forecast.panel_table",
+      "module_id": "forecasting",
+      "renderer_kind": "html_table",
+      "applicability": "panel",
+      "component": "packages/ui/components/TsAnalysisForecasting.tsx#panel-forecast-table",
+      "response_source": "pgv-03/forecast_chart",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[forecasting.forecast.panel_table]",
+      "view_params": [
+        "entity"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "panel_model_id",
+        "entity_column"
+      ],
+      "print_sections": [
+        "table"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc03",
+        "sc10"
+      ],
+      "tests": [
+        "packages/ui/components/TsAnalysisForecasting.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "forecasting.forecast.comparison",
+      "scene_kind": "view",
+      "view_id": "forecasting.forecast.comparison",
+      "module_id": "forecasting",
+      "renderer_kind": "html_cards",
+      "applicability": "univariate",
+      "component": "packages/ui/components/TsAnalysisForecasting.tsx#comparison-view",
+      "response_source": "pgv-03/forecast_chart",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[forecasting.forecast.comparison]",
+      "view_params": [
+        "model_name",
+        "horizon"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "forecast_artifact_refs"
+      ],
+      "print_sections": [
+        "cards"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc08",
+        "sc09"
+      ],
+      "tests": [
+        "packages/ui/components/TsAnalysisForecasting.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "forecasting.forecast.sensitivity",
+      "scene_kind": "view",
+      "view_id": "forecasting.forecast.sensitivity",
+      "module_id": "forecasting",
+      "renderer_kind": "html_cards",
+      "applicability": "univariate",
+      "component": "packages/ui/components/TsAnalysisForecasting.tsx#sensitivity-view",
+      "response_source": "pgv-03/forecast_chart",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[forecasting.forecast.sensitivity]",
+      "view_params": [
+        "varied_axes",
+        "param_space"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "forecast_artifact_ref"
+      ],
+      "print_sections": [
+        "cards"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc08",
+        "sc09"
+      ],
+      "tests": [
+        "packages/ui/components/TsAnalysisForecasting.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "forecasting.accuracy.metrics",
+      "scene_kind": "view",
+      "view_id": "forecasting.accuracy.metrics",
+      "module_id": "forecasting",
+      "renderer_kind": "html_cards",
+      "applicability": "univariate",
+      "component": "packages/ui/components/ForecastAccuracyPanel.tsx",
+      "response_source": "pgv-03/forecast_accuracy",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[forecasting.accuracy.metrics]",
+      "view_params": [
+        "metric_set"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "forecast_artifact_ref"
+      ],
+      "print_sections": [
+        "cards"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc09",
+        "sc10"
+      ],
+      "tests": [
+        "packages/ui/components/ForecastAccuracyPanel.test.tsx",
+        "packages/ui/components/TsAnalysisForecasting.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "forecasting.monitoring.d12",
+      "scene_kind": "view",
+      "view_id": "forecasting.monitoring.d12",
+      "module_id": "forecasting",
+      "renderer_kind": "html_table",
+      "applicability": "univariate+panel",
+      "component": "packages/ui/components/MonitoringComparisonPanel.tsx",
+      "response_source": "pgv-03/monitoring_d12",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[forecasting.monitoring.d12]",
+      "view_params": [
+        "comparison_id"
+      ],
+      "required_refs": [
+        "research_run_id",
+        "comparison_id",
+        "forecast_vintage_ref",
+        "actual_vintage_ref"
+      ],
+      "print_sections": [
+        "table"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc02",
+        "sc10",
+        "sc13"
+      ],
+      "tests": [
+        "packages/ui/components/doclog8-monitoring-ui.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "tasks.causes.fold_importance",
+      "scene_kind": "view",
+      "view_id": "tasks.causes.fold_importance",
+      "module_id": "tasks",
+      "renderer_kind": "mixed",
+      "applicability": "univariate",
+      "component": "packages/ui/components/TasksCauses.tsx",
+      "response_source": "pgv-03/tasks_xai",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[tasks.causes.fold_importance]",
+      "view_params": [
+        "method"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "modeling_artifact_ref"
+      ],
+      "print_sections": [
+        "cards",
+        "chart",
+        "table"
+      ],
+      "states": [
+        {
+          "axis_id": "panel_display",
+          "values": [
+            "normal",
+            "expanded"
+          ],
+          "default": [
+            "normal"
+          ],
+          "note": "ExpandableChartPanel: расширенный вид той же сцены; состав научных данных не меняется"
+        }
+      ],
+      "sections": [
+        {
+          "section_id": "page_header",
+          "kind": "html_cards",
+          "title": "Заголовок «Причины» и подзаголовок драйверов"
+        },
+        {
+          "section_id": "methodology_badges",
+          "kind": "html_cards",
+          "title": "Бейджи «Когда использовать»/«Что нужно для запуска»"
+        },
+        {
+          "section_id": "methods_column",
+          "kind": "html_cards",
+          "title": "Радио-список XAI-методов с честными not_computed-причинами"
+        },
+        {
+          "section_id": "factors_column",
+          "kind": "html_cards",
+          "title": "Факторы с mean_share% + provenance бэктеста"
+        },
+        {
+          "section_id": "factor_detail_chart",
+          "kind": "recharts_svg",
+          "title": "Топ-12 mean_share с подсветкой выбранного (Bar)"
+        },
+        {
+          "section_id": "fold_table",
+          "kind": "html_table",
+          "title": "Per-fold важность выбранного фактора (fold/доля/hash)"
+        }
+      ],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc08",
+        "sc10",
+        "sc12"
+      ],
+      "tests": [
+        "packages/ui/components/TasksCauses.test.tsx",
+        "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+      ]
+    },
+    {
+      "scene_id": "upload.overview.preview#full",
+      "scene_kind": "subview",
+      "view_id": "upload.overview.preview",
+      "module_id": "upload",
+      "renderer_kind": "html_table",
+      "applicability": "univariate",
+      "component": "packages/ui/components/TsAnalysisUpload.tsx#overview-full",
+      "response_source": "pgv-03/upload_preview",
+      "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[upload.overview.preview]",
+      "view_params": [
+        "preview_rows",
+        "selected_column"
+      ],
+      "required_refs": [
+        "context_id",
+        "data_revision",
+        "target_column",
+        "date_column"
+      ],
+      "print_sections": [
+        "table"
+      ],
+      "states": [],
+      "sections": [],
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending",
+        "reasons": {}
+      },
+      "criteria": [
+        "sc07",
+        "sc10",
+        "sc13"
+      ],
+      "tests": [
+        "packages/ui/components/upload-full-dataset-tab.test.tsx"
+      ],
+      "notes": "Вкладка «Весь датасет»: виртуализованная полная таблица того же render-site (overviewTab=full)"
+    }
+  ],
+  "corpus": [
+    {
+      "corpus_id": "corpus_regular_monthly_n150",
+      "title": "Регулярный месячный ряд (штатный генератор, n=150)",
+      "source": {
+        "kind": "existing_generator",
+        "reference": "dataset_forecast_monitor.py::generate_series (rng 20260916, 2013-01…2025-06, тренд+сезонность+шум)",
+        "materialized": [
+          "docs/doclogcert_2026_10_26/samples/forecast_monitor_synthetic_n150.csv",
+          "tests/fixtures/golden_dataset.csv"
+        ]
+      },
+      "covers_scenarios": [
+        "sc13"
+      ],
+      "expected_properties": [
+        "150 месячных наблюдений с фиксированным seed",
+        "нет пропусков и выбросов по умолчанию",
+        "детерминирован между Python- и TS-генераторами"
+      ],
+      "notes": "Базовый датасет AUTH-CERT/PGV приёмок; create_golden_dataset.py даёт n=110 вариант"
+    },
+    {
+      "corpus_id": "corpus_irregular_intervals",
+      "title": "Нерегулярные даты с интервалами 1 и 30 дней",
+      "source": {
+        "kind": "recipe",
+        "reference": "даты с чередованием интервалов 1 и 30 дней; значения валидны без NaN"
+      },
+      "covers_scenarios": [
+        "sc01"
+      ],
+      "expected_properties": [
+        "горизонтальные расстояния отражают шкалу времени, а не категории",
+        "валидные пары без NaN"
+      ]
+    },
+    {
+      "corpus_id": "corpus_missing_gaps",
+      "title": "NaN/NaT, пропущенный период, разрыв окна",
+      "source": {
+        "kind": "existing_fixture",
+        "reference": "tests/fixtures/sample_bad_data.csv + recipe: NaN/NaT, пропущенный период календаря, разрыв окна",
+        "materialized": [
+          "tests/fixtures/sample_bad_data.csv"
+        ]
+      },
+      "covers_scenarios": [
+        "sc02"
+      ],
+      "expected_properties": [
+        "причины и количества исключений известны (original_count честен)",
+        "ложного непрерывного сигнала нет"
+      ]
+    },
+    {
+      "corpus_id": "corpus_duplicate_dates",
+      "title": "Дубли одной даты в одном ряду",
+      "source": {
+        "kind": "recipe",
+        "reference": "даты 01.01, 01.01, 01.02, 01.02 со значениями 1, 100, 2, 200 (без entity)"
+      },
+      "covers_scenarios": [
+        "sc03"
+      ],
+      "expected_properties": [
+        "повторное наблюдение и разные сущности различимы",
+        "автоматическое усреднение запрещено"
+      ]
+    },
+    {
+      "corpus_id": "corpus_panel_two_entities",
+      "title": "Панель: две сущности на одну дату",
+      "source": {
+        "kind": "recipe",
+        "reference": "entity-колонка с двумя значениями; обе сущности имеют одну дату"
+      },
+      "covers_scenarios": [
+        "sc03"
+      ],
+      "expected_properties": [
+        "нет одной соединяющей линии через разные сущности",
+        "агрегация только по явному решению"
+      ]
+    },
+    {
+      "corpus_id": "corpus_multi_unit_features",
+      "title": "Два признака с одинаковыми числами и разными единицами",
+      "source": {
+        "kind": "recipe",
+        "reference": "две колонки с идентичными значениями и разными единицами измерения"
+      },
+      "covers_scenarios": [
+        "sc05"
+      ],
+      "expected_properties": [
+        "смена признака меняет metadata/identity",
+        "старый PNG не выдаётся под новой подписью"
+      ]
+    },
+    {
+      "corpus_id": "corpus_derived_columns",
+      "title": "Производные колонки с provenance",
+      "source": {
+        "kind": "recipe",
+        "reference": "исходная колонка + производная (масштаб/лог/признак) с provenance метода"
+      },
+      "covers_scenarios": [
+        "sc05"
+      ],
+      "expected_properties": [
+        "происхождение производной колонки явное",
+        "единица после преобразования известна или честно unknown"
+      ],
+      "notes": "Прогон SVIS-02 (provenance предобработки)"
+    },
+    {
+      "corpus_id": "corpus_constant_series",
+      "title": "Константный ряд (σ=0)",
+      "source": {
+        "kind": "recipe",
+        "reference": "ряд с постоянным значением; вариативность отсутствует"
+      },
+      "covers_scenarios": [
+        "sc11",
+        "sc19"
+      ],
+      "expected_properties": [
+        "KDE честно не определена",
+        "нулевой знаменатель relative delta объясняется явно (passport_comparison)",
+        "NA и 0 различимы"
+      ]
+    },
+    {
+      "corpus_id": "corpus_negative_zero_crossing",
+      "title": "Отрицательные значения и границы интервала через ноль",
+      "source": {
+        "kind": "recipe",
+        "reference": "ряд с отрицательными значениями; прогнозные границы ниже/выше/через ноль; знакопеременная корреляция"
+      },
+      "covers_scenarios": [
+        "sc09",
+        "sc11"
+      ],
+      "expected_properties": [
+        "реальная лента между lower и upper",
+        "отсутствующие bounds не становятся нулём",
+        "signed domain/center палитры корректны"
+      ]
+    },
+    {
+      "corpus_id": "corpus_long_russian_names",
+      "title": "Длинные русские названия датасета и признака",
+      "source": {
+        "kind": "recipe",
+        "reference": "названия датасета/признака >60 символов с кириллицей"
+      },
+      "covers_scenarios": [],
+      "plan_ref": "план §6 SVIS-00 (корпус); читаемость подписей — критерий §5.3/SVIS-11",
+      "expected_properties": [
+        "подписи переносятся без обрезки",
+        "колонтитул/заголовки не перекрывают научное содержание"
+      ]
+    },
+    {
+      "corpus_id": "corpus_large_volume",
+      "title": "Большой объём выше потолка preview",
+      "source": {
+        "kind": "recipe",
+        "reference": "ряд >=50000 строк с LTTB/оконным ограничением"
+      },
+      "covers_scenarios": [
+        "sc07"
+      ],
+      "expected_properties": [
+        "исходный объём, пригодная выборка и показанные точки различаются",
+        "ограничения сообщаются фактически"
+      ]
+    },
+    {
+      "corpus_id": "corpus_db_truncation",
+      "title": "DB-источник с усечением head/tail",
+      "source": {
+        "kind": "recipe",
+        "reference": "DB-загрузка с preview-лимитом: первые/последние строки, пропуск середины обозначен"
+      },
+      "covers_scenarios": [
+        "sc07"
+      ],
+      "expected_properties": [
+        "пропуск середины обозначен явно",
+        "truncation не выдаётся за полный ряд"
+      ]
+    },
+    {
+      "corpus_id": "corpus_legacy_v1_snapshot",
+      "title": "Старый снимок v1 (legacy)",
+      "source": {
+        "kind": "existing_fixture",
+        "reference": "tests/fixtures/scientific_presentation/legacy_visual_result_v1.json, legacy_print_snapshot_v1.json",
+        "materialized": [
+          "tests/fixtures/scientific_presentation/legacy_visual_result_v1.json",
+          "tests/fixtures/scientific_presentation/legacy_print_snapshot_v1.json"
+        ]
+      },
+      "covers_scenarios": [
+        "sc16"
+      ],
+      "expected_properties": [
+        "legacy не получает новые метаданные задним числом",
+        "ограничения legacy объяснены (mapped/unresolved)"
+      ]
+    },
+    {
+      "corpus_id": "corpus_timezone_annual",
+      "title": "Годовые метки, date-only, UTC и не-UTC timezone",
+      "source": {
+        "kind": "recipe",
+        "reference": "четыре ряда: годовые метки, date-only, UTC, не-UTC timezone"
+      },
+      "covers_scenarios": [
+        "sc04"
+      ],
+      "expected_properties": [
+        "метка/наблюдение не переезжают в другой период",
+        "подписи дат детерминированы"
+      ]
+    }
+  ],
+  "passport_matrix": [
+    {
+      "matrix_id": "pm-01-p01-single-start",
+      "title": "P01 single: паспорт «Загрузка» (start)",
+      "object": "паспорт свойств ряда стадии start",
+      "stage": "start",
+      "universe": "single",
+      "mode": "single",
+      "source": "POST /dataset/passport/start → durable rs-record pgv-passport:{snapshot_id}",
+      "print_form": "P01",
+      "delivery": "PNG либо ZIP страниц + metadata JSON (output_format решает)",
+      "confirmation": "created (reused при равном fingerprint)",
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc17",
+        "sc18",
+        "sc20"
+      ],
+      "points": [
+        "builders P01 pgv.passport_documents/3",
+        "profile входит в identity"
+      ]
+    },
+    {
+      "matrix_id": "pm-02-p01-single-validation",
+      "title": "P01 single: паспорт «Валидация» (validation)",
+      "object": "паспорт свойств ряда стадии validation",
+      "stage": "validation",
+      "universe": "single",
+      "mode": "single",
+      "source": "POST /dataset/passport/validation → durable rs-record",
+      "print_form": "P01",
+      "delivery": "PNG либо ZIP + metadata JSON",
+      "confirmation": "created",
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc18",
+        "sc20"
+      ],
+      "points": [
+        "метаданные фактического снимка после валидации"
+      ]
+    },
+    {
+      "matrix_id": "pm-03-p01-single-exit",
+      "title": "P01 single: паспорт «Предобработка» (exit)",
+      "object": "паспорт свойств ряда стадии exit",
+      "stage": "exit",
+      "universe": "single",
+      "mode": "single",
+      "source": "POST /dataset/passport/exit → durable rs-record",
+      "print_form": "P01",
+      "delivery": "PNG либо ZIP + metadata JSON",
+      "confirmation": "created",
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc18",
+        "sc20"
+      ],
+      "points": [
+        "исходные/производные единицы и capture-time"
+      ]
+    },
+    {
+      "matrix_id": "pm-04-p01-single-modeling_entry",
+      "title": "P01 single: паспорт «Для моделирования» (modeling_entry)",
+      "object": "паспорт стадии modeling_entry + выбранное подтверждение",
+      "stage": "modeling_entry",
+      "universe": "single",
+      "mode": "single",
+      "source": "durable rs-record исходного снимка; подтверждение — отдельно (не четвёртый паспорт)",
+      "print_form": "P01",
+      "delivery": "PNG либо ZIP + metadata JSON",
+      "confirmation": "created | reused (явный факт выбранного подтверждения)",
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc18",
+        "sc20"
+      ],
+      "points": [
+        "§5.5: физический снимок + факт подтверждения"
+      ]
+    },
+    {
+      "matrix_id": "pm-05-p01-single-panel_entry",
+      "title": "P01 single: панельный паспорт (panel_entry)",
+      "object": "панельный снимок + подтверждение panel_entry",
+      "stage": "panel_entry",
+      "universe": "panel",
+      "mode": "single",
+      "source": "POST /v1/session/modeling/panel/passport[/confirm] → durable rs-record",
+      "print_form": "P01",
+      "delivery": "PNG либо ZIP + metadata JSON",
+      "confirmation": "created (unchanged=False по конвенции подтверждения)",
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc18",
+        "sc20"
+      ],
+      "points": [
+        "entity/date/target и охват сущностей явны; не смешивать с single-universe"
+      ]
+    },
+    {
+      "matrix_id": "pm-06-p01-set-trajectory",
+      "title": "P01 set: комплект траектории по checkpoint",
+      "object": "frozen stage_refs подтверждения (start/validation/exit/panel)",
+      "stage": null,
+      "universe": "not_applicable",
+      "mode": "set",
+      "source": "checkpoint_id → frozen stage_refs; missing → явные gap-записи",
+      "print_form": "P01",
+      "delivery": "ZIP комплект (mode=set сохраняет формат комплекта)",
+      "confirmation": "checkpoint + flags created/reused",
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc17",
+        "sc19",
+        "sc20"
+      ],
+      "points": [
+        "stage-alias дедупликация по snapshot_ref",
+        "каждый физический паспорт с новой страницы"
+      ]
+    },
+    {
+      "matrix_id": "pm-07-p01-set-explicit-refs",
+      "title": "P01 set: комплект явно выбранных rs-ref без checkpoint",
+      "object": "явные snapshot_refs (накопленные паспорта до EDA)",
+      "stage": null,
+      "universe": "not_applicable",
+      "mode": "set",
+      "source": "snapshot_refs (API поддерживает; UI добавляет SVIS-16)",
+      "print_form": "P01",
+      "delivery": "ZIP комплект + metadata JSON",
+      "confirmation": "не фабрикуется (отсутствующие подтверждения не выдумываются)",
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc20",
+        "sc21"
+      ],
+      "points": [
+        "не смешивать с checkpoint-траекторией"
+      ]
+    },
+    {
+      "matrix_id": "pm-08-p02-compare-checkpoint",
+      "title": "P02 compare: сравнение по checkpoint-траектории",
+      "object": "frozen comparison траектории",
+      "stage": null,
+      "universe": "not_applicable",
+      "mode": "compare",
+      "source": "checkpoint_id → frozen pgv.passport_comparison/1",
+      "print_form": "P02",
+      "delivery": "PNG либо ZIP + metadata JSON",
+      "confirmation": "confirmation печатается отдельной строкой",
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc17",
+        "sc19"
+      ],
+      "points": [
+        "нулевой знаменатель relative delta объясняется явно"
+      ]
+    },
+    {
+      "matrix_id": "pm-09-p02-compare-two-refs",
+      "title": "P02 compare: ровно два явных снимка (направление A→B)",
+      "object": "пара исторических/текущих rs-ref",
+      "stage": null,
+      "universe": "not_applicable",
+      "mode": "compare",
+      "source": "snapshot_refs (ровно 2); направление A→B показано",
+      "print_form": "P02",
+      "delivery": "PNG либо ZIP + metadata JSON",
+      "confirmation": "n/a",
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc19"
+      ],
+      "points": [
+        "context/target/schema/universe и ограничения сопоставимости"
+      ]
+    },
+    {
+      "matrix_id": "pm-10-p01-history-version",
+      "title": "P01 single: историческая версия из истории паспортов",
+      "object": "выбранный исторический rs-ref",
+      "stage": null,
+      "universe": "not_applicable",
+      "mode": "single",
+      "source": "list_passport_snapshots → выбранный rs-ref (без «последнего» по умолчанию)",
+      "print_form": "P01",
+      "delivery": "PNG либо ZIP + metadata JSON",
+      "confirmation": "исторический факт снимка",
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc18"
+      ],
+      "points": [
+        "доступ не зависит от активного DataFrame/current-context CAS"
+      ]
+    },
+    {
+      "matrix_id": "pm-11-p02-history-pair",
+      "title": "P02 compare: историческая пара версий",
+      "object": "две исторические версии",
+      "stage": null,
+      "universe": "not_applicable",
+      "mode": "compare",
+      "source": "два явных rs-ref из истории",
+      "print_form": "P02",
+      "delivery": "PNG либо ZIP + metadata JSON",
+      "confirmation": "n/a",
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc19"
+      ],
+      "points": [
+        "N-way UI не обещается без отдельного решения"
+      ]
+    },
+    {
+      "matrix_id": "pm-12-reused-confirmation",
+      "title": "Reused-подтверждение без дубликата физического паспорта",
+      "object": "modeling_entry reused-алиас исходного снимка",
+      "stage": "modeling_entry",
+      "universe": "single",
+      "mode": "workflow",
+      "source": "checkpoint.flags.reused=true → тот же физический rs-ref (AC11)",
+      "print_form": "P01",
+      "delivery": "подтверждение печатается отдельно, копия не создаётся",
+      "confirmation": "reused",
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc18"
+      ],
+      "points": [
+        "reused ≠ unchanged: ссылка на физический источник"
+      ]
+    },
+    {
+      "matrix_id": "pm-13-unchanged-tristate",
+      "title": "Unchanged tri-state с основанием (VIS-02)",
+      "object": "confirmation.unchanged true/false/unknown",
+      "stage": "modeling_entry",
+      "universe": "single",
+      "mode": "workflow",
+      "source": "unchanged_basis: доказательство refs > явный флаг > неизвестность",
+      "print_form": "P01",
+      "delivery": "честные фразы трёх состояний в печати",
+      "confirmation": "unchanged: true/false/null + основание",
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc19"
+      ],
+      "points": [
+        "явный false не превращается в true"
+      ]
+    },
+    {
+      "matrix_id": "pm-14-panel-build-confirm",
+      "title": "Панельный паспорт: build → confirm → скачивание сохранённого источника",
+      "object": "PanelContourSection workflow",
+      "stage": "panel_entry",
+      "universe": "panel",
+      "mode": "workflow",
+      "source": "POST panel/passport → facts → POST panel/passport/confirm",
+      "print_form": "P01",
+      "delivery": "P01 сохранённого панельного снимка/подтверждения",
+      "confirmation": "panel-entry-confirmed",
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc18"
+      ],
+      "points": [
+        "экспорт не запускает capture автоматически"
+      ]
+    },
+    {
+      "matrix_id": "pm-15-set-partial-gaps",
+      "title": "Missing/corrupt в комплекте: partial с явными gap-записями",
+      "object": "комплект с отсутствующим/повреждённым снимком",
+      "stage": null,
+      "universe": "not_applicable",
+      "mode": "set",
+      "source": "content_status missing_artifact|corrupt → gap-записи",
+      "print_form": "P01",
+      "delivery": "partial-форма без выдуманных значений",
+      "confirmation": "n/a",
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc20"
+      ],
+      "points": [
+        "uniform-detail нормализация, без фабрикации паспорта"
+      ]
+    },
+    {
+      "matrix_id": "pm-16-metadata-after-reload",
+      "title": "Metadata JSON и основной файл после reload (F21)",
+      "object": "готовый P01/P02 job",
+      "stage": null,
+      "universe": "not_applicable",
+      "mode": "workflow",
+      "source": "ready job metadata_url + повторный листинг документов",
+      "print_form": "P01",
+      "delivery": "основной файл + metadata JSON доступны повторно; новые jobs чтением не создаются",
+      "confirmation": "n/a",
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc22"
+      ],
+      "points": [
+        "sidecar и main-job listing собираются разными путями — риск F21"
+      ]
+    },
+    {
+      "matrix_id": "pm-17-profile-choice",
+      "title": "Явный выбор профиля печати (A4 portrait/landscape/figure)",
+      "object": "профиль печатной формы",
+      "stage": null,
+      "universe": "not_applicable",
+      "mode": "workflow",
+      "source": "profileId в builder identity; сейчас default figure-landscape",
+      "print_form": "P01",
+      "delivery": "выбор сохраняется в документе/preview",
+      "confirmation": "n/a",
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc14",
+        "sc20"
+      ],
+      "points": [
+        "целевой default P01/P02 — A4 portrait (SVIS-11/16)"
+      ]
+    },
+    {
+      "matrix_id": "pm-18-d02-not-p01",
+      "title": "D02 не подменяет P01 (AC22)",
+      "object": "D-каталог D02 «Паспорт источника»",
+      "stage": null,
+      "universe": "not_applicable",
+      "mode": "workflow",
+      "source": "kinds=[D02] rs-записи — самостоятельный вид D-каталога",
+      "print_form": "P01",
+      "delivery": "single не подменяется latest или D02",
+      "confirmation": "n/a",
+      "acceptance": {
+        "source": "pending",
+        "freeze": "pending",
+        "print": "pending"
+      },
+      "criteria": [
+        "sc18"
+      ],
+      "points": [
+        "явная подпись разведения D02/P01 + тест-гвард"
+      ]
+    }
+  ],
+  "scenario_catalog": [
+    {
+      "scenario_id": "sc01",
+      "title": "Нерегулярные даты с интервалами 1 и 30 дней: расстояния отражают шкалу времени",
+      "covered_by": [
+        {
+          "kind": "corpus",
+          "id": "corpus_irregular_intervals"
+        },
+        {
+          "kind": "scene",
+          "id": "upload.chart.series"
+        },
+        {
+          "kind": "scene",
+          "id": "validation.formats.chart"
+        },
+        {
+          "kind": "scene",
+          "id": "preprocessing.regularity.overview"
+        }
+      ]
+    },
+    {
+      "scenario_id": "sc02",
+      "title": "NaN/NaT, пропущенный период, разрыв окна: причины и количества известны",
+      "covered_by": [
+        {
+          "kind": "corpus",
+          "id": "corpus_missing_gaps"
+        },
+        {
+          "kind": "scene",
+          "id": "upload.quality.teaser"
+        },
+        {
+          "kind": "scene",
+          "id": "preprocessing.missing.overview"
+        },
+        {
+          "kind": "scene",
+          "id": "preprocessing.stationarity.overview"
+        }
+      ]
+    },
+    {
+      "scenario_id": "sc03",
+      "title": "Дубли и две entity на одной дате: нет соединяющей линии без явного решения",
+      "covered_by": [
+        {
+          "kind": "corpus",
+          "id": "corpus_duplicate_dates"
+        },
+        {
+          "kind": "corpus",
+          "id": "corpus_panel_two_entities"
+        },
+        {
+          "kind": "scene",
+          "id": "upload.structure.schema"
+        },
+        {
+          "kind": "scene",
+          "id": "modeling.panel.metrics"
+        }
+      ]
+    },
+    {
+      "scenario_id": "sc04",
+      "title": "Год, date-only, UTC и другая timezone: метки не переезжают в другой период",
+      "covered_by": [
+        {
+          "kind": "corpus",
+          "id": "corpus_timezone_annual"
+        },
+        {
+          "kind": "scene",
+          "id": "upload.chart.series"
+        },
+        {
+          "kind": "scene",
+          "id": "eda.seasonality.spectrum"
+        }
+      ]
+    },
+    {
+      "scenario_id": "sc05",
+      "title": "2 признака с одинаковыми числами и разными единицами: identity меняется",
+      "covered_by": [
+        {
+          "kind": "corpus",
+          "id": "corpus_multi_unit_features"
+        },
+        {
+          "kind": "corpus",
+          "id": "corpus_derived_columns"
+        },
+        {
+          "kind": "scene",
+          "id": "upload.overview.tech_table"
+        },
+        {
+          "kind": "scene",
+          "id": "eda.descriptive.stats"
+        }
+      ]
+    },
+    {
+      "scenario_id": "sc06",
+      "title": "Dataset/source неизвестны или источник синтетический: честная маркировка",
+      "covered_by": [
+        {
+          "kind": "corpus",
+          "id": "corpus_regular_monthly_n150"
+        },
+        {
+          "kind": "scene",
+          "id": "navigator.upload.chart.series"
+        },
+        {
+          "kind": "future_task",
+          "id": "SVIS-05"
+        }
+      ]
+    },
+    {
+      "scenario_id": "sc07",
+      "title": "LTTB/window/DB limit/head-tail: объём, выборка и показанные точки различаются",
+      "covered_by": [
+        {
+          "kind": "corpus",
+          "id": "corpus_large_volume"
+        },
+        {
+          "kind": "corpus",
+          "id": "corpus_db_truncation"
+        },
+        {
+          "kind": "scene",
+          "id": "upload.overview.preview"
+        },
+        {
+          "kind": "scene",
+          "id": "upload.distribution.scatter"
+        },
+        {
+          "kind": "scene",
+          "id": "upload.overview.preview#full"
+        }
+      ]
+    },
+    {
+      "scenario_id": "sc08",
+      "title": "Toggle серий, ACF→PACF, сортировка таблицы, entity/filter: frozen selection соответствует экрану",
+      "covered_by": [
+        {
+          "kind": "scene",
+          "id": "eda.correlation.acf_pacf"
+        },
+        {
+          "kind": "scene",
+          "id": "upload.chart.decomposition_series"
+        },
+        {
+          "kind": "scene",
+          "id": "forecasting.forecast.panel_chart"
+        },
+        {
+          "kind": "scene",
+          "id": "modeling.panel.metrics"
+        },
+        {
+          "kind": "scene",
+          "id": "eda.validation_strategy.windows"
+        }
+      ]
+    },
+    {
+      "scenario_id": "sc09",
+      "title": "Forecast bounds ниже/выше/через ноль, alpha≠0.05: реальный интервал и уровень",
+      "covered_by": [
+        {
+          "kind": "corpus",
+          "id": "corpus_negative_zero_crossing"
+        },
+        {
+          "kind": "scene",
+          "id": "forecasting.forecast.chart"
+        },
+        {
+          "kind": "scene",
+          "id": "modeling.backtest.oof"
+        },
+        {
+          "kind": "scene",
+          "id": "eda.distribution.tests"
+        }
+      ]
+    },
+    {
+      "scenario_id": "sc10",
+      "title": "Таблица с 1/4/20 колонками и null: заголовки, единицы, NA, точность",
+      "covered_by": [
+        {
+          "kind": "scene",
+          "id": "upload.overview.preview"
+        },
+        {
+          "kind": "scene",
+          "id": "validation.data_types.matrix"
+        },
+        {
+          "kind": "scene",
+          "id": "modeling.workflow.overview"
+        },
+        {
+          "kind": "scene",
+          "id": "forecasting.monitoring.d12"
+        }
+      ]
+    },
+    {
+      "scenario_id": "sc11",
+      "title": "Signed correlation / доля / NA / constant matrix: domain/center/palette, NA≠0",
+      "covered_by": [
+        {
+          "kind": "corpus",
+          "id": "corpus_constant_series"
+        },
+        {
+          "kind": "scene",
+          "id": "preprocessing.missing.coverage_matrix"
+        },
+        {
+          "kind": "scene",
+          "id": "eda.feature_select.matrix"
+        },
+        {
+          "kind": "scene",
+          "id": "eda.ih.conditional_map"
+        }
+      ]
+    },
+    {
+      "scenario_id": "sc12",
+      "title": "Mixed с двумя chart sections и таблицей: каждая секция со своим ID/контентом",
+      "covered_by": [
+        {
+          "kind": "scene",
+          "id": "preprocessing.stationarity.overview"
+        },
+        {
+          "kind": "scene",
+          "id": "eda.ih.results"
+        },
+        {
+          "kind": "scene",
+          "id": "tasks.causes.fold_importance"
+        },
+        {
+          "kind": "scene",
+          "id": "navigator.upload.passport.groups"
+        },
+        {
+          "kind": "future_task",
+          "id": "SVIS-10"
+        }
+      ]
+    },
+    {
+      "scenario_id": "sc13",
+      "title": "Fresh upload, restore, старый UI после обновления данных: result token/CAS ловит смешение",
+      "covered_by": [
+        {
+          "kind": "corpus",
+          "id": "corpus_regular_monthly_n150"
+        },
+        {
+          "kind": "scene",
+          "id": "upload.chart.series"
+        },
+        {
+          "kind": "future_task",
+          "id": "SVIS-13"
+        }
+      ]
+    },
+    {
+      "scenario_id": "sc14",
+      "title": "A4 после figure, изменение только подписи/единицы: новая версия печатного входа",
+      "covered_by": [
+        {
+          "kind": "passport_matrix",
+          "id": "pm-17-profile-choice"
+        },
+        {
+          "kind": "future_task",
+          "id": "SVIS-09"
+        },
+        {
+          "kind": "future_task",
+          "id": "SVIS-11"
+        }
+      ]
+    },
+    {
+      "scenario_id": "sc15",
+      "title": "Узкий экран/expanded и A4: научное содержание одинаково, layout не влияет на выборку",
+      "covered_by": [
+        {
+          "kind": "scene",
+          "id": "eda.correlation.acf_pacf"
+        },
+        {
+          "kind": "scene",
+          "id": "preprocessing.stationarity.overview"
+        },
+        {
+          "kind": "future_task",
+          "id": "SVIS-04"
+        }
+      ]
+    },
+    {
+      "scenario_id": "sc16",
+      "title": "Старый snapshot v1 после обновления: не меняется и не дополняется задним числом",
+      "covered_by": [
+        {
+          "kind": "corpus",
+          "id": "corpus_legacy_v1_snapshot"
+        },
+        {
+          "kind": "future_task",
+          "id": "SVIS-09"
+        }
+      ]
+    },
+    {
+      "scenario_id": "sc17",
+      "title": "Верхний колонтитул V01/P01/P02, включая продолжения/gap-страницу: дословно, один раз на страницу",
+      "covered_by": [
+        {
+          "kind": "passport_matrix",
+          "id": "pm-01-p01-single-start"
+        },
+        {
+          "kind": "passport_matrix",
+          "id": "pm-06-p01-set-trajectory"
+        },
+        {
+          "kind": "passport_matrix",
+          "id": "pm-08-p02-compare-checkpoint"
+        },
+        {
+          "kind": "scene",
+          "id": "upload.chart.series"
+        },
+        {
+          "kind": "future_task",
+          "id": "SVIS-10"
+        }
+      ]
+    },
+    {
+      "scenario_id": "sc18",
+      "title": "Start/validation/exit/modeling_entry и panel_entry, несколько версий: каждый скачивается отдельно, single не подменяется latest или D02",
+      "covered_by": [
+        {
+          "kind": "passport_matrix",
+          "id": "pm-01-p01-single-start"
+        },
+        {
+          "kind": "passport_matrix",
+          "id": "pm-04-p01-single-modeling_entry"
+        },
+        {
+          "kind": "passport_matrix",
+          "id": "pm-05-p01-single-panel_entry"
+        },
+        {
+          "kind": "passport_matrix",
+          "id": "pm-10-p01-history-version"
+        },
+        {
+          "kind": "passport_matrix",
+          "id": "pm-18-d02-not-p01"
+        },
+        {
+          "kind": "scene",
+          "id": "upload.passport.panel"
+        }
+      ]
+    },
+    {
+      "scenario_id": "sc19",
+      "title": "Comparison на остановке и историческая пара/траектория: те же ordered refs, direction, дельты; нулевой базис объяснён",
+      "covered_by": [
+        {
+          "kind": "passport_matrix",
+          "id": "pm-08-p02-compare-checkpoint"
+        },
+        {
+          "kind": "passport_matrix",
+          "id": "pm-09-p02-compare-two-refs"
+        },
+        {
+          "kind": "passport_matrix",
+          "id": "pm-11-p02-history-pair"
+        },
+        {
+          "kind": "scene",
+          "id": "upload.passport.comparison"
+        }
+      ]
+    },
+    {
+      "scenario_id": "sc20",
+      "title": "P01/P02 single-page/multi-page и комплект из одного паспорта: формат определяется output_format",
+      "covered_by": [
+        {
+          "kind": "passport_matrix",
+          "id": "pm-01-p01-single-start"
+        },
+        {
+          "kind": "passport_matrix",
+          "id": "pm-06-p01-set-trajectory"
+        },
+        {
+          "kind": "passport_matrix",
+          "id": "pm-07-p01-set-explicit-refs"
+        },
+        {
+          "kind": "future_task",
+          "id": "SVIS-16"
+        }
+      ]
+    },
+    {
+      "scenario_id": "sc21",
+      "title": "Паспорта до подтверждения EDA, исторический комплект без checkpoint: без выдуманного modeling_entry",
+      "covered_by": [
+        {
+          "kind": "passport_matrix",
+          "id": "pm-07-p01-set-explicit-refs"
+        },
+        {
+          "kind": "future_task",
+          "id": "SVIS-16"
+        }
+      ]
+    },
+    {
+      "scenario_id": "sc22",
+      "title": "Готовый P01/P02 после reload/restore/возврата в Документы: файл и metadata JSON доступны повторно",
+      "covered_by": [
+        {
+          "kind": "passport_matrix",
+          "id": "pm-16-metadata-after-reload"
+        },
+        {
+          "kind": "future_task",
+          "id": "SVIS-16"
+        }
+      ]
+    },
+    {
+      "scenario_id": "sc23",
+      "title": "Audit/store failure, malicious SVG, timeout/disconnect: нет выдачи bytes, науки на export и ложного settlement",
+      "covered_by": [
+        {
+          "kind": "future_task",
+          "id": "SVIS-13"
+        },
+        {
+          "kind": "future_task",
+          "id": "SVIS-CERT"
+        }
+      ]
+    }
+  ]
+}

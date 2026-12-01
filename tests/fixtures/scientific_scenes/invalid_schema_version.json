@@ -1,0 +1,56 @@
+{
+  "description": "чужая schema_version отвергается",
+  "expected_codes": [
+    "SC_V001_SCHEMA_VERSION_UNKNOWN"
+  ],
+  "mutations": [
+    {
+      "op": "set",
+      "path": [
+        "schema_version"
+      ],
+      "value": "pgv.other/9"
+    },
+    {
+      "op": "set",
+      "path": [
+        "counters"
+      ],
+      "value": {
+        "registry_sites": 92,
+        "view_scenes": 92,
+        "subview_scenes": 1,
+        "mixed_sites": 16,
+        "mixed_sections": 86,
+        "expandable_panel_views": 30,
+        "corpus_datasets": 14,
+        "passport_matrix_rows": 18,
+        "scenarios": 23,
+        "acceptance": {
+          "source": {
+            "pending": 111,
+            "accepted": 0,
+            "not_applicable": 0
+          },
+          "freeze": {
+            "pending": 87,
+            "accepted": 0,
+            "not_applicable": 24
+          },
+          "print": {
+            "pending": 95,
+            "accepted": 0,
+            "not_applicable": 16
+          }
+        }
+      }
+    },
+    {
+      "op": "set",
+      "path": [
+        "inventory_version"
+      ],
+      "value": "sv00-b10287ba49a6eb91"
+    }
+  ]
+}

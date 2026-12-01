@@ -1,0 +1,15 @@
+{
+  "description": "версия инвентаря не совпадает с каноническим FNV-1a/64",
+  "expected_codes": [
+    "SC_V026_INVENTORY_VERSION_MISMATCH"
+  ],
+  "mutations": [
+    {
+      "op": "set",
+      "path": [
+        "inventory_version"
+      ],
+      "value": "sv00-deadbeefdeadbeef"
+    }
+  ]
+}

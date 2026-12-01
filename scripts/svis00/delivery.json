@@ -1,0 +1,81 @@
+{
+  "task": "SVIS-00",
+  "title": "Инвентарь научных сцен и корпус приёмки",
+  "base": "1c09b5d",
+  "schema_version": "pgv.scientific_scene_inventory/1",
+  "inventory_version": "sv00-e112bfd40f487968",
+  "production_deployed": false,
+  "runtime_changed": false,
+  "ddl_required": false,
+  "new_http_routes": 0,
+  "deliverables": {
+    "canonical_ts": "packages/ui/lib/scientificScenes.ts",
+    "json_twin": "config/scientific_scenes.json",
+    "twin_generator": "scripts/svis00/export_inventory.ts",
+    "python_mirror": "apps/api/scientific_scenes.py",
+    "mutation_fixtures": "tests/fixtures/scientific_scenes/ (26 payloads + expected.json manifest)",
+    "fixture_generator": "scripts/svis00/make_mutation_fixtures.py",
+    "python_tests": "tests/unit/test_svis00_scenes.py",
+    "jest_tests": "packages/ui/lib/scientificScenes.test.ts",
+    "adr": "docs/svis00_scenes_adr.md",
+    "spec_update": "spec_passport_graphics_visual.md §6.2",
+    "gate": "scripts/local_gates.py svis-scenes + .github/workflows/svis_scenes.yml",
+    "worklog": "worklog/worklog13.md"
+  },
+  "denominator": {
+    "registry_sites": 92,
+    "view_scenes": 92,
+    "subview_scenes": 1,
+    "mixed_sites": 16,
+    "mixed_sections": 86,
+    "expandable_panel_views": 30,
+    "corpus_datasets": 14,
+    "passport_matrix_rows": 18,
+    "scenarios": 23,
+    "acceptance_records": 111,
+    "full_closure_allowed": false,
+    "statuses": "демо FREEZE/PRINT not_applicable; паспорта FREEZE not_applicable (SVIS-16); 68 V01 — все ступени pending"
+  },
+  "validation": {
+    "tdd": "RED (missing modules, protocols/red_evidence.txt) -> GREEN (protocols/green_evidence.txt)",
+    "python_tests": 27,
+    "jest_tests": 25,
+    "mutation_fixtures": 26,
+    "violation_codes": 26,
+    "typecheck_all": "PASS",
+    "svis_scenes_gate": "PASS (4.2s)",
+    "adjacent_regressions": {
+      "svis_contract_gate": "PASS",
+      "pgv16_coverage_gate": "PASS + unittest OK",
+      "jest_print_schema_registry_scipresentation_backendPayload": "116 PASS",
+      "pytest_pgv01_pgv10": "81 PASS",
+      "auth00_unittest": "63 PASS"
+    },
+    "twin_determinism": "повторная генерация — тот же SHA256 92e1c778…",
+    "routes": {
+      "actual_asgi_check": "PASS (после установки apps/api/requirements.txt в среде)",
+      "actual_api": 288,
+      "inventory_api": 288,
+      "registry_bindings": 292,
+      "inventory_entries": 678,
+      "added": [],
+      "missing": []
+    },
+    "auth00_inventory": "inventory.py --write + --check PASS; reviewed_sources +9; новые surfaces отсутствуют",
+    "pgv1314cert_catalogs": "не затронуты: новый Jest вне выборки print_jest, новый unittest вне pytest SELECTION"
+  },
+  "findings": {
+    "F-S00-01": "navigator.upload.passport.groups: registry renderer_kind=mixed, фактическая разметка только html_cards (реестр не менялся)",
+    "F-S00-02": "preprocessing.regularity.gap_map: обе секции recharts_svg (registry mixed не менялся)",
+    "F-S00-03": "notes реестра расходятся с фактом: eda.stationarity.tests и eda.validation_strategy.windows «Bar×3», eda.distribution.tests KS (факт shapiro/jarque_bera/lilliefors), spectral Bar — только Welch"
+  },
+  "compatibility": {
+    "svis01_contract": "не менялся; per-kind обязательность подвидов остаётся открытой до SVIS-04/10, знаменатель теперь закрыт",
+    "legacy": "старые frozen bytes/refs не меняются; corpus_legacy_v1_snapshot ссылается на фикстуры SVIS-01",
+    "registry_coverage": "PGV-00/16 остаются гейтами классификации маунтов, не научного качества"
+  },
+  "vm_images": "пересборка не требуется: инвентарь не импортируется runtime-путями; следующий coherent release подхватит файлы автоматически",
+  "commit_push": false,
+  "vm_secrets_accessed": false,
+  "zip": "download/CISStat-SVIS00-scenes-corpus.zip (ровно по files.txt, побайтная сверка)"
+}

@@ -1,0 +1,10 @@
+== SVIS-00 GREEN evidence (после реализации) ==
+
+--- Python: python3 -m unittest tests.unit.test_svis00_scenes
+Ran 27 tests in 0.848s
+
+OK
+
+--- Jest: packages/ui/lib/scientificScenes.test.ts
+Test Suites: 1 passed, 1 total
+Tests:       25 passed, 25 total

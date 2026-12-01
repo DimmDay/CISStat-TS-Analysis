@@ -53,12 +53,17 @@
                                      представления: паритет TS/Python/JSON-twin,
                                      отвержение malformed с точными кодами,
                                      дословный колонтитул и честный legacy v1
+  svis-scenes (svis_scenes.yml, push/PR) SVIS-00 инвентарь научных сцен:
+                                     полный знаменатель 92 сайтов + подвиды,
+                                     секции mixed/состояния, честные статусы
+                                     SOURCE/FREEZE/PRINT, каталог §8, корпус
+                                     датасетов, паспортная матрица §5.5
   session-postgres (test.yml + V2.3) live PG session backend: CAS/TTL/REST;
                                      нужен disposable CISSTAT_TEST_PG_DSN
   jest    (jest.yml,     push/PR)   npm ci + test:ci + renderer build + typecheck:all
   pytest  (test.yml,     ТОЛЬКО develop/refactor/*) полный python -m pytest tests/
 
-По умолчанию (пуш в main): svis-contract + pgv-png-overflow + admin-resources + pgv-png-ssr + pgv-png + pgv16 + pgv1314cert + pgv14 + personal-demo + kabinet-demo-cert + warmup + authcert + auth25 + auth24 + auth23 + auth22 + auth21 + auth20 + auth19 + auth18 + auth17 + auth16 + auth15 + auth14 + auth13 + auth12 + auth11 + auth10 + auth09 + auth08 + auth06 + auth07 + auth05 + auth04 + auth03 + auth02 + auth01 + auth00 + rules + jest. Для пуша в
+По умолчанию (пуш в main): svis-scenes + svis-contract + pgv-png-overflow + admin-resources + pgv-png-ssr + pgv-png + pgv16 + pgv1314cert + pgv14 + personal-demo + kabinet-demo-cert + warmup + authcert + auth25 + auth24 + auth23 + auth22 + auth21 + auth20 + auth19 + auth18 + auth17 + auth16 + auth15 + auth14 + auth13 + auth12 + auth11 + auth10 + auth09 + auth08 + auth06 + auth07 + auth05 + auth04 + auth03 + auth02 + auth01 + auth00 + rules + jest. Для пуша в
 develop/refactor добавьте --with-pytest. Гейты идут от быстрых к
 тяжёлым; по умолчанию все выбранные выполняются, итог — сводка и
 exit code. Использование в VS Code: интегрированный терминал (Ctrl+`),
@@ -89,6 +94,10 @@ GATES: list[tuple[str, str, str, list[list[str]]]] = [
     ("svis-contract", "svis_contract.yml contracts", "SVIS-01 scientific presentation contract: TS/Python/JSON-twin parity, malformed rejection with exact codes, verbatim platform notice and honest legacy v1 reading", [
         [sys.executable, "-m", "unittest", "tests.unit.test_svis01_contract", "-v"],
         ["node", "node_modules/jest/bin/jest.js", "--runInBand", "--runTestsByPath", "packages/ui/print/scientificPresentation.test.ts"],
+    ]),
+    ("svis-scenes", "svis_scenes.yml scenes", "SVIS-00 scientific scene inventory: full registry denominator, mixed sections/state axes, honest SOURCE/FREEZE/PRINT statuses, §8 scenario catalog, acceptance corpus, passport §5.5 matrix and shared mutation corpus", [
+        [sys.executable, "-m", "unittest", "tests.unit.test_svis00_scenes", "-v"],
+        ["node", "node_modules/jest/bin/jest.js", "--runInBand", "--runTestsByPath", "packages/ui/lib/scientificScenes.test.ts"],
     ]),
     ("pgv-png-overflow", "pgv_png_overflow.yml contracts", "Real frozen SVG geometry, bound terminal refusal and durable job navigation", [
         [sys.executable,"-m","unittest","tests.unit.test_pgv_png_overflow","tests.unit.test_pgv_png_overflow_recovery","-v"],

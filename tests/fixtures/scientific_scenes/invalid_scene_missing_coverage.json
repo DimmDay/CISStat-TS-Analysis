@@ -1,0 +1,56 @@
+{
+  "description": "удалённая view-сцена вскрывает незакрытый сайт реестра",
+  "expected_codes": [
+    "SC_V005_REGISTRY_VIEW_UNCOVERED"
+  ],
+  "mutations": [
+    {
+      "op": "remove",
+      "path": [
+        "scenes",
+        10
+      ]
+    },
+    {
+      "op": "set",
+      "path": [
+        "counters"
+      ],
+      "value": {
+        "registry_sites": 92,
+        "view_scenes": 91,
+        "subview_scenes": 1,
+        "mixed_sites": 16,
+        "mixed_sections": 86,
+        "expandable_panel_views": 30,
+        "corpus_datasets": 14,
+        "passport_matrix_rows": 18,
+        "scenarios": 23,
+        "acceptance": {
+          "source": {
+            "pending": 110,
+            "accepted": 0,
+            "not_applicable": 0
+          },
+          "freeze": {
+            "pending": 87,
+            "accepted": 0,
+            "not_applicable": 23
+          },
+          "print": {
+            "pending": 95,
+            "accepted": 0,
+            "not_applicable": 15
+          }
+        }
+      }
+    },
+    {
+      "op": "set",
+      "path": [
+        "inventory_version"
+      ],
+      "value": "sv00-797bef9edeebea76"
+    }
+  ]
+}

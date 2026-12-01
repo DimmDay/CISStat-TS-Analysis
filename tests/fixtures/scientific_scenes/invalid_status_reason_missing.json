@@ -1,0 +1,59 @@
+{
+  "description": "not_applicable без честной причины",
+  "expected_codes": [
+    "SC_V007_STATUS_REASON_MISSING"
+  ],
+  "mutations": [
+    {
+      "op": "set",
+      "path": [
+        "scenes",
+        0,
+        "acceptance",
+        "reasons"
+      ],
+      "value": {}
+    },
+    {
+      "op": "set",
+      "path": [
+        "counters"
+      ],
+      "value": {
+        "registry_sites": 92,
+        "view_scenes": 92,
+        "subview_scenes": 1,
+        "mixed_sites": 16,
+        "mixed_sections": 86,
+        "expandable_panel_views": 30,
+        "corpus_datasets": 14,
+        "passport_matrix_rows": 18,
+        "scenarios": 23,
+        "acceptance": {
+          "source": {
+            "pending": 111,
+            "accepted": 0,
+            "not_applicable": 0
+          },
+          "freeze": {
+            "pending": 87,
+            "accepted": 0,
+            "not_applicable": 24
+          },
+          "print": {
+            "pending": 95,
+            "accepted": 0,
+            "not_applicable": 16
+          }
+        }
+      }
+    },
+    {
+      "op": "set",
+      "path": [
+        "inventory_version"
+      ],
+      "value": "sv00-8863b95c1abe78cd"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "pgv.scientific_scene_inventory/1",
+  "pgv_task": "SVIS-00",
+  "mutations": [
+    "invalid_adapter_ref_unknown.json",
+    "invalid_component_ref_invalid.json",
+    "invalid_corpus_id_duplicate.json",
+    "invalid_corpus_source_kind.json",
+    "invalid_counters_mismatch.json",
+    "invalid_criteria_empty.json",
+    "invalid_criteria_ref_unknown.json",
+    "invalid_demo_export_forbidden.json",
+    "invalid_field_type_invalid.json",
+    "invalid_field_unknown.json",
+    "invalid_inventory_version_mismatch.json",
+    "invalid_matrix_mode_mismatch.json",
+    "invalid_matrix_row_missing.json",
+    "invalid_mixed_sections_missing.json",
+    "invalid_sc01_covered_by_empty.json",
+    "invalid_sc01_covered_by_unknown.json",
+    "invalid_scene_id_duplicate.json",
+    "invalid_scene_missing_coverage.json",
+    "invalid_schema_version.json",
+    "invalid_section_id_duplicate.json",
+    "invalid_section_kind_unknown.json",
+    "invalid_state_axis_invalid.json",
+    "invalid_status_reason_missing.json",
+    "invalid_status_unknown.json",
+    "invalid_unknown_scene_append.json",
+    "invalid_view_ref_unknown.json"
+  ]
+}

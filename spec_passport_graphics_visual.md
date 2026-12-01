@@ -155,6 +155,46 @@ Runtime v1, wire-форматы, маршруты и DDL этим контрак
 научное содержание представления, перенос в общий печатный presenter остаётся
 задачей SVIS-10.
 
+### 6.2 Инвентарь научных сцен и корпус приёмки pgv.scientific_scene_inventory/1 (SVIS-00)
+
+SVIS-00 (`upgrade_science_visual.md` §6/§8, ADR `docs/svis00_scenes_adr.md`)
+строит полный знаменатель приёмки SOURCE/FREEZE/PRINT для всего контура:
+
+- источники истины: TS `packages/ui/lib/scientificScenes.ts` (самодостаточный
+  модуль; действующий реестр `pgv.visual_registry/1` передаётся параметром),
+  JSON twin `config/scientific_scenes.json` (генератор
+  `scripts/svis00/export_inventory.ts`), Python-зеркало
+  `apps/api/scientific_scenes.py` (чистый stdlib);
+- знаменатель: 92 сайта реестра покрыты сценами 1:1 (scene_id = view_id) плюс
+  подвид `upload.overview.preview#full` («Весь датасет»); 16 mixed-сайтов
+  перечисляют все 86 секций с kind/title; переключаемые состояния зафиксированы
+  state-осями (ACF/PACF/table, decomposition-компоненты, expanded ×30
+  ExpandableChartPanel, панельные секции/entities);
+- статусы: у каждой сцены и каждой строки паспортной матрицы —
+  SOURCE/FREEZE/PRINT ∈ {pending, accepted, not_applicable} с честными
+  причинами. Демо-сцены Навигатора: FREEZE/PRINT not_applicable (демо-экспорт
+  запрещён до отдельного решения). Паспортные сайты: V01-freeze не применяется
+  (durable-слой снимков/checkpoints), печать — через паспортную вертикаль
+  SVIS-16. Экспортируемые 68 видов V01 — все ступени pending;
+- каталог §8: 23 сценария sc01…sc23 с явным покрытием
+  (corpus/scene/passport_matrix/future_task); каждый сценарий обязан иметь
+  хотя бы одну ссылку покрытия;
+- корпус приёмки: 14 именованных синтетических датасетов с честными
+  источниками (existing_generator / existing_fixture / recipe);
+- паспортная матрица §5.5: 18 строк «объект/стадия/confirmation → rs-ref →
+  P01/P02 → профиль/ревизия → PNG/ZIP/JSON», включая reused/unchanged tri-state,
+  partial gaps, metadata после reload (F21), выбор профиля и D02≠P01;
+- знаменатель закрытия: `sceneClosureStatus` — pending любой ступени у любой
+  записи (93 сцены + 18 строк = 111) блокирует полное закрытие (SVIS-CERT);
+- паритет: общий корпус мутаций `tests/fixtures/scientific_scenes`
+  (26 фикстур + manifest `expected.json`) отвергается обоими рантаймами
+  одними кодами SC_V001…SC_V026; default gate `svis-scenes`
+  (`.github/workflows/svis_scenes.yml`).
+
+Registry coverage (PGV-00/PGV-16) остаётся гейтом классификации маунтов и не
+выдаётся за проверку научного качества. Runtime v1, wire-форматы, маршруты и
+DDL этим инвентарём не меняются; новые HTTP-маршруты не вводятся.
+
 ## 7. PNG и печатная композиция
 
 Профили: figure-landscape и A4 portrait/landscape. A4 при 300 ppi — 2480×3508 либо 3508×2480 px. Это физический профиль, не увеличение информативности выборки. Manifest хранит intended size и pixels; PNG содержит pHYs density. UI предлагает «Рисунок»/«Лист A4», не произвольный HTML viewport.

@@ -1,0 +1,57 @@
+{
+  "description": "обязательная строка паспортной матрицы удалена",
+  "expected_codes": [
+    "SC_V015_SCENARIO_COVERED_BY_UNKNOWN",
+    "SC_V017_PASSPORT_MATRIX_INCOMPLETE"
+  ],
+  "mutations": [
+    {
+      "op": "remove",
+      "path": [
+        "passport_matrix",
+        0
+      ]
+    },
+    {
+      "op": "set",
+      "path": [
+        "counters"
+      ],
+      "value": {
+        "registry_sites": 92,
+        "view_scenes": 92,
+        "subview_scenes": 1,
+        "mixed_sites": 16,
+        "mixed_sections": 86,
+        "expandable_panel_views": 30,
+        "corpus_datasets": 14,
+        "passport_matrix_rows": 17,
+        "scenarios": 23,
+        "acceptance": {
+          "source": {
+            "pending": 110,
+            "accepted": 0,
+            "not_applicable": 0
+          },
+          "freeze": {
+            "pending": 86,
+            "accepted": 0,
+            "not_applicable": 24
+          },
+          "print": {
+            "pending": 94,
+            "accepted": 0,
+            "not_applicable": 16
+          }
+        }
+      }
+    },
+    {
+      "op": "set",
+      "path": [
+        "inventory_version"
+      ],
+      "value": "sv00-bb3414e15fd39dd9"
+    }
+  ]
+}

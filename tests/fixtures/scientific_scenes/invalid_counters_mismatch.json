@@ -1,0 +1,16 @@
+{
+  "description": "счётчик-знаменатель расходится с массивами",
+  "expected_codes": [
+    "SC_V019_COUNTERS_MISMATCH"
+  ],
+  "mutations": [
+    {
+      "op": "set",
+      "path": [
+        "counters",
+        "view_scenes"
+      ],
+      "value": 999
+    }
+  ]
+}

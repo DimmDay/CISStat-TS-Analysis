@@ -396,3 +396,86 @@ typography 18, windows_parity, routes, inventory, typecheck, web_builds) и
 evidence_validation; task_certification PGV-13/14 остаются false по
 определению локальных прогонов. Повторный полный ZIP (50 файлов ровно по
 files.txt) заменяет прежний; commit/push/VM secrets не выполнялись.
+
+---
+
+## Task ID: SVIS-00 — Инвентарь научных сцен и корпус приёмки (01.12.2026)
+
+База main@1c09b5d (SVIS-01/hotfix1). Синхронизация по прямому указанию
+тимлида; отдельный checkout не потребовался — работа ведётся в рабочем
+дереве клона, основной INDEX/HEAD/refs не изменялись, commit/push и
+извлечение VM секретов не выполнялись. AGENTS.md соблюдён: проектирование →
+точки изменения → риски → TDD RED→GREEN → AUTH-00 → сборки → task-only ZIP →
+worklog13.
+
+Реализован знаменатель приёмки pgv.scientific_scene_inventory/1: канон TS
+packages/ui/lib/scientificScenes.ts (самодостаточен без импортов, как
+scientificPresentation.ts; реестр VISUAL_SITE_REGISTRY передаётся параметром,
+view-сцены выводятся 1:1), JSON twin config/scientific_scenes.json
+(генератор scripts/svis00/export_inventory.ts, версия sv00-e112bfd40f487968,
+FNV-1a/64 ядра — тот же канон, что у реестра PGV-16), Python-зеркало
+apps/api/scientific_scenes.py (чистый stdlib) и общий корпус мутаций
+tests/fixtures/scientific_scenes (26 фикстур + expected.json, генератор
+scripts/svis00/make_mutation_fixtures.py; фикстуры — патчи подлинного twin
+добросовестного упаковщика: счётчики/версия пересчитываются после мутаций,
+исключения — сами счётчики и версия).
+
+Состав знаменателя: 93 сцены (92 сайта реестра 1:1 + подвид
+upload.overview.preview#full «Весь датасет»), 86 секций на всех 16
+mixed-сайтах (состав сверен с фактическими компонентами), state-оси
+(panel_display normal/expanded ×30 ExpandableChartPanel; display
+acf/pacf/table; max_lags; components декомпозиции; overview_tab;
+panel_section/entities_visible/panel_contour), print_sections с
+переопределениями ih_conditional/passport_record/passport_comparison.
+Честные статусы: демо-сцены FREEZE/PRINT not_applicable с причиной (экспорт
+демо запрещён до отдельного решения), паспортные сайты FREEZE not_applicable
+(durable-слой снимков/checkpoints), PRINT pending через SVIS-16; 68 V01 —
+все ступени pending. Каталог §8 sc01…sc23 с обязательным покрытием
+(corpus/scene/passport_matrix/future_task), корпус 14 именованных датасетов
+(existing_generator/existing_fixture/recipe; recipe без materialized),
+паспортная матрица §5.5 из 18 строк pm-01…pm-18 (single×5 стадий с
+panel_entry, set checkpoint/явные refs, compare checkpoint/два
+refs/историческая пара, reused, unchanged tri-state, partial gaps, metadata
+после reload (F21), профиль, D02≠P01). sceneClosureStatus: 111 записей
+приёмки (93+18), pending блокирует full_closure_allowed. Registry coverage
+PGV-00/16 не выдаётся за проверку научного качества — зафиксировано в §6.2.
+
+TDD: RED на отсутствующих модулях сохранён в
+scripts/svis00/protocols/red_evidence.txt (Python ModuleNotFoundError,
+Jest TS2307), затем GREEN: unittest tests.unit.test_svis00_scenes 27 PASS,
+Jest packages/ui/lib/scientificScenes.test.ts 25 PASS. 26 кодов
+SC_V001…SC_V026 отвергают корпус мутаций идентично в обоих рантаймах;
+DoD-сценарий выполнен: append сцены с несуществующим view_id отвергается
+(SC_V004), удалённая сцена вскрывает незакрытый сайт реестра (SC_V005),
+знаменатель не расширяется молча. Фикс-след TDD-цикла: regex matrix_id
+допускает дефисы (pm-XX-…-…), экспортируемый фильтр исключает subview,
+счётчик не растёт на невалидном статусе (SC_V006 без KeyError/NaN), append
+резолвит полный путь, EXPANDABLE-ось добавляется 30 view без дублей осей.
+
+Роуты не затронуты: фактический ASGI check_routes PASS (actual288 =
+inventory288, bindings292, entries678, added/missing пусты; после установки
+apps/api/requirements.txt в среде — прежняя средовая граница, не дельта).
+AUTH-00: новых discovery-surfaces нет; reviewed_sources +9 (инвентарь TS/Jest,
+twin, зеркало, генераторы, unittest, workflow, ADR), fingerprints обновлены
+inventory.py --write, --check PASS, unittest auth00 63/63. Новый default gate
+svis-scenes (unittest + Jest) зарегистрирован перед svis-contract, docstring/
+local_gates.md обновлены, .github/workflows/svis_scenes.yml (Ubuntu/Windows).
+Гейт локально PASS (4.2s). Смежные регрессии: svis-contract PASS, pgv16
+coverage_gate PASS + test_pgv16_coverage_gate OK, Jest printSchema/registry
+coverage/scientificPresentation/backendPayload 116 PASS, pytest pgv01+pgv10
+81 PASS, npm run typecheck:all PASS. Twin побайтно детерминирован
+(повторная генерация — тот же SHA256). Каталоги pgv1314cert не затронуты:
+новый Jest-файл вне выборки print_jest, новый unittest вне pytest SELECTION.
+
+Runtime/wire/DDL/образы VM не меняются: инвентарь не импортируется
+действующими runtime-путями (модуль вне barrel index.ts), пересборка образов
+не требуется. Находки SVIS-00 зафиксированы в notes сцен без правки реестра:
+navigator.upload.passport.groups фактически html_cards-only,
+preprocessing.regularity.gap_map — обе секции recharts_svg, notes «Bar×3»
+(eda.stationarity.tests, eda.validation_strategy.windows) и KS
+(eda.distribution.tests) расходятся с фактическим составом; решение о правке
+реестра — за SVIS-04/10 при переносе presenters. Все статусы приёмки остаются
+pending — эта поставка строит знаменатель и критерии, не приёмки; полное
+закрытие — SVIS-CERT. Спецификация дополнена §6.2; ADR
+docs/svis00_scenes_adr.md. Task-only ZIP по scripts/svis00/files.txt выложен
+в download/; commit/push/VM secrets не выполнялись.

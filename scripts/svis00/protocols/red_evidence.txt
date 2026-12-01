@@ -1,0 +1,15 @@
+== SVIS-00 RED evidence (база main@1c09b5d, до реализации) ==
+
+--- Python: python3 -m unittest tests.unit.test_svis00_scenes
+E
+======================================================================
+ERROR: test_svis00_scenes (unittest.loader._FailedTest.test_svis00_scenes)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_svis00_scenes
+Traceback (most recent call last):
+  File "/home/z/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+
+--- Jest: node node_modules/jest/bin/jest.js --runTestsByPath packages/ui/lib/scientificScenes.test.ts
+    [96mpackages/ui/lib/scientificScenes.test.ts[0m:[93m33[0m:[93m8[0m - [91merror[0m[90m TS2307: [0mCannot find module './scientificScenes' or its corresponding type declarations.
+Test Suites: 1 failed, 1 total

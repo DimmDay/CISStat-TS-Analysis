@@ -1,0 +1,59 @@
+{
+  "description": "дубль scene_id + рассинхрон с view_id",
+  "expected_codes": [
+    "SC_V002_SCENE_ID_DUPLICATE",
+    "SC_V003_SCENE_ID_MALFORMED"
+  ],
+  "mutations": [
+    {
+      "op": "set",
+      "path": [
+        "scenes",
+        1,
+        "scene_id"
+      ],
+      "value": "navigator.upload.chart.series"
+    },
+    {
+      "op": "set",
+      "path": [
+        "counters"
+      ],
+      "value": {
+        "registry_sites": 92,
+        "view_scenes": 92,
+        "subview_scenes": 1,
+        "mixed_sites": 16,
+        "mixed_sections": 86,
+        "expandable_panel_views": 30,
+        "corpus_datasets": 14,
+        "passport_matrix_rows": 18,
+        "scenarios": 23,
+        "acceptance": {
+          "source": {
+            "pending": 111,
+            "accepted": 0,
+            "not_applicable": 0
+          },
+          "freeze": {
+            "pending": 87,
+            "accepted": 0,
+            "not_applicable": 24
+          },
+          "print": {
+            "pending": 95,
+            "accepted": 0,
+            "not_applicable": 16
+          }
+        }
+      }
+    },
+    {
+      "op": "set",
+      "path": [
+        "inventory_version"
+      ],
+      "value": "sv00-dae79d07ecdb0124"
+    }
+  ]
+}

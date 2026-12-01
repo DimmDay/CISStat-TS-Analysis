@@ -1,0 +1,127 @@
+{
+  "description": "DoD: неизвестная сцена отвергается, знаменатель не расширяется молча",
+  "expected_codes": [
+    "SC_V004_VIEW_REF_UNKNOWN"
+  ],
+  "mutations": [
+    {
+      "op": "append",
+      "path": [
+        "scenes"
+      ],
+      "value": {
+        "scene_id": "upload.chart.nonexistent",
+        "scene_kind": "view",
+        "view_id": "upload.chart.nonexistent",
+        "module_id": "navigator",
+        "renderer_kind": "recharts_svg",
+        "applicability": "static_demo",
+        "component": "packages/ui/components/TimeSeriesLineChart.tsx#chart",
+        "response_source": "pgv-03/upload_series",
+        "semantic_owner": "packages/ui/lib/demoDatasets.ts::DEMO_DATASETS (static demo, не результат исследования)",
+        "view_params": [
+          "static_layout"
+        ],
+        "required_refs": [
+          "demo_dataset_id"
+        ],
+        "print_sections": [
+          "chart"
+        ],
+        "states": [],
+        "sections": [],
+        "acceptance": {
+          "source": "pending",
+          "freeze": "not_applicable",
+          "print": "not_applicable",
+          "reasons": {
+            "freeze": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)",
+            "print": "static_demo: демо-предпросмотр не создаёт результат исследования; экспорт демо запрещён до отдельного решения (план §1, SVIS-05)"
+          }
+        },
+        "criteria": [
+          "sc13"
+        ],
+        "tests": [
+          "packages/ui/components/NavigatorChartPreview.test.tsx",
+          "packages/ui/lib/visualExportRegistry.coverage.test.ts#PGV-00"
+        ]
+      }
+    },
+    {
+      "op": "set",
+      "path": [
+        "counters"
+      ],
+      "value": {
+        "registry_sites": 92,
+        "view_scenes": 93,
+        "subview_scenes": 1,
+        "mixed_sites": 16,
+        "mixed_sections": 86,
+        "expandable_panel_views": 30,
+        "corpus_datasets": 14,
+        "passport_matrix_rows": 18,
+        "scenarios": 23,
+        "acceptance": {
+          "source": {
+            "pending": 112,
+            "accepted": 0,
+            "not_applicable": 0
+          },
+          "freeze": {
+            "pending": 87,
+            "accepted": 0,
+            "not_applicable": 24
+          },
+          "print": {
+            "pending": 95,
+            "accepted": 0,
+            "not_applicable": 16
+          }
+        }
+      }
+    },
+    {
+      "op": "set",
+      "path": [
+        "counters"
+      ],
+      "value": {
+        "registry_sites": 92,
+        "view_scenes": 93,
+        "subview_scenes": 1,
+        "mixed_sites": 16,
+        "mixed_sections": 86,
+        "expandable_panel_views": 30,
+        "corpus_datasets": 14,
+        "passport_matrix_rows": 18,
+        "scenarios": 23,
+        "acceptance": {
+          "source": {
+            "pending": 112,
+            "accepted": 0,
+            "not_applicable": 0
+          },
+          "freeze": {
+            "pending": 87,
+            "accepted": 0,
+            "not_applicable": 25
+          },
+          "print": {
+            "pending": 95,
+            "accepted": 0,
+            "not_applicable": 17
+          }
+        }
+      }
+    },
+    {
+      "op": "set",
+      "path": [
+        "inventory_version"
+      ],
+      "value": "sv00-59f30b4cf0c0fa9e"
+    }
+  ]
+}
