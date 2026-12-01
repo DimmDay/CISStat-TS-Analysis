@@ -13,6 +13,7 @@ apps/standalone/components/StandaloneHome.tsx) для sessions-aware
 логики "рабочий стол vs онбординг/маркетинг".
 """
 from apps.api.scientific import ScientificRoute, scientific_guard
+from apps.api.scientific_dataset_meta import column_units as trusted_column_units
 import logging
 import math
 import re
@@ -35,7 +36,7 @@ from apps.api.column_origin import (
     scope_frame,
     unregister_derived_columns,
 )
-from apps.api.chart_data import MAX_ZOOM_POINTS, build_histogram, build_kde, build_scatter_series, build_timeseries_points
+from apps.api.chart_data import MAX_ZOOM_POINTS, build_histogram, build_kde, build_kde_meta, build_scatter_series, build_timeseries_points
 from apps.api.decomposition_data import build_decomposition, build_decomposition_series
 from apps.api.eda_correlation import build_eda_correlation
 from apps.api.eda_distribution import build_eda_distribution
@@ -219,6 +220,7 @@ from apps.api.schemas import (
     TimeSeriesPoint,
     TimeSeriesResponse,
     TypeConversionResultOut,
+    UnitDeclaration,
     UniquenessProfileOut,
     UploadResponse,
     ValidationCheckItem,
@@ -700,6 +702,11 @@ def get_session_dataset(request: Request, response: Response):
         quality=_compute_quality_teaser(df),
         size_label=session.dataset.size_label,
         parse_warnings=_compute_parse_warnings(df),
+        # SVIS-05: честное происхождение датасета (SVIS-02 DatasetInfo);
+        # legacy-документы без маркировки дают "" -- экран показывает
+        # честное «источник не зафиксирован», не выдуманный kind
+        source_kind=getattr(session.dataset, "source_kind", "") or "",
+        source_description=getattr(session.dataset, "source_description", "") or "",
         error=None,
     )
     # PGV-03: три вида остановки «Обзор» -- один ответ, раздельные срезы
@@ -1575,6 +1582,14 @@ def aggregate_dataset_by_date(
     return PanelAggregateResponse(applied=False, date_col=payload.date_col, func=payload.func, **summary)
 
 
+def _trusted_units_out(session: Any, column: str) -> "UnitDeclaration":
+    """SVIS-05: единицы колонки из доверенного слоя SVIS-02 (XOR
+    {value}|{reason}); единицы НЕ выводятся из значений колонки.
+    Экран подписывает оси только этим фактом, честное unknown --
+    без декларации аналитика."""
+    return UnitDeclaration(**trusted_column_units(session, column))
+
+
 @router.get("/dataset/distribution", response_model=DistributionChartResponse)
 def get_dataset_distribution(
     column: str,
@@ -1646,6 +1661,9 @@ def get_dataset_distribution(
             scatter_original_count=0,
             histogram=[],
             kde=None,
+            # SVIS-05: честные единицы и различённая причина отсутствия KDE
+            units=_trusted_units_out(session, column),
+            kde_not_applicable_reason="KDE не определена: нет непустых значений",
         )
         # PGV-03: «meaningful empty result может экспортироваться с
         # подписью» (§10.1) -- пустой срез честно морозится.
@@ -1665,6 +1683,7 @@ def get_dataset_distribution(
         )
         return empty_distribution
 
+    kde_meta = build_kde_meta(stats_series)
     payload = DistributionChartResponse(
         column=column,
         non_null_count=non_null_count,
@@ -1675,7 +1694,13 @@ def get_dataset_distribution(
         scatter_sampling_method=scatter["sampling_method"],
         scatter_original_count=scatter["original_count"],
         histogram=[HistogramBin(**b) for b in build_histogram(stats_series)],
-        kde=[KdePoint(**p) for p in kde_points] if (kde_points := build_kde(stats_series)) is not None else None,
+        kde=[KdePoint(**p) for p in kde_meta["points"]] if kde_meta["points"] is not None else None,
+        # SVIS-05: доверенные единицы + факты расчёта KDE (метод/полоса)
+        units=_trusted_units_out(session, column),
+        kde_method=kde_meta["method"],
+        kde_bandwidth=kde_meta["bandwidth"],
+        kde_bandwidth_rule=kde_meta["bandwidth_rule"],
+        kde_not_applicable_reason=kde_meta["not_applicable_reason"],
     )
     # PGV-03: шесть видов распределения -- один ответ, раздельные срезы
     # (3 upload + 3 eda.descriptive; AC01: не другой subplot)
@@ -1810,6 +1835,8 @@ def get_dataset_timeseries(column: str, date_column: str, request: Request, resp
         displayed_count=result["displayed_count"],
         lttb_kept_count=result["lttb_kept_count"],
         forced_extra_count=result["forced_extra_count"],
+        # SVIS-05: доверенные единицы признака (XOR, trusted-слой SVIS-02)
+        units=_trusted_units_out(session, column),
     )
     # PGV-03: freeze линейного графика ряда (best-effort)
     _promotion.notify_visual_result(
@@ -1850,7 +1877,7 @@ def get_dataset_decomposition(column: str, date_column: str, request: Request, r
         raise HTTPException(status_code=422, detail=f"Колонка '{column}' не числовая -- декомпозиция недоступна")
 
     result = build_decomposition(df[date_column], df[column], column)
-    payload = DecompositionResponse(**result)
+    payload = DecompositionResponse(**result, units=_trusted_units_out(session, column))
     # PGV-03: freeze бейджей декомпозиции (best-effort)
     _promotion.notify_visual_result(
         request, session,
@@ -1896,7 +1923,7 @@ def get_dataset_decomposition_series(column: str, date_column: str, request: Req
         raise HTTPException(status_code=422, detail=f"Колонка '{column}' не числовая -- декомпозиция недоступна")
 
     result = build_decomposition_series(df[date_column], df[column], column)
-    payload = DecompositionSeriesResponse(**result)
+    payload = DecompositionSeriesResponse(**result, units=_trusted_units_out(session, column))
     # PGV-03: freeze рядов компонент декомпозиции (best-effort)
     _promotion.notify_visual_result(
         request, session,

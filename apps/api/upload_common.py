@@ -238,6 +238,11 @@ def register_uploaded_dataframe(
         quality=_compute_quality_teaser(df),
         size_label=size_label,
         parse_warnings=parse_warnings,
+        # SVIS-05: экран показывает честное происхождение (file/db),
+        # описание -- каноническое безопасное (§5.1: имя файла не выдаётся
+        # за экономический/организационный первоисточник)
+        source_kind=provenance_kind,
+        source_description=safe_source_description(provenance_kind) or "",
         error=None,
     )
     # PGV-PNG-FIX: the upload response is already visible in Overview.

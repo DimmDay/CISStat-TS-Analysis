@@ -1,0 +1,184 @@
+{
+  "_comment": "SVIS-05 SOURCE-пакет: канонические синтетические фиксall-ответы экрана «Загрузка» (этап B, upgrade_science_visual.md §6 SVIS-05). Формы зеркалят аддитивные поля SVIS-05; значения produce'ов синтетические, никаких реальных данных.",
+  "sp_upload_source_version": "pgv.scientific_upload_source/1",
+  "cases": [
+    {
+      "id": "upload_file_fresh",
+      "scene": "новый upload (файловая дорожка)",
+      "upload_response": {
+        "dataset_id": "fx-0001",
+        "name": "sales_2026.csv",
+        "rows": 1200,
+        "columns": 4,
+        "source_kind": "file",
+        "source_description": "Загружено из файла",
+        "preview": {
+          "head": [["date", "revenue", "region", "channel"], ["2025-01-01", "182.4", "RU", "retail"], ["2025-01-02", "171.9", "RU", "retail"]],
+          "tail": [["2025-12-30", "160.2", "RU", "retail"], ["2025-12-31", "188.7", "RU", "retail"]]
+        }
+      },
+      "expected_caption": "Датасет «sales_2026.csv» · источник: файл",
+      "expected_head_tail_skip": "Показаны первые 2 и последние 2 строк · пропущено 1 196 строк середины"
+    },
+    {
+      "id": "restore_file_hydration",
+      "scene": "restore (Продолжить с Home, GET /session/dataset)",
+      "upload_response": {
+        "dataset_id": "fx-0001",
+        "name": "sales_2026.csv",
+        "rows": 1200,
+        "columns": 4,
+        "source_kind": "file",
+        "source_description": "Загружено из файла"
+      },
+      "expected_caption": "Датасет «sales_2026.csv» · источник: файл"
+    },
+    {
+      "id": "demo_kind",
+      "scene": "демо-датасет платформы (POST /session/demo → restore)",
+      "upload_response": {
+        "dataset_id": "demo-sales",
+        "name": "demo_sales.csv (демо-датасет)",
+        "rows": 24,
+        "columns": 3,
+        "source_kind": "demo",
+        "source_description": "Встроенный демонстрационный датасет платформы"
+      },
+      "expected_caption": "Датасет «demo_sales.csv (демо-датасет)» · источник: демо-датасет платформы (синтетические данные)"
+    },
+    {
+      "id": "db_kind",
+      "scene": "БД-дорожка (POST /upload/db/load → restore)",
+      "upload_response": {
+        "dataset_id": "fx-0003",
+        "name": "clickhouse_export",
+        "rows": 8600,
+        "columns": 5,
+        "source_kind": "db",
+        "source_description": "Данные загружены из подключённой базы данных"
+      },
+      "expected_caption": "Датасет «clickhouse_export» · источник: база данных"
+    },
+    {
+      "id": "legacy_unknown",
+      "scene": "legacy-документ без маркировки SVIS-02 (честное неизвестно)",
+      "upload_response": {
+        "dataset_id": "fx-0004",
+        "name": "legacy.csv",
+        "rows": 10,
+        "columns": 2,
+        "source_kind": "",
+        "source_description": ""
+      },
+      "expected_caption": "Датасет «legacy.csv» · источник: не зафиксирован (legacy-данные)"
+    },
+    {
+      "id": "units_declared",
+      "scene": "единицы из доверенного слоя (set_column_meta analyst)",
+      "chart_units": { "value": "млн руб.", "reason": null },
+      "expected_units_subtitle": "Признак: revenue · единицы: млн руб.",
+      "expected_y_axis_label": "Значение, млн руб.",
+      "expected_kde_y_axis_label": "Плотность, 1/млн руб."
+    },
+    {
+      "id": "units_undeclared",
+      "scene": "без декларации аналитика (честное unknown, не выдумка)",
+      "chart_units": { "value": null, "reason": "unknown" },
+      "expected_units_subtitle": "Признак: revenue · единицы: единицы неизвестны",
+      "expected_y_axis_label": "Значение (единицы неизвестны)",
+      "expected_kde_y_axis_label": "Плотность (единицы X неизвестны)"
+    },
+    {
+      "id": "units_demo_not_reported",
+      "scene": "демо-producer не передаёт единицы (закрытый набор SVIS-01)",
+      "chart_units": { "value": null, "reason": "producer_not_reported" },
+      "expected_units_subtitle": "Признак: volume · единицы: единицы не переданы producer'ом"
+    },
+    {
+      "id": "kde_applicable",
+      "scene": "KDE применима: метод/полоса из фактического расчёта",
+      "distribution_meta": {
+        "units": { "value": "млн руб.", "reason": null },
+        "kde_method": "gaussian_kde",
+        "kde_bandwidth": 0.2519,
+        "kde_bandwidth_rule": "scott",
+        "kde_not_applicable_reason": null
+      },
+      "expected_kde_meta_line": "KDE: метод gaussian_kde (scipy) · полоса scott, фактор 0,2519"
+    },
+    {
+      "id": "kde_constant_column",
+      "scene": "KDE неприменима: различённая честная причина",
+      "distribution_meta": {
+        "kde": null,
+        "kde_method": null,
+        "kde_bandwidth": null,
+        "kde_bandwidth_rule": null,
+        "kde_not_applicable_reason": "KDE не определена: константный столбец (нулевая дисперсия)"
+      },
+      "expected_kde_meta_line": "KDE не определена: константный столбец (нулевая дисперсия)"
+    },
+    {
+      "id": "kde_legacy_payload",
+      "scene": "legacy-ответ без меты (строка фактов не фабрикуется)",
+      "distribution_meta": {},
+      "expected_kde_meta_line": null
+    },
+    {
+      "id": "decomposition_result",
+      "scene": "декомпозиция: метод/частота/период из результата",
+      "decomposition": {
+        "applicable": true,
+        "method": "STL",
+        "frequency_label": "дневная (недельная сезонность)",
+        "period_used": 7,
+        "units": { "value": "шт.", "reason": null }
+      },
+      "expected_result_line": "Метод: STL · частота: дневная (недельная сезонность) · период: 7"
+    },
+    {
+      "id": "decomposition_no_period",
+      "scene": "период/частота не переданы producer'ом (честное отсутствие)",
+      "decomposition": {
+        "applicable": true,
+        "method": "STL",
+        "frequency_label": null,
+        "period_used": null,
+        "units": { "value": null, "reason": "unknown" }
+      },
+      "expected_result_line": "Метод: STL · частота: не определена · период: не определён"
+    },
+    {
+      "id": "head_tail_large",
+      "scene": "head/tail превью: явный пропуск середины",
+      "preview": { "total_rows": 12345, "head_row_count": 5, "tail_row_count": 5 },
+      "expected_skip": "Показаны первые 5 и последние 5 строк · пропущено 12 335 строк середины"
+    },
+    {
+      "id": "head_tail_small",
+      "scene": "малый датасет: показаны все строки, середина не фабрикуется",
+      "preview": { "total_rows": 8, "head_row_count": 5, "tail_row_count": 5 },
+      "expected_skip": "Показаны все 8 строк"
+    },
+    {
+      "id": "period_observations",
+      "scene": "период наблюдений ряда (детерминированный UTC)",
+      "points_t": ["2026-01-05T00:00:00Z", "2026-03-01T00:00:00Z"],
+      "time_kind": "date_only",
+      "expected_period": "Период наблюдений: 2026-01-05 … 2026-03-01 (UTC)"
+    },
+    {
+      "id": "period_year_only",
+      "scene": "годовые данные: гранулярность года без сдвига дня",
+      "points_t": ["2020-01-01T00:00:00Z", "2023-01-01T00:00:00Z"],
+      "time_kind": "year_only",
+      "expected_period": "Период наблюдений: 2020 … 2023"
+    },
+    {
+      "id": "axis_ticks_small_values",
+      "scene": "тики осей не сваливают малые числа (§6 SVIS-05)",
+      "axis_values": [0.05, 0.25, 12.5, 450000, 1234567],
+      "expected_axis_labels": ["0,05", "0,25", "12,5", "450 тыс.", "1,23 млн"]
+    }
+  ]
+}

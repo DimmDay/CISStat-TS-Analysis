@@ -460,22 +460,69 @@ def build_histogram(series: pd.Series, nbins: int = DEFAULT_HISTOGRAM_BINS) -> l
     ]
 
 
+def build_kde_meta(series: pd.Series, n_points: int = KDE_CURVE_POINTS) -> dict:
+    """KDE-кривая + ФАКТЫ РАСЧЁТА (SVIS-05, upgrade_science_visual.md §6
+    SVIS-05: «KDE: ... метод/bandwidth из фактического расчёта и честная
+    неприменимость»).
+
+    Возвращает dict:
+      points: [{x, y}] | None -- та же кривая, что build_kde (None --
+        KDE не определена);
+      method: str | None -- фактический оценщик ("gaussian_kde" scipy);
+      bandwidth: float | None -- ФАКТИЧЕСКИЙ коэффициент полосы
+        (Scott-фактор gaussian_kde.factor реального расчёта); полоса НЕ
+        выдумывается: absent при неприменимости;
+      bandwidth_rule: str | None -- правило полосы scipy по умолчанию
+        ("scott");
+      not_applicable_reason: str | None -- различённая честная причина
+        отказа (мало наблюдений / константный столбец / ошибка расчёта);
+        None при успехе. Экран показывает её без наведения мыши, не
+        додумывая причину по отсутствию кривой.
+
+    Единицы плотности (1/ед. X) -- экранная сторона (SVIS-05): этот слой
+    не invent'ит единицы, он отдаёт факт расчёта."""
+    values = series.to_numpy(dtype=float)
+    if len(values) < 2:
+        return _kde_unavailable("Недостаточно наблюдений для KDE (<2 значения)")
+    if float(np.std(values)) == 0.0:
+        # константный столбец -- gaussian_kde падает на вырожденной
+        # матрице ковариации; экран получает явную причину, не тишину
+        return _kde_unavailable("KDE не определена: константный столбец (нулевая дисперсия)")
+    try:
+        kde = scipy_stats.gaussian_kde(values)
+    except Exception as exc:  # noqa: BLE001 -- редкие numerical edge cases scipy
+        return _kde_unavailable(f"KDE не определена: ошибка расчёта плотности ({exc.__class__.__name__})")
+    lo, hi = float(values.min()), float(values.max())
+    xs = np.linspace(lo, hi, n_points)
+    ys = kde(xs)
+    return {
+        "points": [{"x": float(xi), "y": float(yi)} for xi, yi in zip(xs, ys)],
+        "applicable": True,
+        "method": "gaussian_kde",
+        "bandwidth": float(kde.factor),
+        "bandwidth_rule": "scott",
+        "not_applicable_reason": None,
+    }
+
+
+def _kde_unavailable(reason: str) -> dict:
+    """Честная неприменимость KDE: без кривой, без выдуманного метода/полосы."""
+    return {
+        "points": None,
+        "applicable": False,
+        "method": None,
+        "bandwidth": None,
+        "bandwidth_rule": None,
+        "not_applicable_reason": reason,
+    }
+
+
 def build_kde(series: pd.Series, n_points: int = KDE_CURVE_POINTS) -> list[dict] | None:
     """Точки KDE-кривой (scipy.stats.gaussian_kde) по ПОЛНОМУ столбцу.
     None, если KDE не определена: <2 значений или нулевая дисперсия
     (константный столбец -- gaussian_kde падает на вырожденной матрице
-    ковариации)."""
-    values = series.to_numpy(dtype=float)
-    if len(values) < 2 or float(np.std(values)) == 0.0:
-        return None
-    try:
-        kde = scipy_stats.gaussian_kde(values)
-    except Exception:
-        # Защита от редких numerical edge cases scipy (сингулярная
-        # матрица и т.п.) -- клиент получит kde=None и просто не
-        # отрисует кривую, не 500.
-        return None
-    lo, hi = float(values.min()), float(values.max())
-    xs = np.linspace(lo, hi, n_points)
-    ys = kde(xs)
-    return [{"x": float(xi), "y": float(yi)} for xi, yi in zip(xs, ys)]
+    ковариации).
+
+    SVIS-05: обёртка прежней сигнатуры над build_kde_meta (метод/bandwidth/
+    причина -- там); прежние потребители не ломаются."""
+    return build_kde_meta(series, n_points=n_points)["points"]

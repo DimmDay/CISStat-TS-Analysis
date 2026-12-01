@@ -105,6 +105,14 @@ class UploadResponse(BaseModel):
         default_factory=list,
         description="Технические флаги парсинга (кодировка, неверно определённый заголовок) -- пункт 7 контракта вкладки «Загрузка»",
     )
+    source_kind: str = Field(
+        "",
+        description="SVIS-05: честное происхождение 'file'|'db'|'demo' (SVIS-02 DatasetInfo); '' -- legacy-документы без маркировки, экран показывает честное «источник не зафиксирован»",
+    )
+    source_description: str = Field(
+        "",
+        description="SVIS-05: каноническое безопасное описание источника (без DSN/SQL/локальных путей; имя файла не выдаётся за первоисточник)",
+    )
     error: Optional[str] = Field(None, description="Ошибка при загрузке")
 
 
@@ -974,11 +982,30 @@ class KdePoint(BaseModel):
     y: float
 
 
+class UnitDeclaration(BaseModel):
+    """Декларация единиц в XOR-форме SVIS-01/§5.1: ровно одно из
+    {value}|{reason}. Переносится с экран из доверенного слоя
+    scientific_dataset_meta.column_units (SVIS-02): единицы НЕ выводятся
+    из значений колонки; отсутствие декларации -- честная причина
+    ("unknown"), не выдуманное значение. SVIS-05."""
+    value: Optional[str] = Field(None, description="Единицы, заданные аналитиком (XOR с reason)")
+    reason: Optional[str] = Field(
+        None,
+        description="Честная причина отсутствия (закрытый набор SP_UNIT_REASON_TOKENS SVIS-01)",
+    )
+
+
 class DistributionChartResponse(BaseModel):
     """Данные для трёх графиков остановки «Распределение» вкладки
     «Загрузка» -- точечный график, гистограмма, KDE. Реальный расчёт
     (numpy/scipy) над ПОЛНЫМ столбцом сессии, не превью -- тот же
-    принцип, что и в ColumnStatsOut."""
+    принцип, что и в ColumnStatsOut.
+
+    SVIS-05 (аддитивно): units -- доверенные единицы колонки (XOR,
+    trusted-слой SVIS-02; экран подписывает оси без выдумки); kde_method/
+    kde_bandwidth/kde_bandwidth_rule -- факты РЕАЛЬНОГО расчёта KDE
+    (scipy gaussian_kde, Scott); kde_not_applicable_reason -- различённая
+    честная причина отсутствия KDE."""
     column: str
     non_null_count: int
     min: Optional[float] = None
@@ -989,6 +1016,11 @@ class DistributionChartResponse(BaseModel):
     scatter_original_count: int = Field(..., description="Число точек ДО сэмплинга")
     histogram: List[HistogramBin]
     kde: Optional[List[KdePoint]] = Field(None, description="None -- KDE не определена (<2 значений или нулевая дисперсия)")
+    units: Optional[UnitDeclaration] = Field(None, description="Единицы колонки (XOR value/reason) из доверенного слоя; None -- старый бэкенд")
+    kde_method: Optional[str] = Field(None, description="Фактический оценщик KDE ('gaussian_kde') или None при неприменимости")
+    kde_bandwidth: Optional[float] = Field(None, description="Фактический коэффициент полосы (Scott-фактор) или None")
+    kde_bandwidth_rule: Optional[str] = Field(None, description="Правило полосы scipy ('scott') или None")
+    kde_not_applicable_reason: Optional[str] = Field(None, description="Различённая честная причина отсутствия KDE; None при успехе")
 
 
 # ── График (пункт из чата 2026-08-14: остановка «График» между «Превью
@@ -1051,6 +1083,10 @@ class TimeSeriesResponse(BaseModel):
     displayed_count: int = Field(0, description="Число точек данных в ответе")
     lttb_kept_count: Optional[int] = Field(None, description="Точек выбрал LTTB; None -- без сэмплинга")
     forced_extra_count: int = Field(0, description="Точек добавлено сверх LTTB (экстремумы/выбросы/границы gap)")
+    units: Optional[UnitDeclaration] = Field(
+        None,
+        description="SVIS-05: единицы признака (XOR value/reason) из доверенного слоя SVIS-02; None -- старый бэкенд",
+    )
 
 
 class DecompositionResponse(BaseModel):
@@ -1073,6 +1109,10 @@ class DecompositionResponse(BaseModel):
     seasonal_pct: Optional[float] = None
     cyclical_pct: Optional[float] = Field(None, description="Оценочная эвристика, не строгий метод")
     resid_pct: Optional[float] = None
+    units: Optional[UnitDeclaration] = Field(
+        None,
+        description="SVIS-05: единицы признака (XOR) из доверенного слоя; компоненты STL аддитивны -- те же единицы ряда",
+    )
 
 
 class DecompositionSeriesPoint(BaseModel):
@@ -1094,7 +1134,12 @@ class DecompositionSeriesResponse(BaseModel):
 
     applicable/reason -- ТОТ ЖЕ гейт (частота/панельные дубли/точки/
     константа), что и в /dataset/decomposition -- не должны расходиться
-    на одном и том же датасете."""
+    на одном и том же датасете.
+
+    SVIS-05 (аддитивно): period_used/frequency_label -- метод/частота/
+    период ИЗ РЕЗУЛЬТАТА (тот же гейт), экран графика компонент
+    самодостаточен без наведения; units -- единицы ряда (STL аддитивен,
+    компоненты в тех же единицах)."""
     applicable: bool
     reason: Optional[str] = None
     method: Optional[str] = None
@@ -1102,6 +1147,12 @@ class DecompositionSeriesResponse(BaseModel):
     sampling_method: Optional[str] = None
     original_count: int = 0
     points: List[DecompositionSeriesPoint] = Field(default_factory=list)
+    period_used: Optional[int] = Field(None, description="SVIS-05: period, переданный в STL (факт результата)")
+    frequency_label: Optional[str] = Field(None, description="SVIS-05: человекочитаемая частота из результата")
+    units: Optional[UnitDeclaration] = Field(
+        None,
+        description="SVIS-05: единицы ряда (XOR) из доверенного слоя; компоненты STL -- те же единицы",
+    )
 
 
 class PreprocessingDecompositionPointOut(BaseModel):

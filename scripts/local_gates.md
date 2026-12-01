@@ -29,6 +29,54 @@ describeSampling общим корпусом); лестница counts с раз
 manifest: `python scripts/local_gates.py --only svis-primitives,auth00
 --skip-install`. Пересборка образов на VM для этой задачи не требуется.
 
+## SVIS-UPLOAD-SOURCE (02.12.2026)
+
+База 2d6a940, manifest `scripts/svis05/`. Новый default gate
+`svis-upload-source` (зеркало `svis_upload_source.yml`, Ubuntu/Windows):
+unittest `tests.unit.test_svis05_upload_source` + Jest
+`packages/ui/lib/scientificUploadSource.test.ts`,
+`packages/ui/components/DistributionCharts.test.tsx`,
+`packages/ui/components/DecompositionSeriesChart.test.tsx`,
+`packages/ui/components/TimeSeriesLineChart.test.tsx`,
+`packages/ui/components/scientific/FigureFrame.test.tsx`,
+`packages/ui/components/TsAnalysisUpload.test.tsx`,
+`packages/ui/components/NavigatorChartPreview.test.tsx`,
+`packages/ui/components/NavigatorDistributionPreview.test.tsx`,
+`packages/ui/components/TsAnalysisNavigator.test.tsx`. Гейт держит
+эталонный источник «Загрузка» и демо Навигатора (SVIS-05,
+upgrade_science_visual.md §6 SVIS-05, этап B «Источник пилота»): единицы
+признака на экране ИЗ доверенного слоя SVIS-02 (аддитивные `units`
+XOR {value}|{reason} в ответах timeseries/distribution/decomposition(-series);
+без декларации — честное unknown, единицы не выводятся из значений);
+dataset/source в caption каждой научной формы (аддитивные
+`source_kind`/`source_description` UploadResponse: upload/restore/demo,
+legacy "" — честное «не зафиксирован», имя файла не выдаётся за
+первоисточник); KDE метод/полоса из ФАКТИЧЕСКОГО расчёта
+(`build_kde_meta`: scipy gaussian_kde, Scott-фактор) и различённая честная
+неприменимость (мало наблюдений/константный столбец/ошибка/пусто);
+scatter ось X — «Позиция в очищенном ряде» (экран + печатные оси
+CHART_AXES, прежняя вторая ось «Значение» устранена); гистограмма —
+count явный («Число наблюдений»), тики formatAxisNumber без сваливания
+малых чисел в одинаковые подписи; KDE ось Y «Плотность» с обратной
+единицей 1/ед.X при известной единице; декомпозиция — метод/частота/
+период ИЗ РЕЗУЛЬТАТА (`period_used`/`frequency_label` в
+decomposition-series, общий гейт с бейджами), доли без значения — «—»;
+head/tail-превью — ЯВНЫЙ пропуск середины (счётчик из фактического rows)
+с исходными именами колонок; служебный subtitle навигации окна «Обзор»
+убран; составные формы остановок «График»/«Распределение» и превью —
+ОДИН FigureFrame §5.4 на форму (FigureSection без дублирования
+колонтитула); демо Навигатора (Chart/Distribution previews) — ТЕ ЖЕ
+presenters (TimeSeriesLineChart/DistributionCharts + FigureFrame) с
+ОТДЕЛЬНОЙ демо-меткой demoLabel и честным demo-источником, прежний
+запрет бейджа DistributionPreview снят явным решением задачи,
+demo-export остаётся закрытым (SC_V025). Роуты не затронуты (аддитивные
+поля, прежние пути/методы/статусы); AUTH-00 fingerprints обновлены
+(`python scripts/auth00/inventory.py --write`); policy_review
+reviewed_sources +7 (новый Jest/unittest/препроценты-слой, workflow,
+ADR). После staging manifest: `python scripts/local_gates.py --only
+svis-upload-source,auth00 --skip-install`. Пересборка образов на VM
+для этой задачи не требуется.
+
 ## SVIS-TEMPORAL (01.12.2026)
 
 База 728cd2c, manifest `scripts/svis03/`. Новый default gate `svis-temporal`

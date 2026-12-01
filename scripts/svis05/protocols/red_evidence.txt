@@ -1,0 +1,33 @@
+E   ImportError: cannot import name 'build_kde_meta' from 'apps.api.chart_data' (/home/z/my-project/CISStat-TS-Analysis/apps/api/chart_data.py)
+E   ImportError: cannot import name 'build_kde_meta' from 'apps.api.chart_data' (/home/z/my-project/CISStat-TS-Analysis/apps/api/chart_data.py)
+E   ImportError: cannot import name 'build_kde_meta' from 'apps.api.chart_data' (/home/z/my-project/CISStat-TS-Analysis/apps/api/chart_data.py)
+E   ImportError: cannot import name 'build_kde_meta' from 'apps.api.chart_data' (/home/z/my-project/CISStat-TS-Analysis/apps/api/chart_data.py)
+E   ImportError: cannot import name 'build_kde_meta' from 'apps.api.chart_data' (/home/z/my-project/CISStat-TS-Analysis/apps/api/chart_data.py)
+E   ImportError: cannot import name 'build_kde_meta' from 'apps.api.chart_data' (/home/z/my-project/CISStat-TS-Analysis/apps/api/chart_data.py)
+E   KeyError: 'units'
+WARNING  apps.api.promotion_integration:promotion_integration.py:87 Artifact promotion failed (durable receipt recorded): run=RUN-14F2FBA0 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING  apps.api.promotion_integration:promotion_integration.py:87 Artifact promotion failed (durable receipt recorded): run=RUN-14F2FBA0 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING  apps.api.promotion_integration:promotion_integration.py:87 Artifact promotion failed (durable receipt recorded): run=RUN-14F2FBA0 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING  apps.api.promotion_integration:promotion_integration.py:87 Artifact promotion failed (durable receipt recorded): run=RUN-14F2FBA0 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+E   KeyError: 'kde_not_applicable_reason'
+WARNING  apps.api.promotion_integration:promotion_integration.py:87 Artifact promotion failed (durable receipt recorded): run=RUN-6A8F326F operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING  apps.api.promotion_integration:promotion_integration.py:87 Artifact promotion failed (durable receipt recorded): run=RUN-6A8F326F operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING  apps.api.promotion_integration:promotion_integration.py:87 Artifact promotion failed (durable receipt recorded): run=RUN-6A8F326F operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING  apps.api.promotion_integration:promotion_integration.py:87 Artifact promotion failed (durable receipt recorded): run=RUN-6A8F326F operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+E   KeyError: 'kde_not_applicable_reason'
+WARNING  apps.api.promotion_integration:promotion_integration.py:87 Artifact promotion failed (durable receipt recorded): run=RUN-25C5A96A operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING  apps.api.promotion_integration:promotion_integration.py:87 Artifact promotion failed (durable receipt recorded): run=RUN-25C5A96A operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING  apps.api.promotion_integration:promotion_integration.py:87 Artifact promotion failed (durable receipt recorded): run=RUN-25C5A96A operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING  apps.api.promotion_integration:promotion_integration.py:87 Artifact promotion failed (durable receipt recorded): run=RUN-25C5A96A operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+E   KeyError: 'units'
+WARNING  apps.api.promotion_integration:promotion_integration.py:87 Artifact promotion failed (durable receipt recorded): run=RUN-183842EE operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING  apps.api.promotion_integration:promotion_integration.py:87 Artifact promotion failed (durable receipt recorded): run=RUN-183842EE operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING  apps.api.promotion_integration:promotion_integration.py:87 Artifact promotion failed (durable receipt recorded): run=RUN-183842EE operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING  apps.api.promotion_integration:promotion_integration.py:87 Artifact promotion failed (durable receipt recorded): run=RUN-183842EE operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+E   KeyError: 'units'
+WARNING  apps.api.promotion_integration:promotion_integration.py:87 Artifact promotion failed (durable receipt recorded): run=RUN-9B142B69 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING  apps.api.promotion_integration:promotion_integration.py:87 Artifact promotion failed (durable receipt recorded): run=RUN-9B142B69 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING  apps.api.promotion_integration:promotion_integration.py:87 Artifact promotion failed (durable receipt recorded): run=RUN-9B142B69 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+FAILED tests/unit/test_svis05_upload_source.py::SourceKindInUploadResponse::test_legacy_session_without_kind_is_honest_empty
+FAILED tests/unit/test_svis05_upload_source.py::ScatterAxisPosition::test_scatter_print_axis_x_is_position_not_value
+========================= 16 failed, 2 passed in 5.10s =========================

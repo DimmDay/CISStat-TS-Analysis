@@ -333,6 +333,68 @@ inventory 288, bindings 292, entries 678); wire v1/DDL не меняются.
 AUTH-00 fingerprints. Честная граница среды: DOM-пробы в jsdom с явными
 размерами; реальные браузерные размеры/пиксели — VM/native гейты.
 
+### 6.6 Эталонный источник «Загрузка» и демо Навигатора (SVIS-05)
+
+Экран «Загрузка» — первая принятая SOURCE-вертикаль (план
+upgrade_science_visual.md §6 SVIS-05, этап B; ADR
+`docs/svis05_upload_source_adr.md`, presenter-слой
+`pgv.scientific_upload_source/1` — `packages/ui/lib/scientificUploadSource.ts`).
+
+Единицы признака поступают на экран ТОЛЬКО из доверенного слоя SVIS-02:
+аддитивное поле `units` (XOR `{value}|{reason}`, модель `UnitDeclaration`)
+в ответах `/dataset/timeseries`, `/dataset/distribution`,
+`/dataset/decomposition`, `/dataset/decomposition-series`; без декларации
+— честное `unknown`, единицы не выводятся из значений. Dataset/source —
+честный факт: аддитивные `source_kind`/`source_description` в
+`UploadResponse` (upload file/db из `register_uploaded_dataframe`,
+restore из `GET /session/dataset`, demo — `source_kind="demo"`;
+legacy `""` — экран показывает «не зафиксирован (legacy-данные)»,
+закрытый набор `SOURCE_KIND_LABELS`, имя файла не выдаётся за
+первоисточник). Caption каждой научной формы строит
+`buildDatasetSourceCaption`.
+
+KDE: метод/bandwidth — из фактического расчёта (`build_kde_meta`: scipy
+gaussian_kde, фактический Scott-фактор, правило scott); различённая
+честная неприменимость (`kde_not_applicable_reason`: мало наблюдений /
+константный столбец / ошибка расчёта / нет непустых значений); ось Y —
+«Плотность» с обратной единицей «1/ед.X» при известной единице и честной
+меткой при неизвестной; строка фактов расчёта видна без наведения.
+Scatter: ось X — «Позиция в очищенном ряде» (экран и печатные оси
+`CHART_AXES` — прежняя вторая ось «Значение» устранена; EDA-сцены —
+SVIS-07). Гистограмма: ось Y «Число наблюдений», интервал бина честен в
+тултипе, тики — `formatAxisNumber` (точный ru round-trip; прежний
+`Math.round` сваливал малые числа в одинаковый «0»).
+
+Декомпозиция: метод/частота/период — ИЗ РЕЗУЛЬТАТА
+(`period_used`/`frequency_label` в decomposition-series, общий гейт с
+бейджами); отсутствие — «не определён/не определена», доли без значения
+— «—». Head/tail-превью: ЯВНЫЙ пропуск середины (счётчик из фактического
+rows; малый датасет — «показаны все N строк») с исходными именами колонок
+(`head[0]` producer'а). Служебный subtitle навигации окна «Обзор» убран —
+научное содержание несёт форма.
+
+FigureFrame SVIS-04 подключён к существующим сценам: остановки «График»
+и «Распределение» — составные формы с ОДНИМ колонтитулом §5.4 на форму
+(FigureSection без дублирования), превью — FigureFrame с caption
+источника и coverage пропуска. Демо Навигатора (Chart/Distribution
+previews) используют ТЕ ЖЕ presenters (TimeSeriesLineChart /
+DistributionCharts + FigureFrame) с ОТДЕЛЬНОЙ демо-меткой `demoLabel`
+(§5.4 «Static demo сохраняет отдельную демо-маркировку») и честным
+demo-источником; единицы демо-producer'а — честная причина
+`producer_not_reported`; прежний запрет бейджа DistributionPreview снят
+явным решением задачи; demo-export остаётся закрытым (SC_V025,
+`VisualExportOutOfScope`, реестр `static_demo`).
+
+Роуты не затронуты (аддитивные поля, прежние пути/методы/статусы; actual
+288 = inventory 288, bindings 292, entries 678); wire `VisualResult/1` не
+расширяется; DDL нет. Гейт `svis-upload-source` (unittest + 9 Jest-сюит,
+`svis_upload_source.yml`) + AUTH-00 fingerprints. Честные границы:
+UI-поверхность ручного описания единиц и HTTP-поле декларации —
+отдельная поставка (слой SVIS-02 уже persisted, проверяется фикстурами
+через прямой вызов); EDA-сцены distribution — SVIS-07; печатная
+композиция колонтитула — SVIS-10/11; DOM-пробы в jsdom с явными
+размерами, пиксельные приёмки — VM/native гейты.
+
 ## 7. PNG и печатная композиция
 
 Профили: figure-landscape и A4 portrait/landscape. A4 при 300 ppi — 2480×3508 либо 3508×2480 px. Это физический профиль, не увеличение информативности выборки. Manifest хранит intended size и pixels; PNG содержит pHYs density. UI предлагает «Рисунок»/«Лист A4», не произвольный HTML viewport.

@@ -29,10 +29,13 @@
 //
 // Палитра -- та же brand/brand-light, что и в DistributionCharts.tsx.
 
-import { Line, LineChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Line, LineChart, CartesianGrid, Label, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { buildPeriodLabel } from "../lib/scientificUploadSource";
+import { formatAxisUnitsSuffix, type SpUnitsLike } from "../lib/scientificPresenters";
 
 const BRAND = "var(--chart-brand)";
 const AXIS_TICK_STYLE = { fontSize: 11, fill: "var(--chart-axis-text)" };
+const AXIS_LABEL_STYLE = { fontSize: 11, fill: "var(--chart-axis-text)" };
 
 export interface TimeSeriesPoint {
   x: string; // ISO-дата (UTC)
@@ -73,6 +76,10 @@ export interface TimeSeriesChartData {
   displayed_count?: number;
   lttb_kept_count?: number | null;
   forced_extra_count?: number;
+  // ── SVIS-05 (аддитивно; старые ответы без поля -- честный фолбэк) ──
+  // Единицы признака из доверенного слоя SVIS-02 (XOR {value}|{reason});
+  // экран подписывает оси и subtitle только этим фактом, не изобретает.
+  units?: SpUnitsLike | null;
 }
 
 // ── Детерминированное UTC-форматирование (SVIS-03) ──────────────────
@@ -194,6 +201,10 @@ export function describeCounts(data: TimeSeriesChartData): string[] {
   }
   const countPart = input !== valid ? ` из ${input.toLocaleString("ru-RU")} исходных строк` : "";
   notes.push(`${sampledNote}${countPart}${exclusions.length ? ` · исключено: ${exclusions.join(", ")}` : ""}`);
+  // SVIS-05: период наблюдений -- фактический диапазон ряда, детерминированный
+  // UTC (без зависимости от таймзоны машины; year_only -- гранулярность года)
+  const period = buildPeriodLabel(data.points, data.time_kind);
+  if (period) notes.push(period);
   if (data.was_resorted) {
     notes.push("Исходный порядок строк был не хронологическим, отсортировано по дате");
   }
@@ -252,8 +263,26 @@ export function TimeSeriesLineChartBody({
         tickFormatter={(t: number) => formatUtcAxisLabel(t, gran)}
         tick={AXIS_TICK_STYLE}
         minTickGap={24}
-      />
-      <YAxis tick={AXIS_TICK_STYLE} width={48} />
+      >
+        {/* SVIS-05: постоянная подпись оси времени (§5.1); годовые данные --
+            честная «Год», остальные -- UTC-ось (без сдвига смысла) */}
+        <Label
+          value={data.time_kind === "year_only" ? "Год" : "Время (UTC)"}
+          position="insideBottom"
+          offset={-2}
+          style={AXIS_LABEL_STYLE}
+        />
+      </XAxis>
+      <YAxis tick={AXIS_TICK_STYLE} width={48}>
+        {/* SVIS-05: постоянная подпись значения с единицами из доверенного
+            слоя (XOR); отсутствие декларации -- честная причина, не тишина */}
+        <Label
+          value={`Значение${formatAxisUnitsSuffix(data.units)}`}
+          angle={-90}
+          position="insideLeft"
+          style={AXIS_LABEL_STYLE}
+        />
+      </YAxis>
       <Tooltip
         labelFormatter={(t: number) => formatFullUtc(t, data.time_kind)}
         formatter={(value: number | string | (number | string)[]) =>

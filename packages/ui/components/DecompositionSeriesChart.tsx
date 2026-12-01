@@ -20,9 +20,20 @@
 // (apps/api/decomposition_data.py::build_decomposition_series), считается
 // ПО ТОЙ ЖЕ КНОПКЕ «Считать декомпозицию», что и бейджи (один клик --
 // оба результата, см. TsAnalysisUpload.tsx::fetchDecomposition).
+//
+// SVIS-05 (upgrade_science_visual.md §6 SVIS-05):
+//   - метод/частота/период -- ИЗ РЕЗУЛЬТАТА (period_used/frequency_label
+//     ответа, общий гейт с бейджами), строка видна под графиком без
+//     наведения; отсутствие значения -- честное «не определён»;
+//   - легенда -- из фактически отрисованных серий (прежний контракт);
+//   - эвристическая цикличность остаётся честно маркированной;
+//   - единицы ряда (STL аддитивен -- компоненты в тех же единицах)
+//     подписаны на оси Y из доверенного слоя SVIS-02 (XOR).
 
 import { useState } from "react";
-import { Line, LineChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Line, LineChart, CartesianGrid, Label, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { buildDecompositionResultLine } from "../lib/scientificUploadSource";
+import { formatAxisUnitsSuffix, type SpUnitsLike } from "../lib/scientificPresenters";
 
 // Палитра -- 4 визуально различимых цвета, ни один не совпадает с BRAND
 // (#2E3192) исходного линейного графика выше, чтобы не путать "сырой
@@ -52,6 +63,12 @@ export interface DecompositionSeriesData {
   sampling_method: string | null;
   original_count: number;
   points: DecompositionSeriesPoint[];
+  // ── SVIS-05 (аддитивно; старые ответы без полей -- честный фолбэк) ──
+  /** Метод/частота/период из результата (общий гейт с бейджами). */
+  period_used?: number | null;
+  frequency_label?: string | null;
+  /** Единицы ряда из доверенного слоя (STL аддитивен -- те же единицы). */
+  units?: SpUnitsLike | null;
 }
 
 function formatDateTick(iso: string): string {
@@ -114,6 +131,10 @@ export function DecompositionSeriesChart({
     return null;
   }
 
+  // SVIS-05: метод/частота/период ИЗ РЕЗУЛЬТАТА (без выдуманных значений;
+  // legacy-ответ без method -- строка не фабрикуется)
+  const resultLine = buildDecompositionResultLine(data);
+
   return (
     <div>
       {/* «Выберите компоненты для отображения» -- переиспользован UX из
@@ -144,7 +165,16 @@ export function DecompositionSeriesChart({
           <LineChart data={data.points} margin={{ top: 4, right: 16, bottom: 4, left: 0 }}>
             <CartesianGrid stroke="var(--chart-grid)" vertical={false} />
             <XAxis dataKey="x" tick={AXIS_TICK_STYLE} tickFormatter={formatDateTick} minTickGap={40} />
-            <YAxis tick={AXIS_TICK_STYLE} width={48} />
+            <YAxis tick={AXIS_TICK_STYLE} width={48}>
+              {/* SVIS-05: компоненты STL аддитивны -- те же единицы ряда из
+                  доверенного слоя; отсутствие декларации -- честная причина */}
+              <Label
+                value={`Значение${formatAxisUnitsSuffix(data.units)}`}
+                angle={-90}
+                position="insideLeft"
+                style={{ fontSize: 10, fill: "var(--chart-axis-text)" }}
+              />
+            </YAxis>
             <Tooltip
               labelFormatter={(x: string) => formatDateTick(x)}
               formatter={(value: number, name: string) => [value.toFixed(4), COMPONENT_LABELS[name] ?? name]}
@@ -177,6 +207,11 @@ export function DecompositionSeriesChart({
           : `${data.points.length.toLocaleString("ru-RU")} точек`}
         {" · "}Цикличность — оценочная эвристика, не строгий метод
       </p>
+      {resultLine ? (
+        <p data-testid="decomposition-result-line" className="text-[11px] text-neutral-500 mt-0.5">
+          {resultLine}
+        </p>
+      ) : null}
     </div>
   );
 }

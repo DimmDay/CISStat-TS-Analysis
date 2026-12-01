@@ -47,6 +47,10 @@ const okUploadResponse = {
   columns: 2,
   size_label: "0.01 MB",
   parse_warnings: [] as string[],
+  // SVIS-05: честное происхождение -- файловая дорожка (SVIS-02 DatasetInfo);
+  // зеркалит аддитивные поля нового UploadResponse
+  source_kind: "file",
+  source_description: "Загружено из файла",
   preview: {
     head: [
       ["date", "value"],
@@ -313,8 +317,10 @@ describe("TsAnalysisUpload", () => {
 
     // Тот же индикатор загрузки и та же итоговая карточка, что и при
     // обычной drag-and-drop загрузке -- demo-режим не имитация.
+    // SVIS-05: имя датасета теперь легитимно видимо и в caption источника
+    // научного FigureFrame -- getAllByText сохраняет инвариант «имя видно».
     await waitFor(() => {
-      expect(screen.getByText(/test\.csv/)).toBeInTheDocument();
+      expect(screen.getAllByText(/test\.csv/).length).toBeGreaterThan(0);
     });
 
     // Файл, ушедший в POST /upload -- именно forecast_monitor_synthetic_n150.csv.
@@ -342,8 +348,10 @@ describe("TsAnalysisUpload", () => {
     // Тот же индикатор загрузки и та же итоговая карточка, что и при
     // обычной drag-and-drop загрузке -- demo-режим не имитация, а
     // реальный doUpload(file) с сгенерированным CSV.
+    // SVIS-05: имя датасета легитимно видно и в caption источника
+    // FigureFrame -- getAllByText сохраняет инвариант «имя видно».
     await waitFor(() => {
-      expect(screen.getByText(/test\.csv/)).toBeInTheDocument();
+      expect(screen.getAllByText(/test\.csv/).length).toBeGreaterThan(0);
     });
   });
 
@@ -1929,5 +1937,352 @@ describe("TsAnalysisUpload — UPLOAD-SEM-1: тело отчёта /upload-stops
     expect(bodies.some((b) => b.includes('"quality":"warning"'))).toBe(false);
     expect(bodies.some((b) => b.includes('"chart":"warning"'))).toBe(false);
     expect(bodies.some((b) => b.includes('"overview":"warning"'))).toBe(false);
+  });
+});
+
+// ════════════════════════════════════════════════════════════════════════
+// SVIS-05 -- Эталонный источник: «Загрузка» (upgrade_science_visual.md §6
+// SVIS-05, этап B). Экранная приёмка SOURCE-вертикали:
+//   • новый upload и restore: dataset/source честен в caption каждого
+//     научного FigureFrame (source_kind из SVIS-02 DatasetInfo);
+//   • до/после подтверждения структуры: без уверенной даты -- честное
+//     сообщение, FigureFrame нет; после подтверждения -- форма есть;
+//   • единицы признака -- из доверенного слоя (units ответов), честная
+//     unknown-метка без выдумки;
+//   • служебный subtitle навигации УБРАН (не подменяет научное содержание);
+//   • head/tail-превью: явный пропуск середины + исходные имена колонок.
+// Демо-маркировка Navigator previews -- в их собственных тестах.
+// ════════════════════════════════════════════════════════════════════════
+
+describe("SVIS-05: эталонный источник «Загрузка» (SOURCE-приёмка экрана)", () => {
+  const okTimeseriesWithUnits = {
+    column: "value",
+    date_column: "date",
+    points: [
+      { x: "2023-01-01T00:00:00", t: Date.UTC(2023, 0, 1), y: 10 },
+      { x: "2023-01-02T00:00:00", t: Date.UTC(2023, 0, 2), y: 20 },
+    ],
+    sampled: false,
+    sampling_method: null,
+    original_count: 2,
+    was_resorted: false,
+    time_kind: "date_only",
+    render_mode: "line",
+    units: { value: "млн руб.", reason: null },
+  };
+
+  function mockUploadWithTimeseries(units: { value: string | null; reason: string | null } | null) {
+    global.fetch = jest.fn((url: string) => {
+      if (typeof url === "string" && url.includes("/session/current")) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve({ has_active_dataset: false, dataset: null, stages: {}, last_active_stage: null, updated_at: null }),
+        });
+      }
+      if (typeof url === "string" && url.endsWith("/session/dataset")) {
+        return Promise.resolve({ ok: false, json: () => Promise.resolve(null) });
+      }
+      if (typeof url === "string" && url.includes("/dataset/timeseries")) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve({ ...okTimeseriesWithUnits, units }),
+        });
+      }
+      if (typeof url === "string" && url.includes("/dataset/structure-detection")) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve(defaultStructureDetection),
+        });
+      }
+      if (typeof url === "string" && url.includes("/target-column")) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve({ target_column: "value", suggested_column: "value", available_columns: ["value"], has_dataset: true }),
+        });
+      }
+      if (typeof url === "string" && url.includes("/dataset/stats")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve(okStatsResponse) });
+      }
+      if (typeof url === "string" && url.includes("/dataset/distribution")) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve({ ...okDistributionResponse, units }),
+        });
+      }
+      if (typeof url === "string" && url.includes("/upload")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve(okUploadResponse) });
+      }
+      return Promise.resolve({ ok: true, json: () => Promise.resolve({}) });
+    }) as unknown as typeof fetch;
+  }
+
+  async function uploadAndGoToStop(stopLabel: RegExp) {
+    render(
+      <AppShellProvider>
+        <TsAnalysisUpload />
+      </AppShellProvider>,
+    );
+    dropFiles(screen.getByTestId("dropzone-input"), [new File(["date,value\n2023-01-01,10"], "test.csv", { type: "text/csv" })]);
+    await waitFor(() => expect(screen.getByText("График")).toBeInTheDocument());
+    fireEvent.click(screen.getByText("График"));
+    await waitFor(() => expect(screen.getAllByText(stopLabel).length).toBeGreaterThan(0));
+  }
+
+  it("chart stop: FigureFrame shows feature title, trusted units, dataset/source caption", async () => {
+    mockUploadWithTimeseries({ value: "млн руб.", reason: null });
+    await uploadAndGoToStop(/Ряд признака «value»/);
+
+    const frame = screen.getByTestId("figure-upload-chart");
+    // §5.4: дословный колонтитул ровно один на составную форму
+    expect(frame.textContent?.split("CISStat DataTime Lab").length - 1).toBe(1);
+    // признак/единицы из доверенного слоя -- без наведения мыши
+    expect(screen.getByTestId("figure-subtitle").textContent).toContain("Признак: value");
+    expect(screen.getByTestId("figure-subtitle").textContent).toContain("единицы: млн руб.");
+    // dataset/source честен (source_kind="file" из SVIS-02 DatasetInfo)
+    expect(screen.getByTestId("figure-caption").textContent).toContain("Датасет «test.csv»");
+    expect(screen.getByTestId("figure-caption").textContent).toContain("источник: файл");
+    // составная форма: секции Ряд + Декомпозиция, колонтитул не дублируется
+    expect(screen.getByTestId("figure-section-series")).toBeTruthy();
+    expect(screen.getByTestId("figure-section-decomposition")).toBeTruthy();
+  });
+
+  it("chart stop: honest unknown units without analyst declaration (no invention)", async () => {
+    mockUploadWithTimeseries({ value: null, reason: "unknown" });
+    await uploadAndGoToStop(/Ряд признака «value»/);
+    expect(screen.getByTestId("figure-subtitle").textContent).toContain("единицы: единицы неизвестны");
+    // caption остаётся честным и без выдуманного источника
+    expect(screen.getByTestId("figure-caption").textContent).toContain("источник: файл");
+  });
+
+  it("before structure confirmation: honest message, no scientific frame", async () => {
+    // честная неуверенная дата (см. detectionPayload сценарии теста выше)
+    global.fetch = jest.fn((url: string) => {
+      if (typeof url === "string" && url.includes("/session/current")) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve({ has_active_dataset: false, dataset: null, stages: {}, last_active_stage: null, updated_at: null }),
+        });
+      }
+      if (typeof url === "string" && url.endsWith("/session/dataset")) {
+        return Promise.resolve({ ok: false, json: () => Promise.resolve(null) });
+      }
+      if (typeof url === "string" && url.includes("/dataset/structure-detection")) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve(detectionPayload({ dateCol: { selected: "(не использовать)", confidence: 20 }, entityCol: { selected: "(нет)", confidence: 0 } })),
+        });
+      }
+      if (typeof url === "string" && url.includes("/target-column")) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve({ target_column: "value", suggested_column: "value", available_columns: ["value"], has_dataset: true }),
+        });
+      }
+      if (typeof url === "string" && url.includes("/dataset/stats")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve(okStatsResponse) });
+      }
+      if (typeof url === "string" && url.includes("/upload")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve(okUploadResponse) });
+      }
+      return Promise.resolve({ ok: true, json: () => Promise.resolve({}) });
+    }) as unknown as typeof fetch;
+
+    render(
+      <AppShellProvider>
+        <TsAnalysisUpload />
+      </AppShellProvider>,
+    );
+    dropFiles(screen.getByTestId("dropzone-input"), [new File(["date,value\n2023-01-01,10"], "test.csv", { type: "text/csv" })]);
+    await waitFor(() => expect(screen.getByText("График")).toBeInTheDocument());
+    fireEvent.click(screen.getByText("График"));
+    await waitFor(() => expect(screen.getByText(/Дата не определена уверенно/)).toBeInTheDocument());
+    expect(screen.queryByTestId("figure-upload-chart")).toBeNull();
+  });
+
+  it("distribution stop: one FigureFrame, three sections, trusted units subtitle", async () => {
+    mockUploadWithTimeseries({ value: "млн руб.", reason: null });
+    render(
+      <AppShellProvider>
+        <TsAnalysisUpload />
+      </AppShellProvider>,
+    );
+    dropFiles(screen.getByTestId("dropzone-input"), [new File(["date,value\n2023-01-01,10"], "test.csv", { type: "text/csv" })]);
+    await waitFor(() => expect(screen.getByText("Распределение")).toBeInTheDocument());
+    fireEvent.click(screen.getByText("Распределение"));
+    await waitFor(() => expect(screen.getByTestId("figure-upload-distribution")).toBeTruthy());
+
+    const frame = screen.getByTestId("figure-upload-distribution");
+    // колонтитул §5.4 один раз на составную форму (не копия над ячейкой)
+    expect(frame.textContent?.split("CISStat DataTime Lab").length - 1).toBe(1);
+    expect(screen.getByTestId("figure-section-scatter")).toBeTruthy();
+    expect(screen.getByTestId("figure-section-histogram")).toBeTruthy();
+    expect(screen.getByTestId("figure-section-kde")).toBeTruthy();
+    expect(screen.getByTestId("figure-subtitle").textContent).toContain("единицы: млн руб.");
+  });
+
+  it("preview tab: explicit middle skip and original column names", async () => {
+    mockUploadWithTimeseries(null);
+    render(
+      <AppShellProvider>
+        <TsAnalysisUpload />
+      </AppShellProvider>,
+    );
+    dropFiles(screen.getByTestId("dropzone-input"), [new File(["date,value\n2023-01-01,10"], "test.csv", { type: "text/csv" })]);
+    await waitFor(() => expect(screen.getByTestId("figure-upload-preview")).toBeTruthy());
+
+    const skip = screen.getByTestId("figure-coverage").textContent ?? "";
+    // okUploadResponse: rows=10, head 2 + tail 2 => ЯВНЫЙ пропуск середины
+    expect(skip).toContain("Показаны первые 2 и последние 2 строк");
+    expect(skip).toContain("пропущено 6 строк середины");
+    // исходные имена колонок -- заголовки из head[0] producer'а
+    const headers = Array.from(screen.getAllByTestId("preview-column-name")).map((th) => th.textContent);
+    expect(headers).toEqual(["date", "value"]);
+  });
+
+  it("preview tab: large dataset reports the skipped middle explicitly", async () => {
+    mockUploadWithTimeseries(null);
+    global.fetch = jest.fn((url: string) => {
+      if (typeof url === "string" && url.includes("/session/current")) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve({ has_active_dataset: false, dataset: null, stages: {}, last_active_stage: null, updated_at: null }),
+        });
+      }
+      if (typeof url === "string" && url.endsWith("/session/dataset")) {
+        return Promise.resolve({ ok: false, json: () => Promise.resolve(null) });
+      }
+      if (typeof url === "string" && url.includes("/target-column")) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve({ target_column: "value", suggested_column: "value", available_columns: ["value"], has_dataset: true }),
+        });
+      }
+      if (typeof url === "string" && url.includes("/dataset/stats")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve(okStatsResponse) });
+      }
+      if (typeof url === "string" && url.includes("/upload")) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve({ ...okUploadResponse, rows: 1000 }),
+        });
+      }
+      return Promise.resolve({ ok: true, json: () => Promise.resolve({}) });
+    }) as unknown as typeof fetch;
+
+    render(
+      <AppShellProvider>
+        <TsAnalysisUpload />
+      </AppShellProvider>,
+    );
+    dropFiles(screen.getByTestId("dropzone-input"), [new File(["a,b\n1,2"], "test.csv", { type: "text/csv" })]);
+    await waitFor(() => expect(screen.getByTestId("figure-upload-preview")).toBeTruthy());
+    const skip = screen.getByTestId("figure-coverage").textContent ?? "";
+    // rows=1000, показано 2+2 => явный пропуск 996 строк середины
+    expect(skip).toContain("пропущено 996 строк середины");
+  });
+
+  it("restore path: hydrate via GET /session/dataset keeps the honest source caption", async () => {
+    // Пользователь пришёл с «Продолжить» с Home: uploadData ещё нет,
+    // гидратация через GET /session/dataset (restore-путь SVIS-05 DoD).
+    global.fetch = jest.fn((url: string) => {
+      if (typeof url === "string" && url.includes("/session/current")) {
+        return Promise.resolve({
+          ok: true,
+          json: () =>
+            Promise.resolve({
+              has_active_dataset: true,
+              dataset: { dataset_id: "123", name: "test.csv", rows: 10, columns: 2, size_label: "1 KB" },
+              stages: {},
+              last_active_stage: "upload",
+              updated_at: null,
+            }),
+        });
+      }
+      if (typeof url === "string" && url.endsWith("/session/dataset")) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve({ ...okUploadResponse, source_kind: "file" }),
+        });
+      }
+      if (typeof url === "string" && url.includes("/target-column")) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve({ target_column: "value", suggested_column: "value", available_columns: ["value"], has_dataset: true }),
+        });
+      }
+      if (typeof url === "string" && url.includes("/dataset/stats")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve(okStatsResponse) });
+      }
+      if (typeof url === "string" && url.includes("/dataset/structure-detection")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve(defaultStructureDetection) });
+      }
+      return Promise.resolve({ ok: true, json: () => Promise.resolve({}) });
+    }) as unknown as typeof fetch;
+
+    render(
+      <AppShellProvider>
+        <TsAnalysisUpload />
+      </AppShellProvider>,
+    );
+    // гидратация -- без нового upload
+    await waitFor(() => expect(screen.getByTestId("figure-upload-preview")).toBeTruthy());
+    expect(screen.getByTestId("figure-caption").textContent).toContain("источник: файл");
+  });
+
+  it("legacy session without source_kind stays honestly unknown (no invented kind)", async () => {
+    global.fetch = jest.fn((url: string) => {
+      if (typeof url === "string" && url.includes("/session/current")) {
+        return Promise.resolve({
+          ok: true,
+          json: () =>
+            Promise.resolve({
+              has_active_dataset: true,
+              dataset: { dataset_id: "123", name: "legacy.csv", rows: 10, columns: 2, size_label: "1 KB" },
+              stages: {},
+              last_active_stage: "upload",
+              updated_at: null,
+            }),
+        });
+      }
+      if (typeof url === "string" && url.endsWith("/session/dataset")) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve({ ...okUploadResponse, source_kind: "", source_description: "" }),
+        });
+      }
+      if (typeof url === "string" && url.includes("/target-column")) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve({ target_column: "value", suggested_column: "value", available_columns: ["value"], has_dataset: true }),
+        });
+      }
+      if (typeof url === "string" && url.includes("/dataset/stats")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve(okStatsResponse) });
+      }
+      if (typeof url === "string" && url.includes("/dataset/structure-detection")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve(defaultStructureDetection) });
+      }
+      return Promise.resolve({ ok: true, json: () => Promise.resolve({}) });
+    }) as unknown as typeof fetch;
+
+    render(
+      <AppShellProvider>
+        <TsAnalysisUpload />
+      </AppShellProvider>,
+    );
+    await waitFor(() => expect(screen.getByTestId("figure-upload-preview")).toBeTruthy());
+    expect(screen.getByTestId("figure-caption").textContent).toContain("не зафиксирован (legacy-данные)");
+  });
+
+  it("service navigation subtitle is removed (scientific content carries the meaning)", async () => {
+    mockUploadWithTimeseries(null);
+    render(
+      <AppShellProvider>
+        <TsAnalysisUpload />
+      </AppShellProvider>,
+    );
+    dropFiles(screen.getByTestId("dropzone-input"), [new File(["date,value\n2023-01-01,10"], "test.csv", { type: "text/csv" })]);
+    await waitFor(() => expect(screen.getByTestId("figure-upload-preview")).toBeTruthy());
+    expect(screen.queryByText(/Меняется автоматически под активную остановку слева/)).toBeNull();
   });
 });

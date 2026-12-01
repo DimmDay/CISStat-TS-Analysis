@@ -254,3 +254,98 @@ describe("SVIS-03 legacy fallback parses ISO as UTC", () => {
     expect(parseIsoAsUtcMs("2020-01-01T12:30:00")).toBe(T0 + 12 * 3600_000 + 1800_000);
   });
 });
+
+// ── SVIS-05: эталонный источник «Загрузка» (§6 SVIS-05) ──────────────
+// Линейный ряд: конкретный признак/единица, период, честные counts.
+// Единицы приходят из доверенного слоя (XOR {value}|{reason}, SVIS-02);
+// оси подписаны постоянно (§5.1), время -- детерминированный UTC.
+
+describe("SVIS-05 period of observations (deterministic UTC)", () => {
+  it("reports the observed period in the counts badge", () => {
+    const lines = describeCounts(
+      makeData({
+        points: [point(T0, 1), point(T0 + 30 * DAY_MS, 2)],
+        time_kind: "date_only",
+      }),
+    );
+    const text = lines.join(" ");
+    expect(text).toContain("Период наблюдений: 2020-01-01 … 2020-01-31 (UTC)");
+  });
+
+  it("uses year granularity for year_only data", () => {
+    const lines = describeCounts(
+      makeData({
+        points: [point(Date.UTC(2020, 0, 1), 1), point(Date.UTC(2022, 0, 1), 2)],
+        time_kind: "year_only",
+      }),
+    );
+    expect(lines.join(" ")).toContain("Период наблюдений: 2020 … 2022");
+  });
+
+  it("has no period line for an empty series (no fabrication)", () => {
+    const lines = describeCounts(makeData({ points: [] }));
+    expect(lines.join(" ")).not.toContain("Период наблюдений");
+  });
+
+  it("does not depend on the machine timezone", () => {
+    const data = makeData({
+      points: [point(Date.UTC(2021, 5, 15), 1), point(Date.UTC(2021, 5, 16), 2)],
+      time_kind: "date_only",
+    });
+    expect(describeCounts(data).join(" ")).toBe(describeCounts(data).join(" "));
+    expect(describeCounts(data).join(" ")).toContain("2021-06-15");
+  });
+});
+
+describe("SVIS-05 constant axis labels with trusted units", () => {
+  it("Y axis label carries declared units (XOR value)", () => {
+    const { container } = render(
+      <TimeSeriesLineChartBody
+        width={480}
+        height={300}
+        data={makeData({
+          points: [point(T0, 1), point(T0 + DAY_MS, 2)],
+          units: { value: "млн руб.", reason: null },
+        })}
+      />,
+    );
+    expect(container.textContent).toContain("Значение, млн руб.");
+  });
+
+  it("Y axis label keeps the honest unknown reason visible", () => {
+    const { container } = render(
+      <TimeSeriesLineChartBody
+        width={480}
+        height={300}
+        data={makeData({
+          points: [point(T0, 1), point(T0 + DAY_MS, 2)],
+          units: { value: null, reason: "unknown" },
+        })}
+      />,
+    );
+    expect(container.textContent).toContain("Значение (единицы неизвестны)");
+  });
+
+  it("X axis label states the UTC time axis; year_only states the year", () => {
+    const { container: dayContainer } = render(
+      <TimeSeriesLineChartBody
+        width={480}
+        height={300}
+        data={makeData({ points: [point(T0, 1), point(T0 + DAY_MS, 2)], time_kind: "date_only" })}
+      />,
+    );
+    expect(dayContainer.textContent).toContain("Время (UTC)");
+
+    const { container: yearContainer } = render(
+      <TimeSeriesLineChartBody
+        width={480}
+        height={300}
+        data={makeData({
+          points: [point(Date.UTC(2020, 0, 1), 1), point(Date.UTC(2021, 0, 1), 2)],
+          time_kind: "year_only",
+        })}
+      />,
+    );
+    expect(yearContainer.textContent).toContain("Год");
+  });
+});

@@ -23,7 +23,15 @@
 // Границы: печатная композиция колонтитула — SVIS-10/11 (общий presenter
 // печати); паспортные шаблоны подключают тот же канон (§5.4 правило 2).
 // Модуль НЕ экспортируется barrel'ом packages/ui/index.ts; подключение
-// существующих сцен — SVIS-05+.
+// существующих сцен — SVIS-05+ (первая — экран «Загрузка» и демо
+// Навигатора, SVIS-05).
+//
+// SVIS-05: demoLabel — ОТДЕЛЬНАЯ видимая демо-метка (§5.4: «Static demo
+// сохраняет отдельную демо-маркировку»; §6 SVIS-05: «Демо используют те
+// же presenters, маркируются как демо»). Демо — тот же presenter с
+// колонтитулом §5.4 ПЛЮС явная демо-метка: не результат исследования,
+// не подменяет SOURCE-акт экранного источника; demo-export остаётся
+// закрытым (SC_V025, реестр сцен).
 
 import React from "react";
 import { PLATFORM_NOTICE_TEXT } from "../../print/scientificPresentation";
@@ -43,6 +51,12 @@ export interface FigureFrameProps {
   warnings?: readonly string[];
   /** Текстовая альтернатива (sr-only): значения рядов/ячеек. */
   alternative?: SpFigureAlternative | null;
+  /**
+   * SVIS-05: отдельная видимая демо-метка («Демо используют те же
+   * presenters, маркируются как демо», §6 SVIS-05). null — экранный
+   * источник без демо-маркировки.
+   */
+  demoLabel?: string | null;
   ariaLabel?: string;
   testId?: string;
   className?: string;
@@ -95,6 +109,7 @@ export function FigureFrame({
   coverage,
   warnings,
   alternative,
+  demoLabel = null,
   ariaLabel,
   testId = "figure-frame",
   className = "",
@@ -116,9 +131,19 @@ export function FigureFrame({
         {PLATFORM_NOTICE_TEXT}
       </p>
       <div className="svis-figure-head mb-2">
-        <h4 data-testid="figure-title" className="text-sm font-semibold text-neutral-800 break-words">
-          {title}
-        </h4>
+        <div className="flex items-start justify-between gap-2">
+          <h4 data-testid="figure-title" className="text-sm font-semibold text-neutral-800 break-words">
+            {title}
+          </h4>
+          {demoLabel ? (
+            <span
+              data-testid="figure-demo-badge"
+              className="inline-block shrink-0 rounded bg-neutral-100 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-neutral-500"
+            >
+              {demoLabel}
+            </span>
+          ) : null}
+        </div>
         {subtitle ? (
           <div data-testid="figure-subtitle" className="text-xs text-neutral-500 break-words">
             {subtitle}

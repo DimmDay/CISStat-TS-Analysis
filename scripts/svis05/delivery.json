@@ -1,0 +1,32 @@
+{
+ "task": "SVIS-05 — Эталонный источник: «Загрузка» и демо Навигатора",
+ "spec": "upgrade_science_visual.md §6 SVIS-05 (этап B «Источник пилот»)",
+ "base": "main@2d6a9407 (SVIS-04)",
+ "date": "2026-12-02",
+ "agent_policy": "AGENTS.md соблюдён: проектирование → точки изменения → риски → TDD RED→GREEN → AUTH-00/роуты → регрессии/сборки → task-only ZIP → worklog13. commit/push и извлечение VM секретов не выполнялись; INDEX/HEAD/refs не изменялись.",
+ "routes": {
+  "affected": false,
+  "asgi_check_routes": "PASS: actual 288 = inventory 288, bindings 292, entries 678, added/missing=[]",
+  "http_delta": "только аддитивные поля ответов (units, kde_method/kde_bandwidth/kde_bandwidth_rule/kde_not_applicable_reason, source_kind/source_description, period_used/frequency_label) с дефолтами; прежние пути/методы/параметры/статусы сохранены",
+  "auth00": "fingerprints inventory.py --write/--check PASS (counts прежние); policy_review reviewed_sources 496→505; unittest auth00 63/63; ASGI check_routes PASS",
+  "check_committed_index": "ожидаемо FAIL на несмерженном worktree (дельта не staged — INDEX не изменялся по правилу поставки); после staging тимлидом: git add --pathspec-from-file=scripts/svis05/files.txt && python scripts/local_gates.py --only svis-upload-source,auth00 --skip-install"
+ },
+ "tests": {
+  "red": "scripts/svis05/protocols/red_evidence.txt (16 честных провалов + 2 инварианта), red_evidence_jest_lib.txt (TS2307), red_evidence_jest_components.txt (TS2353)",
+  "green": "unittest tests.unit.test_svis05_upload_source 18/18; Jest: scientificUploadSource 29/29, fixtures 18/18, DistributionCharts 12/12, DecompositionSeriesChart 8/8, TimeSeriesLineChart 18/18, FigureFrame 11/11, TsAnalysisUpload 64/64, NavigatorChartPreview 21/21, NavigatorDistributionPreview 20/20",
+  "gates": "svis-upload-source PASS (17.6 c); семья SVIS PASS (contract 3.4c, scenes 6.1c, dataset-meta 5.7c, temporal 9.5c, primitives 7.7c); pgv16 PASS; coverage gate PASS (реестр 92/12 не менялся)",
+  "regressions": "svis02/03/05+decomposition 159 PASS; svis family 163 PASS; pgv03/10/11 150 PASS; upload+session_store 107 PASS; derived+durable+auth09 98 PASS; pgv16 22 PASS; Jest смежные потребители (upload-panel-*, printLayout, EdaDescriptiveOverview, UploadAutoPreviewPipeline, Navigator*, TsAnalysisUpload.*) — PASS",
+  "typecheck_builds": "npm run typecheck:all PASS; renderer build PASS; standalone + embedded Next production builds PASS"
+ },
+ "source_act": "scripts/svis05/source_act.md — SOURCE-приёмка экрана принята по 12 сценам; фикстуры scripts/svis05/fixtures/upload_source_fixtures.json (18 случаев) валидируются реальными функциями слоя (scientificUploadSource.fixtures.test.ts 18/18); FREEZE/PRINT — SVIS-09/10/11",
+ "environment_bounds": [
+  "реальный Chromium в песочнице недоступен (ProcessSingleton EPERM) — DOM-пробы в jsdom с явными размерами (прецедент SVIS-03/04); пиксельные приёмки — VM/native гейты SVIS-12/13",
+  "средовая установка apps/api/requirements.txt + PyWavelets — прежняя средовая граница, не дельта",
+  "UI-поверхность ручного описания единиц и HTTP-поле декларации — отдельная поставка (слой SVIS-02 persisted, проверен фикстурами через прямой вызов)",
+  "EDA-сцены distribution (печатные оси «Значение»×2) — SVIS-07; печатная композиция колонтитула §5.4 — SVIS-10/11"
+ ],
+ "vm_rebuild_required": true,
+ "vm_rebuild_reason": "изменён runtime api (apps/api/*.py) и web-бандл (packages/ui в standalone/embedded); renderer/postgres/caddy не менялись",
+ "files": "scripts/svis05/files.txt (49 файлов с манифестом)",
+ "zip": "download/cisstat-svis05-upload-source-2d6a940.zip"
+}

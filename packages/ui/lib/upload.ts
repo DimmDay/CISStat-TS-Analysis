@@ -32,6 +32,12 @@ export interface UploadApiResponse {
   n_series?: number;
   has_seasonality?: boolean;
   is_regular?: boolean;
+  // SVIS-05 (аддитивно; старый бэкенд без полей -- честный фолбэк):
+  // честное происхождение датасета (SVIS-02 DatasetInfo, закрытый набор
+  // file/db/demo; "" -- legacy-документы без маркировки) и каноническое
+  // безопасное описание источника.
+  source_kind?: string;
+  source_description?: string;
 }
 
 /** UI metadata mirrors the canonical connector ids, not their aliases. */

@@ -1,0 +1,10 @@
+
+=== СВОДКА ===
+  PASS  svis-contract     3.4 c
+  PASS  svis-scenes     6.1 c
+  PASS  svis-dataset-meta     5.7 c
+  PASS  svis-temporal     9.5 c
+  PASS  svis-primitives     7.7 c
+  PASS  svis-upload-source    17.6 c
+
+ИТОГ: выбранные гейты зелёные

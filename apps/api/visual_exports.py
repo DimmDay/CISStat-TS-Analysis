@@ -239,6 +239,10 @@ def resolve_export_view(view_id: str) -> dict[str, Any]:
 
 _X_TIME = {"name": "Время ряда", "units": {"value": None, "reason": "legacy_unknown"}}
 _X_CATEGORY = {"name": "Категория", "units": {"value": None, "reason": "dimensionless"}}
+# SVIS-05: ось X точечного графика -- ПОЗИЦИЯ в очищенном от NaN ряде
+# (chart_data.build_scatter_series: x = np.arange), а не вторая ось
+# «Значение»; позиция -- безразмерный индекс.
+_X_POSITION = {"name": "Позиция в очищенном ряде", "units": {"value": "dimensionless", "reason": None}}
 _Y_VALUE = {"name": "Значение", "units": {"value": None, "reason": "legacy_unknown"}}
 _Y_COUNT = {"name": "Число наблюдений", "units": {"value": "dimensionless", "reason": None}}
 _Y_DENSITY = {"name": "Плотность", "units": {"value": None, "reason": "legacy_unknown"}}
@@ -254,7 +258,7 @@ def _axes(x: dict, y: dict) -> list[dict[str, Any]]:
 CHART_AXES: dict[str, list[dict[str, Any]]] = {
     "upload.chart.series": _axes(_X_TIME, _Y_VALUE),
     "upload.chart.decomposition_series": _axes(_X_TIME, _Y_VALUE),
-    "upload.distribution.scatter": _axes(_Y_VALUE, _Y_VALUE),
+    "upload.distribution.scatter": _axes(_X_POSITION, _Y_VALUE),
     "upload.distribution.histogram": _axes(_Y_VALUE, _Y_COUNT),
     "upload.distribution.kde": _axes(_Y_VALUE, _Y_DENSITY),
     "validation.formats.chart": _axes(_X_CATEGORY, _Y_COUNT),

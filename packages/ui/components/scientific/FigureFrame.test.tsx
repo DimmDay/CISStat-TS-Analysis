@@ -127,3 +127,33 @@ describe("FigureFrame: long-label и узкий экран", () => {
     expect(screen.getByTestId("figure-warnings").textContent).toContain("Узкий экран");
   });
 });
+
+// ── SVIS-05: демо-маркировка (§6 SVIS-05: «Демо используют те же
+// presenters, маркируются как демо») ─────────────────────────────────
+
+describe("FigureFrame SVIS-05: отдельная демо-маркировка", () => {
+  test("demoLabel рендерит видимую демо-метку (не результат исследования)", () => {
+    render(
+      <FigureFrame title="Линейный график" demoLabel="Демо-данные (синтетический пример)">
+        тело
+      </FigureFrame>,
+    );
+    const badge = screen.getByTestId("figure-demo-badge");
+    expect(badge.textContent).toBe("Демо-данные (синтетический пример)");
+  });
+
+  test("без demoLabel метки нет (экранный источник не помечается демо)", () => {
+    render(<FigureFrame title="Ряд">тело</FigureFrame>);
+    expect(screen.queryByTestId("figure-demo-badge")).toBeNull();
+  });
+
+  test("демо-форма сохраняет колонтитул §5.4 (тот же presenter, §5.4: «Static demo сохраняет отдельную демо-маркировку»)", () => {
+    render(
+      <FigureFrame title="Демо" demoLabel="Демо-данные">
+        тело
+      </FigureFrame>,
+    );
+    expect(screen.getAllByTestId("platform-notice").length).toBe(1);
+    expect(screen.getByTestId("figure-demo-badge")).toBeTruthy();
+  });
+});

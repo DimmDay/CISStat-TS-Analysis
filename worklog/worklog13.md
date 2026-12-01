@@ -831,3 +831,188 @@ scripts/pgv00/check_documents.py (358/362: пины «93 сайта»/«forecast
 вне дельты задачи, не входит ни в один гейт). Пересборка образов VM не
 требуется. Task-only ZIP (29 файлов ровно по files.txt, CRC побайтно)
 в download/; commit/push/VM secrets не выполнялись.
+
+---
+
+## Task ID: SVIS-05 — Эталонный источник: «Загрузка» и демо Навигатора (02.12.2026)
+
+База main@2d6a940 (SVIS-04). Синхронизация по прямому указанию тимлида
+(git checkout 2d6a9407); работа в рабочем дереве клона, основной
+INDEX/HEAD/refs не изменялись, commit/push и извлечение VM секретов не
+выполнялись. AGENTS.md соблюдён: проектирование → точки изменения →
+риски → TDD RED→GREEN → AUTH-00/роуты → регрессии/сборки → task-only
+ZIP → worklog13.
+
+Первый принятый SOURCE-вертикаль (план §7 этап B «Источник пилот»).
+Реализовано по пунктам §6 SVIS-05:
+
+Единицы признака — из доверенного слоя SVIS-02: аддитивные поля `units`
+(XOR {value}|{reason}, модель UnitDeclaration) в TimeSeriesResponse/
+DistributionChartResponse/DecompositionResponse/
+DecompositionSeriesResponse; единственная точка —
+scientific_dataset_meta.column_units (helper _trusted_units_out в
+routers/session.py); без декларации — честное unknown, единицы НЕ
+выводятся из значений колонки. Dataset/source — честный факт:
+source_kind/source_description в UploadResponse (upload_common
+register_uploaded_dataframe — file/db с каноническим безопасным
+описанием; restore GET /session/dataset — из DatasetInfo; legacy-документы
+без маркировки дают "" — экран показывает «не зафиксирован
+(legacy-данные)»). Presenter-слой packages/ui/lib/scientificUploadSource.ts
+(pgv.scientific_upload_source/1): SOURCE_KIND_LABELS закрытый набор
+(зеркало normalize_source_kind, неизвестный токен не маскируется),
+buildDatasetSourceCaption/buildUnitsSubtitle (через formatUnitsText
+SVIS-01)/buildPeriodLabel (детерминированный UTC, year_only — гранулярность
+года)/formatAxisNumber (точный ru round-trip ниже порога 100 тыс., суффиксы
+тыс./млн/мрд выше)/describeHeadTailSkip/buildKdeMetaLine/
+buildDecompositionResultLine — функции без состояния/времени/сети.
+
+Линейный ряд: FigureFrame на остановке «График» — составная форма с ОДНИМ
+колонтитулом §5.4 (FigureSection «Линейный график» + «Декомпозиция», без
+дублирования над каждой секцией); title «Ряд признака «X»», subtitle
+единиц из доверенного слоя, caption dataset/source; describeCounts
+дополнен фактическим периодом наблюдений (UTC, year_only — год);
+постоянные подписи осей (X «Время (UTC)»/«Год», Y «Значение» с
+formatAxisUnitsSuffix — честная причина при отсутствии декларации).
+Служебный subtitle «Меняется автоматически под активную остановку слева.»
+УБРАН (научное содержание несёт форма, §5.1).
+
+Scatter: ось X экрана — «Позиция в очищенном ряде» (name="Позиция" лишь
+tooltip); печатные оси visual_exports.CHART_AXES["upload.distribution.scatter"]
+переведены с второй _Y_VALUE на новую _X_POSITION («Позиция в очищенном
+ряде», dimensionless) — прежняя вторая ось «Значение» устранена; EDA-сцены
+(eda.descriptive.distribution.*) не тронуты — SVIS-07. Histogram: ось Y
+«Число наблюдений», X «Значение» с единицами; тики fmtCompact(Math.round)
+→ formatAxisNumber — малые числа диапазона 0.1..0.9 больше не сваливаются
+в одинаковый «0» (проба §6 SVIS-05); интервал бина x0–x1 остаётся честным
+в тултипе. KDE: build_kde_meta (chart_data.py) — метод "gaussian_kde",
+bandwidth — ФАКТИЧЕСКИЙ Scott-фактор kde.factor реального расчёта,
+bandwidth_rule "scott", различённые честные причины неприменимости
+(мало наблюдений <2 / константный столбец / ошибка расчёта /
+нет непустых значений в пустой ветке роутa); build_kde — обёртка прежней
+сигнатуры (потребители не ломаются); аддитивные поля kde_method/
+kde_bandwidth/kde_bandwidth_rule/kde_not_applicable_reason; экран —
+строка фактов под графиком (data-testid="kde-meta-line") без наведения,
+ось Y «Плотность, 1/ед.X» при известной единице (densityAxisLabel),
+честная метка при неизвестной, EmptyFrame показывает причину producer'а
+(legacy-фолбэк сохранён). Декомпозиция: build_decomposition_series
+возвращает period_used/frequency_label (общий гейт с бейджами;
+_not_applicable_series — честные None); DecompositionSeriesChart — строка
+«Метод: STL · частота: … · период: …» из результата (legacy без method —
+строка не фабрикуется), ось Y с единицами ряда (STL аддитивен);
+DecompositionBadges — период из результата, отсутствие — «не определён»,
+доли без значения — «—» вместо «null%». Head/tail-превью: FigureFrame
+«Превью датасета» с caption источника и coverage describeHeadTailSkip —
+явный счётчик пропущенных строк середины из фактического rows («показаны
+все N строк» для малого, без счётчика при неизвестном total), исходные
+имена колонок — data-testid="preview-column-name" из head[0] producer'а.
+
+Демо Навигатора — ТЕ ЖЕ presenters, маркируются как демо: FigureFrame
+получил demoLabel (отдельная видимая метка figure-demo-badge, §5.4
+«Static demo сохраняет отдельную демо-маркировку»);
+NavigatorChartPreview переведён на ТУТ ЖЕ TimeSeriesLineChart (числовая
+UTC-ось SVIS-03, честные counts) + FigureFrame с честным demo-источником
+и units-причиной producer_not_reported (закрытый набор SVIS-01 — демо-
+producer единиц не передаёт); NavigatorDistributionPreview — те же
+DistributionCharts + FigureFrame + демо-метка; прежний запрет бейджа
+DistributionPreview («does NOT add a «статичный пример» badge») снят
+ЯВНЫМ решением задачи с обоснованием в тесте; caption — честный demo-
+источник закрытого набора. Демо не регистрируются результатами
+исследования и не открывают demo-export: кнопок экспорта в превью нет
+(новые тесты «renders no export button»), бэкенд-запреты SC_V025/
+VisualExportOutOfScope и реестр static_demo не изменялись.
+
+### TDD
+RED сохранён: scripts/svis05/protocols/red_evidence.txt (unittest: 16
+честных провалов — ImportError build_kde_meta, KeyError units/kde_*/source_
+kind/period_used, KeyError _X_POSITION — + 2 инварианта прежнего поведения
+PASS), red_evidence_jest_lib.txt (TS2307 presenter-слоя),
+red_evidence_jest_components.txt (TS2353 аддитивных полей). GREEN:
+tests/unit/test_svis05_upload_source.py 18/18 (KDE meta — фактор байт-равен
+scipy kde.factor; units через 4 HTTP-эндпоинта с декларацией
+set_column_meta и без; source_kind file/demo/legacy через upload/restore;
+печатные оси scatter; прежние 404/422 семантики);
+packages/ui/lib/scientificUploadSource.test.ts 29/29 + fixtures-корпус
+scripts/svis05/fixtures/upload_source_fixtures.json (18 канонических
+случаев) валидируется РЕАЛЬНЫМИ функциями слоя
+(scientificUploadSource.fixtures.test.ts 18/18 — фикстура, разошедшаяся
+с реализацией, роняет тест); DistributionCharts.test.tsx 12/12 (позиция
+X, единицы осей, тики 0,25/0,75 различимы, KDE meta/причина,
+SamplingBadge); DecompositionSeriesChart.test.tsx 8/8 (легенда из
+фактических серий, toggle, метод/частота/период, честные состояния);
+TimeSeriesLineChart.test.tsx 18/18 (период UTC/год, оси с единицами);
+FigureFrame.test.tsx 11/11 (demoLabel, колонтитул при демо);
+TsAnalysisUpload.test.tsx 64/64 — включая SOURCE-приёмку DoD: chart stop
+FigureFrame (subtitle единиц/caption источника/секции), честное unknown
+без декларации, до/после подтверждения структуры (без даты — честное
+сообщение, формы нет), distribution stop один колонтитул на три секции,
+превью с явным пропуском (6/996 строк) и исходными именами колонок,
+restore-путь (file) и legacy (честное «не зафиксирован»), служебный
+subtitle удалён; NavigatorChartPreview 21/21, NavigatorDistributionPreview
+20/20, TsAnalysisNavigator 107/107 (в составе общего прогона). Честная
+граница: реальный Chromium в песочнице недоступен (ProcessSingleton
+EPERM) — DOM-пробы в jsdom с явными размерами (мок ResponsiveContainer
+подставляет фиксированные width/height, сами оси/тики/Label — реальные;
+прецедент SVIS-03/04), пиксельные приёмки — VM/native гейты SVIS-12/13.
+
+### Роуты не затронуты
+Фактический ASGI check_routes PASS: actual 288 = inventory 288, bindings
+292, entries 678, added/missing пусты (после средовой установки
+apps/api/requirements.txt + PyWavelets — прежняя средовая граница, не
+дельта). Ни одного нового URL/метода/параметра; прежние 404/422 статусы
+сохранены контрактными тестами; дельта HTTP — только аддитивные поля
+ответов (units, kde_*, source_kind/source_description, period_used/
+frequency_label) с дефолтами — старые клиенты читают прежние поля,
+старые документы сессии читаются (дефолты DatasetInfo SVIS-02).
+AUTH-00: новых discovery-surfaces нет; fingerprints обновлены
+inventory.py --write, --check PASS (counts прежние); policy_review.json
++8 reviewed_sources (7 новых файлов + fixtures-JSON; ADR/workflow в
+списке), формат сохранён; unittest auth00 63/63. check_committed --target
+index честно FAIL на несмерженном worktree (дельта задачи не staged —
+INDEX не изменялся по правилу поставки; гейт сам подсказывает staging
+тимлидом: git add --pathspec-from-file=scripts/svis05/files.txt, затем
+--only ...,auth00) — факт зафиксирован, не переписывался. Гейт: новый
+default svis-upload-source (unittest + 9 Jest-сюит) после svis-primitives,
+зеркальный CI .github/workflows/svis_upload_source.yml (Ubuntu/Windows),
+docstring/local_gates.md обновлены. Гейт локально PASS (19.2 c); семья
+SVIS гейтов PASS: svis-contract 3.4c + svis-scenes 6.1c +
+svis-dataset-meta 5.7c + svis-temporal 9.5c + svis-primitives 7.7c +
+svis-upload-source 17.6c; pgv16 gate PASS; coverage gate PASS (реестр
+92/12 не менялся).
+
+Смежные регрессии: svis02/03/05+decomposition 159 unittest PASS; svis
+family 163 PASS; pgv03/10/11 150 PASS; upload+session_store 107 PASS;
+derived+durable+auth09 98 PASS; pgv16 22 PASS; npm run typecheck:all
+PASS (после честного фикса null-guard subtitle для selectedFeature);
+renderer build + обе Next production builds PASS. Jest-регрессии
+затронутых потребителей: upload-panel-chart-refresh(.cert-oracles),
+upload-panel-decomposition-after-transform, upload-panel-paths-
+categorical-dates — обновлены ТОЛЬКО честные ассерты футера бейджей
+(период из результата добавлен в ожидаемый текст, инвариант «метод/
+частота/точки из результата» сохранён и расширен), TsAnalysisUpload.test
+демо-карточки — getAllByText (имя датасета легитимно видно и в caption
+источника FigureFrame), Navigator-тесты volume — getAllByText; все 80+
+52+16 смежных PASS.
+
+### Оценка рисков и совместимость
+Wire VisualResult/1 не расширяется (SVIS-01); freeze-мост PGV-03
+получает расширенные payload (валидатор envelope допускает — проверено
+pgv02/03/10/11). Печатные оси scatter — честный фикс СОДЕРЖИМОГО payload
+печати; identity/builder версии не менялись (печатная композиция §5.4 —
+SVIS-10/11). Существующие frozen-артефакты не переписываются; пустая
+KDE-ветка distribution теперь несёт kde_not_applicable_reason —
+producer-адаптер upload.distribution.kde переносит curve как раньше.
+Деградация не Silent: KdeDistributionChart при legacy-ответах сохраняет
+прежний клиентский фолбэк. Составная форма «Распределение» визуально —
+те же карточки в grid (FigureSection-обёртки), сетка/иконки статов без
+изменений; окно «Обзор» потеряло только служебный subtitle.
+
+### Финал поставки
+Спецификация дополнена §6.6 (spec_passport_graphics_visual.md); ADR
+docs/svis05_upload_source_adr.md; SOURCE-акт + fixtures +
+RED/GREEN-протоколы в scripts/svis05/. Пересборка образов на VM
+ТРЕБУЕТСЯ: изменён runtime api (apps/api/*.py) и web-бандл
+(packages/ui компоненты в standalone/embedded) — команды docker compose
+build api web + up -d даны в чате (renderer/postgres/caddy не менялись).
+Task-only ZIP по scripts/svis05/files.txt выложен в download/
+(49 файлов, CRC побайтно, итоговый SHA256 в чате и в журнале сборки); команды VM — VM_COMMANDS_SVIS05.md (в пакете и в чате);
+commit/push/VM secrets не выполнялись.

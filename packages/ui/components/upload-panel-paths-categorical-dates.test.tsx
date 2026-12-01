@@ -396,7 +396,7 @@ describe("UPLOAD-RECOMP-2-DECOMP: панельные микросервисы н
     const recomputeButton = await waitFor(() => screen.getByRole("button", { name: "Считать декомпозицию" }));
     fireEvent.click(recomputeButton);
     await waitFor(() => expect(screen.getByText("61%")).toBeInTheDocument());
-    await waitFor(() => expect(screen.getByText(/STL · частота: месячная \(годовая сезонность\) · 36 точек/)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/STL · частота: месячная \(годовая сезонность\) · период: 12 · 36 точек/)).toBeInTheDocument());
   });
 
   it("сценарий 2: тот же маршрут через «Агрегацию по времени» -- декомпозиция считается на агрегированном ряде", async () => {
@@ -413,6 +413,6 @@ describe("UPLOAD-RECOMP-2-DECOMP: панельные микросервисы н
     const recomputeButton = await waitFor(() => screen.getByRole("button", { name: "Считать декомпозицию" }));
     fireEvent.click(recomputeButton);
     await waitFor(() => expect(screen.getByText("61%")).toBeInTheDocument());
-    await waitFor(() => expect(screen.getByText(/STL · частота: месячная \(годовая сезонность\) · 36 точек/)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/STL · частота: месячная \(годовая сезонность\) · период: 12 · 36 точек/)).toBeInTheDocument());
   });
 });

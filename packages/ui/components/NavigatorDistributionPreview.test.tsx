@@ -153,9 +153,32 @@ describe("NavigatorDistributionPreview — rendering", () => {
     expect(headings).toHaveLength(0);
   });
 
-  it("does NOT add a «статичный пример» badge (no extra content)", () => {
+  // ── SVIS-05: «Демо используют те же presenters, маркируются как демо»
+  // (upgrade_science_visual.md §6 SVIS-05). Прежний запрет бейджа
+  // («does NOT add a «статичный пример» badge») снят явным решением
+  // задачи: демо обязаны быть маркированы, чтобы не выдавать синтетику
+  // за результат исследования (§5.4: Static demo сохраняет отдельную
+  // демо-маркировку). Тот же FigureFrame-presenter + demoLabel.
+  it("marks itself as demo data (SVIS-05) — visible demo badge, not a research result", () => {
     render(<NavigatorDistributionPreview />);
-    expect(screen.queryByText(/статичный пример/i)).toBeNull();
+    const badge = screen.getByTestId("figure-demo-badge");
+    expect(badge.textContent).toContain("Демо");
+  });
+
+  it("uses the same FigureFrame presenter as the screen source (§5.4 notice present once)", () => {
+    render(<NavigatorDistributionPreview />);
+    const frame = screen.getByTestId("figure-demo-distribution");
+    const notice = frame.querySelectorAll('[data-testid="platform-notice"]');
+    expect(notice.length).toBe(1);
+    expect(frame.textContent).toContain("CISStat DataTime Lab");
+  });
+
+  it("renders no export button (demo is not registered as a research result, SC_V025)", () => {
+    render(<NavigatorDistributionPreview />);
+    // demo-export закрыт: ни одной кнопки «Скачать PNG» в демо-превью
+    const buttons = screen.queryAllByRole("button");
+    const exportButtons = buttons.filter((b) => /скачать png/i.test(b.textContent ?? ""));
+    expect(exportButtons).toHaveLength(0);
   });
 
   it("renders without loading/empty state — always shows charts + stats", () => {

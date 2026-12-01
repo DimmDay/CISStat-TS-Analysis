@@ -163,7 +163,10 @@ describe("TsAnalysisNavigator", () => {
     it("renders the feature label volume in Overview", () => {
       renderNavigator();
       activateChartItem();
-      expect(screen.getByText(/volume/i)).toBeInTheDocument();
+      // SVIS-05: признак легитимно виден в нескольких местах демо-формы
+      // FigureFrame (заголовок/subtitle) — getAllByText сохраняет инвариант.
+      const matches = screen.getAllByText(/volume/i);
+      expect(matches.length).toBeGreaterThanOrEqual(1);
     });
 
     it("does NOT show the generic placeholder text for chart item", () => {

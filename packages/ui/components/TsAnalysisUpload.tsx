@@ -110,7 +110,6 @@ import {
   Eye,
   Table,
   BarChart3,
-  ScatterChart,
   Activity,
   AlertTriangle,
   ArrowRight,
@@ -136,6 +135,16 @@ import { TimeSeriesLineChart, type TimeSeriesChartData } from "./TimeSeriesLineC
 import { VisualExportButton, VisualExportChartScope } from "./VisualExportButton";
 import { DecompositionBadges, type DecompositionData } from "./DecompositionBadges";
 import { DecompositionSeriesChart, type DecompositionSeriesData } from "./DecompositionSeriesChart";
+// SVIS-05 (эталонный источник «Загрузка», §6 SVIS-05): общие presenters
+// SVIS-04 подключаются к существующим сценам; подписи источника -- из
+// presenter-слоя scientificUploadSource (dataset/source, единицы,
+// явный пропуск середины head/tail).
+import { FigureFrame, FigureSection } from "./scientific/FigureFrame";
+import {
+  buildDatasetSourceCaption,
+  buildUnitsSubtitle,
+  describeHeadTailSkip,
+} from "../lib/scientificUploadSource";
 import { StatusIcon, type CheckStatus } from "./StatusIcon";
 import { StructuralClassSchema } from "./StructuralClassSchema";
 // PROGR-13-A1 (§12 п.2): общий реестр остановок «Загрузки» -- тот же
@@ -1906,12 +1915,15 @@ export function TsAnalysisUpload() {
             <div>
               {/* Заголовок окна «Обзор» -- единый паттерн заголовков layout
                   страницы (UI-UPLOAD-HDR-1): flex items-center gap-2 + иконка
-                  16 text-brand aria-hidden + text-lg font-semibold neutral-800. */}
-              <div className="flex items-center gap-2 mb-1">
+                  16 text-brand aria-hidden + text-lg font-semibold neutral-800.
+                  SVIS-05: служебный subtitle («Меняется автоматически…»)
+                  УБРАН -- научное содержание остановки несёт FigureFrame
+                  (признак/единицы/dataset-source/caption), служебный текст
+                  навигации не подменяет его. */}
+              <div className="flex items-center gap-2 mb-3">
                 <Eye size={16} className="text-brand" aria-hidden="true" />
                 <h3 className="text-lg font-semibold text-neutral-800">Обзор: {activeStopDef.label}</h3>
               </div>
-              <p className="text-xs text-neutral-500 mb-3">Меняется автоматически под активную остановку слева.</p>
 
               {/* ── Обзор ── */}
               {activeStop === "overview" && (
@@ -1978,44 +1990,65 @@ export function TsAnalysisUpload() {
                   </div>
 
                   {overviewTab === "preview" ? (
-                    <div className="overflow-x-auto border border-neutral-200 rounded-lg">
-                      <table className="w-full text-xs">
-                        <thead className="bg-neutral-50 text-neutral-500 uppercase">
-                          <tr>
-                            {uploadData!.preview.head[0]?.map((colName, i) => (
-                              <th key={i} className="text-left px-2 py-1.5">
-                                {colName}
-                              </th>
+                    /* SVIS-05: head/tail-превью -- самостоятельное табличное
+                       представление с общим FigureFrame: исходные имена
+                       колонок в заголовках + ЯВНЫЙ пропуск середины
+                       (счётчик из фактического rows, без выдуманного «…»
+                       без объяснения). */
+                    <FigureFrame
+                      testId="figure-upload-preview"
+                      title={`Превью датасета «${uploadData!.name}»`}
+                      caption={buildDatasetSourceCaption(uploadData)}
+                      coverage={[
+                        describeHeadTailSkip({
+                          totalRows: uploadData!.rows,
+                          headRowCount: Math.max(0, uploadData!.preview.head.length - 1),
+                          tailRowCount: uploadData!.preview.tail.length,
+                        }).label,
+                      ]}
+                      ariaLabel="Научное представление: превью датасета (head/tail)"
+                    >
+                      <div className="overflow-x-auto border border-neutral-200 rounded-lg">
+                        <table className="w-full text-xs">
+                          <thead className="bg-neutral-50 text-neutral-500 uppercase">
+                            <tr>
+                              {/* SVIS-05: исходные имена колонок -- первый
+                                  ряд head-ответа producer'а, без переименования */}
+                              {uploadData!.preview.head[0]?.map((colName, i) => (
+                                <th key={i} data-testid="preview-column-name" className="text-left px-2 py-1.5">
+                                  {colName}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-neutral-100">
+                            {uploadData!.preview.head.slice(1).map((row, i) => (
+                              <tr key={`head-${i}`}>
+                                {row.map((cell, j) => (
+                                  <td key={j} className="px-2 py-1.5">
+                                    {cell}
+                                  </td>
+                                ))}
+                              </tr>
                             ))}
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-neutral-100">
-                          {uploadData!.preview.head.slice(1).map((row, i) => (
-                            <tr key={`head-${i}`}>
-                              {row.map((cell, j) => (
-                                <td key={j} className="px-2 py-1.5">
-                                  {cell}
-                                </td>
-                              ))}
+                            <tr className="text-neutral-400">
+                              <td colSpan={uploadData!.preview.head[0]?.length ?? 1} className="px-2 py-1.5 text-center">
+                                …
+                              </td>
                             </tr>
-                          ))}
-                          <tr className="text-neutral-400">
-                            <td colSpan={uploadData!.preview.head[0]?.length ?? 1} className="px-2 py-1.5 text-center">
-                              …
-                            </td>
-                          </tr>
-                          {uploadData!.preview.tail.map((row, i) => (
-                            <tr key={`tail-${i}`}>
-                              {row.map((cell, j) => (
-                                <td key={j} className="px-2 py-1.5">
-                                  {cell}
-                                </td>
-                              ))}
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
+                            {uploadData!.preview.tail.map((row, i) => (
+                              <tr key={`tail-${i}`}>
+                                {row.map((cell, j) => (
+                                  <td key={j} className="px-2 py-1.5">
+                                    {cell}
+                                  </td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </FigureFrame>
                   ) : overviewTab === "columns" ? (
                     <div className="overflow-x-auto border border-neutral-200 rounded-lg">
                       <table className="w-full text-sm">
@@ -2177,13 +2210,25 @@ export function TsAnalysisUpload() {
                       недоступны без надёжной временной оси.
                     </p>
                   ) : (
-                    <>
-                      <VisualExportChartScope viewId="upload.chart.series" dateColumn={timeseries?.date_column ?? confidentDateCol} label="линейный график признака">
-                        <TimeSeriesLineChart data={timeseries} loading={timeseriesLoading} />
-                      </VisualExportChartScope>
-                      <div className="mt-4">
-                        <div className="flex items-center justify-between gap-2 mb-1">
-                          <h4 className="text-xs font-semibold text-neutral-600">Декомпозиция</h4>
+                    /* SVIS-05: составная научная форма остановки «График» --
+                       ОДИН FigureFrame с одним колонтитулом §5.4 (составная
+                       форма не дублирует его над каждой секцией, §5.4);
+                       признак/единицы/dataset-source видимы без наведения.
+                       Единицы -- из доверенного слоя SVIS-02 (units ответа). */
+                    <FigureFrame
+                      testId="figure-upload-chart"
+                      title={`Ряд признака «${timeseries?.column ?? selectedFeature ?? "—"}»`}
+                      subtitle={selectedFeature ? buildUnitsSubtitle(selectedFeature, timeseries?.units) : null}
+                      caption={buildDatasetSourceCaption(uploadData)}
+                      ariaLabel="Научное представление: линейный график ряда признака"
+                    >
+                      <FigureSection testId="figure-section-series" title="Линейный график">
+                        <VisualExportChartScope viewId="upload.chart.series" dateColumn={timeseries?.date_column ?? confidentDateCol} label="линейный график признака">
+                          <TimeSeriesLineChart data={timeseries} loading={timeseriesLoading} />
+                        </VisualExportChartScope>
+                      </FigureSection>
+                      <FigureSection testId="figure-section-decomposition" title="Декомпозиция" className="mt-4">
+                        <div className="flex items-center justify-end gap-2 mb-1">
                           <VisualExportButton viewId="upload.chart.decomposition_shares" dateColumn={confidentDateCol} label="Скачать PNG: доли компонент" compact />
                         </div>
                         <p className="text-[11px] text-neutral-500 mb-2">
@@ -2202,8 +2247,8 @@ export function TsAnalysisUpload() {
                             </VisualExportChartScope>
                           </div>
                         )}
-                      </div>
-                    </>
+                      </FigureSection>
+                    </FigureFrame>
                   )}
                 </>
               )}
@@ -2214,12 +2259,19 @@ export function TsAnalysisUpload() {
                   {numericCols.length === 0 ? (
                     <p className="text-sm text-neutral-500 bg-neutral-50 rounded-lg p-4">Числовые колонки не обнаружены.</p>
                   ) : (
-                    <>
+                    /* SVIS-05: составная научная форма «Распределение» --
+                       ОДИН FigureFrame (колонтитул §5.4 один раз на форму,
+                       не копия над каждой ячейкой), три FigureSection;
+                       единицы -- из доверенного слоя (units ответа). */
+                    <FigureFrame
+                      testId="figure-upload-distribution"
+                      title={`Распределение признака «${distribution?.column ?? selectedFeature ?? "—"}»`}
+                      subtitle={selectedFeature ? buildUnitsSubtitle(selectedFeature, distribution?.units) : null}
+                      caption={buildDatasetSourceCaption(uploadData)}
+                      ariaLabel="Научное представление: распределение признака"
+                    >
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-                        <div>
-                          <h4 className="text-xs font-semibold mb-2 inline-flex items-center gap-1.5 text-neutral-600">
-                            <ScatterChart size={13} aria-hidden="true" /> Точечный график
-                          </h4>
+                        <FigureSection testId="figure-section-scatter" title="Точечный график">
                           {distributionLoading && !distribution ? (
                             <div className="h-[200px] border border-neutral-200 rounded flex items-center justify-center text-xs text-neutral-500 bg-neutral-50">
                               <Loader2 size={14} className="animate-spin" aria-hidden="true" />
@@ -2232,11 +2284,8 @@ export function TsAnalysisUpload() {
                               <SamplingBadge data={distribution} />
                             </>
                           )}
-                        </div>
-                        <div>
-                          <h4 className="text-xs font-semibold mb-2 inline-flex items-center gap-1.5 text-neutral-600">
-                            <BarChart3 size={13} aria-hidden="true" /> Гистограмма
-                          </h4>
+                        </FigureSection>
+                        <FigureSection testId="figure-section-histogram" title="Гистограмма">
                           {distributionLoading && !distribution ? (
                             <div className="h-[200px] border border-neutral-200 rounded flex items-center justify-center text-xs text-neutral-500 bg-neutral-50">
                               <Loader2 size={14} className="animate-spin" aria-hidden="true" />
@@ -2246,11 +2295,8 @@ export function TsAnalysisUpload() {
                               <HistogramDistributionChart data={distribution} />
                             </VisualExportChartScope>
                           )}
-                        </div>
-                        <div>
-                          <h4 className="text-xs font-semibold mb-2 inline-flex items-center gap-1.5 text-neutral-600">
-                            <Activity size={13} aria-hidden="true" /> KDE (плотность)
-                          </h4>
+                        </FigureSection>
+                        <FigureSection testId="figure-section-kde" title="KDE (плотность)">
                           {distributionLoading && !distribution ? (
                             <div className="h-[200px] border border-neutral-200 rounded flex items-center justify-center text-xs text-neutral-500 bg-neutral-50">
                               <Loader2 size={14} className="animate-spin" aria-hidden="true" />
@@ -2260,7 +2306,7 @@ export function TsAnalysisUpload() {
                               <KdeDistributionChart data={distribution} />
                             </VisualExportChartScope>
                           )}
-                        </div>
+                        </FigureSection>
                       </div>
 
                       {statsLoading ? (
@@ -2293,7 +2339,7 @@ export function TsAnalysisUpload() {
                       ) : (
                         <p className="text-sm text-neutral-500">Статистика недоступна для этой колонки.</p>
                       )}
-                    </>
+                    </FigureFrame>
                   )}
                 </>
               )}

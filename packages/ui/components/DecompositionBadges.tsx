@@ -13,6 +13,10 @@
 // period=12 по умолчанию дают "сезонность" из чистого шума). Для годовых/
 // панельных/слишком коротких рядов бейджи явно объясняют reason, а не
 // показывают 0% или фейковые цифры.
+//
+// SVIS-05: период -- ИЗ РЕЗУЛЬТАТА (period_used, общий гейт с графиком
+// компонент); отсутствие значения -- честное «не определён». Доли
+// дисперсии без значения -- честное «—», не сфабрикованный «null%».
 
 export interface DecompositionData {
   applicable: boolean;
@@ -90,22 +94,25 @@ export function DecompositionBadges({
   return (
     <div>
       <div className="grid grid-cols-4 gap-2">
-        <Badge label="Тренд" value={`${data.trend_pct}%`} tone="border-neutral-200 bg-white" />
-        <Badge label="Сезонность" value={`${data.seasonal_pct}%`} tone="border-neutral-200 bg-white" />
+        {/* SVIS-05: доля без значения -- честное «—», не «null%» */}
+        <Badge label="Тренд" value={data.trend_pct != null ? `${data.trend_pct}%` : "—"} tone="border-neutral-200 bg-white" />
+        <Badge label="Сезонность" value={data.seasonal_pct != null ? `${data.seasonal_pct}%` : "—"} tone="border-neutral-200 bg-white" />
         <Badge
           label="Цикличность"
-          value={`${data.cyclical_pct}%`}
+          value={data.cyclical_pct != null ? `${data.cyclical_pct}%` : "—"}
           tone="border-neutral-200 bg-white"
           hint="Оценочная эвристика (тренд минус его скользящее среднее), не строгий метод STL"
         />
         <Badge
           label="Остаток (шум)"
-          value={`${data.resid_pct}%`}
+          value={data.resid_pct != null ? `${data.resid_pct}%` : "—"}
           tone={data.resid_pct !== null && data.resid_pct > 50 ? "border-amber-300 bg-amber-50" : "border-neutral-200 bg-white"}
         />
       </div>
+      {/* SVIS-05: период -- из результата; отсутствие -- честная метка */}
       <p className="text-[11px] text-neutral-500 mt-1.5">
-        {data.method} · частота: {data.frequency_label} · {data.n_points} точек · доли дисперсии, ≈100% суммарно
+        {data.method} · частота: {data.frequency_label ?? "не определена"} · период:{" "}
+        {data.period_used != null ? data.period_used : "не определён"} · {data.n_points} точек · доли дисперсии, ≈100% суммарно
       </p>
     </div>
   );

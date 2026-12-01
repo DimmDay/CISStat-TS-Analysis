@@ -412,7 +412,7 @@ describe("UPLOAD-RECOMP-2-DECOMP: сценарий 1 -- «Фильтр сущн�
     await waitFor(() => expect(screen.getByText("55%")).toBeInTheDocument());
     await waitFor(() => expect(screen.getByText("25%")).toBeInTheDocument());
     await waitFor(() => expect(screen.getByText("12%")).toBeInTheDocument());
-    await waitFor(() => expect(screen.getByText(/STL · частота: месячная \(годовая сезонность\) · 36 точек/)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/STL · частота: месячная \(годовая сезонность\) · период: 12 · 36 точек/)).toBeInTheDocument());
 
     // Оракул выборки: пара /dataset/decomposition + /dataset/decomposition-series
     // запрошена повторно с теми же column/date_column (датасет тот же, содержимое новое).
@@ -443,6 +443,6 @@ describe("UPLOAD-RECOMP-2-DECOMP: сценарий 2 -- «Агрегация п�
     fireEvent.click(recomputeButton);
 
     await waitFor(() => expect(screen.getByText("55%")).toBeInTheDocument());
-    await waitFor(() => expect(screen.getByText(/STL · частота: месячная \(годовая сезонность\) · 36 точек/)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/STL · частота: месячная \(годовая сезонность\) · период: 12 · 36 точек/)).toBeInTheDocument());
   });
 });

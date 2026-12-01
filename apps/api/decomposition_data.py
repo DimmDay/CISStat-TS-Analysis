@@ -281,6 +281,10 @@ def build_decomposition_series(dates: pd.Series, values: pd.Series, column: str)
         "sampling_method": sampling_method,
         "original_count": n,
         "points": points,
+        # SVIS-05: метод/частота/период ИЗ РЕЗУЛЬТАТА -- экран графика
+        # компонент самодостаточен (тот же гейт, что у бейджей)
+        "period_used": period,
+        "frequency_label": freq_label,
     }
 
 
@@ -309,4 +313,7 @@ def _not_applicable_series(reason: str, frequency: str | None = None) -> dict:
         "sampling_method": None,
         "original_count": 0,
         "points": [],
+        # SVIS-05: честная неприменимость -- период/частота не фабрикуются
+        "period_used": None,
+        "frequency_label": None,
     }

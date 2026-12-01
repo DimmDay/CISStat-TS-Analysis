@@ -72,12 +72,25 @@
                                      карты экран/печать, UTC/ru-формат без
                                      TZ машины, лестница counts, таблицы/
                                      теплокарты/карточки с честным NA
+  svis-upload-source (svis_upload_source.yml, push/PR) SVIS-05 эталонный
+                                     источник «Загрузка» и демо Навигатора:
+                                     доверенные единицы (XOR) на ответах
+                                     ряда/распределения/декомпозиции с
+                                     честным unknown, KDE метод/полоса из
+                                     фактического расчёта и различённая
+                                     неприменимость, scatter X -- позиция
+                                     в очищенном ряде, метод/частота/период
+                                     декомпозиции из результата, явный
+                                     пропуск середины head/tail с исходными
+                                     именами колонок, caption dataset/source
+                                     на экране и демо-маркировка Navigator
+                                     preview теми же presenters
   session-postgres (test.yml + V2.3) live PG session backend: CAS/TTL/REST;
                                      нужен disposable CISSTAT_TEST_PG_DSN
   jest    (jest.yml,     push/PR)   npm ci + test:ci + renderer build + typecheck:all
   pytest  (test.yml,     ТОЛЬКО develop/refactor/*) полный python -m pytest tests/
 
-По умолчанию (пуш в main): svis-primitives + svis-temporal + svis-dataset-meta + svis-scenes + svis-contract + pgv-png-overflow + admin-resources + pgv-png-ssr + pgv-png + pgv16 + pgv1314cert + pgv14 + personal-demo + kabinet-demo-cert + warmup + authcert + auth25 + auth24 + auth23 + auth22 + auth21 + auth20 + auth19 + auth18 + auth17 + auth16 + auth15 + auth14 + auth13 + auth12 + auth11 + auth10 + auth09 + auth08 + auth06 + auth07 + auth05 + auth04 + auth03 + auth02 + auth01 + auth00 + rules + jest. Для пуша в
+По умолчанию (пуш в main): svis-upload-source + svis-primitives + svis-temporal + svis-dataset-meta + svis-scenes + svis-contract + pgv-png-overflow + admin-resources + pgv-png-ssr + pgv-png + pgv16 + pgv1314cert + pgv14 + personal-demo + kabinet-demo-cert + warmup + authcert + auth25 + auth24 + auth23 + auth22 + auth21 + auth20 + auth19 + auth18 + auth17 + auth16 + auth15 + auth14 + auth13 + auth12 + auth11 + auth10 + auth09 + auth08 + auth06 + auth07 + auth05 + auth04 + auth03 + auth02 + auth01 + auth00 + rules + jest. Для пуша в
 develop/refactor добавьте --with-pytest. Гейты идут от быстрых к
 тяжёлым; по умолчанию все выбранные выполняются, итог — сводка и
 exit code. Использование в VS Code: интегрированный терминал (Ctrl+`),
@@ -123,6 +136,10 @@ GATES: list[tuple[str, str, str, list[list[str]]]] = [
     ]),
     ("svis-primitives", "svis_primitives.yml primitives", "SVIS-04 common scientific screen primitives: verbatim platform-notice FigureFrame with single-notice composite rule, persistent axes/legend meaning without tooltip, one series style set with light-map parity for screen/print, TZ-independent UTC formatting and ru numbers with printLayout parity, honest counts ladder, table/heatmap/cards view models with fixed domains and distinct NA", [
         ["node", "node_modules/jest/bin/jest.js", "--runInBand", "--runTestsByPath", "packages/ui/lib/scientificPresenters.test.ts", "packages/ui/components/scientific/FigureFrame.test.tsx", "packages/ui/components/scientific/ScientificChart.test.tsx", "packages/ui/components/scientific/ScientificTable.test.tsx", "packages/ui/components/scientific/ScientificHeatmap.test.tsx", "packages/ui/components/scientific/ScientificCards.test.tsx"],
+    ]),
+    ("svis-upload-source", "svis_upload_source.yml upload source", "SVIS-05 reference upload source: trusted units (XOR value/reason) on timeseries/distribution/decomposition responses with honest unknown, KDE method/bandwidth from the actual scipy computation with differentiated inapplicability, scatter X as position in the cleaned series (print axes fixed), decomposition method/frequency/period from the result, explicit head/tail middle skip with original column names, dataset/source caption on FigureFrame screen forms and demo Navigator previews marked with the same presenters", [
+        [sys.executable, "-m", "unittest", "tests.unit.test_svis05_upload_source", "-v"],
+        ["node", "node_modules/jest/bin/jest.js", "--runInBand", "--runTestsByPath", "packages/ui/lib/scientificUploadSource.test.ts", "packages/ui/lib/scientificUploadSource.fixtures.test.ts", "packages/ui/components/DistributionCharts.test.tsx", "packages/ui/components/DecompositionSeriesChart.test.tsx", "packages/ui/components/TimeSeriesLineChart.test.tsx", "packages/ui/components/scientific/FigureFrame.test.tsx", "packages/ui/components/TsAnalysisUpload.test.tsx", "packages/ui/components/NavigatorChartPreview.test.tsx", "packages/ui/components/NavigatorDistributionPreview.test.tsx", "packages/ui/components/TsAnalysisNavigator.test.tsx"],
     ]),
     ("pgv-png-overflow", "pgv_png_overflow.yml contracts", "Real frozen SVG geometry, bound terminal refusal and durable job navigation", [
         [sys.executable,"-m","unittest","tests.unit.test_pgv_png_overflow","tests.unit.test_pgv_png_overflow_recovery","-v"],

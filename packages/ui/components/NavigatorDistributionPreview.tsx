@@ -20,40 +20,37 @@
 //     useAppShell, activeDataset, fetch, сети, сессии. Даже если
 //     пользователь удалил датасет, графики и бейджи остаются на месте.
 //
-// ── Раскладка (1:1 как во вкладке «Загрузка», TsAnalysisUpload.tsx:1113-1182) ──
-//   НЕ добавляем шапку/подпись/бейдж «статичный пример» — это расширило
-//   бы границы окна «Обзор» сверх того, что было в плейсхолдере. Только
-//   то, что относится к распределению:
+// ── SVIS-05 (upgrade_science_visual.md §6 SVIS-05) ──────────────────
+//   «Демо используют те же presenters, маркируются как демо»: те же
+//   DistributionCharts, что на экране «Загрузка», обёрнуты в общий
+//   FigureFrame SVIS-04 (колонтитул §5.4 один раз на форму) с ОТДЕЛЬНОЙ
+//   демо-меткой demoLabel (§5.4: Static demo сохраняет отдельную
+//   демо-маркировку). Прежний запрет бейджа снят ЯВНЫМ решением задачи
+//   SVIS-05: демо обязаны быть маркированы, синтетика не выдаётся за
+//   результат исследования; demo-export остаётся закрытым (SC_V025).
+//   Единицы демо-producer'ом не переданы — честная причина
+//   producer_not_reported (закрытый набор SVIS-01).
 //
-//     grid grid-cols-1 md:grid-cols-3 gap-4
-//     ├─ Точечный график (ScatterChart icon) + ScatterDistributionChart + SamplingBadge
-//     ├─ Гистограмма (BarChart3 icon)     + HistogramDistributionChart
-//     └─ KDE (Activity icon)              + KdeDistributionChart
-//
-//     параграф «Тип распределения: <hint>»
-//
-//     grid grid-cols-2 md:grid-cols-4 gap-3 — 8 Metric-бейджей:
-//     Mean / Median / Std / Skewness / Kurtosis / Q1 / Q3 / IQR
-//
-//   Те же иконки lucide-react (ScatterChart / BarChart3 / Activity), те
-//   же лейблы, те же классы Tailwind, что в TsAnalysisUpload.tsx:1120-1181.
-//   Разница — без loading-state (данные статичны) и без fallback-веток
-//   (numericCols всегда есть — это demo_energy_consumption.csv).
+// ── Раскладка (1:1 с экраном «Загрузка», TsAnalysisUpload SVIS-05) ──
+//   FigureFrame (демо-метка + caption честного demo-источника)
+//   └─ grid grid-cols-1 md:grid-cols-3 gap-4 из FigureSection:
+//      Точечный график / Гистограмма / KDE (плотность)
+//   └─ параграф «Тип распределения: <hint>»
+//   └─ grid grid-cols-2 md:grid-cols-4 gap-3 — 8 Metric-бейджей
 //
 // ── a11y ────────────────────────────────────────────────────────────
-//   Корня role="img" НЕТ — график распределения сам по себе не одно
-//   изображение, а композиция из 3 чартов + статистик. Каждый график
-//   имеет свой H4 заголовок для скринридера. Это совпадает с тем, как
-//   вкладка «Загрузка» НЕ оборачивает распределение в role="img".
+//   Корень — figure с aria-label (демо-форма); графики — секции с
+//   заголовками для скринридера (тот же presenter, что на экране).
 
 import { useMemo } from "react";
-import { ScatterChart, BarChart3, Activity } from "lucide-react";
 import {
   ScatterDistributionChart,
   HistogramDistributionChart,
   KdeDistributionChart,
   SamplingBadge,
 } from "./DistributionCharts";
+import { FigureFrame, FigureSection } from "./scientific/FigureFrame";
+import { buildDatasetSourceCaption, buildUnitsSubtitle } from "../lib/scientificUploadSource";
 import { Metric } from "./Metric";
 import { getDemoEnergyDistributionData } from "../lib/demoDatasets";
 
@@ -91,6 +88,12 @@ function fmtStat(v: number | null): string {
   return v.toLocaleString("ru-RU", { maximumFractionDigits: 2 });
 }
 
+// Демо-producer (клиентский генератор) единицы не передаёт — честная
+// причина закрытого набора SVIS-01 (единицы НЕ выводятся из значений).
+const DEMO_UNITS_NOT_REPORTED = { value: null, reason: "producer_not_reported" } as const;
+
+const DEMO_LABEL = "Демо-данные (синтетический пример)";
+
 // ── Компонент ──────────────────────────────────────────────────────
 
 export function NavigatorDistributionPreview() {
@@ -102,37 +105,34 @@ export function NavigatorDistributionPreview() {
   );
 
   return (
-    <div>
-      {/* 3 графика распределения в сетке 3 колонки — ТОЧНО как в
-          TsAnalysisUpload.tsx:1120-1160. Каждый блок: H4 с иконкой
-          + график (h-[200px] через ChartFrame внутри). */}
+    <FigureFrame
+      title={`Распределение признака «${NAVIGATOR_DISTRIBUTION_FEATURE}»`}
+      subtitle={buildUnitsSubtitle(NAVIGATOR_DISTRIBUTION_FEATURE, DEMO_UNITS_NOT_REPORTED)}
+      caption={buildDatasetSourceCaption({
+        name: NAVIGATOR_DISTRIBUTION_DATASET_FILE,
+        source_kind: "demo",
+        source_description: "",
+      })}
+      demoLabel={DEMO_LABEL}
+      ariaLabel={`Демо: распределение признака ${NAVIGATOR_DISTRIBUTION_FEATURE} синтетического датасета ${NAVIGATOR_DISTRIBUTION_DATASET_FILE} (не результат исследования)`}
+      testId="figure-demo-distribution"
+    >
+      {/* 3 графика распределения в сетке 3 колонок — ТОТ ЖЕ presenter и
+          та же раскладка FigureSection, что на экране «Загрузка» (SVIS-05). */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-        {/* Точечный график */}
-        <div>
-          <h4 className="text-xs font-semibold mb-2 inline-flex items-center gap-1.5 text-neutral-600">
-            <ScatterChart size={13} aria-hidden="true" /> Точечный график
-          </h4>
+        <FigureSection testId="figure-demo-section-scatter" title="Точечный график">
           <ScatterDistributionChart data={distribution} />
           <SamplingBadge data={distribution} />
-        </div>
-        {/* Гистограмма */}
-        <div>
-          <h4 className="text-xs font-semibold mb-2 inline-flex items-center gap-1.5 text-neutral-600">
-            <BarChart3 size={13} aria-hidden="true" /> Гистограмма
-          </h4>
+        </FigureSection>
+        <FigureSection testId="figure-demo-section-histogram" title="Гистограмма">
           <HistogramDistributionChart data={distribution} />
-        </div>
-        {/* KDE */}
-        <div>
-          <h4 className="text-xs font-semibold mb-2 inline-flex items-center gap-1.5 text-neutral-600">
-            <Activity size={13} aria-hidden="true" /> KDE (плотность)
-          </h4>
+        </FigureSection>
+        <FigureSection testId="figure-demo-section-kde" title="KDE (плотность)">
           <KdeDistributionChart data={distribution} />
-        </div>
+        </FigureSection>
       </div>
 
-      {/* Параграф «Тип распределения» — ТОЧНО как в
-          TsAnalysisUpload.tsx:1168-1171. */}
+      {/* Параграф «Тип распределения» — ТОТ ЖЕ, что на экране «Загрузка». */}
       <p className="text-sm mb-3">
         <span className="text-neutral-500">Тип распределения: </span>
         <strong className="text-neutral-900">
@@ -140,8 +140,7 @@ export function NavigatorDistributionPreview() {
         </strong>
       </p>
 
-      {/* 8 Metric-бейджей в сетке 4 колонки — ТОЧНО как в
-          TsAnalysisUpload.tsx:1172-1181. Те же лейблы и тот же fmtStat. */}
+      {/* 8 Metric-бейджей в сетке 4 колонки — ТОТ ЖЕ лейблы и тот же fmtStat. */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <Metric label="Mean (среднее)" value={fmtStat(stats.mean)} />
         <Metric label="Median (медиана)" value={fmtStat(stats.median)} />
@@ -152,6 +151,6 @@ export function NavigatorDistributionPreview() {
         <Metric label="Q3 (3 квартиль)" value={fmtStat(stats.q3)} />
         <Metric label="IQR (межквартильный размах)" value={fmtStat(stats.iqr)} />
       </div>
-    </div>
+    </FigureFrame>
   );
 }

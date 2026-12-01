@@ -112,7 +112,11 @@ describe("NavigatorChartPreview — rendering", () => {
 
   it("renders feature label visible to the user", () => {
     render(<NavigatorChartPreview />);
-    expect(screen.getByText(/volume/i)).toBeInTheDocument();
+    // SVIS-05: признак легитимно виден и в заголовке FigureFrame
+    // («Ряд признака «volume»»), и в subtitle единиц, и в tooltip'е —
+    // getAllByText сохраняет инвариант «признак виден».
+    const matches = screen.getAllByText(/volume/i);
+    expect(matches.length).toBeGreaterThanOrEqual(1);
   });
 
   it("renders an informative caption about point count", () => {
@@ -170,5 +174,49 @@ describe("NavigatorChartPreview — rendering", () => {
     const { container: c2 } = render(<NavigatorChartPreview />);
     expect(c1.querySelector(".recharts-responsive-container")).toBeTruthy();
     expect(c2.querySelector(".recharts-responsive-container")).toBeTruthy();
+  });
+});
+
+// ── SVIS-05: демо используют те же presenters, маркируются как демо ──
+
+describe("NavigatorChartPreview — SVIS-05 demo contract", () => {
+  it("marks itself as demo data (visible demo badge, not a research result)", () => {
+    render(<NavigatorChartPreview />);
+    const badge = screen.getByTestId("figure-demo-badge");
+    expect(badge.textContent).toContain("Демо");
+  });
+
+  it("uses the same FigureFrame presenter with the §5.4 notice exactly once", () => {
+    const { container } = render(<NavigatorChartPreview />);
+    const frame = container.querySelector('[data-testid="figure-demo-chart"]');
+    expect(frame).toBeTruthy();
+    expect(frame?.querySelectorAll('[data-testid="platform-notice"]').length).toBe(1);
+    expect(frame?.textContent).toContain("CISStat DataTime Lab");
+  });
+
+  it("caption states the honest demo origin (closed source_kind set, SVIS-02)", () => {
+    render(<NavigatorChartPreview />);
+    const caption = screen.getByTestId("figure-caption");
+    expect(caption.textContent).toContain("demo_finance_ohlcv.csv");
+    expect(caption.textContent).toContain("демо-датасет платформы (синтетические данные)");
+  });
+
+  it("subtitle keeps the honest units reason of the demo producer (no invented units)", () => {
+    render(<NavigatorChartPreview />);
+    expect(screen.getByTestId("figure-subtitle").textContent).toContain("единицы не переданы producer'ом");
+  });
+
+  it("renders no export button (demo-export stays closed, SC_V025)", () => {
+    render(<NavigatorChartPreview />);
+    const exportButtons = screen
+      .queryAllByRole("button")
+      .filter((b) => /скачать png/i.test(b.textContent ?? ""));
+    expect(exportButtons).toHaveLength(0);
+  });
+
+  it("same presenter as the screen source: TimeSeriesLineChart counts footer", () => {
+    // честные counts демо-ряда (SVIS-03/05 контракт экрана «Загрузка»)
+    render(<NavigatorChartPreview />);
+    expect(screen.getByText(/Показано 500 из 500 точек/)).toBeInTheDocument();
   });
 });
