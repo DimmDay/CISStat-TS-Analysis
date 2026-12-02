@@ -26,6 +26,23 @@ import { useExpandableChartState } from "../hooks/useExpandableChart";
 // frozen ответа; геометрия -- СВОЙ chart-узел, не первый SVG).
 import { VisualExportButton } from "./VisualExportButton";
 import { serializeChartSvgSafe } from "../lib/serializeChartSvg";
+// SVIS-07: честная подпись фазовых границ из факта движка (±1,96·SE);
+// единицы value-осей -- доверенный слой SVIS-02 (подпись из слоя SVIS-04).
+import { buildPhaseBoundsLabel } from "../lib/scientificEdaSource";
+import { formatAxisUnitsSuffix, type SpUnitsLike } from "../lib/scientificPresenters";
+
+/** Видимая строка единиц признака (доверенный слой SVIS-02); без
+ * декларации -- честная причина, не выдумка. */
+function UnitsSubtitle({ units }: { units: { value: string | null; reason: string | null } | null | undefined }) {
+  const text = formatAxisUnitsSuffix((units ?? null) as SpUnitsLike | null)
+    .replace(/^,\s*/, "")
+    .replace(/^[()\s]+/, "");
+  return (
+    <p data-testid="eda-seasonality-units" className="mt-0.5 text-xs text-neutral-500">
+      Единицы значения: {text || "не переданы"}
+    </p>
+  );
+}
 
 
 export interface EdaSpectrumPoint {
@@ -87,6 +104,9 @@ export interface EdaSeasonalityResponse {
   phase_period: number | null;
   phase_profile: EdaSeasonalityPhasePoint[];
   recommendations: string[];
+  // SVIS-07: базис границ фаз и единицы признака; legacy -- честное отсутствие.
+  phase_ci_basis?: string | null;
+  units?: { value: string | null; reason: string | null } | null;
 }
 
 export interface EdaSeasonalityParameters {
@@ -154,6 +174,14 @@ function SpectrumChart({
   const dataKey = kind === "fft" ? "amplitude" : "power";
   const peaks = points.filter((point) => point.is_peak);
   const label = kind === "fft" ? "FFT-спектр" : "Периодограмма";
+  // SVIS-07: value-ось Y подписана честно (амплитуда/мощность + единицы
+  // признака из доверенного слоя; без факта -- причина, не выдумка).
+  const units = profile.units ?? null;
+  const unitsSuffix = formatAxisUnitsSuffix(units as SpUnitsLike | null);
+  const yAxisLabel =
+    kind === "fft"
+      ? `Амплитуда${unitsSuffix || " (единицы не переданы)"}`
+      : `Мощность${unitsSuffix || " (единицы не переданы)"}`;
   return (
     <div role="img" aria-label={`${label} для ${profile.column}`} className="min-h-0 flex-1 px-2 py-3">
       <ResponsiveContainer width="100%" height="100%">
@@ -166,7 +194,11 @@ function SpectrumChart({
             tick={{ fontSize: 10 }}
             label={{ value: "Частота, циклов/наблюдение", position: "insideBottomRight", offset: -5, fontSize: 10 }}
           />
-          <YAxis tick={{ fontSize: 10 }} width={52} />
+          <YAxis
+            tick={{ fontSize: 10 }}
+            width={52}
+            label={{ value: yAxisLabel, angle: -90, position: "insideLeft", offset: 14, fontSize: 10 }}
+          />
           <Tooltip
             formatter={(value: number | string, name: string) => [
               typeof value === "number" ? value.toPrecision(4) : value,
@@ -189,17 +221,27 @@ function PhaseChart({ profile }: { profile: EdaSeasonalityResponse }) {
   if (!profile.phase_profile.length || profile.phase_period === null) {
     return <p role="status" className="flex min-h-0 flex-1 items-center justify-center p-8 text-center text-sm text-neutral-500">Нет периода-кандидата для фазового профиля.</p>;
   }
+  // SVIS-07: границы подписаны из факта движка (±1,96·SE); без факта
+  // -- нейтральные имена, не выдуманный «95%» (Tooltip дополнительный).
+  const boundsLabel = buildPhaseBoundsLabel(profile.phase_ci_basis) ?? "Границы ±SE";
+  const units = profile.units ?? null;
+  const unitsSuffix = formatAxisUnitsSuffix(units as SpUnitsLike | null);
   return (
     <div role="img" aria-label={`Фазовый профиль периода ${profile.phase_period} для ${profile.column}`} className="min-h-0 flex-1 px-2 py-3">
+      <p data-testid="eda-phase-bounds-line" className="shrink-0 px-3 text-[10px] text-neutral-500">{boundsLabel}</p>
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart data={profile.phase_profile} margin={{ top: 8, right: 18, left: 4, bottom: 8 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-border)" />
           <XAxis dataKey="phase" type="number" domain={[1, profile.phase_period]} tick={{ fontSize: 10 }} label={{ value: "Фаза", position: "insideBottomRight", offset: -5, fontSize: 10 }} />
-          <YAxis tick={{ fontSize: 10 }} width={52} />
+          <YAxis
+            tick={{ fontSize: 10 }}
+            width={52}
+            label={{ value: `Среднее по фазе${unitsSuffix || " (единицы не переданы)"}`, angle: -90, position: "insideLeft", offset: 14, fontSize: 10 }}
+          />
           <Tooltip formatter={(value: number | string) => typeof value === "number" ? value.toFixed(4) : value} />
           <ReferenceLine y={0} stroke="var(--chart-axis-muted)" />
-          <Line type="monotone" dataKey="upper" name="Верхняя 95% граница" stroke="var(--chart-axis-muted)" strokeDasharray="4 3" dot={false} isAnimationActive={false} />
-          <Line type="monotone" dataKey="lower" name="Нижняя 95% граница" stroke="var(--chart-axis-muted)" strokeDasharray="4 3" dot={false} isAnimationActive={false} />
+          <Line type="monotone" dataKey="upper" name={`Верхняя (${boundsLabel})`} stroke="var(--chart-axis-muted)" strokeDasharray="4 3" dot={false} isAnimationActive={false} />
+          <Line type="monotone" dataKey="lower" name={`Нижняя (${boundsLabel})`} stroke="var(--chart-axis-muted)" strokeDasharray="4 3" dot={false} isAnimationActive={false} />
           <Line type="monotone" dataKey="mean" name="Среднее по фазе" stroke="var(--status-success)" strokeWidth={2} isAnimationActive={false} />
         </ComposedChart>
       </ResponsiveContainer>
@@ -280,6 +322,9 @@ function EdaSeasonalityOverviewInner({
               {profile.order_column ? `Порядок: ${profile.order_column} по возрастанию` : "Порядок: последовательность строк"}
               {profile.frequency ? ` · частота ${profile.frequency}` : ""}{` · n=${profile.n_observations} · detrend linear · Hann`}
             </p>
+            {/* SVIS-07: единицы value-осей (амплитуда/мощность/фаза) --
+                доверенный слой SVIS-02; подписи видны без наведения (§5.4). */}
+            <UnitsSubtitle units={profile.units} />
           </div>
           <div className="flex shrink-0 gap-2">
             <ParameterSelect label="Минимум полных циклов" value={parameters.minCycles} options={[2, 3, 4, 5]} onChange={(value) => onParametersChange({ minCycles: value })} />

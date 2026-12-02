@@ -26,6 +26,10 @@ import { useExpandableChartState } from "../hooks/useExpandableChart";
 // frozen ответа; геометрия -- СВОЙ chart-узел, не первый SVG).
 import { VisualExportButton } from "./VisualExportButton";
 import { serializeChartSvgSafe } from "../lib/serializeChartSvg";
+// SVIS-07: факт подстройки бинов, честный формат p-экстремумов,
+// value-единицы осей — доверенный слой SVIS-02.
+import { buildDistributionBinsLine, formatPValue } from "../lib/scientificEdaSource";
+import { formatAxisUnitsSuffix, type SpUnitsLike } from "../lib/scientificPresenters";
 
 export type DistributionNormalityStatus = "compatible" | "departed" | "inconclusive" | "not_applicable";
 
@@ -77,6 +81,8 @@ export interface EdaDistributionResponse {
   recommendation: string | null;
   recommendations: string[];
   warnings: string[];
+  // SVIS-07: единицы признака; legacy-ответы -- честное отсутствие.
+  units?: { value: string | null; reason: string | null } | null;
 }
 
 export interface EdaDistributionParameters {
@@ -140,13 +146,16 @@ function ParameterSelect({ label, value, options, onChange }: {
 
 function HistogramView({ profile }: { profile: EdaDistributionResponse }) {
   const data = profile.histogram.map((item) => ({ ...item, interval: `${formatNumber(item.x0)}–${formatNumber(item.x1)}` }));
+  // SVIS-07: value-оси гистограммы подписаны единицами признака
+  // (доверенный слой SVIS-02; без декларации -- честная причина).
+  const unitsSuffix = formatAxisUnitsSuffix((profile.units ?? null) as SpUnitsLike | null);
   return (
     <div role="img" aria-label={`Гистограмма распределения для ${profile.column}`} className="min-h-0 flex-1 px-2 py-3">
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart data={data} margin={{ top: 8, right: 18, left: 4, bottom: 18 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-border)" />
-          <XAxis dataKey="interval" tick={{ fontSize: 9 }} interval="preserveStartEnd" angle={-10} textAnchor="end" height={42} />
-          <YAxis tick={{ fontSize: 10 }} width={52} />
+          <XAxis dataKey="interval" tick={{ fontSize: 9 }} interval="preserveStartEnd" angle={-10} textAnchor="end" height={42} label={{ value: `Интервал (значение${unitsSuffix || ", единицы не переданы"})`, position: "insideBottom", offset: -6, fontSize: 9 }} />
+          <YAxis tick={{ fontSize: 10 }} width={52} label={{ value: "Число наблюдений", angle: -90, position: "insideLeft", offset: 12, fontSize: 10 }} />
           <Tooltip formatter={(value: number | string, name: string) => [typeof value === "number" ? formatNumber(value) : value, name === "count" ? "Наблюдения" : "Ожидается при нормальной форме"]} />
           <Bar dataKey="count" name="Наблюдения" fill="var(--chart-blue-pale)" isAnimationActive={false} />
           <Line type="monotone" dataKey="normal_expected_count" name="Нормальная форма" stroke="var(--status-error)" strokeWidth={2} dot={false} isAnimationActive={false} />
@@ -217,8 +226,8 @@ function TestsView({ profile }: { profile: EdaDistributionResponse }) {
         <tbody>{profile.tests.map((item) => <tr key={item.id} className="border-t border-neutral-100 text-neutral-700">
           <td className="px-2 py-2 font-medium">{item.label}{item.note ? <span className="mt-0.5 block max-w-[270px] font-normal text-neutral-500">{item.note}</span> : null}</td>
           <td className="px-2 py-2 text-right tabular-nums">{formatNumber(item.statistic)}</td>
-          <td className="px-2 py-2 text-right tabular-nums">{formatNumber(item.p_value)}</td>
-          <td className="px-2 py-2 text-right tabular-nums">{formatNumber(item.adjusted_p_value)}</td>
+          <td className="px-2 py-2 text-right tabular-nums">{formatPValue(item.p_value) ?? "—"}</td>
+          <td className="px-2 py-2 text-right tabular-nums">{formatPValue(item.adjusted_p_value) ?? "—"}</td>
           <td className="px-2 py-2">{item.calibration ? CALIBRATION_LABELS[item.calibration] : "—"}</td>
           <td className={`px-2 py-2 font-medium ${item.reject_normality === true ? "text-red-700" : item.reject_normality === false ? "text-green-700" : "text-neutral-500"}`}>{!item.available ? "неприменим" : item.reject_normality ? "нормальная форма отвергается" : "нет оснований отвергнуть"}</td>
         </tr>)}</tbody>
@@ -256,6 +265,11 @@ function EdaDistributionOverviewInner({ profile, loading, error, noDataset, para
           <div>
             <div className="flex flex-wrap items-center gap-2"><h4 className="text-sm font-semibold text-neutral-800">Распределение «{profile.column}»</h4><span className={`rounded px-2 py-0.5 text-[10px] font-medium ${profile.normality_status === "compatible" ? "bg-green-50 text-green-700" : profile.normality_status === "departed" ? "bg-red-50 text-red-700" : "bg-amber-50 text-amber-700"}`}>{STATUS_LABELS[profile.normality_status]}</span></div>
             <p className="mt-1 text-xs text-neutral-500">{profile.shape_label} · n={profile.n_observations} · уникальных значений {profile.unique_count} · асимметрия {formatNumber(profile.skewness)} · эксцесс {formatNumber(profile.excess_kurtosis)}</p>
+            {/* SVIS-07: факт подстройки бинов и единицы признака -- без выдумки. */}
+            {buildDistributionBinsLine(profile.bins, profile.requested_bins) && (
+              <p data-testid="eda-distribution-bins-line" className="mt-0.5 text-xs text-neutral-500">{buildDistributionBinsLine(profile.bins, profile.requested_bins)}</p>
+            )}
+            <p data-testid="eda-distribution-units" className="mt-0.5 text-xs text-neutral-500">Единицы значения: {formatAxisUnitsSuffix((profile.units ?? null) as SpUnitsLike | null).replace(/^,\s*/, "").replace(/^[()\s]+/, "") || "не переданы"}</p>
           </div>
           <div className="flex shrink-0 gap-2">
             <ParameterSelect label="Уровень значимости α" value={parameters.alpha} options={[0.01, 0.05, 0.1]} onChange={(value) => onParametersChange({ alpha: value })} />

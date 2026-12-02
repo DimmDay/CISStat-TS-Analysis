@@ -359,6 +359,10 @@ def analyze_spectral_seasonality(
         "candidates": candidates,
         "phase_period": phase_period,
         "phase_profile": phase_profile,
+        # SVIS-07: факт базиса границ фазового профиля (маржин 1.96·SE
+        # в _phase_profile) -- экран подписывает границы честно, не
+        # захардкоженными «95%» именами серий.
+        "phase_ci_basis": "normal_1_96_se",
         "recommendations": recommendations,
     }
 

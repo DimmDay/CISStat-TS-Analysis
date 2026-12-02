@@ -1,0 +1,50 @@
+{
+  "task": "SVIS-07 — Источники EDA/IH и задач",
+  "base": "main@91b59e0 (SVIS-06), клон-синк по прямому указанию тимлида",
+  "date": "02.12.2026",
+  "plan": "upgrade_science_visual.md §6 SVIS-07",
+  "manifest": "scripts/svis07/files.txt",
+  "delivery": "download/cisstat-svis07-eda-sources.zip (CRC + побайтная сверка pack_zip.py)",
+  "scope": [
+    "Факты движка (аддитивные ключи ответов): correlation acf_method/pacf_method/ci_basis; spectral phase_ci_basis; IH estimator/baseline_method/fdr_method + conditional_row_counts + conditional_missing_bins; structural cusum.level + p_adjust_method=holm; feature selection granger_fdr_method=fdr_bh; tasks/causes importance_source/aggregation/share_normalization (только available; not_computed не фабрикует)",
+    "Единицы value-осей (доверенный слой SVIS-02) на конвертах seasonality/structural-breaks/stationarity/distribution (units XOR {value}|{reason})",
+    "Backend-модуль pgv.scientific_eda_source/1: apps/api/scientific_eda_meta.py (чистый stdlib) + TS-канон packages/ui/lib/scientificEdaSource.ts; общий корпус fixtures 47 случаев валидируется РЕАЛЬНЫМИ функциями обоих рантаймов",
+    "Экраны: честный уровень ДИ из фактического alpha (захардкоженные 95% убраны), строка метода/лагов, IH estimator + знаменатели условной карты + NA-бины «Пропуски (NA)», фазовые границы ±1,96·SE, структурные PELT/Холм/CUSUM + столбец «Статистика Чоу» + ось порядкового номера, ассоциация ≠ причинность + честный VIF-зажим + p-экстремумы («<0,0001»/«≥0,9999»), факт подстройки бинов, знаменатели окон валидации, fold-важность метод/усреднение/единица + не-причинность",
+    "Печатные оси CHART_AXES: structural X — «Наблюдение (порядковый номер)»; spectrum — «Частота, циклов/наблюдение»/«Спектральная величина»; distribution.tests — оси гистограммы (chart-секции)",
+    "Producer-мост PGV-03: факты переносятся в frozen срезы (_ih_source_facts, ci_level/lag_unit в _acf_pacf_data, units через _envelope_units); legacy — честное отсутствие",
+    "Гейт svis-eda (unittest + Jest) + CI .github/workflows/svis_eda_sources.yml (Ubuntu/Windows) + spec §6.8 + ADR docs/svis07_eda_sources_adr.md + SOURCE-акт scripts/svis07/source_act.md"
+  ],
+  "tdd": {
+    "red": "scripts/svis07/protocols/red_evidence.txt (18 ошибок: ModuleNotFoundError + KeyError аддитивных полей; 6 инвариантов PASS), red_evidence_jest.txt (TS2307), red_evidence_jest_wiring.txt (TS2353 аддитивных полей)",
+    "green": "scripts/svis07/protocols/green_evidence_python.txt (56/56), green_evidence_jest.txt (42/42); финально 35 unittest + 23 HTTP + 76 Jest presenter/fixtures + 16 wiring"
+  },
+  "routes": {
+    "affected": false,
+    "actual_api": 288,
+    "inventory_api": 288,
+    "entries": 678,
+    "added": [],
+    "missing": [],
+    "evidence": "scripts/svis07/protocols/check_routes_evidence.txt; unittest auth00 63/63 OK; inventory --check PASS"
+  },
+  "gates": {
+    "svis_family": "svis-contract/svis-scenes/svis-dataset-meta/svis-temporal/svis-primitives/svis-upload-source/svis-validation-preprocessing/svis-eda — все PASS (gate_svis_family.txt)",
+    "pgv_family": "pgv-png-overflow/pgv-png-ssr/pgv-png/pgv16 — PASS (gate_pgv_family.txt)",
+    "pgv1314cert": "PASS 246.9c Node22.23.5 (точные каталоги pytest/print_jest, typography 18, CP1252, routes, inventory, typecheck, renderer + обе Next builds, source fence, evidence validation; task_certification PGV-13/14 = false по определению локальных прогонов)",
+    "pytest_regressions": "pgv02/03/10/11/12 260 PASS; pgv16+auth09+session_store+upload 131 PASS; eda-distribution/distribution/session_date/passport_state 35 PASS; svis00/01/03api/06http 79 PASS; svis02/03/05/06 137 PASS; spectral/autocorrelation/distribution_analysis 10 PASS; structural_breaks+tasks_causes+detail_level+adapter 29 PASS",
+    "full_local_gates": "45 default гейтов PASS (полный прогон в full_local_gates.log); auth00 — честный консультативный FAIL check_committed --target index: дельта задачи НЕ staged (INDEX не изменялся по правилу поставки; staging тимлида: git add --pathspec-from-file=scripts/svis07/files.txt, затем --only ...,auth00)",
+    "jest_full": "test:ci (как в CI): 304/305 suites, 3447/3449 tests, 0 failures, 2 прежних optional pending (jest-results-summary.json); сериальный прогон 269s",
+    "builds": "renderer + standalone + embedded production builds PASS; typecheck:all PASS"
+  },
+  "honest_boundaries": [
+    "Реальный Chromium в песочнице недоступен (ProcessSingleton EPERM) — DOM-пробы в jsdom; пиксельные приёмки — VM/native гейты SVIS-12/13",
+    "production deployment не заявляется; пересборка образов api+web на VM требуется",
+    "SOURCE-акт не является статистической сертификацией алгоритмов (DoD §6 SVIS-07); PRINT — SVIS-10/11; FREEZE — SVIS-09; паспорта — SVIS-16"
+  ],
+  "vm": {
+    "rebuild_required": ["api", "web"],
+    "unchanged": ["renderer", "postgres", "caddy"],
+    "commands": "VM_COMMANDS_SVIS07.md и в чате"
+  },
+  "commit_push_vm_secrets": "не выполнялись"
+}

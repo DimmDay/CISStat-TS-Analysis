@@ -154,6 +154,12 @@ const pct = (share: number) => `${(share * 100).toFixed(1)}%`;
 // одного frozen ответа /tasks/causes; not_computed не фабрикуется).
 import { VisualExportButton } from "./VisualExportButton";
 import { serializeChartSvgSafe } from "../lib/serializeChartSvg";
+// SVIS-07: метод/усреднение/число folds/единица из фактов ответа;
+// важность не подписывается доказанной причинностью (план §6 SVIS-07).
+import {
+  buildFoldImportanceMethodLine,
+  FOLD_IMPORTANCE_NOT_CAUSAL,
+} from "../lib/scientificEdaSource";
 
 export function TasksCauses({ refreshKey = 0 }: { refreshKey?: number }) {
   const { stages, sessionLoading } = useAppShell();
@@ -295,6 +301,30 @@ export function TasksCauses({ refreshKey = 0 }: { refreshKey?: number }) {
               getScreenSvg={() => serializeChartSvgSafe(() => exportSectionRef.current)}
             />
           </div>
+          {/* SVIS-07: метод/усреднение/число folds/единица -- факты ответа
+              (строка не фабрикуется для legacy); важность -- вклад в
+              предсказание, не причинность. Подписи видны без наведения. */}
+          {buildFoldImportanceMethodLine(
+            selectedMethod?.aggregation,
+            selectedMethod?.importance_source,
+            selectedMethod?.provenance?.n_folds,
+          ) && (
+            <div className="px-6">
+              <p
+                data-testid="causes-fold-method-line"
+                className="text-xs text-neutral-500"
+              >
+                {buildFoldImportanceMethodLine(
+                  selectedMethod?.aggregation,
+                  selectedMethod?.importance_source,
+                  selectedMethod?.provenance?.n_folds,
+                )}
+              </p>
+              <p data-testid="causes-not-causal-note" className="mt-0.5 text-xs text-neutral-500">
+                {FOLD_IMPORTANCE_NOT_CAUSAL}
+              </p>
+            </div>
+          )}
           <div ref={exportSectionRef} className="flex flex-col gap-6 px-6 xl:flex-row xl:gap-[49px]">
             {/* Колонка 1: методы */}
             <aside className="w-full shrink-0 xl:w-60" data-testid="causes-methods">

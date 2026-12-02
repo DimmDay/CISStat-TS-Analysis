@@ -1213,3 +1213,153 @@ postgres/TLS-прокси не менялись — команды docker compos
 up -d web в чате и VM_COMMANDS_BRND_URL.md (в пакете и чате). Task-only
 ZIP по scripts/brand_url/files.txt (14 файлов) выложен в download/;
 commit/push/VM secrets не выполнялись.
+
+---
+
+## Task ID: SVIS-07 — Источники EDA/IH и задач (02.12.2026)
+
+База main@91b59e0 (SVIS-06), клон-синк по прямому указанию тимлида;
+работа в рабочем дереве клона, INDEX/HEAD/refs не изменялись, commit/
+push и извлечение VM секретов не выполнялись. AGENTS.md соблюдён:
+проектирование → точки изменения → риски → TDD RED→GREEN → AUTH-00/
+роуты → регрессии/сборки → task-only ZIP → worklog13.
+
+Реализована четвёртая SOURCE-вертикаль (план upgrade_science_visual.md
+§6 SVIS-07, DoD построчно закрыт в scripts/svis07/source_act.md):
+
+Backend-модуль apps/api/scientific_eda_meta.py (чистый stdlib, версия
+pgv.scientific_eda_source/1) + TS-канон packages/ui/lib/
+scientificEdaSource.ts; общий корпус scripts/svis07/fixtures/
+eda_source_fixtures.json (47 канонических случаев) валидируется
+РЕАЛЬНЫМИ функциями обоих рантаймов — фикстура, разошедшаяся с
+реализацией, роняет тест. Факты движка аддитивны: correlation
+acf_method=fft/pacf_method=ywm/ci_basis=statsmodels_confint (только
+успех), spectral phase_ci_basis=normal_1_96_se, IH
+estimator/baseline_method/fdr_method + conditional_row_counts (счётчики
+строк crosstab через reindex) + conditional_missing_bins, structural
+cusum.level=0.05 + p_adjust_method=holm, feature selection
+granger_fdr_method=fdr_bh (Granger недоступен — честное None), tasks/
+causes importance_source/aggregation/share_normalization только на
+available-методе (not_computed не фабрикует facts — честный gap §9.1).
+Единицы value-осей — доверенный слой SVIS-02: units XOR {value}|{reason}
+на конвертах seasonality/structural-breaks/stationarity/distribution
+(_trusted_units_out; без декларации — честное unknown).
+
+Экран (честные минимальные диффы, все подписи видны без наведения —
+§5.4 «Tooltip дополнительный»): correlation — захардкоженные «95%»
+УБРАНЫ, уровень ДИ из фактического alpha (0.01→99%, 0.025→97,5%;
+ru-запятая), строки eda-lag-line (лаг — шаг сетки/соседний шаг по
+факту order_source) и eda-ci-line (метод + уровень), вкладки ACF/PACF/
+Таблица — собственные identity (fireEvent-тест переключения); IH —
+ih-estimator-line (MI по биннам/перестановочный baseline/FDR), условная
+карта с знаменателем строк и NA-бином «Пропуски (NA)» (не категория
+данных), legacy — «не передан»; сезонность — eda-seasonality-units
+(доверенный слой) + eda-phase-bounds-line «±1,96·SE» (не «95% граница»),
+value-метки осей спектра/фазы; структурные сдвиги — строка метода
+(PELT+штраф×N/CUSUM 5%/поправка Холма при α), столбец «Статистика
+Чоу» рядом с p после Холма, оси «Наблюдение (порядковый номер)», CUSUM
+границы подписаны уровнем; отбор признаков — константа
+ASSOCIATION_NOT_CAUSAL (ассоциация ≠ причинность; Granger —
+доказательность предсказания), знаковый домен матрицы подписан, честный
+VIF («∞ — показано на высоте 2×порога (N)», «не рассчитан», null-VIF
+исключён из графика с явным счётчиком — прежний `vif ?? 0` подменял
+нулями), p-экстремумы formatPValue («<0,0001»/«≥0,9999» — крошечный p
+не превращается в «0»); распределение — eda-distribution-bins-line
+(«Интервалов: 12 (запрошено 20)») + units + подписи осей гистограммы;
+стационарность — eda-stationarity-units + оси рядов/сигма + p-экстремумы;
+валидация — eda-validation-denominator («Не использовано наблюдений:
+N · покрытие тестом: X%») + ось порядковых номеров; fold-важность —
+causes-fold-method-line (MDI/усреднение/число folds/единица — доля,
+сумма fold = 100%) + causes-not-causal-note; uncertainty НЕ рисуется
+(разброс движком не вычисляется — честное отсутствие). Печатные оси
+CHART_AXES исправлены по фактическому содержанию chart-секций:
+structural X — «Наблюдение (порядковый номер)» (было «Время ряда»),
+spectrum — «Частота, циклов/наблюдение»/«Спектральная величина»,
+distribution.tests — оси гистограммы (было «Тест/p-значение»).
+Producer-адаптеры PGV-03 переносят факты в frozen срезы (_ih_source_
+facts для трёх IH-видов; ci_level/lag_unit/n/missing в _acf_pacf_data;
+units через _envelope_units; пороги отбора; знаменатели валидации);
+legacy-ответы без фактов — честное отсутствие (ключи не добавляются).
+
+### TDD
+RED сохранён: scripts/svis07/protocols/red_evidence.txt (18 честных
+провалов — ModuleNotFoundError модуля + KeyError аддитивных полей; 6
+инвариантов PASS — 404/422/not_computed-гэп), red_evidence_jest.txt
+(TS2307 presenter-слоя), red_evidence_jest_wiring.txt (TS2353
+аддитивных полей конвертов). GREEN: tests/unit/test_svis07_eda_meta
+35/35 + tests/api/test_svis07_eda_http 23/23 (58 PASS, без skips) —
+конверты через HTTP, producer-мост, honest legacy absence, факты
+fold-метода; Jest scientificEdaSource.test.ts 76/76 (включая 47
+fixtures-случаев it.each — паритет рантаймов) + svis07-eda-source-
+wiring.test.tsx 16/16 (уровень ДИ/лаг/метод, estimator/знаменатели/NA,
+фазовые границы, метод+Чоу, ассоциация/VIF/p-экстремумы, bins/units,
+валидация, model-matrix ось, fold-метод+не-причинность). Регрессии
+существующих 10 EDA-сюит 54/54 PASS без ослабления. Честная граница:
+реальный Chromium в песочнице недоступен (ProcessSingleton EPERM) —
+DOM-пробы в jsdom (прецедент SVIS-03/04/05/06), пиксельные приёмки —
+VM/native гейты SVIS-12/13.
+
+### Роуты не затронуты
+Фактическая ASGI-сверка: actual 288 = inventory 288, added/missing
+пусты (protocols/check_routes_evidence.txt; 4 framework-роута
+FastAPI классифицированы kind=framework — прецедент SVIS-06). Ни одного
+нового URL/метода/параметра; прежние 404/422 сохранены контрактными
+тестами; дельта HTTP — только аддитивные поля ответов с дефолтами.
+AUTH-00: новых discovery-surfaces нет; fingerprints обновлены
+inventory.py --write, --check PASS (counts прежние: 288 API/678
+entries); policy_review.json +10 reviewed_sources точечной дельтой
+(модуль/канон/тесты/фикстуры/workflow/ADR/source-акт), формат сохранён;
+unittest auth00 63/63 OK.
+
+Гейты: новый default svis-eda (unittest + 2 Jest-сюиты) после
+svis-validation-preprocessing, зеркальный CI .github/workflows/
+svis_eda_sources.yml (Ubuntu/Windows), docstring/local_gates.md
+обновлены. Гейт локально PASS (11.8 c); семья SVIS PASS: svis-contract
+3.5c + svis-scenes 6.1c + svis-dataset-meta 5.7c + svis-temporal 11.1c
++ svis-primitives 8.1c + svis-upload-source 25.5c +
+svis-validation-preprocessing 14.6c + svis-eda 11.8c; pgv-png-overflow/
+pgv-png-ssr/pgv-png/pgv16 PASS.
+
+Смежные регрессии: pytest pgv02/03/10/11/12 260 PASS; pgv16+auth09+
+session_store+upload 131 PASS; eda-distribution/distribution/
+session_date_column/passport_session_state 35 PASS; svis00/01/03api/
+06http 79 PASS; svis02/03/05/06 137 PASS; spectral/autocorrelation/
+distribution_analysis 10 PASS; structural_breaks+tasks_causes+
+detail_level+adapter 29 PASS. Полный Jest test:ci (как в CI,
+Node22.23.5): 304/305 suites, 3447/3449 tests, 0 failures, 2 прежних
+optional pending; сериальный полный прогон 269s PASS. npm run
+typecheck:all PASS; renderer build + обе Next production builds PASS.
+Строгий полный pgv1314cert PASS на Node22.23.5 (246.9 c: точные
+каталоги pytest/print_jest — новые тесты вне SELECTION/print_jest
+выборки, каталоги не затронуты; typography 18, CP1252, роуты,
+inventory, typecheck, renderer + обе Next builds, source fence,
+evidence validation; task_certification PGV-13/14 остаются false по
+определению локальных прогонов).
+
+### Финал поставки
+Полный default local_gates прогон: 45 гейтов PASS (полный лог в
+scripts/svis07/protocols/full_local_gates.log); auth00 — честный
+консультативный FAIL check_committed --target index: дельта задачи НЕ
+staged (INDEX не изменялся по правилу поставки; гейт сам подсказывает
+staging тимлидом: git add --pathspec-from-file=scripts/svis07/files.txt,
+затем --only ...,auth00) — факт зафиксирован, не переписывался; гейт
+jest — отдельным прогоном test:ci (304/305 suites, 0 failures).
+Спецификация дополнена §6.8 (spec_passport_graphics_visual.md); ADR
+docs/svis07_eda_sources_adr.md; SOURCE-акт scripts/svis07/source_act.md.
+Пересборка образов на VM ТРЕБУЕТСЯ: изменён runtime api
+(apps/api/*.py, app/eda/*, app/features/spectral.py) и web-бандл
+(packages/ui компоненты + lib/tasks.ts в standalone/embedded) — команды
+docker compose build api web + up -d api web в чате и
+VM_COMMANDS_SVIS07.md (в пакете и чате); renderer/postgres/caddy не
+менялись. Task-only ZIP по scripts/svis07/files.txt выложен в download/
+(crc+побайтная сверка pack_zip.py; SHA256 в чате и pack_zip_report.json);
+commit/push/VM secrets не выполнялись.
+
+### Репак поставки (2026-12-02 12:00 UTC)
+ZIP впервые лёг во внутренний download/ репозитория, недоступный
+скачиванию из контейнера сессии; пакер перезапущен
+(scripts/svis07/pack_zip.py) — состав и SHA256 не изменились
+(2679d245392009d7d1b3b2a7af8d601dac528db09d97da32686006a2d453710a,
+60 файлов, 955579 байт, CRC+побайтная сверка OK), копия выложена в
+пирируемую директорию /home/z/my-project/download/. Исходники задачи с
+момента валидации не менялись — пересборка гейтов не требуется.

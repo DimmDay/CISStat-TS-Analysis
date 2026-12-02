@@ -1,0 +1,405 @@
+.................................DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using orjson library for writing JSON byte strings
+DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-2944B231 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-2944B231 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-2944B231 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-2944B231 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/my-project/CISStat-TS-Analysis/app/eda/correlation.py:118: FutureWarning: acf currently returns a plain tuple whose length depends on the qstat and alpha arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an AcfResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  acf_values, acf_intervals = acf(
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2944B231 action=write subject=subj-06a543b3759a0e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-correlation?column=price&max_lags=10 "HTTP/1.1 200 OK"
+.DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-ECFBADEE operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-ECFBADEE operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-ECFBADEE operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-ECFBADEE operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/my-project/CISStat-TS-Analysis/app/eda/correlation.py:118: FutureWarning: acf currently returns a plain tuple whose length depends on the qstat and alpha arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an AcfResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  acf_values, acf_intervals = acf(
+INFO:apps.api.identity:Run access: ALLOW run=RUN-ECFBADEE action=write subject=subj-543349a0d4db689a via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-correlation?column=price "HTTP/1.1 200 OK"
+.DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-3E68FF0B operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-3E68FF0B operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-3E68FF0B operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-3E68FF0B operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-3E68FF0B action=write subject=subj-f02e9a690c6038fc via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-distribution?column=price "HTTP/1.1 200 OK"
+.DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-0F4E9345 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-0F4E9345 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-0F4E9345 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-0F4E9345 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-0F4E9345 action=write subject=subj-526947ca92a15e2e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-0F4E9345 action=write subject=subj-526947ca92a15e2e via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-feature-selection?column=price "HTTP/1.1 200 OK"
+...DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:98]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[100:112]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[114:122]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[126:1731]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-980E26A3 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-980E26A3 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-980E26A3 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-980E26A3 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-980E26A3 action=write subject=subj-cf0d9b11654614aa via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-980E26A3 action=write subject=subj-cf0d9b11654614aa via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-980E26A3 action=write subject=subj-cf0d9b11654614aa via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-ih?column=price&permutations=19 "HTTP/1.1 200 OK"
+.DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:98]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[100:112]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[114:122]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[126:1731]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-F3B4CE4C operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-F3B4CE4C operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-F3B4CE4C operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-F3B4CE4C operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F3B4CE4C action=write subject=subj-e2827492aa5e5da6 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F3B4CE4C action=write subject=subj-e2827492aa5e5da6 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F3B4CE4C action=write subject=subj-e2827492aa5e5da6 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-ih?column=price&permutations=19 "HTTP/1.1 200 OK"
+.DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-2D917BC9 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-2D917BC9 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-2D917BC9 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-2D917BC9 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/my-project/CISStat-TS-Analysis/app/eda/correlation.py:118: FutureWarning: acf currently returns a plain tuple whose length depends on the qstat and alpha arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an AcfResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  acf_values, acf_intervals = acf(
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2D917BC9 action=write subject=subj-4ad16705feabf25d via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-correlation?column=price&max_lags=10 "HTTP/1.1 200 OK"
+.DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:98]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[100:112]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[114:122]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[126:1731]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-9F8BF64F operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-9F8BF64F operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-9F8BF64F operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-9F8BF64F operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-9F8BF64F action=write subject=subj-aa1db793b7939f07 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-9F8BF64F action=write subject=subj-aa1db793b7939f07 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-9F8BF64F action=write subject=subj-aa1db793b7939f07 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-ih?column=price&permutations=19 "HTTP/1.1 200 OK"
+..DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-714D1072 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-714D1072 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-714D1072 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-714D1072 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-714D1072 action=write subject=subj-91bc78eab37ab540 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-seasonality?column=price "HTTP/1.1 200 OK"
+.DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-810ACA1A operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-810ACA1A operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-810ACA1A operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-810ACA1A operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-810ACA1A action=write subject=subj-a198bc6b0894c847 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-structural-breaks?column=price "HTTP/1.1 200 OK"
+.DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-A913B123 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-A913B123 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-A913B123 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-A913B123 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-correlation?column=price&max_lags=0 "HTTP/1.1 422 Unprocessable Entity"
+.DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-correlation?column=price "HTTP/1.1 404 Not Found"
+.DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-31383320 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-31383320 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-31383320 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-31383320 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-correlation?column=date "HTTP/1.1 422 Unprocessable Entity"
+.DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-0A309100 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-0A309100 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-0A309100 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-0A309100 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-correlation?column=absent "HTTP/1.1 404 Not Found"
+.DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-0C8DF42E operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-0C8DF42E operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-0C8DF42E operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-0C8DF42E operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-0C8DF42E action=write subject=subj-455999c5d7699cb7 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-seasonality?column=price "HTTP/1.1 200 OK"
+.DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-601E39F0 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-601E39F0 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-601E39F0 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-601E39F0 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-601E39F0 action=write subject=subj-1e4fa2eacdcf7c1a via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-seasonality?column=price "HTTP/1.1 200 OK"
+.DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-44158D31 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-44158D31 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-44158D31 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-44158D31 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:matplotlib:matplotlib data path: /home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data
+DEBUG:matplotlib:CONFIGDIR=/home/z/.config/matplotlib
+DEBUG:matplotlib:interactive is False
+DEBUG:matplotlib:platform is linux
+DEBUG:matplotlib:CACHEDIR=/home/z/.cache/matplotlib
+DEBUG:matplotlib.font_manager:Using fontManager instance from /home/z/.cache/matplotlib/fontlist-v390.json
+INFO:apps.api.identity:Run access: ALLOW run=RUN-44158D31 action=write subject=subj-4c4d8c6be8ed9c82 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-stationarity?column=price "HTTP/1.1 200 OK"
+.DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-34A0728F operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-34A0728F operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-34A0728F operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-34A0728F operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-34A0728F action=write subject=subj-3db5339c24897dcb via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-stationarity?column=price "HTTP/1.1 200 OK"
+.DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-43A5EE18 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-43A5EE18 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-43A5EE18 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-43A5EE18 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-43A5EE18 action=write subject=subj-b4a3df95c4db0927 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-structural-breaks?column=price "HTTP/1.1 200 OK"
+.DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-376FAC37 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-376FAC37 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-376FAC37 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-376FAC37 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-376FAC37 action=write subject=subj-e5762a0f87c64a1d via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-structural-breaks?column=price "HTTP/1.1 200 OK"
+.
+----------------------------------------------------------------------
+Ran 56 tests in 6.417s
+
+OK

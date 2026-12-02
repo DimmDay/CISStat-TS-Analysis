@@ -16,6 +16,9 @@ import { useExpandableChartState } from "../hooks/useExpandableChart";
 // frozen ответа; геометрия -- СВОЙ chart-узел, не первый SVG).
 import { VisualExportButton } from "./VisualExportButton";
 import { serializeChartSvgSafe } from "../lib/serializeChartSvg";
+// SVIS-07: знаменатели окна (неиспользованные наблюдения/покрытие тестом)
+// из фактов ответа (план §6 SVIS-07: «знаменатели»).
+import { buildValidationDenominatorLine } from "../lib/scientificEdaSource";
 
 export type ValidationStrategy = "expanding" | "sliding" | "single";
 
@@ -103,6 +106,9 @@ function FoldTimeline({ profile }: { profile: EdaValidationStrategyResponse }) {
   const left = (start: number) => `${start / profile.n_observations * 100}%`;
   return <div role="img" aria-label={`Схема временных folds для ${profile.column}`} className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4">
     <div className="flex flex-wrap gap-4 text-[10px] text-neutral-600"><span><i className="mr-1 inline-block h-2 w-3 rounded bg-blue-400" />Train</span><span><i className="mr-1 inline-block h-2 w-3 rounded bg-amber-300" />Gap</span><span><i className="mr-1 inline-block h-2 w-3 rounded bg-green-400" />Test</span><span className="ml-auto">0 … {profile.n_observations - 1}</span></div>
+    {/* SVIS-07: оси — порядковые номера наблюдений (даты — метки границ,
+        не ось времени); знаменатели окна из фактов ответа. */}
+    <p data-testid="eda-validation-denominator" className="text-[10px] text-neutral-500">Оси — порядковые номера наблюдений{profile.frequency ? ` (шаг сетки ${profile.frequency})` : " (шаг — наблюдение)"} · {buildValidationDenominatorLine(profile.unused_observations, profile.test_coverage)}</p>
     {profile.folds.map((fold) => <div key={fold.fold} className="grid grid-cols-[48px_1fr] items-center gap-2"><span className="text-xs font-medium text-neutral-600">Fold {fold.fold}</span><div className="relative h-7 overflow-hidden rounded bg-neutral-100">
       <div title={`Train ${fold.train_start}–${fold.train_end}`} className="absolute top-0 h-full bg-blue-400" style={{ left: left(fold.train_start), width: width(fold.train_start, fold.train_end) }}><span className="pl-2 text-[9px] font-medium text-white">Train</span></div>
       {fold.gap_start !== null && fold.gap_end !== null ? <div title={`Gap ${fold.gap_start}–${fold.gap_end}`} className="absolute top-0 h-full bg-amber-300" style={{ left: left(fold.gap_start), width: width(fold.gap_start, fold.gap_end) }} /> : null}

@@ -1,0 +1,11 @@
+{
+ "task": "SVIS-07",
+ "command": "npx jest --ci --maxWorkers=2 (test:ci, Node v22.23.5)",
+ "numPassedTestSuites": 304,
+ "numTotalTestSuites": 305,
+ "numPassedTests": 3447,
+ "numTotalTests": 3449,
+ "numFailedTests": 0,
+ "numPendingTests": 2,
+ "note": "2 pre-existing optional pending (p10cert RED), failures 0"
+}

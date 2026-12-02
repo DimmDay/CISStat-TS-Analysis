@@ -10077,6 +10077,16 @@
   "scripts/svis06/fixtures/preprocessing_source_fixtures.json",
   "scripts/svis06/fixtures/validation_source_fixtures.json",
   "tests/api/test_svis06_units_http.py",
-  "tests/unit/test_svis06_preprocessing_meta.py"
+  "tests/unit/test_svis06_preprocessing_meta.py",
+  ".github/workflows/svis_eda_sources.yml",
+  "apps/api/scientific_eda_meta.py",
+  "docs/svis07_eda_sources_adr.md",
+  "packages/ui/components/svis07-eda-source-wiring.test.tsx",
+  "packages/ui/lib/scientificEdaSource.test.ts",
+  "packages/ui/lib/scientificEdaSource.ts",
+  "scripts/svis07/fixtures/eda_source_fixtures.json",
+  "scripts/svis07/source_act.md",
+  "tests/api/test_svis07_eda_http.py",
+  "tests/unit/test_svis07_eda_meta.py"
  ]
 }

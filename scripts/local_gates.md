@@ -1136,3 +1136,31 @@ pgv-png-overflow-native also executes scripts/pgv_png_viewport/chromium.cjs
 strict four native PG cases, which now use responsive Recharts-format SVG and
 CSS-var pixels. No new default gate or catalog relaxation. New oracle is .cjs,
 covered by the portable AUTH00 text normalization already fixed in8675abc.
+
+
+## SVIS-EDA (02.12.2026)
+
+База 91b59e0, manifest `scripts/svis07/`. Новый default gate `svis-eda`
+(зеркало `svis_eda_sources.yml`, Ubuntu/Windows): unittest
+`tests.unit.test_svis07_eda_meta` + `tests.api.test_svis07_eda_http` +
+Jest `packages/ui/lib/scientificEdaSource.test.ts`,
+`packages/ui/components/svis07-eda-source-wiring.test.tsx`. Гейт держит
+источники EDA/IH и задач (SVIS-07, upgrade_science_visual.md §6
+SVIS-07): честный уровень ДИ ACF/PACF из фактического alpha
+(захардкоженные «95%» убраны) с фактами метода движка
+(acf_method/pacf_method/ci_basis) и строкой метода/лагов на экране;
+IH — факты оценщика/перестановочного baseline/FDR и знаменатели строк
+условной карты (NaN-бины названы явно «Пропуски (NA)»); фазовые
+границы сезонности из факта базиса (±1,96·SE), value-единицы осей из
+доверенного слоя SVIS-02 (seasonality/structural/stationarity/
+distribution); структурные сдвиги — строка метода (PELT/Холм/CUSUM
+5%), статистика Чоу рядом с p, ось — порядковый номер наблюдения;
+отбор признаков — ассоциация ≠ причинность (константа слоя), честный
+VIF-зажим («∞»/«не рассчитан» не подменяются числами), p-экстремумы
+как явные границы («<0,0001»/«≥0,9999»), знаковый домен матрицы;
+знаменатели окон валидации; fold-важность — метод/усреднение/число
+folds/единица из фактов без причинных формулировок; producer-адаптеры
+переносят факты в frozen срезы (legacy — честное отсутствие). Общий
+корпус фикстур `scripts/svis07/fixtures/eda_source_fixtures.json`
+валидируется РЕАЛЬНЫМИ функциями обоих рантаймов. Роуты не затронуты;
+после staging manifest: `python scripts/local_gates.py --only svis-eda,auth00 --skip-install`.

@@ -39,6 +39,11 @@ export interface CausesMethod {
   title: string;
   status: CausesMethodStatus;
   reason: string | null;
+  // SVIS-07: факты метода/усреднения/нормировки fold-важности;
+  // legacy/not_computed -- честное отсутствие (undefined).
+  importance_source?: string | null;
+  aggregation?: string | null;
+  share_normalization?: string | null;
   factors: CausesFactor[] | null;
   provenance: CausesProvenance | null;
 }

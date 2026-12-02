@@ -28,6 +28,10 @@ import { useExpandableChartState } from "../hooks/useExpandableChart";
 // frozen ответа; геометрия -- СВОЙ chart-узел, не первый SVG).
 import { VisualExportButton } from "./VisualExportButton";
 import { serializeChartSvgSafe } from "../lib/serializeChartSvg";
+// SVIS-07: value-единицы рядов/σ — доверенный слой SVIS-02; честный
+// формат p-экстремумов в таблице тестов.
+import { formatPValue } from "../lib/scientificEdaSource";
+import { formatAxisUnitsSuffix, type SpUnitsLike } from "../lib/scientificPresenters";
 
 
 export type StationarityConsensus =
@@ -83,6 +87,8 @@ export interface EdaStationarityResponse {
   rolling_original_count: number;
   recommendations: string[];
   warnings: string[];
+  // SVIS-07: единицы признака; legacy-ответы -- честное отсутствие.
+  units?: { value: string | null; reason: string | null } | null;
 }
 
 export interface EdaStationarityParameters {
@@ -171,16 +177,19 @@ function ParameterSelect({
 }
 
 function SeriesChart({ profile }: { profile: EdaStationarityResponse }) {
+  // SVIS-07: value-оси подписаны единицами признака (доверенный слой
+  // SVIS-02); ось X — порядковый номер наблюдения (метка — дата).
+  const unitsSuffix = formatAxisUnitsSuffix((profile.units ?? null) as SpUnitsLike | null);
   return (
     <div role="img" aria-label={`Ряд и скользящее среднее для ${profile.column}`} className="min-h-0 flex-1 px-2 py-3">
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart data={profile.rolling} margin={{ top: 8, right: 18, left: 4, bottom: 8 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-border)" />
-          <XAxis dataKey="index" tick={{ fontSize: 10 }} tickFormatter={(index) => {
+          <XAxis dataKey="index" tick={{ fontSize: 10 }} label={{ value: "Наблюдение (порядковый номер)", position: "insideBottomRight", offset: -2, fontSize: 10 }} tickFormatter={(index) => {
             const point = profile.rolling.find((item) => item.index === index);
             return point ? formatTickLabel(point) : String(index);
           }} />
-          <YAxis tick={{ fontSize: 10 }} width={58} />
+          <YAxis tick={{ fontSize: 10 }} width={58} label={{ value: `Значение${unitsSuffix || " (единицы не переданы)"}`, angle: -90, position: "insideLeft", offset: 12, fontSize: 10 }} />
           <Tooltip
             labelFormatter={(index) => {
               const point = profile.rolling.find((item) => item.index === Number(index));
@@ -203,16 +212,17 @@ function SeriesChart({ profile }: { profile: EdaStationarityResponse }) {
 }
 
 function RollingStdChart({ profile }: { profile: EdaStationarityResponse }) {
+  const unitsSuffix = formatAxisUnitsSuffix((profile.units ?? null) as SpUnitsLike | null);
   return (
     <div role="img" aria-label={`Скользящее стандартное отклонение для ${profile.column}`} className="min-h-0 flex-1 px-2 py-3">
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart data={profile.rolling} margin={{ top: 8, right: 18, left: 4, bottom: 8 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-border)" />
-          <XAxis dataKey="index" tick={{ fontSize: 10 }} tickFormatter={(index) => {
+          <XAxis dataKey="index" tick={{ fontSize: 10 }} label={{ value: "Наблюдение (порядковый номер)", position: "insideBottomRight", offset: -2, fontSize: 10 }} tickFormatter={(index) => {
             const point = profile.rolling.find((item) => item.index === index);
             return point ? formatTickLabel(point) : String(index);
           }} />
-          <YAxis tick={{ fontSize: 10 }} width={58} domain={[0, "auto"]} />
+          <YAxis tick={{ fontSize: 10 }} width={58} domain={[0, "auto"]} label={{ value: `Скользящее σ${unitsSuffix || " (единицы не переданы)"}`, angle: -90, position: "insideLeft", offset: 12, fontSize: 10 }} />
           <Tooltip formatter={(value: number | string) => typeof value === "number" ? formatNumber(value) : value} />
           {profile.breakpoint_index !== null && <ReferenceLine x={profile.breakpoint_index} stroke="var(--status-error)" strokeDasharray="4 3" />}
           <Line type="monotone" dataKey="rolling_std" name="Скользящее σ" stroke="var(--chart-violet)" strokeWidth={2} dot={false} connectNulls={false} isAnimationActive={false} />
@@ -268,7 +278,7 @@ function TestsTable({ profile }: { profile: EdaStationarityResponse }) {
               <td className="px-2 py-2 font-medium">{item.label}</td>
               <td className="px-2 py-2">{item.null_hypothesis}</td>
               <td className="px-2 py-2 text-right tabular-nums">{formatNumber(item.statistic)}</td>
-              <td className="px-2 py-2 text-right tabular-nums">{formatNumber(item.p_value)}</td>
+              <td className="px-2 py-2 text-right tabular-nums">{formatPValue(item.p_value) ?? "—"}</td>
               <td className="px-2 py-2 text-right tabular-nums">{item.lags ?? "—"}</td>
               <td className={`px-2 py-2 font-medium ${item.supports_stationarity === true ? "text-green-700" : item.supports_stationarity === false ? "text-amber-700" : "text-neutral-500"}`}>
                 {!item.available ? "недоступен" : item.reject_null ? "H₀ отвергается" : "H₀ не отвергается"}
@@ -327,6 +337,11 @@ function EdaStationarityOverviewInner({
               {profile.order_column ? `Порядок: ${profile.order_column} по возрастанию` : "Порядок: последовательность строк"}
               {profile.frequency ? ` · частота ${profile.frequency}` : ""}{` · n=${profile.n_observations} · окно ${profile.rolling_window}`}
               {profile.rolling_sampled ? ` · график LTTB из ${profile.rolling_original_count}` : ""}
+            </p>
+            {/* SVIS-07: единицы рядов/σ из доверенного слоя SVIS-02 (§5.4:
+                подписи видны без наведения). */}
+            <p data-testid="eda-stationarity-units" className="mt-0.5 text-xs text-neutral-500">
+              Единицы значения: {formatAxisUnitsSuffix((profile.units ?? null) as SpUnitsLike | null).replace(/^,\s*/, "").replace(/^[()\s]+/, "") || "не переданы"}
             </p>
           </div>
           <div className="flex shrink-0 gap-2">

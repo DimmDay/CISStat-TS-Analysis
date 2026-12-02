@@ -424,7 +424,11 @@ def _folds_rows(folds: list) -> list[dict[str, Any]]:
 def _acf_pacf_data(r: Mapping[str, Any]) -> dict[str, Any]:
     """Срез ACF/PACF: экранная форма (списки точек) + печатная таблица
     {columns, rows} по лагам (пропущенная сторона лага -- None, не
-    ноль; честные значения обоих списков без выравнивания выдумкой)."""
+    ноль; честные значения обоих списков без выравнивания выдумкой).
+
+    SVIS-07: факты метода/уровня ДИ/лагов и знаменатели переносятся
+    в frozen срез (self-describing источник для SVIS-09/10);
+    legacy-ответы без фактов -- честное отсутствие (не фабрикация)."""
     acf = r.get("acf") or []
     pacf = r.get("pacf") or []
     rows: list[dict[str, Any]] = []
@@ -442,17 +446,45 @@ def _acf_pacf_data(r: Mapping[str, Any]) -> dict[str, Any]:
                 "pacf": pacf_point.get("value") if pacf_point is not None else None,
             }
         )
+    from apps.api.scientific_eda_meta import (  # SVIS-07
+        ci_level_percent,
+        lag_unit_line,
+    )
+
+    target: dict[str, Any] = {
+        "acf": acf,
+        "pacf": pacf,
+        "max_lag": r.get("max_lag"),
+        "order_source": r.get("order_source"),
+        "applicable": r.get("applicable"),
+        "reason": r.get("reason"),
+    }
+    # SVIS-07: метод/ДИ/лаг/знаменатели -- только при наличии фактов.
+    if r.get("acf_method") is not None:
+        target["acf_method"] = r.get("acf_method")
+    if r.get("pacf_method") is not None:
+        target["pacf_method"] = r.get("pacf_method")
+    if r.get("ci_basis") is not None:
+        target["ci_basis"] = r.get("ci_basis")
+    level = ci_level_percent(r.get("alpha"))
+    if level is not None:
+        target["ci_level_percent"] = level
+    if r.get("alpha") is not None:
+        target["alpha"] = r.get("alpha")
+    # Лаг и его единица -- только при фактическом порядке (legacy без
+    # order_source не получает выдуманную строку).
+    if r.get("order_source") is not None:
+        target["lag_unit_line"] = lag_unit_line(
+            r.get("order_source"), r.get("frequency")
+        )
+    if r.get("n_observations") is not None:
+        target["n_observations"] = r.get("n_observations")
+    if r.get("missing_count") is not None:
+        target["missing_count"] = r.get("missing_count")
     return _print_table(
         ["lag", "acf", "pacf"],
         rows,
-        target={
-            "acf": acf,
-            "pacf": pacf,
-            "max_lag": r.get("max_lag"),
-            "order_source": r.get("order_source"),
-            "applicable": r.get("applicable"),
-            "reason": r.get("reason"),
-        },
+        target=target,
     )
 
 
@@ -1549,11 +1581,33 @@ def _monitoring_d12(response: Mapping[str, Any]) -> dict[str, Any]:
     )
 
 
+def _ih_source_facts(response: Mapping[str, Any]) -> dict[str, Any]:
+    """SVIS-07: факты метода IH (estimator/baseline/FDR) и знаменатели
+    условной карты. Legacy-ответы без фактов -- честное отсутствие
+    (ключи не добавляются), не фабрикация."""
+    facts: dict[str, Any] = {}
+    for key in ("estimator", "baseline_method", "fdr_method"):
+        if response.get(key) is not None:
+            facts[key] = response.get(key)
+    if response.get("permutations") is not None:
+        facts["permutations"] = response.get("permutations")
+    if response.get("target_bins") is not None:
+        facts["target_bins"] = response.get("target_bins")
+    row_counts = response.get("conditional_row_counts")
+    if isinstance(row_counts, list) and row_counts:
+        facts["conditional_row_counts"] = row_counts
+    missing_bins = response.get("conditional_missing_bins")
+    if isinstance(missing_bins, list) and missing_bins:
+        facts["conditional_missing_bins"] = missing_bins
+    return facts
+
+
 def _ih_results_data(response: Mapping[str, Any]) -> dict[str, Any]:
     return {
         "results": response.get("results") or [],
         "synergies": response.get("synergies") or [],
         "recommendations": response.get("recommendations") or [],
+        **_ih_source_facts(response),  # SVIS-07
     }
 
 
@@ -1996,6 +2050,7 @@ ADAPTER_SPECS: dict[str, VisualAdapterSpec] = {
                 "target_entropy": r.get("target_entropy"),
                 "applicable": r.get("applicable"),
                 "reason": r.get("reason"),
+                **_ih_source_facts(r),  # SVIS-07
             },
         ),
         _DIMENSIONLESS, dict(_FULL),
@@ -2017,6 +2072,7 @@ ADAPTER_SPECS: dict[str, VisualAdapterSpec] = {
             "y_bins": r.get("conditional_y_bins"),
             "conditional_feature": r.get("conditional_feature"),
             "applicable": r.get("applicable"),
+            **_ih_source_facts(r),  # SVIS-07: знаменатели строк/NA-бины
         },
         _DIMENSIONLESS, dict(_FULL),
         selection_keys=("factor_column", "bins"),
@@ -2054,6 +2110,10 @@ ADAPTER_SPECS: dict[str, VisualAdapterSpec] = {
                 "spectral_entropy": r.get("spectral_entropy"),
                 "applicable": r.get("applicable"),
                 "reason": r.get("reason"),
+                # SVIS-07: базис фазовых границ + value-единицы
+                # фазового профиля (доверенный слой SVIS-02).
+                "phase_ci_basis": r.get("phase_ci_basis"),
+                "units": _envelope_units(r, "units"),
             },
         ),
         _DIMENSIONLESS, dict(_FULL),
@@ -2079,6 +2139,10 @@ ADAPTER_SPECS: dict[str, VisualAdapterSpec] = {
                 "recommendation": r.get("recommendation"),
                 "applicable": r.get("applicable"),
                 "reason": r.get("reason"),
+                # SVIS-07: порог α и value-единицы рядов/σ
+                # (доверенный слой SVIS-02).
+                "alpha": r.get("alpha"),
+                "units": _envelope_units(r, "units"),
             },
         ),
         _DIMENSIONLESS, dict(_FULL),
@@ -2106,6 +2170,11 @@ ADAPTER_SPECS: dict[str, VisualAdapterSpec] = {
                 },
                 "applicable": r.get("applicable"),
                 "reason": r.get("reason"),
+                # SVIS-07: факт подстройки бинов и value-единицы оси X
+                # (доверенный слой SVIS-02).
+                "bins": r.get("bins"),
+                "requested_bins": r.get("requested_bins"),
+                "units": _envelope_units(r, "units"),
             },
         ),
         _DIMENSIONLESS, dict(_FULL),
@@ -2138,6 +2207,15 @@ ADAPTER_SPECS: dict[str, VisualAdapterSpec] = {
                 "break_count": r.get("break_count"),
                 "applicable": r.get("applicable"),
                 "reason": r.get("reason"),
+                # SVIS-07: метод/поправка Холма/уровень CUSUM и value-
+                # единицы оси ряда (доверенный слой SVIS-02).
+                "model": r.get("model"),
+                "penalty_multiplier": r.get("penalty_multiplier"),
+                "alpha": r.get("alpha"),
+                "p_adjust_method": r.get("p_adjust_method"),
+                "cusum_level": (r.get("cusum") or {}).get("level")
+                    if isinstance(r.get("cusum"), dict) else None,
+                "units": _envelope_units(r, "units"),
             },
         ),
         _units_unknown, lambda r, p: _series_sampling(
@@ -2151,6 +2229,12 @@ ADAPTER_SPECS: dict[str, VisualAdapterSpec] = {
             "features": r.get("features") or [],
             "applicable": r.get("applicable"),
             "reason": r.get("reason"),
+            # SVIS-07: пороги/α/факт поправки Granger -- self-describing
+            # срез (пороги не перепечатываются выдумкой в печати).
+            "alpha": r.get("alpha"),
+            "correlation_threshold": r.get("correlation_threshold"),
+            "vif_threshold": r.get("vif_threshold"),
+            "granger_fdr_method": r.get("granger_fdr_method"),
         },
         _DIMENSIONLESS, dict(_FULL),
         selection_keys=("method", "selected_column"),
@@ -2184,6 +2268,11 @@ ADAPTER_SPECS: dict[str, VisualAdapterSpec] = {
                 "gap": r.get("gap"),
                 "applicable": r.get("applicable"),
                 "reason": r.get("reason"),
+                # SVIS-07: знаменатели окна (источник/покрытие).
+                "n_observations": r.get("n_observations"),
+                "unused_observations": r.get("unused_observations"),
+                "test_coverage": r.get("test_coverage"),
+                "frequency": r.get("frequency"),
             },
         ),
         _DIMENSIONLESS, dict(_FULL),

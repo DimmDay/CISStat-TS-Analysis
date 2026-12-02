@@ -150,6 +150,9 @@ def build_eda_structural_breaks(
     return {
         "column": column,
         **{key: value for key, value in result.items() if key not in {"candidates", "segments", "fitted", "cusum_path", "sensitivity", "warnings"}},
+        # SVIS-07: факт поправки множественности кандидатов (_holm_adjust
+        # движка) -- таблица кандидатов подписывает p честно.
+        "p_adjust_method": "holm",
         "order_source": order_source,
         "order_column": order_column,
         "order_warning": order_warning,

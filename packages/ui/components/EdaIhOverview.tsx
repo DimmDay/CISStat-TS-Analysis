@@ -28,6 +28,13 @@ import { useExpandableChartState } from "../hooks/useExpandableChart";
 // со своей frozen геометрией; metrics/conditional -- таблицы без svg).
 import { VisualExportButton } from "./VisualExportButton";
 import { serializeChartSvgSafe } from "../lib/serializeChartSvg";
+// SVIS-07: строка оценщика из фактов ответа, NA-бины названы явно,
+// знаменатели строк условной карты (план §6 SVIS-07).
+import {
+  buildConditionalDenominatorLine,
+  buildIhEstimatorLine,
+  ihMissingBinLabel,
+} from "../lib/scientificEdaSource";
 
 
 export interface EdaIhFeature {
@@ -90,6 +97,12 @@ export interface EdaIhResponse {
   conditional_y_bins: string[];
   conditional_matrix: EdaIhConditionalRow[];
   recommendations: string[];
+  // SVIS-07: факты метода и знаменатели; legacy-ответы -- честное отсутствие.
+  estimator?: string | null;
+  baseline_method?: string | null;
+  fdr_method?: string | null;
+  conditional_row_counts?: number[];
+  conditional_missing_bins?: string[];
 }
 
 export interface EdaIhParameters {
@@ -228,22 +241,30 @@ function ConditionalMap({ profile }: { profile: EdaIhResponse }) {
   if (!profile.conditional_matrix.length) {
     return <p role="status" className="p-8 text-center text-sm text-neutral-500">Условное распределение недоступно.</p>;
   }
+  // SVIS-07: знаменатели строк (N наблюдений бина) -- факт ответа;
+  // legacy без счётчиков -- честная строка отсутствия.
+  const denominatorLine = buildConditionalDenominatorLine(profile.conditional_row_counts);
   return (
     <div className="shrink-0 overflow-auto p-3">
       <p className="mb-2 text-xs text-neutral-500">
         Строки — интервалы «{profile.conditional_feature}», столбцы — интервалы «{profile.column}»; каждая строка суммируется до 100%.
       </p>
+      {denominatorLine ? (
+        <p data-testid="ih-conditional-denominator" className="mb-2 text-xs text-neutral-500">{denominatorLine}</p>
+      ) : (
+        <p data-testid="ih-conditional-denominator" className="mb-2 text-xs text-neutral-500">Знаменатель строки (наблюдений): не передан</p>
+      )}
       <table aria-label="Условное распределение цели по интервалам фактора" className="min-w-full text-center text-xs">
         <thead className="text-neutral-500">
           <tr>
             <th className="px-2 py-2 text-left">X \ Y</th>
-            {profile.conditional_y_bins.map((bin) => <th key={bin} className="px-2 py-2">{bin}</th>)}
+            {profile.conditional_y_bins.map((bin) => <th key={bin} className="px-2 py-2">{ihMissingBinLabel(bin)}</th>)}
           </tr>
         </thead>
         <tbody>
           {profile.conditional_matrix.map((row) => (
             <tr key={row.x_bin} className="border-t border-neutral-100">
-              <th className="px-2 py-2 text-left font-medium text-neutral-700">{row.x_bin}</th>
+              <th className="px-2 py-2 text-left font-medium text-neutral-700">{ihMissingBinLabel(row.x_bin)}</th>
               {row.values.map((value, index) => (
                 <td
                   key={`${row.x_bin}-${profile.conditional_y_bins[index]}`}
@@ -324,6 +345,13 @@ function EdaIhOverviewInner({
             <p className="mt-1 text-xs text-neutral-500">
               H(Y)={formatValue(profile.target_entropy)} бит · исследовано {profile.features_analyzed} факторов · {profile.permutations} перестановок
             </p>
+            {/* SVIS-07: оценщик/baseline/FDR -- факты ответа; без фактов
+                строка не фабрикуется. */}
+            {buildIhEstimatorLine(profile.estimator, profile.baseline_method, profile.fdr_method, profile.permutations, profile.target_bins) && (
+              <p data-testid="ih-estimator-line" className="mt-0.5 text-xs text-neutral-500">
+                {buildIhEstimatorLine(profile.estimator, profile.baseline_method, profile.fdr_method, profile.permutations, profile.target_bins)}
+              </p>
+            )}
           </div>
           <div className="flex flex-wrap justify-end gap-2">
             <ParameterSelect label="Резкость дискретизации" value={parameters.sharpness} options={[0.1, 0.2, 0.25, 0.5]} onChange={(sharpness) => onParametersChange({ sharpness })} />

@@ -63,6 +63,16 @@ def _base_response(
         "conditional_x_bins": [],
         "conditional_y_bins": [],
         "conditional_matrix": [],
+        # SVIS-07: факты метода IH (estimator/baseline/FDR) и знаменатели
+        # условной карты. NaN-бины crosstab названы явно через
+        # conditional_missing_bins (пропуски не выглядят категорией
+        # данных). Факты метода честны и для не_применимого ответа;
+        # знаменатели появляются только с картой.
+        "estimator": "binned_mutual_information",
+        "baseline_method": "permutation",
+        "fdr_method": "benjamini_hochberg",
+        "conditional_row_counts": [],
+        "conditional_missing_bins": [],
         "recommendations": [],
     }
 
@@ -82,9 +92,13 @@ def _benjamini_hochberg(p_values: list[float]) -> list[float]:
     return adjusted.tolist()
 
 
-def _conditional_matrix(pair: _FeaturePair, sharpness: float, min_samples: int) -> tuple[list[str], list[str], list[dict]]:
+def _conditional_matrix(pair: _FeaturePair, sharpness: float, min_samples: int) -> tuple[list[str], list[str], list[dict], list[int], list[str]]:
     x_disc = discretize_feature(pair.x.reset_index(drop=True), sharpness, min_samples)
     y_disc = discretize_feature(pair.y.reset_index(drop=True), sharpness, min_samples)
+    # SVIS-07: знаменатели строк -- фактические счётчики наблюдений
+    # каждого x-бина (normalize="index" теряет N); NaN-бины (dropna=False)
+    # названы явно, чтобы пропуски не выглядели категорией данных.
+    counts = x_disc.value_counts(dropna=False)
     table = pd.crosstab(x_disc, y_disc, normalize="index", dropna=False) * 100
     x_bins = [str(value) for value in table.index]
     y_bins = [str(value) for value in table.columns]
@@ -92,7 +106,15 @@ def _conditional_matrix(pair: _FeaturePair, sharpness: float, min_samples: int) 
         {"x_bin": str(index), "values": [round(float(value), 3) for value in row]}
         for index, row in zip(table.index, table.to_numpy())
     ]
-    return x_bins, y_bins, rows
+    row_counts = [
+        int(value)
+        for value in counts.reindex(table.index).fillna(0).to_numpy(dtype=float)
+    ]
+    missing_bins = [
+        str(index) for index in table.index
+        if pd.isna(index)
+    ]
+    return x_bins, y_bins, rows, row_counts, missing_bins
 
 
 def build_eda_ih(
@@ -271,11 +293,13 @@ def build_eda_ih(
 
     if selected_results:
         top_pair = selected_results[0][0]
-        x_bins, y_bins, matrix = _conditional_matrix(top_pair, sharpness, min_samples)
+        x_bins, y_bins, matrix, row_counts, missing_bins = _conditional_matrix(top_pair, sharpness, min_samples)
         response["conditional_feature"] = top_pair.name
         response["conditional_x_bins"] = x_bins
         response["conditional_y_bins"] = y_bins
         response["conditional_matrix"] = matrix
+        response["conditional_row_counts"] = row_counts
+        response["conditional_missing_bins"] = missing_bins
 
     if enriched:
         top = enriched[0]

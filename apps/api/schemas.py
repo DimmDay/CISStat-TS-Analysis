@@ -346,6 +346,21 @@ class DatasetStatsResponse(BaseModel):
     min_non_null_for_stats: int = Field(2, description="Порог непустых значений, ниже которого статистика не считается")
 
 
+class UnitDeclaration(BaseModel):
+    """Декларация единиц в XOR-форме SVIS-01/§5.1: ровно одно из
+    {value}|{reason}. Переносится с экран из доверенного слоя
+    scientific_dataset_meta.column_units (SVIS-02): единицы НЕ выводятся
+    из значений колонки; отсутствие декларации -- честная причина
+    ("unknown"), не выдуманное значение. SVIS-05. Определение поднято
+    выше value-конвертов EDA (SVIS-07): seasonality/structural/
+    stationarity/distribution несут units для value-осей."""
+    value: Optional[str] = Field(None, description="Единицы, заданные аналитиком (XOR с reason)")
+    reason: Optional[str] = Field(
+        None,
+        description="Честная причина отсутствия (закрытый набор SP_UNIT_REASON_TOKENS SVIS-01)",
+    )
+
+
 class EdaCorrelationPoint(BaseModel):
     lag: int
     value: float
@@ -368,6 +383,12 @@ class DatasetEdaCorrelationResponse(BaseModel):
     order_column: Optional[str] = None
     order_warning: Optional[str] = None
     frequency: Optional[str] = None
+    # SVIS-07: факты метода движка (bounds/alpha/method) -- экран
+    # подписывает уровень ДИ из фактического alpha, не «95%»;
+    # legacy-ответы без фактов -- честное None.
+    acf_method: Optional[str] = Field(None, description="Факт метода ACF движка (например fft)")
+    pacf_method: Optional[str] = Field(None, description="Факт метода PACF движка (например ywm)")
+    ci_basis: Optional[str] = Field(None, description="Базис доверительных интервалов (например statsmodels_confint)")
     acf: List[EdaCorrelationPoint] = Field(default_factory=list)
     pacf: List[EdaCorrelationPoint] = Field(default_factory=list)
     significant_acf_lags: List[int] = Field(default_factory=list)
@@ -438,6 +459,14 @@ class DatasetEdaIhResponse(BaseModel):
     conditional_x_bins: List[str] = Field(default_factory=list)
     conditional_y_bins: List[str] = Field(default_factory=list)
     conditional_matrix: List[EdaIhConditionalRow] = Field(default_factory=list)
+    # SVIS-07: факты метода IH и знаменатели условной карты (нормировка
+    # normalize="index" теряет N строк); NaN-бины названы явно -- пропуски
+    # не выглядят категорией данных. Legacy -- честные пустые значения.
+    estimator: Optional[str] = Field(None, description="Факт оценщика IH (binned_mutual_information)")
+    baseline_method: Optional[str] = Field(None, description="Факт baseline (permutation)")
+    fdr_method: Optional[str] = Field(None, description="Факт поправки множественности p→q (benjamini_hochberg)")
+    conditional_row_counts: List[int] = Field(default_factory=list, description="Знаменатель каждой строки условной карты (наблюдений)")
+    conditional_missing_bins: List[str] = Field(default_factory=list, description="Метки NaN-бинов условной карты (пропуски)")
     recommendations: List[str] = Field(default_factory=list)
 
 
@@ -500,6 +529,15 @@ class DatasetEdaSeasonalityResponse(BaseModel):
     candidates: List[EdaSeasonalityCandidateOut] = Field(default_factory=list)
     phase_period: Optional[int] = None
     phase_profile: List[EdaSeasonalityPhasePoint] = Field(default_factory=list)
+    # SVIS-07: факт базиса границ фазового профиля (±1,96·SE движка) --
+    # границы подписаны честно, не захардкоженными «95%» именами;
+    # units -- исходные единицы признака (доверенный слой SVIS-02) для
+    # value-оси фазового профиля. Legacy -- честные отсутствие/unknown.
+    phase_ci_basis: Optional[str] = Field(None, description="Базис границ фаз (normal_1_96_se)")
+    units: UnitDeclaration = Field(
+        default_factory=lambda: UnitDeclaration(value=None, reason="unknown"),
+        description="Исходные единицы признака (доверенный слой SVIS-02, XOR SVIS-01)",
+    )
     recommendations: List[str] = Field(default_factory=list)
 
 
@@ -557,6 +595,12 @@ class DatasetEdaStationarityResponse(BaseModel):
     frequency: Optional[str] = None
     breakpoint_index: Optional[int] = None
     breakpoint_label: Optional[str] = None
+    # SVIS-07: units -- исходные единицы признака (доверенный слой
+    # SVIS-02) для value-осей «Ряд и μ»/«Скользящее σ». Legacy -- unknown.
+    units: UnitDeclaration = Field(
+        default_factory=lambda: UnitDeclaration(value=None, reason="unknown"),
+        description="Исходные единицы признака (доверенный слой SVIS-02, XOR SVIS-01)",
+    )
     tests: List[EdaStationarityTestOut] = Field(default_factory=list)
     rolling: List[EdaStationarityRollingPointOut] = Field(default_factory=list)
     rolling_sampled: bool = False
@@ -632,6 +676,12 @@ class DatasetEdaDistributionResponse(BaseModel):
     qq_r: Optional[float] = None
     qq_slope: Optional[float] = None
     qq_intercept: Optional[float] = None
+    # SVIS-07: units -- исходные единицы признака (доверенный слой
+    # SVIS-02) для value-осей гистограммы/Q–Q. Legacy -- unknown.
+    units: UnitDeclaration = Field(
+        default_factory=lambda: UnitDeclaration(value=None, reason="unknown"),
+        description="Исходные единицы признака (доверенный слой SVIS-02, XOR SVIS-01)",
+    )
     tests: List[EdaDistributionTestOut] = Field(default_factory=list)
     histogram: List[EdaDistributionHistogramBinOut] = Field(default_factory=list)
     density: List[EdaDistributionDensityPointOut] = Field(default_factory=list)
@@ -646,6 +696,8 @@ class EdaStructuralCusumOut(BaseModel):
     statistic: Optional[float] = None
     p_value: Optional[float] = None
     reject_stability: Optional[bool] = None
+    # SVIS-07: факт уровня критических границ (5%); legacy -- честное None.
+    level: Optional[float] = Field(None, description="Уровень критических границ CUSUM (например 0.05)")
     critical_values: Dict[str, float] = Field(default_factory=dict)
 
 
@@ -725,6 +777,13 @@ class DatasetEdaStructuralBreaksResponse(BaseModel):
     order_column: Optional[str] = None
     order_warning: Optional[str] = None
     frequency: Optional[str] = None
+    # SVIS-07: факт поправки Холма для p кандидатов; units -- исходные
+    # единицы признака (доверенный слой SVIS-02) для value-оси «Режимы».
+    p_adjust_method: Optional[str] = Field(None, description="Факт поправки множественности (holm)")
+    units: UnitDeclaration = Field(
+        default_factory=lambda: UnitDeclaration(value=None, reason="unknown"),
+        description="Исходные единицы признака (доверенный слой SVIS-02, XOR SVIS-01)",
+    )
     cusum: EdaStructuralCusumOut
     candidates: List[EdaStructuralCandidateOut] = Field(default_factory=list)
     segments: List[EdaStructuralSegmentOut] = Field(default_factory=list)
@@ -813,6 +872,9 @@ class DatasetEdaFeatureSelectionResponse(BaseModel):
     kept_features: List[str] = Field(default_factory=list)
     review_features: List[str] = Field(default_factory=list)
     low_signal_features: List[str] = Field(default_factory=list)
+    # SVIS-07: факт поправки множественности Granger (fdr_bh движка);
+    # Granger недоступен -- честное None.
+    granger_fdr_method: Optional[str] = Field(None, description="Факт поправки q-значений Granger (fdr_bh)")
     recommendation: Optional[str] = None
     recommendations: List[str] = Field(default_factory=list)
     warnings: List[str] = Field(default_factory=list)
@@ -980,19 +1042,6 @@ class HistogramBin(BaseModel):
 class KdePoint(BaseModel):
     x: float
     y: float
-
-
-class UnitDeclaration(BaseModel):
-    """Декларация единиц в XOR-форме SVIS-01/§5.1: ровно одно из
-    {value}|{reason}. Переносится с экран из доверенного слоя
-    scientific_dataset_meta.column_units (SVIS-02): единицы НЕ выводятся
-    из значений колонки; отсутствие декларации -- честная причина
-    ("unknown"), не выдуманное значение. SVIS-05."""
-    value: Optional[str] = Field(None, description="Единицы, заданные аналитиком (XOR с reason)")
-    reason: Optional[str] = Field(
-        None,
-        description="Честная причина отсутствия (закрытый набор SP_UNIT_REASON_TOKENS SVIS-01)",
-    )
 
 
 class DistributionChartResponse(BaseModel):

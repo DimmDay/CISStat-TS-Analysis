@@ -1,0 +1,1075 @@
+Локальные гейты (база 95c262ab, AUTH-00 target=INDEX): svis-eda
+
+=== ГЕЙТ svis-eda (svis_eda_sources.yml eda/tasks sources) — SVIS-07 EDA/IH/tasks sources: honest CI level from the actual alpha (hardcoded 95% removed) with engine method facts on the correlation envelope, IH estimator/permutation-baseline/FDR facts with conditional-map row denominators and explicitly named NA bins, phase bounds from the actual 1.96*SE basis, structural PELT/Holm/CUSUM-level method line with Chow statistic next to p and honest observation-index axes, association-vs-causation separation on feature selection with honest VIF clamp and no fabrication of uncomputed values, p-value extremes displayed as explicit bounds instead of zero, honest bins adjustment and validation-window denominators, fold-importance method/aggregation/unit facts without causal claims, trusted-layer units on value axes (seasonality/structural/stationarity/distribution), producer adapters transferring facts into frozen slices with honest legacy absence, shared two-runtime fixture corpus
+    $ /home/z/.venv/bin/python3 -m unittest tests.unit.test_svis07_eda_meta tests.api.test_svis07_eda_http -v
+test_constant_text (tests.unit.test_svis07_eda_meta.AssociationNotCausal.test_constant_text) ... ok
+test_arbitrary_alpha_honest_decimal (tests.unit.test_svis07_eda_meta.CiLevelPercent.test_arbitrary_alpha_honest_decimal) ... ok
+test_invalid_alpha_honest_none (tests.unit.test_svis07_eda_meta.CiLevelPercent.test_invalid_alpha_honest_none) ... ok
+test_standard_levels (tests.unit.test_svis07_eda_meta.CiLevelPercent.test_standard_levels) ... ok
+test_counts_line (tests.unit.test_svis07_eda_meta.ConditionalDenominator.test_counts_line) ... ok
+test_legacy_absence_honest (tests.unit.test_svis07_eda_meta.ConditionalDenominator.test_legacy_absence_honest) ... ok
+test_full_facts (tests.unit.test_svis07_eda_meta.CorrelationMethodLine.test_full_facts) ... ok
+test_legacy_without_engine_facts_honest_partial (tests.unit.test_svis07_eda_meta.CorrelationMethodLine.test_legacy_without_engine_facts_honest_partial) ... ok
+test_adjusted_bins_honest (tests.unit.test_svis07_eda_meta.DistributionBinsLine.test_adjusted_bins_honest) ... ok
+test_equal_bins_no_line (tests.unit.test_svis07_eda_meta.DistributionBinsLine.test_equal_bins_no_line) ... ok
+test_fixture_corpus_against_real_functions (tests.unit.test_svis07_eda_meta.FixturesParity.test_fixture_corpus_against_real_functions) ... ok
+test_fixture_functions_all_exported (tests.unit.test_svis07_eda_meta.FixturesParity.test_fixture_functions_all_exported) ... ok
+test_full_facts (tests.unit.test_svis07_eda_meta.FoldImportanceMethodLine.test_full_facts) ... ok
+test_legacy_absence_honest_none (tests.unit.test_svis07_eda_meta.FoldImportanceMethodLine.test_legacy_absence_honest_none) ... ok
+test_extreme_large_clamped_honestly (tests.unit.test_svis07_eda_meta.FormatPValue.test_extreme_large_clamped_honestly) ... ok
+test_extreme_small_clamped_honestly (tests.unit.test_svis07_eda_meta.FormatPValue.test_extreme_small_clamped_honestly) ... ok
+test_missing_honest_none (tests.unit.test_svis07_eda_meta.FormatPValue.test_missing_honest_none) ... ok
+test_regular_values_ru (tests.unit.test_svis07_eda_meta.FormatPValue.test_regular_values_ru) ... ok
+test_version_and_task (tests.unit.test_svis07_eda_meta.Identity.test_version_and_task) ... ok
+test_full_facts (tests.unit.test_svis07_eda_meta.IhEstimatorLine.test_full_facts) ... ok
+test_legacy_missing_facts_honest_none (tests.unit.test_svis07_eda_meta.IhEstimatorLine.test_legacy_missing_facts_honest_none) ... ok
+test_data_bin_unchanged (tests.unit.test_svis07_eda_meta.IhMissingBin.test_data_bin_unchanged) ... ok
+test_nan_bins_named_explicitly (tests.unit.test_svis07_eda_meta.IhMissingBin.test_nan_bins_named_explicitly) ... ok
+test_irregular_grid (tests.unit.test_svis07_eda_meta.LagUnitLine.test_irregular_grid) ... ok
+test_regular_grid_frequency (tests.unit.test_svis07_eda_meta.LagUnitLine.test_regular_grid_frequency) ... ok
+test_row_order_wins (tests.unit.test_svis07_eda_meta.LagUnitLine.test_row_order_wins) ... ok
+test_fold_importance_not_causal (tests.unit.test_svis07_eda_meta.NotCausalConstant.test_fold_importance_not_causal) ... ok
+test_legacy_absence_honest (tests.unit.test_svis07_eda_meta.PhaseBoundsLabel.test_legacy_absence_honest) ... ok
+test_normal_se_fact (tests.unit.test_svis07_eda_meta.PhaseBoundsLabel.test_normal_se_fact) ... ok
+test_full_facts (tests.unit.test_svis07_eda_meta.StructuralMethodLine.test_full_facts) ... ok
+test_legacy_without_cusum_level (tests.unit.test_svis07_eda_meta.StructuralMethodLine.test_legacy_without_cusum_level) ... ok
+test_line (tests.unit.test_svis07_eda_meta.ValidationDenominator.test_line) ... ok
+test_infinite_honest_clamp (tests.unit.test_svis07_eda_meta.VifDisplayText.test_infinite_honest_clamp) ... ok
+test_null_not_computed (tests.unit.test_svis07_eda_meta.VifDisplayText.test_null_not_computed) ... ok
+test_regular_value_ru (tests.unit.test_svis07_eda_meta.VifDisplayText.test_regular_value_ru) ... ok
+test_engine_method_facts_present (tests.api.test_svis07_eda_http.CorrelationEnvelopeFacts.test_engine_method_facts_present) ... DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using orjson library for writing JSON byte strings
+DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-F46BFA91 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-F46BFA91 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-F46BFA91 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-F46BFA91 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/my-project/CISStat-TS-Analysis/app/eda/correlation.py:118: FutureWarning: acf currently returns a plain tuple whose length depends on the qstat and alpha arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an AcfResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  acf_values, acf_intervals = acf(
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F46BFA91 action=write subject=subj-65bc637043384273 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-correlation?column=price&max_lags=10 "HTTP/1.1 200 OK"
+ok
+test_units_xor_from_trusted_layer (tests.api.test_svis07_eda_http.CorrelationEnvelopeFacts.test_units_xor_from_trusted_layer) ... DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-B1F099B2 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-B1F099B2 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-B1F099B2 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-B1F099B2 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/my-project/CISStat-TS-Analysis/app/eda/correlation.py:118: FutureWarning: acf currently returns a plain tuple whose length depends on the qstat and alpha arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an AcfResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  acf_values, acf_intervals = acf(
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B1F099B2 action=write subject=subj-1b0f4cc65f1c7299 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-correlation?column=price "HTTP/1.1 200 OK"
+ok
+test_units_xor_from_trusted_layer (tests.api.test_svis07_eda_http.DistributionEnvelopeUnits.test_units_xor_from_trusted_layer) ... DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-6F675A92 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-6F675A92 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-6F675A92 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-6F675A92 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-6F675A92 action=write subject=subj-fccdbd95ca65dae8 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-distribution?column=price "HTTP/1.1 200 OK"
+ok
+test_granger_fdr_method_fact (tests.api.test_svis07_eda_http.FeatureSelectionFdrFact.test_granger_fdr_method_fact) ... DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-7C7BB6CF operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-7C7BB6CF operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-7C7BB6CF operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-7C7BB6CF operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-7C7BB6CF action=write subject=subj-da325d4f259db326 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-7C7BB6CF action=write subject=subj-da325d4f259db326 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-feature-selection?column=price "HTTP/1.1 200 OK"
+ok
+test_available_method_carries_facts (tests.api.test_svis07_eda_http.FoldImportanceFacts.test_available_method_carries_facts) ... ok
+test_method_payload_carries_facts (tests.api.test_svis07_eda_http.FoldImportanceFacts.test_method_payload_carries_facts) ... ok
+test_conditional_denominators_and_na_bins (tests.api.test_svis07_eda_http.IhEnvelopeFacts.test_conditional_denominators_and_na_bins) ... DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:98]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[100:112]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[114:122]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[126:1731]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-E4CFCB8D operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-E4CFCB8D operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-E4CFCB8D operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-E4CFCB8D operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-E4CFCB8D action=write subject=subj-a4d585f051bd93f6 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-E4CFCB8D action=write subject=subj-a4d585f051bd93f6 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-E4CFCB8D action=write subject=subj-a4d585f051bd93f6 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-ih?column=price&permutations=19 "HTTP/1.1 200 OK"
+ok
+test_estimator_facts_present (tests.api.test_svis07_eda_http.IhEnvelopeFacts.test_estimator_facts_present) ... DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:98]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[100:112]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[114:122]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[126:1731]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-9F667620 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-9F667620 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-9F667620 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-9F667620 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-9F667620 action=write subject=subj-0c2e6e2ea3999d75 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-9F667620 action=write subject=subj-0c2e6e2ea3999d75 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-9F667620 action=write subject=subj-0c2e6e2ea3999d75 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-ih?column=price&permutations=19 "HTTP/1.1 200 OK"
+ok
+test_acf_pacf_frozen_target_carries_facts (tests.api.test_svis07_eda_http.ProducerBridgeTransfersFacts.test_acf_pacf_frozen_target_carries_facts) ... DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-E32D24C3 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-E32D24C3 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-E32D24C3 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-E32D24C3 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/my-project/CISStat-TS-Analysis/app/eda/correlation.py:118: FutureWarning: acf currently returns a plain tuple whose length depends on the qstat and alpha arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an AcfResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  acf_values, acf_intervals = acf(
+INFO:apps.api.identity:Run access: ALLOW run=RUN-E32D24C3 action=write subject=subj-6d1a42078e9d224d via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-correlation?column=price&max_lags=10 "HTTP/1.1 200 OK"
+ok
+test_ih_frozen_target_carries_facts (tests.api.test_svis07_eda_http.ProducerBridgeTransfersFacts.test_ih_frozen_target_carries_facts) ... DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:98]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[100:112]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[114:122]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[126:1731]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-2F7870C5 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-2F7870C5 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-2F7870C5 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-2F7870C5 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2F7870C5 action=write subject=subj-8e194341b81ef0b0 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2F7870C5 action=write subject=subj-8e194341b81ef0b0 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2F7870C5 action=write subject=subj-8e194341b81ef0b0 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-ih?column=price&permutations=19 "HTTP/1.1 200 OK"
+ok
+test_legacy_response_absence_is_honest (tests.api.test_svis07_eda_http.ProducerBridgeTransfersFacts.test_legacy_response_absence_is_honest) ... ok
+test_seasonality_frozen_target_carries_phase_fact (tests.api.test_svis07_eda_http.ProducerBridgeTransfersFacts.test_seasonality_frozen_target_carries_phase_fact) ... DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-084B0587 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-084B0587 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-084B0587 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-084B0587 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-084B0587 action=write subject=subj-608389e1415287da via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-seasonality?column=price "HTTP/1.1 200 OK"
+ok
+test_structural_frozen_target_carries_units_and_facts (tests.api.test_svis07_eda_http.ProducerBridgeTransfersFacts.test_structural_frozen_target_carries_units_and_facts) ... DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-EAB1FECA operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-EAB1FECA operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-EAB1FECA operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-EAB1FECA operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-EAB1FECA action=write subject=subj-0764519d9ebba7d4 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-structural-breaks?column=price "HTTP/1.1 200 OK"
+ok
+test_max_lags_validation_422 (tests.api.test_svis07_eda_http.RoutesUnaffected.test_max_lags_validation_422) ... DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-A3DB0ED9 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-A3DB0ED9 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-A3DB0ED9 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-A3DB0ED9 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-correlation?column=price&max_lags=0 "HTTP/1.1 422 Unprocessable Entity"
+ok
+test_missing_dataset_404 (tests.api.test_svis07_eda_http.RoutesUnaffected.test_missing_dataset_404) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-correlation?column=price "HTTP/1.1 404 Not Found"
+ok
+test_non_numeric_column_422 (tests.api.test_svis07_eda_http.RoutesUnaffected.test_non_numeric_column_422) ... DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-101BF9F1 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-101BF9F1 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-101BF9F1 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-101BF9F1 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-correlation?column=date "HTTP/1.1 422 Unprocessable Entity"
+ok
+test_unknown_column_404 (tests.api.test_svis07_eda_http.RoutesUnaffected.test_unknown_column_404) ... DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-33F02619 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-33F02619 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-33F02619 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-33F02619 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-correlation?column=absent "HTTP/1.1 404 Not Found"
+ok
+test_phase_ci_basis_and_units_xor (tests.api.test_svis07_eda_http.SeasonalityEnvelopeFacts.test_phase_ci_basis_and_units_xor) ... DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-9B8EB56C operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-9B8EB56C operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-9B8EB56C operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-9B8EB56C operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-9B8EB56C action=write subject=subj-7cf6af019e8928aa via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-seasonality?column=price "HTTP/1.1 200 OK"
+ok
+test_units_honest_unknown_by_default (tests.api.test_svis07_eda_http.SeasonalityEnvelopeFacts.test_units_honest_unknown_by_default) ... DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-7BD458F1 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-7BD458F1 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-7BD458F1 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-7BD458F1 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-7BD458F1 action=write subject=subj-1fc4f90fba6864ca via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-seasonality?column=price "HTTP/1.1 200 OK"
+ok
+test_units_honest_unknown_by_default (tests.api.test_svis07_eda_http.StationarityEnvelopeUnits.test_units_honest_unknown_by_default) ... DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-4B0658BA operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-4B0658BA operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-4B0658BA operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-4B0658BA operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:matplotlib:matplotlib data path: /home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data
+DEBUG:matplotlib:CONFIGDIR=/home/z/.config/matplotlib
+DEBUG:matplotlib:interactive is False
+DEBUG:matplotlib:platform is linux
+DEBUG:matplotlib:CACHEDIR=/home/z/.cache/matplotlib
+DEBUG:matplotlib.font_manager:Using fontManager instance from /home/z/.cache/matplotlib/fontlist-v390.json
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4B0658BA action=write subject=subj-ce44ec053b91da58 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-stationarity?column=price "HTTP/1.1 200 OK"
+ok
+test_units_xor_from_trusted_layer (tests.api.test_svis07_eda_http.StationarityEnvelopeUnits.test_units_xor_from_trusted_layer) ... DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-0406289B operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-0406289B operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-0406289B operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-0406289B operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-0406289B action=write subject=subj-511fd199485d0423 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-stationarity?column=price "HTTP/1.1 200 OK"
+ok
+test_holm_and_cusum_level_facts (tests.api.test_svis07_eda_http.StructuralEnvelopeFacts.test_holm_and_cusum_level_facts) ... DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-780F3348 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-780F3348 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-780F3348 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-780F3348 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-780F3348 action=write subject=subj-643729db1efc7c1f via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-structural-breaks?column=price "HTTP/1.1 200 OK"
+ok
+test_units_from_trusted_layer (tests.api.test_svis07_eda_http.StructuralEnvelopeFacts.test_units_from_trusted_layer) ... DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:1749]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-74998F33 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-74998F33 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-74998F33 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-74998F33 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-74998F33 action=write subject=subj-11caaed33252b9bc via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-structural-breaks?column=price "HTTP/1.1 200 OK"
+ok
+
+----------------------------------------------------------------------
+Ran 58 tests in 6.769s
+
+OK
+    $ node node_modules/jest/bin/jest.js --runInBand --runTestsByPath packages/ui/lib/scientificEdaSource.test.ts packages/ui/components/svis07-eda-source-wiring.test.tsx
+PASS packages/ui/lib/scientificEdaSource.test.ts
+PASS packages/ui/components/svis07-eda-source-wiring.test.tsx
+  ● Console
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      212 | describe("SVIS-07: EdaCorrelationOverview — уровень ДИ из фактического alpha", () => {
+      213 |   it("honest CI level without hardcoded 95%", () => {
+    > 214 |     render(
+          |           ^
+      215 |       <EdaCorrelationOverview
+      216 |         profile={CORRELATION} loading={false} error={null} noDataset={false}
+      217 |         maxLags={10} onMaxLagsChange={() => {}}
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:214:11)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      224 |
+      225 |   it("lag unit line and method line from actual facts", () => {
+    > 226 |     render(
+          |           ^
+      227 |       <EdaCorrelationOverview
+      228 |         profile={CORRELATION} loading={false} error={null} noDataset={false}
+      229 |         maxLags={10} onMaxLagsChange={() => {}}
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:226:11)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      239 |
+      240 |   it("selected tab keeps own identity (ACF active, PACF not rendered)", () => {
+    > 241 |     render(
+          |           ^
+      242 |       <EdaCorrelationOverview
+      243 |         profile={CORRELATION} loading={false} error={null} noDataset={false}
+      244 |         maxLags={10} onMaxLagsChange={() => {}}
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:241:11)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      248 |     expect(screen.queryByRole("img", { name: /График PACF/ })).not.toBeInTheDocument();
+      249 |     // Переключение вкладки меняет identity панели.
+    > 250 |     fireEvent.click(screen.getByRole("tab", { name: "PACF" }));
+          |               ^
+      251 |     expect(screen.getByRole("img", { name: /График PACF для price/ })).toBeInTheDocument();
+      252 |     expect(screen.queryByRole("img", { name: /График ACF для price/ })).not.toBeInTheDocument();
+      253 |   });
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at Object.eventWrapper (node_modules/@testing-library/react/dist/pure.js:106:28)
+      at fireEvent (node_modules/@testing-library/dom/dist/events.js:12:35)
+      at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/dom/dist/events.js:110:36)
+      at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:250:15)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      256 | describe("SVIS-07: EdaIhOverview — estimator, знаменатели, NA", () => {
+      257 |   it("estimator line from facts", () => {
+    > 258 |     render(
+          |           ^
+      259 |       <EdaIhOverview
+      260 |         profile={IH} loading={false} error={null} noDataset={false}
+      261 |         parameters={{ sharpness: 0.25, minSamples: 20, topK: 10, maxLag: 3 }}
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:258:11)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      270 |
+      271 |   it("conditional map NA bin and row denominators", () => {
+    > 272 |     const { container } = render(
+          |                                 ^
+      273 |       <EdaIhOverview
+      274 |         profile={IH} loading={false} error={null} noDataset={false}
+      275 |         parameters={{ sharpness: 0.25, minSamples: 20, topK: 10, maxLag: 3 }}
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:272:33)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      288 | describe("SVIS-07: EdaSeasonalityOverview — фазовые границы и оси спектра", () => {
+      289 |   it("phase bounds honest label (no hardcoded 95% series names)", () => {
+    > 290 |     const { container } = render(
+          |                                 ^
+      291 |       <EdaSeasonalityOverview
+      292 |         profile={SEASONALITY} loading={false} error={null} noDataset={false}
+      293 |         parameters={{ minCycles: 3, maxCandidates: 5 }}
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:290:33)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      295 |       />,
+      296 |     );
+    > 297 |     fireEvent.click(screen.getByRole("tab", { name: "Фазовый профиль" }));
+          |               ^
+      298 |     const line = screen.getByTestId("eda-phase-bounds-line");
+      299 |     expect(line).toHaveTextContent("±1,96·SE");
+      300 |     expect(line.textContent).not.toContain("Верхняя 95% граница");
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at Object.eventWrapper (node_modules/@testing-library/react/dist/pure.js:106:28)
+      at fireEvent (node_modules/@testing-library/dom/dist/events.js:12:35)
+      at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/dom/dist/events.js:110:36)
+      at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:297:15)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      305 | describe("SVIS-07: EdaStructuralBreaksOverview — оси, метод, статистика Чоу", () => {
+      306 |   it("honest method line visible", () => {
+    > 307 |     render(
+          |           ^
+      308 |       <EdaStructuralBreaksOverview
+      309 |         profile={STRUCTURAL} loading={false} error={null} noDataset={false}
+      310 |         parameters={{ alpha: 0.05, minSegment: 10, penaltyMultiplier: 1 }}
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:307:11)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      321 |
+      322 |   it("candidates table shows Chow statistic next to p-value", () => {
+    > 323 |     const { container } = render(
+          |                                 ^
+      324 |       <EdaStructuralBreaksOverview
+      325 |         profile={STRUCTURAL} loading={false} error={null} noDataset={false}
+      326 |         parameters={{ alpha: 0.05, minSegment: 10, penaltyMultiplier: 1 }}
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:323:33)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      336 | describe("SVIS-07: EdaFeatureSelectionOverview — ассоциация ≠ причинность, честный VIF", () => {
+      337 |   it("association note visible and honest", () => {
+    > 338 |     render(
+          |           ^
+      339 |       <EdaFeatureSelectionOverview
+      340 |         profile={FEATURE_SELECT} loading={false} error={null} noDataset={false}
+      341 |         parameters={{ alpha: 0.05, maxLag: 3, correlationThreshold: 0.3, vifThreshold: 10, differenceOrder: 0 }}
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:338:11)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      349 |
+      350 |   it("VIF infinite honest clamp and p-value extremes honest", () => {
+    > 351 |     const { container } = render(
+          |                                 ^
+      352 |       <EdaFeatureSelectionOverview
+      353 |         profile={FEATURE_SELECT} loading={false} error={null} noDataset={false}
+      354 |         parameters={{ alpha: 0.05, maxLag: 3, correlationThreshold: 0.3, vifThreshold: 10, differenceOrder: 0 }}
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:351:33)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      356 |       />,
+      357 |     );
+    > 358 |     fireEvent.click(screen.getByRole("tab", { name: "VIF" }));
+          |               ^
+      359 |     expect(screen.getByTestId("eda-vif-clamp-note")).toHaveTextContent("∞");
+      360 |     expect(screen.getByTestId("eda-vif-clamp-note")).toHaveTextContent(
+      361 |       "2×порога (10)",
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at Object.eventWrapper (node_modules/@testing-library/react/dist/pure.js:106:28)
+      at fireEvent (node_modules/@testing-library/dom/dist/events.js:12:35)
+      at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/dom/dist/events.js:110:36)
+      at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:358:15)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      369 | describe("SVIS-07: EdaDistributionOverview — bins и p-value extremes", () => {
+      370 |   it("adjusted bins line and units honest", () => {
+    > 371 |     render(
+          |           ^
+      372 |       <EdaDistributionOverview
+      373 |         profile={DISTRIBUTION} loading={false} error={null} noDataset={false}
+      374 |         parameters={{ alpha: 0.05, bins: 20 }}
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:371:11)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      391 |       }],
+      392 |     };
+    > 393 |     const { container } = render(
+          |                                 ^
+      394 |       <EdaDistributionOverview
+      395 |         profile={tiny} loading={false} error={null} noDataset={false}
+      396 |         parameters={{ alpha: 0.05, bins: 20 }}
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:393:33)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      405 | describe("SVIS-07: EdaStationarityOverview — оси value-графиков с единицами", () => {
+      406 |   it("units subtitle and honest p formatting", () => {
+    > 407 |     const { container } = render(
+          |                                 ^
+      408 |       <EdaStationarityOverview
+      409 |         profile={STATIONARITY} loading={false} error={null} noDataset={false}
+      410 |         parameters={{ alpha: 0.05, rollingWindow: 12 }}
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:407:33)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at workLoop (node_modules/scheduler/cjs/scheduler.development.js:266:34)
+      at flushWork (node_modules/scheduler/cjs/scheduler.development.js:239:14)
+      at performWorkUntilDeadline (node_modules/scheduler/cjs/scheduler.development.js:533:21)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+
+Test Suites: 2 passed, 2 total
+Tests:       92 passed, 92 total
+Snapshots:   0 total
+Time:        2.642 s, estimated 5 s
+Ran all test suites within paths "packages/ui/lib/scientificEdaSource.test.ts", "packages/ui/components/svis07-eda-source-wiring.test.tsx".
+--- svis-eda: PASS (11.8 c)
+
+=== СВОДКА ===
+  PASS  svis-eda    11.8 c
+
+ИТОГ: выбранные гейты зелёные

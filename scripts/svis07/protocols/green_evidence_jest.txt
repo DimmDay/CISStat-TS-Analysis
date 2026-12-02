@@ -1,0 +1,601 @@
+PASS packages/ui/components/svis07-eda-source-wiring.test.tsx
+  ● Console
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      212 | describe("SVIS-07: EdaCorrelationOverview — уровень ДИ из фактического alpha", () => {
+      213 |   it("honest CI level without hardcoded 95%", () => {
+    > 214 |     render(
+          |           ^
+      215 |       <EdaCorrelationOverview
+      216 |         profile={CORRELATION} loading={false} error={null} noDataset={false}
+      217 |         maxLags={10} onMaxLagsChange={() => {}}
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:214:11)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      224 |
+      225 |   it("lag unit line and method line from actual facts", () => {
+    > 226 |     render(
+          |           ^
+      227 |       <EdaCorrelationOverview
+      228 |         profile={CORRELATION} loading={false} error={null} noDataset={false}
+      229 |         maxLags={10} onMaxLagsChange={() => {}}
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:226:11)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      239 |
+      240 |   it("selected tab keeps own identity (ACF active, PACF not rendered)", () => {
+    > 241 |     render(
+          |           ^
+      242 |       <EdaCorrelationOverview
+      243 |         profile={CORRELATION} loading={false} error={null} noDataset={false}
+      244 |         maxLags={10} onMaxLagsChange={() => {}}
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:241:11)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      248 |     expect(screen.queryByRole("img", { name: /График PACF/ })).not.toBeInTheDocument();
+      249 |     // Переключение вкладки меняет identity панели.
+    > 250 |     fireEvent.click(screen.getByRole("tab", { name: "PACF" }));
+          |               ^
+      251 |     expect(screen.getByRole("img", { name: /График PACF для price/ })).toBeInTheDocument();
+      252 |     expect(screen.queryByRole("img", { name: /График ACF для price/ })).not.toBeInTheDocument();
+      253 |   });
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at Object.eventWrapper (node_modules/@testing-library/react/dist/pure.js:106:28)
+      at fireEvent (node_modules/@testing-library/dom/dist/events.js:12:35)
+      at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/dom/dist/events.js:110:36)
+      at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:250:15)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      256 | describe("SVIS-07: EdaIhOverview — estimator, знаменатели, NA", () => {
+      257 |   it("estimator line from facts", () => {
+    > 258 |     render(
+          |           ^
+      259 |       <EdaIhOverview
+      260 |         profile={IH} loading={false} error={null} noDataset={false}
+      261 |         parameters={{ sharpness: 0.25, minSamples: 20, topK: 10, maxLag: 3 }}
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:258:11)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      270 |
+      271 |   it("conditional map NA bin and row denominators", () => {
+    > 272 |     const { container } = render(
+          |                                 ^
+      273 |       <EdaIhOverview
+      274 |         profile={IH} loading={false} error={null} noDataset={false}
+      275 |         parameters={{ sharpness: 0.25, minSamples: 20, topK: 10, maxLag: 3 }}
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:272:33)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      288 | describe("SVIS-07: EdaSeasonalityOverview — фазовые границы и оси спектра", () => {
+      289 |   it("phase bounds honest label (no hardcoded 95% series names)", () => {
+    > 290 |     const { container } = render(
+          |                                 ^
+      291 |       <EdaSeasonalityOverview
+      292 |         profile={SEASONALITY} loading={false} error={null} noDataset={false}
+      293 |         parameters={{ minCycles: 3, maxCandidates: 5 }}
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:290:33)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      295 |       />,
+      296 |     );
+    > 297 |     fireEvent.click(screen.getByRole("tab", { name: "Фазовый профиль" }));
+          |               ^
+      298 |     const line = screen.getByTestId("eda-phase-bounds-line");
+      299 |     expect(line).toHaveTextContent("±1,96·SE");
+      300 |     expect(line.textContent).not.toContain("Верхняя 95% граница");
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at Object.eventWrapper (node_modules/@testing-library/react/dist/pure.js:106:28)
+      at fireEvent (node_modules/@testing-library/dom/dist/events.js:12:35)
+      at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/dom/dist/events.js:110:36)
+      at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:297:15)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      305 | describe("SVIS-07: EdaStructuralBreaksOverview — оси, метод, статистика Чоу", () => {
+      306 |   it("honest method line visible", () => {
+    > 307 |     render(
+          |           ^
+      308 |       <EdaStructuralBreaksOverview
+      309 |         profile={STRUCTURAL} loading={false} error={null} noDataset={false}
+      310 |         parameters={{ alpha: 0.05, minSegment: 10, penaltyMultiplier: 1 }}
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:307:11)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      321 |
+      322 |   it("candidates table shows Chow statistic next to p-value", () => {
+    > 323 |     const { container } = render(
+          |                                 ^
+      324 |       <EdaStructuralBreaksOverview
+      325 |         profile={STRUCTURAL} loading={false} error={null} noDataset={false}
+      326 |         parameters={{ alpha: 0.05, minSegment: 10, penaltyMultiplier: 1 }}
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:323:33)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      336 | describe("SVIS-07: EdaFeatureSelectionOverview — ассоциация ≠ причинность, честный VIF", () => {
+      337 |   it("association note visible and honest", () => {
+    > 338 |     render(
+          |           ^
+      339 |       <EdaFeatureSelectionOverview
+      340 |         profile={FEATURE_SELECT} loading={false} error={null} noDataset={false}
+      341 |         parameters={{ alpha: 0.05, maxLag: 3, correlationThreshold: 0.3, vifThreshold: 10, differenceOrder: 0 }}
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:338:11)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      349 |
+      350 |   it("VIF infinite honest clamp and p-value extremes honest", () => {
+    > 351 |     const { container } = render(
+          |                                 ^
+      352 |       <EdaFeatureSelectionOverview
+      353 |         profile={FEATURE_SELECT} loading={false} error={null} noDataset={false}
+      354 |         parameters={{ alpha: 0.05, maxLag: 3, correlationThreshold: 0.3, vifThreshold: 10, differenceOrder: 0 }}
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:351:33)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      356 |       />,
+      357 |     );
+    > 358 |     fireEvent.click(screen.getByRole("tab", { name: "VIF" }));
+          |               ^
+      359 |     expect(screen.getByTestId("eda-vif-clamp-note")).toHaveTextContent("∞");
+      360 |     expect(screen.getByTestId("eda-vif-clamp-note")).toHaveTextContent(
+      361 |       "2×порога (10)",
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at Object.eventWrapper (node_modules/@testing-library/react/dist/pure.js:106:28)
+      at fireEvent (node_modules/@testing-library/dom/dist/events.js:12:35)
+      at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/dom/dist/events.js:110:36)
+      at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:358:15)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      369 | describe("SVIS-07: EdaDistributionOverview — bins и p-value extremes", () => {
+      370 |   it("adjusted bins line and units honest", () => {
+    > 371 |     render(
+          |           ^
+      372 |       <EdaDistributionOverview
+      373 |         profile={DISTRIBUTION} loading={false} error={null} noDataset={false}
+      374 |         parameters={{ alpha: 0.05, bins: 20 }}
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:371:11)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      391 |       }],
+      392 |     };
+    > 393 |     const { container } = render(
+          |                                 ^
+      394 |       <EdaDistributionOverview
+      395 |         profile={tiny} loading={false} error={null} noDataset={false}
+      396 |         parameters={{ alpha: 0.05, bins: 20 }}
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:393:33)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      405 | describe("SVIS-07: EdaStationarityOverview — оси value-графиков с единицами", () => {
+      406 |   it("units subtitle and honest p formatting", () => {
+    > 407 |     const { container } = render(
+          |                                 ^
+      408 |       <EdaStationarityOverview
+      409 |         profile={STATIONARITY} loading={false} error={null} noDataset={false}
+      410 |         parameters={{ alpha: 0.05, rollingWindow: 12 }}
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:407:33)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at workLoop (node_modules/scheduler/cjs/scheduler.development.js:266:34)
+      at flushWork (node_modules/scheduler/cjs/scheduler.development.js:239:14)
+      at performWorkUntilDeadline (node_modules/scheduler/cjs/scheduler.development.js:533:21)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+PASS packages/ui/lib/scientificEdaSource.test.ts
+
+Test Suites: 2 passed, 2 total
+Tests:       42 passed, 42 total
+Snapshots:   0 total
+Time:        2.667 s, estimated 8 s
+Ran all test suites within paths "packages/ui/lib/scientificEdaSource.test.ts", "packages/ui/components/svis07-eda-source-wiring.test.tsx".

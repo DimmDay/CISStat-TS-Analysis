@@ -282,6 +282,10 @@ CHART_AXES: dict[str, list[dict[str, Any]]] = {
     "preprocessing.scaling.overview": _axes(_X_TIME, _Y_VALUE),
     # ── PGV-11: оси chart-секций EDA/tasks (AC01: свой график, не
     # другой subplot; units честны: value XOR reason) ──
+    # SVIS-07: честные оси смешанных сайтов EDA (фактическое содержание
+    # chart-секции; ось структурных сдвигов — порядковый номер
+    # наблюдения, не время; спектр — частота в циклах/наблюдение;
+    # распределение — chart-секция гистограммы, не тесты).
     "eda.descriptive.distribution.scatter": _axes(_Y_VALUE, _Y_VALUE),
     "eda.descriptive.distribution.histogram": _axes(_Y_VALUE, _Y_COUNT),
     "eda.descriptive.distribution.kde": _axes(_Y_VALUE, _Y_DENSITY),
@@ -294,18 +298,21 @@ CHART_AXES: dict[str, list[dict[str, Any]]] = {
         {"name": "R(Y|X)", "units": {"value": "dimensionless", "reason": None}},
     ),
     "eda.seasonality.spectrum": _axes(
-        {"name": "Частота", "units": {"value": None, "reason": "legacy_unknown"}},
-        {"name": "Спектральная мощность", "units": {"value": None, "reason": "legacy_unknown"}},
+        {"name": "Частота, циклов/наблюдение", "units": {"value": "dimensionless", "reason": None}},
+        {"name": "Спектральная величина (амплитуда/мощность)", "units": {"value": None, "reason": "legacy_unknown"}},
     ),
     "eda.stationarity.tests": _axes(
         {"name": "Тест", "units": {"value": "dimensionless", "reason": None}},
         {"name": "p-значение", "units": {"value": "dimensionless", "reason": None}},
     ),
     "eda.distribution.tests": _axes(
-        {"name": "Тест", "units": {"value": "dimensionless", "reason": None}},
-        {"name": "p-значение", "units": {"value": "dimensionless", "reason": None}},
+        _Y_VALUE,
+        _Y_COUNT,
     ),
-    "eda.structural.breakpoints": _axes(_X_TIME, _Y_VALUE),
+    "eda.structural.breakpoints": _axes(
+        {"name": "Наблюдение (порядковый номер)", "units": {"value": "dimensionless", "reason": None}},
+        _Y_VALUE,
+    ),
     "eda.feature_select.scores": _axes(
         {"name": "Признак", "units": {"value": "dimensionless", "reason": None}},
         {"name": "Коэффициент связи", "units": {"value": "dimensionless", "reason": None}},

@@ -35,5 +35,11 @@ def build_eda_feature_selection(df: pd.DataFrame, column: str, alpha: float = 0.
                                        granger_disabled_reason=reason)
     warnings_out = list(result.get("warnings", []))
     if order_warning: warnings_out.insert(0, order_warning)
+    # SVIS-07: факт поправки множественности Granger (fdr_bh движка,
+    # multipletests) -- q-значения подписаны честно. Granger недоступен --
+    # честное None (факт не фабрикуется).
+    granger_fdr = "fdr_bh" if result.get("granger_available") else None
     return {**result, "order_source": order_source, "order_column": order_column,
-            "order_warning": order_warning, "frequency": frequency, "warnings": list(dict.fromkeys(warnings_out))}
+            "order_warning": order_warning, "frequency": frequency,
+            "granger_fdr_method": granger_fdr,
+            "warnings": list(dict.fromkeys(warnings_out))}

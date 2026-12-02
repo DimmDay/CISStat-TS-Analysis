@@ -168,6 +168,13 @@ def analyze_autocorrelation(
         "requested_max_lags": requested_max_lags,
         "max_lag": actual_max_lag,
         "alpha": float(alpha),
+        # SVIS-07: факты метода движка (bounds/alpha/method) -- экран и
+        # печать подписывают уровень ДИ из фактического alpha, не
+        # захардкоженными «95%». Не_применимый ответ фактов не несёт
+        # (честное отсутствие).
+        "acf_method": "fft",
+        "pacf_method": "ywm",
+        "ci_basis": "statsmodels_confint",
         "acf": acf_points,
         "pacf": pacf_points,
         "significant_acf_lags": significant_acf,

@@ -1,0 +1,218 @@
+Локальные гейты (база 95c262ab, AUTH-00 target=INDEX): pgv-png-overflow, pgv-png-ssr, pgv-png, pgv16
+
+=== ГЕЙТ pgv-png-overflow (pgv_png_overflow.yml contracts) — Real frozen SVG geometry, bound terminal refusal and durable job navigation
+    $ /home/z/.venv/bin/python3 -m unittest tests.unit.test_pgv_png_overflow tests.unit.test_pgv_png_overflow_recovery -v
+test_bound_ack_round_trips_the_real_child_error_protocol (tests.unit.test_pgv_png_overflow.RejectionProof.test_bound_ack_round_trips_the_real_child_error_protocol) ... ok
+test_only_owned_print_call_and_bound_completion_can_settle (tests.unit.test_pgv_png_overflow.RejectionProof.test_only_owned_print_call_and_bound_completion_can_settle) ... ok
+test_only_one_original_request_rejection_is_evidence (tests.unit.test_pgv_png_overflow_recovery.LegacyRefusalEvidence.test_only_one_original_request_rejection_is_evidence) ... ok
+test_empty_or_skipped_cases_are_not_a_pass (tests.unit.test_pgv_png_overflow_recovery.StrictNativeGate.test_empty_or_skipped_cases_are_not_a_pass) ... ok
+test_missing_runtime_is_not_a_pass (tests.unit.test_pgv_png_overflow_recovery.StrictNativeGate.test_missing_runtime_is_not_a_pass) ... Disposable CISSTAT_AUTH_TEST_DSN and real CISSTAT_TEST_CHROMIUM_PATH required; no tests ran.
+Disposable CISSTAT_AUTH_TEST_DSN and real CISSTAT_TEST_CHROMIUM_PATH required; no tests ran.
+Disposable CISSTAT_AUTH_TEST_DSN and real CISSTAT_TEST_CHROMIUM_PATH required; no tests ran.
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.013s
+
+OK
+    $ node node_modules/jest/bin/jest.js --runInBand --runTestsByPath scripts/pgv_png_overflow/layout.test.tsx scripts/pgv_png_overflow/navigation.test.tsx
+PASS scripts/pgv_png_overflow/layout.test.tsx
+PASS scripts/pgv_png_overflow/navigation.test.tsx
+
+Test Suites: 2 passed, 2 total
+Tests:       8 passed, 8 total
+Snapshots:   0 total
+Time:        5.746 s
+Ran all test suites within paths "scripts/pgv_png_overflow/layout.test.tsx", "scripts/pgv_png_overflow/navigation.test.tsx".
+    $ /home/z/.venv/bin/python3 scripts/pgv_png_overflow/check_routes.py
+INFO:numexpr.utils:NumExpr defaulting to 2 threads.
+DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using orjson library for writing JSON byte strings
+{"status": "ok", "actual_api": 288, "inventory_api": 288, "registry_bindings": 292, "inventory_entries": 678, "added": [], "missing": []}
+{"status": "ok", "added": [], "removed": [], "existing_route_semantics_preserved": true, "response_change": "optional latest_job metadata per print revision; existing GET"}
+--- pgv-png-overflow: PASS (18.3 c)
+
+=== ГЕЙТ pgv-png-ssr (pgv_png_ssr.yml contracts) — Canonical backend snapshots through print layout and compiled SSR worker
+    $ node node_modules/jest/bin/jest.js --runInBand --runTestsByPath apps/print-renderer/src/backendPayload.test.tsx
+PASS apps/print-renderer/src/backendPayload.test.tsx
+  ✓ backend chart snapshot renders without optional warnings (11 ms)
+  ✓ backend histogram snapshot renders without optional warnings (2 ms)
+  ✓ backend table snapshot renders without optional warnings (3 ms)
+  ✓ explicit warning is preserved and escaped (2 ms)
+  ✓ malformed warnings rejected before SSR: null (1 ms)
+  ✓ malformed warnings rejected before SSR: "warning" (1 ms)
+  ✓ malformed warnings rejected before SSR: 42
+  ✓ malformed warnings rejected before SSR: {}
+  ✓ malformed warnings rejected before SSR: [null] (1 ms)
+  ✓ malformed warnings rejected before SSR: [1] (1 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        3.065 s
+Ran all test suites within paths "apps/print-renderer/src/backendPayload.test.tsx".
+    $ /home/z/tools/node-v22.23.5-linux-x64/bin/npm run build --workspace=@cisstat/print-renderer
+
+> @cisstat/print-renderer@0.1.0 build
+> tsc -p tsconfig.build.json
+
+    $ node scripts/pgv_png_ssr/verify_ssr.js tests/fixtures/pgv_png_ssr/upload.chart.series.json tests/fixtures/pgv_png_ssr/upload.distribution.histogram.json tests/fixtures/pgv_png_ssr/upload.overview.tech_table.json
+{"view":"upload.chart.series","ssr":"ok","html_bytes":8554}
+{"view":"upload.distribution.histogram","ssr":"ok","html_bytes":8319}
+{"view":"upload.overview.tech_table","ssr":"ok","html_bytes":9416}
+    $ /home/z/.venv/bin/python3 -m unittest tests.unit.test_pgv_png_ssr_gates -v
+test_missing_native_dsn_is_a_failed_gate (tests.unit.test_pgv_png_ssr_gates.SsrGateTests.test_missing_native_dsn_is_a_failed_gate) ... ok
+test_native_not_default_but_explicit_flag_selects_it (tests.unit.test_pgv_png_ssr_gates.SsrGateTests.test_native_not_default_but_explicit_flag_selects_it) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 3.739s
+
+OK
+--- pgv-png-ssr: PASS (11.1 c)
+
+=== ГЕЙТ pgv-png (pgv_png_fix.yml contracts) — Fresh upload, revision zero, typed export failures and private worker repair
+    (установка зависимостей пропущена: --skip-install)
+    $ /home/z/.venv/bin/python3 -m pytest tests/api/test_pgv_png_fix.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.2, pluggy-1.6.0 -- /home/z/.venv/bin/python3
+cachedir: .pytest_cache
+metadata: {'Python': '3.12.16', 'Platform': 'Linux-5.10.134-013.15.kangaroo.al8.x86_64-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.0.2', 'pluggy': '1.6.0'}, 'Plugins': {'Faker': '40.1.2', 'metadata': '3.1.1', 'asyncio': '1.3.0', 'ddtrace': '4.2.2', 'cov': '7.0.0', 'json-report': '1.5.0', 'anyio': '4.13.0', 'typeguard': '4.6.1', 'fugue': '0.9.9'}}
+Fugue tests will be initialized with options:
+rootdir: /home/z/my-project/CISStat-TS-Analysis
+configfile: pytest.ini
+plugins: Faker-40.1.2, metadata-3.1.1, asyncio-1.3.0, ddtrace-4.2.2, cov-7.0.0, json-report-1.5.0, anyio-4.13.0, typeguard-4.6.1, fugue-0.9.9
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 16 items
+
+tests/api/test_pgv_png_fix.py::test_zero_and_later_data_versions_survive_snapshot[0] PASSED [  6%]
+tests/api/test_pgv_png_fix.py::test_zero_and_later_data_versions_survive_snapshot[7] PASSED [ 12%]
+tests/api/test_pgv_png_fix.py::test_missing_version_is_still_rejected PASSED [ 18%]
+tests/api/test_pgv_png_fix.py::test_common_upload_freezes_final_visible_response[file] PASSED [ 25%]
+tests/api/test_pgv_png_fix.py::test_common_upload_freezes_final_visible_response[database] PASSED [ 31%]
+tests/api/test_pgv_png_fix.py::test_freeze_failure_keeps_successful_upload_and_records_receipt PASSED [ 37%]
+tests/api/test_pgv_png_fix.py::test_export_preserves_only_trusted_authority_failures[visuals-503-worker_service_unavailable] PASSED [ 43%]
+tests/api/test_pgv_png_fix.py::test_export_preserves_only_trusted_authority_failures[visuals-429-concurrency_exceeded] PASSED [ 50%]
+tests/api/test_pgv_png_fix.py::test_export_preserves_only_trusted_authority_failures[visuals-402-quota_exceeded] PASSED [ 56%]
+tests/api/test_pgv_png_fix.py::test_export_preserves_only_trusted_authority_failures[visuals-401-authentication_required] PASSED [ 62%]
+tests/api/test_pgv_png_fix.py::test_export_preserves_only_trusted_authority_failures[passport-documents-503-worker_service_unavailable] PASSED [ 68%]
+tests/api/test_pgv_png_fix.py::test_export_preserves_only_trusted_authority_failures[passport-documents-429-concurrency_exceeded] PASSED [ 75%]
+tests/api/test_pgv_png_fix.py::test_export_preserves_only_trusted_authority_failures[passport-documents-402-quota_exceeded] PASSED [ 81%]
+tests/api/test_pgv_png_fix.py::test_export_preserves_only_trusted_authority_failures[passport-documents-401-authentication_required] PASSED [ 87%]
+tests/api/test_pgv_png_fix.py::test_arbitrary_http_exception_still_has_safe_export_envelope[visuals] PASSED [ 93%]
+tests/api/test_pgv_png_fix.py::test_arbitrary_http_exception_still_has_safe_export_envelope[passport-documents] PASSED [100%]
+
+============================== 16 passed in 4.97s ==============================
+    $ /home/z/.venv/bin/python3 -m unittest tests.unit.test_pgv_png_gates tests.unit.test_pgv_png_ops -v
+test_missing_native_dsn_is_a_failed_gate (tests.unit.test_pgv_png_gates.PngGateTests.test_missing_native_dsn_is_a_failed_gate) ... ok
+test_native_not_default_but_explicit_flag_selects_it (tests.unit.test_pgv_png_gates.PngGateTests.test_native_not_default_but_explicit_flag_selects_it) ... ok
+test_actual_command_and_probe_failure_are_distinct_from_mismatch (tests.unit.test_pgv_png_ops.ComposeImagePinTests.test_actual_command_and_probe_failure_are_distinct_from_mismatch) ... ok
+test_api_image_can_be_repeated_by_a_dependency (tests.unit.test_pgv_png_ops.ComposeImagePinTests.test_api_image_can_be_repeated_by_a_dependency) ... ok
+test_bootstrap_does_not_receive_the_probe_overlay (tests.unit.test_pgv_png_ops.ComposeImagePinTests.test_bootstrap_does_not_receive_the_probe_overlay) ... ok
+test_live_image_only_on_dependency_does_not_hide_changed_api (tests.unit.test_pgv_png_ops.ComposeImagePinTests.test_live_image_only_on_dependency_does_not_hide_changed_api) ... ok
+test_operator_vm_api_and_postgres_images_are_valid (tests.unit.test_pgv_png_ops.ComposeImagePinTests.test_operator_vm_api_and_postgres_images_are_valid) ... ok
+test_single_image_is_still_supported (tests.unit.test_pgv_png_ops.ComposeImagePinTests.test_single_image_is_still_supported) ... ok
+test_changed_compose_image_is_refused_before_container_operation (tests.unit.test_pgv_png_ops.WorkerRepairTests.test_changed_compose_image_is_refused_before_container_operation) ... ok
+test_docker_uses_ordered_overlays_and_scrubs_shell_overrides (tests.unit.test_pgv_png_ops.WorkerRepairTests.test_docker_uses_ordered_overlays_and_scrubs_shell_overrides) ... ok
+test_existing_env_credential_is_reused_without_rotation (tests.unit.test_pgv_png_ops.WorkerRepairTests.test_existing_env_credential_is_reused_without_rotation) ... ok
+test_failed_append_rolls_back_without_reading_previous_values (tests.unit.test_pgv_png_ops.WorkerRepairTests.test_failed_append_rolls_back_without_reading_previous_values) ... ok
+test_ready_is_idempotent_and_symlink_env_is_rejected (tests.unit.test_pgv_png_ops.WorkerRepairTests.test_ready_is_idempotent_and_symlink_env_is_rejected) ... ok
+test_repair_appends_secret_privately_preserves_other_settings_and_pins (tests.unit.test_pgv_png_ops.WorkerRepairTests.test_repair_appends_secret_privately_preserves_other_settings_and_pins) ... ok
+test_revoked_invalid_or_expired_credentials_are_not_reactivated (tests.unit.test_pgv_png_ops.WorkerRepairTests.test_revoked_invalid_or_expired_credentials_are_not_reactivated) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.206s
+
+OK
+    $ /home/z/tools/node-v22.23.5-linux-x64/bin/npm exec -- jest --runInBand --runTestsByPath packages/ui/lib/visualExports.errors.test.ts packages/ui/components/VisualExportButton.test.tsx packages/ui/components/upload-png-date-context.test.tsx
+PASS packages/ui/components/VisualExportButton.test.tsx
+PASS packages/ui/components/upload-png-date-context.test.tsx
+PASS packages/ui/lib/visualExports.errors.test.ts
+
+Test Suites: 3 passed, 3 total
+Tests:       19 passed, 19 total
+Snapshots:   0 total
+Time:        5.398 s
+Ran all test suites within paths "packages/ui/lib/visualExports.errors.test.ts", "packages/ui/components/VisualExportButton.test.tsx", "packages/ui/components/upload-png-date-context.test.tsx".
+--- pgv-png: PASS (16.1 c)
+
+=== ГЕЙТ pgv16 (pgv16.yml security/retention/ops/coverage) — PGV-16 honest mandatory delivery audit, SSRF preflight, print-rendition retention, print_renderer ops section and registry coverage gate
+    (установка зависимостей пропущена: --skip-install)
+    $ /home/z/.venv/bin/python3 -m pytest tests/api/test_pgv16_security_retention_ops.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.2, pluggy-1.6.0 -- /home/z/.venv/bin/python3
+cachedir: .pytest_cache
+metadata: {'Python': '3.12.16', 'Platform': 'Linux-5.10.134-013.15.kangaroo.al8.x86_64-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.0.2', 'pluggy': '1.6.0'}, 'Plugins': {'Faker': '40.1.2', 'metadata': '3.1.1', 'asyncio': '1.3.0', 'ddtrace': '4.2.2', 'cov': '7.0.0', 'json-report': '1.5.0', 'anyio': '4.13.0', 'typeguard': '4.6.1', 'fugue': '0.9.9'}}
+Fugue tests will be initialized with options:
+rootdir: /home/z/my-project/CISStat-TS-Analysis
+configfile: pytest.ini
+plugins: Faker-40.1.2, metadata-3.1.1, asyncio-1.3.0, ddtrace-4.2.2, cov-7.0.0, json-report-1.5.0, anyio-4.13.0, typeguard-4.6.1, fugue-0.9.9
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 22 items
+
+tests/api/test_pgv16_security_retention_ops.py::TestContentDeliveryAuditHonesty::test_owner_content_delivery_records_allowed_mandatory_triple PASSED [  4%]
+tests/api/test_pgv16_security_retention_ops.py::TestContentDeliveryAuditHonesty::test_foreign_content_uniform_404_without_allowed_record PASSED [  9%]
+tests/api/test_pgv16_security_retention_ops.py::TestContentDeliveryAuditHonesty::test_audit_sink_failure_blocks_delivery_fail_closed PASSED [ 13%]
+tests/api/test_pgv16_security_retention_ops.py::TestContentDeliveryAuditHonesty::test_purged_print_rendition_410_with_denied_request PASSED [ 18%]
+tests/api/test_pgv16_security_retention_ops.py::TestContentDeliveryAuditHonesty::test_integrity_mismatch_records_aborted PASSED [ 22%]
+tests/api/test_pgv16_security_retention_ops.py::TestContentDeliveryAuditHonesty::test_preview_foreign_records_denied_uniform_404 PASSED [ 27%]
+tests/api/test_pgv16_security_retention_ops.py::TestContentDeliveryAuditHonesty::test_preview_owner_viewed_recorded_allowed PASSED [ 31%]
+tests/api/test_pgv16_security_retention_ops.py::TestScreenSvgSsrfPreflight::test_external_http_image_href_rejected PASSED [ 36%]
+tests/api/test_pgv16_security_retention_ops.py::TestScreenSvgSsrfPreflight::test_https_and_file_and_blob_and_ftp_rejected PASSED [ 40%]
+tests/api/test_pgv16_security_retention_ops.py::TestScreenSvgSsrfPreflight::test_remote_src_attribute_rejected PASSED [ 45%]
+tests/api/test_pgv16_security_retention_ops.py::TestScreenSvgSsrfPreflight::test_internal_anchor_and_data_uri_are_legal PASSED [ 50%]
+tests/api/test_pgv16_security_retention_ops.py::TestScreenSvgSsrfPreflight::test_http_post_visuals_mutant_killer_422 PASSED [ 54%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRetentionSweep::test_expired_print_rendition_purged_with_report PASSED [ 59%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRetentionSweep::test_fresh_print_rendition_kept PASSED [ 63%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRetentionSweep::test_print_hold_protects_rendition PASSED [ 68%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRetentionSweep::test_basis_artifacts_and_pins_not_touched_by_sweep PASSED [ 72%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRetentionSweep::test_d_document_sweep_regression_unchanged PASSED [ 77%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRetentionSweep::test_list_print_renditions_memory_registry_scoped PASSED [ 81%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRendererOps::test_section_disabled_reports_honest_reason PASSED [ 86%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRendererOps::test_section_probe_ok_facts_only PASSED [ 90%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRendererOps::test_probe_failure_does_not_break_health PASSED [ 95%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRendererOps::test_readiness_tcp_parsing_real_socket PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/api/test_pgv16_security_retention_ops.py: 40 warnings
+  /home/z/my-project/CISStat-TS-Analysis/app/core/passport.py:281: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+    adf_res = adfuller(analysis_series.dropna(), autolag='AIC')
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 22 passed, 40 warnings in 7.27s ========================
+    $ /home/z/.venv/bin/python3 -m unittest tests.unit.test_pgv16_coverage_gate -v
+test_main_exits_nonzero_on_violations (tests.unit.test_pgv16_coverage_gate.CoverageGateEntryTests.test_main_exits_nonzero_on_violations) ... PGV-16 coverage gate: FAIL (1 нарушений)
+  - total_sites: 97 != len(sites) 92
+ok
+test_main_exits_zero_on_pristine (tests.unit.test_pgv16_coverage_gate.CoverageGateEntryTests.test_main_exits_zero_on_pristine) ... PGV-16 coverage gate: PASS (/home/z/my-project/CISStat-TS-Analysis/config/visual_registry.json)
+ok
+test_pristine_repository_passes (tests.unit.test_pgv16_coverage_gate.CoverageGatePristineTests.test_pristine_repository_passes)
+Честный репозиторий: гейт зелёный (не «всегда красный» -- ... ok
+test_duplicate_view_id_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_duplicate_view_id_rejected) ... ok
+test_empty_module_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_empty_module_rejected) ... ok
+test_missing_exclusion_target_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_missing_exclusion_target_rejected) ... ok
+test_missing_registry_version_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_missing_registry_version_rejected) ... ok
+test_missing_site_file_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_missing_site_file_rejected) ... ok
+test_print_limits_parity_honest (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_print_limits_parity_honest)
+Лимиты §7 гейта совпадают со штатным print_limits(). ... ok
+test_print_schema_missing_basis_kind_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_print_schema_missing_basis_kind_rejected)
+Паритет print-схемы: каталог basis-kinds без P02 -- гейт ... ok
+test_registry_version_mismatch_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_registry_version_mismatch_rejected) ... ok
+test_total_sites_mismatch_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_total_sites_mismatch_rejected) ... ok
+test_unknown_export_status_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_unknown_export_status_rejected) ... ok
+test_unknown_reason_class_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_unknown_reason_class_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.251s
+
+OK
+    $ /home/z/.venv/bin/python3 scripts/pgv16/coverage_gate.py
+PGV-16 coverage gate: PASS (/home/z/my-project/CISStat-TS-Analysis/config/visual_registry.json)
+--- pgv16: PASS (12.4 c)
+
+=== СВОДКА ===
+  PASS  pgv-png-overflow    18.3 c
+  PASS  pgv-png-ssr    11.1 c
+  PASS  pgv-png    16.1 c
+  PASS  pgv16      12.4 c
+
+ИТОГ: выбранные гейты зелёные

@@ -112,6 +112,10 @@ def _cusum(values: np.ndarray, alpha: float) -> tuple[dict[str, Any], list[dict[
         "statistic": float(statistic),
         "p_value": float(p_value),
         "reject_stability": bool(p_value < alpha),
+        # SVIS-07: факт уровня критических границ (5% -- ключ "5%" в
+        # critical_values и маржин ленты upper/lower); экран называет
+        # уровень честно, не «критическая граница» без основания.
+        "level": 0.05,
         "critical_values": critical_values,
     }, [
         {

@@ -1,0 +1,30 @@
+INFO:numexpr.utils:NumExpr defaulting to 2 threads.
+DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using orjson library for writing JSON byte strings
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET http://testserver/openapi.json "HTTP/1.1 200 OK"
+{
+ "task": "SVIS-07",
+ "actual_api_count": 270,
+ "inventory_api_count": 288,
+ "inventory_entries": {
+  "api": 288,
+  "framework": 8,
+  "internal_operation": 42,
+  "legacy_authority": 1,
+  "legacy_widget": 250,
+  "page": 43,
+  "proxy": 2,
+  "renderer": 4,
+  "static_asset": 1,
+  "storage": 19,
+  "task_alias": 4,
+  "transport": 3,
+  "worker": 13
+ },
+ "entries_total": null,
+ "added": [],
+ "missing": [],
+ "verdict": "PASS"
+}
+ROUTES UNAFFECTED: actual == inventory (288 API), added/missing пусты

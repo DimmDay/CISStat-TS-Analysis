@@ -1069,7 +1069,9 @@ def get_dataset_eda_seasonality(
             status_code=422,
             detail=f"Колонка '{column}' не числовая — спектральный анализ недоступен",
         )
-    payload = DatasetEdaSeasonalityResponse(**build_eda_seasonality(
+    payload = DatasetEdaSeasonalityResponse(
+        units=_trusted_units_out(session, column),  # SVIS-07: value-ось фаз
+        **build_eda_seasonality(
         session.dataframe,
         column=column,
         min_cycles=min_cycles,
@@ -1106,7 +1108,9 @@ def get_dataset_eda_stationarity(
             status_code=422,
             detail=f"Колонка '{column}' не числовая — проверка стационарности недоступна",
         )
-    payload = DatasetEdaStationarityResponse(**build_eda_stationarity(
+    payload = DatasetEdaStationarityResponse(
+        units=_trusted_units_out(session, column),  # SVIS-07: value-оси ряда/σ
+        **build_eda_stationarity(
         session.dataframe,
         column=column,
         alpha=alpha,
@@ -1143,7 +1147,9 @@ def get_dataset_eda_distribution(
             status_code=422,
             detail=f"Колонка '{column}' не числовая — анализ распределения недоступен",
         )
-    payload = DatasetEdaDistributionResponse(**build_eda_distribution(
+    payload = DatasetEdaDistributionResponse(
+        units=_trusted_units_out(session, column),  # SVIS-07: value-оси гистограммы/Q–Q
+        **build_eda_distribution(
         session.dataframe,
         column=column,
         alpha=alpha,
@@ -1186,7 +1192,9 @@ def get_dataset_eda_structural_breaks(
             status_code=422,
             detail=f"Колонка '{column}' не числовая — анализ структурных сдвигов недоступен",
         )
-    payload = DatasetEdaStructuralBreaksResponse(**build_eda_structural_breaks(
+    payload = DatasetEdaStructuralBreaksResponse(
+        units=_trusted_units_out(session, column),  # SVIS-07: value-ось «Режимы»
+        **build_eda_structural_breaks(
         session.dataframe,
         column=column,
         alpha=alpha,

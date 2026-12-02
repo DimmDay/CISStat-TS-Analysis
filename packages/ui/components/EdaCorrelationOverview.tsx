@@ -27,6 +27,14 @@ import { useExpandableChartState } from "../hooks/useExpandableChart";
 // frozen ответа; геометрия -- СВОЙ chart-узел, не первый SVG).
 import { VisualExportButton } from "./VisualExportButton";
 import { serializeChartSvgSafe } from "../lib/serializeChartSvg";
+// SVIS-07: честный уровень ДИ из фактического alpha (захардкоженные
+// «95%» убраны), строка метода и единица лага -- факты движка
+// (upgrade_science_visual.md §6 SVIS-07).
+import {
+  buildCorrelationMethodLine,
+  buildLagUnitLine,
+  ciLevelPercent,
+} from "../lib/scientificEdaSource";
 
 
 export interface EdaCorrelationPoint {
@@ -50,6 +58,10 @@ export interface EdaCorrelationResponse {
   order_column: string | null;
   order_warning: string | null;
   frequency: string | null;
+  // SVIS-07: факты метода движка; legacy-ответы -- честное null.
+  acf_method?: string | null;
+  pacf_method?: string | null;
+  ci_basis?: string | null;
   acf: EdaCorrelationPoint[];
   pacf: EdaCorrelationPoint[];
   significant_acf_lags: number[];
@@ -89,11 +101,18 @@ function CorrelationChart({
   kind,
   column,
   points,
+  ciLevel,
 }: {
   kind: "ACF" | "PACF";
   column: string;
   points: EdaCorrelationPoint[];
+  ciLevel: string | null;
 }) {
+  // SVIS-07: честная подпись границ из фактического alpha; без факта
+  // -- нейтральное имя без выдуманного уровня.
+  const boundsLabel = ciLevel
+    ? `Граница ДИ (уровень ${ciLevel}%)`
+    : "Граница ДИ";
   return (
     <div role="img" aria-label={`График ${kind} для ${column}`} className="min-h-0 flex-1 px-2 py-3">
       <ResponsiveContainer width="100%" height="100%">
@@ -110,7 +129,11 @@ function CorrelationChart({
           <Tooltip
             formatter={(value: number | string, name: string) => [
               typeof value === "number" ? value.toFixed(4) : value,
-              name === "value" ? kind : name === "confidence_upper" ? "Верхняя 95% граница" : "Нижняя 95% граница",
+              name === "value"
+                ? kind
+                : name === "confidence_upper"
+                  ? `Верхняя ${boundsLabel}`
+                  : `Нижняя ${boundsLabel}`,
             ]}
             labelFormatter={(lag) => `Лаг ${lag}`}
           />
@@ -206,6 +229,16 @@ function EdaCorrelationOverviewInner({
     acf: acfPoint,
     pacf: profile.pacf[index],
   }));
+  // SVIS-07: честный уровень ДИ из фактического alpha; строка метода
+  // и единица лага -- факты движка (захардкоженные «95%» убраны).
+  const ciLevel = ciLevelPercent(profile.alpha);
+  const methodLine = buildCorrelationMethodLine(
+    profile.acf_method,
+    profile.pacf_method,
+    profile.ci_basis,
+    profile.alpha,
+  );
+  const lagLine = buildLagUnitLine(profile.order_source, profile.frequency);
   return (
     <section ref={exportSectionRef} className={`relative flex h-[468px] min-h-0 flex-col rounded-lg border border-neutral-200 bg-white feed-scroll ${expandedChartId ? "overflow-hidden" : "overflow-y-auto"}`}>
       <div className="shrink-0 border-b border-neutral-100 p-4">
@@ -218,6 +251,12 @@ function EdaCorrelationOverviewInner({
                 : "Порядок: последовательность строк датасета"}
               {` · n=${profile.n_observations}`}
             </p>
+            {/* SVIS-07: единица лага и метод с фактическим уровнем ДИ;
+                подписи видны без наведения (§5.4: Tooltip дополнительный). */}
+            <p data-testid="eda-lag-line" className="mt-1 text-xs text-neutral-500">{lagLine}</p>
+            {methodLine && (
+              <p data-testid="eda-ci-line" className="mt-0.5 text-xs text-neutral-500">{methodLine}</p>
+            )}
           </div>
           <label className="shrink-0 text-xs text-neutral-500">
             Максимальный лаг
@@ -270,8 +309,8 @@ function EdaCorrelationOverviewInner({
         </div>
       </div>
 
-      {activeView === "acf" && <ExpandableChartPanel chartId="correlation-acf" title="Автокорреляционная функция"><CorrelationChart kind="ACF" column={profile.column} points={profile.acf} /></ExpandableChartPanel>}
-      {activeView === "pacf" && <ExpandableChartPanel chartId="correlation-pacf" title="Частная автокорреляционная функция"><CorrelationChart kind="PACF" column={profile.column} points={profile.pacf} /></ExpandableChartPanel>}
+      {activeView === "acf" && <ExpandableChartPanel chartId="correlation-acf" title="Автокорреляционная функция"><CorrelationChart kind="ACF" column={profile.column} points={profile.acf} ciLevel={ciLevel} /></ExpandableChartPanel>}
+      {activeView === "pacf" && <ExpandableChartPanel chartId="correlation-pacf" title="Частная автокорреляционная функция"><CorrelationChart kind="PACF" column={profile.column} points={profile.pacf} ciLevel={ciLevel} /></ExpandableChartPanel>}
       {activeView === "table" && (
         <div className="shrink-0 overflow-x-auto">
           <table aria-label="Значения ACF и PACF по лагам" className="w-full text-left text-xs">

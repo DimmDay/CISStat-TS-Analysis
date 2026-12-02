@@ -208,6 +208,14 @@ def _fold_importance_method(session, card_block: dict) -> dict:
         "title": method["title"],
         "status": "available",
         "reason": None,
+        # SVIS-07: факты метода/усреднения/нормировки fold-важности
+        # (план §6 SVIS-07: «метод, усреднение и число folds,
+        # единица/нормировка»). Uncertainty честно НЕ добавляется:
+        # разброс движком не вычисляется; важность не подписывается
+        # доказанной причинностью (научный слой экрана).
+        "importance_source": "model.feature_importances_",
+        "aggregation": "mean_of_within_fold_shares",
+        "share_normalization": "per_fold_sum_to_one",
         "factors": factors,
         "provenance": {
             "backtest_run_id": backtest.get("run_id"),
