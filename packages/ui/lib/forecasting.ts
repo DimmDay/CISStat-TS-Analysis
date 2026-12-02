@@ -53,6 +53,16 @@ export interface ForecastRun {
     source_column?: string;
   };
   expected_accuracy: Record<string, number | null>;
+  /**
+   * SVIS-08: срез (cutoff/origin) -- последняя фактическая метка истории
+   * (аддитивное поле ответа; отсутствие -- null, не фабрикация).
+   */
+  cutoff_label?: string | null;
+  /**
+   * SVIS-08: винтаж метрик expected_accuracy (Model Card
+   * performance/backtest: run, горизонт, folds, метод, дата карты).
+   */
+  expected_accuracy_source?: Record<string, unknown> | null;
   prediction_interval_coverage: number | null;
   warnings: string[];
   trace_events: ForecastTraceEvent[];

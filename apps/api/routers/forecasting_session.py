@@ -203,6 +203,25 @@ def _expected_accuracy(card: dict[str, Any]) -> dict[str, Any]:
     return metrics
 
 
+def _expected_accuracy_source(card: dict[str, Any], horizon: int) -> dict[str, Any]:
+    """SVIS-08: винтаж метрик «ожидаемой точности» -- откуда взяты
+    исторические метрики бэктеста (Model Card performance/training).
+    Только фактические поля карты; отсутствующее поле -- None (§5.4
+    «по результатам бэктеста» становится проверяемым на экране)."""
+    training = card.get("training") or {}
+    data_summary = card.get("data_summary") or {}
+    return {
+        "source": "model_card_performance_backtest",
+        "backtest_run_id": training.get("backtest_run_id"),
+        "backtest_horizon": training.get("horizon"),
+        "n_folds": training.get("n_folds"),
+        "validation_method": training.get("validation_method"),
+        "card_created_at": card.get("created_at"),
+        "target_column": data_summary.get("target_column"),
+        "forecast_horizon": horizon,
+    }
+
+
 # ── Генерация прогноза ────────────────────────────────────────────
 
 
@@ -317,6 +336,14 @@ def create_forecast(
             "source_column": final_fit.source_column,
         },
         "expected_accuracy": _expected_accuracy(card),
+        # SVIS-08: аддитивные факты источника -- срез (cutoff) и винтаж
+        # метрик «ожидаемой точности» (§5.4 «по результатам бэктеста»
+        # становится проверяемым на экране; отсутствие -- None).
+        "cutoff_label": (
+            list(final_fit.history_labels)[-1]
+            if final_fit.history_labels else None
+        ),
+        "expected_accuracy_source": _expected_accuracy_source(card, horizon),
         "prediction_interval_coverage": computation.coverage,
         "warnings": list(computation.warnings),
         "trace_events": [],

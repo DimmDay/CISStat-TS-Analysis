@@ -747,6 +747,7 @@
     ".github/workflows/svis_contract.yml": "e57b4def794a7ab85b3de0fcf1cc837a83b4948da3937ecce8ca07185353930b",
     ".github/workflows/svis_dataset_meta.yml": "863b9b2083886017f78c692916665e7b3da09c22aad73f8d020c4a5eb7c8fd61",
     ".github/workflows/svis_eda_sources.yml": "3f2e4aeea519443d965fc23febfa68e242b955058a1f56a8eab29e77e89f153b",
+    ".github/workflows/svis_modeling_sources.yml": "3e02c750abd1aec9f116788a97a27a0a233a3de32112a15e1add480993238c27",
     ".github/workflows/svis_primitives.yml": "f6c6803f3b4c56ccdbace005c4551d600090679a64f8622c59325c74725729cc",
     ".github/workflows/svis_scenes.yml": "16fe3bf8cde74fb5f3bbb0862dac2d1a7c310d7a26711b07e5ad337de67124fa",
     ".github/workflows/svis_temporal.yml": "6c24504ee5483ef7a04519e6b43b6660e9e5c5473a64c4c2565a0dbc63774614",
@@ -978,7 +979,7 @@
     "apps/api/routers/diagnostics_internal.py": "92ffb31b5911aa0c056aafb9fbc896839ff0b6307ef0a1a25e04409c965a95df",
     "apps/api/routers/doc_profiles.py": "20f51dc82fdf1029696d62cf2005d435a63603b90d512f49149726108bfe27b0",
     "apps/api/routers/documentation.py": "5d316f5ee97e536068a773f0236424d0fbe74314e1ee1da4a14f3ce6dde79fc3",
-    "apps/api/routers/forecasting_session.py": "ceba05d7cadd3b5d8fd3dd1b211b1cd66a112b461a40b7b84bf3fb07cc36f020",
+    "apps/api/routers/forecasting_session.py": "5d24f0efcb94ae5a8c61f1363b11341a97f4f274acd54e580f24e63dd2dde311",
     "apps/api/routers/internal.py": "2b305db5940c65c75f2190341b33d7a6d0df6aa81586ea7e38b7661d22234b2c",
     "apps/api/routers/logs.py": "4c26e67de3ab50bef59c38bcf7543e9e129eea204d3c58e6dac25a10821dd391",
     "apps/api/routers/modeling_session.py": "d5b2f08f9e7892f7a72f87af8c381f7db305d1afd1667be28bc5e6044c7fdc66",
@@ -989,10 +990,11 @@
     "apps/api/routers/session.py": "2cb3e8767f9c1e59158528c0c6bef358c8b1c161dc78c77861fb6f8bc58dd6fd",
     "apps/api/routers/tasks_session.py": "e3c8e00fbb6612bf52a97ac30ab23fe0f1c5d6aa71a6fc1047d93daef5fc817e",
     "apps/api/routers/upload_db.py": "dd08308f37cd5ed31667c10f5348788cfaa96ec692321a479e78c5b21dfeecab",
-    "apps/api/schemas.py": "108f1f285979fe197693de5008b818cb1e137ea37b952e999220fb8e5a2e2867",
+    "apps/api/schemas.py": "886a1970cb79a512a88169e43bff13e64d80bdebc0b6c73636160e58bf046904",
     "apps/api/scientific.py": "0d9495f4c60e03e65bd7f0c69857317a69d2747522237e9d4a35bb09d2465c7b",
     "apps/api/scientific_dataset_meta.py": "bc252cf50583d67a788bce91efbe2c0a777843b09275feaa9cc359b225443821",
     "apps/api/scientific_eda_meta.py": "e391387c4e04aaeee139a568f7aca301f79baa26f4b2bbfa42aa407d590cb569",
+    "apps/api/scientific_modeling_meta.py": "e8d2f96586bef0e63831427c904072716bd65404ac307e7d386bf8cd6ee7d6f7",
     "apps/api/scientific_preprocessing_meta.py": "771f81ae15f8ea02b0c0da0ea63fe7896306911809059658efcc12fa1edd2caa",
     "apps/api/scientific_presentation.py": "d596a529f587104350a8413ce2590ceee7ba0917804134b5c0b4d2371a2a8ea3",
     "apps/api/scientific_scenes.py": "9c0439e0efc9033afd7ce293771342770531a1e29b796db6351bd3f9f97d38ca",
@@ -1013,7 +1015,7 @@
     "apps/api/upload_common.py": "a62b5858f0be0be4f3e6248a4a6680c232f52d5ffd330ad99ad95a6fb9e20b14",
     "apps/api/visual_artifacts.py": "259a7f4f5fe017d82ed87e8cb492b812396d4e26f979f6932c5eaa21e258a02e",
     "apps/api/visual_exports.py": "d391ef85ef89fd7e0d0a65337f11c59ce4725f132b9b7a752322a2b9db6bff97",
-    "apps/api/visual_producers.py": "a153028a50ef0e54fd9c846f69e969211f457e052d9147925f87a77dec253a16",
+    "apps/api/visual_producers.py": "87db37576158537c8578beb5cbecc3629a3b6aadc2ccbf403ecb22bcb2f39ef2",
     "apps/api/volatility_contract.py": "06b3797b819b2b23b1b81861134615477a530e3aa9c251a604133ecb8c2508e2",
     "apps/api/workers/__init__.py": "ee70622c30146a1d9ead84e0400e61f15458998a6380753fb89757052f273482",
     "apps/api/workers/authority.py": "4dd6d01b3e12cae93b9d69626c4c9b1627449c62c391ea4d117364a05e48f9e4",
@@ -1172,9 +1174,12 @@
     "docs/svis05_upload_source_adr.md": "f02781502e2c4e7289acd188c8e6dbc3c25a17fe5d8bd12645adb8e98a496cfb",
     "docs/svis06_validation_preprocessing_adr.md": "cec8c76145e2a4c136418d8cf0cc511ee86a537501e60b5f6cdbb26e18d04004",
     "docs/svis07_eda_sources_adr.md": "db382ab1a2c0f09b2330f1a3f7e4b26af1ef054718d7d26913b4dc9dc67c4f9f",
+    "docs/svis08_modeling_sources_adr.md": "a4c8ae1d419dea7dd3a77674984b2a75ca0fd99fee4803834d4d99810ce28b96",
     "packages/ui/components/AccountScreen.tsx": "fb22d5d37f612fab3419c30775ea23a26003a1c5b842522b53a1861d45651144",
     "packages/ui/components/AdminResources.test.tsx": "a42be2ccc232b51b39487d57221d419752b6c174a863d338b3628b9d96d88071",
     "packages/ui/components/AdminResources.tsx": "6f9715a76ef52e96eead705afe515e71d9d27da1206a34b5b7421b17c273289c",
+    "packages/ui/components/BacktestComparisonChart.tsx": "780a70be6c9027af2129d486fde977177a32c8564e653d62f68295bb5c037283",
+    "packages/ui/components/BacktestOofChart.tsx": "e6287347944136ebaa848b526caa0218767e4d1e77d0e55fec4c14e7aaf31fd7",
     "packages/ui/components/BillingPanel.tsx": "61c9539ea06f76d20ad0f324fb9bc280f7519b184cd2e12dbfa5f943ef246adc",
     "packages/ui/components/DatasetPassportPanel.tsx": "dac3dd6ed35c1d08eaf85c93af90fbc06609bcbfb158f52320c0ca9562aa0e6f",
     "packages/ui/components/DatasetViewEditor.tsx": "3cc8d931cbbe98f773679db3c6af37eb3c141b2858fadfd44548259261ed52f1",
@@ -1187,6 +1192,8 @@
     "packages/ui/components/DistributionCharts.test.tsx": "4ebd137cc8c0573e5c56b1d6714b91b972049df5c272f274ab6df12d96ce7a60",
     "packages/ui/components/EdaDescriptiveOverview.tsx": "153b137fe5a33bc3e22891825f8059bf470de0d07a69de1f16bb03aa7e2401e7",
     "packages/ui/components/EmbeddedHome.tsx": "974bb36b70595d2563264473927fc02303c7e7b79d01232c561040ce2affb9e4",
+    "packages/ui/components/ForecastAccuracyPanel.tsx": "56c9e951e4a74752fbbd6a1f3016a83f0d6f266c9bcf45893b19688bdd573c5f",
+    "packages/ui/components/ForecastChart.tsx": "4a6c2d5f6a4bf2357ff2d511557d9b807e1de16e2ae5bfe87691e6674d805cba",
     "packages/ui/components/LoginScreen.tsx": "c5e430833659164b799e52fdfc2dd3735ae94dbfe54b5827f491ea7bdf126b4b",
     "packages/ui/components/ModelingWorkflowOverview.tsx": "ae4e42f452267dd01c55160da39ef63503be67b8c8a747890493b5b686850839",
     "packages/ui/components/PassportDocumentsPanel.tsx": "6d43c4693b84999e1206b35f93ef4de59eafd6ee423ee1b62d4dbba8a6cd4f2a",
@@ -1216,7 +1223,7 @@
     "packages/ui/components/RulesManagementPanel.tsx": "7e687cf134b28a12609a167ffd33a35a336ccf9b0ac1fdead39a26dd3b08da5a",
     "packages/ui/components/TimeSeriesLineChart.test.tsx": "6e500791fc4d0f5769d912c0f767189d4ea62d2efef5b09e1c3681adc06a82d5",
     "packages/ui/components/TsAnalysisEDA.tsx": "1b64a8e12c92aa5d7cc19d059f341ea70161b9f97fc30a46413e89149ce051fc",
-    "packages/ui/components/TsAnalysisForecasting.tsx": "46db311249a4bd07d8b7208d40b7ebfa83e22e4695be58b5d572626af543b16e",
+    "packages/ui/components/TsAnalysisForecasting.tsx": "624383ee915094a36d54748e199a8b4262bad669e79e3bd8ff333aedad7e8aa3",
     "packages/ui/components/TsAnalysisModeling.tsx": "6c9ad634278b9444bfe54f7232c49cac4cd0afe9fa32c07e2383cb6302117768",
     "packages/ui/components/TsAnalysisPreprocessing.tsx": "30a09f2bbc444766141ef80dfe22c8d2a9aa506df106dbc0e1e1d31587e88337",
     "packages/ui/components/TsAnalysisUpload.tsx": "d7a632f39fc9648aeba56c68919b822ef03a1fe66c20a71f12db31c3658f2f56",
@@ -1256,6 +1263,7 @@
     "packages/ui/components/scientific/ScientificTable.test.tsx": "4bbd0a873d6f2bfba44be75be5fa817b2a696a84d9cc12208344b8a2821e59d0",
     "packages/ui/components/scientific/ScientificTable.tsx": "87470c466364b3fa4e405af89ad8fe92820948b7de2be63cf56d58d510486d33",
     "packages/ui/components/svis07-eda-source-wiring.test.tsx": "5f48738f8b39806d805c7bbe590be6fcfe749e3ecef7c3f270d5a6f38054f3ab",
+    "packages/ui/components/svis08-source-wiring.test.tsx": "53e50e4c56e26b9f2c1b72548c22d2e6cae1057e2a2e437cb1c7ce5abcde1282",
     "packages/ui/components/upload-png-date-context.test.tsx": "314adaa31844a2fa0ed0253c2e0436c65022fe0bafe396b5b7786adc2fe2d757",
     "packages/ui/context/AppShellContext.tsx": "894aa5dc3394b2423dcc9de7a0e5efde4bec629a2b2038fa5f617ababed14dd8",
     "packages/ui/context/AuthContext.tsx": "05583a03ac8a4c20d335cfc028b0dd9a6e7b91f0a0cd11338934d329327c9af6",
@@ -1273,7 +1281,7 @@
     "packages/ui/lib/demo.ts": "3b4003af24b400a09ebf27a830de69c1874d7fe6f78abac6fd7fa2536116c6a7",
     "packages/ui/lib/documentation.ts": "23d1a3febdda34984e9b2b82ad248140e67d90db930636e3b923b32aeeb0b62d",
     "packages/ui/lib/exportErrors.ts": "4f982700e93df27b407efa3ef6be3fa226c83d4c8997f8ce18e4222f1ff8b421",
-    "packages/ui/lib/forecasting.ts": "5d86c0b1727f120fc5149332d4727f6d9f5778a2df24b6f791d8ce1c544acc5a",
+    "packages/ui/lib/forecasting.ts": "a71c742a17db2014264fce8ba2fe582b9d655c73ec794cb4484c8d233d29221f",
     "packages/ui/lib/mentor.ts": "be9e0e4d85bc089eaa164d3f3a240cef804e603f2646f598f42d2bbb16b8eff5",
     "packages/ui/lib/monitoring.ts": "177e44ab9147054e4f25489ac5f85864d09c327d45c93bd75056282289ab8f6f",
     "packages/ui/lib/passportDocuments.ts": "07f3b0b7ff25172b4383e645c7e42af46ab43a11c3c3bf1fa6daa0ee5e51654f",
@@ -1282,6 +1290,8 @@
     "packages/ui/lib/scientificDatasetMeta.test.ts": "36bd8a14c861f90d0eb6bf7cffe5ba961b1a055253a4b4fe55f13f77786884f7",
     "packages/ui/lib/scientificEdaSource.test.ts": "def63dd326898a40b937d836d63b294ace6c8830d2a0f655410f4a32f2931a33",
     "packages/ui/lib/scientificEdaSource.ts": "3806754099e6811d86b0d9b2a9153f48a43ffe38031152a93edbc30ca1c421ec",
+    "packages/ui/lib/scientificModelingSource.test.ts": "dfdb042e2328738971d86c8f886e94a67fe811cc3591f1acfa9946de2047ce00",
+    "packages/ui/lib/scientificModelingSource.ts": "3f591f19c701af18d53861dd2df7226b98d26483cc06388bb92ef383ede06a08",
     "packages/ui/lib/scientificPreprocessingSource.ts": "eac7926788d0f81834ed0c225147f983d5106da9475148bdb7231d7702154ee8",
     "packages/ui/lib/scientificPresenters.test.ts": "724c2fa8eeb1b90d8a37d95e5bab1e71a8a7055dd8ddcd27e78e5199464832a0",
     "packages/ui/lib/scientificPresenters.ts": "ccc90b8614e0b5227cbab2f60474b1173163e6f57641c8dc1144c0d1936308f2",
@@ -1337,7 +1347,7 @@
     "scripts/demo_admin/migrate.py": "7671f7ede3147e3017fde152cf0eb27cf6bd3d71025cd255568a32f570e734cc",
     "scripts/email_upload_fix/demo_files.js": "68f93512bb115a3b6d9f874128f324f1120c8ebe8b9a3e5e51e24dfd53be82f7",
     "scripts/local_gates.md": "8e4d3f9a2d0a5771442ffaff04b03e3858845a4f4b9c04f25752741dc26e816f",
-    "scripts/local_gates.py": "a2c722eb97fd9fed3e8d3b497df86f03cce1edb59eff6cff5e5d04b0126608d3",
+    "scripts/local_gates.py": "87f0034f9f1ee28c6f94f3dd7e210df4788e978d2143be121f9360c865d0c00f",
     "scripts/personal_demo/manage.py": "959b0b0eff2709835c4790fc1960ef8c544d81555a1e8c13530428b6eabcddba",
     "scripts/personal_demo/migrate.py": "43dc907ac5cf03629891a9f28d99271181e30ae9c1e54fea67e40692a31544f2",
     "scripts/personal_demo/requirements.txt": "308192db4c425a3dd616a762632f3e01d4ca97efa7973b63b4fb99cb4e0a1d40",
@@ -1419,6 +1429,8 @@
     "scripts/svis06/fixtures/validation_source_fixtures.json": "765463b286cc9298bff8e5a397964eec8eeb42514b35959f17e2b7e8df8fe817",
     "scripts/svis07/fixtures/eda_source_fixtures.json": "53b49b73c2f3d0ef0a83f6ff4e6b0f22acd06e6c8d4e4dc959c97e2640e17988",
     "scripts/svis07/source_act.md": "45c7767d025c4a4afb14723fb43a40d20453db7086a0baf12111c0eae54b31d1",
+    "scripts/svis08/fixtures/modeling_source_fixtures.json": "39a0c484f34c270912941e3563c5bb7b6588934392938638182a017637a17761",
+    "scripts/svis08/source_act.md": "c1d958948c2f01cc3bfcabf41739ae27f2324f8f6b98fc55d009d71025d4960d",
     "spec_auth.md": "d72c4ee23293d126aadbfd65ab410262af032ef8560f2fc9c14ee7b82fb8596a",
     "spec_auth_architecture.md": "74a9864baf48d2694c83032803680668280fdd3b42e45b8502cbf69a730dfd6f",
     "spec_billing_accounts.md": "eb2aadbce2b5b1052d4a524ddf1acfa8134507e31dd4230c9e96cb8a4d61938c",
@@ -1429,6 +1441,7 @@
     "tests/api/test_svis03_timeseries_api.py": "4d27f48e8c89ac327707a1e78db7c78487ea59d97a1f7f2645b3148e14394ec2",
     "tests/api/test_svis06_units_http.py": "bc1987dd36530b6484622d35be39f8e4d0b9df25992223b0138a6b3cc9c748d4",
     "tests/api/test_svis07_eda_http.py": "d48114d703d09ea1da07af3300c50e684c056b92f66bec6c58a1a419c400d485",
+    "tests/api/test_svis08_modeling_http.py": "35e711703eb41e32e8afb195df809c6f7d1dc6a77860ab2d2e95a488339b69df",
     "tests/fixtures/pgv_png_ssr/upload.chart.series.json": "f5940fd06ae9eea6ffd2d37213d8a29b88cd455b8cc1e1961b76d334b6e35eec",
     "tests/fixtures/pgv_png_ssr/upload.distribution.histogram.json": "3d65198c8e9220a4bacf0901813c693f82d12142bc5940324279ddaa073b9a73",
     "tests/fixtures/pgv_png_ssr/upload.overview.tech_table.json": "3a61593190e4b4bfd9e28d701c5c23b7a78b327819dee68f02bf6bd562bea663",
@@ -1487,6 +1500,7 @@
     "tests/unit/test_svis05_upload_source.py": "0df87280f029ff41a83eda7c04d7eada6b2e2c78f71d9b4a6591fe5c81d88d38",
     "tests/unit/test_svis06_preprocessing_meta.py": "64baebcfaf80bb2b0990fb861883fef35ee729196837d9327368bdb62a532c64",
     "tests/unit/test_svis07_eda_meta.py": "3c7286485b37b2ec1a04e48b6d2b04bf02e553d133f1fafe0c18bf8f6ee04bba",
+    "tests/unit/test_svis08_modeling_meta.py": "ab042d7c8fa31b3e474643c6e2e9aae0550f5fbdd07d9747642a1dfe0d2e082e",
     "validation/engine.py": "2c5c190e2e80726c756ba700b73f18e1dc8adc1dd46991cc83c0e540041baac4"
   },
   "entries": [
@@ -5930,7 +5944,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/forecasting_session.py",
-          "line": 379,
+          "line": 406,
           "symbol": "list_forecasts"
         },
         {
@@ -5967,7 +5981,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/forecasting_session.py",
-          "line": 387,
+          "line": 414,
           "symbol": "get_forecast"
         },
         {
@@ -6004,7 +6018,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/forecasting_session.py",
-          "line": 446,
+          "line": 473,
           "symbol": "export_forecast_csv"
         },
         {
@@ -6039,7 +6053,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/forecasting_session.py",
-          "line": 459,
+          "line": 486,
           "symbol": "export_forecast_json"
         },
         {
@@ -11312,7 +11326,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/forecasting_session.py",
-          "line": 209,
+          "line": 228,
           "symbol": "create_forecast"
         },
         {
@@ -11350,7 +11364,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/forecasting_session.py",
-          "line": 483,
+          "line": 510,
           "symbol": "compare_forecasts"
         },
         {
@@ -11387,7 +11401,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/forecasting_session.py",
-          "line": 556,
+          "line": 583,
           "symbol": "forecast_sensitivity"
         },
         {
@@ -11427,7 +11441,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/forecasting_session.py",
-          "line": 466,
+          "line": 493,
           "symbol": "record_client_export_event"
         },
         {

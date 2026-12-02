@@ -1,0 +1,117 @@
+{
+  "_comment": "SVIS-08: общий корпус канонических случаев pgv.scientific_modeling_source/1. Валидируется РЕАЛЬНЫМИ функциями слоя в обоих рантаймах (packages/ui/lib/scientificModelingSource.test.ts и tests/unit/test_svis08_modeling_meta.py). Фикстура, разошедшаяся с реализацией, роняет тест (паттерн SVIS-05/06/07).",
+  "version": "pgv.scientific_modeling_source/1",
+  "task": "SVIS-08",
+  "cases": [
+    {"name": "direction_mae", "function": "metric_direction_note", "args": ["mae"], "expected": "ниже — лучше"},
+    {"name": "direction_rmse", "function": "metric_direction_note", "args": ["rmse"], "expected": "ниже — лучше"},
+    {"name": "direction_mape", "function": "metric_direction_note", "args": ["mape"], "expected": "ниже — лучше"},
+    {"name": "direction_mase", "function": "metric_direction_note", "args": ["mase"], "expected": "ниже — лучше"},
+    {"name": "direction_smape", "function": "metric_direction_note", "args": ["smape"], "expected": "ниже — лучше"},
+    {"name": "direction_rmsse", "function": "metric_direction_note", "args": ["rmsse"], "expected": "ниже — лучше"},
+    {"name": "direction_mse", "function": "metric_direction_note", "args": ["mse"], "expected": "ниже — лучше"},
+    {"name": "direction_upper_case", "function": "metric_direction_note", "args": ["RMSE"], "expected": "ниже — лучше"},
+    {"name": "direction_unknown_honest_none", "function": "metric_direction_note", "args": ["r2"], "expected": null},
+    {"name": "direction_null_honest_none", "function": "metric_direction_note", "args": [null], "expected": null},
+    {"name": "direction_empty_honest_none", "function": "metric_direction_note", "args": [""], "expected": null},
+
+    {"name": "sort_note_mase", "function": "comparison_sort_note", "args": ["mase"], "expected": "Сортировка: MASE по возрастанию (ниже — лучше)"},
+    {"name": "sort_note_rmse", "function": "comparison_sort_note", "args": ["rmse"], "expected": "Сортировка: RMSE по возрастанию (ниже — лучше)"},
+    {"name": "sort_note_default", "function": "comparison_sort_note", "args": [], "expected": "Сортировка: MASE по возрастанию (ниже — лучше)"},
+
+    {"name": "conditions_consistent", "function": "comparison_conditions_lines", "args": [[
+      {"objective": "level_forecast", "horizon": 6, "n_folds": 5, "strategy": "expanding", "cohort_id": "c1", "preprocessing": {"evaluation_scale": "level"}},
+      {"objective": "level_forecast", "horizon": 6, "n_folds": 5, "strategy": "expanding", "cohort_id": "c1", "preprocessing": {"evaluation_scale": "level"}}
+    ]], "expected": ["Цель (objective): level_forecast", "Горизонт: 6 шагов", "Folds: 5 (стратегия expanding)", "Шкала оценки: level", "Cohort: c1"]},
+    {"name": "conditions_horizon_conflict", "function": "comparison_conditions_lines", "args": [[
+      {"objective": "level_forecast", "horizon": 6, "n_folds": 5, "strategy": "expanding", "cohort_id": "c1"},
+      {"objective": "level_forecast", "horizon": 12, "n_folds": 5, "strategy": "expanding", "cohort_id": "c1"}
+    ]], "expected": ["Цель (objective): level_forecast", "Горизонт: различается по моделям (6 / 12) — условия сопоставимости нарушены", "Folds: 5 (стратегия expanding)", "Шкала оценки: не заявлена (legacy-ответ)", "Cohort: c1"]},
+    {"name": "conditions_objective_conflict", "function": "comparison_conditions_lines", "args": [[
+      {"objective": "level_forecast", "horizon": 6, "n_folds": 3, "strategy": "sliding", "cohort_id": "c1"},
+      {"objective": "growth_rate", "horizon": 6, "n_folds": 3, "strategy": "sliding", "cohort_id": "c1"}
+    ]], "expected": ["Цель (objective): различается по моделям (level_forecast / growth_rate) — условия сопоставимости нарушены", "Горизонт: 6 шагов", "Folds: 3 (стратегия sliding)", "Шкала оценки: не заявлена (legacy-ответ)", "Cohort: c1"]},
+    {"name": "conditions_legacy_absence", "function": "comparison_conditions_lines", "args": [[
+      {"model_id": "m1"},
+      {"model_id": "m2"}
+    ]], "expected": ["Цель (objective): не заявлена (legacy-ответ)", "Горизонт: не заявлен (legacy-ответ)", "Folds: не заявлены (legacy-ответ)", "Шкала оценки: не заявлена (legacy-ответ)"]},
+    {"name": "conditions_empty_pool", "function": "comparison_conditions_lines", "args": [[]], "expected": []},
+    {"name": "conditions_folds_conflict", "function": "comparison_conditions_lines", "args": [[
+      {"objective": "level_forecast", "horizon": 6, "n_folds": 5, "strategy": "expanding", "cohort_id": "c1"},
+      {"objective": "level_forecast", "horizon": 6, "n_folds": 3, "strategy": "expanding", "cohort_id": "c1"}
+    ]], "expected": ["Цель (objective): level_forecast", "Горизонт: 6 шагов", "Folds: различаются по моделям (5 / 3) — условия сопоставимости нарушены", "Шкала оценки: не заявлена (legacy-ответ)", "Cohort: c1"]},
+
+    {"name": "oof_lines_full", "function": "oof_source_lines", "args": [{
+      "model_id": "arima", "model_name": "ARIMA(1,1,1)", "n_folds": 5,
+      "horizon": 6, "objective": "level_forecast", "strategy": "expanding"
+    }], "expected": ["Модель: ARIMA(1,1,1) (arima)", "Folds: 5 · стратегия expanding", "Горизонт: 6 шагов (fixed-origin)", "Objective: level_forecast", "Пунктирные вертикали — границы folds (test_start)"]},
+    {"name": "oof_lines_legacy_absence", "function": "oof_source_lines", "args": [{}], "expected": ["Пунктирные вертикали — границы folds (test_start)"]},
+    {"name": "oof_lines_no_objective", "function": "oof_source_lines", "args": [{
+      "model_id": "arima", "model_name": "ARIMA(1,1,1)", "n_folds": 5, "horizon": 6
+    }], "expected": ["Модель: ARIMA(1,1,1) (arima)", "Folds: 5", "Горизонт: 6 шагов (fixed-origin)", "Пунктирные вертикали — границы folds (test_start)"]},
+
+    {"name": "fold_boundary_regular", "function": "fold_boundary_label", "args": [{"fold": 2}], "expected": "fold 2 →"},
+    {"name": "fold_boundary_missing_honest", "function": "fold_boundary_label", "args": [{}], "expected": "fold →"},
+
+    {"name": "cutoff_regular", "function": "forecast_cutoff_line", "args": [{"history": {"labels": ["2026-01-31", "2026-02-28", "2026-03-31"]}}], "expected": "Срез (cutoff): 2026-03-31 · дальше — прогноз"},
+    {"name": "cutoff_no_history_honest_none", "function": "forecast_cutoff_line", "args": [{}], "expected": null},
+    {"name": "cutoff_empty_labels_honest_none", "function": "forecast_cutoff_line", "args": [{"history": {"labels": []}}], "expected": null},
+
+    {"name": "bounds_all_present", "function": "interval_bounds_summary", "args": [[
+      {"ci_lower": 1.0, "ci_upper": 2.0}, {"ci_lower": 0.5, "ci_upper": 3.0}
+    ]], "expected": {"n_points": 2, "n_with_bounds": 2, "n_missing_bounds": 0}},
+    {"name": "bounds_none_present", "function": "interval_bounds_summary", "args": [[
+      {"ci_lower": null, "ci_upper": null}, {"ci_lower": null, "ci_upper": null}
+    ]], "expected": {"n_points": 2, "n_with_bounds": 0, "n_missing_bounds": 2}},
+    {"name": "bounds_partial", "function": "interval_bounds_summary", "args": [[
+      {"ci_lower": 1.0, "ci_upper": 2.0}, {"ci_lower": null, "ci_upper": null}, {"ci_lower": 1.0, "ci_upper": 2.0}
+    ]], "expected": {"n_points": 3, "n_with_bounds": 2, "n_missing_bounds": 1}},
+    {"name": "bounds_missing_only_lower", "function": "interval_bounds_summary", "args": [[
+      {"ci_lower": null, "ci_upper": 2.0}
+    ]], "expected": {"n_points": 1, "n_with_bounds": 0, "n_missing_bounds": 1}},
+    {"name": "bounds_empty_points", "function": "interval_bounds_summary", "args": [[]], "expected": {"n_points": 0, "n_with_bounds": 0, "n_missing_bounds": 0}},
+    {"name": "bounds_non_numeric_honest", "function": "interval_bounds_summary", "args": [[
+      {"ci_lower": "1", "ci_upper": "2"}
+    ]], "expected": {"n_points": 1, "n_with_bounds": 0, "n_missing_bounds": 1}},
+
+    {"name": "ribbon_full", "function": "interval_ribbon_note", "args": ["analytic", 0.05, {"n_points": 4, "n_with_bounds": 4, "n_missing_bounds": 0}], "expected": "Лента — интервал (95%, метод: аналитический)"},
+    {"name": "ribbon_full_oof_quantile", "function": "interval_ribbon_note", "args": ["empirical_oof_quantile", 0.1, {"n_points": 4, "n_with_bounds": 4, "n_missing_bounds": 0}], "expected": "Лента — интервал (90%, метод: эмпирические OOF-квантили)"},
+    {"name": "ribbon_absent", "function": "interval_ribbon_note", "args": ["native_adapter", 0.05, {"n_points": 4, "n_with_bounds": 0, "n_missing_bounds": 4}], "expected": "Границы интервала отсутствуют (метод: адаптер модели) — лента не строится"},
+    {"name": "ribbon_partial_honest", "function": "interval_ribbon_note", "args": ["analytic", 0.05, {"n_points": 6, "n_with_bounds": 3, "n_missing_bounds": 3}], "expected": "Границы частично отсутствуют (3 из 6 шагов) — лента не фабрикуется"},
+    {"name": "ribbon_no_points_honest_none", "function": "interval_ribbon_note", "args": ["analytic", 0.05, {"n_points": 0, "n_with_bounds": 0, "n_missing_bounds": 0}], "expected": null},
+    {"name": "ribbon_invalid_alpha_honest", "function": "interval_ribbon_note", "args": ["analytic", null, {"n_points": 2, "n_with_bounds": 2, "n_missing_bounds": 0}], "expected": "Лента — интервал (метод: аналитический)"},
+    {"name": "ribbon_unknown_method_honest", "function": "interval_ribbon_note", "args": ["unknown", 0.05, {"n_points": 2, "n_with_bounds": 2, "n_missing_bounds": 0}], "expected": "Лента — интервал (95%, метод: unknown)"},
+
+    {"name": "panel_selection_regular", "function": "panel_selection_note", "args": [3, 12], "expected": "Показано сущностей: 3 из 12 (выбор пользователя)"},
+    {"name": "panel_selection_all", "function": "panel_selection_note", "args": [12, 12], "expected": "Показано сущностей: 12 из 12 (выбор пользователя)"},
+    {"name": "panel_selection_no_entities_honest_none", "function": "panel_selection_note", "args": [0, 0], "expected": null},
+
+    {"name": "panel_point_display_number", "function": "panel_point_display", "args": [5.0], "expected": "5,00"},
+    {"name": "panel_point_display_fraction", "function": "panel_point_display", "args": [0.126], "expected": "0,13"},
+    {"name": "panel_point_display_negative", "function": "panel_point_display", "args": [-2.455], "expected": "-2,46"},
+    {"name": "panel_point_display_null_honest_dash", "function": "panel_point_display", "args": [null], "expected": "—"},
+    {"name": "panel_point_display_nan_honest_dash", "function": "panel_point_display", "args": ["NaN"], "expected": "—"},
+
+    {"name": "accuracy_source_full", "function": "accuracy_source_line", "args": [{
+      "expected_accuracy_source": {
+        "source": "model_card_performance_backtest", "backtest_run_id": "run-abc",
+        "backtest_horizon": 6, "n_folds": 5, "validation_method": "expanding",
+        "card_created_at": "2026-12-01T10:00:00+00:00"
+      }
+    }], "expected": "Метрики — бэктест run-abc · горизонт 6 · folds 5 (expanding) · карта от 2026-12-01T10:00:00+00:00"},
+    {"name": "accuracy_source_partial", "function": "accuracy_source_line", "args": [{
+      "expected_accuracy_source": {"source": "model_card_performance_backtest", "backtest_horizon": 6}
+    }], "expected": "Метрики — горизонт 6"},
+    {"name": "accuracy_source_absence_honest_none", "function": "accuracy_source_line", "args": [{}], "expected": null},
+    {"name": "accuracy_source_empty_honest_none", "function": "accuracy_source_line", "args": [{"expected_accuracy_source": {}}], "expected": null},
+
+    {"name": "horizon_maturity_match", "function": "horizon_maturity_note", "args": [{"backtest_horizon": 6}, 6], "expected": "Горизонт бэктеста совпадает с горизонтом прогноза (6)"},
+    {"name": "horizon_maturity_mismatch", "function": "horizon_maturity_note", "args": [{"backtest_horizon": 6}, 12], "expected": "Горизонт бэктеста 6 ≠ горизонту прогноза 12 — зрелость горизонтов различается"},
+    {"name": "horizon_maturity_absence_honest_none", "function": "horizon_maturity_note", "args": [{}, 12], "expected": null},
+    {"name": "horizon_maturity_null_source_honest_none", "function": "horizon_maturity_note", "args": [null, 12], "expected": null},
+
+    {"name": "sensitivity_params_sorted", "function": "sensitivity_params_text", "args": [{"seasonal_period": 12, "trend": "add"}], "expected": "seasonal_period=12 · trend=\"add\""},
+    {"name": "sensitivity_params_empty_honest", "function": "sensitivity_params_text", "args": [{}], "expected": ""},
+    {"name": "sensitivity_params_null_value", "function": "sensitivity_params_text", "args": [{"alpha": null}], "expected": "alpha=null"}
+  ]
+}

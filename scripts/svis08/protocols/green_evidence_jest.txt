@@ -1,0 +1,325 @@
+PASS packages/ui/components/svis08-source-wiring.test.tsx
+  ● Console
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      71 |     // проверяется постоянным текстом (§5.4) и отсутствием прежней
+      72 |     // подсветки var(--status-success) в DOM.
+    > 73 |     const { container } = render(
+         |                                 ^
+      74 |       <BacktestComparisonChart
+      75 |         backtestResults={{
+      76 |           naive: BT({ model_id: "naive", model_name: "Наивный сезонный", metrics: { mae: 2.5, rmse: 3.1, mape: 4.2, mase: 1.1, weighted_score: null } }),
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis08-source-wiring.test.tsx:73:33)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      90 |
+      91 |   it("sort direction and comparability conditions visible without hover", () => {
+    > 92 |     render(
+         |           ^
+      93 |       <BacktestComparisonChart
+      94 |         backtestResults={{
+      95 |           naive: BT({ model_id: "naive", model_name: "Наивный сезонный" }),
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis08-source-wiring.test.tsx:92:11)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      113 |
+      114 |   it("companion table shows FULL names and all metrics honestly", () => {
+    > 115 |     render(
+          |           ^
+      116 |       <BacktestComparisonChart
+      117 |         backtestResults={{
+      118 |           naive: BT({ model_id: "naive", model_name: "Наивный сезонный (seasonal naive, m=12)" }),
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis08-source-wiring.test.tsx:115:11)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      145 |     const result = BT({ model_id: "naive", model_name: "Наивный сезонный" });
+      146 |     result.oof_predictions = OOF_POINTS;
+    > 147 |     const { container } = render(<BacktestOofChart result={result} />);
+          |                                 ^
+      148 |     const boundaries = container.querySelector("[data-fold-boundaries]");
+      149 |     expect(boundaries).not.toBeNull();
+      150 |     const labels = (boundaries?.getAttribute("data-fold-boundaries") ?? "").split(" | ");
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis08-source-wiring.test.tsx:147:33)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      156 |     const result = BT({ model_id: "naive", model_name: "Наивный сезонный" });
+      157 |     result.oof_predictions = OOF_POINTS;
+    > 158 |     render(<BacktestOofChart result={result} />);
+          |           ^
+      159 |     const note = screen.getByTestId("oof-source-note");
+      160 |     expect(note).toHaveTextContent("Модель: Наивный сезонный (naive)");
+      161 |     expect(note).toHaveTextContent("Folds: 5");
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis08-source-wiring.test.tsx:158:11)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      169 |     delete (result as Partial<BacktestResponse>).horizon;
+      170 |     result.oof_predictions = OOF_POINTS;
+    > 171 |     render(<BacktestOofChart result={result} />);
+          |           ^
+      172 |     const note = screen.getByTestId("oof-source-note");
+      173 |     expect(note).toHaveTextContent("Пунктирные вертикали — границы folds (test_start)");
+      174 |     expect(note).not.toHaveTextContent("Горизонт:");
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis08-source-wiring.test.tsx:171:11)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      178 | describe("SVIS-08: прогноз — срез и честная лента", () => {
+      179 |   it("cutoff and model visible in caption", () => {
+    > 180 |     render(<ForecastChart run={FORECAST_RUN} />);
+          |           ^
+      181 |     const note = screen.getByTestId("forecast-source-note");
+      182 |     expect(note).toHaveTextContent("Модель: Наивный сезонный");
+      183 |     expect(note).toHaveTextContent("Срез (cutoff): 2025-12-31");
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis08-source-wiring.test.tsx:180:11)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      186 |
+      187 |   it("ribbon honest with full bounds (level from actual alpha)", () => {
+    > 188 |     render(<ForecastChart run={FORECAST_RUN} />);
+          |           ^
+      189 |     expect(screen.getByTestId("forecast-ribbon-note")).toHaveTextContent(
+      190 |       "Лента — интервал (95%, метод: аналитический)",
+      191 |     );
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis08-source-wiring.test.tsx:188:11)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      201 |       ],
+      202 |     };
+    > 203 |     const { container } = render(<ForecastChart run={run} />);
+          |                                 ^
+      204 |     expect(screen.getByTestId("forecast-ribbon-note")).toHaveTextContent(
+      205 |       "Границы интервала отсутствуют (метод: адаптер модели) — лента не строится",
+      206 |     );
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis08-source-wiring.test.tsx:203:33)
+
+PASS packages/ui/lib/scientificModelingSource.test.ts
+
+Test Suites: 2 passed, 2 total
+Tests:       99 passed, 99 total
+Snapshots:   0 total
+Time:        2.328 s
+Ran all test suites within paths "packages/ui/lib/scientificModelingSource.test.ts", "packages/ui/components/svis08-source-wiring.test.tsx".

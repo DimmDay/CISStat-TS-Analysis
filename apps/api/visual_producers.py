@@ -1077,7 +1077,9 @@ def _detail_level_sampling(
 def _forecast_chart(response: Mapping[str, Any]) -> dict[str, Any]:
     # PGV-12: forecast_artifact_ref -- из forecast_id фактического
     # выпуска (refs без фабрикации; origin/alpha -- trusted параметры).
-    return {
+    # SVIS-08: аддитивные факты источника (срез/модель/сводка границ из
+    # ФАКТИЧЕСКИХ точек); legacy-ответ без полей -- честное отсутствие.
+    payload: dict[str, Any] = {
         "forecast_artifact_ref": response.get("forecast_id") or None,
         "points": response.get("points") or [],
         "history": response.get("history") or {},
@@ -1086,17 +1088,37 @@ def _forecast_chart(response: Mapping[str, Any]) -> dict[str, Any]:
         "alpha_effective": response.get("alpha_effective"),
         "ci_method": response.get("ci_method"),
     }
+    if response.get("cutoff_label"):
+        payload["cutoff_label"] = response.get("cutoff_label")
+    if response.get("model_name"):
+        payload["model_name"] = response.get("model_name")
+    points = payload["points"]
+    if points:
+        from apps.api.scientific_modeling_meta import interval_bounds_summary
+
+        payload["interval_bounds"] = interval_bounds_summary(points)
+    return payload
 
 
 def _panel_forecast_chart(response: Mapping[str, Any]) -> dict[str, Any]:
     # PGV-12: panel_model_id -- ref панельной модели (AC14, refs без
     # фабрикации; entity scope -- dimensions снапшота из entities).
-    return {
+    # SVIS-08: состав снапшота и метод -- аддитивные факты (выбор
+    # сущностей остаётся display selection экрана, не срезом).
+    payload: dict[str, Any] = {
         "panel_model_id": response.get("model_id") or None,
         "panel": response.get("panel") or {},
         "entities": response.get("entities") or [],
         "horizon": response.get("horizon"),
     }
+    entities = payload["entities"]
+    if entities:
+        payload["entity_count"] = len(
+            [entry for entry in entities if isinstance(entry, dict)]
+        )
+    if response.get("method"):
+        payload["method"] = response.get("method")
+    return payload
 
 
 def _panel_forecast_table(response: Mapping[str, Any]) -> dict[str, Any]:
@@ -1138,6 +1160,12 @@ def _panel_forecast_table(response: Mapping[str, Any]) -> dict[str, Any]:
         "variables": response.get("variables") or [],
         "panel": response.get("panel") or {},
         "horizon": response.get("horizon"),
+        # SVIS-08: состав снапшота/метод -- аддитивные факты (legacy без
+        # полей -- честное отсутствие).
+        "entity_count": len(
+            [entry for entry in (response.get("entities") or []) if isinstance(entry, dict)]
+        ),
+        **({"method": response.get("method")} if response.get("method") else {}),
         **_print_table(
             ["entity", "date", "forecast", "lower", "upper"],
             rows,
@@ -1150,37 +1178,44 @@ def _backtest_comparison_data(
     backtests: Mapping[str, Any],
 ) -> dict[str, Any]:
     """Срез session.modeling_artifacts['backtests'] для вида сравнения:
-    метрики и per-fold метрики каждой модели (реальные записи)."""
+    метрики и per-fold метрики каждой модели (реальные записи).
+    SVIS-08: условия сопоставимости (objective/horizon/n_folds/strategy/
+    cohort_id) -- аддитивные факты записи; legacy без полей -- честное
+    отсутствие (строки условий строит scientific_modeling_meta)."""
     models = []
     for model_id, entry in (backtests or {}).items():
         entry = entry if isinstance(entry, dict) else {}
-        models.append(
-            {
-                "model_id": model_id,
-                "model_name": entry.get("model_name"),
-                "status": entry.get("status"),
-                "strategy": entry.get("strategy"),
-                "metrics": entry.get("metrics") or {},
-                "fold_metrics": [
-                    {
-                        "fold": fold.get("fold"),
-                        "status": fold.get("status"),
-                        "metrics": fold.get("metrics") or {},
-                    }
-                    for fold in (
-                        entry.get("folds") or []
-                        if isinstance(entry.get("folds"), list)
-                        else []
-                    )
-                    if isinstance(fold, dict)
-                ],
-            }
-        )
+        model: dict[str, Any] = {
+            "model_id": model_id,
+            "model_name": entry.get("model_name"),
+            "status": entry.get("status"),
+            "strategy": entry.get("strategy"),
+            "metrics": entry.get("metrics") or {},
+            "fold_metrics": [
+                {
+                    "fold": fold.get("fold"),
+                    "status": fold.get("status"),
+                    "metrics": fold.get("metrics") or {},
+                }
+                for fold in (
+                    entry.get("folds") or []
+                    if isinstance(entry.get("folds"), list)
+                    else []
+                )
+                if isinstance(fold, dict)
+            ],
+        }
+        for key in ("objective", "horizon", "n_folds", "cohort_id"):
+            if entry.get(key) is not None:
+                model[key] = entry.get(key)
+        models.append(model)
     return {"models": models, "model_count": len(models)}
 
 
 def _backtest_oof_data(backtests: Mapping[str, Any]) -> dict[str, Any]:
-    """OOF-ряды бэктестов (predictions fold'ов) -- реальные записи."""
+    """OOF-ряды бэктестов (predictions fold'ов) -- реальные записи.
+    SVIS-08: n_folds/horizon -- аддитивные факты источника (границы
+    folds/screen-геометрия строится на экране из fold_predictions)."""
     models = []
     for model_id, entry in (backtests or {}).items():
         entry = entry if isinstance(entry, dict) else {}
@@ -1196,14 +1231,16 @@ def _backtest_oof_data(backtests: Mapping[str, Any]) -> dict[str, Any]:
             for point in (fold.get("predictions") or [])
             if isinstance(point, dict)
         ]
-        models.append(
-            {
-                "model_id": model_id,
-                "model_name": entry.get("model_name"),
-                "oof": oof,
-                "fold_predictions": predictions,
-            }
-        )
+        model: dict[str, Any] = {
+            "model_id": model_id,
+            "model_name": entry.get("model_name"),
+            "oof": oof,
+            "fold_predictions": predictions,
+        }
+        for key in ("n_folds", "horizon", "objective", "strategy"):
+            if entry.get(key) is not None:
+                model[key] = entry.get(key)
+        models.append(model)
     return {"models": models, "model_count": len(models)}
 
 
@@ -1509,7 +1546,9 @@ def _forecast_sensitivity(response: Mapping[str, Any]) -> dict[str, Any]:
 
 def _forecast_accuracy(response: Mapping[str, Any]) -> dict[str, Any]:
     """Срез ответа прогноза: ожидаемая точность ПО РЕЗУЛЬТАТАМ БЭКТЕСТА
-    (spec_forecasting2 §5.4); отсутствие метрики -- None, не ноль (§3.6)."""
+    (spec_forecasting2 §5.4); отсутствие метрики -- None, не ноль (§3.6).
+    SVIS-08: винтаж метрик (expected_accuracy_source/horizon/cutoff) --
+    аддитивные факты; legacy без полей -- честное отсутствие."""
     accuracy = response.get("expected_accuracy") or {}
     labels = [
         ("mae", "MAE"),
@@ -1522,19 +1561,26 @@ def _forecast_accuracy(response: Mapping[str, Any]) -> dict[str, Any]:
         {"metric": key, "label": label, "value": accuracy.get(key)}
         for key, label in labels
     ]
+    target: dict[str, Any] = {
+        "cards": [
+            {"label": label, "value": accuracy.get(key)}
+            for key, label in labels
+        ],
+        "coverage": response.get("prediction_interval_coverage"),
+        "forecast_artifact_ref": response.get("forecast_id") or None,
+        "model_name": response.get("model_name"),
+        "method_note": "по результатам бэктеста -- не точность этого прогноза",
+    }
+    if response.get("expected_accuracy_source"):
+        target["expected_accuracy_source"] = response.get("expected_accuracy_source")
+    if response.get("horizon") is not None:
+        target["horizon"] = response.get("horizon")
+    if response.get("cutoff_label"):
+        target["cutoff_label"] = response.get("cutoff_label")
     return _print_table(
         ["metric", "value"],
         rows,
-        target={
-            "cards": [
-                {"label": label, "value": accuracy.get(key)}
-                for key, label in labels
-            ],
-            "coverage": response.get("prediction_interval_coverage"),
-            "forecast_artifact_ref": response.get("forecast_id") or None,
-            "model_name": response.get("model_name"),
-            "method_note": "по результатам бэктеста -- не точность этого прогноза",
-        },
+        target=target,
     )
 
 

@@ -105,6 +105,13 @@ import {
   fetchForecastHistory,
   generateForecast,
 } from "../lib/forecasting";
+// SVIS-08: честные строки источников (панельная таблица -- отсутствующая
+// точка «—», не 0; выбор сущностей; параметры веера постоянным текстом).
+import {
+  panelPointDisplay,
+  panelSelectionNote,
+  sensitivityParamsText,
+} from "../lib/scientificModelingSource";
 
 
 
@@ -632,7 +639,10 @@ export function TsAnalysisForecasting() {
                           className="rounded bg-neutral-100 px-2 py-1"
                           title={Object.entries(combo.params).map(([key, value]) => `${key}=${JSON.stringify(value)}`).join(", ")}
                         >
-                          #{index + 1}: {combo.points[combo.points.length - 1]?.value?.toFixed(2)} (шаг {combo.points.length})
+                          {/* SVIS-08: параметры комбинации -- постоянный
+                              текст (§5.4, смысл без наведения). */}
+                          #{index + 1}: {sensitivityParamsText(combo.params)} →{" "}
+                          {combo.points[combo.points.length - 1]?.value?.toFixed(2)} (шаг {combo.points.length})
                         </li>
                       ))}
                     </ul>
@@ -869,6 +879,39 @@ interface PanelForecastResult {
 
 const PANEL_API_BASE = getApiBase();
 
+// SVIS-08: строки панельной таблицы -- ЧЕСТНЫЕ отображения (отсутствующая
+// точка/граница -- «—», не 0; DoD «bounds не фабрикуются и не подменяются
+// нулями»). Чистая функция -- общий источник экрана и тестов.
+export interface PanelTableRow {
+  entity: string | null;
+  date: string | null;
+  point: string;
+  lower: string;
+  upper: string;
+}
+
+export function buildPanelTableRows(
+  result: Pick<PanelForecastResult, "entities">,
+): PanelTableRow[] {
+  const rows: PanelTableRow[] = [];
+  for (const record of result.entities ?? []) {
+    const dates = record.dates ?? [];
+    for (let index = 0; index < dates.length; index += 1) {
+      const point = record.point?.[index];
+      const lower = record.lower?.[index];
+      const upper = record.upper?.[index];
+      rows.push({
+        entity: record.entity,
+        date: dates[index] ?? null,
+        point: panelPointDisplay(point ?? null),
+        lower: panelPointDisplay(lower ?? null),
+        upper: panelPointDisplay(upper ?? null),
+      });
+    }
+  }
+  return rows;
+}
+
 function PanelForecastSection() {
   const [open, setOpen] = useState(false);
   const [cards, setPanelCards] = useState<PanelForecastCard[] | null>(null);
@@ -1081,6 +1124,13 @@ function PanelForecastSection() {
                   Экспорт CSV
                 </Button>
               </div>
+              {/* SVIS-08: фактический выбор сущностей -- явная строка. */}
+              {(() => {
+                const note = panelSelectionNote(visibleEntities.length, result.entities.length);
+                return note ? (
+                  <p className="text-[10px] text-neutral-500" data-testid="panel-selection-note">{note}</p>
+                ) : null;
+              })()}
 
               {/* ── Мульти-сущностный график ── */}
               {chartData.length > 0 && (
@@ -1152,21 +1202,17 @@ function PanelForecastSection() {
                     </tr>
                   </thead>
                   <tbody>
-                    {result.entities.flatMap((record) =>
-                      record.dates.map((date, index) => (
-                        <tr key={`${record.entity}:${date}`} className="border-t border-neutral-100">
-                          <td className="pr-2 font-medium">{record.entity}</td>
-                          <td className="pr-2">{date}</td>
-                          <td className="pr-2 font-mono">{(record.point[index] ?? 0).toFixed(2)}</td>
-                          <td className="pr-2 font-mono text-neutral-500">
-                            {record.lower?.[index] == null ? "—" : (record.lower[index] as number).toFixed(2)}
-                          </td>
-                          <td className="pr-2 font-mono text-neutral-500">
-                            {record.upper?.[index] == null ? "—" : (record.upper[index] as number).toFixed(2)}
-                          </td>
-                        </tr>
-                      )),
-                    )}
+                    {buildPanelTableRows(result).map((row) => (
+                      <tr key={`${row.entity}:${row.date}`} className="border-t border-neutral-100">
+                        <td className="pr-2 font-medium">{row.entity}</td>
+                        <td className="pr-2">{row.date}</td>
+                        {/* SVIS-08: отсутствующая точка/граница -- «—»
+                            (не 0); смысл без наведения (§5.4). */}
+                        <td className="pr-2 font-mono" data-testid="panel-point-cell">{row.point}</td>
+                        <td className="pr-2 font-mono text-neutral-500">{row.lower}</td>
+                        <td className="pr-2 font-mono text-neutral-500">{row.upper}</td>
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>

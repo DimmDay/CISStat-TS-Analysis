@@ -6,6 +6,13 @@
 // линия прогноза (продолжение той же оси) + закрашенная область интервала +
 // маркеры точек прогноза; аномальные точки (§5.8) -- красные.
 // Стек -- recharts ComposedChart, тот же, что BacktestOofChart/TimeSeriesLineChart.
+//
+// SVIS-08 (upgrade_science_visual.md §6): подпись несёт модель, срез
+// (cutoff -- последняя фактическая метка истории) и горизонт; лента
+// интервала -- реальная (между фактическими lower/upper), её подпись
+// честная: уровень из ФАКТИЧЕСКОГО alpha_effective и метод выпуска;
+// отсутствие границ -- «лента не строится», частичные -- «лента не
+// фабрикуется»; нули/фиктивные границы не рисуются.
 
 import {
   Area,
@@ -20,6 +27,10 @@ import {
   YAxis,
 } from "recharts";
 import type { ForecastPoint, ForecastRun } from "../lib/forecasting";
+import {
+  intervalBoundsSummary,
+  intervalRibbonNote,
+} from "../lib/scientificModelingSource";
 
 const TICK = { fontSize: 10, fill: "var(--chart-axis-text)" };
 
@@ -56,8 +67,10 @@ export function buildRows(run: ForecastRun): Row[] {
       x: point.date,
       actual: null,
       forecast: point.value,
-      ci_lower: point.ci_lower,
-      ci_upper: point.ci_upper,
+      // ЧЕСТНЫЕ границы: отсутствие -- null (лента не фабрикуется),
+      // нули не подставляются (SVIS-08 DoD).
+      ci_lower: point.ci_lower ?? null,
+      ci_upper: point.ci_upper ?? null,
       anomalous_value: point.is_anomalous ? point.value : null,
     });
   });
@@ -75,6 +88,22 @@ export function ForecastChart({ run }: { run: ForecastRun }) {
     );
   }
   const forecastStart = rows.length - points.length;
+  // SVIS-08: сводка границ из ФАКТИЧЕСКИХ точек; подпись ленты честная
+  // (полная/отсутствующая/частичная).
+  const bounds = intervalBoundsSummary(
+    points as unknown as Array<Record<string, unknown>>,
+  );
+  const ribbonNote = intervalRibbonNote(
+    run.ci_method, run.alpha_effective, bounds,
+  );
+  const ribbonRendered = bounds.n_with_bounds > 0;
+  // SVIS-08: срез -- последняя ФАКТИЧЕСКАЯ метка истории; аддитивное
+  // поле cutoff_label выпуска, при его отсутствии (legacy) -- тот же
+  // факт из history.labels (не фабрикация).
+  const cutoffLabel =
+    run.cutoff_label ?? (run.history?.labels?.length
+      ? run.history.labels[run.history.labels.length - 1]
+      : null);
 
   return (
     <div>
@@ -110,22 +139,26 @@ export function ForecastChart({ run }: { run: ForecastRun }) {
                 label={{ value: "прогноз →", position: "insideTopRight", fontSize: 10, fill: "var(--chart-axis-text)" }}
               />
             )}
-            <Area
-              type="monotone"
-              dataKey="ci_upper"
-              stroke="none"
-              fill="var(--chart-brand)"
-              fillOpacity={0.10}
-              isAnimationActive={false}
-            />
-            <Area
-              type="monotone"
-              dataKey="ci_lower"
-              stroke="none"
-              fill="var(--chart-surface)"
-              fillOpacity={0.9}
-              isAnimationActive={false}
-            />
+            {ribbonRendered && (
+              <>
+                <Area
+                  type="monotone"
+                  dataKey="ci_upper"
+                  stroke="none"
+                  fill="var(--chart-brand)"
+                  fillOpacity={0.10}
+                  isAnimationActive={false}
+                />
+                <Area
+                  type="monotone"
+                  dataKey="ci_lower"
+                  stroke="none"
+                  fill="var(--chart-surface)"
+                  fillOpacity={0.9}
+                  isAnimationActive={false}
+                />
+              </>
+            )}
             <Line
               type="monotone"
               dataKey="actual"
@@ -154,9 +187,20 @@ export function ForecastChart({ run }: { run: ForecastRun }) {
           </ComposedChart>
         </ResponsiveContainer>
       </div>
-      <p className="mt-1.5 text-[11px] text-neutral-500">
-        Чёрный — факт · синий пунктир — прогноз · лента — интервал ({Math.round((1 - run.alpha_effective) * 100)}%,{" "}
-        {run.ci_method}) · красные точки — аномалии прогноза · {run.horizon} шагов
+      {/* SVIS-08: источник вида -- модель/срез/горизонт без наведения
+          (§5.4); срез -- последняя фактическая метка истории. */}
+      <p className="mt-1.5 text-[11px] text-neutral-500" data-testid="forecast-source-note">
+        Модель: {run.model_name} ·{" "}
+        {cutoffLabel
+          ? `Срез (cutoff): ${cutoffLabel} · дальше — прогноз`
+          : "Срез (cutoff): не определён (история отсутствует)"}{" "}
+        · Горизонт: {run.horizon} шагов
+      </p>
+      <p className="mt-0.5 text-[11px] text-neutral-500" data-testid="forecast-ribbon-note">
+        Чёрный — факт · синий пунктир — прогноз · {ribbonNote ?? "Лента — интервал не заявлена"}
+        {" (метод выпуска: "}
+        {run.ci_method}
+        {")"} · красные точки — аномалии прогноза
       </p>
     </div>
   );

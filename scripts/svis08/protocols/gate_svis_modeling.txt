@@ -1,0 +1,1473 @@
+Локальные гейты (база a679a78c, AUTH-00 target=INDEX): svis-modeling
+
+=== ГЕЙТ svis-modeling (svis_modeling_sources.yml modeling/forecasting sources) — SVIS-08 modeling/forecasting sources: metric direction stated from the fact with best-by-color removed (order expressed as persistent text), comparison comparability conditions from the actual pool fields with honest legacy absence and named conflicts, companion table with full model names and honest missing metrics, OOF source lines with labeled fold boundaries, forecast cutoff from the last actual history label and honest interval ribbon (full/absent/partial never fabricated, zeros not substituted), panel selection note and dash-not-zero table cells, accuracy vintage from expected_accuracy_source with horizon maturity, sensitivity params as persistent text, producer bridge transferring facts into frozen slices with honest legacy absence, shared two-runtime fixture corpus
+    $ /home/z/.venv/bin/python3 -m unittest tests.unit.test_svis08_modeling_meta tests.api.test_svis08_modeling_http -v
+test_absence_honest_none (tests.unit.test_svis08_modeling_meta.AccuracySource.test_absence_honest_none) ... ok
+test_full_source_line (tests.unit.test_svis08_modeling_meta.AccuracySource.test_full_source_line) ... ok
+test_horizon_maturity_absence_honest_none (tests.unit.test_svis08_modeling_meta.AccuracySource.test_horizon_maturity_absence_honest_none) ... ok
+test_horizon_maturity_match (tests.unit.test_svis08_modeling_meta.AccuracySource.test_horizon_maturity_match) ... ok
+test_horizon_maturity_mismatch_named (tests.unit.test_svis08_modeling_meta.AccuracySource.test_horizon_maturity_mismatch_named) ... ok
+test_partial_source_line (tests.unit.test_svis08_modeling_meta.AccuracySource.test_partial_source_line) ... ok
+test_consistent_pool (tests.unit.test_svis08_modeling_meta.ComparisonConditions.test_consistent_pool) ... ok
+test_empty_pool_empty_lines (tests.unit.test_svis08_modeling_meta.ComparisonConditions.test_empty_pool_empty_lines) ... ok
+test_horizon_conflict_named (tests.unit.test_svis08_modeling_meta.ComparisonConditions.test_horizon_conflict_named) ... ok
+test_legacy_absence_not_fabricated (tests.unit.test_svis08_modeling_meta.ComparisonConditions.test_legacy_absence_not_fabricated) ... ok
+test_objective_conflict_named (tests.unit.test_svis08_modeling_meta.ComparisonConditions.test_objective_conflict_named) ... ok
+test_sort_note (tests.unit.test_svis08_modeling_meta.ComparisonSort.test_sort_note) ... ok
+test_sort_note_default_mase (tests.unit.test_svis08_modeling_meta.ComparisonSort.test_sort_note_default_mase) ... ok
+test_sort_note_unknown_metric_honest (tests.unit.test_svis08_modeling_meta.ComparisonSort.test_sort_note_unknown_metric_honest) ... ok
+test_cutoff_from_last_history_label (tests.unit.test_svis08_modeling_meta.ForecastCutoff.test_cutoff_from_last_history_label) ... ok
+test_no_history_honest_none (tests.unit.test_svis08_modeling_meta.ForecastCutoff.test_no_history_honest_none) ... ok
+test_all_present (tests.unit.test_svis08_modeling_meta.IntervalBounds.test_all_present) ... ok
+test_empty_points (tests.unit.test_svis08_modeling_meta.IntervalBounds.test_empty_points) ... ok
+test_missing_only_lower_counts_as_missing (tests.unit.test_svis08_modeling_meta.IntervalBounds.test_missing_only_lower_counts_as_missing) ... ok
+test_non_numeric_honest_missing (tests.unit.test_svis08_modeling_meta.IntervalBounds.test_non_numeric_honest_missing) ... ok
+test_none_present (tests.unit.test_svis08_modeling_meta.IntervalBounds.test_none_present) ... ok
+test_partial (tests.unit.test_svis08_modeling_meta.IntervalBounds.test_partial) ... ok
+test_absent_ribbon_not_built (tests.unit.test_svis08_modeling_meta.IntervalRibbon.test_absent_ribbon_not_built) ... ok
+test_full_ribbon (tests.unit.test_svis08_modeling_meta.IntervalRibbon.test_full_ribbon) ... ok
+test_full_ribbon_oof_quantile (tests.unit.test_svis08_modeling_meta.IntervalRibbon.test_full_ribbon_oof_quantile) ... ok
+test_invalid_alpha_honest_no_level (tests.unit.test_svis08_modeling_meta.IntervalRibbon.test_invalid_alpha_honest_no_level) ... ok
+test_no_points_honest_none (tests.unit.test_svis08_modeling_meta.IntervalRibbon.test_no_points_honest_none) ... ok
+test_partial_ribbon_not_fabricated (tests.unit.test_svis08_modeling_meta.IntervalRibbon.test_partial_ribbon_not_fabricated) ... ok
+test_unknown_method_honest_name (tests.unit.test_svis08_modeling_meta.IntervalRibbon.test_unknown_method_honest_name) ... ok
+test_lower_is_better_catalog (tests.unit.test_svis08_modeling_meta.LayerContract.test_lower_is_better_catalog) ... ok
+test_version_and_task (tests.unit.test_svis08_modeling_meta.LayerContract.test_version_and_task) ... ok
+test_known_metrics_lower_is_better (tests.unit.test_svis08_modeling_meta.MetricDirection.test_known_metrics_lower_is_better) ... ok
+test_unknown_honest_none (tests.unit.test_svis08_modeling_meta.MetricDirection.test_unknown_honest_none) ... ok
+test_upper_case_normalized (tests.unit.test_svis08_modeling_meta.MetricDirection.test_upper_case_normalized) ... ok
+test_boundary_label (tests.unit.test_svis08_modeling_meta.OofSource.test_boundary_label) ... ok
+test_boundary_label_missing_fold_honest (tests.unit.test_svis08_modeling_meta.OofSource.test_boundary_label_missing_fold_honest) ... ok
+test_full_source_lines (tests.unit.test_svis08_modeling_meta.OofSource.test_full_source_lines) ... ok
+test_legacy_absence_honest (tests.unit.test_svis08_modeling_meta.OofSource.test_legacy_absence_honest) ... ok
+test_missing_honest_dash (tests.unit.test_svis08_modeling_meta.PanelPointDisplay.test_missing_honest_dash) ... ok
+test_regular_numbers_ru (tests.unit.test_svis08_modeling_meta.PanelPointDisplay.test_regular_numbers_ru) ... ok
+test_no_entities_honest_none (tests.unit.test_svis08_modeling_meta.PanelSelection.test_no_entities_honest_none) ... ok
+test_selection_note (tests.unit.test_svis08_modeling_meta.PanelSelection.test_selection_note) ... ok
+test_empty_honest_empty (tests.unit.test_svis08_modeling_meta.SensitivityParams.test_empty_honest_empty) ... ok
+test_null_value (tests.unit.test_svis08_modeling_meta.SensitivityParams.test_null_value) ... ok
+test_sorted_keys (tests.unit.test_svis08_modeling_meta.SensitivityParams.test_sorted_keys) ... ok
+test_fixture_corpus_matches_implementation (tests.unit.test_svis08_modeling_meta.SharedFixtureCorpus.test_fixture_corpus_matches_implementation) ... ok
+test_cutoff_label_is_last_history_label (tests.api.test_svis08_modeling_http.ForecastResponseFacts.test_cutoff_label_is_last_history_label) ... DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using orjson library for writing JSON byte strings
+DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:2944]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-AF471BD2 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-AF471BD2 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-AF471BD2 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-AF471BD2 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/target-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/date-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/my-project/CISStat-TS-Analysis/app/core/passport.py:281: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  adf_res = adfuller(analysis_series.dropna(), autolag='AIC')
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/dataset/passport/start "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.promotion_integration:Passport checkpoint freeze skipped (honest gap): run=RUN-AF471BD2 checkpoint=92ec0e69-2893-4e80-8e98-59da8d6a3015 -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/dataset/passport/modeling_entry "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:matplotlib:matplotlib data path: /home/z/.venv/lib/python3.12/site-packages/matplotlib/mpl-data
+DEBUG:matplotlib:CONFIGDIR=/home/z/.config/matplotlib
+DEBUG:matplotlib:interactive is False
+DEBUG:matplotlib:platform is linux
+DEBUG:matplotlib:CACHEDIR=/home/z/.cache/matplotlib
+DEBUG:matplotlib.font_manager:Using fontManager instance from /home/z/.cache/matplotlib/fontlist-v390.json
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/my-project/CISStat-TS-Analysis/validation/engine.py:153: FutureWarning: Importing pandas-specific classes and functions from the
+top-level pandera module will be **removed in a future version of pandera**.
+If you're using pandera to validate pandas objects, we highly recommend updating
+your import:
+
+```
+# old import
+import pandera as pa
+
+# new import
+import pandera.pandas as pa
+```
+
+If you're using pandera to validate objects from other compatible libraries
+like pyspark or polars, see the supported libraries section of the documentation
+for more information on how to import pandera:
+
+https://pandera.readthedocs.io/en/stable/supported_libraries.html
+
+To disable this warning, set the environment variable:
+
+```
+export DISABLE_PANDERA_IMPORT_WARNING=True
+```
+
+  return DataFrameSchema(columns, strict=False, coerce=True)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/modeling/context?horizon=2&n_splits=2 "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.routers.models:Modeling spec loaded: ModelingSpec(v1.4.1, families=9, models=29, rules=25)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.passport_checkpoints:Passport checkpoint backfill skipped (honest gap): run=RUN-AF471BD2 checkpoint=92ec0e69-2893-4e80-8e98-59da8d6a3015 -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/backtest "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/diagnostics "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.passport_checkpoints:Passport checkpoint backfill skipped (honest gap): run=RUN-AF471BD2 checkpoint=92ec0e69-2893-4e80-8e98-59da8d6a3015 -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/backtest "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/diagnostics "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/.venv/lib/python3.12/site-packages/pydantic/main.py:280: DeprecationWarning: In future, it will be an error for 'np.bool' scalars to be interpreted as an index
+  validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/compare "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/.venv/lib/python3.12/site-packages/pydantic/main.py:280: DeprecationWarning: In future, it will be an error for 'np.bool' scalars to be interpreted as an index
+  validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/selection/evaluate "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/select "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-AF471BD2 operation=freeze_visual:modeling.backtest.comparison producer_key=pgv.visual_result:modeling.backtest.comparison error=Тот же producer_key с другим payload -- 409 (§11: иной payload с прежним idempotency-ключом конфликтует)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-AF471BD2 operation=freeze_visual:modeling.backtest.oof producer_key=pgv.visual_result:modeling.backtest.oof error=Тот же producer_key с другим payload -- 409 (§11: иной payload с прежним idempotency-ключом конфликтует)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.passport_checkpoints:Passport checkpoint backfill skipped (honest gap): run=RUN-AF471BD2 checkpoint=92ec0e69-2893-4e80-8e98-59da8d6a3015 -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/card "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-AF471BD2 operation=freeze_visual:modeling.backtest.comparison producer_key=pgv.visual_result:modeling.backtest.comparison error=Тот же producer_key с другим payload -- 409 (§11: иной payload с прежним idempotency-ключом конфликтует)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-AF471BD2 operation=freeze_visual:modeling.backtest.oof producer_key=pgv.visual_result:modeling.backtest.oof error=Тот же producer_key с другим payload -- 409 (§11: иной payload с прежним idempotency-ключом конфликтует)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.passport_checkpoints:Passport checkpoint backfill skipped (honest gap): run=RUN-AF471BD2 checkpoint=92ec0e69-2893-4e80-8e98-59da8d6a3015 -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AF471BD2 action=write subject=subj-3f01b7586ecb9de5 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/forecast "HTTP/1.1 200 OK"
+ok
+test_expected_accuracy_source_carries_vintage (tests.api.test_svis08_modeling_http.ForecastResponseFacts.test_expected_accuracy_source_carries_vintage) ... DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:2944]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-AEE99361 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-AEE99361 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-AEE99361 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-AEE99361 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/target-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/date-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/my-project/CISStat-TS-Analysis/app/core/passport.py:281: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  adf_res = adfuller(analysis_series.dropna(), autolag='AIC')
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/dataset/passport/start "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.promotion_integration:Passport checkpoint freeze skipped (honest gap): run=RUN-AEE99361 checkpoint=a400c61a-2c11-4934-ac99-dcd507367d80 -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/dataset/passport/modeling_entry "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/modeling/context?horizon=2&n_splits=2 "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.passport_checkpoints:Passport checkpoint backfill skipped (honest gap): run=RUN-AEE99361 checkpoint=a400c61a-2c11-4934-ac99-dcd507367d80 -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/backtest "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/diagnostics "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.passport_checkpoints:Passport checkpoint backfill skipped (honest gap): run=RUN-AEE99361 checkpoint=a400c61a-2c11-4934-ac99-dcd507367d80 -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/backtest "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/diagnostics "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/.venv/lib/python3.12/site-packages/pydantic/main.py:280: DeprecationWarning: In future, it will be an error for 'np.bool' scalars to be interpreted as an index
+  validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/compare "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/.venv/lib/python3.12/site-packages/pydantic/main.py:280: DeprecationWarning: In future, it will be an error for 'np.bool' scalars to be interpreted as an index
+  validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/selection/evaluate "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/select "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-AEE99361 operation=freeze_visual:modeling.backtest.comparison producer_key=pgv.visual_result:modeling.backtest.comparison error=Тот же producer_key с другим payload -- 409 (§11: иной payload с прежним idempotency-ключом конфликтует)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-AEE99361 operation=freeze_visual:modeling.backtest.oof producer_key=pgv.visual_result:modeling.backtest.oof error=Тот же producer_key с другим payload -- 409 (§11: иной payload с прежним idempotency-ключом конфликтует)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.passport_checkpoints:Passport checkpoint backfill skipped (honest gap): run=RUN-AEE99361 checkpoint=a400c61a-2c11-4934-ac99-dcd507367d80 -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/card "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-AEE99361 operation=freeze_visual:modeling.backtest.comparison producer_key=pgv.visual_result:modeling.backtest.comparison error=Тот же producer_key с другим payload -- 409 (§11: иной payload с прежним idempotency-ключом конфликтует)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-AEE99361 operation=freeze_visual:modeling.backtest.oof producer_key=pgv.visual_result:modeling.backtest.oof error=Тот же producer_key с другим payload -- 409 (§11: иной payload с прежним idempotency-ключом конфликтует)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.passport_checkpoints:Passport checkpoint backfill skipped (honest gap): run=RUN-AEE99361 checkpoint=a400c61a-2c11-4934-ac99-dcd507367d80 -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEE99361 action=write subject=subj-ce324365cffc5b50 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/forecast "HTTP/1.1 200 OK"
+ok
+test_previous_fields_unchanged_additive (tests.api.test_svis08_modeling_http.ForecastResponseFacts.test_previous_fields_unchanged_additive) ... DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:2944]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-84CFD795 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-84CFD795 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-84CFD795 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-84CFD795 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/target-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/date-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/my-project/CISStat-TS-Analysis/app/core/passport.py:281: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  adf_res = adfuller(analysis_series.dropna(), autolag='AIC')
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/dataset/passport/start "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.promotion_integration:Passport checkpoint freeze skipped (honest gap): run=RUN-84CFD795 checkpoint=3866ad4c-c49d-4c8c-aca4-6b395f437e4e -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/dataset/passport/modeling_entry "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/modeling/context?horizon=2&n_splits=2 "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.passport_checkpoints:Passport checkpoint backfill skipped (honest gap): run=RUN-84CFD795 checkpoint=3866ad4c-c49d-4c8c-aca4-6b395f437e4e -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/backtest "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/diagnostics "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.passport_checkpoints:Passport checkpoint backfill skipped (honest gap): run=RUN-84CFD795 checkpoint=3866ad4c-c49d-4c8c-aca4-6b395f437e4e -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/backtest "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/diagnostics "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/.venv/lib/python3.12/site-packages/pydantic/main.py:280: DeprecationWarning: In future, it will be an error for 'np.bool' scalars to be interpreted as an index
+  validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/compare "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/.venv/lib/python3.12/site-packages/pydantic/main.py:280: DeprecationWarning: In future, it will be an error for 'np.bool' scalars to be interpreted as an index
+  validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/selection/evaluate "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/select "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-84CFD795 operation=freeze_visual:modeling.backtest.comparison producer_key=pgv.visual_result:modeling.backtest.comparison error=Тот же producer_key с другим payload -- 409 (§11: иной payload с прежним idempotency-ключом конфликтует)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-84CFD795 operation=freeze_visual:modeling.backtest.oof producer_key=pgv.visual_result:modeling.backtest.oof error=Тот же producer_key с другим payload -- 409 (§11: иной payload с прежним idempotency-ключом конфликтует)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.passport_checkpoints:Passport checkpoint backfill skipped (honest gap): run=RUN-84CFD795 checkpoint=3866ad4c-c49d-4c8c-aca4-6b395f437e4e -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/card "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-84CFD795 operation=freeze_visual:modeling.backtest.comparison producer_key=pgv.visual_result:modeling.backtest.comparison error=Тот же producer_key с другим payload -- 409 (§11: иной payload с прежним idempotency-ключом конфликтует)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-84CFD795 operation=freeze_visual:modeling.backtest.oof producer_key=pgv.visual_result:modeling.backtest.oof error=Тот же producer_key с другим payload -- 409 (§11: иной payload с прежним idempotency-ключом конфликтует)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.passport_checkpoints:Passport checkpoint backfill skipped (honest gap): run=RUN-84CFD795 checkpoint=3866ad4c-c49d-4c8c-aca4-6b395f437e4e -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-84CFD795 action=write subject=subj-15a20062fafdf1de via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/forecast "HTTP/1.1 200 OK"
+ok
+test_accuracy_frozen_target_carries_source (tests.api.test_svis08_modeling_http.ProducerBridgeTransfersFacts.test_accuracy_frozen_target_carries_source) ... DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:2944]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-BB028A39 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-BB028A39 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-BB028A39 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-BB028A39 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/target-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/date-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/my-project/CISStat-TS-Analysis/app/core/passport.py:281: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  adf_res = adfuller(analysis_series.dropna(), autolag='AIC')
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/dataset/passport/start "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.promotion_integration:Passport checkpoint freeze skipped (honest gap): run=RUN-BB028A39 checkpoint=84f64b2f-13a3-4101-b5be-fb775bc68af3 -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/dataset/passport/modeling_entry "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/modeling/context?horizon=2&n_splits=2 "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.passport_checkpoints:Passport checkpoint backfill skipped (honest gap): run=RUN-BB028A39 checkpoint=84f64b2f-13a3-4101-b5be-fb775bc68af3 -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/backtest "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/diagnostics "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.passport_checkpoints:Passport checkpoint backfill skipped (honest gap): run=RUN-BB028A39 checkpoint=84f64b2f-13a3-4101-b5be-fb775bc68af3 -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/backtest "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/diagnostics "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/.venv/lib/python3.12/site-packages/pydantic/main.py:280: DeprecationWarning: In future, it will be an error for 'np.bool' scalars to be interpreted as an index
+  validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/compare "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/.venv/lib/python3.12/site-packages/pydantic/main.py:280: DeprecationWarning: In future, it will be an error for 'np.bool' scalars to be interpreted as an index
+  validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/selection/evaluate "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/select "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-BB028A39 operation=freeze_visual:modeling.backtest.comparison producer_key=pgv.visual_result:modeling.backtest.comparison error=Тот же producer_key с другим payload -- 409 (§11: иной payload с прежним idempotency-ключом конфликтует)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-BB028A39 operation=freeze_visual:modeling.backtest.oof producer_key=pgv.visual_result:modeling.backtest.oof error=Тот же producer_key с другим payload -- 409 (§11: иной payload с прежним idempotency-ключом конфликтует)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.passport_checkpoints:Passport checkpoint backfill skipped (honest gap): run=RUN-BB028A39 checkpoint=84f64b2f-13a3-4101-b5be-fb775bc68af3 -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/card "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-BB028A39 operation=freeze_visual:modeling.backtest.comparison producer_key=pgv.visual_result:modeling.backtest.comparison error=Тот же producer_key с другим payload -- 409 (§11: иной payload с прежним idempotency-ключом конфликтует)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-BB028A39 operation=freeze_visual:modeling.backtest.oof producer_key=pgv.visual_result:modeling.backtest.oof error=Тот же producer_key с другим payload -- 409 (§11: иной payload с прежним idempotency-ключом конфликтует)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.passport_checkpoints:Passport checkpoint backfill skipped (honest gap): run=RUN-BB028A39 checkpoint=84f64b2f-13a3-4101-b5be-fb775bc68af3 -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BB028A39 action=write subject=subj-63e7920d29dc409d via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/forecast "HTTP/1.1 200 OK"
+ok
+test_backtest_comparison_frozen_target_carries_conditions (tests.api.test_svis08_modeling_http.ProducerBridgeTransfersFacts.test_backtest_comparison_frozen_target_carries_conditions) ... DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:2944]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-615251AE operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-615251AE operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-615251AE operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-615251AE operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/target-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/date-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/my-project/CISStat-TS-Analysis/app/core/passport.py:281: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  adf_res = adfuller(analysis_series.dropna(), autolag='AIC')
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/dataset/passport/start "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.promotion_integration:Passport checkpoint freeze skipped (honest gap): run=RUN-615251AE checkpoint=00891cf9-22ac-4f04-a3e5-0fabfea5abbb -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/dataset/passport/modeling_entry "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/modeling/context?horizon=2&n_splits=2 "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.passport_checkpoints:Passport checkpoint backfill skipped (honest gap): run=RUN-615251AE checkpoint=00891cf9-22ac-4f04-a3e5-0fabfea5abbb -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/backtest "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/diagnostics "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.passport_checkpoints:Passport checkpoint backfill skipped (honest gap): run=RUN-615251AE checkpoint=00891cf9-22ac-4f04-a3e5-0fabfea5abbb -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/backtest "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/diagnostics "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/.venv/lib/python3.12/site-packages/pydantic/main.py:280: DeprecationWarning: In future, it will be an error for 'np.bool' scalars to be interpreted as an index
+  validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/compare "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/.venv/lib/python3.12/site-packages/pydantic/main.py:280: DeprecationWarning: In future, it will be an error for 'np.bool' scalars to be interpreted as an index
+  validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/selection/evaluate "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/select "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-615251AE operation=freeze_visual:modeling.backtest.comparison producer_key=pgv.visual_result:modeling.backtest.comparison error=Тот же producer_key с другим payload -- 409 (§11: иной payload с прежним idempotency-ключом конфликтует)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-615251AE operation=freeze_visual:modeling.backtest.oof producer_key=pgv.visual_result:modeling.backtest.oof error=Тот же producer_key с другим payload -- 409 (§11: иной payload с прежним idempotency-ключом конфликтует)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.passport_checkpoints:Passport checkpoint backfill skipped (honest gap): run=RUN-615251AE checkpoint=00891cf9-22ac-4f04-a3e5-0fabfea5abbb -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/card "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-615251AE operation=freeze_visual:modeling.backtest.comparison producer_key=pgv.visual_result:modeling.backtest.comparison error=Тот же producer_key с другим payload -- 409 (§11: иной payload с прежним idempotency-ключом конфликтует)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-615251AE operation=freeze_visual:modeling.backtest.oof producer_key=pgv.visual_result:modeling.backtest.oof error=Тот же producer_key с другим payload -- 409 (§11: иной payload с прежним idempotency-ключом конфликтует)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.passport_checkpoints:Passport checkpoint backfill skipped (honest gap): run=RUN-615251AE checkpoint=00891cf9-22ac-4f04-a3e5-0fabfea5abbb -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-615251AE action=write subject=subj-797797acf0a2337e via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/forecast "HTTP/1.1 200 OK"
+ok
+test_backtest_oof_frozen_target_carries_boundaries (tests.api.test_svis08_modeling_http.ProducerBridgeTransfersFacts.test_backtest_oof_frozen_target_carries_boundaries) ... DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:2944]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-135872ED operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-135872ED operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-135872ED operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-135872ED operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/target-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/date-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/my-project/CISStat-TS-Analysis/app/core/passport.py:281: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  adf_res = adfuller(analysis_series.dropna(), autolag='AIC')
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/dataset/passport/start "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.promotion_integration:Passport checkpoint freeze skipped (honest gap): run=RUN-135872ED checkpoint=7bfa41e7-934f-4719-a6ec-4c7f257dce19 -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/dataset/passport/modeling_entry "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/modeling/context?horizon=2&n_splits=2 "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.passport_checkpoints:Passport checkpoint backfill skipped (honest gap): run=RUN-135872ED checkpoint=7bfa41e7-934f-4719-a6ec-4c7f257dce19 -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/backtest "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/diagnostics "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.passport_checkpoints:Passport checkpoint backfill skipped (honest gap): run=RUN-135872ED checkpoint=7bfa41e7-934f-4719-a6ec-4c7f257dce19 -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/backtest "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/diagnostics "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/.venv/lib/python3.12/site-packages/pydantic/main.py:280: DeprecationWarning: In future, it will be an error for 'np.bool' scalars to be interpreted as an index
+  validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/compare "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/.venv/lib/python3.12/site-packages/pydantic/main.py:280: DeprecationWarning: In future, it will be an error for 'np.bool' scalars to be interpreted as an index
+  validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/selection/evaluate "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/select "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-135872ED operation=freeze_visual:modeling.backtest.comparison producer_key=pgv.visual_result:modeling.backtest.comparison error=Тот же producer_key с другим payload -- 409 (§11: иной payload с прежним idempotency-ключом конфликтует)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-135872ED operation=freeze_visual:modeling.backtest.oof producer_key=pgv.visual_result:modeling.backtest.oof error=Тот же producer_key с другим payload -- 409 (§11: иной payload с прежним idempotency-ключом конфликтует)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.passport_checkpoints:Passport checkpoint backfill skipped (honest gap): run=RUN-135872ED checkpoint=7bfa41e7-934f-4719-a6ec-4c7f257dce19 -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/card "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-135872ED operation=freeze_visual:modeling.backtest.comparison producer_key=pgv.visual_result:modeling.backtest.comparison error=Тот же producer_key с другим payload -- 409 (§11: иной payload с прежним idempotency-ключом конфликтует)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-135872ED operation=freeze_visual:modeling.backtest.oof producer_key=pgv.visual_result:modeling.backtest.oof error=Тот же producer_key с другим payload -- 409 (§11: иной payload с прежним idempotency-ключом конфликтует)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.passport_checkpoints:Passport checkpoint backfill skipped (honest gap): run=RUN-135872ED checkpoint=7bfa41e7-934f-4719-a6ec-4c7f257dce19 -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-135872ED action=write subject=subj-19493b9597e70e7e via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/forecast "HTTP/1.1 200 OK"
+ok
+test_forecast_chart_frozen_target_carries_facts (tests.api.test_svis08_modeling_http.ProducerBridgeTransfersFacts.test_forecast_chart_frozen_target_carries_facts) ... DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:2944]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-AFAE9FC6 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-AFAE9FC6 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-AFAE9FC6 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-AFAE9FC6 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/target-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/date-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/my-project/CISStat-TS-Analysis/app/core/passport.py:281: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  adf_res = adfuller(analysis_series.dropna(), autolag='AIC')
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/dataset/passport/start "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.promotion_integration:Passport checkpoint freeze skipped (honest gap): run=RUN-AFAE9FC6 checkpoint=c749837c-710c-46dd-90a3-e7042dc2b5a1 -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/dataset/passport/modeling_entry "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/modeling/context?horizon=2&n_splits=2 "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.passport_checkpoints:Passport checkpoint backfill skipped (honest gap): run=RUN-AFAE9FC6 checkpoint=c749837c-710c-46dd-90a3-e7042dc2b5a1 -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/backtest "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/diagnostics "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.passport_checkpoints:Passport checkpoint backfill skipped (honest gap): run=RUN-AFAE9FC6 checkpoint=c749837c-710c-46dd-90a3-e7042dc2b5a1 -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/backtest "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/diagnostics "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/.venv/lib/python3.12/site-packages/pydantic/main.py:280: DeprecationWarning: In future, it will be an error for 'np.bool' scalars to be interpreted as an index
+  validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/compare "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+/home/z/.venv/lib/python3.12/site-packages/pydantic/main.py:280: DeprecationWarning: In future, it will be an error for 'np.bool' scalars to be interpreted as an index
+  validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/selection/evaluate "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/select "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-AFAE9FC6 operation=freeze_visual:modeling.backtest.comparison producer_key=pgv.visual_result:modeling.backtest.comparison error=Тот же producer_key с другим payload -- 409 (§11: иной payload с прежним idempotency-ключом конфликтует)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-AFAE9FC6 operation=freeze_visual:modeling.backtest.oof producer_key=pgv.visual_result:modeling.backtest.oof error=Тот же producer_key с другим payload -- 409 (§11: иной payload с прежним idempotency-ключом конфликтует)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.passport_checkpoints:Passport checkpoint backfill skipped (honest gap): run=RUN-AFAE9FC6 checkpoint=c749837c-710c-46dd-90a3-e7042dc2b5a1 -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/card "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:716: RuntimeWarning: invalid value encountered in log
+  tmp = np.log(iota - a)[i:]
+/home/z/.venv/lib/python3.12/site-packages/statsmodels/tsa/vector_ar/vecm.py:718: RuntimeWarning: invalid value encountered in log
+  lr2[i] = -t * np.log(1 - a[i])
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-AFAE9FC6 operation=freeze_visual:modeling.backtest.comparison producer_key=pgv.visual_result:modeling.backtest.comparison error=Тот же producer_key с другим payload -- 409 (§11: иной payload с прежним idempotency-ключом конфликтует)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-AFAE9FC6 operation=freeze_visual:modeling.backtest.oof producer_key=pgv.visual_result:modeling.backtest.oof error=Тот же producer_key с другим payload -- 409 (§11: иной payload с прежним idempotency-ключом конфликтует)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.passport_checkpoints:Passport checkpoint backfill skipped (honest gap): run=RUN-AFAE9FC6 checkpoint=c749837c-710c-46dd-90a3-e7042dc2b5a1 -- Снимок этапа 'validation' на момент подтверждения отсутствует -- честный недобор, ничего не фабкуется (AC12/R03; retry после фиксации точки доберёт)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AFAE9FC6 action=write subject=subj-472fd43a0d8c22e1 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/modeling/forecast "HTTP/1.1 200 OK"
+ok
+test_legacy_response_absence_is_honest (tests.api.test_svis08_modeling_http.ProducerBridgeTransfersFacts.test_legacy_response_absence_is_honest) ... ok
+
+----------------------------------------------------------------------
+Ran 54 tests in 17.893s
+
+OK
+    $ node node_modules/jest/bin/jest.js --runInBand --runTestsByPath packages/ui/lib/scientificModelingSource.test.ts packages/ui/components/svis08-source-wiring.test.tsx
+PASS packages/ui/components/svis08-source-wiring.test.tsx
+  ● Console
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      71 |     // проверяется постоянным текстом (§5.4) и отсутствием прежней
+      72 |     // подсветки var(--status-success) в DOM.
+    > 73 |     const { container } = render(
+         |                                 ^
+      74 |       <BacktestComparisonChart
+      75 |         backtestResults={{
+      76 |           naive: BT({ model_id: "naive", model_name: "Наивный сезонный", metrics: { mae: 2.5, rmse: 3.1, mape: 4.2, mase: 1.1, weighted_score: null } }),
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis08-source-wiring.test.tsx:73:33)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      90 |
+      91 |   it("sort direction and comparability conditions visible without hover", () => {
+    > 92 |     render(
+         |           ^
+      93 |       <BacktestComparisonChart
+      94 |         backtestResults={{
+      95 |           naive: BT({ model_id: "naive", model_name: "Наивный сезонный" }),
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis08-source-wiring.test.tsx:92:11)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      113 |
+      114 |   it("companion table shows FULL names and all metrics honestly", () => {
+    > 115 |     render(
+          |           ^
+      116 |       <BacktestComparisonChart
+      117 |         backtestResults={{
+      118 |           naive: BT({ model_id: "naive", model_name: "Наивный сезонный (seasonal naive, m=12)" }),
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis08-source-wiring.test.tsx:115:11)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      145 |     const result = BT({ model_id: "naive", model_name: "Наивный сезонный" });
+      146 |     result.oof_predictions = OOF_POINTS;
+    > 147 |     const { container } = render(<BacktestOofChart result={result} />);
+          |                                 ^
+      148 |     const boundaries = container.querySelector("[data-fold-boundaries]");
+      149 |     expect(boundaries).not.toBeNull();
+      150 |     const labels = (boundaries?.getAttribute("data-fold-boundaries") ?? "").split(" | ");
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis08-source-wiring.test.tsx:147:33)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      156 |     const result = BT({ model_id: "naive", model_name: "Наивный сезонный" });
+      157 |     result.oof_predictions = OOF_POINTS;
+    > 158 |     render(<BacktestOofChart result={result} />);
+          |           ^
+      159 |     const note = screen.getByTestId("oof-source-note");
+      160 |     expect(note).toHaveTextContent("Модель: Наивный сезонный (naive)");
+      161 |     expect(note).toHaveTextContent("Folds: 5");
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis08-source-wiring.test.tsx:158:11)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      169 |     delete (result as Partial<BacktestResponse>).horizon;
+      170 |     result.oof_predictions = OOF_POINTS;
+    > 171 |     render(<BacktestOofChart result={result} />);
+          |           ^
+      172 |     const note = screen.getByTestId("oof-source-note");
+      173 |     expect(note).toHaveTextContent("Пунктирные вертикали — границы folds (test_start)");
+      174 |     expect(note).not.toHaveTextContent("Горизонт:");
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis08-source-wiring.test.tsx:171:11)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      178 | describe("SVIS-08: прогноз — срез и честная лента", () => {
+      179 |   it("cutoff and model visible in caption", () => {
+    > 180 |     render(<ForecastChart run={FORECAST_RUN} />);
+          |           ^
+      181 |     const note = screen.getByTestId("forecast-source-note");
+      182 |     expect(note).toHaveTextContent("Модель: Наивный сезонный");
+      183 |     expect(note).toHaveTextContent("Срез (cutoff): 2025-12-31");
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis08-source-wiring.test.tsx:180:11)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      186 |
+      187 |   it("ribbon honest with full bounds (level from actual alpha)", () => {
+    > 188 |     render(<ForecastChart run={FORECAST_RUN} />);
+          |           ^
+      189 |     expect(screen.getByTestId("forecast-ribbon-note")).toHaveTextContent(
+      190 |       "Лента — интервал (95%, метод: аналитический)",
+      191 |     );
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis08-source-wiring.test.tsx:188:11)
+
+    console.warn
+      The width(0) and height(0) of chart should be greater than 0,
+             please check the style of container, or the props width(100%) and height(100%),
+             or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+             height and width.
+
+      201 |       ],
+      202 |     };
+    > 203 |     const { container } = render(<ForecastChart run={run} />);
+          |                                 ^
+      204 |     expect(screen.getByTestId("forecast-ribbon-note")).toHaveTextContent(
+      205 |       "Границы интервала отсутствуют (метод: адаптер модели) — лента не строится",
+      206 |     );
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/svis08-source-wiring.test.tsx:203:33)
+
+PASS packages/ui/lib/scientificModelingSource.test.ts
+
+Test Suites: 2 passed, 2 total
+Tests:       99 passed, 99 total
+Snapshots:   0 total
+Time:        2.633 s
+Ran all test suites within paths "packages/ui/lib/scientificModelingSource.test.ts", "packages/ui/components/svis08-source-wiring.test.tsx".
+--- svis-modeling: PASS (21.9 c)
+
+=== СВОДКА ===
+  PASS  svis-modeling    21.9 c
+
+ИТОГ: выбранные гейты зелёные

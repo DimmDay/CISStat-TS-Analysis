@@ -1363,3 +1363,143 @@ ZIP впервые лёг во внутренний download/ репозитор
 60 файлов, 955579 байт, CRC+побайтная сверка OK), копия выложена в
 пирируемую директорию /home/z/my-project/download/. Исходники задачи с
 момента валидации не менялись — пересборка гейтов не требуется.
+
+---
+
+## Task ID: SVIS-08 — Источники моделирования и прогнозирования (02.12.2026)
+
+База main@a679a78 (SVIS-07), клон-синк по прямому указанию тимлида;
+работа в рабочем дереве клона, INDEX/HEAD/refs не изменялись, commit/
+push и извлечение VM секретов не выполнялись. AGENTS.md соблюдён:
+проектирование → точки изменения → риски → TDD RED→GREEN → AUTH-00/
+роуты → регрессии/сборки → task-only ZIP → worklog13.
+
+Реализована пятая SOURCE-вертикаль (план upgrade_science_visual.md
+§6 SVIS-08, DoD построчно закрыт в scripts/svis08/source_act.md):
+
+Backend-модуль apps/api/scientific_modeling_meta.py (чистый stdlib,
+версия pgv.scientific_modeling_source/1) + TS-канон packages/ui/lib/
+scientificModelingSource.ts; общий корпус scripts/svis08/fixtures/
+modeling_source_fixtures.json (78 канонических случаев) валидируется
+РЕАЛЬНЫМИ функциями обоих рантаймов — фикстура, разошедшаяся с
+реализацией, роняет тест; half-tie значения в корпусе исключены
+(Python .2f half-even vs JS toFixed — паритет проверен интерпретаторами
+на 0.126/-2.455/5.0, 0.125 заменён на 0.126). Факты выпуска аддитивны:
+POST /v1/session/modeling/forecast несёт cutoff_label (последняя
+фактическая метка истории — срез/origin) и expected_accuracy_source
+(винтаж метрик Model Card: backtest_run_id/backtest_horizon/n_folds/
+validation_method/card_created_at/target_column/forecast_horizon);
+ForecastRunResponse расширен опциональными полями с дефолтами
+(legacy-совместимость, прежние поля не тронуты — контрактным тестом).
+
+Экран (честные минимальные диффы, все подписи видны без наведения —
+§5.4): сравнение бэктестов — направление «ниже — лучше» строкой из
+факта метрики, сортировка ТЕКСТОМ («Сортировка: MASE по возрастанию…
+· лучшая — первая по порядку из N протестированных (цветом не
+кодируется)»), зелёная Cell-подсветка «лучшей» УБРАНА (одна палитра
+brand), условия сопоставимости пула строками из фактических полей
+(цель/горизонт/folds+стратегия/шкала/cohort; конфликт — «условия
+сопоставимости нарушены», legacy — «не заявлена»), сопроводительная
+таблица с ПОЛНЫМИ названиями моделей и всеми метриками (отсутствующая
+— «—» с причиной «не определена (не 0)»); OOF — строки источника
+(модель (id), folds+стратегия, «Горизонт: N шагов (fixed-origin)»,
+objective, границы folds) и метки вертикалей «fold N →» («fold →» без
+номера — не фабрикуется), DOM-факт data-fold-boundaries; прогноз —
+подпись «Модель: … · Срез (cutoff): … · дальше — прогноз · Горизонт:
+N шагов», лента ЧЕСТНАЯ: уровень из ФАКТИЧЕСКОГО alpha_effective +
+ru-имя метода + сырой ci_method, рендер Area только при наличии
+границ, absent — «Границы интервала отсутствуют… — лента не
+строится», частичные — «Границы частично отсутствуют (K из N шагов) —
+лента не фабрикуется»; панель — подмена нулём `(record.point[index] ??
+0)` УСТРАНЕНА (buildPanelTableRows: отсутствующая точка/граница — «—»,
+ru-запятая), выбор сущностей «Показано сущностей: K из N (выбор
+пользователя)», параметры веера постоянным текстом (детерминированный
+порядок ключей, были только в tooltip); «Ожидаемая точность» —
+винтаж «Метрики — бэктест run… · горизонт H · folds N (метод) · карта
+от …» + зрелость горизонтов (совпадение / «Горизонт бэктеста 6 ≠
+горизонту прогноза 12 — зрелость горизонтов различается»); отсутствие
+источника — строк нет (§5.4 оговорка сохранена). Producer-мост PGV-03:
+_forecast_chart +cutoff_label/model_name/interval_bounds (сводка из
+ФАКТИЧЕСКИХ точек: граница = конечные числа lower И upper),
+_forecast_accuracy +expected_accuracy_source/horizon/cutoff_label,
+_backtest_comparison_data +objective/horizon/n_folds/cohort_id,
+_backtest_oof_data +n_folds/horizon/objective/strategy,
+_panel_forecast_chart/_panel_forecast_table +entity_count/method;
+legacy-ответы без фактов — честное отсутствие (ключи не добавляются,
+контрактным тестом).
+
+### TDD
+RED сохранён: red_evidence_python.txt (ModuleNotFoundError слоя),
+red_evidence_http.txt (3 failures + 3 errors ровно на отсутствующих
+аддитивных полях/фактах; полный путь до прогноза проходит),
+red_evidence_jest.txt и red_evidence_jest_wiring.txt (Cannot find
+module). GREEN: tests/unit/test_svis08_modeling_meta 46/46 (включая
+78 fixture-случаев; фикс-след: None-фильтрация шкалы оценки, глагол
+«различаются» для Folds) + tests/api/test_svis08_modeling_http 8/8
+(полный путь naive+ets→compare→select→card→forecast; producer-мост;
+honest legacy) — 54 PASS без skips. Jest scientificModelingSource.test.ts
+61/61 (корпус 78 случаев it.each — паритет рантаймов) +
+svis08-source-wiring.test.tsx 38/38 (равные столбцы/сортировка
+текстом, условия/полные имена/честные «—», метки folds, срез/лента
+absent+partial+полная, buildRows отрицательные и пересекающие ноль
+интервалы не фабрикуются, винтаж/зрелость, панель «—», выбор
+сущностей) — 99 PASS. Регрессии смежных сьют PASS (BacktestComparison/
+Oof/ForecastChart/ForecastAccuracyPanel/TsAnalysisModeling и др.);
+полный Jest test:ci в песочнице упирался в память (7 сьютов SIGKILL
+воркеров — средовая граница), все 7 серийно PASS 115/115. Честная
+граница: реальный Chromium в песочнице недоступен — DOM-пробы в jsdom
+(прецедент SVIS-03…07), геометрия ленты — VM/native гейты SVIS-12/13.
+Средовой ранее существовавший сбой (не дельта задачи):
+tests/api/test_modeling_workflow.py::test_workflow_rejects_catalog_
+only_model_instead_of_fabricating_metrics падает и на чистой базе
+a679a78 (worktree-проверка) — сообщение гейта применимости в среде
+«не реализован; фиктивные метрики запрещены» вместо ожидаемого текста
+матрицы применимости.
+
+### Роуты не затронуты
+Фактическая ASGI-сверка PASS: actual 288 = inventory 288, bindings
+292, entries 678, added/missing пусты (protocols/
+check_routes_evidence.txt; exit 0; известный аддитивный набор
+ADMIN-RESOURCES — прежний, existing_route_semantics_preserved). Ни
+одного нового URL/метода/параметра; дельта HTTP — только опциональные
+поля ответа прогноза с дефолтами. AUTH-00: новых discovery-surfaces
+нет; дельта inventory.json/md — только отпечатки изменённых
+источников и номера строк evidence (роуты/обработчики/политики без
+изменений); fingerprints обновлены inventory.py --write, --check PASS
+(288 API/678 entries); policy_review.json +16 reviewed_sources
+точечной дельтой (модуль/канон/тесты/фикстуры/workflow/ADR/акт/
+local_gates); unittest auth00 63/63 OK; auth00-гейт целиком — INDEX-
+parity FAIL по определению (дельта задачи не staged — правило
+поставки; staging тимлидом: git add --pathspec-from-file=
+scripts/svis08/files.txt), зафиксировано, не переписывалось.
+
+Гейты: новый default svis-modeling (unittest + 2 Jest-сюиты) после
+svis-eda, зеркальный CI .github/workflows/svis_modeling_sources.yml
+(Ubuntu/Windows), docstring/local_gates.py обновлены. Гейт локально
+PASS (21.9 c); семья SVIS + pgv-png-overflow + admin-resources —
+отдельным прогоном (см. protocols/gate_family.txt).
+
+### Финал поставки
+ADR docs/svis08_modeling_sources_adr.md; SOURCE-акт
+scripts/svis08/source_act.md; evidence в scripts/svis08/protocols/.
+Пересборка образов на VM ТРЕБУЕТСЯ: изменён runtime api
+(apps/api/routers/forecasting_session.py, schemas.py,
+visual_producers.py, scientific_modeling_meta.py) и web-бандл
+(packages/ui компоненты + lib/forecasting.ts в standalone/embedded) —
+команды docker compose build api web + up -d api web в чате и
+VM_COMMANDS_SVIS08.md (в пакете и чате); renderer/postgres/caddy не
+менялись. Task-only ZIP по scripts/svis08/files.txt выложен в
+download/ (crc+побайтная сверка pack_zip.py; SHA256 в чате и
+pack_zip_report.json); commit/push/VM secrets не выполнялись.
+
+### Поставка (факт, 2026-12-02)
+После гейтов пойман и исправлен TS-тип (mase_score допускает null в
+строках таблицы; график использует отфильтрованные chartRows;
+payload-каст в tooltip сужен) — npm run typecheck:all PASS; затронутые
+сюиты перепрогнаны (104 PASS), инвентарь --write/--check PASS,
+check_routes exit 0, гейт svis-modeling PASS (22.2 c). Финальный ZIP:
+download/cisstat-svis08-modeling-sources.zip — SHA256
+a8736573c32ad8fdcdd9049f0402e1aff0302b8a18c11c8726f07f6b27f210f2,
+38 файлов, 431925 байт, CRC+побайтная сверка OK
+(pack_zip_report.json); копия выложена в пирируемую директорию
+/home/z/my-project/download/.

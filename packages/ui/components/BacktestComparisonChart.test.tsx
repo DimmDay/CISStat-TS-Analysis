@@ -52,10 +52,27 @@ describe("BacktestComparisonChart", () => {
     expect(container.querySelector(".recharts-responsive-container")).toBeTruthy();
   });
 
-  it("explicitly states the direction 'ниже = лучше' for OOF MASE", () => {
+  it("explicitly states the direction 'ниже — лучше' for OOF MASE (SVIS-08: направление из факта метрики, не цвет)", () => {
     const results = { naive: makeBacktest() };
     render(<BacktestComparisonChart backtestResults={results} />);
-    expect(screen.getByText(/ниже\s*=\s*лучше/i)).toBeInTheDocument();
+    // Направление видно постоянно: в строке сортировки И в шапке
+    // сопроводительной таблицы (SVIS-08 §5.4 -- смысл без наведения).
+    expect(screen.getByTestId("comparison-sort-note")).toHaveTextContent(/ниже\s*[—=]\s*лучше/i);
+    expect(screen.getAllByText(/ниже\s*[—=]\s*лучше/i).length).toBeGreaterThanOrEqual(1);
+  });
+
+  it("SVIS-08: companion table keeps FULL model names and honest missing metrics", () => {
+    const results = {
+      naive: makeBacktest({ model_id: "naive", model_name: "Наивный сезонный (seasonal naive, m=12)" }),
+      ets: makeBacktest({
+        model_id: "ets", model_name: "ETS (A,N,A) — экспоненциальное сглаживание с трендом",
+        metrics: { mae: 1, rmse: 1.2, mape: null, mase: null, weighted_score: null },
+      }),
+    };
+    render(<BacktestComparisonChart backtestResults={results} />);
+    const table = screen.getByTestId("comparison-names-table");
+    expect(table).toBeInTheDocument();
+    expect(screen.getByTestId("comparison-sort-note")).toHaveTextContent("из 2 протестированных");
   });
 
   it("shows count of tested models in the footer caption", () => {

@@ -9,6 +9,10 @@
 // «Точность этого прогноза» запрещена -- платформа не обещает недостижимое.
 
 import type { ForecastRun } from "../lib/forecasting";
+import {
+  accuracySourceLine,
+  horizonMaturityNote,
+} from "../lib/scientificModelingSource";
 // PGV-12: «Скачать PNG» ожидаемой точности (html_cards -- печать из
 // frozen данных выпуска; freeze в момент POST /forecast и GET /forecast/{id}).
 import { VisualExportButton } from "./VisualExportButton";
@@ -29,6 +33,12 @@ function formatMetric(value: number | null | undefined): string {
 export function ForecastAccuracyPanel({ run }: { run: ForecastRun }) {
   const accuracy = run.expected_accuracy ?? {};
   const coverage = run.prediction_interval_coverage;
+  // SVIS-08: винтаж метрик (run/горизонт/folds/карта) и зрелость
+  // горизонтов -- из аддитивного expected_accuracy_source; отсутствие
+  // источника -- честное отсутствие строк (не фабрикация).
+  const source = (run.expected_accuracy_source ?? null) as Record<string, unknown> | null;
+  const sourceNote = source ? accuracySourceLine({ expected_accuracy_source: source }) : null;
+  const maturityNote = source ? horizonMaturityNote(source, run.horizon) : null;
 
   return (
     <div className="rounded-lg border border-neutral-200 bg-white p-4" data-testid="forecast-accuracy-panel">
@@ -53,6 +63,16 @@ export function ForecastAccuracyPanel({ run }: { run: ForecastRun }) {
         известна только после наступления будущего. Ниже — историческая точность той
         же модели на скользящих фолдах бэктеста.
       </p>
+      {sourceNote && (
+        <p className="mb-2 text-[11px] text-neutral-600" data-testid="accuracy-source-note">
+          {sourceNote}
+        </p>
+      )}
+      {maturityNote && (
+        <p className="mb-2 text-[11px] text-amber-700" data-testid="accuracy-horizon-maturity">
+          {maturityNote}
+        </p>
+      )}
       <dl className="grid grid-cols-2 gap-2 sm:grid-cols-5" data-testid="accuracy-grid">
         {METRIC_LABELS.map((metric) => (
           <div

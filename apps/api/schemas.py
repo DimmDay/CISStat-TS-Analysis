@@ -4296,6 +4296,21 @@ class ForecastRunResponse(BaseModel):
         default_factory=dict,
         description="Ожидаемая точность ПО РЕЗУЛЬТАТАМ БЭКТЕСТА карты + mse=rmse^2",
     )
+    cutoff_label: Optional[str] = Field(
+        None,
+        description=(
+            "SVIS-08: срез (cutoff/origin) -- последняя фактическая метка "
+            "истории; отсутствие -- None (не фабрикуется)"
+        ),
+    )
+    expected_accuracy_source: Optional[Dict[str, Any]] = Field(
+        None,
+        description=(
+            "SVIS-08: винтаж метрик expected_accuracy (Model Card "
+            "performance/backtest: run, горизонт, folds, метод, дата карты); "
+            "отсутствие -- None"
+        ),
+    )
     prediction_interval_coverage: Optional[float] = Field(
         None,
         description="Фактическое покрытие OOF-точек (только empirical_oof_quantile, §4.3)",
