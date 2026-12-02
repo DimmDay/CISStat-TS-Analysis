@@ -10103,6 +10103,15 @@
     "scripts/svis08/fixtures/modeling_source_fixtures.json",
     ".github/workflows/svis_modeling_sources.yml",
     "docs/svis08_modeling_sources_adr.md",
-    "scripts/svis08/source_act.md"
+    "scripts/svis08/source_act.md",
+    "apps/api/visual_artifacts.py",
+    "packages/ui/lib/visualExports.svis09.test.ts",
+    "packages/ui/components/VisualExportButton.tsx",
+    "packages/ui/components/svis09-export-wiring.test.tsx",
+    "tests/unit/test_svis09_print_identity.py",
+    "tests/api/test_svis09_export_binding_http.py",
+    ".github/workflows/svis_freeze.yml",
+    "docs/svis09_freeze_adr.md",
+    "scripts/svis09/source_act.md"
   ]
 }

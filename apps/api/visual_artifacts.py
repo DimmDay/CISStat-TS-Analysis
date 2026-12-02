@@ -724,17 +724,25 @@ def visual_result_producer_key(payload: dict[str, Any]) -> str:
 
 
 def print_snapshot_producer_key(payload: dict[str, Any]) -> str:
-    """pgv.print_snapshot:{view_id}:{digest|reason} -- снапшот
-    идентичен frozen результату; подмена контента при том же ключе --
-    конфликт (честная 409-семантика).
+    """SVIS-09 v2: вшитая версионированная print identity -- ключ
+    pgv.print_snapshot:v2:{view_id}:{identity_digest}; identity
+    учитывает profile, значимые metadata/selection, ПОЛНЫЙ sha256
+    screen SVG/content digest, presentation/builder/layout versions и
+    закреплённую renderer-среду: повтор идентичного запроса не создаёт
+    дубль, любой значимый диф -- другой immutable снапшот.
 
-    PGV-10 (аддитивно): снапшот с frozen экранным SVG несёт его sha256
-    в identity (pgv.print_snapshot:{view_id}:{digest}:{svg16}) -- иной
-    frozen print input (другая геометрия того же результата) является
-    ДРУГИМ immutable снапшотом (§8 «старые snapshots не переписываются»;
-    AC08: скрытой подмены отображения нет), а не конфликтом ключа."""
+    Legacy-совместимость (SVIS-09 «старые bytes/refs не меняются»,
+    «historical v1 без current-session fallback»): payload БЕЗ
+    print_identity даёт прежний ключ байт-в-байт --
+    pgv.print_snapshot:{view_id}:{digest|reason}[:svg16] (PGV-10);
+    исторические снапшоты остаются находимыми и не переписываются."""
     view_id = _str(payload.get("view_id")) or "unknown"
     result = _rec(payload.get("result"))
+    embedded = result.get("print_identity")
+    if isinstance(embedded, dict):
+        identity_digest = _str(embedded.get("digest"))
+        if identity_digest:
+            return f"pgv.print_snapshot:v2:{view_id}:{identity_digest}"
     identity = _str(result.get("result_digest")) or _str(
         result.get("result_digest_reason")
     ) or "unknown"

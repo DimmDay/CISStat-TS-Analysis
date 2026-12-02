@@ -1310,6 +1310,18 @@ def request_visual_export_route(
             },
         )
     subject, session_id = _subject_and_session(request)
+    # SVIS-09: resolved display selection клиента (subview/series/
+    # entity/window/sort/filter) -- объект скалярных значений; валидация
+    # allowlist вида -- в request_visual_export (до создания артефакта).
+    raw_selection = payload.get("selection")
+    if raw_selection is not None and not isinstance(raw_selection, dict):
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "code": "invalid_selection",
+                "message": "display selection обязана быть объектом",
+            },
+        )
     try:
         outcome = request_visual_export(
             run_id,
@@ -1324,6 +1336,7 @@ def request_visual_export_route(
             ),
             expected_data_revision=expected_data_revision,
             date_column=str(payload.get("date_column") or "").strip() or None,
+            selection=raw_selection,
             render_requested_at=_now_iso_for_export(),
         )
     except UnknownExportView as exc:

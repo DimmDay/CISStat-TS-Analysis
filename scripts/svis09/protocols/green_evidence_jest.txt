@@ -1,0 +1,8 @@
+PASS packages/ui/components/svis09-export-wiring.test.tsx
+PASS packages/ui/lib/visualExports.svis09.test.ts
+
+Test Suites: 2 passed, 2 total
+Tests:       9 passed, 9 total
+Snapshots:   0 total
+Time:        2.072 s
+Ran all test suites within paths "packages/ui/lib/visualExports.svis09.test.ts", "packages/ui/components/svis09-export-wiring.test.tsx".

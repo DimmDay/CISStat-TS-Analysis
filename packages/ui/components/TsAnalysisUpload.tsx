@@ -133,6 +133,14 @@ import {
 } from "./DistributionCharts";
 import { TimeSeriesLineChart, type TimeSeriesChartData } from "./TimeSeriesLineChart";
 import { VisualExportButton, VisualExportChartScope } from "./VisualExportButton";
+// SVIS-09: response-bound identity показанных frozen результатов -- ОДИН
+// GET /visual-sources в момент показа; кнопки переиспользуют сохранённое
+// (клик не делает свежего «доказательства показа», §6 SVIS-09).
+import {
+  listVisualSources,
+  resolveCurrentRunForExport,
+  type VisualSourceIdentity,
+} from "../lib/visualExports";
 import { DecompositionBadges, type DecompositionData } from "./DecompositionBadges";
 import { DecompositionSeriesChart, type DecompositionSeriesData } from "./DecompositionSeriesChart";
 // SVIS-05 (эталонный источник «Загрузка», §6 SVIS-05): общие presenters
@@ -493,6 +501,44 @@ export function TsAnalysisUpload() {
   const [statsLoading, setStatsLoading] = useState(false);
   const [distribution, setDistribution] = useState<DistributionChartData | null>(null);
   const [distributionLoading, setDistributionLoading] = useState(false);
+
+  // ── SVIS-09: response-bound identity показанных frozen результатов
+  // остановки «Загрузка» (view_id -> result_ref/context/data_revision).
+  // Захват -- В МОМЕНТ ПОКАЗА (uploadData), один запрос на остановку;
+  // неудача -- честное отсутствие (кнопки идут legacy-потоком). ──
+  const [exportIdentities, setExportIdentities] = useState<
+    Record<string, VisualSourceIdentity> | null
+  >(null);
+  useEffect(() => {
+    if (!uploadData) return;
+    let cancelled = false;
+    void (async () => {
+      const run = await resolveCurrentRunForExport();
+      if (!run.ok || !run.data?.run_id) return;
+      const result = await listVisualSources(run.data.run_id);
+      if (cancelled || !result.ok || !result.data) return;
+      const map: Record<string, VisualSourceIdentity> = {};
+      for (const source of result.data.sources ?? []) {
+        if (source.latest_result) {
+          map[source.view_id] = {
+            result_ref: source.latest_result.result_ref ?? null,
+            context_id: source.latest_result.context_id ?? null,
+            data_revision: source.latest_result.data_revision ?? null,
+            digest: source.latest_result.digest ?? null,
+          };
+        }
+      }
+      if (!cancelled) setExportIdentities(map);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [uploadData]);
+  const identityFor = useCallback(
+    (viewId: string): VisualSourceIdentity | null =>
+      exportIdentities?.[viewId] ?? null,
+    [exportIdentities],
+  );
   // ── Остановка «График» (2026-08-14): линейный график + декомпозиция ──
   const [timeseries, setTimeseries] = useState<TimeSeriesChartData | null>(null);
   const [timeseriesLoading, setTimeseriesLoading] = useState(false);
@@ -1982,10 +2028,10 @@ export function TsAnalysisUpload() {
 
                   <div className="flex flex-wrap items-center gap-2 mb-2">
                     {overviewTab === "preview" && (
-                      <VisualExportButton viewId="upload.overview.preview" dateColumn={confidentDateCol} label="Скачать PNG: превью датасета" compact />
+                      <VisualExportButton viewId="upload.overview.preview" dateColumn={confidentDateCol} sourceIdentity={identityFor("upload.overview.preview")} label="Скачать PNG: превью датасета" compact />
                     )}
                     {overviewTab === "columns" && (
-                      <VisualExportButton viewId="upload.overview.tech_table" dateColumn={confidentDateCol} label="Скачать PNG: типы колонок" compact />
+                      <VisualExportButton viewId="upload.overview.tech_table" dateColumn={confidentDateCol} sourceIdentity={identityFor("upload.overview.tech_table")} label="Скачать PNG: типы колонок" compact />
                     )}
                   </div>
 
@@ -2223,13 +2269,13 @@ export function TsAnalysisUpload() {
                       ariaLabel="Научное представление: линейный график ряда признака"
                     >
                       <FigureSection testId="figure-section-series" title="Линейный график">
-                        <VisualExportChartScope viewId="upload.chart.series" dateColumn={timeseries?.date_column ?? confidentDateCol} label="линейный график признака">
+                        <VisualExportChartScope viewId="upload.chart.series" dateColumn={timeseries?.date_column ?? confidentDateCol} sourceIdentity={identityFor("upload.chart.series")} selection={selectedFeature ? { selected_column: selectedFeature } : undefined} label="линейный график признака">
                           <TimeSeriesLineChart data={timeseries} loading={timeseriesLoading} />
                         </VisualExportChartScope>
                       </FigureSection>
                       <FigureSection testId="figure-section-decomposition" title="Декомпозиция" className="mt-4">
                         <div className="flex items-center justify-end gap-2 mb-1">
-                          <VisualExportButton viewId="upload.chart.decomposition_shares" dateColumn={confidentDateCol} label="Скачать PNG: доли компонент" compact />
+                          <VisualExportButton viewId="upload.chart.decomposition_shares" dateColumn={confidentDateCol} sourceIdentity={identityFor("upload.chart.decomposition_shares")} label="Скачать PNG: доли компонент" compact />
                         </div>
                         <p className="text-[11px] text-neutral-500 mb-2">
                           Доля дисперсии ряда, объяснимая каждой компонентой (Тренд/Сезонность/Цикличность/Остаток) — не абсолютные величины, а вклад в % от общей изменчивости.
@@ -2242,7 +2288,7 @@ export function TsAnalysisUpload() {
                         />
                         {decompositionRequested && (
                           <div className="mt-3">
-                            <VisualExportChartScope viewId="upload.chart.decomposition_series" dateColumn={confidentDateCol} label="компоненты декомпозиции">
+                            <VisualExportChartScope viewId="upload.chart.decomposition_series" dateColumn={confidentDateCol} sourceIdentity={identityFor("upload.chart.decomposition_series")} selection={selectedFeature ? { selected_column: selectedFeature } : undefined} label="компоненты декомпозиции">
                               <DecompositionSeriesChart data={decompositionSeries} loading={decompositionLoading} />
                             </VisualExportChartScope>
                           </div>
@@ -2278,7 +2324,7 @@ export function TsAnalysisUpload() {
                             </div>
                           ) : (
                             <>
-                              <VisualExportChartScope viewId="upload.distribution.scatter" dateColumn={confidentDateCol} label="точечный график">
+                              <VisualExportChartScope viewId="upload.distribution.scatter" dateColumn={confidentDateCol} sourceIdentity={identityFor("upload.distribution.scatter")} selection={selectedFeature ? { selected_column: selectedFeature } : undefined} label="точечный график">
                                 <ScatterDistributionChart data={distribution} />
                               </VisualExportChartScope>
                               <SamplingBadge data={distribution} />
@@ -2291,7 +2337,7 @@ export function TsAnalysisUpload() {
                               <Loader2 size={14} className="animate-spin" aria-hidden="true" />
                             </div>
                           ) : (
-                            <VisualExportChartScope viewId="upload.distribution.histogram" dateColumn={confidentDateCol} label="гистограмма">
+                            <VisualExportChartScope viewId="upload.distribution.histogram" dateColumn={confidentDateCol} sourceIdentity={identityFor("upload.distribution.histogram")} selection={selectedFeature ? { selected_column: selectedFeature } : undefined} label="гистограмма">
                               <HistogramDistributionChart data={distribution} />
                             </VisualExportChartScope>
                           )}
@@ -2302,7 +2348,7 @@ export function TsAnalysisUpload() {
                               <Loader2 size={14} className="animate-spin" aria-hidden="true" />
                             </div>
                           ) : (
-                            <VisualExportChartScope viewId="upload.distribution.kde" dateColumn={confidentDateCol} label="KDE">
+                            <VisualExportChartScope viewId="upload.distribution.kde" dateColumn={confidentDateCol} sourceIdentity={identityFor("upload.distribution.kde")} selection={selectedFeature ? { selected_column: selectedFeature } : undefined} label="KDE">
                               <KdeDistributionChart data={distribution} />
                             </VisualExportChartScope>
                           )}
@@ -2578,7 +2624,7 @@ export function TsAnalysisUpload() {
                     <Metric label="Всего строк" value={formatNum(uploadData!.quality.rows_total)} />
                     <Metric label="Дубликатов" value={String(uploadData!.quality.duplicates)} />
                     <div className="col-span-2 md:col-span-4">
-                      <VisualExportButton viewId="upload.quality.teaser" dateColumn={confidentDateCol} label="Скачать PNG: показатели качества" compact />
+                      <VisualExportButton viewId="upload.quality.teaser" dateColumn={confidentDateCol} sourceIdentity={identityFor("upload.quality.teaser")} label="Скачать PNG: показатели качества" compact />
                     </div>
                   </div>
                   {(uploadData!.quality.cols_with_missing > 0 || uploadData!.quality.cols_with_outliers > 0 || uploadData!.quality.duplicates > 0) && (

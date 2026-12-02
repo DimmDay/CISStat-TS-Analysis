@@ -126,6 +126,19 @@ export function resolveCurrentRunForExport(): Promise<ApiResult<{ run_id: string
   );
 }
 
+/**
+ * SVIS-09: response-bound identity показанного frozen результата
+ * (result_ref/context/data_revision). UI СОХРАНЯЕТ её в момент показа
+ * и переиспользует при экспорте -- клик не делает свежего
+ * «доказательства показа» (§6 SVIS-09, строка 1).
+ */
+export interface VisualSourceIdentity {
+  result_ref: string | null;
+  context_id: string | null;
+  data_revision: number | null;
+  digest: string | null;
+}
+
 export interface RequestVisualExportInput {
   runId: string;
   viewId: string;
@@ -133,8 +146,45 @@ export interface RequestVisualExportInput {
   screenSvg?: string | null;
   /** CAS: контекст, который видит аналитик (context_id трассы). */
   expectedContextId?: string | null;
+  /**
+   * SVIS-09: response-bound привязка -- result_ref показанного ответа
+   * (бэкенд сверяет связь ДО создания артефакта; расхождение -- 409).
+   */
+  resultRef?: string | null;
+  /** SVIS-09: ревизия данных показанного ответа (CAS -- 409 при гонке). */
+  expectedDataRevision?: number | null;
+  /**
+   * SVIS-09: resolved display selection (active subview/series/entity/
+   * window/table sort/filter) -- значимая метадата print identity.
+   */
+  selection?: Record<string, string | number | boolean | null> | null;
   profileId?: string;
   dateColumn?: string | null;
+}
+
+/**
+ * SVIS-09: captureVisualSourceIdentity -- ОДНОКРАТНЫЙ захват identity
+ * последнего frozen результата view (GET /visual-sources) в МОМЕНТ
+ * ПОКАЗА; view без frozen результата/сеть недоступны -- честное null
+ * (не фабрикация).
+ */
+export async function captureVisualSourceIdentity(
+  runId: string,
+  viewId: string,
+): Promise<VisualSourceIdentity | null> {
+  const result = await listVisualSources(runId);
+  if (!result.ok || !result.data) return null;
+  const source = (result.data.sources ?? []).find(
+    (item) => item.view_id === viewId,
+  );
+  const latest = source?.latest_result ?? null;
+  if (!latest) return null;
+  return {
+    result_ref: latest.result_ref ?? null,
+    context_id: latest.context_id ?? null,
+    data_revision: latest.data_revision ?? null,
+    digest: latest.digest ?? null,
+  };
 }
 
 /** POST /visuals: поставить PNG-экспорт view в очередь (202). */
@@ -146,6 +196,14 @@ export function requestVisualExport(
     ...(input.profileId ? { profile_id: input.profileId } : {}),
     ...(input.screenSvg ? { screen_svg: input.screenSvg } : {}),
     ...(input.expectedContextId ? { expected_context_id: input.expectedContextId } : {}),
+    // SVIS-09: response-bound identity + resolved display selection.
+    ...(input.resultRef ? { result_ref: input.resultRef } : {}),
+    ...(typeof input.expectedDataRevision === "number"
+      ? { expected_data_revision: input.expectedDataRevision }
+      : {}),
+    ...(input.selection && Object.keys(input.selection).length > 0
+      ? { selection: input.selection }
+      : {}),
     ...(input.dateColumn ? { date_column: input.dateColumn } : {}),
   };
   return requestJson<VisualExportOutcome>(

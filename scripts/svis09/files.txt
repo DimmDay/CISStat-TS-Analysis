@@ -1,0 +1,34 @@
+# SVIS-09 — task-only поставка (AGENTS.md: только файлы текущей задачи)
+# База main@e23d90c (SVIS-08); commit/push не выполняются.
+# Runtime api + web: пересборка образов на VM требуется (см. delivery.json).
+.github/workflows/svis_freeze.yml
+apps/api/routers/documentation.py
+apps/api/visual_artifacts.py
+apps/api/visual_exports.py
+docs/auth00/inventory.json
+docs/auth00/inventory.md
+docs/auth00/policy_review.json
+docs/svis09_freeze_adr.md
+packages/ui/components/TsAnalysisUpload.tsx
+packages/ui/components/VisualExportButton.tsx
+packages/ui/components/svis09-export-wiring.test.tsx
+packages/ui/lib/visualExports.svis09.test.ts
+packages/ui/lib/visualExports.ts
+scripts/local_gates.py
+scripts/svis09/VM_COMMANDS_SVIS09.md
+scripts/svis09/delivery.json
+scripts/svis09/files.txt
+scripts/svis09/pack_zip.py
+scripts/svis09/source_act.md
+scripts/svis09/protocols/check_routes_evidence.txt
+scripts/svis09/protocols/gate_svis_freeze.txt
+scripts/svis09/protocols/gate_family.txt
+scripts/svis09/protocols/red_evidence_python.txt
+scripts/svis09/protocols/red_evidence_http.txt
+scripts/svis09/protocols/red_evidence_jest.txt
+scripts/svis09/protocols/red_evidence_jest_wiring.txt
+scripts/svis09/protocols/green_evidence_python.txt
+scripts/svis09/protocols/green_evidence_jest.txt
+tests/api/test_svis09_export_binding_http.py
+tests/unit/test_svis09_print_identity.py
+worklog/worklog13.md

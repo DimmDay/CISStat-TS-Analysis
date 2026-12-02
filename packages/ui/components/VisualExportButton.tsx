@@ -15,11 +15,12 @@
 //                     source_unavailable, screen_svg_required, ...);
 //   disabled+reason : view без frozen результата (export_ready=false).
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   requestVisualExport,
   resolveCurrentRunForExport,
   visualExportErrorText,
+  type VisualSourceIdentity,
 } from "../lib/visualExports";
 import { serializeChartSvgSafe } from "../lib/serializeChartSvg";
 
@@ -36,6 +37,23 @@ export interface VisualExportButtonProps {
   getScreenSvg?: () => string | null;
   /** Дата отображаемого вида; null — ещё не выбрана, undefined — server fallback. */
   dateColumn?: string | null;
+  /**
+   * SVIS-09: захватить response-bound identity (result_ref/context/
+   * data_revision) В МОМЕНТ ПОКАЗА -- один GET /visual-sources на
+   * маунт; клик переиспользует сохранённое (без свежего «доказательства
+   * показа»). Не удался -- честный legacy-поток без identity.
+   */
+  captureIdentity?: boolean;
+  /**
+   * SVIS-09: resolved display selection (active subview/series/entity/
+   * window/table sort/filter) -- значимая метадата print identity.
+   */
+  selection?: Record<string, string | number | boolean | null>;
+  /**
+   * SVIS-09: готовая response-bound identity (если показывающий
+   * компонент уже сохранил её) -- приоритет над self-capture.
+   */
+  sourceIdentity?: VisualSourceIdentity | null;
   /** view без frozen результата (visual-sources export_ready=false). */
   disabled?: boolean;
   /** Честная причина disabled (показывается в title/рядом). */
@@ -54,11 +72,32 @@ export function VisualExportButton({
   label = "Скачать PNG",
   getScreenSvg,
   dateColumn,
+  captureIdentity = false,
+  selection,
+  sourceIdentity = null,
   disabled = false,
   disabledReason = null,
   compact = false,
 }: VisualExportButtonProps) {
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
+  // SVIS-09: identity, СОХРАНЁННАЯ в момент показа (не на клик).
+  const identityRef = useRef<VisualSourceIdentity | null>(null);
+  useEffect(() => {
+    if (!captureIdentity) return;
+    let cancelled = false;
+    void (async () => {
+      const { captureVisualSourceIdentity } = await import("../lib/visualExports");
+      const run = await resolveCurrentRunForExport();
+      if (!run.ok || !run.data?.run_id) return;
+      const identity = await captureVisualSourceIdentity(run.data.run_id, viewId);
+      if (!cancelled && identity) {
+        identityRef.current = identity;
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [captureIdentity, viewId]);
   const blocked = disabled || dateColumn === null;
   const blockedReason = disabledReason ?? (dateColumn === null
     ? "Для экспорта PNG выберите временную колонку на остановке «Структура»."
@@ -89,13 +128,20 @@ export function VisualExportButton({
       });
       return;
     }
+    // SVIS-09: response-bound identity, СОХРАНЁННАЯ при показе
+    // (приоритет у явно переданной sourceIdentity); сохранённой нет --
+    // честный legacy-поток без result_ref.
+    const identity = sourceIdentity ?? identityRef.current;
     // 3) POST /visuals: freeze -> snapshot -> V01 -> PNG job (202).
     const outcome = await requestVisualExport({
       runId: run.data.run_id,
       viewId,
       screenSvg,
       dateColumn,
-      expectedContextId: run.data.context_id ?? null,
+      expectedContextId: identity?.context_id ?? run.data.context_id ?? null,
+      resultRef: identity?.result_ref ?? null,
+      expectedDataRevision: identity?.data_revision ?? null,
+      selection: selection ?? null,
     });
     if (!outcome.ok || !outcome.data) {
       setPhase({
@@ -105,7 +151,7 @@ export function VisualExportButton({
       return;
     }
     setPhase({ kind: "queued", jobId: outcome.data.job.job_id });
-  }, [phase.kind, getScreenSvg, viewId, dateColumn, blocked]);
+  }, [phase.kind, getScreenSvg, viewId, dateColumn, blocked, selection, sourceIdentity]);
 
   const isQueued = phase.kind === "queued";
   return (
@@ -160,12 +206,19 @@ export function VisualExportChartScope({
   viewId,
   label,
   dateColumn,
+  captureIdentity,
+  selection,
+  sourceIdentity,
   children,
   className = "",
 }: {
   viewId: string;
   label: string;
   dateColumn?: string | null;
+  /** SVIS-09: см. VisualExportButton (captureIdentity/selection/sourceIdentity). */
+  captureIdentity?: boolean;
+  selection?: Record<string, string | number | boolean | null>;
+  sourceIdentity?: VisualSourceIdentity | null;
   children: React.ReactNode;
   className?: string;
 }) {
@@ -179,6 +232,9 @@ export function VisualExportChartScope({
         viewId={viewId}
         label={`Скачать PNG: ${label}`}
         dateColumn={dateColumn}
+        captureIdentity={captureIdentity}
+        selection={selection}
+        sourceIdentity={sourceIdentity}
         compact
         getScreenSvg={() => serializeChartSvgSafe(() => ref.current)}
       />

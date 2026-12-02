@@ -91,6 +91,146 @@ class InvalidScreenSvg(VisualExportError):
     (защита в глубину до санитайзера контейнера, AC19)."""
 
 
+# ── SVIS-09: версионированный print identity и display selection ─────
+
+#: Версия identity печатного снимка (разделена с identity результата):
+#: учитывает profile, значимые metadata/selection, ПОЛНЫЙ sha256
+#: screen SVG/content digest, presentation/builder/layout versions и
+#: digest закреплённой renderer-среды. Повтор идентичного запроса не
+#: создаёт дубль; иной значимый диф -- другой immutable print input.
+PRINT_IDENTITY_VERSION = "pgv.print_identity/2"
+
+#: Версия builder'а identity/снапшота (меняется вместе с механикой
+#: сборки -- иначе identity не отражала бы изменившийся печатный вход).
+PRINT_IDENTITY_BUILDER_VERSION = "visual_exports/2"
+
+
+def _renderer_env_digest_of(renderer_env: Mapping[str, Any]) -> str:
+    """sha256 каноничного renderer_env (закреплённая среда рендера
+    входит в print identity -- SVIS-09)."""
+    from apps.api.artifact_store import artifact_content_sha256, canonical_json_bytes
+
+    return artifact_content_sha256(canonical_json_bytes(dict(renderer_env)))
+
+
+def build_print_identity(
+    *,
+    view_id: str,
+    result_ref: Optional[str],
+    result_digest: Optional[str],
+    screen_svg_sha256: Optional[str],
+    profile_id: str,
+    selection: Mapping[str, Any],
+    renderer_env_digest: str,
+) -> dict[str, Any]:
+    """Канонический payload identity печатного снимка (pgv.print_identity/2)
+    из ФАКТИЧЕСКИХ фактов (spec §6 SVIS-09 строка 4: «Версионированный
+    print identity учитывает profile, значимые metadata/selection, full
+    SVG/content digest и presentation/builder/layout versions»)."""
+    from apps.api.print_schema import (
+        PRINT_SNAPSHOT_SCHEMA_VERSION,
+        load_print_schema,
+    )
+
+    return {
+        "identity_version": PRINT_IDENTITY_VERSION,
+        "view_id": str(view_id),
+        "result_ref": str(result_ref) if result_ref else None,
+        "result_digest": str(result_digest) if result_digest else None,
+        # ПОЛНЫЙ sha256 экранного SVG (не усечённый префикс) -- «hidden
+        # series» и любая геометрия меняют identity.
+        "screen_svg_sha256": (
+            str(screen_svg_sha256) if screen_svg_sha256 else None
+        ),
+        "profile_id": str(profile_id),
+        # Resolved display selection (subview/series/entity/window/sort/
+        # filter) -- значимая метадата: иная выборка -- иной print input.
+        "selection": {
+            str(key): selection[key]
+            for key in sorted(selection, key=lambda k: str(k))
+        },
+        "renderer_env_digest": str(renderer_env_digest),
+        # Версии представления/сборщика/раскладки.
+        "presentation_version": PRINT_SNAPSHOT_SCHEMA_VERSION,
+        "builder_version": PRINT_IDENTITY_BUILDER_VERSION,
+        "layout_version": (
+            f"{load_print_schema()['schema_version']}:{profile_id}"
+        ),
+    }
+
+
+def print_identity_digest(identity: Mapping[str, Any]) -> str:
+    """sha256 каноничного payload identity (детерминирован)."""
+    from apps.api.artifact_store import artifact_content_sha256, canonical_json_bytes
+
+    return artifact_content_sha256(canonical_json_bytes(dict(identity)))
+
+
+def display_selection_allowlist(view_id: str) -> set[str]:
+    """Разрешённые ключи display selection вида: trusted view_params
+    реестра + аддитивный display_selection (subview/sort/filter и пр.),
+    если сайт его объявил; неизвестный вид -- пустое множество."""
+    site = _site_for(view_id)
+    if site is None:
+        return set()
+    allowlist = {str(key) for key in site.get("view_params", [])}
+    allowlist |= {str(key) for key in site.get("display_selection", [])}
+    return allowlist
+
+
+def validate_display_selection(
+    view_id: str, selection: Optional[Mapping[str, Any]]
+) -> dict[str, Any]:
+    """Resolved display selection клиента: ключи -- только из allowlist
+    вида; значения -- скаляры/None (канонизируемы). Отказ ДО создания
+    артефакта (SVIS-09: связи проверяются до freeze); None -- {}."""
+    if selection is None:
+        return {}
+    if not isinstance(selection, Mapping):
+        raise VisualExportError(
+            "unknown_selection: display selection обязана быть объектом"
+        )
+    allowlist = display_selection_allowlist(view_id)
+    validated: dict[str, Any] = {}
+    for raw_key, value in selection.items():
+        key = str(raw_key)
+        if key not in allowlist:
+            raise VisualExportError(
+                f"unknown_selection: ключ {key!r} вне allowlist вида "
+                f"{view_id!r} (проверка связи ДО создания артефакта)"
+            )
+        if value is not None and not isinstance(value, (str, int, float, bool)):
+            raise VisualExportError(
+                f"unknown_selection: значение ключа {key!r} не является "
+                "скаляром (resolved display selection сериализуема)"
+            )
+        validated[key] = value
+    return validated
+
+
+def _default_renderer_env() -> dict[str, Any]:
+    """Закреплённая среда рендера печатного снимка (факты PGV-08/09:
+    renderer/fonts pinned; dependency_status unknown -- честное
+    отсутствие сведений о живом контейнере)."""
+    return {
+        "dependency_status": "unknown",
+        "unavailable_reason": None,
+        "renderer_version": "print-renderer/1",
+        "font_profile": "print-fonts-dejavu/1",
+    }
+
+
+def _run_dataset_fingerprint(run_id: str) -> Optional[str]:
+    """dataset_fingerprint durable-запуска (provenance SVIS-09);
+    запуск недоступен -- None (не фабрикация)."""
+    from apps.api.research_runs import get_research_run_store
+
+    run = get_research_run_store().get_run(run_id)
+    if run is None:
+        return None
+    return getattr(run, "dataset_fingerprint", None) or None
+
+
 # ── Реестр/скоуп (spec §5/§13: «Все render sites этих stops») ─────────
 
 
@@ -928,11 +1068,20 @@ def build_visual_print_snapshot(
     expected_data_revision: Optional[int] = None,
     date_column: Optional[str] = None,
     render_requested_at: str,
+    selection_values: Optional[Mapping[str, Any]] = None,
+    binding: Optional[Mapping[str, Any]] = None,
+    print_identity: Optional[Mapping[str, Any]] = None,
 ) -> dict[str, Any]:
     """Сборка pgv.visual_print_snapshot/1 из frozen visual_result
     (ЧИСТАЯ функция от durable-фактов; правила PGV-01 -- валидатор).
     screen_svg замораживается в recharts-секции с sha256 (identity
-    print input'а включает геометрию -- AC08)."""
+    print input'а включает геометрию -- AC08).
+
+    SVIS-09 (аддитивно): снапшот несёт полный состав -- warnings из
+    frozen факта, counts/legend_ordering (честный lift из frozen data:
+    отсутствие -- {}/None, не фабрикация), provenance из durable-
+    фактов, честную binding-метку (response_bound|latest) и вшитую
+    версионированную print identity (pgv.print_identity/2)."""
     from apps.api.print_schema import (
         PRINT_SNAPSHOT_SCHEMA_VERSION,
         load_visual_registry,
@@ -970,6 +1119,9 @@ def build_visual_print_snapshot(
             "title": section_spec.get("title"),
             "units": [dict(unit) for unit in units] or [{"value": None, "reason": "dimensionless"}],
             "axes": [],
+            # SVIS-09: порядок легенды секции -- из frozen data (пустой
+            # список -- легенда не декларирована печатной формой; честный
+            # unknown снапшота -- в верхнем legend_ordering).
             "legend_ordering": [],
             "table_headings": None,
             "heatmap_scale": None,
@@ -987,6 +1139,9 @@ def build_visual_print_snapshot(
             ]
             section["screen_svg"] = screen_svg
             section["screen_svg_sha256"] = _screen_svg_digest(screen_svg)
+            legend = data.get("legend_ordering")
+            if isinstance(legend, list):
+                section["legend_ordering"] = [str(item) for item in legend]
         elif kind == "html_table":
             # PGV-11: композиция может нести динамические заголовки из
             # frozen данных (AC02: bins зависят от данных -- заголовки
@@ -1050,6 +1205,8 @@ def build_visual_print_snapshot(
     from apps.api.artifact_store import canonical_json_bytes
 
     artifact_data_revision = getattr(result_artifact, "data_revision", None)
+    # durable-refs результата -- для provenance (SVIS-09).
+    artifact_refs = getattr(result_artifact, "refs", None) or {}
     snapshot: dict[str, Any] = {
         "schema_version": PRINT_SNAPSHOT_SCHEMA_VERSION,
         "view_id": site_view_id,
@@ -1105,10 +1262,64 @@ def build_visual_print_snapshot(
             "parameters": trusted_params,
         },
         "selection": {
-            "allowlist": view_params,
-            "values": dict(trusted_params),
+            "allowlist": sorted(
+                set(view_params)
+                | {str(key) for key in site.get("display_selection", [])}
+            ),
+            # SVIS-09: trusted параметры + resolved display selection
+            # клиента (проверены на allowlist ДО создания артефакта).
+            "values": {
+                **dict(trusted_params),
+                **(dict(selection_values) if selection_values else {}),
+            },
         },
         "sampling": dict(sampling),
+        # ── SVIS-09: полный состав frozen снапшота (spec §6 строка 3) ──
+        # warnings -- ИЗ frozen факта (пустой frozen список -- пустой
+        # список, не фабрикация).
+        "warnings": [
+            str(item) for item in (result_payload.get("warnings") or [])
+        ],
+        # counts -- честный lift из frozen data (отсутствие -- {},
+        # не нули); legend_ordering снапшота -- честный lift (None --
+        # неизвестно, не выдумка).
+        "counts": (
+            dict(data["counts"])
+            if isinstance(data.get("counts"), dict)
+            else {}
+        ),
+        "legend_ordering": (
+            [str(item) for item in data["legend_ordering"]]
+            if isinstance(data.get("legend_ordering"), list)
+            else None
+        ),
+        # provenance -- durable-факты результата/датасета (отсутствие --
+        # None, не выдумка).
+        "provenance": {
+            "execution_ref": (execution.get("execution_ref") or None),
+            "producer_origin": parameters.get("origin"),
+            # dataset/provenance: refs результата (SVIS-02 extra_refs)
+            # либо durable-факт датасета запуска; отсутствие -- None.
+            "dataset_fingerprint": (
+                artifact_refs.get("dataset_fingerprint")
+                if isinstance(artifact_refs, Mapping)
+                and artifact_refs.get("dataset_fingerprint")
+                else _run_dataset_fingerprint(run_id)
+            ),
+        },
+        # Честная binding-метка: клиент назвал result_ref конкретного
+        # ответа (response_bound) либо legacy-поток «последнего»
+        # зафиксированного (latest) -- не притворяемся.
+        "binding": {
+            "kind": str((binding or {}).get("kind") or "latest"),
+            "result_ref": (binding or {}).get("result_ref"),
+            "expected_context_id": expected_context_id,
+            "expected_data_revision": (
+                str(expected_data_revision)
+                if expected_data_revision is not None
+                else None
+            ),
+        },
         "dimensions": _snapshot_dimensions(
             site, data, entity_column=refs.get("entity_column")
         ),
@@ -1117,18 +1328,26 @@ def build_visual_print_snapshot(
             "page_count": 1,
             "theme": "light-print",
         },
-        "renderer_env": {
-            "dependency_status": "unknown",
-            "unavailable_reason": None,
-            "renderer_version": "print-renderer/1",
-            "font_profile": "print-fonts-dejavu/1",
-        },
+        "renderer_env": dict(_default_renderer_env()),
         "sensitive": {
             "raw_data_included": False,
             "sensitive_fields_policy": "metadata-only; raw данные не вкладываются (spec §11)",
         },
         "annotations": {"revision": 0},
     }
+    # SVIS-09: вшитая версионированная print identity (разделена с
+    # identity результата; digest закреплённой renderer-среды входит в
+    # identity).
+    if print_identity:
+        snapshot["result"]["print_identity"] = {
+            "version": str(print_identity.get("version")),
+            "digest": str(print_identity.get("digest")),
+            "builder_version": str(print_identity.get("builder_version")),
+        }
+        snapshot["renderer_env"]["env_digest"] = str(
+            (print_identity.get("renderer_env_digest"))
+            or _renderer_env_digest_of(snapshot["renderer_env"])
+        )
     # Согласованность: канонизируемость payload -- гейт persist PGV-02;
     # здесь -- ранняя честная проверка сериализуемости снапшота.
     try:
@@ -1359,6 +1578,7 @@ def request_visual_export(
     expected_data_revision: Optional[int] = None,
     date_column: Optional[str] = None,
     redaction_profile: str = "default",
+    selection: Optional[Mapping[str, Any]] = None,
     render_requested_at: str,
 ) -> dict[str, Any]:
     """POST /visuals (§10.1/§11): «Скачать PNG» -> freeze ->
@@ -1368,7 +1588,18 @@ def request_visual_export(
     сборки payload; существующий frozen input переиспользуется (его
     время фиксации не переписывается) -> та же ревизия -> тот же
     активный/ready job. Иной screen_svg -- другой print input (новый
-    immutable снапшот, §8)."""
+    immutable снапшот, §8).
+
+    SVIS-09: связи run/view/result/data/context/selection проверяются
+    ДО создания артефакта; UI передаёт response-bound identity
+    (result_ref/expected_data_revision) и resolved display selection --
+    частично обновлённый экран не связывается с «последним» результатом
+    другого ответа. Версионированный print identity
+    (pgv.print_identity/2) учитывает profile, selection, ПОЛНЫЙ sha256
+    экранного SVG, content digest и закреплённую renderer-среду:
+    повтор идентичного запроса не создаёт дубль, любой значимый диф --
+    другой immutable print input; legacy v1-снапшоты и их ключи не
+    переписываются."""
     site = resolve_export_view(view_id)
     from apps.api.artifact_promotion import (
         ArtifactAccessDenied,
@@ -1376,6 +1607,7 @@ def request_visual_export(
         PromotionService,
     )
     from apps.api.print_schema import resolve_print_profile
+    from apps.api.visual_artifacts import PrintContextConflict
 
     # Авторизация -- ПЕРВЫЙ шаг (R09/§11): чужой/несуществующий run --
     # uniform отказ ДО чтения durable-содержимого.
@@ -1389,6 +1621,9 @@ def request_visual_export(
         raise VisualExportError(
             f"invalid_profile: профиль {profile_id!r} вне каталога PGV-01"
         )
+    # SVIS-09: resolved display selection проверяется на allowlist вида
+    # ДО resolve/build (связь selection -- до создания артефакта).
+    selection_values = validate_display_selection(view_id, selection)
     if screen_svg:
         validate_screen_svg(screen_svg)
     if screen_svg and len(screen_svg) > 8_000_000:
@@ -1400,16 +1635,53 @@ def request_visual_export(
     result_artifact, result_payload = resolve_frozen_result(
         run_id, view_id, result_ref=result_ref, subject=subject
     )
+    # SVIS-09: ранняя сверка привязки (гонка старого UI): ожидания
+    # клиента против ЗАФИКСИРОВАННОГО результата; расхождение -- честный
+    # 409 ДО сборки/создания артефакта.
+    artifact_context_id = getattr(result_artifact, "context_id", None)
+    artifact_data_revision = getattr(result_artifact, "data_revision", None)
+    if (
+        expected_context_id
+        and artifact_context_id
+        and str(expected_context_id) != str(artifact_context_id)
+    ):
+        raise PrintContextConflict(
+            "context_changed: контекст показанного ответа не совпадает с "
+            "зафиксированным результатом (частично обновлённый экран не "
+            "связывается с «последним» другого ответа) -- обновите "
+            "представление"
+        )
+    if (
+        expected_data_revision is not None
+        and artifact_data_revision is not None
+        and int(expected_data_revision) != int(artifact_data_revision)
+    ):
+        raise PrintContextConflict(
+            "context_changed: ревизия данных показанного ответа не "
+            "совпадает с зафиксированным результатом -- обновите "
+            "представление"
+        )
     payload_rec = result_payload.get("payload") or {}
     svg_digest = _screen_svg_digest(screen_svg)
 
-    # 1) Идемпотентный повтор: существующий frozen print input по
-    #    producer key (до сборки payload -- §12.2 «повторный клик не
-    #    создаёт дубли»; старые snapshots не переписываются, §8).
-    identity = payload_rec.get("digest") or payload_rec.get("digest_reason") or "unknown"
-    producer_key = f"pgv.print_snapshot:{view_id}:{identity}"
-    if svg_digest:
-        producer_key = f"{producer_key}:{svg_digest[:16]}"
+    # SVIS-09: версионированный print identity v2 ДО сборки payload
+    # (повтор идентичного запроса не создаёт дубль -- §12.2; старые
+    # v1-ключи/байты не переписываются).
+    renderer_env = _default_renderer_env()
+    identity = build_print_identity(
+        view_id=view_id,
+        result_ref=result_ref
+        or (result_payload.get("execution") or {}).get("result_ref"),
+        result_digest=payload_rec.get("digest") or payload_rec.get("digest_reason"),
+        screen_svg_sha256=svg_digest,
+        profile_id=profile_id,
+        selection=selection_values,
+        renderer_env_digest=_renderer_env_digest_of(renderer_env),
+    )
+    identity_digest = print_identity_digest(identity)
+    producer_key = (
+        f"pgv.print_snapshot:v2:{view_id}:{identity_digest}"
+    )
     from apps.api.artifact_promotion import PromotionService
 
     promotion = PromotionService.create_default()
@@ -1428,6 +1700,19 @@ def request_visual_export(
             expected_data_revision=expected_data_revision,
             date_column=date_column,
             render_requested_at=render_requested_at,
+            selection_values=selection_values,
+            binding={
+                # Честная метка привязки: клиент назвал result_ref
+                # конкретного ответа либо legacy-поток «последнего».
+                "kind": "response_bound" if result_ref else "latest",
+                "result_ref": (result_payload.get("execution") or {}).get("result_ref"),
+            },
+            print_identity={
+                "version": PRINT_IDENTITY_VERSION,
+                "digest": identity_digest,
+                "builder_version": PRINT_IDENTITY_BUILDER_VERSION,
+                "renderer_env_digest": identity["renderer_env_digest"],
+            },
         )
         # 2) CAS freeze снапшота (PGV-02; expected_context -- ожидание
         #    клиента либо контекст frozen результата).

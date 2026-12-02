@@ -1503,3 +1503,144 @@ a8736573c32ad8fdcdd9049f0402e1aff0302b8a18c11c8726f07f6b27f210f2,
 38 файлов, 431925 байт, CRC+побайтная сверка OK
 (pack_zip_report.json); копия выложена в пирируемую директорию
 /home/z/my-project/download/.
+
+---
+
+## Task ID: SVIS-09 — Freeze точного принятого источника и совместимость истории (02.12.2026)
+
+База main@e23d90c (SVIS-08), клон-синк по прямому указанию тимлида;
+работа в рабочем дереве клона, INDEX/HEAD/refs не изменялись, commit/
+push и извлечение VM секретов не выполнялись. AGENTS.md соблюдён:
+проектирование → точки изменения → риски → TDD RED→GREEN → AUTH-00/
+роуты → регрессии/сборки → task-only ZIP → worklog13.
+
+Реализована FREEZE-вертикаль (план upgrade_science_visual.md §6
+SVIS-09, DoD построчно закрыт в scripts/svis09/source_act.md):
+
+**Response-bound клиент (строка 1)**: identity показанного frozen
+результата (result_ref/context/data_revision/digest) захватывается В
+МОМЕНТ ПОКАЗА — один GET /visual-sources на остановку «Загрузка»
+(TsAnalysisUpload, эффект от uploadData), карта view→identity;
+кнопки (10 точек остановки) переиспользуют сохранённое через
+sourceIdentity; клик не делает свежего «доказательства показа»
+(wiring-тест: один запрос /visual-sources на показ, после клика — по
+прежнему один). Resolved display selection (subview/series/entity/
+window/sort/filter) — проп selection кнопки/ChartScope, сериализуется
+в POST body.selection; chart-виды остановки передают
+{selected_column}. Неудача захвата — честный legacy-поток без
+result_ref (wiring-тест).
+
+**Проверка связей ДО создания артефакта (строка 2)**:
+request_visual_export валидирует selection на allowlist вида
+(view_params ∪ аддитивный site.display_selection; неизвестный ключ —
+422 invalid_selection unknown_selection, значения — скаляры) ДО
+resolve/build; ранняя сверка expected_context_id/expected_data_revision
+клиента с ЗАФИКСИРОВАННЫМ результатом (PrintContextConflict → 409
+context_changed; HTTP-тест: 409 и _snapshot_count()==before — ни
+одного нового артефакта, гонка старого UI не связывается с
+«последним» чужого ответа); result_ref несуществующего ответа —
+честный 409 source_unavailable (НЕ тихая привязка к «последнему»);
+авторизация — по-прежнему первый шаг (R09).
+
+**Версионированный print identity (строка 4)**: pgv.print_identity/2
+— канонический payload из view_id/result_ref/content digest/ПОЛНОГО
+sha256 экранного SVG (усечённый префикс PGV-10 убран из identity)/
+profile_id/selection/digest закреплённой renderer-среды/
+presentation+builder+layout versions (visual_print_snapshot/1 ·
+visual_exports/2 · print_schema/1:profile); producer-key v2
+pgv.print_snapshot:v2:{view}:{identity_digest}; повтор идентичного
+запроса не создаёт дубль (HTTP-тест: один snapshot/revision на два
+POST); identity вшита в снапшот (result.print_identity +
+renderer_env.env_digest). DoD-тесты: A4 после figure → другой
+снапшот (profiles == {figure-landscape, a4-portrait}); изменение
+selection → другой снапшот; hidden series (иной SVG) → другой
+identity; другой content digest → другой identity.
+
+**Совместимость истории (DoD)**: payload БЕЗ print_identity даёт
+прежний producer-key байт-в-байт (LegacyProducerKeyCompat:
+pgv.print_snapshot:{view}:{digest}[:svg16]); historical v1 — РЕАЛЬНАЯ
+сборка прежним составом (старая сигнатура builder'а) + freeze: v1-
+снапшот байт-в-байт тем же после v2-экспортов, прежний ключ находим
+(find_by_producer), current-session fallback отсутствует; честная
+binding-метка в снапшоте: response_bound (клиент назвал result_ref) /
+latest (legacy-клиент) — не притворная.
+
+**Полнота frozen снапшота (строка 3)**: warnings — из frozen факта
+ответа; counts/legend_ordering — честный lift из frozen data
+(отсутствие — {}/None, не фабрикация; секция recharts — string[] по
+печатному контракту, заполняется из данных); provenance —
+{execution_ref, producer_origin, dataset_fingerprint} из durable-
+фактов (refs результата SVIS-02 → dataset запуска → None); реальные
+timestamps сохранены; computed_at unknown не заменяется временем
+экспорта (контрактный тест: computed_at=None + reason, render_
+requested_at отдельный факт). Клиент-контракт аддитивен:
+RequestVisualExportInput += resultRef/expectedDataRevision/selection
+(пустые не сериализуются — legacy-совместимость контрактным тестом);
+captureVisualSourceIdentity — честное null.
+
+### TDD
+RED сохранён: red_evidence_python.txt (ImportError слоя identity),
+red_evidence_http.txt (8 failures ровно на отсутствующих механизмах:
+дубль профиля/selection как «тот же» снапшот, отсутствие валидации
+selection, отсутствие binding/identity/warnings/provenance в
+снапшоте), red_evidence_jest.txt (TS2305/TS2353 на отсутствии
+captureVisualSourceIdentity/resultRef), red_evidence_jest_wiring.txt
+(отсутствие captureIdentity/selection props). GREEN: tests/unit/
+test_svis09_print_identity 27/27; tests/api/test_svis09_export_
+binding_http 11/11 (полный HTTP-контур POST /visuals на изолированной
+среде: сид run/session + freeze + клиент с session-cookie); Jest
+visualExports.svis09.test.ts + svis09-export-wiring.test.tsx 9/9.
+Регрессии: pgv10/11/12+auth09 122/122 (v2-identity не ломает прежние
+потоки); смежные Jest-сюиты 30/30; typecheck:all PASS. В процессе
+GREEN пойманы и исправлены: getattr на dict вместо .get() (provenance
+dataset_fingerprint), порядок инициализации artifact_refs, try-блок
+канонизации, фикстура legacy v1 (валидатор persist применяется и к
+историческим payload — честная сборка прежним составом вместо
+подделки). Средовой: полный test:ci/семья гейтов в песочнице — см.
+protocols/ (SIGKILL воркеров при параллельном прогоне — серийный
+перепрогон).
+
+### Роуты не затронуты
+Фактическая ASGI-сверка PASS: actual 288 = inventory 288, bindings
+292, entries 678, added/missing пусты, exit 0 (protocols/
+check_routes_evidence.txt; известный аддитивный набор ADMIN-RESOURCES
+— прежний, existing_route_semantics_preserved). POST
+/v1/documentation/runs/{run_id}/visuals расширен АДДИТИВНО
+опциональным полем запроса selection (result_ref/expected_data_
+revision существовали; новых URL/методов нет). AUTH-00: fingerprints
+обновлены inventory.py --write (--check PASS, 288 API/678 entries);
+policy_review.json +9 reviewed_sources точечной дельтой; unittest
+auth00 — в полном прогоне семьи; INDEX-parity auth00 — по определению
+при staging тимлида (git add --pathspec-from-file=scripts/svis09/
+files.txt), зафиксировано, не переписывалось.
+
+Гейты: новый default svis-freeze после svis-modeling (unittest + 2
+Jest-сюиты), зеркальный CI .github/workflows/svis_freeze.yml
+(Ubuntu/Windows), docstring/local_gates.py обновлены. Гейт локально
+PASS (2.9 c); семья SVIS + pgv-png-overflow + admin-resources —
+protocols/gate_family.txt.
+
+### Финал поставки
+ADR docs/svis09_freeze_adr.md; SOURCE-акт scripts/svis09/source_act.md;
+evidence в scripts/svis09/protocols/. Пересборка образов на VM
+ТРЕБУЕТСЯ: изменён runtime api (visual_exports/visual_artifacts/
+routers/documentation) и web-бандл (lib/visualExports.ts,
+VisualExportButton, TsAnalysisUpload) — команды docker compose build
+api web + up -d api web в чате и VM_COMMANDS_SVIS09.md (в пакете и
+чате); print-renderer/postgres/caddy не менялись. Task-only ZIP по
+scripts/svis09/files.txt выложен в download/ (crc+побайтная сверка
+pack_zip.py; SHA256 в чате и pack_zip_report.json); commit/push/VM
+secrets не выполнялись.
+
+### Поставка (факт, 2026-12-02)
+Гейты: svis-freeze PASS 2.9 c; семья SVIS + pgv-png-overflow +
+admin-resources 12/12 PASS (protocols/gate_family.txt). Полный Jest
+test:ci параллельно: 3514 passed; 1 «отказ» DocumentationWorkspace и
+6 сьютов SIGKILL — под давлением памяти песочницы; СЕРИЙНО все 7
+сюит PASS (43/43; DocumentationWorkspace 19/19 — в том числе на
+чистой базе e23d90c через worktree — не дельта задачи). red_evidence_
+python воспроизведён на чистой базе e23d90c (worktree; ImportError
+слоя identity). Финальный ZIP: download/cisstat-svis09-freeze.zip — 31 файл,
+CRC+побайтная сверка OK (SHA256 в чате и pack_zip_report.json —
+работлог самореферентно SHA не содержит); копия выложена в пирируемую
+директорию /home/z/my-project/download/.

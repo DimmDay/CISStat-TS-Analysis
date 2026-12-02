@@ -1,0 +1,4 @@
+Tests:       0 total
+Snapshots:   0 total
+Time:        2.482 s
+Ran all test suites within paths "packages/ui/lib/visualExports.svis09.test.ts".
