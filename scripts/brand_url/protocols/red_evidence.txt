@@ -1,0 +1,84 @@
+FAIL apps/standalone/components/ProductHeader.test.tsx
+  ● ProductHeader › logo and brand are wrapped in a single link to the platform home page
+
+    expect(element).toHaveAttribute("href", "https://datasetup.ru/") // element.getAttribute("href") === "https://datasetup.ru/"
+
+    Expected the element to have attribute:
+      href="https://datasetup.ru/"
+    Received:
+      href="https://ts-standalone.vercel.app/"
+
+      114 |     const link = logo.closest("a");
+      115 |     expect(link).not.toBeNull();
+    > 116 |     expect(link).toHaveAttribute("href", "https://datasetup.ru/");
+          |                  ^
+      117 |
+      118 |     // Клик по бренду ведёт в ту же ссылку (бренд внутри неё).
+      119 |     expect(brandName.closest("a")).toBe(link);
+
+      at Object.<anonymous> (apps/standalone/components/ProductHeader.test.tsx:116:18)
+
+  ● ProductHeader › home link exposes an accessible name
+
+    expect(element).toHaveAttribute("href", "https://datasetup.ru/") // element.getAttribute("href") === "https://datasetup.ru/"
+
+    Expected the element to have attribute:
+      href="https://datasetup.ru/"
+    Received:
+      href="https://ts-standalone.vercel.app/"
+
+      127 |     });
+      128 |
+    > 129 |     expect(link).toHaveAttribute("href", "https://datasetup.ru/");
+          |                  ^
+      130 |   });
+      131 |
+      132 |   it("serves the logo from the standalone Next.js public directory", () => {
+
+      at Object.<anonymous> (apps/standalone/components/ProductHeader.test.tsx:129:18)
+
+FAIL apps/standalone/components/brand-rename.test.tsx
+  ● UI-HOME-BRAND-1: переименование бренда в ProductHeader › доступное имя ссылки бренда — «CISStat DataTime Lab — на главная» (паттерн BRND-2)
+
+    expect(element).toHaveAttribute("href", "https://datasetup.ru/") // element.getAttribute("href") === "https://datasetup.ru/"
+
+    Expected the element to have attribute:
+      href="https://datasetup.ru/"
+    Received:
+      href="https://ts-standalone.vercel.app/"
+
+      66 |     // https://datasetup.ru/ (постановка тимлида; прежний адрес
+      67 |     // ts-standalone.vercel.app ушёл вместе с Vercel-контуром).
+    > 68 |     expect(link).toHaveAttribute("href", "https://datasetup.ru/");
+         |                  ^
+      69 |
+      70 |     // Логотип и текст бренда внутри той же ссылки (BRND-2 не тронут).
+      71 |     const logo = screen.getByAltText(NEW_BRAND);
+
+      at Object.<anonymous> (apps/standalone/components/brand-rename.test.tsx:68:18)
+
+FAIL apps/standalone/components/product-header-beta-chip.test.tsx
+  ● UI-DEVNOTICE-1: чип β у бренда › доступное имя ссылки бренда НЕ загрязнено чипом (паттерн BRND-2)
+
+    expect(element).toHaveAttribute("href", "https://datasetup.ru/") // element.getAttribute("href") === "https://datasetup.ru/"
+
+    Expected the element to have attribute:
+      href="https://datasetup.ru/"
+    Received:
+      href="https://ts-standalone.vercel.app/"
+
+      54 |     // BRND-URL-1 (2026-12-02): цель — актуальный url главной платформы
+      55 |     // https://datasetup.ru/; имя ссылки чипом не загрязнено (BRND-2).
+    > 56 |     expect(link).toHaveAttribute("href", "https://datasetup.ru/");
+         |                  ^
+      57 |   });
+      58 |
+      59 |   it("чип на токенах DKT: bg-brand-light/40 + text-brand, без произвольных цветов", () => {
+
+      at Object.<anonymous> (apps/standalone/components/product-header-beta-chip.test.tsx:56:18)
+
+Test Suites: 3 failed, 3 total
+Tests:       4 failed, 21 passed, 25 total
+Snapshots:   0 total
+Time:        3.149 s, estimated 19 s
+Ran all test suites within paths "apps/standalone/components/ProductHeader.test.tsx", "apps/standalone/components/brand-rename.test.tsx", "apps/standalone/components/product-header-beta-chip.test.tsx".

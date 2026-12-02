@@ -1,0 +1,18 @@
+# BRND-URL-1 — task-only поставка (AGENTS.md: только файлы текущей задачи)
+# База main@91b59e0 (SVIS-06); commit/push не выполняются.
+# Runtime api/renderer не менялись; web-бандл (apps/standalone) —
+# пересборка образа web на VM требуется (см. VM_COMMANDS_BRND_URL.md).
+apps/standalone/components/ProductHeader.tsx
+apps/standalone/components/ProductHeader.test.tsx
+apps/standalone/components/brand-rename.test.tsx
+apps/standalone/components/product-header-beta-chip.test.tsx
+scripts/brand_url/files.txt
+scripts/brand_url/pack_zip.py
+scripts/brand_url/delivery.json
+scripts/brand_url/protocols/red_evidence.txt
+scripts/brand_url/protocols/green_evidence.txt
+scripts/brand_url/protocols/standalone_jest_full.log
+scripts/brand_url/protocols/check_committed_index.log
+scripts/brand_url/protocols/pgv1314cert.log
+worklog/worklog13.md
+VM_COMMANDS_BRND_URL.md

@@ -48,6 +48,16 @@
 // и текста бренда при чтении скринридером. Геометрия (flex items-center
 // gap-2) перенесена с прежнего div на <a> без изменений.
 //
+// BRND-URL-1 (2026-12-02, постановка тимлида): цель ссылки бренда —
+// актуальный url главной страницы платформы https://datasetup.ru/
+// (платформа переехала с Vercel-контура ts-standalone.vercel.app на
+// собственный сервер datasetup.ru; запись BRND-2 выше — историческая).
+// Правится только href: структура ссылки (логотип + бренд + чип β внутри
+// одного <a>), доступное имя «CISStat DataTime Lab — на главная», геометрия
+// и поведение обычного <a> (не next/link: абсолютный адрес) сохранены.
+// Гвардейлы: ProductHeader.test.tsx, brand-rename.test.tsx,
+// product-header-beta-chip.test.tsx.
+//
 // UI-HOME-HEADER-1 (2026-10-15): (1) пункты меню («Обучение» — замена
 // «Продукт» с href /education — страница «Обучение и база знаний» EDU-1;
 // маршрута /product в standalone нет, «Документация API», «Тарифы»,
@@ -151,7 +161,7 @@ export function ProductHeader() {
       <div className="max-w-[1600px] mx-auto px-6 flex items-center justify-between py-2.5">
         <div className="flex items-center gap-6">
           <a
-            href="https://ts-standalone.vercel.app/"
+            href="https://datasetup.ru/"
             aria-label="CISStat DataTime Lab — на главную"
             className="flex items-center gap-2"
           >

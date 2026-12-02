@@ -1,0 +1,40 @@
+{
+ "task": "BRND-URL-1 — ссылка бренда/логотипа шапки → datasetup.ru",
+ "spec": "постановка тимлида 02.12.2026: клик на бренд CISStat DataTime Lab и логотип ведёт на старый url платформы ts-standalone.vercel.app — заменить на актуальный url главной страницы datasetup.ru",
+ "base": "main@91b59e0 (SVIS-06)",
+ "date": "2026-12-02",
+ "agent_policy": "AGENTS.md соблюдён: проектирование → точки изменения → риски → TDD RED→GREEN → AUTH-00/роуты → регрессии/сборка → task-only ZIP → worklog13. commit/push и извлечение VM секретов не выполнялись; INDEX/HEAD/refs не изменялись.",
+ "change_points": [
+  "apps/standalone/components/ProductHeader.tsx — href ссылки бренда «CISStat DataTime Lab — на главную» (логотип + бренд + чип β внутри одного <a>): https://ts-standalone.vercel.app/ → https://datasetup.ru/; в шапку файла добавлен датированный блок BRND-URL-1 (запись BRND-2 об прежнем адресе оставлена исторической по паттерну UI-HOME-BRAND-1)",
+  "apps/standalone/components/ProductHeader.test.tsx — 2 href-утверждения на новый URL; тест «wrapped in a single link…» переименован standalone→platform home page; добавлен блок BRND-URL-1",
+  "apps/standalone/components/brand-rename.test.tsx — href-утверждение на новый URL (пин BRND-2-паттерна) + комментарий",
+  "apps/standalone/components/product-header-beta-chip.test.tsx — href-утверждение на новый URL + комментарий"
+ ],
+ "risks": [
+  "правится только строковый href и тест-ожидания: структура ссылки, доступное имя «CISStat DataTime Lab — на главная», aria-label, геометрия и поведение обычного <a> (не next/link) сохранены",
+  "абсолютный URL сохранён по постановке (не «/»): явная цель datasetup.ru работает и для внешних покупателей",
+  "исторические упоминания прежнего адреса в шапках файлов и deployment/cisstat-stack/README.md (резерв-контур Vercel) не переписывались — паттерн «исторические записи» UI-HOME-BRAND-1",
+  "вне постановки (не UI-ссылки, не тронуты): scripts/smoke/*.py и render.yaml (скрипты прежнего Vercel-контура), scripts/audit_scripts/cert143_oracles.py (оракул cert143 своего времени), tests/api/test_session_store.py и tests/api/test_auth06ops_recon_script.py (CORS/рекон-фикстуры прежнего контура)"
+ ],
+ "routes": {
+  "affected": false,
+  "asgi_check_routes": "PASS: actual_api 288 = inventory_api 288, registry_bindings 292, inventory_entries 678, added=[]/missing=[] (evidence pgv1314-local-k80gysx7/evidence/routes.log; scripts/brand_url/protocols/pgv1314cert.log)",
+  "auth00": "inventory.py --check PASS ДО и ПОСЛЕ правок (678 entries, counts прежние: 288 API) — fingerprints не покрывают компоненты apps/standalone, дрейфа нет; local_gates и карта роутов НЕ обновлялись; unittest auth00 63/63 PASS; check_committed --target index PASS (INDEX = HEAD@91b59e0, дельта задачи не staged; после staging тимлида auth00 проиндексирует дельту без дрейфа)"
+ },
+ "tests": {
+  "red": "scripts/brand_url/protocols/red_evidence.txt — ровно 4 падения (4 href-утверждения трёх сюит), 21 PASS, 3 FAIL suites",
+  "green": "scripts/brand_url/protocols/green_evidence.txt — 3 сюиты 25/25 PASS",
+  "regressions": "все 14 сюит apps/standalone сериально на Node22.23.5 — 83/83 PASS (scripts/brand_url/protocols/standalone_jest_full.log)",
+  "pgv1314cert": "строгий полный PASS на Node v22.23.5 (293.9 c: точные каталоги pytest/Jest print_jest, typography, CP1252, роуты, inventory, typecheck, renderer + обе Next production builds, source fence, evidence validation; task_certification PGV-13/14 = false по определению локальных прогонов) — scripts/brand_url/protocols/pgv1314cert.log"
+ },
+ "environment_bounds": [
+  "pgv1314cert требует Node22 (паритет CI) — в песочнице распакован node-v22.23.5-linux-x64 (тот же, что в SVIS-06); средовое требование, не дельта",
+  "env -u DATABASE_URL — прежняя средовая граница песочницы",
+  "все тесты — jsdom/pytest локально; реальный браузерный клик — экранная приёмка тимлида после подъёма VM"
+ ],
+ "vm_rebuild_required": true,
+ "vm_rebuild_reason": "изменён web-бандл (apps/standalone: ProductHeader входит в production-сборку standalone); api, renderer, postgres, TLS-прокси не менялись — их пересборка не нужна",
+ "vm_commands": "VM_COMMANDS_BRND_URL.md (в пакете и в чате)",
+ "files": "scripts/brand_url/files.txt (14 файлов с манифестом)",
+ "worklog": "worklog/worklog13.md — запись Task ID: BRND-URL-1 (02.12.2026)"
+}

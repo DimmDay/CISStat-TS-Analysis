@@ -1142,3 +1142,74 @@ build api web + up -d в чате и VM_COMMANDS_SVIS06.md (в пакете и �
 renderer и остальные контейнеры не менялись). Task-only ZIP по
 scripts/svis06/files.txt выложен в download/; commit/push/VM secrets
 не выполнялись.
+
+---
+
+## Task ID: BRND-URL-1 — Ссылка бренда/логотипа шапки на datasetup.ru (02.12.2026)
+
+База main@91b59e0 (SVIS-06), клон-синк по прямому указанию тимлида
+(«сервер на 91b59e0, синхронизируйся»); работа в рабочем дереве клона,
+INDEX/HEAD/refs не изменялись, commit/push и извлечение VM секретов не
+выполнялись. AGENTS.md соблюдён: проектирование → точки изменения →
+риски → TDD RED→GREEN → AUTH-00/роуты → регрессии/сборка → task-only
+ZIP → worklog13.
+
+Постановка: клик на бренд CISStat DataTime Lab и логотип в шапке ведёт
+на старый url платформы ts-standalone.vercel.app — заменить на
+актуальный url главной страницы datasetup.ru. Точка изменения одна:
+href ссылки бренда в apps/standalone/components/ProductHeader.tsx
+(логотип + бренд + чип β внутри одного <a>, BRND-2), правится
+точечно — абсолютный URL сохранён по постановке (не next/link, не
+относительный «/»), доступное имя «CISStat DataTime Lab — на главная»,
+aria-label, геометрия и поведение обычного <a> не менялись. В шапке
+файла добавлен датированный блок BRND-URL-1; запись BRND-2 об прежнем
+адресе оставлена исторической (паттерн UI-HOME-BRAND-1 «исторические
+записи»). Пины синхронно переписаны: ProductHeader.test.tsx (2
+утверждения + переименование теста standalone→platform home page),
+brand-rename.test.tsx, product-header-beta-chip.test.tsx (по 1
+утверждению, паттерн BRND-2 пинится).
+
+### TDD
+RED: обновлены 4 href-утверждения на https://datasetup.ru/ при прежнем
+компоненте — ровно 4 падения (scripts/brand_url/protocols/
+red_evidence.txt, 21 PASS/4 FAIL). GREEN: правка href + коммент-блок —
+3 сюиты 25/25 (green_evidence.txt). Регрессия: все 14 сюит
+apps/standalone сериально на Node22.23.5 — 83/83 PASS
+(standalone_jest_full.log).
+
+### Роуты не затронуты
+ASGI-сверка pgv1314cert: actual_api 288 = inventory_api 288, bindings
+292, entries 678, added/missing=[] (evidence pgv1314-local-k80gysx7/
+evidence/routes.log). inventory.py --check PASS до и после правок —
+fingerprints не покрывают компоненты apps/standalone, дрейфа нет;
+local_gates.py и карта роутов НЕ обновлялись. unittest auth00 63/63
+PASS; check_committed --target index PASS (INDEX = HEAD@91b59e0, дельта
+не staged; после staging тимлида auth00 индексирует дельту без дрейфа).
+
+Гейт: полный строгий pgv1314cert PASS на Node v22.23.5 (293.9 c:
+print_jest каталоги, typography, CP1252, роуты, inventory, typecheck,
+renderer + обе Next production builds, source fence, evidence
+validation; task_certification PGV-13/14 = false по определению
+локальных прогонов) — scripts/brand_url/protocols/pgv1314cert.log.
+Смежные регрессии вне выборки гейта: 14 standalone-сюит 83/83. Честно
+зафиксирован первый прогон pgv1314cert FAIL на Node v24.22.3 («Full CI
+parity requires Node22») — песочница после recycle потеряла Node22;
+распакован node-v22.23.5-linux-x64 (тот же, что в SVIS-06), повторный
+полный прогон PASS. Средовое требование, не дельта.
+
+Вне постановки (не UI-ссылки, НЕ тронуты, перечислены для полноты
+картины): scripts/smoke/*.py и render.yaml — скрипты/конфиг прежнего
+Vercel-контура; scripts/audit_scripts/cert143_oracles.py — оракул
+cert143 своего времени; tests/api/test_session_store.py +
+tests/api/test_auth06ops_recon_script.py — CORS/рекон-фикстуры прежнего
+контура; deployment/cisstat-stack/README.md — историческое описание
+контура и резерв-фронта. Компонент ProductHeader в apps/embedded не
+используется (использование — только apps/standalone: layout, demo,
+dashboard + комментарии packages/ui/ModuleNav.tsx).
+
+Пересборка образов на VM ТРЕБУЕТСЯ только для web: изменён web-бандл
+(apps/standalone шапка входит в production-сборку); api/renderer/
+postgres/TLS-прокси не менялись — команды docker compose build web +
+up -d web в чате и VM_COMMANDS_BRND_URL.md (в пакете и чате). Task-only
+ZIP по scripts/brand_url/files.txt (14 файлов) выложен в download/;
+commit/push/VM secrets не выполнялись.

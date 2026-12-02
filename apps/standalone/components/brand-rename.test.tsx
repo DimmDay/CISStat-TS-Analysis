@@ -62,7 +62,10 @@ describe("UI-HOME-BRAND-1: переименование бренда в ProductH
     renderHeader();
 
     const link = screen.getByRole("link", { name: `${NEW_BRAND} — на главную` });
-    expect(link).toHaveAttribute("href", "https://ts-standalone.vercel.app/");
+    // BRND-URL-1 (2026-12-02): цель — актуальный url главной платформы
+    // https://datasetup.ru/ (постановка тимлида; прежний адрес
+    // ts-standalone.vercel.app ушёл вместе с Vercel-контуром).
+    expect(link).toHaveAttribute("href", "https://datasetup.ru/");
 
     // Логотип и текст бренда внутри той же ссылки (BRND-2 не тронут).
     const logo = screen.getByAltText(NEW_BRAND);

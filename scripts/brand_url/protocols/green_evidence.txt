@@ -1,0 +1,9 @@
+PASS apps/standalone/components/ProductHeader.test.tsx
+PASS apps/standalone/components/brand-rename.test.tsx
+PASS apps/standalone/components/product-header-beta-chip.test.tsx
+
+Test Suites: 3 passed, 3 total
+Tests:       25 passed, 25 total
+Snapshots:   0 total
+Time:        6.728 s
+Ran all test suites within paths "apps/standalone/components/ProductHeader.test.tsx", "apps/standalone/components/brand-rename.test.tsx", "apps/standalone/components/product-header-beta-chip.test.tsx".

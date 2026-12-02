@@ -51,7 +51,9 @@ describe("UI-DEVNOTICE-1: чип β у бренда", () => {
   it("доступное имя ссылки бренда НЕ загрязнено чипом (паттерн BRND-2)", () => {
     render(<ProductHeader />);
     const link = screen.getByRole("link", { name: BRAND_LINK_NAME });
-    expect(link).toHaveAttribute("href", "https://ts-standalone.vercel.app/");
+    // BRND-URL-1 (2026-12-02): цель — актуальный url главной платформы
+    // https://datasetup.ru/; имя ссылки чипом не загрязнено (BRND-2).
+    expect(link).toHaveAttribute("href", "https://datasetup.ru/");
   });
 
   it("чип на токенах DKT: bg-brand-light/40 + text-brand, без произвольных цветов", () => {

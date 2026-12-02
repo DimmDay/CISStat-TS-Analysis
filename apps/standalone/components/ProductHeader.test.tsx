@@ -20,6 +20,12 @@ import tailwindConfig from "../tailwind.config";
 // переписаны на новый контракт синхронно (пины нового названия —
 // brand-rename.test.tsx; записи о старом названии в шапке файла —
 // исторические).
+//
+// BRND-URL-1 (2026-12-02): цель ссылки бренда перенесена на актуальный url
+// главной страницы платформы https://datasetup.ru/ (постановка тимлида).
+// Прежняя цель https://ts-standalone.vercel.app/ в записях BRND-2 выше —
+// историческая. Структура ссылки (логотип + бренд внутри одного <a>),
+// доступное имя и aria-label не менялись — правится только href.
 
 describe("ProductHeader", () => {
   it("renders the brand logo positioned before the brand name", () => {
@@ -97,16 +103,17 @@ describe("ProductHeader", () => {
     expect(brandName).toHaveClass("leading-none");
   });
 
-  it("logo and brand are wrapped in a single link to the standalone home page", () => {
+  it("logo and brand are wrapped in a single link to the platform home page", () => {
     render(<ProductHeader />);
 
     const logo = screen.getByAltText("CISStat DataTime Lab");
     const brandName = screen.getByText("CISStat DataTime Lab", { selector: "strong" });
 
-    // Клик по логотипу ведёт на главную standalone.
+    // Клик по логотипу ведёт на главную платформы (BRND-URL-1:
+    // https://datasetup.ru/).
     const link = logo.closest("a");
     expect(link).not.toBeNull();
-    expect(link).toHaveAttribute("href", "https://ts-standalone.vercel.app/");
+    expect(link).toHaveAttribute("href", "https://datasetup.ru/");
 
     // Клик по бренду ведёт в ту же ссылку (бренд внутри неё).
     expect(brandName.closest("a")).toBe(link);
@@ -119,7 +126,7 @@ describe("ProductHeader", () => {
       name: "CISStat DataTime Lab — на главную",
     });
 
-    expect(link).toHaveAttribute("href", "https://ts-standalone.vercel.app/");
+    expect(link).toHaveAttribute("href", "https://datasetup.ru/");
   });
 
   it("serves the logo from the standalone Next.js public directory", () => {
