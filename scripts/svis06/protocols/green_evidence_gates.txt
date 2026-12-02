@@ -1,0 +1,22 @@
+=== GREEN gates (Node22.23.5) ===
+
+=== СВОДКА ===
+  PASS  svis-contract     2.5 c
+  PASS  svis-scenes     4.9 c
+  PASS  svis-dataset-meta     3.7 c
+  PASS  svis-temporal     6.3 c
+  PASS  svis-primitives     3.4 c
+  PASS  svis-upload-source    14.8 c
+  PASS  svis-validation-preprocessing     7.2 c
+  PASS  pgv-png-ssr    10.3 c
+  PASS  pgv-png     9.5 c
+  PASS  pgv16       8.3 c
+  PASS  rules       0.7 c
+
+ИТОГ: выбранные гейты зелёные
+
+=== GREEN pgv1314cert (strict, Node22.23.5) ===
+=== СВОДКА ===
+  PASS  pgv1314cert   239.1 c
+
+ИТОГ: выбранные гейты зелёные

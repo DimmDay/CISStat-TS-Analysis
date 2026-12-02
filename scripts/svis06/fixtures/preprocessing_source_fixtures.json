@@ -1,0 +1,133 @@
+{
+  "schema": "pgv.scientific_preprocessing_source/1",
+  "pgv_task": "SVIS-06",
+  "description": "Канонические случаи presenter-слоя «Предобработки»: подписи осей из доверенных единиц SVIS-02, явное различие шкал до/после log/scaling, факт парной выборки, окно диагностики, спектральные единицы частоты/периода. Фикстуры валидируются РЕАЛЬНЫМИ функциями scientificPreprocessingSource.ts (Jest); расхождение фикстуры с реализацией роняет тест.",
+  "cases": [
+    {
+      "id": "axis-title-units",
+      "kind": "axis_title",
+      "input": { "base": "Значение", "units": { "value": "млн руб.", "reason": null } },
+      "expected": "Значение, млн руб."
+    },
+    {
+      "id": "axis-title-unknown",
+      "kind": "axis_title",
+      "input": { "base": "Значение", "units": { "value": null, "reason": "unknown" } },
+      "expected": "Значение (единицы неизвестны)"
+    },
+    {
+      "id": "axis-title-legacy",
+      "kind": "axis_title",
+      "input": { "base": "Значение", "units": { "value": null, "reason": "legacy_unknown" } },
+      "expected": "Значение (единицы неизвестны (legacy-данные))"
+    },
+    {
+      "id": "axis-title-null",
+      "kind": "axis_title",
+      "input": { "base": "Значение", "units": null },
+      "expected": "Значение"
+    },
+    {
+      "id": "variance-scale-note-boxcox",
+      "kind": "variance_scale_note",
+      "input": { "method": "box_cox", "lambda": 0.25 },
+      "expected": "Шкала после: Box–Cox (λ=0,25) — исходные единицы к преобразованной шкале неприменимы"
+    },
+    {
+      "id": "variance-scale-note-log1p",
+      "kind": "variance_scale_note",
+      "input": { "method": "log1p", "lambda": null },
+      "expected": "Шкала после: log1p — исходные единицы к преобразованной шкале неприменимы"
+    },
+    {
+      "id": "variance-scale-note-sqrt",
+      "kind": "variance_scale_note",
+      "input": { "method": "sqrt", "lambda": null },
+      "expected": "Шкала после: квадратный корень — исходные единицы к преобразованной шкале неприменимы"
+    },
+    {
+      "id": "variance-scale-note-none",
+      "kind": "variance_scale_note",
+      "input": { "method": null, "lambda": null },
+      "expected": null
+    },
+    {
+      "id": "paired-sample",
+      "kind": "paired_sample_line",
+      "input": { "n_observations": 120, "missing_count": 0 },
+      "expected": "До/после — одна и та же выборка: 120 наблюдений"
+    },
+    {
+      "id": "paired-sample-missing",
+      "kind": "paired_sample_line",
+      "input": { "n_observations": 120, "missing_count": 7 },
+      "expected": "До/после — одна и та же выборка: 120 наблюдений (пропущенных значений ряда: 7)"
+    },
+    {
+      "id": "paired-sample-zero",
+      "kind": "paired_sample_line",
+      "input": { "n_observations": 0, "missing_count": 0 },
+      "expected": null
+    },
+    {
+      "id": "rolling-window",
+      "kind": "rolling_window_line",
+      "input": { "window": 24 },
+      "expected": "Скользящее окно σ: 24 наблюдения (параметр диагностики corr(mean, σ))"
+    },
+    {
+      "id": "rolling-window-null",
+      "kind": "rolling_window_line",
+      "input": { "window": null },
+      "expected": null
+    },
+    {
+      "id": "frequency-axis-title",
+      "kind": "frequency_axis_title",
+      "input": { "units": { "value": "цикл/день", "reason": null } },
+      "expected": "Частота, цикл/день"
+    },
+    {
+      "id": "frequency-axis-unknown",
+      "kind": "frequency_axis_title",
+      "input": { "units": { "value": null, "reason": "unknown" } },
+      "expected": "Частота (единицы неизвестны)"
+    },
+    {
+      "id": "period-tooltip-with-unit",
+      "kind": "period_tooltip_label",
+      "input": { "period": 7, "units": { "value": "дней", "reason": null } },
+      "expected": "Период ≈ 7 дней"
+    },
+    {
+      "id": "period-tooltip-unknown-unit",
+      "kind": "period_tooltip_label",
+      "input": { "period": 7, "units": { "value": null, "reason": "unknown" } },
+      "expected": "Период ≈ 7"
+    },
+    {
+      "id": "scaling-note-minmax",
+      "kind": "scaling_scale_note",
+      "input": { "method": "minmax" },
+      "expected": "Шкала после: MinMax — значения безразмерны (нормированы на диапазон)"
+    },
+    {
+      "id": "scaling-note-standard",
+      "kind": "scaling_scale_note",
+      "input": { "method": "standard" },
+      "expected": "Шкала после: z-score — значения безразмерны (нормированы на среднее и σ)"
+    },
+    {
+      "id": "units-subtitle",
+      "kind": "units_subtitle",
+      "input": { "units": { "value": "млн руб.", "reason": null } },
+      "expected": "Единицы признака: млн руб."
+    },
+    {
+      "id": "units-subtitle-unknown",
+      "kind": "units_subtitle",
+      "input": { "units": { "value": null, "reason": "unknown" } },
+      "expected": "Единицы признака: единицы неизвестны"
+    }
+  ]
+}

@@ -1016,3 +1016,129 @@ build api web + up -d даны в чате (renderer/postgres/caddy не мен�
 Task-only ZIP по scripts/svis05/files.txt выложен в download/
 (49 файлов, CRC побайтно, итоговый SHA256 в чате и в журнале сборки); команды VM — VM_COMMANDS_SVIS05.md (в пакете и в чате);
 commit/push/VM secrets не выполнялись.
+
+---
+
+## Task ID: SVIS-06 — Источники «Валидация» и «Предобработка» (02.12.2026)
+
+База main@12e0e6e (SVIS-05). Синхронизация по прямому указанию тимлида;
+работа в рабочем дереве клона, основной INDEX/HEAD/refs не изменялись,
+commit/push и извлечение VM секретов не выполнялись. AGENTS.md соблюдён:
+проектирование → точки изменения → риски → TDD RED→GREEN → AUTH-00/роуты
+→ регрессии/сборки → task-only ZIP → worklog13.
+
+Реализованы вторая и третья SOURCE-вертикали (план §6 SVIS-06, DoD
+построчно в scripts/svis06/source_act.md):
+
+Backend-модуль apps/api/scientific_preprocessing_meta.py (чистый stdlib):
+transformed_units_decl (Box–Cox/Yeo–Johnson/log/log1p/√ НЕ наследуют
+исходные единицы — честная not_applicable; без преобразования — None),
+scaled_units_decl (нормировка — факт dimensionless), frequency_units_decl/
+period_units_decl (фактический шаг дискретизации: распознанный pandas-
+алиас → «цикл/<шаг>»+родительный падеж, row_order → «цикл/наблюдение»/
+«наблюдений», нераспознанный алиас — честное unknown; дизамбиг min/M
+регистрозависим, якоря W-SUN/QE-DEC/YS-JAN разобраны), validate_units_decl
+(XOR {value}|{reason}, закрытый набор SP_UNIT_REASON_TOKENS SVIS-01),
+paired_sample_line/rolling_window_line/variance_scale_note/
+scaling_scale_note. Неизвестный метод/алиас — fail-closed ValueError.
+
+Конверты остановок (schemas.py, аддитивно): variance (units,
+transformed_units из фактического selected_method), smoothing/stationarity/
+spectral/scaling/feature_generation/decomposition (units; spectral+smoothing
+ещё frequency_units/period_units), outlier line/histogram/density/boxplot
+(units). Заполнение — доверенный слой SVIS-02 (_trusted_units_out), шаг —
+frequency_axis_facts. Producer-адаптеры PGV-03 (_variance_series/rolling/
+distribution, _smoothing_profile, _stationarity_overview,
+_spectral_periodogram, _feature_eng_overview, _scaling_overview,
+_preprocessing_decomposition_series, _outlier_series_profile_mixed)
+переносят unit-факты конверта в frozen срезы через _envelope_units
+(legacy-ответы без поля — отсутствие, не фабрикация) — SVIS-09/10
+получают self-describing источник.
+
+Presenter-слои pgv.scientific_preprocessing_source/1 и
+pgv.scientific_validation_source/1 (зеркала backend-строк) + общий корпус
+scripts/svis06/fixtures/{preprocessing,validation}_source_fixtures.json
+(21+14 канонических случаев), валидируемый РЕАЛЬНЫМИ функциями; расхождение
+фикстуры с реализацией роняет тест.
+
+Экран (честные минимальные диффы): variance — подписи осей до/после с
+единицами и фактом метода, строка парной выборки (пропущенные значения
+ряда названы явно), строка окна скользящей σ диагностики, ось методов
+«Score нестабильности (0–100)»; smoothing — оси «Значение»/«y − smooth»
+с единицами (сглаживание единицы сохраняет), ось частоты спектра из факта
+шага; spectral — заголовок оси частоты и подпись периода с единицей
+(известное значение — единица, причина — без псевдо-единицы); scaling —
+строка безразмерности; stationarity/feature_eng/decomposition — subtitle
+единиц + ось Y; outlier line/histogram/density — подписи осей, boxplot —
+строка единиц; ValidationCheckChart — строка источника правил/порога
+(закрытый набор system/template/session/not_applicable,
+needs_rule/disabled/not_required не маскируются) + ось «Нарушений»;
+ValidationRangeOverview — строки источника правил и знаменателя (пропуски
+не считаются нарушениями — контракт engine.py notna().sum());
+PreprocessingMissingOverview — подпись примеров с явным cap («до 5
+уникальных», backend head(5)); PreprocessingMissingVisualizations —
+NA ≠ 0 в матрице покрытия (отсутствующий ключ бина — нейтральная рамка
+и «нет данных», не 0%).
+
+### TDD
+RED сохранён: scripts/svis06/protocols/red_evidence.txt (42 провала:
+ModuleNotFoundError модуля, KeyError аддитивных полей, отсутствие
+unit-переноса адаптеров; 3 инварианта прежнего поведения PASS —
+404-роут и честные legacy-паритеты), red_evidence_jest.txt (2 сюиты
+TS2307 отсутствующих presenter-модулей). Средовая установка
+apps/api/requirements.txt (+PyWavelets) и env -u DATABASE_URL — прежняя
+средовая граница песочницы, не дельта (прецедент SVIS-04). GREEN:
+unittest tests.unit.test_svis06_preprocessing_meta 30/30 +
+tests.api.test_svis06_units_http 15/15 (45 PASS, без skips); Jest
+scientificPreprocessingSource.test.ts + scientificValidationSource.test.ts
+47/47 + экранная семантика svis06-source-wiring.test.tsx 9/9.
+
+### Роуты не затронуты
+Фактическая ASGI-сверка: actual 288 = inventory 288, added/missing пусты
+относительно карты (4 framework-роута FastAPI docs/openapi классифицированы
+kind=framework; протокол scripts/svis06/protocols/check_routes_evidence.txt).
+Ни одного нового URL/метода/параметра; прежние 404/422 статусы сохранены
+контрактными тестами (RoutesUnaffected). AUTH-00: новых discovery-surfaces
+нет; fingerprints обновлены inventory.py --write/--check PASS (678 entries,
+counts прежние: 288 API); policy_review.json +9 reviewed_sources (backend-
+модуль, presenter-слои, фикстуры, workflow, ADR, тесты) точечной дельтой,
+формат сохранён; unittest auth00 63/63.
+
+Гейт: новый default svis-validation-preprocessing (unittest + 3 Jest-сюиты)
+после svis-upload-source, зеркальный CI .github/workflows/
+svis_validation_preprocessing.yml (Ubuntu/Windows), docstring/local_gates.md
+обновлены. Гейт локально PASS (11.5 c). Смежные регрессии: pytest
+pgv02/03/10/11/12+pgv16+svis00/01/02/03/05+svis06 476 PASS; session/upload/
+derived/auth09 136 PASS; decomposition+eda-distribution 22 PASS; rules/
+pgv-png/pgv-png-ssr/pgv16 PASS; семья SVIS гейтов svis-contract/
+svis-scenes/svis-dataset-meta/svis-temporal/svis-primitives/
+svis-upload-source/svis-validation-preprocessing PASS. npm run
+typecheck:all PASS; renderer build + обе Next production builds PASS.
+Полный Jest сериально (runInBand, Node22.23.5, env -u DATABASE_URL):
+303 сюиты — 302 PASS + 1 предсуществующий optional skipped (p10cert RED),
+3355 тестов PASS + 2 прежних optional skipped, failures 0.
+Строгий полный pgv1314cert PASS на Node22.23.5 (239.9 c: точные каталоги
+pytest/Jest print_jest — новые тесты вне SELECTION/print_jest выборки,
+typography 18, CP1252, роуты, inventory, typecheck, renderer + обе Next
+builds, source fence, evidence validation; task_certification PGV-13/14
+остаются false по определению локальных прогонов). Честно зафиксирован и
+не переписывался: первый pgv1314cert FAIL — inventory drift после двух
+поздних правок типов (ComponentsChart units-параметр,
+Record<string, string|null>) без промежуточного --write; обновление
+fingerprints --write устранило дрейф, повторный полный прогон PASS.
+check_committed --target index — консультативный FAIL на несмерженном
+worktree (дельта задачи не staged — INDEX не изменялся по правилу
+поставки; staging тимлида: git add --pathspec-from-file=scripts/svis06/
+files.txt, затем --only ...,auth00) — факт зафиксирован, не переписывался.
+
+Runtime-wire v1/маршруты/DDL не меняются: аддитивные поля ответов с
+дефолтами — старые клиенты читают прежние поля; существующие frozen-
+артефакты не переписываются. Спецификация дополнена §6.7
+(spec_passport_graphics_visual.md); ADR docs/svis06_validation_
+preprocessing_adr.md; SOURCE-акт scripts/svis06/source_act.md. Пересборка
+образов на VM ТРЕБУЕТСЯ: изменён runtime api (apps/api/*.py) и web-бандл
+(packages/ui компоненты в standalone/embedded) — команды docker compose
+build api web + up -d в чате и VM_COMMANDS_SVIS06.md (в пакете и чате;
+renderer и остальные контейнеры не менялись). Task-only ZIP по
+scripts/svis06/files.txt выложен в download/; commit/push/VM secrets
+не выполнялись.

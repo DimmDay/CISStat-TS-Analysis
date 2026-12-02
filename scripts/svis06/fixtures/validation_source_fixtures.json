@@ -1,0 +1,91 @@
+{
+  "schema": "pgv.scientific_validation_source/1",
+  "pgv_task": "SVIS-06",
+  "description": "Канонические случаи presenter-слоя «Валидации»: источник правил/порогов, знаменатель, честные примеры, различение NA и 0. Фикстуры валидируются РЕАЛЬНЫМИ функциями scientificValidationSource.ts (Jest); расхождение фикстуры с реализацией роняет тест.",
+  "cases": [
+    {
+      "id": "check-rule-line-system-auto",
+      "kind": "check_rule_line",
+      "input": { "rule_source": "system", "mode": "auto", "status_reason": null },
+      "expected": "Правила: системные · режим: авто"
+    },
+    {
+      "id": "check-rule-line-template-auto",
+      "kind": "check_rule_line",
+      "input": { "rule_source": "template", "mode": "auto", "status_reason": null },
+      "expected": "Правила: шаблон правил · режим: авто"
+    },
+    {
+      "id": "check-rule-line-session-enabled",
+      "kind": "check_rule_line",
+      "input": { "rule_source": "session", "mode": "enabled", "status_reason": null },
+      "expected": "Правила: настроены аналитиком · режим: включено аналитиком"
+    },
+    {
+      "id": "check-rule-line-not-applicable-auto",
+      "kind": "check_rule_line",
+      "input": { "rule_source": "not_applicable", "mode": "auto", "status_reason": null },
+      "expected": "Правило не задано · режим: авто"
+    },
+    {
+      "id": "check-rule-line-session-needs-rule",
+      "kind": "check_rule_line",
+      "input": { "rule_source": "not_applicable", "mode": "enabled", "status_reason": "needs_rule" },
+      "expected": "Правило не задано · режим: включено аналитиком · требуется настройка правила"
+    },
+    {
+      "id": "check-rule-line-disabled-reason",
+      "kind": "check_rule_line",
+      "input": { "rule_source": "system", "mode": "disabled", "status_reason": "disabled" },
+      "expected": "Правила: системные · режим: отключено аналитиком"
+    },
+    {
+      "id": "check-rule-line-not-required-reason",
+      "kind": "check_rule_line",
+      "input": { "rule_source": "system", "mode": "auto", "status_reason": "not_required" },
+      "expected": "Правила: системные · режим: авто · не требуется для этого датасета"
+    },
+    {
+      "id": "check-rule-line-null-input",
+      "kind": "check_rule_line",
+      "input": { "rule_source": null, "mode": null, "status_reason": null },
+      "expected": null
+    },
+    {
+      "id": "denominator-line",
+      "kind": "denominator_line",
+      "input": { "valid": 95, "invalid": 5, "total": 100 },
+      "expected": "Проверено 100 непустых значений; пропуски не считаются нарушениями"
+    },
+    {
+      "id": "denominator-line-zero",
+      "kind": "denominator_line",
+      "input": { "valid": 0, "invalid": 0, "total": 0 },
+      "expected": null
+    },
+    {
+      "id": "examples-note",
+      "kind": "examples_note",
+      "input": {},
+      "expected": "Примеры — до 5 уникальных значений, не полный список нарушений."
+    },
+    {
+      "id": "examples-caption",
+      "kind": "examples_caption",
+      "input": { "count": 5 },
+      "expected": "Примеры (до 5 уникальных, не полный список нарушений)"
+    },
+    {
+      "id": "missing-share-na",
+      "kind": "missing_share_cell",
+      "input": { "share": null },
+      "expected": { "isNA": true, "share": null }
+    },
+    {
+      "id": "missing-share-zero",
+      "kind": "missing_share_cell",
+      "input": { "share": 0 },
+      "expected": { "isNA": false, "share": 0 }
+    }
+  ]
+}

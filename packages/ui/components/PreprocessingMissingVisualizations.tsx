@@ -94,6 +94,16 @@ function shareColor(share: number): string {
   return `rgb(${mix.join(",")})`;
 }
 
+// SVIS-06 (DoD «матрицы не смешивают 0 и NA»): отсутствующий ключ колонки
+// в missing_share бина -- NA (честное «нет данных», нейтральная рамка),
+// НЕ 0% (идеальное покрытие); 0 -- настоящий ноль пропусков.
+function shareCell(share: number | undefined): { color: string | null; title: string } {
+  if (share === undefined || share === null || !Number.isFinite(share)) {
+    return { color: null, title: "нет данных по этой колонке в бине" };
+  }
+  return { color: shareColor(share), title: `пропуск ${(share * 100).toFixed(0)}%` };
+}
+
 export function MissingMatrixChart({ refreshKey = 0 }: { refreshKey?: number }) {
   const { data, loading, error } = useJsonFetch<MatrixResponse>(`/dataset/missing-matrix?revision=${refreshKey}`);
   if (loading || error) return <ChartStatus loading={loading} error={error} />;
@@ -112,13 +122,17 @@ export function MissingMatrixChart({ refreshKey = 0 }: { refreshKey?: number }) 
         <div style={{ display: "grid", gridTemplateColumns: `repeat(${data.bins.length}, minmax(3px, 1fr))` }}>
           {data.columns.map((column) => (
             <div key={column} style={{ display: "contents" }}>
-              {data.bins.map((bin) => (
-                <div
-                  key={`${column}-${bin.bin_index}`}
-                  title={`${column}: строки ${bin.row_start}–${bin.row_end}, пропуск ${(bin.missing_share[column] * 100).toFixed(0)}%`}
-                  style={{ height: rowHeight, backgroundColor: shareColor(bin.missing_share[column] ?? 0) }}
-                />
-              ))}
+              {data.bins.map((bin) => {
+                const cell = shareCell(bin.missing_share[column]); // SVIS-06: NA ≠ 0
+                return (
+                  <div
+                    key={`${column}-${bin.bin_index}`}
+                    title={`${column}: строки ${bin.row_start}–${bin.row_end}, ${cell.title}`}
+                    className={cell.color === null ? "border border-dashed border-neutral-300 bg-neutral-50" : undefined}
+                    style={{ height: rowHeight, backgroundColor: cell.color ?? undefined }}
+                  />
+                );
+              })}
             </div>
           ))}
         </div>

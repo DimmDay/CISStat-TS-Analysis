@@ -685,6 +685,10 @@ def _smoothing_profile(response: Mapping[str, Any]) -> dict[str, Any]:
         "diagnostics_before": profile.get("diagnostics_before"),
         "diagnostics_after": profile.get("diagnostics_after"),
         "points": profile.get("points") or [],
+        # SVIS-06: сглаживание сохраняет единицы; спектр -- факты шага
+        "units": _envelope_units(response, "units"),
+        "frequency_units": _envelope_units(response, "frequency_units"),
+        "period_units": _envelope_units(response, "period_units"),
     }
 
 
@@ -697,6 +701,14 @@ def _profile_of(response: Mapping[str, Any]) -> Mapping[str, Any]:
     как есть (честные формы обоих видов)."""
     profile = response.get("profile")
     return profile if isinstance(profile, dict) else response
+
+
+def _envelope_units(response: Mapping[str, Any], key: str) -> Optional[Mapping[str, Any]]:
+    """SVIS-06: unit-факт конверта остановки Предобработки (units /
+    transformed_units / frequency_units / period_units) для frozen среза.
+    Legacy-ответы без поля -- честное отсутствие (None), не фабрикация."""
+    value = response.get(key)
+    return value if isinstance(value, dict) else None
 
 
 def _preprocessing_regularity_table(response: Mapping[str, Any]) -> dict[str, Any]:
@@ -769,6 +781,7 @@ def _preprocessing_decomposition_series(response: Mapping[str, Any]) -> dict[str
         "n_points": profile.get("n_points"),
         "applicable": profile.get("applicable"),
         "reason": profile.get("reason"),
+        "units": _envelope_units(response, "units"),  # SVIS-06
     }
 
 
@@ -780,6 +793,9 @@ def _variance_series(response: Mapping[str, Any]) -> dict[str, Any]:
         "lambda_value": profile.get("lambda_value"),
         "applicable": profile.get("applicable"),
         "reason": profile.get("reason"),
+        # SVIS-06: единицы до/после -- self-describing frozen срез
+        "units": _envelope_units(response, "units"),
+        "transformed_units": _envelope_units(response, "transformed_units"),
     }
 
 
@@ -790,6 +806,8 @@ def _variance_rolling(response: Mapping[str, Any]) -> dict[str, Any]:
         "selected_method": profile.get("selected_method"),
         "applicable": profile.get("applicable"),
         "reason": profile.get("reason"),
+        "units": _envelope_units(response, "units"),  # SVIS-06
+        "transformed_units": _envelope_units(response, "transformed_units"),
     }
 
 
@@ -810,6 +828,8 @@ def _variance_distribution(response: Mapping[str, Any]) -> dict[str, Any]:
         "selected_method": profile.get("selected_method"),
         "applicable": profile.get("applicable"),
         "reason": profile.get("reason"),
+        "units": _envelope_units(response, "units"),  # SVIS-06
+        "transformed_units": _envelope_units(response, "transformed_units"),
     }
 
 
@@ -854,6 +874,7 @@ def _stationarity_overview(response: Mapping[str, Any]) -> dict[str, Any]:
         "selected_method": profile.get("selected_method"),
         "applicable": profile.get("applicable"),
         "reason": profile.get("reason"),
+        "units": _envelope_units(response, "units"),  # SVIS-06
         "columns": ["test", "p_before", "p_after"],
         "rows": rows,
         "row_count": len(rows),
@@ -879,6 +900,9 @@ def _spectral_periodogram(response: Mapping[str, Any]) -> dict[str, Any]:
         "candidates": profile.get("candidates") or [],
         "applicable": profile.get("applicable"),
         "reason": profile.get("reason"),
+        "units": _envelope_units(response, "units"),  # SVIS-06
+        "frequency_units": _envelope_units(response, "frequency_units"),
+        "period_units": _envelope_units(response, "period_units"),
         "columns": ["band", "power_share"],
         "rows": rows,
         "row_count": len(rows),
@@ -905,6 +929,7 @@ def _feature_eng_overview(response: Mapping[str, Any]) -> dict[str, Any]:
         "lag_correlations": profile.get("lag_correlations") or [],
         "applicable": profile.get("applicable"),
         "reason": profile.get("reason"),
+        "units": _envelope_units(response, "units"),  # SVIS-06
         "columns": ["name", "family", "coverage"],
         "rows": rows,
         "row_count": len(rows),
@@ -931,6 +956,8 @@ def _scaling_overview(response: Mapping[str, Any]) -> dict[str, Any]:
         "range_points": ranges,
         "applicable": profile.get("applicable"),
         "reason": profile.get("reason"),
+        "units": _envelope_units(response, "units"),  # SVIS-06
+        "transformed_units": _envelope_units(response, "transformed_units"),
         "columns": ["column", "log_scale_before", "log_scale_after"],
         "rows": rows,
         "row_count": len(rows),
@@ -985,6 +1012,7 @@ def _outlier_series_profile_mixed(response: Mapping[str, Any]) -> dict[str, Any]
     return {
         "series": response.get("points") or [],
         "bounds": bounds,
+        "units": _envelope_units(response, "units"),  # SVIS-06
         "columns": ["column", "lower", "upper"],
         "rows": rows,
         "row_count": len(rows),

@@ -1388,6 +1388,7 @@ export function TsAnalysisPreprocessing() {
               error={decompositionError}
               noDataset={decompositionNoDataset}
               refreshKey={decompositionRefreshKey + datasetVersion}
+              units={decompositionProfile?.units ?? null}
             />
           ) : activeCheckId === "variance_stab" && descriptionSection === "pipeline" ? (
             // DATASET-VIEW-EDITOR-1: своп контента окна (паттерн MANUAL-MISSING-1)
@@ -1406,6 +1407,8 @@ export function TsAnalysisPreprocessing() {
               loading={varianceLoading}
               error={varianceError}
               noDataset={varianceNoDataset}
+              units={varianceProfile?.units ?? null}
+              transformedUnits={varianceProfile?.transformed_units ?? null}
             />
           ) : activeCheckId === "smoothing" && descriptionSection === "pipeline" ? (
             // DATASET-VIEW-EDITOR-1: своп контента окна (паттерн MANUAL-MISSING-1)
@@ -1424,6 +1427,9 @@ export function TsAnalysisPreprocessing() {
               loading={smoothingLoading}
               error={smoothingError}
               noDataset={smoothingNoDataset}
+              units={smoothingProfile?.units ?? null}
+              frequencyUnits={smoothingProfile?.frequency_units ?? null}
+              periodUnits={smoothingProfile?.period_units ?? null}
             />
           ) : activeCheckId === "stationarity" && descriptionSection === "pipeline" ? (
             // DATASET-VIEW-EDITOR-1: своп контента окна (паттерн MANUAL-MISSING-1)
@@ -1443,6 +1449,7 @@ export function TsAnalysisPreprocessing() {
               loading={stationarityLoading}
               error={stationarityError}
               noDataset={stationarityNoDataset}
+              units={stationarityProfile?.units ?? null}
             />
           ) : activeCheckId === "spectral" && descriptionSection === "pipeline" ? (
             <PreprocessingSpectralPipeline
@@ -1460,6 +1467,9 @@ export function TsAnalysisPreprocessing() {
               noDataset={spectralNoDataset}
               parameters={spectralParameters}
               refreshKey={spectralRefreshKey + datasetVersion}
+              units={spectralProfile?.units ?? null}
+              frequencyUnits={spectralProfile?.frequency_units ?? null}
+              periodUnits={spectralProfile?.period_units ?? null}
             />
           ) : activeCheckId === "feature_eng" && descriptionSection === "pipeline" ? (
             // DATASET-VIEW-EDITOR-1: своп контента окна (паттерн MANUAL-MISSING-1)
@@ -1478,6 +1488,7 @@ export function TsAnalysisPreprocessing() {
               loading={featureGenerationLoading}
               error={featureGenerationError}
               noDataset={featureGenerationNoDataset}
+              units={featureGenerationProfile?.units ?? null}
             />
           ) : activeCheckId === "scaling" && descriptionSection === "pipeline" ? (
             <PreprocessingScalingPipeline
@@ -1491,6 +1502,7 @@ export function TsAnalysisPreprocessing() {
               loading={scalingLoading}
               error={scalingError}
               noDataset={scalingNoDataset}
+              units={scalingProfile?.units ?? null}
             />
           ) : (
             <div className="bg-brand-light rounded-lg h-[468px] flex items-center justify-center text-sm text-neutral-500">

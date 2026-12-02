@@ -1,0 +1,89 @@
+tests/unit/test_svis06_preprocessing_meta.py::TransformedUnitsDeclaration::test_declaration_passes_svis01_validator FAILED [  2%]
+tests/unit/test_svis06_preprocessing_meta.py::TransformedUnitsDeclaration::test_no_transform_returns_none FAILED [  4%]
+tests/unit/test_svis06_preprocessing_meta.py::TransformedUnitsDeclaration::test_power_transforms_deny_original_units FAILED [  6%]
+tests/unit/test_svis06_preprocessing_meta.py::TransformedUnitsDeclaration::test_unknown_method_fail_closed FAILED [  8%]
+tests/unit/test_svis06_preprocessing_meta.py::ScaledUnitsDeclaration::test_declaration_passes_svis01_validator FAILED [ 11%]
+tests/unit/test_svis06_preprocessing_meta.py::ScaledUnitsDeclaration::test_normalization_methods_are_dimensionless FAILED [ 13%]
+tests/unit/test_svis06_preprocessing_meta.py::ScaledUnitsDeclaration::test_unknown_method_fail_closed FAILED [ 15%]
+tests/unit/test_svis06_preprocessing_meta.py::FrequencyUnitsDeclaration::test_common_aliases_recognized FAILED [ 17%]
+tests/unit/test_svis06_preprocessing_meta.py::FrequencyUnitsDeclaration::test_daily_frequency_recognized FAILED [ 20%]
+tests/unit/test_svis06_preprocessing_meta.py::FrequencyUnitsDeclaration::test_declarations_pass_svis01_validator FAILED [ 22%]
+tests/unit/test_svis06_preprocessing_meta.py::FrequencyUnitsDeclaration::test_minute_month_disambiguation_is_case_sensitive FAILED [ 24%]
+tests/unit/test_svis06_preprocessing_meta.py::FrequencyUnitsDeclaration::test_none_frequency_with_time_column_honest_unknown FAILED [ 26%]
+tests/unit/test_svis06_preprocessing_meta.py::FrequencyUnitsDeclaration::test_period_genitive_for_common_aliases FAILED [ 28%]
+tests/unit/test_svis06_preprocessing_meta.py::FrequencyUnitsDeclaration::test_row_order_uses_observation_step FAILED [ 31%]
+tests/unit/test_svis06_preprocessing_meta.py::FrequencyUnitsDeclaration::test_unknown_order_source_fail_closed FAILED [ 33%]
+tests/unit/test_svis06_preprocessing_meta.py::FrequencyUnitsDeclaration::test_unrecognized_alias_honest_unknown FAILED [ 35%]
+tests/unit/test_svis06_preprocessing_meta.py::PairedSampleFacts::test_line_reports_missing_count FAILED [ 37%]
+tests/unit/test_svis06_preprocessing_meta.py::PairedSampleFacts::test_line_reports_single_sample FAILED [ 40%]
+tests/unit/test_svis06_preprocessing_meta.py::PairedSampleFacts::test_not_applicable_without_observations FAILED [ 42%]
+tests/unit/test_svis06_preprocessing_meta.py::RollingWindowFact::test_known_window FAILED [ 44%]
+tests/unit/test_svis06_preprocessing_meta.py::RollingWindowFact::test_missing_window_honest_absence FAILED [ 46%]
+tests/unit/test_svis06_preprocessing_meta.py::VarianceAndScalingScaleNotes::test_scaling_notes_state_dimensionless FAILED [ 48%]
+tests/unit/test_svis06_preprocessing_meta.py::VarianceAndScalingScaleNotes::test_unknown_variance_method_fail_closed FAILED [ 51%]
+tests/unit/test_svis06_preprocessing_meta.py::VarianceAndScalingScaleNotes::test_variance_note_none_method FAILED [ 53%]
+tests/unit/test_svis06_preprocessing_meta.py::VarianceAndScalingScaleNotes::test_variance_notes_name_method_and_denial_of_units FAILED [ 55%]
+tests/unit/test_svis06_preprocessing_meta.py::ProducersTransferUnits::test_producers_tolerate_legacy_envelope_without_units FAILED [ 57%]
+tests/unit/test_svis06_preprocessing_meta.py::ProducersTransferUnits::test_smoothing_transfers_frequency_units FAILED [ 60%]
+tests/unit/test_svis06_preprocessing_meta.py::ProducersTransferUnits::test_spectral_transfers_frequency_units FAILED [ 62%]
+tests/unit/test_svis06_preprocessing_meta.py::ProducersTransferUnits::test_variance_distribution_transfers_units FAILED [ 64%]
+tests/unit/test_svis06_preprocessing_meta.py::ProducersTransferUnits::test_variance_series_transfers_units FAILED [ 66%]
+tests/api/test_svis06_units_http.py::VarianceEnvelopeUnits::test_units_from_trusted_layer_and_transform_denial FAILED [ 68%]
+tests/api/test_svis06_units_http.py::VarianceEnvelopeUnits::test_units_honest_unknown_by_default FAILED [ 71%]
+tests/api/test_svis06_units_http.py::SmoothingEnvelopeUnits::test_units_and_frequency_facts FAILED [ 73%]
+tests/api/test_svis06_units_http.py::StationarityEnvelopeUnits::test_units_from_trusted_layer FAILED [ 75%]
+tests/api/test_svis06_units_http.py::StationarityEnvelopeUnits::test_units_honest_unknown_by_default FAILED [ 77%]
+tests/api/test_svis06_units_http.py::SpectralEnvelopeUnits::test_units_and_frequency_facts FAILED [ 80%]
+tests/api/test_svis06_units_http.py::ScalingEnvelopeUnits::test_units_and_dimensionless_transform FAILED [ 82%]
+tests/api/test_svis06_units_http.py::FeatureEngEnvelopeUnits::test_units_from_trusted_layer FAILED [ 84%]
+tests/api/test_svis06_units_http.py::DecompositionEnvelopeUnits::test_units_from_trusted_layer FAILED [ 86%]
+tests/api/test_svis06_units_http.py::OutlierChartUnits::test_line_histogram_density_boxplot_units FAILED [ 88%]
+tests/api/test_svis06_units_http.py::OutlierChartUnits::test_line_units_honest_unknown_by_default FAILED [ 91%]
+tests/api/test_svis06_units_http.py::FreezeBridgeAcceptsEnvelopeUnits::test_variance_freeze_includes_units FAILED [ 93%]
+tests/api/test_svis06_units_http.py::RoutesUnaffected::test_missing_dataset_404 PASSED [ 95%]
+tests/api/test_svis06_units_http.py::RoutesUnaffected::test_outlier_density_unknown_column_422 PASSED [ 97%]
+tests/api/test_svis06_units_http.py::RoutesUnaffected::test_unknown_column_422 PASSED [100%]
+FAILED tests/unit/test_svis06_preprocessing_meta.py::TransformedUnitsDeclaration::test_declaration_passes_svis01_validator - ModuleNotFoundError: No module named 'apps.api.scientific_preprocessing_meta'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::TransformedUnitsDeclaration::test_no_transform_returns_none - ModuleNotFoundError: No module named 'apps.api.scientific_preprocessing_meta'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::TransformedUnitsDeclaration::test_power_transforms_deny_original_units - ModuleNotFoundError: No module named 'apps.api.scientific_preprocessing_meta'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::TransformedUnitsDeclaration::test_unknown_method_fail_closed - ModuleNotFoundError: No module named 'apps.api.scientific_preprocessing_meta'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::ScaledUnitsDeclaration::test_declaration_passes_svis01_validator - ModuleNotFoundError: No module named 'apps.api.scientific_preprocessing_meta'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::ScaledUnitsDeclaration::test_normalization_methods_are_dimensionless - ModuleNotFoundError: No module named 'apps.api.scientific_preprocessing_meta'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::ScaledUnitsDeclaration::test_unknown_method_fail_closed - ModuleNotFoundError: No module named 'apps.api.scientific_preprocessing_meta'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::FrequencyUnitsDeclaration::test_common_aliases_recognized - ModuleNotFoundError: No module named 'apps.api.scientific_preprocessing_meta'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::FrequencyUnitsDeclaration::test_daily_frequency_recognized - ModuleNotFoundError: No module named 'apps.api.scientific_preprocessing_meta'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::FrequencyUnitsDeclaration::test_declarations_pass_svis01_validator - ModuleNotFoundError: No module named 'apps.api.scientific_preprocessing_meta'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::FrequencyUnitsDeclaration::test_minute_month_disambiguation_is_case_sensitive - ModuleNotFoundError: No module named 'apps.api.scientific_preprocessing_meta'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::FrequencyUnitsDeclaration::test_none_frequency_with_time_column_honest_unknown - ModuleNotFoundError: No module named 'apps.api.scientific_preprocessing_meta'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::FrequencyUnitsDeclaration::test_period_genitive_for_common_aliases - ModuleNotFoundError: No module named 'apps.api.scientific_preprocessing_meta'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::FrequencyUnitsDeclaration::test_row_order_uses_observation_step - ModuleNotFoundError: No module named 'apps.api.scientific_preprocessing_meta'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::FrequencyUnitsDeclaration::test_unknown_order_source_fail_closed - ModuleNotFoundError: No module named 'apps.api.scientific_preprocessing_meta'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::FrequencyUnitsDeclaration::test_unrecognized_alias_honest_unknown - ModuleNotFoundError: No module named 'apps.api.scientific_preprocessing_meta'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::PairedSampleFacts::test_line_reports_missing_count - ModuleNotFoundError: No module named 'apps.api.scientific_preprocessing_meta'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::PairedSampleFacts::test_line_reports_single_sample - ModuleNotFoundError: No module named 'apps.api.scientific_preprocessing_meta'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::PairedSampleFacts::test_not_applicable_without_observations - ModuleNotFoundError: No module named 'apps.api.scientific_preprocessing_meta'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::RollingWindowFact::test_known_window - ModuleNotFoundError: No module named 'apps.api.scientific_preprocessing_meta'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::RollingWindowFact::test_missing_window_honest_absence - ModuleNotFoundError: No module named 'apps.api.scientific_preprocessing_meta'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::VarianceAndScalingScaleNotes::test_scaling_notes_state_dimensionless - ModuleNotFoundError: No module named 'apps.api.scientific_preprocessing_meta'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::VarianceAndScalingScaleNotes::test_unknown_variance_method_fail_closed - ModuleNotFoundError: No module named 'apps.api.scientific_preprocessing_meta'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::VarianceAndScalingScaleNotes::test_variance_note_none_method - ModuleNotFoundError: No module named 'apps.api.scientific_preprocessing_meta'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::VarianceAndScalingScaleNotes::test_variance_notes_name_method_and_denial_of_units - ModuleNotFoundError: No module named 'apps.api.scientific_preprocessing_meta'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::ProducersTransferUnits::test_producers_tolerate_legacy_envelope_without_units - KeyError: 'units'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::ProducersTransferUnits::test_smoothing_transfers_frequency_units - KeyError: 'units'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::ProducersTransferUnits::test_spectral_transfers_frequency_units - KeyError: 'units'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::ProducersTransferUnits::test_variance_distribution_transfers_units - KeyError: 'units'
+FAILED tests/unit/test_svis06_preprocessing_meta.py::ProducersTransferUnits::test_variance_series_transfers_units - KeyError: 'units'
+FAILED tests/api/test_svis06_units_http.py::VarianceEnvelopeUnits::test_units_from_trusted_layer_and_transform_denial - KeyError: 'units'
+FAILED tests/api/test_svis06_units_http.py::VarianceEnvelopeUnits::test_units_honest_unknown_by_default - KeyError: 'units'
+FAILED tests/api/test_svis06_units_http.py::SmoothingEnvelopeUnits::test_units_and_frequency_facts - KeyError: 'units'
+FAILED tests/api/test_svis06_units_http.py::StationarityEnvelopeUnits::test_units_from_trusted_layer - KeyError: 'units'
+FAILED tests/api/test_svis06_units_http.py::StationarityEnvelopeUnits::test_units_honest_unknown_by_default - KeyError: 'units'
+FAILED tests/api/test_svis06_units_http.py::SpectralEnvelopeUnits::test_units_and_frequency_facts - KeyError: 'units'
+FAILED tests/api/test_svis06_units_http.py::ScalingEnvelopeUnits::test_units_and_dimensionless_transform - KeyError: 'units'
+FAILED tests/api/test_svis06_units_http.py::FeatureEngEnvelopeUnits::test_units_from_trusted_layer - KeyError: 'units'
+FAILED tests/api/test_svis06_units_http.py::DecompositionEnvelopeUnits::test_units_from_trusted_layer - KeyError: 'units'
+FAILED tests/api/test_svis06_units_http.py::OutlierChartUnits::test_line_histogram_density_boxplot_units - KeyError: 'units'
+FAILED tests/api/test_svis06_units_http.py::OutlierChartUnits::test_line_units_honest_unknown_by_default - KeyError: 'units'
+FAILED tests/api/test_svis06_units_http.py::FreezeBridgeAcceptsEnvelopeUnits::test_variance_freeze_includes_units - KeyError: 'units'
+=== RED summary ===
+================== 42 failed, 3 passed, 35 warnings in 7.27s ===================

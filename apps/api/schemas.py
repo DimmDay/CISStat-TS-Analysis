@@ -1211,6 +1211,13 @@ class DatasetPreprocessingDecompositionProfileResponse(BaseModel):
     mode: Literal["auto", "enabled", "disabled"] = "auto"
     status: Literal["done", "warning", "pending", "skipped"] = "pending"
     status_reason: Optional[Literal["not_required", "disabled"]] = None
+    # SVIS-06: единицы признака из доверенного слоя SVIS-02 (STL
+    # аддитивен -- компоненты в тех же единицах); без декларации --
+    # честное {"value": None, "reason": "unknown"}.
+    units: UnitDeclaration = Field(
+        default_factory=lambda: UnitDeclaration(value=None, reason="unknown"),
+        description="Единицы признака (доверенный слой SVIS-02, XOR SVIS-01)",
+    )
     profile: PreprocessingDecompositionProfileOut
 
 
@@ -1306,6 +1313,20 @@ class DatasetPreprocessingVarianceProfileResponse(BaseModel):
     mode: Literal["auto", "enabled", "disabled"] = "auto"
     status: Literal["done", "warning", "pending", "skipped"] = "pending"
     status_reason: Optional[Literal["not_required", "disabled"]] = None
+    # SVIS-06: units -- исходные единицы признака (доверенный слой
+    # SVIS-02); transformed_units -- честная декларация оси «после
+    # преобразования» из фактического selected_method профиля
+    # (scientific_preprocessing_meta.transformed_units_decl): степенные/
+    # логарифмические шкалы НЕ наследуют исходные единицы; без
+    # преобразования -- None.
+    units: UnitDeclaration = Field(
+        default_factory=lambda: UnitDeclaration(value=None, reason="unknown"),
+        description="Исходные единицы признака (доверенный слой SVIS-02, XOR SVIS-01)",
+    )
+    transformed_units: Optional[UnitDeclaration] = Field(
+        None,
+        description="Единицы оси «после преобразования» (факт метода; None -- без преобразования)",
+    )
     profile: PreprocessingVarianceProfileOut
 
 
@@ -1411,6 +1432,23 @@ class DatasetPreprocessingSmoothingProfileResponse(BaseModel):
     mode: Literal["auto", "enabled", "disabled"] = "auto"
     status: Literal["done", "warning", "pending", "skipped"] = "pending"
     status_reason: Optional[Literal["not_required", "disabled"]] = None
+    # SVIS-06: units -- исходные единицы признака (доверенный слой
+    # SVIS-02); сглаживание единицы СОХРАНЯЕТ (SMA/EMA/LOWESS/median
+    # линейны по значению) -- отдельной transformed_units не вводится;
+    # frequency_units/period_units -- факты шага дискретизации спектра
+    # (scientific_preprocessing_meta.frequency_axis_facts).
+    units: UnitDeclaration = Field(
+        default_factory=lambda: UnitDeclaration(value=None, reason="unknown"),
+        description="Единицы признака (доверенный слой SVIS-02, XOR SVIS-01)",
+    )
+    frequency_units: UnitDeclaration = Field(
+        default_factory=lambda: UnitDeclaration(value=None, reason="unknown"),
+        description="Единицы оси частоты спектра (факт шага дискретизации)",
+    )
+    period_units: UnitDeclaration = Field(
+        default_factory=lambda: UnitDeclaration(value=None, reason="unknown"),
+        description="Единицы периода (величина, обратная частоте)",
+    )
     profile: PreprocessingSmoothingProfileOut
 
 
@@ -1540,6 +1578,14 @@ class DatasetPreprocessingStationarityProfileResponse(BaseModel):
     mode: Literal["auto", "enabled", "disabled"] = "auto"
     status: Literal["done", "warning", "pending", "skipped"] = "pending"
     status_reason: Optional[Literal["not_required", "disabled"]] = None
+    # SVIS-06: единицы признака -- ось «Исходный уровень» в исходных
+    # единицах (доверенный слой SVIS-02); ось «После» -- факт метода
+    # (разности/log-разность НЕ наследуют единицы), подпись шкалы строит
+    # presenter из фактического selected_method.
+    units: UnitDeclaration = Field(
+        default_factory=lambda: UnitDeclaration(value=None, reason="unknown"),
+        description="Исходные единицы признака (доверенный слой SVIS-02, XOR SVIS-01)",
+    )
     profile: PreprocessingStationarityProfileOut
 
 
@@ -1660,6 +1706,21 @@ class DatasetPreprocessingSpectralProfileResponse(BaseModel):
     mode: Literal["auto", "enabled", "disabled"] = "auto"
     status: Literal["done", "warning", "pending", "skipped"] = "pending"
     status_reason: Optional[Literal["not_required", "disabled"]] = None
+    # SVIS-06: units -- единицы признака (доверенный слой SVIS-02; ось
+    # амплитуды FFT в единицах данных); frequency_units/period_units --
+    # факты шага дискретизации (scientific_preprocessing_meta).
+    units: UnitDeclaration = Field(
+        default_factory=lambda: UnitDeclaration(value=None, reason="unknown"),
+        description="Единицы признака (доверенный слой SVIS-02, XOR SVIS-01)",
+    )
+    frequency_units: UnitDeclaration = Field(
+        default_factory=lambda: UnitDeclaration(value=None, reason="unknown"),
+        description="Единицы оси частоты спектра (факт шага дискретизации)",
+    )
+    period_units: UnitDeclaration = Field(
+        default_factory=lambda: UnitDeclaration(value=None, reason="unknown"),
+        description="Единицы периода (величина, обратная частоте)",
+    )
     profile: PreprocessingSpectralProfileOut
 
 
@@ -1784,6 +1845,12 @@ class DatasetPreprocessingFeatureGenerationProfileResponse(BaseModel):
     mode: Literal["auto", "enabled", "disabled"] = "auto"
     status: Literal["done", "warning", "pending", "skipped"] = "pending"
     status_reason: Optional[Literal["not_required", "disabled"]] = None
+    # SVIS-06: единицы признака -- превью лаговых признаков в единицах
+    # исходного ряда (доверенный слой SVIS-02).
+    units: UnitDeclaration = Field(
+        default_factory=lambda: UnitDeclaration(value=None, reason="unknown"),
+        description="Единицы признака (доверенный слой SVIS-02, XOR SVIS-01)",
+    )
     profile: PreprocessingFeatureGenerationProfileOut
 
 
@@ -1968,6 +2035,17 @@ class DatasetPreprocessingScalingProfileResponse(BaseModel):
     mode: Literal["auto", "enabled", "disabled"] = "auto"
     status: Literal["done", "warning", "pending", "skipped"] = "pending"
     status_reason: Optional[Literal["not_required", "disabled"]] = None
+    # SVIS-06: units -- исходные единицы признака (доверенный слой
+    # SVIS-02); transformed_units -- безразмерность нормированных
+    # значений (факт метода, scientific_preprocessing_meta).
+    units: UnitDeclaration = Field(
+        default_factory=lambda: UnitDeclaration(value=None, reason="unknown"),
+        description="Исходные единицы признака (доверенный слой SVIS-02, XOR SVIS-01)",
+    )
+    transformed_units: Optional[UnitDeclaration] = Field(
+        None,
+        description="Единицы оси «после масштабирования» (факт метода; None -- профиль неприменим)",
+    )
     profile: PreprocessingScalingProfileOut
 
 
@@ -2660,6 +2738,12 @@ class DatasetOutlierLineResponse(BaseModel):
     sampling_method: Optional[str] = None
     bounds: Optional[OutlierBoundsOut] = None
     original_count: int = 0
+    # SVIS-06: единицы исходной величины (доверенный слой SVIS-02);
+    # bounds -- в единицах исходной величины, как и прежде.
+    units: UnitDeclaration = Field(
+        default_factory=lambda: UnitDeclaration(value=None, reason="unknown"),
+        description="Единицы исходной величины (доверенный слой SVIS-02, XOR SVIS-01)",
+    )
 
 
 class OutlierHistogramBinOut(BaseModel):
@@ -2671,6 +2755,11 @@ class OutlierHistogramBinOut(BaseModel):
 class DatasetOutlierHistogramResponse(BaseModel):
     bins: List[OutlierHistogramBinOut] = Field(default_factory=list)
     bounds: Optional[OutlierBoundsOut] = None
+    # SVIS-06: единицы оси X (доверенный слой SVIS-02).
+    units: UnitDeclaration = Field(
+        default_factory=lambda: UnitDeclaration(value=None, reason="unknown"),
+        description="Единицы исходной величины (доверенный слой SVIS-02, XOR SVIS-01)",
+    )
 
 
 class OutlierDensityPointOut(BaseModel):
@@ -2680,6 +2769,11 @@ class OutlierDensityPointOut(BaseModel):
 
 class DatasetOutlierDensityResponse(BaseModel):
     points: Optional[List[OutlierDensityPointOut]] = None
+    # SVIS-06: единицы оси X плотности (доверенный слой SVIS-02).
+    units: UnitDeclaration = Field(
+        default_factory=lambda: UnitDeclaration(value=None, reason="unknown"),
+        description="Единицы исходной величины (доверенный слой SVIS-02, XOR SVIS-01)",
+    )
 
 
 class OutlierBoxplotGroupOut(BaseModel):
@@ -2696,6 +2790,11 @@ class DatasetOutlierBoxplotResponse(BaseModel):
     column: str
     outliers: Optional[OutlierBoxplotGroupOut] = None
     normal: Optional[OutlierBoxplotGroupOut] = None
+    # SVIS-06: единицы оси Y (доверенный слой SVIS-02).
+    units: UnitDeclaration = Field(
+        default_factory=lambda: UnitDeclaration(value=None, reason="unknown"),
+        description="Единицы исходной величины (доверенный слой SVIS-02, XOR SVIS-01)",
+    )
 
 
 class DatasetOutlierCorrectionResponse(BaseModel):

@@ -1,0 +1,35 @@
+{
+ "task": "SVIS-06 — Источники «Валидация» и «Предобработка»",
+ "spec": "upgrade_science_visual.md §6 SVIS-06",
+ "base": "main@12e0e6eb (SVIS-05)",
+ "date": "2026-12-02",
+ "agent_policy": "AGENTS.md соблюдён: проектирование → точки изменения → риски → TDD RED→GREEN → AUTH-00/роуты → регрессии/сборки → task-only ZIP → worklog13. commit/push и извлечение VM секретов не выполнялись; INDEX/HEAD/refs не изменялись.",
+ "routes": {
+  "affected": false,
+  "asgi_check_routes": "PASS: actual 288 = inventory 288, added/missing=[] относительно карты (4 framework-роута FastAPI docs/openapi классифицированы kind=framework); entries 678, counts прежние; протокол scripts/svis06/protocols/check_routes_evidence.txt",
+  "http_delta": "только аддитивные поля ответов (units, transformed_units, frequency_units, period_units) с дефолтами; прежние пути/методы/параметры/статусы ошибок 404/422 сохранены контрактными тестами RoutesUnaffected",
+  "auth00": "fingerprints inventory.py --write/--check PASS (678 entries, counts прежние: 288 API); policy_review reviewed_sources 505→514 (+9); unittest auth00 63/63",
+  "check_committed_index": "консультативный FAIL на несмерженном worktree (дельта не staged — INDEX не изменялся по правилу поставки); после staging тимлидом: git add --pathspec-from-file=scripts/svis06/files.txt && python scripts/local_gates.py --only svis-validation-preprocessing,auth00 --skip-install"
+ },
+ "tests": {
+  "red": "scripts/svis06/protocols/red_evidence.txt (42 честных провала: ModuleNotFoundError модуля, KeyError аддитивных полей, отсутствие unit-переноса адаптеров; 3 инварианта прежнего поведения PASS), red_evidence_jest.txt (2 сюиты TS2307)",
+  "green": "unittest tests.unit.test_svis06_preprocessing_meta 30/30 + tests.api.test_svis06_units_http 15/15 (45 PASS, 47 subtests, без skips); Jest scientificPreprocessingSource 25/25 + scientificValidationSource 22/22 (47/47) + экранная семантика svis06-source-wiring 9/9",
+  "gates": "svis-validation-preprocessing PASS (7.2 c финальный); семья SVIS PASS (contract 2.5c, scenes 4.9c, dataset-meta 3.7c, temporal 6.3c, primitives 3.4c, upload-source 14.8c); pgv16 8.3c PASS; rules 0.7c PASS; pgv-png 9.5c PASS; pgv-png-ssr 10.3c PASS",
+  "regressions": "pytest pgv02/03/10/11/12+svis00/01/02/03/05/06 476 PASS; session/upload/derived/auth09 136 PASS; decomposition+eda-distribution 22 PASS; полный Jest сериально runInBand Node22.23.5: 302/303 сюит PASS + 1 предсуществующий optional skipped (p10cert RED), 3355 тестов PASS + 2 прежних optional skipped, failures 0",
+  "pgv1314cert": "строгий полный PASS на Node22.23.5 (239.1 c финальный: точные каталоги pytest/Jest print_jest — новые тесты вне SELECTION/print_jest выборки, typography 18, CP1252, роуты, inventory, typecheck, renderer + обе Next builds, source fence, evidence validation); task_certification PGV-13/14 остаются false по определению локальных прогонов. Честно зафиксирован первый FAIL — inventory drift после двух поздних правок типов без промежуточного --write; fingerprints обновлены, повторный полный прогон PASS",
+  "typecheck_builds": "npm run typecheck:all PASS; renderer build PASS; standalone + embedded Next production builds PASS"
+ },
+ "source_act": "scripts/svis06/source_act.md — SOURCE-приёмка экрана принята построчно по DoD §6 SVIS-06; фикстуры scripts/svis06/fixtures/{preprocessing,validation}_source_fixtures.json (21+14 случаев) валидируются реальными функциями presenter-слоёв; FREEZE/PRINT — SVIS-09/10/11",
+ "environment_bounds": [
+  "реальный Chromium в песочнице недоступен (ProcessSingleton EPERM) — DOM-пробы в jsdom с явными размерами (прецедент SVIS-03/04/05); пиксельные приёмки — VM/native гейты SVIS-12/13",
+  "средовая установка apps/api/requirements.txt (+PyWavelets) и env -u DATABASE_URL — прежняя средовая граница песочницы, не дельта (урок SVIS-04)",
+  "pgv1314cert требует Node22 (паритет CI) — в песочнице установлен npm-пакет node@22.23.5; средовое требование, не дельта",
+  "UI-поверхность ручного описания единиц и HTTP-поле декларации — отдельная поставка (слой SVIS-02 persisted, проверен через доверенный слой)",
+  "EDA-семейство и задачи — SVIS-07; паспорта — SVIS-16; печатная композиция осей/легенд — SVIS-10/11"
+ ],
+ "vm_rebuild_required": true,
+ "vm_rebuild_reason": "изменён runtime api (apps/api/*.py: routers/session.py, schemas.py, visual_producers.py, scientific_preprocessing_meta.py) и web-бандл (packages/ui компоненты в standalone/embedded); renderer и остальные контейнеры не менялись",
+ "vm_commands": "VM_COMMANDS_SVIS06.md (в пакете и в чате)",
+ "files": "scripts/svis06/files.txt (45 файлов с манифестом)",
+ "worklog": "worklog/worklog13.md — запись Task ID: SVIS-06 (02.12.2026)"
+}

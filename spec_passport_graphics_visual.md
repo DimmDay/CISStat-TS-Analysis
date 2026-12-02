@@ -395,6 +395,70 @@ UI-поверхность ручного описания единиц и HTTP-�
 композиция колонтитула — SVIS-10/11; DOM-пробы в jsdom с явными
 размерами, пиксельные приёмки — VM/native гейты.
 
+### 6.7 Источники «Валидация» и «Предобработка» (SVIS-06)
+
+Остановки «Валидация» и «Предобработка» — вторая и третья принятые
+SOURCE-вертикали (план upgrade_science_visual.md §6 SVIS-06; ADR
+`docs/svis06_validation_preprocessing_adr.md`; presenter-слои
+`pgv.scientific_preprocessing_source/1` —
+`packages/ui/lib/scientificPreprocessingSource.ts` и
+`pgv.scientific_validation_source/1` —
+`packages/ui/lib/scientificValidationSource.ts`; backend-модуль
+`apps/api/scientific_preprocessing_meta.py`).
+
+Единицы признака на конвертах остановок Предобработки — ТОЛЬКО из
+доверенного слоя SVIS-02: аддитивные `units` (XOR `{value}|{reason}`)
+в variance/smoothing/stationarity/spectral/scaling/feature_generation/
+decomposition профилях и ответах графиков остановки «Выбросы»
+(line/histogram/density/boxplot); без декларации — честное `unknown`,
+единицы не выводятся из значений. Ось «после преобразования» — факт
+метода: степенные/логарифмические шкалы (Box–Cox, Yeo–Johnson, log,
+log1p, √) НЕ наследуют исходные единицы (честная `not_applicable`),
+нормировка (z-score/MinMax/Robust/MaxAbs/Quantile) — честная
+`dimensionless`; `transformed_units` в variance/scaling конвертах.
+Спектральные оси — факты шага дискретизации
+(`frequency_units`/`period_units`): распознанный pandas-алиас →
+«цикл/<шаг>» и родительный падеж; порядок строк →
+«цикл/наблюдение»/«наблюдений»; нераспознанный алиас — честное
+unknown; неизвестный метод — fail-closed ValueError.
+
+Факты выборки и диагностики на экране: парная выборка «до/после» —
+одна и та же серия наблюдений, пропущенные значения ряда названы явно
+(`variance-paired-sample`); окно скользящей σ — фактический параметр
+диагностики (`diagnostics_before.rolling_window`,
+`variance-rolling-window`); ось методов стабилизации подписана
+«Score нестабильности (0–100)» (шкала экрана подписана, DoD).
+«Валидация»: источник правил/порогов и режим остановки — явная строка
+(`validation-check-rule-line`, закрытый набор system/template/session/
+not_applicable; needs_rule/disabled/not_required не маскируются);
+знаменатель назван явно — пропуски не считаются нарушениями
+(контракт `engine.py` total_count=notna().sum()); примеры нарушений
+подписаны cap'ом «до 5 уникальных, не полный список» (backend
+head(5)). Матрица покрытия пропусков различает NA и 0: отсутствующий
+ключ колонки в бине — нейтральная рамка и «нет данных», не 0%
+(DoD «матрицы не смешивают 0 и NA»); корреляция индикаторов уже
+различала null/0 — сохранена.
+
+Producer-адаптеры PGV-03 переносят unit-факты конверта в frozen срезы
+(`_envelope_units`, legacy-ответы без поля — отсутствие, не
+фабрикация) — печатная сторона SVIS-09/10 получает self-describing
+источник без повторного чтения. Presenter-строки — зеркала backend:
+общий корпус `scripts/svis06/fixtures/{preprocessing,validation}_source_fixtures.json`
+валидируется реальными функциями обоих слоёв; расхождение фикстуры с
+реализацией роняет тест.
+
+Роуты не затронуты (аддитивные поля с дефолтами, прежние пути/методы/
+статусы ошибок 404/422 контрактными тестами; фактическая ASGI-сверка:
+actual 288 = inventory 288, added/missing пусты относительно карты,
+entries 678); wire `VisualResult/1` не расширяется; DDL нет. Гейт
+`svis-validation-preprocessing` (unittest + 3 Jest-сюиты,
+`svis_validation_preprocessing.yml`) + AUTH-00 fingerprints/policy_review.
+Честные границы: печатная композиция осей/легенд этих семейств —
+SVIS-10/11; EDA-семейство и задачи — SVIS-07; паспорта — SVIS-16;
+UI-поверхность ручного описания единиц — отдельная поставка; DOM-пробы
+в jsdom с явными размерами (прецедент SVIS-03/04/05), пиксельные
+приёмки — VM/native гейты SVIS-12/13.
+
 ## 7. PNG и печатная композиция
 
 Профили: figure-landscape и A4 portrait/landscape. A4 при 300 ppi — 2480×3508 либо 3508×2480 px. Это физический профиль, не увеличение информативности выборки. Manifest хранит intended size и pixels; PNG содержит pHYs density. UI предлагает «Рисунок»/«Лист A4», не произвольный HTML viewport.

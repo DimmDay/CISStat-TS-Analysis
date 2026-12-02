@@ -17,6 +17,14 @@ import { useExpandableChartState } from "../hooks/useExpandableChart";
 import { VisualExportButton } from "./VisualExportButton";
 import { serializeChartSvgSafe } from "../lib/serializeChartSvg";
 import { useRef } from "react";
+import {
+  buildAxisTitle,
+  buildPairedSampleLine,
+  buildRollingWindowLine,
+  buildUnitsSubtitle,
+  buildVarianceBeforeAfterLegend,
+  type SpUnitsLike,
+} from "../lib/scientificPreprocessingSource";
 
 
 export type VarianceMethod = "box_cox" | "yeo_johnson" | "log" | "log1p" | "sqrt";
@@ -45,10 +53,14 @@ export interface VarianceProfileResponse {
   mode: "auto" | "enabled" | "disabled";
   status: "done" | "warning" | "pending" | "skipped";
   status_reason: "not_required" | "disabled" | null;
+  /** SVIS-06: исходные единицы признака (доверенный слой SVIS-02). */
+  units?: { value: string | null; reason: string | null } | null;
+  /** SVIS-06: единицы оси «после преобразования» (факт метода; null -- без преобразования). */
+  transformed_units?: { value: string | null; reason: string | null } | null;
   profile: VarianceProfile;
 }
 
-interface Props { profile: VarianceProfile | null; loading: boolean; error: string | null; noDataset: boolean }
+interface Props { profile: VarianceProfile | null; loading: boolean; error: string | null; noDataset: boolean; units?: SpUnitsLike | null; transformedUnits?: SpUnitsLike | null }
 type View = "series" | "rolling" | "methods" | "distribution" | "diagnostics";
 
 const TABS: Array<{ id: View; label: string }> = [
@@ -69,11 +81,19 @@ function fmtX(value: string): string {
   return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString("ru-RU", { year: "2-digit", month: "short" });
 }
 
-function SeriesChart({ profile }: { profile: VarianceProfile }) {
+function SeriesChart({ profile, units, transformedUnits }: { profile: VarianceProfile; units: SpUnitsLike | null; transformedUnits: SpUnitsLike | null }) {
+  // SVIS-06: оси до/после подписаны честно — до — единицы доверенного
+  // слоя SVIS-02, после — факт метода (шкалы НЕ совпадают молча).
+  const legend = buildVarianceBeforeAfterLegend(
+    units,
+    transformedUnits,
+    profile.selected_method,
+    profile.lambda_value,
+  );
   return <div role="img" aria-label="Ряд до и после стабилизации" className="min-h-0 flex-1 p-3">
     <ResponsiveContainer width="100%" height="100%"><LineChart data={profile.points} margin={{ top: 8, right: 14, bottom: 0, left: -8 }}>
       <CartesianGrid stroke="var(--chart-grid)" vertical={false} /><XAxis dataKey="x" tick={TICK} tickFormatter={fmtX} minTickGap={34} />
-      <YAxis yAxisId="before" tick={TICK} width={48} /><YAxis yAxisId="after" orientation="right" tick={TICK} width={48} />
+      <YAxis yAxisId="before" tick={TICK} width={48} label={{ value: `До: ${legend.before}`, position: "insideTopLeft", fontSize: 9 }} /><YAxis yAxisId="after" orientation="right" tick={TICK} width={48} label={{ value: `После: ${legend.after}`, position: "insideTopRight", fontSize: 9 }} />
       <Tooltip labelFormatter={(value: string) => fmtX(value)} /><Legend wrapperStyle={{ fontSize: 10 }} />
       <Line yAxisId="before" dataKey="original" name="Исходная шкала" stroke="var(--chart-brand)" strokeWidth={1.7} dot={false} isAnimationActive={false} />
       <Line yAxisId="after" dataKey="transformed" name="После трансформации" stroke="var(--status-success)" strokeWidth={1.7} dot={false} isAnimationActive={false} />
@@ -81,8 +101,9 @@ function SeriesChart({ profile }: { profile: VarianceProfile }) {
   </div>;
 }
 
-function RollingChart({ profile }: { profile: VarianceProfile }) {
+function RollingChart({ profile, windowLine }: { profile: VarianceProfile; windowLine: string | null }) {
   return <div role="img" aria-label="Скользящее стандартное отклонение до и после" className="min-h-0 flex-1 p-3">
+    {windowLine && <p className="px-3 pt-2 text-[10px] text-neutral-500" data-testid="variance-rolling-window">{windowLine}</p>}
     <ResponsiveContainer width="100%" height="100%"><LineChart data={profile.points} margin={{ top: 8, right: 14, bottom: 0, left: -8 }}>
       <CartesianGrid stroke="var(--chart-grid)" vertical={false} /><XAxis dataKey="x" tick={TICK} tickFormatter={fmtX} minTickGap={34} />
       <YAxis yAxisId="before" tick={TICK} width={48} /><YAxis yAxisId="after" orientation="right" tick={TICK} width={48} />
@@ -97,14 +118,17 @@ function MethodsChart({ profile }: { profile: VarianceProfile }) {
   const data = profile.candidates.filter((item) => item.available && item.stability_score !== null);
   return <div role="img" aria-label="Сравнение методов стабилизации" className="min-h-0 flex-1 p-3">
     <ResponsiveContainer width="100%" height="100%"><BarChart data={data} margin={{ top: 8, right: 12, bottom: 4, left: -8 }}>
-      <CartesianGrid stroke="var(--chart-grid)" vertical={false} /><XAxis dataKey="label" tick={TICK} /><YAxis domain={[0, 100]} tick={TICK} width={42} />
+      <CartesianGrid stroke="var(--chart-grid)" vertical={false} /><XAxis dataKey="label" tick={TICK} /><YAxis domain={[0, 100]} tick={TICK} width={42} label={{ value: "Score нестабильности (0–100)", position: "insideLeft", fontSize: 9 }} />
       <Tooltip formatter={(value: number) => [`${value.toFixed(1)} / 100`, "Score нестабильности"]} />
       <Bar dataKey="stability_score" name="Меньше — стабильнее" fill="var(--chart-brand)" isAnimationActive={false} />
     </BarChart></ResponsiveContainer>
   </div>;
 }
 
-function DistributionCharts({ profile }: { profile: VarianceProfile }) {
+function DistributionCharts({ profile, units, transformedUnits, method, lambda }: { profile: VarianceProfile; units: SpUnitsLike | null; transformedUnits: SpUnitsLike | null; method: VarianceMethod | null; lambda: number | null }) {
+  // SVIS-06: оси X до/после подписаны из доверенных единиц; факт
+  // различия шкал после преобразования — явно, не молча.
+  const legend = buildVarianceBeforeAfterLegend(units, transformedUnits, method, lambda);
   // Task 97.4c: grid-rows-1 ОБЯЗАТЕЛЕН. Без явного шаблона строк ряд grid
   // auto-размерируется ПО КОНТЕНТУ, а recharts записывает в svg явную
   // пиксельную высоту измеренного контейнера. Раскрытие (absolute inset-0)
@@ -116,11 +140,11 @@ function DistributionCharts({ profile }: { profile: VarianceProfile }) {
   // ResponsiveContainer следует за свёрнутой панелью.
   return <div role="img" aria-label="Распределения до и после" className="grid min-h-0 flex-1 grid-cols-2 grid-rows-1 gap-2 p-3">
     <ResponsiveContainer width="100%" height="100%"><BarChart data={profile.histogram} margin={{ top: 18, right: 5, bottom: 0, left: -14 }}>
-      <CartesianGrid stroke="var(--chart-grid)" vertical={false} /><XAxis dataKey="original_x" tick={TICK} tickFormatter={(v: number) => v.toPrecision(3)} /><YAxis tick={TICK} width={44} />
+      <CartesianGrid stroke="var(--chart-grid)" vertical={false} /><XAxis dataKey="original_x" tick={TICK} tickFormatter={(v: number) => v.toPrecision(3)} label={{ value: `До (${legend.before})`, position: "insideBottom", offset: -2, fontSize: 9 }} /><YAxis tick={TICK} width={44} />
       <Tooltip /><Bar dataKey="original_density" name="Плотность до" fill="var(--chart-brand)" isAnimationActive={false} />
     </BarChart></ResponsiveContainer>
     <ResponsiveContainer width="100%" height="100%"><BarChart data={profile.histogram} margin={{ top: 18, right: 5, bottom: 0, left: -14 }}>
-      <CartesianGrid stroke="var(--chart-grid)" vertical={false} /><XAxis dataKey="transformed_x" tick={TICK} tickFormatter={(v: number) => v.toPrecision(3)} /><YAxis tick={TICK} width={44} />
+      <CartesianGrid stroke="var(--chart-grid)" vertical={false} /><XAxis dataKey="transformed_x" tick={TICK} tickFormatter={(v: number) => v.toPrecision(3)} label={{ value: `После (${legend.after})`, position: "insideBottom", offset: -2, fontSize: 9 }} /><YAxis tick={TICK} width={44} />
       <Tooltip /><Bar dataKey="transformed_density" name="Плотность после" fill="var(--status-success)" isAnimationActive={false} />
     </BarChart></ResponsiveContainer>
   </div>;
@@ -148,7 +172,7 @@ export function PreprocessingVarianceOverview(props: Props) {
   );
 }
 
-function PreprocessingVarianceOverviewInner({ profile, loading, error, noDataset }: Props) {
+function PreprocessingVarianceOverviewInner({ profile, loading, error, noDataset, units = null, transformedUnits = null }: Props) {
   const [view, setView] = useState<View>("series");
   const { expandedChartId } = useExpandableChartState();
   const exportChartRef = useRef<HTMLDivElement>(null);
@@ -159,9 +183,14 @@ function PreprocessingVarianceOverviewInner({ profile, loading, error, noDataset
   if (!profile.applicable || !profile.diagnostics_before || !profile.diagnostics_after) return <div role="status" className="flex h-[468px] items-center justify-center rounded-lg bg-amber-50 px-8 text-center text-sm text-amber-800">{profile.reason ?? "Диагностика неприменима."}</div>;
 
   const lambda = profile.lambda_value === null ? "" : ` · λ=${profile.lambda_value.toFixed(3)}`;
+  // SVIS-06: факты экрана — единицы из доверенного слоя, парная
+  // выборка, окно диагностики (честные строки, не фабрикация).
+  const pairedLine = buildPairedSampleLine(profile.n_observations, profile.missing_count);
+  const rollingWindow = profile.diagnostics_before?.rolling_window ?? null;
   return <section className={`relative flex h-[468px] min-h-0 flex-col rounded-lg border border-neutral-200 bg-white feed-scroll ${expandedChartId ? "overflow-hidden" : "overflow-y-auto"}`}>
     <div className="shrink-0 border-b border-neutral-100 p-4">
-      <div className="flex flex-wrap items-start justify-between gap-2"><div><h4 className="text-sm font-semibold text-neutral-800">{profile.column}: {methodName(profile.selected_method)}{lambda}</h4><p className="mt-1 text-[10px] text-neutral-500">{profile.order_source === "time_column" ? `ось ${profile.order_column}` : "порядок строк"} · {profile.n_observations} наблюдений · score {profile.diagnostics_before.stability_score.toFixed(1)} → {profile.diagnostics_after.stability_score.toFixed(1)}</p></div><p className="text-[10px] text-neutral-500">Методы: <a aria-label="SciPy Box–Cox" className="text-brand underline" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.boxcox.html" target="_blank" rel="noreferrer">SciPy Box–Cox</a> · <a className="text-brand underline" href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.PowerTransformer.html" target="_blank" rel="noreferrer">PowerTransformer</a> · <a className="text-brand underline" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.levene.html" target="_blank" rel="noreferrer">Brown–Forsythe</a></p></div>
+      <div className="flex flex-wrap items-start justify-between gap-2"><div><h4 className="text-sm font-semibold text-neutral-800">{profile.column}: {methodName(profile.selected_method)}{lambda}</h4><p className="mt-1 text-[10px] text-neutral-500" data-testid="variance-units-subtitle">{buildUnitsSubtitle(units)} · {profile.order_source === "time_column" ? `ось ${profile.order_column}` : "порядок строк"} · {profile.n_observations} наблюдений · score {profile.diagnostics_before.stability_score.toFixed(1)} → {profile.diagnostics_after.stability_score.toFixed(1)}</p></div><p className="text-[10px] text-neutral-500">Методы: <a aria-label="SciPy Box–Cox" className="text-brand underline" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.boxcox.html" target="_blank" rel="noreferrer">SciPy Box–Cox</a> · <a className="text-brand underline" href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.PowerTransformer.html" target="_blank" rel="noreferrer">PowerTransformer</a> · <a className="text-brand underline" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.levene.html" target="_blank" rel="noreferrer">Brown–Forsythe</a></p></div>
+      {pairedLine && <p className="mt-1 text-[10px] text-neutral-500" data-testid="variance-paired-sample">{pairedLine}</p>}
       <p className="mt-2 rounded bg-brand-light px-3 py-2 text-xs text-neutral-700">{profile.recommendation}</p>
       {profile.warnings.length > 0 && <p className="mt-2 rounded bg-amber-50 px-3 py-2 text-xs text-amber-800">{profile.warnings.join(" ")}</p>}
       <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -174,7 +203,7 @@ function PreprocessingVarianceOverviewInner({ profile, loading, error, noDataset
       <div role="tablist" aria-label="Графики стабилизации дисперсии" className="mt-3 flex flex-wrap gap-2">{TABS.map((tab) => <button key={tab.id} type="button" role="tab" aria-selected={view === tab.id} onClick={() => setView(tab.id)} className={`rounded-full border px-3 py-1 text-xs ${view === tab.id ? "border-neutral-300 bg-neutral-200 text-neutral-800" : "border-neutral-200 bg-neutral-50 text-neutral-500 hover:bg-neutral-100"}`}>{tab.label}</button>)}</div>
     </div>
     <div ref={exportChartRef} data-testid="export-chart-container" className="flex min-h-0 flex-1 flex-col">
-    {view === "series" && <ExpandableChartPanel chartId="variance-series" title="Ряд до и после стабилизации"><SeriesChart profile={profile} /></ExpandableChartPanel>}{view === "rolling" && <ExpandableChartPanel chartId="variance-rolling" title="Скользящая σ до/после"><RollingChart profile={profile} /></ExpandableChartPanel>}{view === "methods" && <ExpandableChartPanel chartId="variance-methods" title="Сравнение методов"><MethodsChart profile={profile} /></ExpandableChartPanel>}{view === "distribution" && <ExpandableChartPanel chartId="variance-distribution" title="Распределения до и после"><DistributionCharts profile={profile} /></ExpandableChartPanel>}{view === "diagnostics" && <Diagnostics profile={profile} />}
+    {view === "series" && <ExpandableChartPanel chartId="variance-series" title="Ряд до и после стабилизации"><SeriesChart profile={profile} units={units} transformedUnits={transformedUnits} /></ExpandableChartPanel>}{view === "rolling" && <ExpandableChartPanel chartId="variance-rolling" title="Скользящая σ до/после"><RollingChart profile={profile} windowLine={buildRollingWindowLine(rollingWindow)} /></ExpandableChartPanel>}{view === "methods" && <ExpandableChartPanel chartId="variance-methods" title="Сравнение методов"><MethodsChart profile={profile} /></ExpandableChartPanel>}{view === "distribution" && <ExpandableChartPanel chartId="variance-distribution" title="Распределения до и после"><DistributionCharts profile={profile} units={units} transformedUnits={transformedUnits} method={profile.selected_method} lambda={profile.lambda_value} /></ExpandableChartPanel>}{view === "diagnostics" && <Diagnostics profile={profile} />}
     </div>
     <p className="shrink-0 px-4 pb-3 text-[9px] text-neutral-400">{profile.methodology_note}</p>
   </section>;

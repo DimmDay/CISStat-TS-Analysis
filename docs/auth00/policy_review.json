@@ -10068,6 +10068,15 @@
   "tests/unit/test_svis02_dataset_meta.py",
   "tests/unit/test_svis03_temporal_geometry.py",
   "tests/unit/test_svis05_upload_source.py",
-  "validation/engine.py"
+  "validation/engine.py",
+  ".github/workflows/svis_validation_preprocessing.yml",
+  "apps/api/scientific_preprocessing_meta.py",
+  "docs/svis06_validation_preprocessing_adr.md",
+  "packages/ui/lib/scientificPreprocessingSource.ts",
+  "packages/ui/lib/scientificValidationSource.ts",
+  "scripts/svis06/fixtures/preprocessing_source_fixtures.json",
+  "scripts/svis06/fixtures/validation_source_fixtures.json",
+  "tests/api/test_svis06_units_http.py",
+  "tests/unit/test_svis06_preprocessing_meta.py"
  ]
 }

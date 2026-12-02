@@ -26,6 +26,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { buildCheckRuleLine } from "../lib/scientificValidationSource"; // SVIS-06
 
 const BRAND = "var(--chart-brand)";
 const AXIS_TICK_STYLE = { fontSize: 11, fill: "var(--chart-axis-text)" };
@@ -170,6 +171,24 @@ export function ValidationCheckChart({
       className="flex h-[468px] min-h-0 flex-col"
     >
       <ScopeCaption scope={data.scope} selectedColumn={selectedColumn} />
+      {/* SVIS-06: источник правила/порога остановки — явная строка
+          (system/template/session), неизвестное не маскируется. */}
+      {buildCheckRuleLine({
+        rule_source: data.rule_source ?? null,
+        mode: data.mode ?? null,
+        status_reason: data.status_reason ?? null,
+      }) && (
+        <p
+          className="mb-1.5 text-[11px] text-neutral-400"
+          data-testid="validation-check-rule-line"
+        >
+          {buildCheckRuleLine({
+            rule_source: data.rule_source ?? null,
+            mode: data.mode ?? null,
+            status_reason: data.status_reason ?? null,
+          })}
+        </p>
+      )}
       <div
         data-testid="validation-check-visualization"
         className="min-h-0 flex-1 rounded-lg border border-neutral-200 bg-white px-2 pb-2 pt-4"
@@ -186,7 +205,7 @@ export function ValidationCheckChart({
               textAnchor={data.items.length > 6 ? "end" : "middle"}
               height={data.items.length > 6 ? 50 : 24}
             />
-            <YAxis tick={AXIS_TICK_STYLE} width={36} allowDecimals={false} />
+            <YAxis tick={AXIS_TICK_STYLE} width={36} allowDecimals={false} label={{ value: "Нарушений", position: "insideLeft", angle: -90, fontSize: 10 }} />
             <Tooltip
               content={({ active, payload }) => {
                 if (!active || !payload?.length) return null;

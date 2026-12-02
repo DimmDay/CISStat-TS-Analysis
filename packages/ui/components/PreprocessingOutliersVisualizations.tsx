@@ -30,6 +30,7 @@ import {
   ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
 import { sessionApiUrl } from "../lib/apiClient";
+import { buildAxisTitle, type SpUnitsLike } from "../lib/scientificPreprocessingSource"; // SVIS-06
 
 const BRAND = "var(--chart-brand)";
 const AXIS_TICK_STYLE = { fontSize: 11, fill: "var(--chart-axis-text)" };
@@ -103,6 +104,8 @@ interface LineResponse {
   // отдаёт гистограмма) -- результат кэпирования верифицируем глазами:
   // прижатые значения лежат НА границе, за пунктиром точек нет.
   bounds: { lower: number; upper: number } | null;
+  // SVIS-06: единицы исходной величины из доверенного слоя SVIS-02.
+  units?: SpUnitsLike | null;
 }
 
 export function OutlierLineChart({ column, method = "iqr", refreshKey = 0 }: { column: string | null; method?: string; refreshKey?: number }) {
@@ -122,7 +125,7 @@ export function OutlierLineChart({ column, method = "iqr", refreshKey = 0 }: { c
         <LineChart data={data.points} margin={{ top: 4, right: 8, bottom: 0, left: -20 }}>
           <CartesianGrid stroke="var(--chart-grid)" />
           <XAxis type="number" dataKey="x" tick={AXIS_TICK_STYLE} tickFormatter={fmt} name="Позиция" />
-          <YAxis type="number" dataKey="y" tick={AXIS_TICK_STYLE} tickFormatter={fmt} width={48} />
+          <YAxis type="number" dataKey="y" tick={AXIS_TICK_STYLE} tickFormatter={fmt} width={48} label={{ value: buildAxisTitle("Значение", data.units ?? null), position: "insideLeft", angle: -90, fontSize: 10 }} />
           <Tooltip formatter={(value: number) => fmt(value)} labelFormatter={() => ""} />
           {/* Границы метода -- горизонтальные линии по оси значений (тот же
               пунктир, что у гистограммы): после кэпирования бывшие выбросы
@@ -156,6 +159,7 @@ export function OutlierLineChart({ column, method = "iqr", refreshKey = 0 }: { c
 interface HistogramResponse {
   bins: { x0: number; x1: number; count: number }[];
   bounds: { lower: number; upper: number } | null;
+  units?: SpUnitsLike | null; // SVIS-06
 }
 
 export function OutlierHistogramChart({ column, method, refreshKey = 0 }: { column: string | null; method: string; refreshKey?: number }) {
@@ -172,8 +176,8 @@ export function OutlierHistogramChart({ column, method, refreshKey = 0 }: { colu
       <ChartFrame>
         <BarChart data={chartData} margin={{ top: 4, right: 8, bottom: 0, left: -20 }}>
           <CartesianGrid stroke="var(--chart-grid)" vertical={false} />
-          <XAxis dataKey="mid" type="number" domain={["dataMin", "dataMax"]} tick={AXIS_TICK_STYLE} tickFormatter={fmt} />
-          <YAxis tick={AXIS_TICK_STYLE} width={32} allowDecimals={false} />
+          <XAxis dataKey="mid" type="number" domain={["dataMin", "dataMax"]} tick={AXIS_TICK_STYLE} tickFormatter={fmt} label={{ value: buildAxisTitle("Значение", data.units ?? null), position: "insideBottom", offset: -2, fontSize: 10 }} />
+          <YAxis tick={AXIS_TICK_STYLE} width={32} allowDecimals={false} label={{ value: "Число наблюдений", position: "insideLeft", angle: -90, fontSize: 10 }} />
           <Tooltip
             formatter={(value: number) => [String(value), "Частота"]}
             labelFormatter={(_, payload) => {
@@ -202,6 +206,7 @@ export function OutlierHistogramChart({ column, method, refreshKey = 0 }: { colu
 // ── 3. Плотность (build_kde) ──
 
 interface DensityResponse {
+  units?: SpUnitsLike | null; // SVIS-06
   points: { x: number; y: number }[] | null;
 }
 
@@ -223,8 +228,8 @@ export function OutlierDensityChart({ column, refreshKey = 0 }: { column: string
           </linearGradient>
         </defs>
         <CartesianGrid stroke="var(--chart-grid)" vertical={false} />
-        <XAxis dataKey="x" type="number" domain={["dataMin", "dataMax"]} tick={AXIS_TICK_STYLE} tickFormatter={fmt} />
-        <YAxis tick={AXIS_TICK_STYLE} width={32} tickFormatter={(v) => v.toFixed(2)} />
+        <XAxis dataKey="x" type="number" domain={["dataMin", "dataMax"]} tick={AXIS_TICK_STYLE} tickFormatter={fmt} label={{ value: buildAxisTitle("Значение", data.units ?? null), position: "insideBottom", offset: -2, fontSize: 10 }} />
+        <YAxis tick={AXIS_TICK_STYLE} width={32} tickFormatter={(v) => v.toFixed(2)} label={{ value: buildAxisTitle("Плотность", data.units ?? null), position: "insideLeft", angle: -90, fontSize: 10 }} />
         <Tooltip formatter={(value: number) => value.toFixed(4)} labelFormatter={(x) => `x = ${fmt(Number(x))}`} />
         <Area type="monotone" dataKey="y" stroke={BRAND} strokeWidth={1.75} fill="url(#outlierKdeFill)" isAnimationActive={false} />
       </AreaChart>
@@ -235,7 +240,7 @@ export function OutlierDensityChart({ column, refreshKey = 0 }: { column: string
 // ── 4. Boxplot «Выброс» vs «Норма» (outlier_boxplot_groups) ──
 
 interface BoxplotGroup { count: number; min: number; q1: number; median: number; q3: number; max: number; mean: number }
-interface BoxplotResponse { column: string; outliers: BoxplotGroup | null; normal: BoxplotGroup | null }
+interface BoxplotResponse { column: string; outliers: BoxplotGroup | null; normal: BoxplotGroup | null; units?: SpUnitsLike | null } // SVIS-06
 
 function BoxAndWhiskers({ label, group, color, domainMin, domainMax }: {
   label: string; group: BoxplotGroup | null; color: string; domainMin: number; domainMax: number;
@@ -275,9 +280,15 @@ export function OutlierBoxplotChart({ column, method, refreshKey = 0 }: { column
   const domainMax = Math.max(data.outliers?.max ?? -Infinity, data.normal?.max ?? -Infinity);
 
   return (
-    <div className="flex min-h-0 flex-1 items-center justify-center gap-10 border border-neutral-200 rounded bg-white">
-      <BoxAndWhiskers label="Выброс" group={data.outliers} color="var(--status-error)" domainMin={domainMin} domainMax={domainMax} />
-      <BoxAndWhiskers label="Норма" group={data.normal} color={BRAND} domainMin={domainMin} domainMax={domainMax} />
+    <div className="flex min-h-0 flex-1 flex-col border border-neutral-200 rounded bg-white p-2">
+      <div className="flex min-h-0 flex-1 items-center justify-center gap-10">
+        <BoxAndWhiskers label="Выброс" group={data.outliers} color="var(--status-error)" domainMin={domainMin} domainMax={domainMax} />
+        <BoxAndWhiskers label="Норма" group={data.normal} color={BRAND} domainMin={domainMin} domainMax={domainMax} />
+      </div>
+      {/* SVIS-06: единицы оси Y (median/min/max) — из доверенного слоя. */}
+      <p className="mt-1 text-center text-[10px] text-neutral-500" data-testid="outlier-boxplot-units">
+        {buildAxisTitle("Значение", data.units ?? null)}
+      </p>
     </div>
   );
 }

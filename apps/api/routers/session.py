@@ -14,6 +14,11 @@ apps/standalone/components/StandaloneHome.tsx) для sessions-aware
 """
 from apps.api.scientific import ScientificRoute, scientific_guard
 from apps.api.scientific_dataset_meta import column_units as trusted_column_units
+from apps.api.scientific_preprocessing_meta import (  # SVIS-06
+    frequency_axis_facts,
+    scaled_units_decl,
+    transformed_units_decl,
+)
 import logging
 import math
 import re
@@ -3393,7 +3398,11 @@ def get_dataset_outlier_line(
     param = (param_low, param_high) if method == "percentile" and param_low is not None and param_high is not None else None
     result = build_scatter_series(series.dropna())
     bounds = method_bounds(series, method, param)
-    payload = DatasetOutlierLineResponse(**result, bounds=OutlierBoundsOut(**bounds) if bounds else None)
+    payload = DatasetOutlierLineResponse(
+        **result,
+        bounds=OutlierBoundsOut(**bounds) if bounds else None,
+        units=_trusted_units_out(session, column),  # SVIS-06
+    )
     # PGV-03: freeze профильного ряда выбросов (best-effort)
     _promotion.notify_visual_result(
         request, session,
@@ -3435,6 +3444,7 @@ def get_dataset_outlier_histogram(
     return DatasetOutlierHistogramResponse(
         bins=[OutlierHistogramBinOut(**item) for item in bins],
         bounds=OutlierBoundsOut(**bounds) if bounds else None,
+        units=_trusted_units_out(session, column),  # SVIS-06
     )
 
 
@@ -3452,7 +3462,10 @@ def get_dataset_outlier_density(column: str, request: Request, response: Respons
     if not pd.api.types.is_numeric_dtype(session.dataframe[column]):
         raise HTTPException(status_code=422, detail=f"Колонка '{column}' не числовая")
     points = build_kde(session.dataframe[column].dropna())
-    return DatasetOutlierDensityResponse(points=points)
+    return DatasetOutlierDensityResponse(
+        points=points,
+        units=_trusted_units_out(session, column),  # SVIS-06
+    )
 
 
 @router.get("/dataset/outlier-boxplot", response_model=DatasetOutlierBoxplotResponse)
@@ -3486,6 +3499,7 @@ def get_dataset_outlier_boxplot(
         column=column,
         outliers=OutlierBoxplotGroupOut(**groups["outliers"]) if groups["outliers"] else None,
         normal=OutlierBoxplotGroupOut(**groups["normal"]) if groups["normal"] else None,
+        units=_trusted_units_out(session, column),  # SVIS-06
     )
 
 
@@ -4036,6 +4050,7 @@ def get_dataset_preprocessing_decomposition_profile(
     )
     payload = DatasetPreprocessingDecompositionProfileResponse(
         mode=mode, status=status, status_reason=status_reason, profile=profile,
+        units=_trusted_units_out(session, column),  # SVIS-06: STL аддитивен
     )
     # PGV-10: freeze STL-диагностики (detail_level -- honest truncated)
     _promotion.notify_visual_result(
@@ -4148,8 +4163,15 @@ def get_dataset_preprocessing_variance_profile(
     status, status_reason = _preprocessing_variance_status(
         mode, profile["applicable"], profile["needs_stabilization"],
     )
+    selected_method = profile.get("selected_method")  # SVIS-06: факт метода
     payload = DatasetPreprocessingVarianceProfileResponse(
         mode=mode, status=status, status_reason=status_reason, profile=profile,
+        units=_trusted_units_out(session, column),  # SVIS-06
+        transformed_units=(
+            UnitDeclaration(**transformed_units_decl(selected_method))
+            if selected_method is not None
+            else None
+        ),
     )
     # PGV-10: freeze пяти субвидов Обзора стабилизации дисперсии
     _promotion.notify_visual_result(
@@ -4273,8 +4295,14 @@ def get_dataset_preprocessing_smoothing_profile(
     status, status_reason = _preprocessing_smoothing_status(
         mode, profile["applicable"], profile["needs_smoothing"],
     )
+    smoothing_facts = frequency_axis_facts(  # SVIS-06: факт шага
+        profile.get("frequency"), profile.get("order_source", "time_column")
+    )
     payload = DatasetPreprocessingSmoothingProfileResponse(
         mode=mode, status=status, status_reason=status_reason, profile=profile,
+        units=_trusted_units_out(session, column),  # SVIS-06
+        frequency_units=UnitDeclaration(**smoothing_facts["frequency_units"]),
+        period_units=UnitDeclaration(**smoothing_facts["period_units"]),
     )
     # PGV-03: freeze профиля сглаживания (best-effort)
     _promotion.notify_visual_result(
@@ -4399,6 +4427,7 @@ def get_dataset_preprocessing_stationarity_profile(
     )
     payload = DatasetPreprocessingStationarityProfileResponse(
         mode=mode, status=status, status_reason=status_reason, profile=profile,
+        units=_trusted_units_out(session, column),  # SVIS-06
     )
     # PGV-10: freeze стационарности (mixed: ряд + сравнение тестов)
     _promotion.notify_visual_result(
@@ -4522,8 +4551,14 @@ def get_dataset_preprocessing_spectral_profile(
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     mode = _effective_preprocessing_check_modes(session)["spectral"]
     status, status_reason = _preprocessing_spectral_status(mode, profile["applicable"])
+    spectral_facts = frequency_axis_facts(  # SVIS-06: факт шага
+        profile.get("frequency"), profile.get("order_source", "time_column")
+    )
     payload = DatasetPreprocessingSpectralProfileResponse(
         mode=mode, status=status, status_reason=status_reason, profile=profile,
+        units=_trusted_units_out(session, column),  # SVIS-06
+        frequency_units=UnitDeclaration(**spectral_facts["frequency_units"]),
+        period_units=UnitDeclaration(**spectral_facts["period_units"]),
     )
     # PGV-10: freeze спектрального профиля (mixed: PSD + диапазоны)
     _promotion.notify_visual_result(
@@ -4610,6 +4645,7 @@ def get_dataset_preprocessing_feature_generation_profile(
     )
     payload = DatasetPreprocessingFeatureGenerationProfileResponse(
         mode=mode, status=status, status_reason=status_reason, profile=profile,
+        units=_trusted_units_out(session, column),  # SVIS-06
     )
     # PGV-10: freeze генерации признаков (mixed: превью + каталог)
     _promotion.notify_visual_result(
@@ -4732,8 +4768,15 @@ def get_dataset_preprocessing_scaling_profile(
     status, status_reason = _preprocessing_scaling_status(
         mode, profile["applicable"], profile["configured"],
     )
+    recommended_method = profile.get("recommended_method")  # SVIS-06: факт метода
     payload = DatasetPreprocessingScalingProfileResponse(
         mode=mode, status=status, status_reason=status_reason, profile=profile,
+        units=_trusted_units_out(session, column),  # SVIS-06
+        transformed_units=(
+            UnitDeclaration(**scaled_units_decl(recommended_method))
+            if recommended_method is not None
+            else None
+        ),
     )
     # PGV-10: freeze масштабирования (mixed: превью + сравнение масштабов)
     _promotion.notify_visual_result(

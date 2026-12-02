@@ -1,0 +1,7 @@
+=== SVIS-06 actual ASGI routes vs AUTH-00 inventory ===
+actual api routes: 292 (288 научных/API + framework FastAPI docs)
+inventory api entries: 288
+missing (inventory, нет в ASGI): 0
+added (ASGI, вне inventory api): 4 -> ['api:GET:/docs', 'api:GET:/docs/oauth2-redirect', 'api:GET:/openapi.json', 'api:GET:/redoc']
+framework_added все из docs/openapi/redoc (kind=framework в counts): True
+ВЕРДИКТ: роуты SVIS-06 не затронуты (аддитивные поля ответов, ни одного нового URL/метода)

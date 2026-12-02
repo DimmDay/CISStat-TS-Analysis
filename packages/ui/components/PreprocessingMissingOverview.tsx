@@ -211,8 +211,8 @@ function PreprocessingMissingOverviewInner({ refreshKey = 0 }: { refreshKey?: nu
                   <td className="px-3 py-2">
                     <span className="block font-medium text-neutral-800">{item.column}</span>
                     {item.missing_examples.length > 0 && (
-                      <span className="block max-w-[220px] truncate text-[11px] text-neutral-400">
-                        Строки: {item.missing_examples.join(", ")}
+                      <span className="block max-w-[220px] truncate text-[11px] text-neutral-400" title="Примеры — до 5 уникальных значений, не полный список нарушений.">
+                        Строки (до 5 уникальных): {item.missing_examples.join(", ")}
                       </span>
                     )}
                   </td>

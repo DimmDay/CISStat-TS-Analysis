@@ -29,6 +29,37 @@ describeSampling общим корпусом); лестница counts с раз
 manifest: `python scripts/local_gates.py --only svis-primitives,auth00
 --skip-install`. Пересборка образов на VM для этой задачи не требуется.
 
+## SVIS-VALIDATION-PREPROCESSING (02.12.2026)
+
+База 12e0e6e, manifest `scripts/svis06/`. Новый default gate
+`svis-validation-preprocessing` (зеркало
+`svis_validation_preprocessing.yml`, Ubuntu/Windows): unittest
+`tests.unit.test_svis06_preprocessing_meta` +
+`tests.api.test_svis06_units_http` + Jest
+`packages/ui/lib/scientificPreprocessingSource.test.ts`,
+`packages/ui/lib/scientificValidationSource.test.ts`,
+`packages/ui/components/svis06-source-wiring.test.tsx`. Гейт держит
+источники «Валидация» и «Предобработка» (SVIS-06,
+upgrade_science_visual.md §6 SVIS-06): единицы признака на конвертах
+остановок Предобработки (variance/smoothing/stationarity/spectral/
+scaling/feature_generation/decomposition + outlier line/histogram/
+density/boxplot) из доверенного слоя SVIS-02 (аддитивные `units`
+XOR {value}|{reason}; без декларации — честное unknown); ось «после
+преобразования» variance/scaling — факт метода
+(`scientific_preprocessing_meta.transformed_units_decl` /
+`scaled_units_decl`: степенные/логарифмические шкалы НЕ наследуют
+исходные единицы — честная not_applicable, нормировка — честная
+dimensionless); спектральные `frequency_units`/`period_units` из
+фактического frequency-алиаса/порядка строк; строки факта парной
+выборки до/после и окна скользящей σ диагностики; «Валидация»:
+источник правил/порогов и знаменатель явными строками (пропуски —
+не нарушения, examples до 5 уникальных — НЕ полный список); матрица
+покрытия пропусков различает NA и 0 (отсутствующий ключ бина —
+честное «нет данных», не 0%); producer-адаптеры переносят unit-факты
+в frozen срезы (SVIS-09/10 получают self-describing источник).
+Роуты не затронуты; после staging manifest:
+`python scripts/local_gates.py --only svis-validation-preprocessing,auth00 --skip-install`.
+
 ## SVIS-UPLOAD-SOURCE (02.12.2026)
 
 База 2d6a940, manifest `scripts/svis05/`. Новый default gate

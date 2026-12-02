@@ -20,6 +20,11 @@ import { ExpandableChartPanel } from "./ExpandableChartPanel";
 import { ExpandableChartsProvider } from "./ExpandableChartsProvider";
 import { useExpandableChartState } from "../hooks/useExpandableChart";
 import { useChartDetailData } from "../hooks/useChartDetailData";
+import {
+  buildAxisTitle,
+  buildUnitsSubtitle,
+  type SpUnitsLike,
+} from "../lib/scientificPreprocessingSource"; // SVIS-06
 
 
 export interface PreprocessingDecompositionPoint {
@@ -41,6 +46,8 @@ export interface PreprocessingDecompositionProfile {
 }
 
 export interface PreprocessingDecompositionProfileResponse {
+  /** SVIS-06: единицы признака из доверенного слоя SVIS-02 (STL аддитивен). */
+  units?: { value: string | null; reason: string | null } | null;
   mode: "auto" | "enabled" | "disabled";
   status: "done" | "warning" | "pending" | "skipped";
   status_reason: "not_required" | "disabled" | null;
@@ -52,6 +59,9 @@ interface Props {
   loading: boolean;
   error: string | null;
   noDataset: boolean;
+  /** SVIS-06: единицы признака из доверенного слоя SVIS-02 (STL
+   * аддитивен — компоненты в тех же единицах). */
+  units?: SpUnitsLike | null;
   /** Волна 2 plan_review_charts.md (RCH-2): сумма decompositionRefreshKey +
    * datasetVersion контейнера — ТЕМ же сигналом обновления, что профиль
    * остановки (инвариант OUTL-1). В URL не попадает: fingerprint — только
@@ -75,14 +85,14 @@ function fmtDate(value: string): string {
   return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString("ru-RU", { year: "2-digit", month: "short" });
 }
 
-function ComponentsChart({ profile }: { profile: PreprocessingDecompositionProfile }) {
+function ComponentsChart({ profile, units }: { profile: PreprocessingDecompositionProfile; units: SpUnitsLike | null }) {
   return (
     <div role="img" aria-label="Компоненты STL" className="min-h-0 flex-1 p-3">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={profile.points} margin={{ top: 6, right: 12, bottom: 0, left: -8 }}>
           <CartesianGrid stroke="var(--chart-grid)" vertical={false} />
           <XAxis dataKey="x" tick={TICK} tickFormatter={fmtDate} minTickGap={34} />
-          <YAxis tick={TICK} width={48} />
+          <YAxis tick={TICK} width={48} label={{ value: buildAxisTitle("Значение", units), position: "insideLeft", angle: -90, fontSize: 9 }} />
           <Tooltip labelFormatter={(value: string) => fmtDate(value)} />
           <Legend wrapperStyle={{ fontSize: 10 }} />
           <Line dataKey="observed" name="Наблюдение" stroke="var(--chart-brand)" strokeWidth={1.5} dot={false} isAnimationActive={false} />
@@ -155,7 +165,7 @@ export function PreprocessingDecompositionOverview(props: Props) {
   );
 }
 
-function PreprocessingDecompositionOverviewInner({ profile, loading, error, noDataset, refreshKey = 0 }: Props) {
+function PreprocessingDecompositionOverviewInner({ profile, loading, error, noDataset, refreshKey = 0, units = null }: Props) {
   const exportChartRef = useRef<HTMLDivElement>(null);
   const [view, setView] = useState<View>("components");
   const { expandedChartId } = useExpandableChartState();
@@ -189,7 +199,7 @@ function PreprocessingDecompositionOverviewInner({ profile, loading, error, noDa
   return <section className={`relative flex h-[468px] min-h-0 flex-col rounded-lg border border-neutral-200 bg-white feed-scroll ${expandedChartId ? "overflow-hidden" : "overflow-y-auto"}`}>
     <div className="shrink-0 border-b border-neutral-100 p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <div><h4 className="text-sm font-semibold text-neutral-800">{profile.column}: {profile.method} · период {profile.period}</h4><p className="mt-1 text-[10px] text-neutral-500">{profile.date_column} · частота {profile.frequency} · {profile.n_points} наблюдений · robust={profile.robust ? "да" : "нет"}</p></div>
+        <div><h4 className="text-sm font-semibold text-neutral-800">{profile.column}: {profile.method} · период {profile.period}</h4><p className="mt-1 text-[10px] text-neutral-500" data-testid="decomposition-units-subtitle">{buildUnitsSubtitle(units)} · {profile.date_column} · частота {profile.frequency} · {profile.n_points} наблюдений · robust={profile.robust ? "да" : "нет"}</p></div>
           <VisualExportButton viewId="preprocessing.decomposition.overview" label="Скачать PNG: декомпозиция STL" compact getScreenSvg={() => serializeChartSvgSafe(() => exportChartRef.current)} />
         <p className="text-[10px] text-neutral-500">Метод: <a className="text-brand underline" href="https://www.statsmodels.org/stable/generated/statsmodels.tsa.seasonal.STL.html" target="_blank" rel="noreferrer">statsmodels STL</a> · тест: <a className="text-brand underline" href="https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.acorr_ljungbox.html" target="_blank" rel="noreferrer">Ljung–Box</a></p>
       </div>
@@ -204,7 +214,7 @@ function PreprocessingDecompositionOverviewInner({ profile, loading, error, noDa
       </div>
     </div>
     <div ref={exportChartRef} data-testid="export-chart-container" className="flex min-h-0 flex-1 flex-col">
-    {view === "components" && <ExpandableChartPanel chartId="decomposition-components" title="Компоненты STL">{componentsDetail.loading && <div aria-hidden="true" className="absolute left-0 right-0 top-0 z-30 h-0.5 animate-pulse bg-brand" />}<ComponentsChart profile={componentsDetail.data?.profile ?? profile} /></ExpandableChartPanel>}
+    {view === "components" && <ExpandableChartPanel chartId="decomposition-components" title="Компоненты STL">{componentsDetail.loading && <div aria-hidden="true" className="absolute left-0 right-0 top-0 z-30 h-0.5 animate-pulse bg-brand" />}<ComponentsChart profile={componentsDetail.data?.profile ?? profile} units={units} /></ExpandableChartPanel>}
     {view === "seasonal" && <ExpandableChartPanel chartId="decomposition-seasonal" title="Сезонный профиль STL"><SeasonalChart profile={profile} /></ExpandableChartPanel>}
     {view === "acf" && <ExpandableChartPanel chartId="decomposition-acf" title="ACF остатка STL"><ResidualAcfChart profile={profile} /></ExpandableChartPanel>}
     {view === "diagnostics" && <Diagnostics profile={profile} />}

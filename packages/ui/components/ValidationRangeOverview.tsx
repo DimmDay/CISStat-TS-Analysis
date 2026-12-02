@@ -5,6 +5,10 @@ import { useEffect, useMemo, useState } from "react";
 import { sessionApiUrl } from "../lib/apiClient";
 
 import { VisualExportButton } from "./VisualExportButton";
+import {
+  buildCheckRuleLine,
+  buildDenominatorLine,
+} from "../lib/scientificValidationSource"; // SVIS-06
 export interface RangeProfileItem {
   column: string;
   rule_name: string;
@@ -102,6 +106,20 @@ export function ValidationRangeOverview({ refreshKey = 0 }: { refreshKey?: numbe
           <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-green-500" />В диапазоне — {totals.valid}</span>
           <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-amber-400" />Нарушения — {totals.invalid}</span>
         </div>
+        {/* SVIS-06: источник правил/порогов и знаменатель — явные строки
+            (пропуски не считаются нарушениями — контракт engine.py). */}
+        {buildCheckRuleLine({ rule_source: profile.rule_source, mode: null, status_reason: null }) && (
+          <p className="mt-2 text-[11px] text-neutral-500" data-testid="range-rule-line">
+            {buildCheckRuleLine({ rule_source: profile.rule_source, mode: null, status_reason: null })}
+          </p>
+        )}
+        {(() => {
+          const totalChecked = profile.columns.reduce((sum, item) => sum + item.total_count, 0);
+          const line = buildDenominatorLine(totals.valid, totals.invalid, totalChecked);
+          return line ? (
+            <p className="mt-1 text-[11px] text-neutral-500" data-testid="range-denominator-line">{line}</p>
+          ) : null;
+        })()}
       </div>
 
       <div className="overflow-x-auto">

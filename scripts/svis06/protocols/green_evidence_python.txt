@@ -1,0 +1,54 @@
+=== GREEN: unittest (SVIS-06) ===
+tests/unit/test_svis06_preprocessing_meta.py::ProducersTransferUnits::test_variance_series_transfers_units PASSED [ 66%]
+tests/api/test_svis06_units_http.py::VarianceEnvelopeUnits::test_units_from_trusted_layer_and_transform_denial PASSED [ 68%]
+tests/api/test_svis06_units_http.py::VarianceEnvelopeUnits::test_units_honest_unknown_by_default PASSED [ 71%]
+tests/api/test_svis06_units_http.py::SmoothingEnvelopeUnits::test_units_and_frequency_facts PASSED [ 73%]
+tests/api/test_svis06_units_http.py::StationarityEnvelopeUnits::test_units_from_trusted_layer PASSED [ 75%]
+tests/api/test_svis06_units_http.py::StationarityEnvelopeUnits::test_units_honest_unknown_by_default PASSED [ 77%]
+tests/api/test_svis06_units_http.py::SpectralEnvelopeUnits::test_units_and_frequency_facts PASSED [ 80%]
+tests/api/test_svis06_units_http.py::ScalingEnvelopeUnits::test_units_and_dimensionless_transform PASSED [ 82%]
+tests/api/test_svis06_units_http.py::FeatureEngEnvelopeUnits::test_units_from_trusted_layer PASSED [ 84%]
+tests/api/test_svis06_units_http.py::DecompositionEnvelopeUnits::test_units_from_trusted_layer PASSED [ 86%]
+tests/api/test_svis06_units_http.py::OutlierChartUnits::test_line_histogram_density_boxplot_units PASSED [ 88%]
+tests/api/test_svis06_units_http.py::OutlierChartUnits::test_line_units_honest_unknown_by_default PASSED [ 91%]
+tests/api/test_svis06_units_http.py::FreezeBridgeAcceptsEnvelopeUnits::test_variance_freeze_includes_units PASSED [ 93%]
+tests/api/test_svis06_units_http.py::RoutesUnaffected::test_missing_dataset_404 PASSED [ 95%]
+tests/api/test_svis06_units_http.py::RoutesUnaffected::test_outlier_density_unknown_column_422 PASSED [ 97%]
+tests/api/test_svis06_units_http.py::RoutesUnaffected::test_unknown_column_422 PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/api/test_svis06_units_http.py: 21 warnings
+  /home/z/.venv/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+    return acorr_lm(
+
+tests/api/test_svis06_units_http.py::StationarityEnvelopeUnits::test_units_from_trusted_layer
+  /home/z/.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+
+tests/api/test_svis06_units_http.py::StationarityEnvelopeUnits::test_units_from_trusted_layer
+tests/api/test_svis06_units_http.py::StationarityEnvelopeUnits::test_units_from_trusted_layer
+tests/api/test_svis06_units_http.py::StationarityEnvelopeUnits::test_units_from_trusted_layer
+tests/api/test_svis06_units_http.py::StationarityEnvelopeUnits::test_units_from_trusted_layer
+tests/api/test_svis06_units_http.py::StationarityEnvelopeUnits::test_units_from_trusted_layer
+tests/api/test_svis06_units_http.py::StationarityEnvelopeUnits::test_units_from_trusted_layer
+  /home/z/.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+tests/api/test_svis06_units_http.py::StationarityEnvelopeUnits::test_units_from_trusted_layer
+tests/api/test_svis06_units_http.py::StationarityEnvelopeUnits::test_units_from_trusted_layer
+tests/api/test_svis06_units_http.py::StationarityEnvelopeUnits::test_units_from_trusted_layer
+tests/api/test_svis06_units_http.py::StationarityEnvelopeUnits::test_units_from_trusted_layer
+tests/api/test_svis06_units_http.py::StationarityEnvelopeUnits::test_units_from_trusted_layer
+tests/api/test_svis06_units_http.py::StationarityEnvelopeUnits::test_units_from_trusted_layer
+  /home/z/.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+tests/api/test_svis06_units_http.py::StationarityEnvelopeUnits::test_units_from_trusted_layer
+  /home/z/.venv/lib/python3.12/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============= 45 passed, 35 warnings, 47 subtests passed in 4.02s ==============
+
+=== GREEN: смежные регрессии pytest ===
+======================= 476 passed, 43 warnings in 9.46s =======================
