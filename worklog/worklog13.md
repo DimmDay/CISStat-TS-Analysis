@@ -1644,3 +1644,41 @@ python воспроизведён на чистой базе e23d90c (worktree; 
 CRC+побайтная сверка OK (SHA256 в чате и pack_zip_report.json —
 работлог самореферентно SHA не содержит); копия выложена в пирируемую
 директорию /home/z/my-project/download/.
+
+### CI-фикс раннера гейта (факт, 2026-12-02, повтор)
+Локальный гейт был зелёным, CI (Ubuntu+Windows, svis_freeze.yml) упал
+на шаге unittest. Причина ДВОЙНАЯ и обе части честно исправлены:
+(1) workflow ставил только requirements.txt + apps/api/requirements.txt
+-- pytest (в requirements-dev.txt) в CI отсутствовал, а pytest-версия
+HTTP-сюиты импортировала pytest на верхнем уровне -> ImportError ->
+unittest ERROR на обоих рантаймах (прецедент auth07.yml ставит и
+requirements-dev.txt); (2) глубже: HTTP-сюита была pytest-стиля
+(plain-классы с fixtures), а гейт гоняет unittest-раннер -- она
+МОЛЧА НЕ СОБИРАЛАСЬ им даже локально (Ran 27, 0.02 c -- скорость и
+совпадала с подозрительно быстрым CI). Конвенция SVIS-06/07/08:
+HTTP-сюиты гейтов -- unittest.TestCase БЕЗ pytest. Исправление:
+tests/api/test_svis09_export_binding_http.py переписана в unittest-
+TestCase с полной изоляцией durable-слоя в unittest-стиле (временный
+CISSTAT_DATA_DIR + save/restore env + сброс всех store'ов вокруг
+каждого теста -- unittest-перенос паттерна PGV-10), те же 11
+HTTP-тестов того же покрытия (DoD построчно, source_act.md без
+изменений); .github/workflows/svis_freeze.yml дополнен requirements-
+dev.txt (прецедент auth07.yml). Гейт svis-freeze теперь РЕАЛЬНО
+собирает HTTP-сюиту: Ran 38 tests (27 unit + 11 HTTP), PASS 7.4 c
+(было 2.9 c с молчаливым пропуском). Runtime api/web НЕ менялись --
+пересборка образов на VM НЕ требуется; дельта -- только тесты и
+workflow. Windows-гигиена: без POSIX-специфики (tempfile/os.environ
+save-restore, пути через os.path.join); py-file без pytest-импорта.
+Семья SVIS + pgv-png-overflow + admin-resources -- protocols/
+gate_family.txt. Финальный ZIP: download/cisstat-svis09-freeze.zip
+(обновлён; SHA256 в чате и pack_zip_report.json); commit/push/VM
+secrets не выполнялись.
+AUTH-00-дельта CI-фикса: правка .github/workflows/svis_freeze.yml
+(+ requirements-dev.txt) сменила sha256 источника в корпусе
+фингерпринтов inventory -- докоммиченный inventory.json дрейфовал
+(check_routes pgv-png-overflow/admin-resources честно красные).
+Регенерация inventory.py --write (--check PASS: 288 API/678 entries);
+оба check_routes exit 0 (added/empty -- известный аддитивный набор
+ADMIN-RESOURCES, existing_route_semantics_preserved). Урок: любое
+изменение файла из корпуса fingerprint (workflow/скрипты/роуты)
+требует inventory --write до пуша.

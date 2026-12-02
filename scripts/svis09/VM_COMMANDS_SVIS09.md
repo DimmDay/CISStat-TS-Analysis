@@ -10,6 +10,17 @@ selection/sourceIdentity; packages/ui/components/TsAnalysisUpload.tsx —
 пилотная обвязка остановки «Загрузка»). Пересборка образов api и web на
 VM ТРЕБУЕТСЯ; print-renderer/postgres/caddy не менялись.
 
+## Дельта CI-фикса раннера (повтор, 02.12.2026 — ПЕРЕСБОРКА НЕ НУЖНА)
+
+Повторная поставка содержит ТОЛЬКО тесты и workflow:
+tests/api/test_svis09_export_binding_http.py переписана под unittest-
+раннер гейта (конвенция SVIS-06/07/08; прежняя pytest-версия молча не
+собиралась unittest'ом и падала в CI на import pytest),
+.github/workflows/svis_freeze.yml дополнен requirements-dev.txt.
+Runtime api/web НЕ менялись — docker compose build/up ДЛЯ ЭТОЙ ДЕЛЬТЫ
+НЕ ТРЕБУЕТСЯ; если пересборка из базовой поставки уже выполнена,
+ничего делать не нужно.
+
 ## Порядок на VM (после распаковки ZIP в корень репозитория)
 
 1. Проверить состав поставки (SHA256 из pack_zip_report.json / чата).
