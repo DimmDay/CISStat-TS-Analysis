@@ -1,0 +1,64 @@
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"name":"timeseries","metrics":[{"width":2480,"height":3508,"slotWidth":2197,"slotHeight":2487,"scrollWidth":2197,"scrollHeight":2487,"notices":1,"noticeFont":35.4167,"minTickFont":35.4167,"paths":1,"svg":[{"width":2196,"height":420}]}]}
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"name":"figure","metrics":[{"width":2400,"height":1500,"slotWidth":2117,"slotHeight":405,"scrollWidth":2117,"scrollHeight":759,"notices":1,"noticeFont":35.4167,"minTickFont":35.4167,"paths":1,"svg":[{"width":2116,"height":420}]}]}
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"name":"landscape","metrics":[{"width":3508,"height":2480,"slotWidth":3225,"slotHeight":1547,"scrollWidth":3225,"scrollHeight":1547,"notices":1,"noticeFont":35.4167,"minTickFont":35.4167,"paths":1,"svg":[{"width":3224,"height":420}]}]}
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"name":"unknown-units","metrics":[{"width":2480,"height":3508,"slotWidth":2197,"slotHeight":2472,"scrollWidth":2197,"scrollHeight":2472,"notices":1,"noticeFont":35.4167,"minTickFont":35.4167,"paths":1,"svg":[{"width":2196,"height":420}]}]}
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"name":"table","metrics":[{"width":2480,"height":3508,"slotWidth":2197,"slotHeight":2472,"scrollWidth":2197,"scrollHeight":2472,"notices":1,"noticeFont":35.4167,"minTickFont":null,"paths":0,"svg":[]}]}
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"name":"heatmap","metrics":[{"width":2480,"height":3508,"slotWidth":2197,"slotHeight":2472,"scrollWidth":2197,"scrollHeight":2472,"notices":1,"noticeFont":35.4167,"minTickFont":null,"paths":0,"svg":[]}]}
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"name":"spearman","metrics":[{"width":2480,"height":3508,"slotWidth":2197,"slotHeight":2472,"scrollWidth":2197,"scrollHeight":2472,"notices":1,"noticeFont":35.4167,"minTickFont":null,"paths":0,"svg":[]}]}
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"name":"multi","metrics":[{"width":2480,"height":3508,"slotWidth":2197,"slotHeight":2472,"scrollWidth":2197,"scrollHeight":2472,"notices":1,"noticeFont":35.4167,"minTickFont":35.4167,"paths":2,"svg":[{"width":2096,"height":500}]}]}
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"name":"mixed","metrics":[{"width":2480,"height":3508,"slotWidth":2197,"slotHeight":2472,"scrollWidth":2197,"scrollHeight":2472,"notices":1,"noticeFont":35.4167,"minTickFont":35.4167,"paths":3,"svg":[{"width":2196,"height":420},{"width":2096,"height":500}]}]}
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"name":"p01","metrics":[{"width":2480,"height":3508,"slotWidth":2197,"slotHeight":2848,"scrollWidth":2197,"scrollHeight":2848,"notices":1,"noticeFont":35.4167,"minTickFont":null,"paths":0,"svg":[]},{"width":2480,"height":3508,"slotWidth":2197,"slotHeight":2848,"scrollWidth":2197,"scrollHeight":2848,"notices":1,"noticeFont":35.4167,"minTickFont":null,"paths":0,"svg":[]},{"width":2480,"height":3508,"slotWidth":2197,"slotHeight":2848,"scrollWidth":2197,"scrollHeight":2848,"notices":1,"noticeFont":35.4167,"minTickFont":null,"paths":0,"svg":[]},{"width":2480,"height":3508,"slotWidth":2197,"slotHeight":2848,"scrollWidth":2197,"scrollHeight":2848,"notices":1,"noticeFont":35.4167,"minTickFont":null,"paths":0,"svg":[]}]}
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"name":"p02","metrics":[{"width":2480,"height":3508,"slotWidth":2197,"slotHeight":2848,"scrollWidth":2197,"scrollHeight":2848,"notices":1,"noticeFont":35.4167,"minTickFont":null,"paths":0,"svg":[]},{"width":2480,"height":3508,"slotWidth":2197,"slotHeight":2848,"scrollWidth":2197,"scrollHeight":2848,"notices":1,"noticeFont":35.4167,"minTickFont":null,"paths":0,"svg":[]},{"width":2480,"height":3508,"slotWidth":2197,"slotHeight":2848,"scrollWidth":2197,"scrollHeight":2848,"notices":1,"noticeFont":35.4167,"minTickFont":null,"paths":0,"svg":[]}]}
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"name":"legacy","metrics":[{"width":2400,"height":1500,"slotWidth":2117,"slotHeight":493,"scrollWidth":2117,"scrollHeight":493,"notices":0,"noticeFont":null,"minTickFont":null,"paths":0,"svg":[]}]}
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)

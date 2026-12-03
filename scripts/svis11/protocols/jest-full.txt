@@ -1,0 +1,68 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test:ci
+> jest --ci --maxWorkers=2 --json --outputFile=jest-results.json
+
+(node:18) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:48) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:47) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL packages/ui/print/printSchema.test.ts
+  ● PGV-01: версии схем и каталог print-профилей › профиль по умолчанию — figure-landscape; неизвестный профиль не резолвится (422 invalid_profile — PGV-09)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "figure-landscape"
+    Received: "a4-portrait"
+
+      109 |
+      110 |   it("профиль по умолчанию — figure-landscape; неизвестный профиль не резолвится (422 invalid_profile — PGV-09)", () => {
+    > 111 |     expect(DEFAULT_PRINT_PROFILE_ID).toBe("figure-landscape");
+          |                                      ^
+      112 |     expect(resolvePrintProfile("figure-landscape")).toBeDefined();
+      113 |     expect(resolvePrintProfile("poster-huge")).toBeUndefined();
+      114 |     expect(resolvePrintProfile("")).toBeUndefined();
+
+      at Object.<anonymous> (packages/ui/print/printSchema.test.ts:111:38)
+
+{"ts_level":"info","event":"render_cancelled","renderer_version":"print-renderer/1","request_id":"smoke-cyrillic"}
+{"ts_level":"info","event":"render_ok","renderer_version":"print-renderer/1","request_id":"pgv:djob-87b193f2712f485788c53ad7b05469ba","profile":"figure-landscape","width":2400,"height":1500,"bytes":11,"duration_ms":1,"sha256":"fixture","sanitizer_warnings":0}
+{"ts_level":"info","event":"render_ok","renderer_version":"print-renderer/1","request_id":"pgv:djob-87b193f2712f485788c53ad7b05469ba","profile":"figure-landscape","width":2400,"height":1500,"bytes":11,"duration_ms":1,"sha256":"fixture","sanitizer_warnings":0}
+{"ts_level":"info","event":"render_ok","renderer_version":"print-renderer/1","request_id":"pgv:djob-87b193f2712f485788c53ad7b05469ba","profile":"figure-landscape","width":2400,"height":1500,"bytes":11,"duration_ms":1,"sha256":"fixture","sanitizer_warnings":0}
+{"ts_level":"info","event":"render_ok","renderer_version":"print-renderer/1","request_id":"pgv:djob-87b193f2712f485788c53ad7b05469ba","profile":"figure-landscape","width":2400,"height":1500,"bytes":11,"duration_ms":1,"sha256":"fixture","sanitizer_warnings":0}
+
+Summary of all failing tests
+FAIL packages/ui/print/printSchema.test.ts
+  ● PGV-01: версии схем и каталог print-профилей › профиль по умолчанию — figure-landscape; неизвестный профиль не резолвится (422 invalid_profile — PGV-09)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "figure-landscape"
+    Received: "a4-portrait"
+
+      109 |
+      110 |   it("профиль по умолчанию — figure-landscape; неизвестный профиль не резолвится (422 invalid_profile — PGV-09)", () => {
+    > 111 |     expect(DEFAULT_PRINT_PROFILE_ID).toBe("figure-landscape");
+          |                                      ^
+      112 |     expect(resolvePrintProfile("figure-landscape")).toBeDefined();
+      113 |     expect(resolvePrintProfile("poster-huge")).toBeUndefined();
+      114 |     expect(resolvePrintProfile("")).toBeUndefined();
+
+      at Object.<anonymous> (packages/ui/print/printSchema.test.ts:111:38)
+
+
+Test Suites: 1 failed, 1 skipped, 310 passed, 311 of 312 total
+Tests:       1 failed, 2 skipped, 3569 passed, 3572 total
+Snapshots:   0 total
+Time:        142.719 s
+Ran all test suites.
+Test results written to: jest-results.json
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

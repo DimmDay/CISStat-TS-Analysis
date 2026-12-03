@@ -439,6 +439,8 @@ class PromotionService:
             "date_column": snapshot.date_column,
             "captured_at": snapshot.captured_at,
         }
+        if getattr(snapshot, "science_facts", None) is not None:
+            payload["science_facts"] = snapshot.science_facts
         context_id, data_revision = self._session_context(session)
         return self._persist(
             run_id=run_id,

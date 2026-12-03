@@ -829,7 +829,7 @@
   ],
   [
     "packages/ui/print/printSchema.test.ts",
-    "PGV-01: версии схем и каталог print-профилей профиль по умолчанию — figure-landscape; неизвестный профиль не резолвится (422 invalid_profile — PGV-09)"
+    "PGV-01: версии схем и каталог print-профилей профиль новых листов по умолчанию — A4 portrait; неизвестный профиль не резолвится (422 invalid_profile — PGV-09)"
   ],
   [
     "packages/ui/print/printSchema.test.ts",
@@ -966,6 +966,30 @@
   [
     "packages/ui/print/printTheme.test.ts",
     "PGV13-VIS-01: целевая шкала типа (основной 9–10 pt, служебный ~8 pt) физическая читаемость @300ppi: тело ≥ 9 pt (37.5 px), служебная ≥ 8 pt (33.33 px)"
+  ],
+  [
+    "packages/ui/print/scienceSheet.test.tsx",
+    "historical v2 without the new layout keeps its technical frame"
+  ],
+  [
+    "packages/ui/print/scienceSheet.test.tsx",
+    "new human sheet has frozen dataset/subject/structure/counts and no producer codes"
+  ],
+  [
+    "packages/ui/print/scienceSheet.test.tsx",
+    "new science frame refuses malformed caption units and periods before SSR"
+  ],
+  [
+    "packages/ui/print/scienceSheet.test.tsx",
+    "new shared scientific charts bind light source variables before JS-off rasterization"
+  ],
+  [
+    "packages/ui/print/scienceSheet.test.tsx",
+    "new sheets default to portrait while all explicit profile geometries remain available"
+  ],
+  [
+    "packages/ui/print/scienceSheet.test.tsx",
+    "profile labels explain the frozen profile instead of displaying internal IDs"
   ],
   [
     "packages/ui/print/scientificPresentation.test.ts",

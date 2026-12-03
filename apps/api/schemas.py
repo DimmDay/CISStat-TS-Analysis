@@ -1107,6 +1107,9 @@ class TimeSeriesResponse(BaseModel):
     разрывы gaps по ЯВНОМУ правилу (points не содержат служебных
     null-маркеров -- frozen-слой получает только подлинные наблюдения),
     счётчики сэмплинга lttb_kept/forced_extra."""
+    observed_start: Optional[int] = None
+    observed_end: Optional[int] = None
+    selected_count: Optional[int] = None
     column: str
     date_column: str
     points: List[TimeSeriesPoint]

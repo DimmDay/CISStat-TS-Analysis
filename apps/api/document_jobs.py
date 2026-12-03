@@ -327,7 +327,7 @@ class DocumentPrintRevisionRecord:
     basis_kind: str
     basis_artifact_ids: list[str] = field(default_factory=list)
     snapshot_id: Optional[str] = None
-    profile_id: str = "figure-landscape"
+    profile_id: str = "a4-portrait"
     manifest_artifact_id: Optional[str] = None
     basis_fingerprint: str = ""
     version_no: int = 0
@@ -1853,7 +1853,7 @@ class DocumentDeliveryService:
         basis_kind: str,
         basis_artifact_ids: Optional[list[str]] = None,
         snapshot_id: Optional[str] = None,
-        profile_id: str = "figure-landscape",
+        profile_id: str = "a4-portrait",
         manifest_artifact_id: Optional[str] = None,
     ) -> tuple[DocumentRecord, DocumentPrintRevisionRecord, bool]:
         """Find-or-create печатный документ (run, print_kind) + ревизия с

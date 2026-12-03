@@ -107,8 +107,19 @@ def validate_page_set(raw:bytes,payload:dict)->PageSetResult:
                 _require(p['index']==i+1 and p['filename']==f'page-{i+1:03}.png','page order')
                 section=p['section_index'];_require(type(section) is int and 0<=section<len(payload['sections']),'section index')
                 s=payload['sections'][section]
-                refs=([s['record']['snapshot_ref']] if s['kind']=='passport_record' else [r for r in s['comparison']['ordered_refs'] if r])
-                _require(p['source_refs']==refs and p['role']==('P01' if s['kind']=='passport_record' else 'P02'),'source identity')
+                if s['kind']=='passport_record':
+                    refs=[s['record']['snapshot_ref']];role='P01'
+                elif s['kind']=='passport_comparison':
+                    refs=[r for r in s['comparison']['ordered_refs'] if r];role='P02'
+                else:
+                    _require(s['kind'] in ('recharts_svg','html_table','html_heatmap','html_cards','ih_conditional'),'V01 renderer kind')
+                    _require(payload.get('schema_version')=='pgv.render_payload/2','V01 wire version')
+                    snap=payload.get('snapshot',{})
+                    _require(snap.get('schema_version')=='pgv.visual_print_snapshot/1' and snap.get('print',{}).get('layout_version')=='pgv.science_sheet/1','V01 layout identity')
+                    ref=snap.get('result',{}).get('result_ref')
+                    _require(isinstance(ref,str) and bool(ref),'V01 result ref')
+                    refs=[ref];role='V01'
+                _require(p['source_refs']==refs and p['role']==role,'source identity')
                 _require(isinstance(p['unit_ids'],list) and all(isinstance(u,str) and re.fullmatch(str(section)+r':\d+',u) for u in p['unit_ids']),'unit identifiers')
                 units.extend(p['unit_ids']);sections.append(section)
                 content=archive.read(p['filename'])

@@ -1,0 +1,19 @@
+test_svis11_science_sheet (unittest.loader._FailedTest.test_svis11_science_sheet) ... ERROR
+
+======================================================================
+ERROR: test_svis11_science_sheet (unittest.loader._FailedTest.test_svis11_science_sheet)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_svis11_science_sheet
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/bbbe047222c0/CISStat-svis11-e37a322/tests/unit/test_svis11_science_sheet.py", line 5, in <module>
+    from apps.api.science_sheet import SCIENCE_LAYOUT_VERSION, build_science_metadata
+ModuleNotFoundError: No module named 'apps.api.science_sheet'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

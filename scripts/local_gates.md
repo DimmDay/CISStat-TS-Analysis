@@ -1192,3 +1192,15 @@ Ubuntu CI устанавливает pinned Playwright Chromium явно. A4 и 
 Адресный гейт дополняет полный `jest`; успешный `svis-print` не заменяет
 `npm run test:ci` перед push. Состав тестов, skips и exact PGV1314 catalog
 данным hotfix не меняются.
+
+
+### SVIS-11 — научный лист A4
+
+`svis-sheet` входит в default; CI `.github/workflows/svis_sheet.yml` повторяет
+его на Ubuntu/Windows. `svis-sheet-native` — отдельный обязательный Linux CI
+с реальным Chromium; локально `--with-svis-sheet-native` либо
+`--only svis-sheet-native` при заданном `CISSTAT_TEST_CHROMIUM_PATH`.
+Отсутствие браузера/сборки/тестовых входов — FAIL. Проверяются размер plot-frame,
+источник/счётчики, видимый цвет/легенда, полный состав строк/ячеек, повтор
+заголовков/шкал, P01/P02, pHYs300, детерминированность, отказ oversized row и
+page budget, API binding каждого настоящего ZIP + tamper rejection.

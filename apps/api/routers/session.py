@@ -1832,6 +1832,9 @@ def get_dataset_timeseries(column: str, date_column: str, request: Request, resp
         sampling_method=result["sampling_method"],
         original_count=result["original_count"],
         was_resorted=result["was_resorted"],
+        observed_start=result["observed_start"],
+        observed_end=result["observed_end"],
+        selected_count=result["selected_count"],
         # SVIS-03: честная временная геометрия (аддитивно, роут прежний)
         input_count=result["input_count"],
         valid_count=result["valid_count"],

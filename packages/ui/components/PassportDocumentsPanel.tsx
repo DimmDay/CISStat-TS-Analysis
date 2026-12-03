@@ -23,6 +23,8 @@
 // Доступность: role=status/alert, aria-pressed/aria-current, видимый
 // focus, текстовые метки статусов (цвет не единственный носитель).
 
+import {DEFAULT_PRINT_PROFILE_ID, type PrintProfileId, printProfileLabel} from "../print/printSchema";
+import {PrintProfileSelect} from "./PrintProfileSelect";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { apiFetch } from "../lib/browserTransport";
 import { getApiBase } from "../lib/apiClient";
@@ -99,6 +101,7 @@ type SourcesPhase =
 
 export function PassportDocumentsPanel({ runId }: { runId: string }) {
   // ── Пикер: режим по версии (§8 default -- траектория чекпоинта) ────
+  const [profileId,setProfileId]=useState<PrintProfileId>(DEFAULT_PRINT_PROFILE_ID);
   const [mode, setMode] = useState<PassportDocumentMode>("set");
   const [sourcesPhase, setSourcesPhase] = useState<SourcesPhase>("idle");
   const [snapshots, setSnapshots] = useState<PassportSourceSnapshot[]>([]);
@@ -252,6 +255,7 @@ export function PassportDocumentsPanel({ runId }: { runId: string }) {
     const result = await requestPassportDocument({
       runId,
       mode,
+      profileId,
       snapshotRefs: !useCheckpoint && explicitRefs.length > 0 ? explicitRefs : undefined,
       checkpointId: useCheckpoint ? selectedCheckpoint : null,
     });
@@ -264,7 +268,7 @@ export function PassportDocumentsPanel({ runId }: { runId: string }) {
     }
     setOutcome(result.data ?? null);
     if (result.data?.job) setJob(toJobPayload(result.data.job));
-  }, [compareRefs, mode, runId, selectedCheckpoint, selectedRef]);
+  }, [compareRefs, mode, runId, selectedCheckpoint, selectedRef, profileId]);
 
   const handleCancelJob = useCallback(async () => {
     if (!job || (job.state !== "queued" && job.state !== "rendering")) return;
@@ -331,6 +335,7 @@ export function PassportDocumentsPanel({ runId }: { runId: string }) {
 
         {sourcesPhase === "ready" && (
           <>
+            <PrintProfileSelect value={profileId} onChange={setProfileId} disabled={creating} documentsOnly />
             {/* Режимы «один/все/сравнение» по версии (критерий PGV-15) */}
             <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Режим восстановления">
               {(Object.keys(MODE_LABELS) as PassportDocumentMode[]).map((value) => (

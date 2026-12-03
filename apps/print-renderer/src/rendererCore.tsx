@@ -26,6 +26,8 @@
 // (браузерный слой — renderWorker.ts, jest-оракулы ядро не тянут).
 
 import React from "react";
+import {SCIENCE_LAYOUT_VERSION,scienceSheetError} from "../../../packages/ui/print/scienceSheet";
+import {PRINT_SPACING_PX} from "../../../packages/ui/print/printTheme";
 import { renderToStaticMarkup } from "react-dom/server";
 import { deflateSync } from "node:zlib";
 import { pngCrc32 } from "./pngCrc32";
@@ -159,6 +161,8 @@ export function validateRenderPayload(raw: unknown): {
     out.push(violation("missing_field", "snapshot", "frozen snapshot (PGV-01) обязателен"));
     return { violations: out, payload: null };
   }
+  const scienceError= scienceSheetError(snapshot);
+  if(scienceError)out.push(violation("invalid_payload","snapshot.print.layout_version",scienceError));
   if (shared) {
     const notice = (snapshot as any).platform_notice;
     if ((snapshot as any).print?.presenter_version !== SHARED_PRINT_VERSION || notice?.version !== PLATFORM_NOTICE_VERSION || notice?.text !== PLATFORM_NOTICE_TEXT) {
@@ -196,8 +200,10 @@ export function validateRenderPayload(raw: unknown): {
   if ((options as RenderPagePayload["options"])?.page_set != null) {
     if (typeof (options as RenderPagePayload["options"]).page_set !== "boolean" ||
       ((options as RenderPagePayload["options"]).page_set && (scale !== 1 || !Array.isArray(value.sections) ||
-       value.sections.some((s: any) => !["passport_record", "passport_comparison"].includes(s?.kind)))))
-      out.push(violation("invalid_selection", "options.page_set", "page-set requires full-size P01/P02"));
+       value.sections.some((s: any) => !["passport_record", "passport_comparison"].includes(s?.kind) &&
+        !((snapshot as any).print?.layout_version===SCIENCE_LAYOUT_VERSION && shared &&
+          ["recharts_svg","html_table","html_heatmap","html_cards","ih_conditional"].includes(s?.kind))))))
+      out.push(violation("invalid_selection", "options.page_set", "page-set requires full-size P01/P02 or versioned scientific V01"));
   }
   const sections = value.sections;
   if (!Array.isArray(sections) || sections.length === 0) {
@@ -644,9 +650,10 @@ function renderSectionElement(
   pageCount: number,
   shared = false,
   width = 1900,
+  layout?: {pageHeight:number;single:boolean;profileId:string},
 ): React.ReactElement {
   if (shared && (section.shared_chart || section.shared_table || section.shared_heatmap)) {
-    return React.createElement(SharedPrintSection, {key: section.section_id, section, width});
+    return React.createElement(SharedPrintSection, {key: section.section_id, section, width, layout});
   }
   if (section.kind === "passport_record") {
     // PGV-13 (P01): печатная страница паспорта -- компонент PGV-07
@@ -655,6 +662,7 @@ function renderSectionElement(
     return React.createElement(PrintPassportPage, {
       key: section.section_id,
       record: section.record,
+      scienceMode: Boolean(layout),
       pageIndex,
       pageCount,
     });
@@ -667,6 +675,7 @@ function renderSectionElement(
     return React.createElement(PrintPassportComparisonPage, {
       key: section.section_id,
       snapshot: section.comparison,
+      scienceMode: Boolean(layout),
       pageIndex,
       pageCount,
     });
@@ -820,6 +829,7 @@ export function buildPrintHtml(
 ): string {
   const snapshot = payload.snapshot;
   const shared = payload.schema_version === SHARED_WIRE_VERSION;
+  const science = (snapshot.print as any).layout_version === SCIENCE_LAYOUT_VERSION;
   const passportSnapshot = snapshot as unknown as {
     documents?: { print_kind?: string };
     checkpoint?: PrintPassportConfirmationMeta | null;
@@ -852,12 +862,16 @@ export function buildPrintHtml(
         platformNotice: shared ? (snapshot as any).platform_notice : undefined,
       },
       confirmation ? React.createElement(PrintPassportConfirmation, { checkpoint: confirmation }) : null,
-      payload.sections.map((section) =>
-        React.createElement(React.Fragment, {key: section.section_id},
-          renderSectionElement(section, pageIndex, pageCount, shared, profile.width_px - 284),
-          shared && section.spec?.caption ? React.createElement("p", {style:{fontSize: PRINT_TYPE_SCALE.small}}, section.spec.caption) : null,
-          shared && section.spec?.notes?.length ? React.createElement("ul", {style:{fontSize:PRINT_TYPE_SCALE.small}}, section.spec.notes.map((note: string, i: number) => React.createElement("li", {key:i}, note))) : null),
-      ),
+      payload.sections.map((section) => {
+        const layout = science ? {pageHeight:profile.height_px,single:payload.sections.length===1,profileId:profile.id} : undefined;
+        const content = React.createElement(React.Fragment, {key:section.section_id},
+          renderSectionElement(section,pageIndex,pageCount,shared,science ? profile.width_px-2*PRINT_SPACING_PX.page_margin : profile.width_px-284,layout),
+          shared && section.spec?.caption ? React.createElement("p",{style:{fontSize:PRINT_TYPE_SCALE.small}},section.spec.caption) : null,
+          shared && section.spec?.notes?.length ? React.createElement("ul",{style:{fontSize:PRINT_TYPE_SCALE.small}},section.spec.notes.map((note:string,i:number)=>React.createElement("li",{key:i},note))) : null);
+        if (!science || documentSections) return content;
+        return React.createElement("article",{key:section.section_id,"data-testid":"print-science-article","data-print-role":"V01","data-print-source-refs":JSON.stringify([snapshot.result.result_ref])},
+          React.createElement("div",{"data-print-keep":section.kind==="recharts_svg"?"true":undefined},content));
+      }),
     ),
   );
   const sanitizerWarnings: string[] = [];

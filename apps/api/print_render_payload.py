@@ -501,12 +501,15 @@ def build_render_payload(
                 )
             composed["comparison"] = comparison
         sections.append(composed)
-    return {
+    out = {
         "schema_version": SHARED_RENDER_PAYLOAD_VERSION if _rec(snapshot_payload.get("print")).get("presenter_version") == SHARED_PRINT_VERSION else RENDER_PAYLOAD_VERSION,
         "request_id": request_id,
         "snapshot": dict(snapshot_payload),
         "sections": sections,
     }
+    if _rec(snapshot_payload.get('print')).get('layout_version') == 'pgv.science_sheet/1':
+        out['options'] = {'page_set': True}
+    return out
 
 
 # ── Durable-чтение печатного входа (worker, AC05/§6) ─────────────────

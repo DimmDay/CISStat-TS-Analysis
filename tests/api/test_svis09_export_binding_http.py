@@ -420,13 +420,16 @@ class TestSnapshotHonesty(Svis09HttpBase):
         snapshot = self._snapshot_payloads()[
             outcome["body"]["snapshot_artifact_id"]
         ]
+        self.assertEqual(snapshot["print"]["profile_id"],"a4-portrait")
+        self.assertEqual(snapshot["print"]["layout_version"],"pgv.science_sheet/1")
+        self.assertEqual(snapshot["science_metadata"]["version"],"pgv.science_metadata/1")
         self.assertEqual(snapshot["binding"]["kind"], "response_bound")
         self.assertEqual(snapshot["binding"]["result_ref"], "vr-svis09-1")
         # Версионированный print identity вшит в снапшот.
         identity = snapshot["result"]["print_identity"]
         self.assertEqual(identity["version"], "pgv.print_identity/2")
         self.assertTrue(identity["digest"])
-        self.assertEqual(identity["builder_version"], "visual_exports/3")
+        self.assertEqual(identity["builder_version"], "visual_exports/4")
 
     def test_legacy_latest_marker_honest(self):
         # Клиент БЕЗ result_ref (legacy) -- честная метка latest, не

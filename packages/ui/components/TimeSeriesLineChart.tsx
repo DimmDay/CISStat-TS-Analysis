@@ -53,6 +53,9 @@ export interface TimeSeriesGap {
 }
 
 export interface TimeSeriesChartData {
+  observed_start?: number | null;
+  observed_end?: number | null;
+  selected_count?: number | null;
   column: string;
   date_column: string;
   points: TimeSeriesPoint[];

@@ -72,26 +72,26 @@ function validateFrozenModel(section: any): string | null {
   return null;
 }
 
-export function SharedPrintSection({section, width}: {section: any; width: number}) {
+export function SharedPrintSection({section, width, layout}: {section: any; width: number; layout?:{pageHeight:number;single:boolean;profileId:string}}) {
   return <section data-testid="shared-print-section">
-    {section.spec?.title ? <h2 style={{fontSize:PRINT_TYPE_SCALE.body,margin:"0 0 8px"}}>{section.spec.title}</h2> : null}
-    <SharedPrintBody section={section} width={width} />
+    {section.spec?.title && !(layout?.single && section.shared_chart?.kind === "timeseries") ? <h2 style={{fontSize:PRINT_TYPE_SCALE.body,margin:"0 0 8px"}}>{section.spec.title}</h2> : null}
+    <SharedPrintBody section={section} width={width} layout={layout} />
   </section>;
 }
-function SharedPrintBody({section, width}: {section: any; width: number}) {
+function SharedPrintBody({section, width, layout}: {section: any; width: number; layout?:{pageHeight:number;single:boolean;profileId:string}}) {
   if (section.shared_chart?.kind === "timeseries") {
     const data = section.shared_chart.data;
     return <section data-testid="shared-timeseries" style={{fontSize:PRINT_TYPE_SCALE.small}}>
-      <TimeSeriesLineChartBody axisLabelsOutside data={data} width={width} height={420} fontSize={PRINT_TYPE_SCALE.small} chartId={`print-${section.section_id}`} />
-      <p data-testid="shared-series-legend"><span aria-hidden="true" style={{display:"inline-block",width:64,borderTop:"4px solid var(--chart-blue)",marginRight:12}} />{data.column}</p>
-      {describeCounts(data).map((text, i) => <p key={i} style={{margin:"4px 0"}}>{text}</p>)}
+      {layout ? <div data-testid="science-plot-frame"><TimeSeriesLineChartBody axisLabelsOutside data={data} width={width} height={layout.single ? (layout.profileId === "figure-landscape" ? 420 : Math.round(layout.pageHeight * .375)) - 2*PRINT_TYPE_SCALE.small*1.25 : 500} fontSize={PRINT_TYPE_SCALE.small} chartId={`print-${section.section_id}`} /></div> : <TimeSeriesLineChartBody axisLabelsOutside data={data} width={width} height={420} fontSize={PRINT_TYPE_SCALE.small} chartId={`print-${section.section_id}`} />}
+      <p data-testid="shared-series-legend"><span aria-hidden="true" style={{display:"inline-block",width:64,borderTop:layout?"4px solid var(--chart-brand)":"4px solid var(--chart-blue)",marginRight:12}} />{data.column}</p>
+      {!layout && describeCounts(data).map((text, i) => <p key={i} style={{margin:"4px 0"}}>{text}</p>)}
     </section>;
   }
   if (section.shared_chart?.kind === "scientific") {
     const source = section.shared_chart;
     const result = buildChartViewModel(source.presentation, source.series_data);
     if (!result.ok) throw new Error("invalid shared chart");
-    return <ScientificChart vm={result.vm} width={width - 100} height={500} fontSize={PRINT_TYPE_SCALE.small} chartId={`print-${section.section_id}`} />;
+    return <ScientificChart vm={result.vm} width={layout ? width : width - 100} height={layout?.single ? (layout.profileId === "figure-landscape" ? 420 : Math.round(layout.pageHeight*.375)) - 2*PRINT_TYPE_SCALE.small*1.25 : 500} fontSize={PRINT_TYPE_SCALE.small} chartId={`print-${section.section_id}`} />;
   }
   if (section.shared_table) {
     const source = section.shared_table;
@@ -110,6 +110,7 @@ function SharedPrintBody({section, width}: {section: any; width: number}) {
       if (!probe.ok) throw new Error("invalid legend scale");
       return probe.vm.cells[0].color ?? "transparent";
     })();
+    if (!layout) {
     return <section data-testid="shared-heatmap">
       <p>{vm.rowDimension} × {vm.columnDimension}{vm.unitsText ? `, ${vm.unitsText}` : ""}</p>
       <table style={{borderCollapse:"collapse", width:"100%"}}>
@@ -122,6 +123,26 @@ function SharedPrintBody({section, width}: {section: any; width: number}) {
       </table>
       {vm.legend.kind === "continuous" ? <p data-testid="shared-heatmap-scale"><span aria-hidden="true" style={{display:"inline-block",width:200,height:28,marginRight:12,background:`linear-gradient(to right, ${scaleValues.map(scaleColor).join(", ")})`}} />Шкала: {vm.legend.min}{vm.legend.mid !== null ? ` — ${vm.legend.mid}` : ""} — {vm.legend.max}; {vm.naLabel} — отдельная метка</p> : <p>{vm.legend.entries.map(e => e.label).join("; ")}</p>}
       {vm.clampedCount > 0 && <p>Вне domain: {vm.clampedCount} (зажим)</p>}
+    </section>;
+    }
+    const scale = vm.legend.kind === "continuous" ? <span data-testid="shared-heatmap-scale"><span aria-hidden="true" style={{display:"inline-block",width:200,height:28,marginRight:12,background:`linear-gradient(to right, ${scaleValues.map(scaleColor).join(", ")})`}} />Шкала: {vm.legend.min}{vm.legend.mid !== null ? ` — ${vm.legend.mid}` : ""} — {vm.legend.max}; {vm.naLabel} — отдельная метка</span> : <span>{vm.legend.entries.map(e => e.label).join("; ")}</span>;
+    // Fixed readable column bands: same signed domain/NA policy on every page.
+    const bandSize=layout ? Math.max(1,Math.floor((width-420)/180)) : vm.columns.length;
+    const bands=Array.from({length:Math.ceil(vm.columns.length/bandSize)},(_,i)=>vm.columns.slice(i*bandSize,(i+1)*bandSize));
+    return <section data-testid="shared-heatmap">
+      <p>{vm.rowDimension} × {vm.columnDimension}{vm.unitsText ? `, ${vm.unitsText}` : ""}</p>
+      {bands.map((columns,bi)=><section key={bi} data-testid="science-matrix-band">
+      <h3 style={{fontSize:"inherit",margin:"8px 0"}}>{bands.length>1?`Столбцы ${bi*bandSize+1}–${bi*bandSize+columns.length} из ${vm.columns.length}`:null}</h3>
+      <table style={{borderCollapse:"collapse", width:"100%",tableLayout:layout?"fixed":undefined}}>
+        <thead>{layout&&<tr><th colSpan={columns.length+1}>{scale}</th></tr>}<tr><th scope="col" style={{width:layout?420:undefined}}>{vm.rowDimension}</th>{columns.map(c => <th key={c} scope="col">{c}</th>)}</tr></thead>
+        <tbody>{vm.rows.map((r, ri) => <tr key={r}><th scope="row">{r}</th>{columns.map((c, offset) => {
+          const ci=bi*bandSize+offset,cell = vm.cells[ri * vm.columns.length + ci];
+          const color = descriptor.color_policy ? sourceHeatmapColor(matrix.values[ri][ci], descriptor.color_policy) : cell.color;
+          return <td key={c} data-na={cell.isNa ? "true" : undefined} style={{backgroundColor: color ?? "transparent", border:"1px solid #D4D4D4", padding:12}}>{cell.text}</td>;
+        })}</tr>)}</tbody>
+      </table></section>)}
+      {!layout&&<p>{scale}</p>}
+      {vm.clampedCount > 0 && <p>Вне диапазона шкалы: {vm.clampedCount} (цвет ограничен границами шкалы)</p>}
     </section>;
   }
   throw new Error("unsupported shared section");

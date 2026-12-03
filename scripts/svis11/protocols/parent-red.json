@@ -1,0 +1,14 @@
+{
+  "base": "e37a3227ab992061b60d8332937716ced9638deb",
+  "scope": "Counter-probes against separately compiled parent; not a new successful render",
+  "wire_violations": [
+    {
+      "code": "invalid_selection",
+      "path": "options.page_set",
+      "message": "page-set requires full-size P01/P02"
+    }
+  ],
+  "technical_reason_in_main_sheet": true,
+  "scientific_plot_frame_absent": true,
+  "expected_failures_observed": true
+}

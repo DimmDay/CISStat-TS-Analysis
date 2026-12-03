@@ -67,7 +67,7 @@ PASSPORT_PRINT_SNAPSHOT_SCHEMA_VERSION = "pgv.passport_print_snapshot/1"
 PASSPORT_COMPARISON_SNAPSHOT_SCHEMA_VERSION = (
     "pgv.passport_comparison_print_snapshot/1"
 )
-PASSPORT_DOCUMENTS_BUILDER_VERSION = "pgv.passport_documents/4"
+PASSPORT_DOCUMENTS_BUILDER_VERSION = "pgv.passport_documents/5"
 
 IDENTITY_DIGEST_ALGORITHM = "sha256(canonical_json)"
 
@@ -147,11 +147,13 @@ def _document_identity(
     """
     return {
         "builder_version": PASSPORT_DOCUMENTS_BUILDER_VERSION,
+        "layout_version": "pgv.science_sheet/1",
         "platform_notice_version": PLATFORM_NOTICE_VERSION,
         "mode": mode,
         "snapshot_refs": snapshot_refs,
         "digest": _canonical_digest({
             "builder_version": PASSPORT_DOCUMENTS_BUILDER_VERSION,
+            "layout_version": "pgv.science_sheet/1",
             "platform_notice_version": PLATFORM_NOTICE_VERSION,
             "run_id": str(run_id), "mode": mode, "profile_id": profile_id,
             "snapshot_refs": snapshot_refs, "content": content,
@@ -278,6 +280,7 @@ def _snapshot_skeleton(
         "print": {
             "profile_id": profile_id,
             "presenter_version": SHARED_PRINT_VERSION,
+            "layout_version": "pgv.science_sheet/1",
             "page_count": 1,
             "theme": "light-print",
         },
@@ -662,7 +665,7 @@ def request_passport_document(
     mode: str,
     checkpoint_id: Optional[str] = None,
     snapshot_refs: Optional[list[str]] = None,
-    profile_id: str = "figure-landscape",
+    profile_id: str = "a4-portrait",
     redaction_profile: Optional[str] = None,
     session_id: str = "",
     render_requested_at: str,

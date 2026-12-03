@@ -131,6 +131,7 @@ describe("PassportDocumentsPanel — критерий «один/все/срав
     expect(input.mode).toBe("single");
     expect(input.snapshotRefs).toEqual(["rs-start0000000001"]);
     expect(input.checkpointId).toBeNull();
+    expect(input.profileId).toBe("a4-portrait");
   });
 
   it("set: выбор чекпоинта -> POST с checkpoint_id (traektoriya, AC10)", async () => {
@@ -154,6 +155,9 @@ describe("PassportDocumentsPanel — критерий «один/все/срав
   it("compare: чекпоинт-траектория или ровно два снимка", async () => {
     render(<PassportDocumentsPanel runId="RUN-1" />);
     await waitFor(() => expect(screen.getByTestId("pgv15-restore-picker")).toBeInTheDocument());
+    const format=screen.getByLabelText("Формат печати");
+    expect(format.querySelector('option[value="figure-landscape"]')).toBeNull();
+    fireEvent.change(format,{target:{value:"a4-landscape"}});
     fireEvent.click(screen.getByTestId("pgv15-mode-compare"));
     // Без выбора -- кнопка честно выключена
     // (чекпоинт по умолчанию выбран -- сбросим выбор снимками нельзя;
@@ -171,6 +175,7 @@ describe("PassportDocumentsPanel — критерий «один/все/срав
     await waitFor(() => expect(mockRequestDocument).toHaveBeenCalled());
     const input = mockRequestDocument.mock.calls[0][0];
     expect(input.mode).toBe("compare");
+    expect(input.profileId).toBe("a4-landscape");
     // Два явных снимка приоритетнее чекпоинта (детерминированное правило UI)
     expect(input.snapshotRefs).toEqual([
       "rs-start0000000001",

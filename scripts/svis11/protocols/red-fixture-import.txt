@@ -1,0 +1,18 @@
+test_caption_uses_exact_frozen_source_and_honest_unknowns (tests.unit.test_svis11_science_sheet.ScienceSheetTests.test_caption_uses_exact_frozen_source_and_honest_unknowns) ... ok
+test_displayed_range_does_not_fabricate_observed_range (tests.unit.test_svis11_science_sheet.ScienceSheetTests.test_displayed_range_does_not_fabricate_observed_range) ... ok
+test_frozen_caption_changes_print_identity (tests.unit.test_svis11_science_sheet.ScienceSheetTests.test_frozen_caption_changes_print_identity) ... ok
+test_new_defaults_are_portrait (tests.unit.test_svis11_science_sheet.ScienceSheetTests.test_new_defaults_are_portrait) ... ok
+test_passport_metadata_is_captured_not_read_from_future_dataset (tests.unit.test_svis11_science_sheet.ScienceSheetTests.test_passport_metadata_is_captured_not_read_from_future_dataset) ... ERROR
+
+======================================================================
+ERROR: test_passport_metadata_is_captured_not_read_from_future_dataset (tests.unit.test_svis11_science_sheet.ScienceSheetTests.test_passport_metadata_is_captured_not_read_from_future_dataset)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bbbe047222c0/CISStat-svis11-e37a322/tests/unit/test_svis11_science_sheet.py", line 42, in test_passport_metadata_is_captured_not_read_from_future_dataset
+    from apps.api.session_store import SessionData, DatasetInfo
+ImportError: cannot import name 'SessionData' from 'apps.api.session_store' (/workspace/scratch/bbbe047222c0/CISStat-svis11-e37a322/apps/api/session_store.py)
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.892s
+
+FAILED (errors=1)

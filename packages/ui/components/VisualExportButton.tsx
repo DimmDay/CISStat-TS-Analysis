@@ -15,6 +15,8 @@
 //                     source_unavailable, screen_svg_required, ...);
 //   disabled+reason : view без frozen результата (export_ready=false).
 
+import {DEFAULT_PRINT_PROFILE_ID, type PrintProfileId} from "../print/printSchema";
+import {PrintProfileSelect} from "./PrintProfileSelect";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   requestVisualExport,
@@ -64,6 +66,7 @@ export interface VisualExportButtonProps {
 
 type Phase =
   | { kind: "idle" }
+  | { kind: "submitting" }
   | { kind: "queued"; jobId: string }
   | { kind: "error"; message: string };
 
@@ -79,6 +82,7 @@ export function VisualExportButton({
   disabledReason = null,
   compact = false,
 }: VisualExportButtonProps) {
+  const [profileId, setProfileId] = useState<PrintProfileId>(DEFAULT_PRINT_PROFILE_ID);
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   // SVIS-09: identity, СОХРАНЁННАЯ в момент показа (не на клик).
   const identityRef = useRef<VisualSourceIdentity | null>(null);
@@ -104,8 +108,8 @@ export function VisualExportButton({
     : "Экспорт недоступен");
 
   const onClick = useCallback(async () => {
-    if (blocked || phase.kind === "queued") return;
-    setPhase({ kind: "idle" });
+    if (blocked || phase.kind === "queued" || phase.kind === "submitting") return;
+    setPhase({ kind: "submitting" });
     // 1) run_id -- единый источник слоя 1 (паритет resolveCurrentRun).
     const run = await resolveCurrentRunForExport();
     if (!run.ok || !run.data?.run_id) {
@@ -136,6 +140,7 @@ export function VisualExportButton({
     const outcome = await requestVisualExport({
       runId: run.data.run_id,
       viewId,
+      profileId,
       screenSvg,
       dateColumn,
       expectedContextId: identity?.context_id ?? run.data.context_id ?? null,
@@ -151,15 +156,16 @@ export function VisualExportButton({
       return;
     }
     setPhase({ kind: "queued", jobId: outcome.data.job.job_id });
-  }, [phase.kind, getScreenSvg, viewId, dateColumn, blocked, selection, sourceIdentity]);
+  }, [phase.kind, getScreenSvg, viewId, dateColumn, blocked, selection, sourceIdentity, profileId]);
 
   const isQueued = phase.kind === "queued";
   return (
     <span className="inline-flex flex-col items-start gap-1">
+      <PrintProfileSelect value={profileId} disabled={blocked || phase.kind === "submitting"} onChange={value=>{setProfileId(value);setPhase({kind:"idle"});}} />
       <button
         type="button"
         onClick={onClick}
-        disabled={blocked || isQueued}
+        disabled={blocked || isQueued || phase.kind === "submitting"}
         data-testid={`visual-export-${viewId}`}
         data-export-state={isQueued ? "queued" : phase.kind === "error" ? "error" : "idle"}
         title={
@@ -176,7 +182,7 @@ export function VisualExportButton({
               : "border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-100"
         } ${compact ? "text-[11px] px-2 py-0.5" : ""}`}
       >
-        {isQueued ? "PNG в очереди" : label}
+        {isQueued ? "PNG в очереди" : phase.kind === "submitting" ? "Подготовка PNG…" : label}
       </button>
       {phase.kind === "error" && (
         <span role="alert" data-testid={`visual-export-error-${viewId}`} className="text-[11px] text-red-700">

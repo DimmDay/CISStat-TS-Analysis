@@ -1,0 +1,72 @@
+{
+  "base": 3567,
+  "new": 3575,
+  "removed_renamed": [
+    [
+      "packages/ui/print/printSchema.test.ts",
+      "PGV-01: версии схем и каталог print-профилей профиль по умолчанию — figure-landscape; неизвестный профиль не резолвится (422 invalid_profile — PGV-09)",
+      "passed"
+    ]
+  ],
+  "added": [
+    [
+      "packages/ui/print/printSchema.test.ts",
+      "PGV-01: версии схем и каталог print-профилей профиль новых листов по умолчанию — A4 portrait; неизвестный профиль не резолвится (422 invalid_profile — PGV-09)",
+      "passed"
+    ],
+    [
+      "packages/ui/components/PrintDocumentsPanel.test.tsx",
+      "PrintDocumentsPanel — предпросмотр соответствует скачиваемой версии foreign profile metadata refuses preview instead of relabelling a frozen revision",
+      "passed"
+    ],
+    [
+      "packages/ui/print/scienceSheet.test.tsx",
+      "new sheets default to portrait while all explicit profile geometries remain available",
+      "passed"
+    ],
+    [
+      "packages/ui/print/scienceSheet.test.tsx",
+      "new human sheet has frozen dataset/subject/structure/counts and no producer codes",
+      "passed"
+    ],
+    [
+      "packages/ui/print/scienceSheet.test.tsx",
+      "historical v2 without the new layout keeps its technical frame",
+      "passed"
+    ],
+    [
+      "packages/ui/print/scienceSheet.test.tsx",
+      "profile labels explain the frozen profile instead of displaying internal IDs",
+      "passed"
+    ],
+    [
+      "packages/ui/print/scienceSheet.test.tsx",
+      "new shared scientific charts bind light source variables before JS-off rasterization",
+      "passed"
+    ],
+    [
+      "packages/ui/print/scienceSheet.test.tsx",
+      "new science frame refuses malformed caption units and periods before SSR",
+      "passed"
+    ],
+    [
+      "packages/ui/components/svis11-profile.test.tsx",
+      "V01 freezes the explicit selected profile; portrait default and alternative re-export",
+      "passed"
+    ]
+  ],
+  "same_skip_set": true,
+  "skips": [
+    [
+      "scripts/pgv10cert/test_p10cert_red_evidence.test.ts",
+      "p10cert RED R1b: sanitizeFrozenSvg против namespace-форм удаляет <svg:script> из замороженного SVG (ns-форма script-элемента)",
+      "pending"
+    ],
+    [
+      "scripts/pgv10cert/test_p10cert_red_evidence.test.ts",
+      "p10cert RED R1b: sanitizeFrozenSvg против namespace-форм удаляет <svg:foreignObject> из замороженного SVG (ns-форма)",
+      "pending"
+    ]
+  ],
+  "normalization": "Machine checkout prefixes normalized in suite paths and four existing DKT-5 parameterized case names only."
+}

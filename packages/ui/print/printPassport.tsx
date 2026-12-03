@@ -18,6 +18,7 @@
 // unsupported_schema; неизвестные print'у группы НЕ выбрасываются —
 // печатаются по ключу словаря.
 
+import {PassportScienceHeading} from "./scienceSheet";
 import React from "react";
 import {
   formatNumberRu,
@@ -215,6 +216,7 @@ function xorText(value: string | null, reason: string | null | undefined): strin
 
 export interface PrintPassportPageProps {
   record: PrintPassportRecord;
+  scienceMode?: boolean;
   pageIndex: number;
   pageCount: number;
 }
@@ -225,7 +227,7 @@ export interface PrintPassportPageProps {
  * схемы + неизвестные группы по ключу. Content-гэп — честный баннер без
  * фабкации таблиц; неизвестная схема — баннер unsupported_schema (§8).
  */
-export function PrintPassportPage({ record }: PrintPassportPageProps) {
+export function PrintPassportPage({ record, scienceMode = false }: PrintPassportPageProps) {
   const isKnownSchema =
     typeof record.passport_schema_version === "string" &&
     KNOWN_PASSPORT_SCHEMA_VERSIONS.includes(record.passport_schema_version);
@@ -254,6 +256,7 @@ export function PrintPassportPage({ record }: PrintPassportPageProps) {
       }}
     >
       <header style={{ borderBottom: `1px solid ${PRINT_PALETTE.border}`, paddingBottom: PRINT_SPACING_PX.item_gap }}>
+        {scienceMode ? <PassportScienceHeading record={record} /> : <>
         <h1 style={{ fontSize: PRINT_TYPE_SCALE.title, fontWeight: 700, margin: 0 }}>
           Паспорт свойств ряда
           {record.stage ? `: ${record.stage}` : ""}
@@ -288,6 +291,7 @@ export function PrintPassportPage({ record }: PrintPassportPageProps) {
             value={xorText(record.calculation_version, record.calculation_version_reason)}
           />
         </div>
+        </>}
       </header>
 
       {contentGap ? (
@@ -300,9 +304,9 @@ export function PrintPassportPage({ record }: PrintPassportPageProps) {
             fontSize: PRINT_TYPE_SCALE.body,
           }}
         >
-          Паспорт недоступен из durable-источника: статус «{record.content_status}», причина
+          {scienceMode ? "Содержимое сохранённого паспорта недоступно. Значения не подменены текущими данными; точная причина сохранена в метаданных документа." : <>Паспорт недоступен из durable-источника: статус «{record.content_status}», причина
           «{record.content_gap_reason ?? "не указана"}». Содержимое не фабрикуется и не заменяется
-          текущими данными (§8).
+          текущими данными (§8).</>}
         </div>
       ) : (
         <>
@@ -316,7 +320,7 @@ export function PrintPassportPage({ record }: PrintPassportPageProps) {
                 fontSize: PRINT_TYPE_SCALE.body,
               }}
             >
-              unsupported_schema: версия схемы паспорта «{record.passport_schema_version}» неизвестна
+              {scienceMode ? "Неизвестная версия схемы:" : "unsupported_schema:"} версия схемы паспорта «{record.passport_schema_version}» неизвестна
               печатному слою; группы печатаются как есть, интерпретация полей не гарантируется.
             </div>
           )}

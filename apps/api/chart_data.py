@@ -289,7 +289,7 @@ def build_timeseries_points(
 
     honest_empty = {
         "points": [], "sampled": False, "sampling_method": None,
-        "original_count": valid_count, "was_resorted": False,
+        "original_count": valid_count, "observed_start": None, "observed_end": None, "selected_count": valid_count, "was_resorted": False,
         "input_count": input_count, "valid_count": valid_count,
         "excluded_bad_date": excluded_bad_date,
         "excluded_missing_value": excluded_missing_value,
@@ -353,7 +353,7 @@ def build_timeseries_points(
         points = [_point(i) for i in range(n)]
         return {
             "points": points, "sampled": False, "sampling_method": None,
-            "original_count": n, "was_resorted": was_resorted,
+            "original_count": n, "observed_start": int(t_ms.iloc[0]), "observed_end": int(t_ms.iloc[-1]), "selected_count": n, "was_resorted": was_resorted,
             "input_count": input_count, "valid_count": n,
             "excluded_bad_date": excluded_bad_date,
             "excluded_missing_value": excluded_missing_value,
@@ -390,7 +390,7 @@ def build_timeseries_points(
     points = [_point(i) for i in all_indices]
     return {
         "points": points, "sampled": True, "sampling_method": "lttb",
-        "original_count": n, "was_resorted": was_resorted,
+        "original_count": n, "observed_start": int(t_ms.iloc[0]), "observed_end": int(t_ms.iloc[-1]), "selected_count": n, "was_resorted": was_resorted,
         "input_count": input_count, "valid_count": n,
         "excluded_bad_date": excluded_bad_date,
         "excluded_missing_value": excluded_missing_value,

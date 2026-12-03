@@ -271,6 +271,7 @@ def _method_versions(records: list[dict[str, Any]]) -> dict[str, Any]:
                 "snapshot_ref": record.get("snapshot_ref"),
                 "passport_schema_version": record.get("passport_schema_version"),
                 "calculation_version": record.get("calculation_version"),
+                **({"science_facts": record["science_facts"]} if isinstance(record.get("science_facts"), dict) else {}),
             }
             for record in records
         ],

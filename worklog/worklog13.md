@@ -1801,3 +1801,102 @@ scripts/svis10/hotfix01/files.txt и README.md. После распаковки 
 svis-print,auth00,jest. Основной ZIP SVIS-10 повторно поверх hotfix не
 распаковывать. Commit/push/VM действия не выполнялись; согласованный
 порядок остаётся SVIS-10 → SVIS-11 → coherent release трёх образов.
+
+## Task ID: SVIS-11 - A4 portrait и понятные метаданные PNG/«Документов» (2026-12-03)
+
+База main@e37a3227ab992061b60d8332937716ced9638deb — опубликованный SVIS-10
+с DKT-3 hotfix, CI зелёный по сообщению тимлида. Работа в отдельном checkout,
+старый checkout не перезаписывался; commit/push и VM-действия не выполнялись.
+Проектирование/точки изменения/риски: docs/svis11_design.md, акт:
+docs/svis11_acceptance.md, VM: docs/svis11_vm.md. Спецификация SVIS-11
+снабжена ссылкой на реализацию и её границы.
+
+Новые листы по умолчанию A4 portrait2480×3508 /300ppi; explicit landscape/
+figure сохранены. Выбор в V01 и P01/P02 передаётся явно и сохраняется в
+ревизии. TS catalog/JSON twin/API POST defaults/application revision factory
+синхронизированы. Старый SQL default и legacy row fallback оставлены для
+исторической семантики; новые INSERT явно передают профиль, DDL не нужна.
+Версии science_sheet/1 и science_metadata/1, V01 builder4/P01-P02 builder5
+и caption facts в identity исключают reuse прежнего input под новым layout.
+
+Шапка V01: название результата, датасет/безопасный источник, исследуемый
+признак и units, «Структура данных», date/entity, observed/displayed period
+и лестница counts. Observed границы сохраняются у source до LTTB, не
+выводятся по ограниченной выборке; неизвестное не заменяется нулём/выдумкой.
+Нет producer_not_reported/context/selected_column=… в главных метаданных.
+Метод/существенные параметры/ограничения и разные даты — в подвале;
+полный raw metadata JSON сохранён. Источник file не выдается за доказанный
+первоисточник по названию файла.
+
+Имена V01 берутся из frozen SavedVisualResponse/durable refs. Для новых
+паспортов science_facts фиксируются при capture, проходят serialization,
+promotion/history/comparison; export не читает имя из будущего состояния
+Session. Старые паспорта без этих фактов остаются с честным отсутствием.
+Новые P01/P02 получают человекочитаемые шапки и выбор A4 portrait/landscape;
+научные группы/изменения/confirmation сохраняются.
+
+Одиночный series plot-frame с осями37.5% A4, легенда отдельно; почти вся
+полезная ширина, поля12mm, ticks/notice8.5pt. Новый frame связывает светлые
+chart variables — нативный просмотр выявил отсутствующий контекст цвета
+у серверного common chart; цвет реальной линии и swatch теперь совпадает.
+Это подключается только по новому layout marker, прежний SSR сохранён.
+Таблицы делятся по целым строкам, матрицы — читаемыми полосами столбцов с
+единым domain/NA и повторяемой шкалой в thead, mixed — по секциям. V01 wire2
+допущен к bounded measured page sets с прежними hash/source/ref проверками.
+Невместимая строка/блок/малый figure и page budget дают честный отказ без
+скрытого уменьшения шрифта, обрезания или fallback профиля.
+
+«Документы»: понятные подписи frozen profile, PNG preview того же rendition,
+ZIP preview из JSON той же ревизии; несовпадение профиля metadata не
+перемаркировывается. JSON доступен отдельно. Повторный export в другом
+формате создаёт соответствующую ревизию, не меняет готовый документ.
+
+TDD RED: отсутствующий новый модуль/default/profile selector, затем native
+контур выявил прежнее ограничение page-set только P01/P02 и реальный compact
+overflow. GREEN адресных контрактов и полный Jest сохранены в
+scripts/svis11/protocols/. Полный Jest3573PASS/0FAIL/2 прежнихSKIP,312 suites
+(311PASS/1SKIP). Точный case parity3567→3575:8 новых tests, один default-test
+переименован, старые2SKIP неизменны;4 DKT-5 machine-path names нормализованы.
+DKT-3 whitelist не расширялся. PGV1314 exact catalog422→428:6 новых cases,
+одно переименование, без удаления проверок; Python denominator168 прежний.
+Адресный durable/history/HTTP/новая политика106PASS; старые корпуса
+пересекаются и не суммируются.
+
+Native Python builders → compiled htmlWorker → JS-off Chromium143.0.7499.0:
+16 сценариев/26 PNG страниц,12 новых архивов (24 страницы) проходят настоящий
+API validator; foreign frozen revision/source refs отвергаются у каждого.
+Проверены95 строк,48 ячеек/24 столбца,60 метрик, повтор headers/scales/notice,
+детерминизм PNG/SSR, zero network, pHYs11811=300ppi, freeze input неизменен.
+Small926×354/large1848×720 source даёт одинаковые PNG. Ожидаемые отказы:
+compact figure, huge indivisible row и page cap. Сохранены примеры PNG.
+Семь исторических v1/v2/P01/P02 форм побайтно совпали с отдельно compiled
+базойe37a322. Прежний полный native SVIS-10 gate также PASS.
+
+Роуты:288API/292bindings/678inventory entries/4renderer routes;
+added=[]/missing=[]. URL/HTTP-методы не добавлены/удалены, контракт двух
+существующих POST меняет default, timeseries DTO аддитивно получает три
+поля coverage. AUTH00 review/maps обновлены; strict INDEX — в отдельном
+временном index, основной index/HEAD сохранены. ACL/DDL/quotas/settlement/
+uncertain holds не менялись. Добавлены default svis-sheet и отдельный
+svis-sheet-native, CI Ubuntu/Windows + native Linux.
+
+Docker/VM/PG16/18/native Windows/live datasetup.ru здесь не выполнялись.
+Потребуются API/web/renderer одной будущей committed ревизии и полный
+coherent release/candidate/drain/apply по docs/pgv13_release.md. Старые
+готовые формы не мигрируются. Полная миграция всех source-сцен и паспортная
+matrix не выдаются за результат SVIS-11; соответствующие следующие задачи
+плана сохраняются. Секреты VM не извлекались.
+
+Полный source-bound PGV1314 local CI завершён PASS:10/10 checks, Node22.23.5,
+Python168 (51 subtests), print Jest428, typography18, CP1252 filesystem parity,
+AUTH00 routes/inventory, typecheck и production embedded/standalone builds.
+Результаты/логи/проверяемые source fingerprints — scripts/svis11/protocols/ci/.
+`PGV-13/14 task_certification=false`: локальный CI не подменяет VM сертификат.
+
+Финальный default local_gates: 51/51 PASS, включая повтор полного
+Jest3573PASS/0FAIL/2 прежнихSKIP, AUTH00 63 tests + strict INDEX parity.
+Чистый archive базы + наложение дельты: inventory/routes PASS. Рабочий
+index сохранён (before/after SHA256 совпадают).
+Поставка: download/cisstat-svis11-a4-science.zip; полный перечень
+scripts/svis11/files.txt. В ZIP только дельта задачи относительноe37a322;
+data/artifacts/objects и установленные зависимости не включены.

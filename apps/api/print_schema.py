@@ -30,6 +30,8 @@ producer-адаптеры (PGV-03/04), jobs/renderer (PGV-09) потребляю
 
 from __future__ import annotations
 
+DEFAULT_PRINT_PROFILE_ID = "a4-portrait"
+
 import json
 from functools import lru_cache
 from pathlib import Path
@@ -635,6 +637,10 @@ def validate_print_snapshot(
     elif mode == "panel" and _str(dimensions.get("entity_column")) is None:
         out.append(_violation("panel_mixing", "dimensions", "mode=panel требует entity_column"))
 
+    from apps.api.science_sheet import science_sheet_error
+    science_error = science_sheet_error(snapshot)
+    if science_error:
+        out.append(_violation('invalid_value','print.layout_version',science_error))
     print_block = _rec(snapshot.get("print"))
     profile_id = _str(print_block.get("profile_id"))
     if profile_id is None or resolve_print_profile(profile_id) is None:

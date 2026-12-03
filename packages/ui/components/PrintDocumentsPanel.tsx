@@ -21,6 +21,7 @@
 // возвращает прежний job, дубли не создаются). Цвет НЕ единственный
 // носитель статуса; aria-pressed/aria-current; видимый focus.
 
+import {printProfileLabel} from "../print/printSchema";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { apiFetch } from "../lib/browserTransport";
 import { getJob, renditionContentUrl } from "../lib/documentation";
@@ -49,7 +50,7 @@ const BASIS_LABELS: Record<string, string> = {
 const METADATA_KIND_LABELS: Record<string, string> = {
   png: "PNG (одна страница)",
   zip: "ZIP: все страницы PNG",
-  json: "Metadata (JSON)",
+  json: "Метаданные (JSON)",
 };
 
 function formatBytes(size: number): string {
@@ -224,7 +225,7 @@ export function PrintDocumentsPanel({
   );
 
   const handlePreview = useCallback(
-    async (revisionId: string, main: PrintRenditionSummary, meta: PrintRenditionSummary | null) => {
+    async (revisionId: string, main: PrintRenditionSummary, meta: PrintRenditionSummary | null, frozenProfileId: string | null = null) => {
       const key = `${revisionId}:${main.rendition_id}`;
       setPreviewLoading(key);
       releaseObjectUrl();
@@ -238,7 +239,7 @@ export function PrintDocumentsPanel({
             objectUrl: url,
             pages: [],
             pageCount: 1,
-            profileId: null,
+            profileId: frozenProfileId,
             note: null,
           });
         } else if (meta) {
@@ -250,15 +251,18 @@ export function PrintDocumentsPanel({
           const metadata = (await resp.json()) as {
             page_count?: number;
             profile_id?: string;
+            source_payload?: {snapshot?: {print?: {profile_id?: string}}};
             pages?: PageMetaRow[];
           };
+          const metadataProfile=metadata.profile_id??metadata.source_payload?.snapshot?.print?.profile_id??frozenProfileId;
+          if (frozenProfileId && metadataProfile!==frozenProfileId) throw new Error("Профиль metadata не совпадает с сохранённой версией");
           setPreview({
             key,
             mainFormat: "zip",
             objectUrl: null,
             pages: metadata.pages ?? [],
             pageCount: metadata.page_count ?? metadata.pages?.length ?? null,
-            profileId: metadata.profile_id ?? null,
+            profileId: metadataProfile,
             note: "Комплект страниц не рисуется в браузере: состав из frozen metadata; скачайте ZIP для печати.",
           });
         } else {
@@ -357,7 +361,7 @@ export function PrintDocumentsPanel({
                   return (
                     <tr key={revision.print_revision_id} data-testid="pgv15-print-revision-row">
                       <td className="py-1 font-medium">v{revision.version_no}</td>
-                      <td className="py-1 text-neutral-500">{revision.profile_id}</td>
+                      <td className="py-1 text-neutral-500">{printProfileLabel(revision.profile_id)}</td>
                       <td className="py-1 text-neutral-500">{formatDate(revision.created_at)}</td>
                       <td className="py-1 text-neutral-500">
                         {main ? (
@@ -380,7 +384,7 @@ export function PrintDocumentsPanel({
                                   href={renditionContentUrl(meta.rendition_id)}
                                   className="rounded-full bg-neutral-100 px-3 py-1 text-neutral-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:bg-white/10 dark:text-neutral-200"
                                 >
-                                  Metadata (JSON)
+                                  Метаданные (JSON)
                                 </a>
                               </>
                             )}
@@ -396,7 +400,7 @@ export function PrintDocumentsPanel({
                             <button
                               type="button"
                               data-testid="pgv15-preview-button"
-                              onClick={() => void handlePreview(revision.print_revision_id, main, meta)}
+                              onClick={() => void handlePreview(revision.print_revision_id, main, meta, revision.profile_id)}
                               className="rounded-full border border-neutral-300 px-2 py-1 text-neutral-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:border-neutral-600"
                             >
                               Предпросмотр
@@ -446,6 +450,7 @@ export function PrintDocumentsPanel({
           <p className="text-xs font-semibold text-neutral-700 dark:text-neutral-200">
             Предпросмотр ({preview.mainFormat === "png" ? "PNG, светлая печать" : "комплект страниц"})
           </p>
+          <p data-testid="science-preview-profile" className="text-xs text-neutral-500">{printProfileLabel(preview.profileId)}</p>
           {preview.mainFormat === "png" && preview.objectUrl && (
             <img
               data-testid="pgv15-preview-image"

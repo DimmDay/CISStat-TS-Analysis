@@ -169,7 +169,7 @@
       ]
     },
     "renderer.service": {
-      "observed": "Four unchanged HTTP routes. TCP compatibility remains unauthenticated; selected UDS deployment binds only filesystem socket, network:none/no ports. IPC admission and hardening are reviewed under renderer.ipc; API remains job/publication authority. PGV overflow: terminal 413 completion is emitted only after awaited render cleanup; binds exact request ID and raw payload SHA256. No completion on timeout, disconnect or generic failure. Frozen Recharts SVG is embedded at recorded finite positive root width/height; XML/viewBox/scientific paths remain unchanged, no fit scaling. Existing light chart-variable map is supplied on the SVG embedding element. Numeric native checks cover the observed926x354 percentage-style viewport and real oversize refusals. SVIS-10: explicit frozen presenter/wire v2 uses common fixed-size source presenters and exact section specs; immutable v1 passthrough retained. Platform notice consumes measured page space including P01/P02. No new renderer/API route or execution/settlement authority. Shared Recharts is a pinned runtime dependency.",
+      "observed": "Four unchanged HTTP routes. TCP compatibility remains unauthenticated; selected UDS deployment binds only filesystem socket, network:none/no ports. IPC admission and hardening are reviewed under renderer.ipc; API remains job/publication authority. PGV overflow: terminal 413 completion is emitted only after awaited render cleanup; binds exact request ID and raw payload SHA256. No completion on timeout, disconnect or generic failure. Frozen Recharts SVG is embedded at recorded finite positive root width/height; XML/viewBox/scientific paths remain unchanged, no fit scaling. Existing light chart-variable map is supplied on the SVG embedding element. Numeric native checks cover the observed926x354 percentage-style viewport and real oversize refusals. SVIS-10: explicit frozen presenter/wire v2 uses common fixed-size source presenters and exact section specs; immutable v1 passthrough retained. Platform notice consumes measured page space including P01/P02. No new renderer/API route or execution/settlement authority. Shared Recharts is a pinned runtime dependency. SVIS-11: only new science_sheet/1 snapshots default to A4 portrait and carry validated frozen human-caption facts; explicit legacy geometries/frames retained. V01 full-size wire2 may use measured, bounded page sets with exact revision/source binding. New frame binds fixed light source colors, repeats notice/headers/scales and refuses indivisible overflow. Existing documentation POST defaults and time-series optional coverage metadata change; no new HTTP paths, methods, admission or settlement authority.",
       "target": "Private service boundary + authenticated authorized caller/operation context; revoke/budget before job start and output.",
       "follow_up": [
         "AUTH-03",
@@ -9587,6 +9587,7 @@
     ".github/workflows/svis_primitives.yml",
     ".github/workflows/svis_print.yml",
     ".github/workflows/svis_scenes.yml",
+    ".github/workflows/svis_sheet.yml",
     ".github/workflows/svis_temporal.yml",
     ".github/workflows/svis_upload_source.yml",
     ".github/workflows/svis_validation_preprocessing.yml",
@@ -9672,6 +9673,7 @@
     "apps/api/routers/documentation.py",
     "apps/api/routers/forecasting_session.py",
     "apps/api/schemas.py",
+    "apps/api/science_sheet.py",
     "apps/api/scientific_eda_meta.py",
     "apps/api/scientific_modeling_meta.py",
     "apps/api/scientific_preprocessing_meta.py",
@@ -9790,6 +9792,8 @@
     "docs/svis09_freeze_adr.md",
     "docs/svis10_shared_print_adr.md",
     "docs/svis10_vm.md",
+    "docs/svis11_design.md",
+    "docs/svis11_vm.md",
     "package-lock.json",
     "packages/ui/components/AccountScreen.tsx",
     "packages/ui/components/AdminResources.test.tsx",
@@ -9834,6 +9838,7 @@
     "packages/ui/components/PreprocessingStationarityPipeline.tsx",
     "packages/ui/components/PreprocessingVariancePipeline.tsx",
     "packages/ui/components/PrintDocumentsPanel.tsx",
+    "packages/ui/components/PrintProfileSelect.tsx",
     "packages/ui/components/ProgressCheckpointBar.tsx",
     "packages/ui/components/ProgressDrawer.tsx",
     "packages/ui/components/ResidualDiagnosticsPanel.tsx",
@@ -9884,6 +9889,7 @@
     "packages/ui/components/svis07-eda-source-wiring.test.tsx",
     "packages/ui/components/svis08-source-wiring.test.tsx",
     "packages/ui/components/svis09-export-wiring.test.tsx",
+    "packages/ui/components/svis11-profile.test.tsx",
     "packages/ui/components/upload-png-date-context.test.tsx",
     "packages/ui/context/AppShellContext.tsx",
     "packages/ui/context/AuthContext.tsx",
@@ -9932,6 +9938,8 @@
     "packages/ui/print/printPassport.tsx",
     "packages/ui/print/printSchema.ts",
     "packages/ui/print/printSections.tsx",
+    "packages/ui/print/scienceSheet.test.tsx",
+    "packages/ui/print/scienceSheet.tsx",
     "packages/ui/print/scientificPresentation.ts",
     "packages/ui/print/sharedPrintPresenter.tsx",
     "packages/ui/server/firstPartyProxy.ts",
@@ -10059,6 +10067,11 @@
     "scripts/svis10/chromium.cjs",
     "scripts/svis10/fixtures.py",
     "scripts/svis10/run.py",
+    "scripts/svis11/chromium.cjs",
+    "scripts/svis11/fixtures.py",
+    "scripts/svis11/legacy_parity.cjs",
+    "scripts/svis11/run.py",
+    "scripts/svis11/validate_archives.py",
     "spec_auth.md",
     "spec_auth_architecture.md",
     "spec_billing_accounts.md",
@@ -10133,6 +10146,7 @@
     "tests/unit/test_svis08_modeling_meta.py",
     "tests/unit/test_svis09_print_identity.py",
     "tests/unit/test_svis10_print_bridge.py",
+    "tests/unit/test_svis11_science_sheet.py",
     "validation/engine.py"
   ]
 }

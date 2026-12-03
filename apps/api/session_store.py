@@ -204,6 +204,7 @@ class PassportSnapshot:
     target_column: str
     date_column: Optional[str]
     captured_at: str
+    science_facts: Optional[dict[str, Any]] = None
 
 
 @dataclass
@@ -578,6 +579,7 @@ class AnalysisSession:
             raise ValueError(f"Неизвестный этап паспорта: {stage}")
         if not self.target_column:
             raise ValueError("Для паспорта не выбрана target_column")
+        from apps.api.science_sheet import capture_passport_facts
         snapshot = PassportSnapshot(
             snapshot_id=str(uuid.uuid4()),
             stage=stage,
@@ -586,6 +588,7 @@ class AnalysisSession:
             target_column=self.target_column,
             date_column=self.date_column,
             captured_at=datetime.now(timezone.utc).isoformat(),
+            science_facts=capture_passport_facts(self),
         )
         self.passport_history.append(snapshot)
         self.touch()
@@ -656,6 +659,7 @@ class AnalysisSession:
         """
         if not self.target_column:
             raise ValueError("Для панельного паспорта не выбрана target_column")
+        from apps.api.science_sheet import capture_passport_facts
         snapshot = PassportSnapshot(
             snapshot_id=str(uuid.uuid4()),
             stage="panel_entry",
@@ -664,6 +668,7 @@ class AnalysisSession:
             target_column=self.target_column,
             date_column=self.date_column,
             captured_at=datetime.now(timezone.utc).isoformat(),
+            science_facts=capture_passport_facts(self),
         )
         self.panel_passport_history.append(snapshot)
         self.touch()
@@ -840,6 +845,7 @@ def _passport_snapshot_from_dict(d: dict[str, Any]) -> PassportSnapshot:
         target_column=d.get("target_column", ""),
         date_column=d.get("date_column"),
         captured_at=d.get("captured_at", datetime.now(timezone.utc).isoformat()),
+        science_facts=deepcopy(d.get("science_facts")),
     )
 
 

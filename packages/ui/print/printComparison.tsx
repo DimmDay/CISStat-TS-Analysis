@@ -15,6 +15,7 @@
 //
 // Чистота: без fetch/state/animation; инлайн-стили printTheme (AC04).
 
+import {ComparisonScienceHeading,SCIENCE_STAGE_LABELS,scienceTimestamp} from "./scienceSheet";
 import React from "react";
 import { formatNumberRu, formatPrintTime, shortRef } from "./printLayout";
 import { PRINT_PALETTE, PRINT_SPACING_PX, PRINT_TYPE_SCALE } from "./printTheme";
@@ -174,6 +175,7 @@ function ProvLine({ label, value }: { label: string; value: string }) {
 
 export interface PrintPassportComparisonPageProps {
   snapshot: PrintComparisonSnapshot;
+  scienceMode?: boolean;
   pageIndex?: number;
   pageCount?: number;
 }
@@ -185,7 +187,8 @@ export interface PrintPassportComparisonPageProps {
  * подтверждения reused checkpoint, честные gaps, маркировка cross_context
  * и полноты (§9/AC11/AC13).
  */
-export function PrintPassportComparisonPage({ snapshot }: PrintPassportComparisonPageProps) {
+export function PrintPassportComparisonPage({ snapshot, scienceMode = false }: PrintPassportComparisonPageProps) {
+  const stageLabel=(s:string)=>scienceMode?(SCIENCE_STAGE_LABELS[s]||'сохранённый этап'):s;
   // Значения по этапам: v_old → from_stage, v_new → to_stage (паритет
   // экранной ComparisonView DatasetPassportPanel; без пересчёта).
   const stageValues = new Map<string, Map<string, number>>();
@@ -232,6 +235,7 @@ export function PrintPassportComparisonPage({ snapshot }: PrintPassportCompariso
       }}
     >
       <header style={{ borderBottom: `1px solid ${PRINT_PALETTE.border}`, paddingBottom: PRINT_SPACING_PX.item_gap }}>
+        {scienceMode ? <ComparisonScienceHeading snapshot={snapshot} /> : <>
         <h1 style={{ fontSize: PRINT_TYPE_SCALE.title, fontWeight: 700, margin: 0 }}>
           Сравнение паспортов свойств ряда
         </h1>
@@ -252,6 +256,7 @@ export function PrintPassportComparisonPage({ snapshot }: PrintPassportCompariso
           <ProvLine label="полнота" value={snapshot.completeness} />
           {snapshot.cross_context && <Badge tone="warning">cross_context: явный режим сравнения исторических контекстов</Badge>}
         </div>
+        </>}
       </header>
 
       {metricNames.length > 0 && (
@@ -265,7 +270,7 @@ export function PrintPassportComparisonPage({ snapshot }: PrintPassportCompariso
                 </th>
                 {snapshot.path.map((stage) => (
                   <th
-                      key={stage}
+                      key={stageLabel(stage)}
                       scope="col"
                       style={{
                         border: `1px solid ${PRINT_PALETTE.border}`,
@@ -274,7 +279,7 @@ export function PrintPassportComparisonPage({ snapshot }: PrintPassportCompariso
                         overflowWrap: "anywhere",
                       }}
                     >
-                      {stage}
+                      {stageLabel(stage)}
                     </th>
                 ))}
                 {snapshot.comparisons.map((pair) => (
@@ -288,7 +293,7 @@ export function PrintPassportComparisonPage({ snapshot }: PrintPassportCompariso
                       overflowWrap: "anywhere",
                     }}
                   >
-                    {`Δ ${pair.from_stage} → ${pair.to_stage}`}
+                    {`Δ ${stageLabel(pair.from_stage)} → ${stageLabel(pair.to_stage)}`}
                   </th>
                 ))}
               </tr>
@@ -353,7 +358,7 @@ export function PrintPassportComparisonPage({ snapshot }: PrintPassportCompariso
         {snapshot.comparisons.map((pair) => (
           <p key={`${pair.from_stage}-${pair.to_stage}`} style={{ margin: 0, fontSize: PRINT_TYPE_SCALE.body }}>
             <strong>
-              {pair.from_stage} → {pair.to_stage}:
+              {stageLabel(pair.from_stage)} → {stageLabel(pair.to_stage)}:
             </strong>{" "}
             {pair.comparison.summary}
           </p>
@@ -383,7 +388,7 @@ export function PrintPassportComparisonPage({ snapshot }: PrintPassportCompariso
         )}
         {listChanges.map(({ pair, label, added, removed }) => (
           <p key={`list-${pair.from_stage}-${label}`} style={{ margin: 0, fontSize: PRINT_TYPE_SCALE.body }}>
-            · {label} ({pair.from_stage} → {pair.to_stage}): Добавлено {renderList(added)}; Удалено {renderList(removed)}.
+            · {label} ({stageLabel(pair.from_stage)} → {stageLabel(pair.to_stage)}): Добавлено {renderList(added)}; Удалено {renderList(removed)}.
           </p>
         ))}
       </section>
@@ -394,8 +399,8 @@ export function PrintPassportComparisonPage({ snapshot }: PrintPassportCompariso
           style={{ border: `1px solid ${PRINT_PALETTE.border}`, padding: `${PRINT_SPACING_PX.item_gap}px ${PRINT_SPACING_PX.cell_pad}px`, fontSize: PRINT_TYPE_SCALE.body }}
         >
           <strong>Подтверждение чекпоинта</strong>{" "}
-          {snapshot.checkpoint?.stage ? `(этап ${snapshot.checkpoint.stage})` : ""}: подтверждено{" "}
-          {formatPrintTime(snapshot.confirmation.confirmed_at, snapshot.confirmation.confirmed_at_reason)}.
+          {snapshot.checkpoint?.stage ? `(этап ${stageLabel(snapshot.checkpoint.stage)})` : ""}: подтверждено{" "}
+          {scienceMode?scienceTimestamp(snapshot.confirmation.confirmed_at):formatPrintTime(snapshot.confirmation.confirmed_at, snapshot.confirmation.confirmed_at_reason)}.
           {snapshot.confirmation.unchanged === true
             ? " Состояние совпало с предыдущим снимком — подтверждение без повторного расчёта и без четвёртой копии паспорта."
             : snapshot.confirmation.unchanged === false
@@ -403,8 +408,8 @@ export function PrintPassportComparisonPage({ snapshot }: PrintPassportCompariso
                 ? " Используется ранее рассчитанный снимок без повторного расчёта; совпадение состояния с предыдущим снимком чекпоинтом не подтверждено."
                 : " Снимок рассчитан заново; совпадение с предыдущим состоянием не применимо."
               : " Совпадение состояния с предыдущим снимком неизвестно: в чекпоинте нет ни явного флага, ни ссылки на предыдущий снимок."}{" "}
-          reused ref: {snapshot.confirmation.reused_ref ?? "—"}.{" "}
-          previous ref: {snapshot.confirmation.previous_ref ?? "нет в записи чекпоинта"}.
+          {scienceMode?"Исходный снимок:":"reused ref:"} {snapshot.confirmation.reused_ref ?? "—"}.{" "}
+          {scienceMode?"Предыдущий снимок:":"previous ref:"} {snapshot.confirmation.previous_ref ?? "нет в записи чекпоинта"}.
         </section>
       )}
 
@@ -439,7 +444,7 @@ export function PrintPassportComparisonPage({ snapshot }: PrintPassportCompariso
         <ul style={{ margin: `${PRINT_SPACING_PX.item_gap}px 0 0 0`, paddingLeft: PRINT_SPACING_PX.block_gap }}>
           {Object.entries(snapshot.definitions).map(([key, text]) => (
             <li key={key}>
-              {key}: {text}
+              {scienceMode ? ({absolute:"Абсолютное изменение",relative:"Относительное изменение",zero_denominator_reason:"Нулевой знаменатель",delta_color:"Цвет изменения"} as Record<string,string>)[key]||"Пояснение" : key}: {text}
             </li>
           ))}
         </ul>
@@ -456,7 +461,7 @@ export function PrintPassportComparisonPage({ snapshot }: PrintPassportCompariso
         }}
       >
         <span>
-          источник: {snapshot.schema_version}; aliases: {snapshot.aliases.length}; пар: {snapshot.comparisons.length}
+          {scienceMode ? `Сравниваемых пар: ${snapshot.comparisons.length}; повторных ссылок на источники: ${snapshot.aliases.length}. Полные ссылки и версии — в метаданных.` : <>источник: {snapshot.schema_version}; aliases: {snapshot.aliases.length}; пар: {snapshot.comparisons.length}</>}
         </span>
       </footer>
     </article>

@@ -20,6 +20,7 @@
 // не затрагивается.
 
 import React from "react";
+import {SCIENCE_LAYOUT_VERSION,ScienceSheetContents} from "./scienceSheet";
 import type {
   PrintProfileId,
   UnitDeclaration,
@@ -372,6 +373,12 @@ export function PrintPageFrame({
   platformNotice,
 }: PrintPageFrameProps) {
   const profile = profileId ?? snapshot.print.profile_id;
+  if ((snapshot.print as any).layout_version === SCIENCE_LAYOUT_VERSION) {
+    return <PrintPageSurface profileId={profile} scale={scale} testId="print-page-surface">
+      <style>{"*, *::before, *::after { animation: none !important; transition: none !important; }"}</style>
+      <ScienceSheetContents snapshot={snapshot} pageIndex={pageIndex} pageCount={pageCount} documentMode={headerMode === "none"}>{children}</ScienceSheetContents>
+    </PrintPageSurface>;
+  }
   const dims = snapshot.dimensions;
   const modulePart = snapshot.view_id.split(".").slice(0, 2).join(" / ");
   const dataSource =

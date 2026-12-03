@@ -104,7 +104,7 @@ PRINT_IDENTITY_VERSION = "pgv.print_identity/2"
 
 #: Версия builder'а identity/снапшота (меняется вместе с механикой
 #: сборки -- иначе identity не отражала бы изменившийся печатный вход).
-PRINT_IDENTITY_BUILDER_VERSION = "visual_exports/3"
+PRINT_IDENTITY_BUILDER_VERSION = "visual_exports/4"
 
 
 def _renderer_env_digest_of(renderer_env: Mapping[str, Any]) -> str:
@@ -124,6 +124,7 @@ def build_print_identity(
     profile_id: str,
     selection: Mapping[str, Any],
     renderer_env_digest: str,
+    caption_facts: Optional[Mapping[str, Any]] = None,
 ) -> dict[str, Any]:
     """Канонический payload identity печатного снимка (pgv.print_identity/2)
     из ФАКТИЧЕСКИХ фактов (spec §6 SVIS-09 строка 4: «Версионированный
@@ -153,10 +154,11 @@ def build_print_identity(
         },
         "renderer_env_digest": str(renderer_env_digest),
         # Версии представления/сборщика/раскладки.
+        "caption_facts": dict(caption_facts or {}),
         "presentation_version": PRINT_SNAPSHOT_SCHEMA_VERSION,
         "builder_version": PRINT_IDENTITY_BUILDER_VERSION,
         "layout_version": (
-            f"pgv.print_presenter/2:{PLATFORM_NOTICE_VERSION}:{load_print_schema()['schema_version']}:{profile_id}"
+            f"pgv.science_sheet/1:pgv.print_presenter/2:{PLATFORM_NOTICE_VERSION}:{load_print_schema()['schema_version']}:{profile_id}"
         ),
     }
 
@@ -1064,7 +1066,7 @@ def build_visual_print_snapshot(
     site_view_id: str,
     result_artifact: Any,
     result_payload: Mapping[str, Any],
-    profile_id: str = "figure-landscape",
+    profile_id: str = "a4-portrait",
     screen_svg: Optional[str] = None,
     expected_context_id: Optional[str] = None,
     expected_data_revision: Optional[int] = None,
@@ -1354,6 +1356,13 @@ def build_visual_print_snapshot(
         from apps.api.print_presenter import prepare_shared_snapshot
         try:
             snapshot = prepare_shared_snapshot(snapshot, data)
+            from apps.api.science_sheet import SCIENCE_LAYOUT_VERSION, build_science_metadata
+            snapshot['print']['layout_version'] = SCIENCE_LAYOUT_VERSION
+            snapshot['science_metadata'] = build_science_metadata(snapshot, data, dict(artifact_refs))
+            if (data.get('shared_chart') or {}).get('kind') == 'timeseries':
+                name=snapshot['science_metadata']['subject']['name']
+                if name:
+                    snapshot['display']['title'] = f'Динамика «{name}»'
         except (ValueError, TypeError) as exc:
             raise VisualExportError("invalid frozen print model: columns/rows or descriptors differ") from exc
     # Согласованность: канонизируемость payload -- гейт persist PGV-02;
@@ -1580,7 +1589,7 @@ def request_visual_export(
     view_id: str,
     session_id: str = "",
     result_ref: Optional[str] = None,
-    profile_id: str = "figure-landscape",
+    profile_id: str = "a4-portrait",
     screen_svg: Optional[str] = None,
     expected_context_id: Optional[str] = None,
     expected_data_revision: Optional[int] = None,
@@ -1685,6 +1694,7 @@ def request_visual_export(
         profile_id=profile_id,
         selection=selection_values,
         renderer_env_digest=_renderer_env_digest_of(renderer_env),
+        caption_facts=dict(getattr(result_artifact, "refs", None) or {}),
     )
     identity_digest = print_identity_digest(identity)
     producer_key = (

@@ -1,0 +1,777 @@
+{
+  "task": "SVIS-11",
+  "base_revision": "e37a3227ab992061b60d8332937716ced9638deb",
+  "date": "2026-12-03",
+  "file_count": 151,
+  "files": [
+    {
+      "path": ".github/workflows/svis_sheet.yml",
+      "size": 1125,
+      "sha256": "8292af9fe8d8bef4919a9a4e7c8235b0ce44cffc1d2b3b10ffbea23b58af43cb"
+    },
+    {
+      "path": "apps/api/artifact_promotion.py",
+      "size": 36453,
+      "sha256": "64414aa2ba2af77c87bec002aab557df2341723b4b5218a2239ba6f1b814dda1"
+    },
+    {
+      "path": "apps/api/chart_data.py",
+      "size": 30530,
+      "sha256": "f06e70e9e65930e83a7d4c85167cc7ddc915ac96249bc6b9d717a7c1d08eec1b"
+    },
+    {
+      "path": "apps/api/document_jobs.py",
+      "size": 133124,
+      "sha256": "9c48b0b614c22323dad0181c7415e761c323e7603ab3d7bebf683cd6618ab3ae"
+    },
+    {
+      "path": "apps/api/passport_comparison.py",
+      "size": 30687,
+      "sha256": "b4157635c44984a705eb8737d3062076ff229fbcf9c02adcc0ade06725ac8851"
+    },
+    {
+      "path": "apps/api/passport_documents.py",
+      "size": 39448,
+      "sha256": "cdad6ee96a1e063fa6af908c4da635145fbda1215b41267ba1e358dbd2f3eaee"
+    },
+    {
+      "path": "apps/api/passport_history.py",
+      "size": 27091,
+      "sha256": "29ea1e39c54aec179173161383a234a713a343c90b00dc9abcb1fd23baad9ae8"
+    },
+    {
+      "path": "apps/api/print_page_sets.py",
+      "size": 11095,
+      "sha256": "966e920365bbfefde5ab2b8fcd6f8c32b6c7cbb4dc76ee5c800230b76cb6e111"
+    },
+    {
+      "path": "apps/api/print_render_payload.py",
+      "size": 31688,
+      "sha256": "f92860e3075769ff218a8dbd6a4af1b696f15b18ee51a7b3e6e56b865f1f9d85"
+    },
+    {
+      "path": "apps/api/print_schema.py",
+      "size": 36146,
+      "sha256": "7027f91af09eabadd870566e2a84b2c098fa4dc2a008d4f7a54da055eca05b95"
+    },
+    {
+      "path": "apps/api/routers/documentation.py",
+      "size": 66822,
+      "sha256": "baa75d10dce80bcf252cadaaf52e1329e5a1f5add5b01ddc8e845c7493a7e755"
+    },
+    {
+      "path": "apps/api/routers/session.py",
+      "size": 323044,
+      "sha256": "6267042bb2a43def3c039cd5dbda28f92c3dd74faa17a9f1f7a12e74b6774996"
+    },
+    {
+      "path": "apps/api/schemas.py",
+      "size": 194163,
+      "sha256": "83adff94f03c5426ce604cbfe7813676d0c71332bdf6f692e782aaf551045a5d"
+    },
+    {
+      "path": "apps/api/science_sheet.py",
+      "size": 8207,
+      "sha256": "568ba52fa0ea0bbb6c4c099cc77cb82ad4d1066cc6fe1b1f4a05b359e079fbe6"
+    },
+    {
+      "path": "apps/api/session_store.py",
+      "size": 108876,
+      "sha256": "4b4ca50cf775631b03d5c11e0755acb56172dabe8800c5ee5daae30f3293a989"
+    },
+    {
+      "path": "apps/api/visual_exports.py",
+      "size": 93319,
+      "sha256": "5f63fc0ffd24077cff0606b9ea8db80534a39a362d26cd4503d53ce7382b98b0"
+    },
+    {
+      "path": "apps/api/visual_producers.py",
+      "size": 128120,
+      "sha256": "620c4a813338f78e0f744e2bae4e30c42d2b5a5b426062ea41870074127f6c44"
+    },
+    {
+      "path": "apps/print-renderer/src/rendererCore.tsx",
+      "size": 46046,
+      "sha256": "16e04865cd5c373e24f14f05159b661472fb3767bd99622295beb6a3b1155ea3"
+    },
+    {
+      "path": "config/print_schema.json",
+      "size": 5986,
+      "sha256": "114f8e7585a834d75ae10920a7537df5a6bb4a661fe6dd141e7c71dd1fb9f753"
+    },
+    {
+      "path": "docs/auth00/inventory.json",
+      "size": 756370,
+      "sha256": "f2d35cea1fa073ca1f9e92a50093ba39cc54abf0a71d74309f4f9f47bf67ea6d"
+    },
+    {
+      "path": "docs/auth00/inventory.md",
+      "size": 145425,
+      "sha256": "83277c05d769aa414c737c185c419f79d0a6d72f475d8762be179cfa4a2e7dc8"
+    },
+    {
+      "path": "docs/auth00/policy_review.json",
+      "size": 380106,
+      "sha256": "c7b6dd1ff38cc433547282d06d28b6d902f6c3f7302e21d7f4cc019b1d14494e"
+    },
+    {
+      "path": "docs/svis11_acceptance.md",
+      "size": 7848,
+      "sha256": "162faa06a3aad9ddeb853de7d4fbaa5306c3dc9c3393a6b1ae456593534bf4cf"
+    },
+    {
+      "path": "docs/svis11_design.md",
+      "size": 4845,
+      "sha256": "4a8c46aaad3fd9883085acac2f112a1273fbeefafcf0705391ccd376ef1e20e9"
+    },
+    {
+      "path": "docs/svis11_vm.md",
+      "size": 2586,
+      "sha256": "619c897875bf1dcedde7f9b229c9038e6523dc11f33c66d642ac5c13cca6a73f"
+    },
+    {
+      "path": "packages/ui/components/PassportDocumentsPanel.test.tsx",
+      "size": 16394,
+      "sha256": "4d76d42b2933b23cbefd73b28eb4682bbafe9af4e084061544a8b784073ae981"
+    },
+    {
+      "path": "packages/ui/components/PassportDocumentsPanel.tsx",
+      "size": 28591,
+      "sha256": "f7506d4268e36449eb16da21c0e46269b721b842bfd04a7b9e648372239e5335"
+    },
+    {
+      "path": "packages/ui/components/PrintDocumentsPanel.test.tsx",
+      "size": 12518,
+      "sha256": "3e8259d633e8f6c8b086e14fddc2b7a4e48df43a931d985bb5a505b3452972a8"
+    },
+    {
+      "path": "packages/ui/components/PrintDocumentsPanel.tsx",
+      "size": 22276,
+      "sha256": "4012d34d81da9de7c0c01a8af1030eb0b91d06d1bba09016bd8945b7cdeafda0"
+    },
+    {
+      "path": "packages/ui/components/PrintProfileSelect.tsx",
+      "size": 836,
+      "sha256": "75a9968154c49c2253e656a80ccd8b1392003473c4747d0255ff877f3ff51c25"
+    },
+    {
+      "path": "packages/ui/components/TimeSeriesLineChart.tsx",
+      "size": 16735,
+      "sha256": "1c6a87008f1a05c1841684d65c1686e31fe71e7ede6bc4118ff8dbb6f58f405e"
+    },
+    {
+      "path": "packages/ui/components/VisualExportButton.tsx",
+      "size": 10679,
+      "sha256": "ff5b88c86733583557b3f4d25be1336695811bec06afce7e1409258105eb242b"
+    },
+    {
+      "path": "packages/ui/components/svis11-profile.test.tsx",
+      "size": 1325,
+      "sha256": "d292fed89ddb4b5eeebb2f961b7825d524bfa8c92bd3c5429815478f841a87cf"
+    },
+    {
+      "path": "packages/ui/print/printComparison.tsx",
+      "size": 22459,
+      "sha256": "87eaf25f89515b3190213ae12e7bb64cc8e9e7630e11fa7eaec3367f69131c30"
+    },
+    {
+      "path": "packages/ui/print/printLayout.tsx",
+      "size": 23289,
+      "sha256": "37f1add1cb195b3baec305c0d83d3da0ff6c254902c2afe9e2880bd73c47c428"
+    },
+    {
+      "path": "packages/ui/print/printPassport.tsx",
+      "size": 22914,
+      "sha256": "fdb39801101925bc86d7049cd244d2256c1afd095f93f94dfffd9e78c3079689"
+    },
+    {
+      "path": "packages/ui/print/printSchema.test.ts",
+      "size": 28196,
+      "sha256": "fd30c041b4f200089ea0a609b1e34e2ec6756d7079fef9ffd5e7e038ccf0fcc6"
+    },
+    {
+      "path": "packages/ui/print/printSchema.ts",
+      "size": 54028,
+      "sha256": "b639fad4b70e691828161439dba20c5ea07e47b227d60c5bcadc69159e555cc7"
+    },
+    {
+      "path": "packages/ui/print/scienceSheet.test.tsx",
+      "size": 3974,
+      "sha256": "733a528c798b014ec778512d9c2a528fb39a3d5044421a47e16c326fff39b1c6"
+    },
+    {
+      "path": "packages/ui/print/scienceSheet.tsx",
+      "size": 15076,
+      "sha256": "d59d6630c1d278c2ad0485315bd472d6d87e240232b08c706b2f0b5368e0abd8"
+    },
+    {
+      "path": "packages/ui/print/sharedPrintPresenter.tsx",
+      "size": 14403,
+      "sha256": "7f93c9426c37a600390bcfc67c864ef80550040fa227387afaec236a42076657"
+    },
+    {
+      "path": "scripts/local_gates.md",
+      "size": 112801,
+      "sha256": "5dbf1d94ab363f080994451a0398e03f22b8d42f0ae955cfd3b3bf4d61a72e33"
+    },
+    {
+      "path": "scripts/local_gates.py",
+      "size": 67509,
+      "sha256": "b9cea8f0fdeb83501a63714c4a2ef54c7e430463fe534a867fd17df1dd2c3871"
+    },
+    {
+      "path": "scripts/pgv1314cert/jest-cases.json",
+      "size": 91996,
+      "sha256": "16dee39f80638c0a80dbaf9f554de1c0f935c5d6c3f7a563b4ea6f380814a1ef"
+    },
+    {
+      "path": "scripts/svis11/README.md",
+      "size": 1969,
+      "sha256": "ec4148824d8013fee129c8686053437ecaf4f4e466e20bac4c213ae48ddb30ea"
+    },
+    {
+      "path": "scripts/svis11/chromium.cjs",
+      "size": 11216,
+      "sha256": "81a9314f596f4c8250ad92e5168e9c04f3710cc81286e60a2e899faaa55bd8bc"
+    },
+    {
+      "path": "scripts/svis11/files.txt",
+      "size": 6135,
+      "sha256": "4533c6d744fb8a08703fb2a1681dd7d5cffaefdfe51ff2358b158fb7798520f8"
+    },
+    {
+      "path": "scripts/svis11/fixtures.py",
+      "size": 5338,
+      "sha256": "eaf80d15952a82e0230c6d3a2b2384499372bb96d8986cb7e38688d45da883a4"
+    },
+    {
+      "path": "scripts/svis11/legacy_parity.cjs",
+      "size": 1106,
+      "sha256": "341a8a56db9d3a9a0dbe440d156be1cdd1a5711a74a09d03d3c1d08508734f54"
+    },
+    {
+      "path": "scripts/svis11/protocols/all-jest-green.json",
+      "size": 2680548,
+      "sha256": "67d91ce8f59fcb29f0e814a88f8219fc14ac46ec7daabcb4836effde5f506d31"
+    },
+    {
+      "path": "scripts/svis11/protocols/case-parity.json",
+      "size": 1684,
+      "sha256": "19f5c1cae8394e3e4c61be1cc65fd250d2befde844860b46cc917896fd756038"
+    },
+    {
+      "path": "scripts/svis11/protocols/ci/jest.json",
+      "size": 315833,
+      "sha256": "f0d06f70098082d0285e4c3d6c31f11d363e9df9d8f30485c26278f4a2cccc28"
+    },
+    {
+      "path": "scripts/svis11/protocols/ci/pytest.xml",
+      "size": 46449,
+      "sha256": "ff8c6dc71fd92226fcf568dcf8290434852033e913259fa7037621efca105d52"
+    },
+    {
+      "path": "scripts/svis11/protocols/ci/summary.json",
+      "size": 127580,
+      "sha256": "82df1917b6120ee0ce8616b0bcc22dac191e5fd699b735baf0332da2e8766ce5"
+    },
+    {
+      "path": "scripts/svis11/protocols/durable-green.txt",
+      "size": 2179,
+      "sha256": "0a8ac2fff52231d1485f9907b371d4c8b1e6b8f008f1f716ecde4e84174339bc"
+    },
+    {
+      "path": "scripts/svis11/protocols/full-jest-parity.json",
+      "size": 2870,
+      "sha256": "1024a4eac30ccc21427a829eee9d916f13418e972ed48133af7e72ca096fe442"
+    },
+    {
+      "path": "scripts/svis11/protocols/gates-summary.json",
+      "size": 1143,
+      "sha256": "6c92d636bb7ed6d13b444b297e667afbc783362c603cba5fcd10ebc8c5c022c5"
+    },
+    {
+      "path": "scripts/svis11/protocols/index-preservation.json",
+      "size": 412,
+      "sha256": "3acc1f8a5217ee541ffad1cb7b9699d143f097685ea2cc34f317eb2e7be98756"
+    },
+    {
+      "path": "scripts/svis11/protocols/inventory.txt",
+      "size": 264,
+      "sha256": "e7eb1e2db5cdd46c2d525286a7d6e79327e0a2cbd854d0fdcfe2ee008565fb16"
+    },
+    {
+      "path": "scripts/svis11/protocols/jest-full-green.txt",
+      "size": 2501,
+      "sha256": "2e80587096cfc90134fc1b3e638c7683527119079c07814f3f51941aeae44fa9"
+    },
+    {
+      "path": "scripts/svis11/protocols/jest-full.txt",
+      "size": 4600,
+      "sha256": "81da479fe7b702bbf5e8d1e7098faf5d1dc31582379cdd2b86cfb8ff18fe0991"
+    },
+    {
+      "path": "scripts/svis11/protocols/legacy-build.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "scripts/svis11/protocols/legacy-parity.json",
+      "size": 1240,
+      "sha256": "6ee9ace3c3399d164a59214dea64288eec3d7a1b32e8bbdb08fa5ec485323375"
+    },
+    {
+      "path": "scripts/svis11/protocols/legacy-parity.txt",
+      "size": 1048,
+      "sha256": "a52fc897bdaecaed91a2156cd8b2e86f9f329a2b972f07f90d04530942d76700"
+    },
+    {
+      "path": "scripts/svis11/protocols/local-gates.txt",
+      "size": 507589,
+      "sha256": "66d4ee2b24b28dc7faa4b26dbae5893e6cd07e23e655b28c85634604371eaaa9"
+    },
+    {
+      "path": "scripts/svis11/protocols/native-compat.json",
+      "size": 7717,
+      "sha256": "e21179041b03d2def84d2735bc2f365b0906b24e364fdbc6b136490c240b5a9c"
+    },
+    {
+      "path": "scripts/svis11/protocols/native-compat.txt",
+      "size": 8051,
+      "sha256": "dcccd274adabbc7cdb92a0b13cd0b9ed36c76cf803cb883de6dd2352c83c2b06"
+    },
+    {
+      "path": "scripts/svis11/protocols/native.txt",
+      "size": 12687,
+      "sha256": "de74ec15f35aaeecf5ada6509a744547c57a8afda6cc98b88087981fef29337c"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/api-archives.json",
+      "size": 1905,
+      "sha256": "2ede07b66d164547f018d1989357cd407fba2fa4e35979afbfe244be251850b0"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/chromium.json",
+      "size": 11631,
+      "sha256": "e50ae8548c2b99198944288be64844e3b9e0a12e894c8063535e0e1a3b744d33"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/figure.json",
+      "size": 18568,
+      "sha256": "68464148d33c4f6292fc2c0a584d2af3b86f111b16a0731d9fb0bbf5adaa655d"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/heatmap.json",
+      "size": 7506,
+      "sha256": "750742a81a8ea89f7897dbf54d4745e2b3bbded03dd74015b18a3a6facf52f82"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/landscape.json",
+      "size": 18560,
+      "sha256": "188ff39455a692f492158d958c8865f7dd21905b89e6023d92c386e7f510cf49"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/large-screen.json",
+      "size": 18559,
+      "sha256": "b2145b4def37fecacc4064d0a5576481636bc8ef524386ce9bc37d470c717f75"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/legacy-v2.json",
+      "size": 5281,
+      "sha256": "5a9fe614a58cf8ec9ef84d2ec12e0d431851aeee7cddcf8e9bbc4a58565bd02f"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/legacy.json",
+      "size": 3296,
+      "sha256": "d53bbb33111268d2ec8df3a86b123bb6e924343b7fe1d1cc8d33afe9804ca8cb"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/long-fields.json",
+      "size": 19438,
+      "sha256": "9d35a5ce32f1809530c0c8e4a8c76457d7a6a1d909f8ebd271c4bafd2fc01225"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/mixed.json",
+      "size": 15306,
+      "sha256": "865075a7f83e0a60d1a0b3065050364b013e994227c6da1313ea88a4eae74f49"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/multi.json",
+      "size": 7135,
+      "sha256": "b0d1d873fe00da65b2e77251256d2e2ea073e222fcca123cafeea6bb45035a76"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/p01.json",
+      "size": 8620,
+      "sha256": "a7ae085a4f36227165385974be6ad7b330d614aa120257ea1dcd6d2518ce787c"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/p02.json",
+      "size": 14601,
+      "sha256": "7a1c864df8f70e1e58b17422ffcdf77eae6b361174cae9e28dce2a230536b85b"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/sampled.json",
+      "size": 10330,
+      "sha256": "24f3ee7bc216b096b41745729547f05f831af92b86922bca1b4236d20308cc4b"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/table.json",
+      "size": 23078,
+      "sha256": "f9ae8b74e3777aa8a2518840386a8f72540918389badf5cae540086b9586948a"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/timeseries.json",
+      "size": 18558,
+      "sha256": "fb53636b0aca846ab153f8be19ed68a43fe60623aba85608298539033ae42139"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/unknown-units.json",
+      "size": 6242,
+      "sha256": "39f38af0629342811c230ae2d49ee6e1b08eee6c8b26f6d1edf05d335a7ba38f"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/heatmap-1.png",
+      "size": 457125,
+      "sha256": "3f68a0f8190382ce576256b21e81960f6ff483afd146abc597a91f21c6a4a582"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/heatmap.zip",
+      "size": 465889,
+      "sha256": "d44661b725371e78f6f151500c90e803b8a07aec5c9c2bb4540cf0eac85ea557"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/landscape-1.png",
+      "size": 334960,
+      "sha256": "9ec34ab896162ad3f75ea1b5dfde778348324249a8442bc376cc68289a31a440"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/landscape.zip",
+      "size": 353211,
+      "sha256": "5cdae0e769f84596bcf320d52a1e417a2da410136a5db83f0b803a5f98447e6b"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/large-screen-1.png",
+      "size": 338578,
+      "sha256": "d4162038b1112aeabc0e508ca6db721a6acd5f97a1d119719e2ebb2fce4f72eb"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/large-screen.zip",
+      "size": 356826,
+      "sha256": "c4b0c4581b83338dbcb665bb51c657d299980d1b0a93733ddc419cb6a3f31e1f"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/legacy-1.png",
+      "size": 170796,
+      "sha256": "0306285839dfe0138a2103e75de5f506800d89b4b410229a4d1a6751352baf93"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/legacy-v2-1.png",
+      "size": 246588,
+      "sha256": "bb03c32f2323db2639519c6bbf2f9c879ee4dae0e5b1a65c78014e570a4ef61a"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/long-fields-1.png",
+      "size": 386120,
+      "sha256": "c6d4e89329169d0d589be137d502050324cc1fea9d19f0330b8e8e45c6b2c74e"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/long-fields.zip",
+      "size": 405247,
+      "sha256": "88391a90250ed14449e1029c41db97622bdf567a96387ab11204d783f2194499"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/mixed-1.png",
+      "size": 319682,
+      "sha256": "153ae86ce2095178df603ebedb7d91abc87a5a2ae9a835cb24158a1129c05694"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/mixed-2.png",
+      "size": 336493,
+      "sha256": "20ecc8c7b72cb5561aa2258992375096b1447541740fb6d27582362898e1c272"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/mixed-3.png",
+      "size": 330066,
+      "sha256": "1df666868962828240f0d3f879695489623ea722fd72109269e994c7176e46bc"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/mixed-4.png",
+      "size": 346322,
+      "sha256": "bac9da1eae211cdc0b99864cf831423d27bd305e47d85f2683f5c914e9c6f446"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/mixed.zip",
+      "size": 1350813,
+      "sha256": "354109617bedbff0b43b69f07d25a53381d635d6af73e1f611bdc20c0b885589"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/multi-1.png",
+      "size": 341458,
+      "sha256": "6f8fedfb5b7af85d526f22ac376d2b93b5bf467dd422e50a5b38be58364d571d"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/multi.zip",
+      "size": 349789,
+      "sha256": "483b61aeb0df9c7aa93092808dcd362014800ce3db292149a0b55b82d1fcadc6"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/p01-1.png",
+      "size": 429754,
+      "sha256": "c04a68807e8e695a86ee3eb57ce0a84f6bc05d14b2791c4c61a095567d5950d0"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/p01-2.png",
+      "size": 445639,
+      "sha256": "400a74e4af05fdb675d6c3528e302373bfd12c1f62cd2c0ec98236bbe1c3a192"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/p01-3.png",
+      "size": 276520,
+      "sha256": "b395912c91b5e998b69b318919a5ccdf6002dc38a388419508dece4b472c28a5"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/p01-4.png",
+      "size": 275732,
+      "sha256": "e131a8887538fdc7b7154e7f1f441189b7afd7af55243ddfe4c6ee8975b3776b"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/p01.zip",
+      "size": 1440429,
+      "sha256": "0985a17bbfbe730db994875692869478c36e867115e46bd6dca618029f12e3c5"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/p02-1.png",
+      "size": 495262,
+      "sha256": "a649e7bbe5d69f0e9523992fe1941981a7133df69c17438d73db939d100c927c"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/p02-2.png",
+      "size": 520496,
+      "sha256": "43d814da4c8d241cdd243eafabcdb43065eba6eaae8a2600916d4accf91547b4"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/p02-3.png",
+      "size": 269569,
+      "sha256": "8aa5cf9466a130c8851c9172919d50ef2118463a32ab52e400ef9e9128e7d1b9"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/p02.zip",
+      "size": 1302744,
+      "sha256": "fb3f3dcf3d692c99dd95f582dde740b3e8c984d6c9d67443fab1002ee7046433"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/raster-color.json",
+      "size": 167,
+      "sha256": "9eaadf528f9469567168571679a2cce8b739c28c798af32a48a29f9ecc962657"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/sampled-1.png",
+      "size": 353084,
+      "sha256": "574278663393001aabb94216dd712431d5e315b36a643a2a3812d216484a5885"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/sampled.zip",
+      "size": 364158,
+      "sha256": "c5abf3aec2a6f36eaf29268b7db7677021b38f761f3221e87e497e31b64aa114"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/table-1.png",
+      "size": 563097,
+      "sha256": "cfa903f7a35c3666620227474ea2152400a0ae436052b5afde5bb61e0cfb7ee3"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/table-2.png",
+      "size": 562016,
+      "sha256": "9421fa94880f1e0773b5e89f860a023d58a573275618ec0afe405cf50da08d37"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/table-3.png",
+      "size": 567856,
+      "sha256": "bdcf4f4885b871e773ea757940c62dea5fcbd7e8e9ab730ac1f10ad22c26ad79"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/table-4.png",
+      "size": 562763,
+      "sha256": "7b9008703521f6e5abd494df4786711259286be7860de0b1eb2b204304b4d019"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/table-5.png",
+      "size": 444313,
+      "sha256": "d6a16a43b67f5a8f1cb79e1bc7ae43ac6385f0c9f7c1d01105c0fa8d60c02477"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/table.zip",
+      "size": 2727315,
+      "sha256": "172d6a637daaa692ddc59f3d8dae51ca66ceed636ead469eafed7c2c8e9404d9"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/timeseries-1.png",
+      "size": 338578,
+      "sha256": "d4162038b1112aeabc0e508ca6db721a6acd5f97a1d119719e2ebb2fce4f72eb"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/timeseries.zip",
+      "size": 356825,
+      "sha256": "d99a7a6977061d6463b8ca51e418f48f80affef8cbc361a1da60d39d712b88f1"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/unknown-units-1.png",
+      "size": 330277,
+      "sha256": "3eb22cf178a1573e9e99a4c54eeb3105acc36e816fa811932032466c3a36409c"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/unknown-units.zip",
+      "size": 337824,
+      "sha256": "8525c814ca2bfbb742b0b7dca976e4a17feb5677c89f3e37341200d090b8818a"
+    },
+    {
+      "path": "scripts/svis11/protocols/overlay-inventory.txt",
+      "size": 264,
+      "sha256": "e7eb1e2db5cdd46c2d525286a7d6e79327e0a2cbd854d0fdcfe2ee008565fb16"
+    },
+    {
+      "path": "scripts/svis11/protocols/overlay-routes.json",
+      "size": 138,
+      "sha256": "54d13c2bbf184f752f2135c840dd7a8d27fc37c0149881baefcaab4d11dcb159"
+    },
+    {
+      "path": "scripts/svis11/protocols/overlay-routes.stderr.txt",
+      "size": 187,
+      "sha256": "7f25fca5a324ad3a53b89ec214376f2f4964cf858a3a15636ffe68d22d584d4f"
+    },
+    {
+      "path": "scripts/svis11/protocols/parent-red.json",
+      "size": 434,
+      "sha256": "ac220a09d6a9b24f0cae4bbcc943c17ebdf6324fa1dc64c5c434ab02c91ca530"
+    },
+    {
+      "path": "scripts/svis11/protocols/pgv-python.txt",
+      "size": 2926,
+      "sha256": "182404b8cb00834e685fbed1db03652e204df31d780f7caccff5038983eadf9a"
+    },
+    {
+      "path": "scripts/svis11/protocols/print-jest.json",
+      "size": 231597,
+      "sha256": "06412f462ccab34934c550676f2b807d5b07a17218e8b4b1014d9cb88af615b9"
+    },
+    {
+      "path": "scripts/svis11/protocols/print-jest.txt",
+      "size": 1614,
+      "sha256": "4387dcaaead7866bbfc78ec4be85b19324cde0466d1e2a8c5a128f4f79311ba4"
+    },
+    {
+      "path": "scripts/svis11/protocols/python-first-green.txt",
+      "size": 1498,
+      "sha256": "1f6b53e0490b87736e5f8d18f8fe4d96e8478960e622a8d6ac2a7baacbe35edd"
+    },
+    {
+      "path": "scripts/svis11/protocols/python-green.txt",
+      "size": 1186,
+      "sha256": "adfbddbac038e7303bbecceb7bae1ca61bd94c97d270bcaa8293aca66387819b"
+    },
+    {
+      "path": "scripts/svis11/protocols/red-fixture-import.txt",
+      "size": 1712,
+      "sha256": "43a8d91906ab3ffc86e66e16cc136b15a2d010941886a4b92a1c9de263ff24d2"
+    },
+    {
+      "path": "scripts/svis11/protocols/red-jest.txt",
+      "size": 3072,
+      "sha256": "26acd102e2bde225e62ec4788380a99df3dcdafddc6372349f3c577abb2ba3c9"
+    },
+    {
+      "path": "scripts/svis11/protocols/red-python.txt",
+      "size": 1025,
+      "sha256": "17bae1416c86a2a597bc708c393ee0d2474764768297fafd0c90f1311ad7d470"
+    },
+    {
+      "path": "scripts/svis11/protocols/renderer-build.txt",
+      "size": 393,
+      "sha256": "7583af02c9daac1113468db53822f09085129cfc94901e6d281d02b8be833407"
+    },
+    {
+      "path": "scripts/svis11/protocols/routes.json",
+      "size": 138,
+      "sha256": "54d13c2bbf184f752f2135c840dd7a8d27fc37c0149881baefcaab4d11dcb159"
+    },
+    {
+      "path": "scripts/svis11/protocols/routes.stderr.txt",
+      "size": 187,
+      "sha256": "7f25fca5a324ad3a53b89ec214376f2f4964cf858a3a15636ffe68d22d584d4f"
+    },
+    {
+      "path": "scripts/svis11/protocols/ssr-green.txt",
+      "size": 354,
+      "sha256": "57dc074bdfb0b22e3b2e6b09d9b800703ada32c493fe2826ebfb732e7bdf1c6c"
+    },
+    {
+      "path": "scripts/svis11/protocols/strict-index.txt",
+      "size": 88,
+      "sha256": "26db1cdbba37fec796b1c0464ee39d5854544d0f278e3212daf0ec5447ed53e6"
+    },
+    {
+      "path": "scripts/svis11/protocols/ui-green.txt",
+      "size": 531,
+      "sha256": "ace0ddcc3039d188ae6f56455cd289ed642473a2e7238f6e798eca288a30303f"
+    },
+    {
+      "path": "scripts/svis11/run.py",
+      "size": 1102,
+      "sha256": "0cc9f1345a642bd445ee06ef108a4887e9e827b45d17e7fb8ea53bdcba0790fa"
+    },
+    {
+      "path": "scripts/svis11/validate_archives.py",
+      "size": 1574,
+      "sha256": "677f92b9a32c82bef410bbafaad4b75388b32ad682cfc3578f89d65652eea7e1"
+    },
+    {
+      "path": "tests/api/test_pgv02_durable_inputs.py",
+      "size": 68999,
+      "sha256": "d342c467cdcdbd651cae8e573395af49f00e5577696a2d4679533dd2bf95cfd3"
+    },
+    {
+      "path": "tests/api/test_svis09_export_binding_http.py",
+      "size": 23503,
+      "sha256": "7fc88dd4075dd5743dcb8204e5ee784e695ecaf123566196a036663762182a87"
+    },
+    {
+      "path": "tests/unit/test_svis09_print_identity.py",
+      "size": 16474,
+      "sha256": "07226f086563ef28a1a4f11d49b05d6e309a5724a4e2d9d36b5a84fd0c2addda"
+    },
+    {
+      "path": "tests/unit/test_svis11_science_sheet.py",
+      "size": 4765,
+      "sha256": "73f0c7fffc355a4515166344b83f5097d824a58897d291636a0a2f30ce589d49"
+    },
+    {
+      "path": "upgrade_science_visual.md",
+      "size": 108791,
+      "sha256": "7b8cee95ed0e3bf71b4fa1186bc128d143b486b93fb1847045cf904d39509a9e"
+    },
+    {
+      "path": "worklog/worklog13.md",
+      "size": 160436,
+      "sha256": "175371d57995d322a4a759d0176fdc31e309100d6a1750354e00b861419a4304"
+    }
+  ],
+  "checks": {
+    "default_gates": 51,
+    "full_jest_passed": 3573,
+    "full_jest_failed": 0,
+    "existing_skips": 2,
+    "full_ci_checks": 10,
+    "native_svis11": true,
+    "legacy_parity_forms": 7,
+    "main_index_preserved": true,
+    "vm_certified": false
+  },
+  "excluded": [
+    "data/artifacts/objects",
+    "node_modules",
+    ".next",
+    "venv",
+    "VM secrets"
+  ],
+  "archive": "cisstat-svis11-a4-science.zip"
+}

@@ -2681,6 +2681,9 @@ def _dataset_identity_refs(identity: Optional[dict[str, Any]]) -> dict[str, str]
     if not isinstance(identity, dict):
         return {}
     refs: dict[str, str] = {}
+    for key, target in [('name','dataset_name'),('dataset_id','dataset_id')]:
+        if isinstance(identity.get(key), str) and identity[key]:
+            refs[target] = identity[key]
     fingerprint = identity.get("dataset_fingerprint")
     if isinstance(fingerprint, dict) and isinstance(fingerprint.get("value"), str) and fingerprint.get("value"):
         refs["dataset_fingerprint"] = fingerprint["value"]

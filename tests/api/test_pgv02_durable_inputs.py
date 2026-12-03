@@ -900,11 +900,12 @@ class TestPrintDocumentRevisions:
         )
         _, rev1, _ = service.ensure_print_document_revision(RUN_ID, subject, **kwargs)
         _, rev2, created = service.ensure_print_document_revision(
-            RUN_ID, subject, profile_id="a4-portrait", **kwargs
+            RUN_ID, subject, profile_id="a4-landscape", **kwargs
         )
+        assert rev1.profile_id == "a4-portrait"
         assert created is True
         assert rev2.version_no == 2
-        assert rev2.profile_id == "a4-portrait"
+        assert rev2.profile_id == "a4-landscape"
 
     def test_print_kind_must_be_print_kind(self):
         """D01-D12 идут через снапшот-поток; печатные ревизии -- только

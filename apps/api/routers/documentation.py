@@ -1329,7 +1329,7 @@ def request_visual_export_route(
             view_id=view_id,
             session_id=session_id,
             result_ref=str(payload.get("result_ref") or "").strip() or None,
-            profile_id=str(payload.get("profile_id") or "figure-landscape"),
+            profile_id=str(payload.get("profile_id") or "a4-portrait"),
             screen_svg=(payload.get("screen_svg") or None) if isinstance(payload.get("screen_svg"), str) else None,
             expected_context_id=(
                 str(payload.get("expected_context_id") or "").strip() or None
@@ -1473,7 +1473,7 @@ def request_passport_document_route(
             mode=mode,
             checkpoint_id=checkpoint_id,
             snapshot_refs=snapshot_refs,
-            profile_id=str(payload.get("profile_id") or "figure-landscape"),
+            profile_id=str(payload.get("profile_id") or "a4-portrait"),
             redaction_profile=str(payload.get("redaction_profile") or "default"),
             session_id=session_id,
             render_requested_at=_now_iso_for_export(),

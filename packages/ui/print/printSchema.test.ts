@@ -107,8 +107,8 @@ describe("PGV-01: версии схем и каталог print-профилей
     expect(Math.abs(ratioPx - ratioMm)).toBeLessThan(0.01);
   });
 
-  it("профиль по умолчанию — figure-landscape; неизвестный профиль не резолвится (422 invalid_profile — PGV-09)", () => {
-    expect(DEFAULT_PRINT_PROFILE_ID).toBe("figure-landscape");
+  it("профиль новых листов по умолчанию — A4 portrait; неизвестный профиль не резолвится (422 invalid_profile — PGV-09)", () => {
+    expect(DEFAULT_PRINT_PROFILE_ID).toBe("a4-portrait");
     expect(resolvePrintProfile("figure-landscape")).toBeDefined();
     expect(resolvePrintProfile("poster-huge")).toBeUndefined();
     expect(resolvePrintProfile("")).toBeUndefined();

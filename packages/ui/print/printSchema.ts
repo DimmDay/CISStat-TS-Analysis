@@ -70,7 +70,7 @@ export const PRINT_PROFILE_CATALOG: readonly PrintProfileSpec[] = [
     height_in: 5,
     width_mm: 203.2,
     height_mm: 127,
-    is_default: true,
+    is_default: false,
     notes:
       "Профиль «Рисунок» для статьи/вставки: 8×5 дюймов при 300 ppi = 2400×1500 px. Физический профиль, не увеличение информативности выборки (spec §7).",
   },
@@ -85,7 +85,7 @@ export const PRINT_PROFILE_CATALOG: readonly PrintProfileSpec[] = [
     height_in: 11.6933,
     width_mm: 210,
     height_mm: 297,
-    is_default: false,
+    is_default: true,
     notes:
       "A4 при 300 ppi — 2480×3508 px (spec §7); физический лист 210×297 мм. Пиксели — закреплённое округление спеки (210 мм / 25.4 × 300 = 2480.3).",
   },
@@ -106,7 +106,11 @@ export const PRINT_PROFILE_CATALOG: readonly PrintProfileSpec[] = [
   },
 ] as const;
 
-export const DEFAULT_PRINT_PROFILE_ID: PrintProfileId = "figure-landscape";
+export const DEFAULT_PRINT_PROFILE_ID: PrintProfileId = "a4-portrait";
+
+export function printProfileLabel(id: string | null | undefined): string {
+  return PRINT_PROFILE_CATALOG.find(p => p.id === id)?.label_ru ?? "Профиль не зафиксирован";
+}
 
 export function resolvePrintProfile(id: string): PrintProfileSpec | undefined {
   return PRINT_PROFILE_CATALOG.find((profile) => profile.id === id);

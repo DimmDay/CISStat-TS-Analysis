@@ -1,0 +1,98 @@
+[
+  {
+    "name": "heatmap",
+    "format": "png",
+    "pages": 1,
+    "accepted": true,
+    "foreign_revision_rejected": true,
+    "tamper_rejected": true
+  },
+  {
+    "name": "landscape",
+    "format": "png",
+    "pages": 1,
+    "accepted": true,
+    "foreign_revision_rejected": true,
+    "tamper_rejected": true
+  },
+  {
+    "name": "large-screen",
+    "format": "png",
+    "pages": 1,
+    "accepted": true,
+    "foreign_revision_rejected": true,
+    "tamper_rejected": true
+  },
+  {
+    "name": "long-fields",
+    "format": "png",
+    "pages": 1,
+    "accepted": true,
+    "foreign_revision_rejected": true,
+    "tamper_rejected": true
+  },
+  {
+    "name": "mixed",
+    "format": "zip",
+    "pages": 4,
+    "accepted": true,
+    "foreign_revision_rejected": true,
+    "tamper_rejected": true
+  },
+  {
+    "name": "multi",
+    "format": "png",
+    "pages": 1,
+    "accepted": true,
+    "foreign_revision_rejected": true,
+    "tamper_rejected": true
+  },
+  {
+    "name": "p01",
+    "format": "zip",
+    "pages": 4,
+    "accepted": true,
+    "foreign_revision_rejected": true,
+    "tamper_rejected": true
+  },
+  {
+    "name": "p02",
+    "format": "zip",
+    "pages": 3,
+    "accepted": true,
+    "foreign_revision_rejected": true,
+    "tamper_rejected": true
+  },
+  {
+    "name": "sampled",
+    "format": "png",
+    "pages": 1,
+    "accepted": true,
+    "foreign_revision_rejected": true,
+    "tamper_rejected": true
+  },
+  {
+    "name": "table",
+    "format": "zip",
+    "pages": 5,
+    "accepted": true,
+    "foreign_revision_rejected": true,
+    "tamper_rejected": true
+  },
+  {
+    "name": "timeseries",
+    "format": "png",
+    "pages": 1,
+    "accepted": true,
+    "foreign_revision_rejected": true,
+    "tamper_rejected": true
+  },
+  {
+    "name": "unknown-units",
+    "format": "png",
+    "pages": 1,
+    "accepted": true,
+    "foreign_revision_rejected": true,
+    "tamper_rejected": true
+  }
+]

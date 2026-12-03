@@ -1,0 +1,47 @@
+........................................................................ [ 42%]
+.............................................................. [ 79%]
+............................... [ 98%]
+...                                                                      [100%]
+=============================== warnings summary ===============================
+../CISStat-svis10-89b3828/.venv/lib/python3.12/site-packages/starlette/testclient.py:45
+  /workspace/scratch/bbbe047222c0/CISStat-svis10-89b3828/.venv/lib/python3.12/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+tests/api/test_pgv13_passport_documents.py: 103 warnings
+  /workspace/scratch/bbbe047222c0/CISStat-svis11-e37a322/app/core/passport.py:281: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+    adf_res = adfuller(analysis_series.dropna(), autolag='AIC')
+
+tests/api/test_pgv13_passport_documents.py::TestPassportDocumentsHTTP::test_post_compare_mixed_universes_409
+  /workspace/scratch/bbbe047222c0/CISStat-svis11-e37a322/validation/engine.py:153: FutureWarning: Importing pandas-specific classes and functions from the
+  top-level pandera module will be **removed in a future version of pandera**.
+  If you're using pandera to validate pandas objects, we highly recommend updating
+  your import:
+  
+  ```
+  # old import
+  import pandera as pa
+  
+  # new import
+  import pandera.pandas as pa
+  ```
+  
+  If you're using pandera to validate objects from other compatible libraries
+  like pyspark or polars, see the supported libraries section of the documentation
+  for more information on how to import pandera:
+  
+  https://pandera.readthedocs.io/en/stable/supported_libraries.html
+  
+  To disable this warning, set the environment variable:
+  
+  ```
+  export DISABLE_PANDERA_IMPORT_WARNING=True
+  ```
+  
+    return DataFrameSchema(columns, strict=False, coerce=True)
+
+tests/api/test_pgv13_passport_documents.py: 120 warnings
+  /workspace/scratch/bbbe047222c0/CISStat-svis11-e37a322/tests/api/test_pgv13_passport_documents.py:192: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    "date": (pd.Timestamp("2024-01-01") + pd.Timedelta(days=t)).date().isoformat(),
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+168 passed, 225 warnings, 51 subtests passed in 54.51s

@@ -1,0 +1,54 @@
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL packages/ui/print/scienceSheet.test.tsx
+  ● Test suite failed to run
+
+    [96mpackages/ui/print/scienceSheet.test.tsx[0m:[93m5[0m:[93m57[0m - [91merror[0m[90m TS2307: [0mCannot find module './scienceSheet' or its corresponding type declarations.
+
+    [7m5[0m import {SCIENCE_LAYOUT_VERSION, printProfileLabel} from "./scienceSheet";
+    [7m [0m [91m                                                        ~~~~~~~~~~~~~~~~[0m
+
+FAIL packages/ui/components/svis11-profile.test.tsx
+  ● V01 freezes the explicit selected profile; portrait default and alternative re-export
+
+    TestingLibraryElementError: Unable to find a label with the text of: Формат печати
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex flex-col items-start gap-1"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Скачать PNG: Скачать PNG"[39m
+            [33mclass[39m=[32m"inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs transition-colors border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-100 "[39m
+            [33mdata-export-state[39m=[32m"idle"[39m
+            [33mdata-testid[39m=[32m"visual-export-upload.overview.tech_table"[39m
+            [33mtitle[39m=[32m"Экспорт печатного PNG: Скачать PNG"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mСкачать PNG[0m
+          [36m</button>[39m
+        [36m</span>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+       7 |  mockExport.mockResolvedValue({ok:true,data:{job:{job_id:'j'}}});
+       8 |  render(<VisualExportButton viewId="upload.overview.tech_table" />);
+    >  9 |  const select=screen.getByLabelText('Формат печати');expect(select).toHaveValue('a4-portrait');
+         |                      ^
+      10 |  fireEvent.change(select,{target:{value:'a4-landscape'}});
+      11 |  fireEvent.click(screen.getByTestId('visual-export-upload.overview.tech_table'));
+      12 |  await waitFor(()=>expect(mockExport).toHaveBeenCalledWith(expect.objectContaining({profileId:'a4-landscape'})));
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at getAllByLabelText (node_modules/@testing-library/dom/dist/queries/label-text.js:111:38)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (packages/ui/components/svis11-profile.test.tsx:9:22)
+
+Test Suites: 2 failed, 2 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        4.137 s
+Ran all test suites within paths "packages/ui/print/scienceSheet.test.tsx", "packages/ui/components/svis11-profile.test.tsx".

@@ -219,6 +219,15 @@ describe("PrintDocumentsPanel — предпросмотр соответств�
     expect(preview.textContent).toContain("не рисуется");
   });
 
+  it("foreign profile metadata refuses preview instead of relabelling a frozen revision",async()=>{
+    mockApiFetch.mockResolvedValueOnce({ok:true,json:async()=>({page_count:1,profile_id:"a4-portrait",pages:[{filename:"foreign.png"}]})});
+    render(<PrintDocumentsPanel runId="RUN-1" family="passports" />);
+    fireEvent.click(await screen.findByTestId("pgv15-preview-button"));
+    const preview=await screen.findByTestId("pgv15-print-preview");
+    expect(preview.textContent).toContain("Предпросмотр недоступен");
+    expect(preview.textContent).not.toContain("foreign.png");
+  });
+
   it("PNG-предпросмотр рисует скачаемые байты (тот же rendition)", async () => {
     mockListDocuments.mockResolvedValue(documentPayload("passports", false));
     const payload = documentPayload("passports", true);

@@ -279,6 +279,7 @@ def _snapshot_record(
         "content_status": "present",
         "content_gap_reason": None,
         "passport": passport_content,
+        "science_facts": payload.get("science_facts"),
         "stage": stage,
         "universe": _UNIVERSE_BY_STAGE.get(str(stage)) if stage else None,
         "target_column": payload.get("target_column"),
