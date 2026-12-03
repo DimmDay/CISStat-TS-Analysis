@@ -1,0 +1,3 @@
+worklog/worklog13.md
+worklog/svis11_1_vm_2026-12-03.md
+files_svis11_1_vm.txt

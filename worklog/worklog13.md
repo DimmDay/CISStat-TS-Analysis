@@ -2036,3 +2036,43 @@ fingerprints/протоколы — scripts/svis11_1/protocols/ci/. Дополн
 проверен по перечню файлов/CRC/SHA256, original INDEX byte-preserved.
 Поставка: download/cisstat-svis11-1-source-metadata.zip (один архив), план,
 акт, VM runbook, полный worklog13, code/tests и проверенный пример PNG внутри.
+
+---
+
+## Task ID: SVIS-11.1 — релиз 60d6176 развёрнут на VM (03.12.2026)
+
+По выводам команд тимлида завершён coherent release
+60d61768f8b0d588352682e7ae239cbe4e4f95f1,
+treebdcb06dfcf0bf9c077eae1de7e48d7194207eacd. Bundle:
+/opt/cisstat/releases/svis11-1-60d6176-20261203T152343Z, release0c22575f671c.
+Полный акт/image IDs/границы: worklog/svis11_1_vm_2026-12-03.md.
+
+AUTH00 HEAD608 surfaces PASS; три новых immutable образа собраны из одной
+ревизии. Capture сохранил действительный UDS baseline без ремонта topology.
+Новый image A/B дал CHROOT_RULE_CANDIDATE. Candidate native первая попытка
+FAIL(api_png_roundtrip,RendererClientError) сохранена в candidate-first.json;
+причина точно не установлена. После точечного /readyz200 отдельный
+candidate-first-retry.json PASS. SIGKILL/force-recreate кандидата + /readyz200
+и candidate-recreated.json PASS, recreate_verified=true.
+
+Перед apply read-only SQL: workers queued0/running0/uncertain1;
+documents queued0/rendering1. Детальная выборка — один исторический render
+от27.11, worker7460b45f-a302-470b-8d02-8c96bf33d43d / document
+djob-e574b0181b7e4c2983f9ad0259f265d2. Lease не считали stop proof;
+ручного settlement/сброса удержаний не было. После apply эту запись отдельно
+не перечитывали. Перезапуск в рамках согласованного rollout.
+
+Preflight/apply PASS; затем отдельно сверены реальные production images
+(APIc00f854…,webffe65eb…,renderer14d9d224…). API/renderer healthy,
+web running. Live API→UDS→renderer, RO IPC/UID/GID/modes/parent hardening/
+TCP closed/lifetime lock/cancel/deadline/request_cap/PNG300ppi PASS.
+Production IPC=cisstat_renderer_ipc_0c22575f671c;3 PNG hashes совпали с
+candidate/recreate. PID512/peak149, memory2GiB, OOM/kill/PID max-events0.
+Public web HTTP200 и api /health HTTP200.
+
+Сохранять captured ordered overlays, новый stack.json/renderer.json,
+baseline/rollback inputs, images и IPC volumes; base-only up не применять.
+Новых DDL нет. Секреты VM не извлекались, commit/push агент не выполнял.
+Это technical rollout, pgv13_certified=false, не закрывает SVIS-12/13/16.
+Следующий шаг — пользовательская приёмка НОВОГО PNG из свежей карточки демо.
+Поставка журнала: download/cisstat-svis11-1-vm-worklog-60d6176.zip.
