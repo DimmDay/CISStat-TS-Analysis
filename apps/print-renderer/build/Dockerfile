@@ -10,12 +10,16 @@ RUN npm ci --ignore-scripts --no-audit --no-fund
 COPY apps/print-renderer/src/ apps/print-renderer/src/
 COPY apps/print-renderer/tsconfig.build.json apps/print-renderer/tsconfig.build.json
 COPY packages/ui/print/ packages/ui/print/
+COPY packages/ui/components/scientific/ packages/ui/components/scientific/
+COPY packages/ui/components/TimeSeriesLineChart.tsx packages/ui/components/TimeSeriesLineChart.tsx
 COPY packages/ui/lib/ packages/ui/lib/
 COPY config/ config/
 RUN npm run build --workspace=@cisstat/print-renderer
 
 FROM compiler AS production-deps
 RUN npm prune --omit=dev --ignore-scripts --workspace=@cisstat/print-renderer --include-workspace-root=false
+# Shared Recharts must remain resolvable without web/dev dependencies.
+RUN node -e "require('./apps/print-renderer/dist/apps/print-renderer/src/rendererCore.js')"
 
 FROM node:24-bookworm-slim AS runtime
 WORKDIR /app

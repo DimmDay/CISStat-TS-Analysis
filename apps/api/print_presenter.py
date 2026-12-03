@@ -1,0 +1,124 @@
+"""SVIS-10: pure transfer of frozen source facts to a versioned print presenter.
+
+No store/session/network/scientific imports. This is called only while creating
+a NEW snapshot; historical snapshots are never upgraded at read/render time.
+"""
+from __future__ import annotations
+
+from copy import deepcopy
+from typing import Any
+import json
+import math
+
+from apps.api.scientific_presentation import PLATFORM_NOTICE_TEXT, PLATFORM_NOTICE_VERSION
+
+SHARED_PRINT_VERSION = "pgv.print_presenter/2"
+SHARED_RENDER_PAYLOAD_VERSION = "pgv.render_payload/2"
+SECTION_SPEC_KEYS = ("section_id", "renderer_kind", "title", "axes", "legend_ordering", "units", "table_headings", "heatmap_scale", "caption", "notes")
+SHARED_CONTENT_KEYS = ("shared_chart", "shared_table", "shared_heatmap")
+
+
+def _cell(value: Any) -> Any:
+    if isinstance(value, float) and not math.isfinite(value):
+        raise ValueError("non-finite frozen table value")
+    if value is None or isinstance(value, (str, int, float, bool)):
+        return value
+    # Keep structured cells complete and deterministic, never '[object Object]'.
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False)
+
+
+def _table(data: dict[str, Any]) -> dict[str, Any] | None:
+    names, rows = data.get("columns"), data.get("rows")
+    matrix = data.get("matrix")
+    if rows is None and isinstance(names, list) and isinstance(matrix, list):
+        if len(matrix) != len(names) or any(not isinstance(row, list) or len(row) != len(names) for row in matrix):
+            raise ValueError("frozen square matrix/header dimensions differ")
+        row_id = "__row_label"
+        while row_id in names:
+            row_id = "_" + row_id
+        return _table({"columns": [row_id] + names,
+                       "rows": [[name] + row for name, row in zip(names, matrix)]})
+    if not isinstance(names, list) or not names or not isinstance(rows, list):
+        return None
+    if not all(isinstance(n, str) and n for n in names) or len(set(names)) != len(names):
+        raise ValueError("frozen column IDs must be unique non-empty strings")
+    normalized = []
+    for row in rows:
+        if isinstance(row, dict):
+            if set(row) - set(names):
+                raise ValueError("frozen row contains unknown column IDs")
+            normalized.append({n: _cell(row.get(n)) for n in names})
+        elif isinstance(row, (list, tuple)) and len(row) == len(names):
+            normalized.append({n: _cell(v) for n, v in zip(names, row)})
+        else:
+            raise ValueError("frozen row/header width differs")
+    supplied = data.get("column_specs")
+    if supplied is not None:
+        if not isinstance(supplied, list) or [c.get("id") for c in supplied if isinstance(c, dict)] != names:
+            raise ValueError("frozen column descriptors differ from column IDs")
+        columns = deepcopy(supplied)
+    else:
+        columns = []
+        for name in names:
+            present = [r[name] for r in normalized if r[name] is not None]
+            numeric = bool(present) and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in present)
+            columns.append({"id": name, "label": name, "type": "number" if numeric else "unknown",
+                            "units": {"value": None, "reason": "unknown"}, "precision": None,
+                            "na_reason": "значение отсутствует в сохранённом результате"})
+    return {"columns": columns, "rows": normalized, "caption": None,
+            "denominators": deepcopy(data.get("denominators") or [])}
+
+
+def prepare_shared_snapshot(snapshot: dict[str, Any], data: dict[str, Any]) -> dict[str, Any]:
+    """Return a new envelope. No inference from current data or mutation of v1."""
+    out = deepcopy(snapshot)
+    out["print"]["presenter_version"] = SHARED_PRINT_VERSION
+    out["platform_notice"] = {"version": PLATFORM_NOTICE_VERSION, "text": PLATFORM_NOTICE_TEXT}
+    for section in out["display"]["sections"]:
+        kind = section["renderer_kind"]
+        if isinstance(data.get("caption"), str):
+            section["caption"] = data["caption"]
+        if isinstance(data.get("notes"), list):
+            section["notes"] = deepcopy(data["notes"])
+        if kind == "html_table":
+            table = _table(data)
+            if table is not None:
+                section["shared_table"] = table
+                labels = [str(c.get("label") or c["id"]) for c in table["columns"]]
+                section["table_headings"] = {"row": labels[:1], "column": labels[1:]}
+                section["presenter_version"] = SHARED_PRINT_VERSION
+        if kind == "html_heatmap":
+            scale = data.get("heatmap_scale")
+            if isinstance(scale, dict):
+                descriptor = deepcopy(scale)
+                descriptor.setdefault("row_dimension", {"label": "Строка"})
+                descriptor.setdefault("column_dimension", {"label": "Колонка"})
+                section["heatmap_scale"] = deepcopy(scale)
+                matrix_data = data
+                if out.get("view_id") == "eda.feature_select.matrix":
+                    method = (out.get("selection") or {}).get("values", {}).get("method") or "pearson"
+                    methods = data.get("matrix_methods")
+                    if isinstance(methods, dict):
+                        if method not in ("pearson", "spearman") or not isinstance(methods.get(method), dict):
+                            raise ValueError("selected matrix is not present in the frozen response")
+                        matrix_data = methods[method]
+                    elif method != "pearson":
+                        raise ValueError("legacy frozen matrix has no selected Spearman values")
+                    section["caption"] = "Матрица корреляций: " + ("Spearman" if method == "spearman" else "Pearson")
+                section["shared_heatmap"] = {"descriptor": descriptor, "matrix": {
+                    "row_ids": deepcopy(matrix_data.get("row_headings") or []),
+                    "column_ids": deepcopy(matrix_data.get("column_headings") or []),
+                    "values": deepcopy(matrix_data.get("cells") or []),
+                }}
+        if kind == "recharts_svg" and isinstance(data.get("shared_chart"), dict):
+            section["shared_chart"] = deepcopy(data["shared_chart"])
+            chart = section["shared_chart"]
+            if chart.get("kind") == "timeseries":
+                source = chart["data"]
+                section["axes"] = [
+                    {"name": "Год" if source.get("time_kind") == "year_only" else "Время (UTC)", "scale": "time", "limits": None, "units": {"value": None, "reason": "not_applicable"}},
+                    {"name": "Значение", "scale": "linear", "limits": None, "units": deepcopy(source["units"])},
+                ]
+                section["legend_ordering"] = [source["column"]]
+                section["units"] = [deepcopy(source["units"])]
+    return out

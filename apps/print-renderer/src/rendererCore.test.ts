@@ -422,7 +422,7 @@ describe("PGV-08 rendererCore: валидация payload pgv.render_payload/1",
   it("неверный schema_version → schema_version_mismatch", () => {
     const result = validateRenderPayload({
       ...validPayload(),
-      schema_version: "pgv.render_payload/2",
+      schema_version: "pgv.render_payload/999",
     });
     expect(result.violations.map((v) => v.code)).toContain("schema_version_mismatch");
   });

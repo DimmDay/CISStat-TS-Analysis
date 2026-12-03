@@ -71,6 +71,8 @@ export interface ScientificChartProps {
   showLegend?: boolean;
   focusable?: boolean;
   testId?: string;
+  fontSize?: number;
+  chartId?: string;
 }
 
 /**
@@ -84,6 +86,8 @@ export function ScientificChart({
   showLegend = true,
   focusable = true,
   testId = "scientific-chart",
+  fontSize = 11,
+  chartId,
 }: ScientificChartProps) {
   // Объединённые строки по оси t: точка каждой серии или честный null
   const tSet = new Set<number>();
@@ -132,7 +136,7 @@ export function ScientificChart({
         >
           {vm.y.label}
         </div>
-        <ComposedChart width={width} height={height} data={plotData} margin={{ top: 8, right: 16, bottom: 4, left: 4 }}>
+        <ComposedChart id={chartId} width={width} height={height} data={plotData} margin={{ top: fontSize > 11 ? 30 : 8, right: 16, bottom: fontSize > 11 ? 52 : 4, left: 4 }}>
           <CartesianGrid stroke="var(--chart-grid)" vertical={false} />
           <XAxis
             dataKey="t"
@@ -141,16 +145,17 @@ export function ScientificChart({
             domain={["dataMin", "dataMax"]}
             ticks={vm.x.ticks}
             tickFormatter={xFormatter}
-            tick={{ fontSize: 11, fill: "var(--chart-axis-text)" }}
+            tick={{ fontSize, fill: "var(--chart-axis-text)" }}
             minTickGap={8}
+            padding={fontSize > 11 ? {left:130,right:150} : undefined}
           />
           <YAxis
             type="number"
             domain={["auto", "auto"]}
             ticks={vm.y.ticks}
             tickFormatter={yFormatter}
-            tick={{ fontSize: 11, fill: "var(--chart-axis-text)" }}
-            width={48}
+            tick={{ fontSize, fill: "var(--chart-axis-text)" }}
+            width={fontSize > 11 ? 140 : 48}
           />
           <Tooltip
             isAnimationActive={false}
@@ -168,6 +173,7 @@ export function ScientificChart({
           {vm.series.map((s) => (
             <Line
               key={s.id}
+              id={chartId ? `${chartId}-${s.id}` : undefined}
               dataKey={s.id}
               name={s.label}
               // renderMode=points: маркеры без соединяющей линии (stroke="none")

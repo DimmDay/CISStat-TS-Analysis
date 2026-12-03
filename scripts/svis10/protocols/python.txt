@@ -1,0 +1,12 @@
+............................................................................ [ 25%]
+........................................................................ [ 48%]
+...................................................................................... [ 76%]
+........................ [ 84%]
+.............................................. [100%]
+=============================== warnings summary ===============================
+tests/api/test_pgv10_visual_exports.py::TestVisualExportHttp::test_visual_sources_lists_scope_without_science
+  /workspace/scratch/bbbe047222c0/CISStat-svis10-89b3828/.venv/lib/python3.12/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+304 passed, 1 warning, 257 subtests passed in 36.36s

@@ -1,0 +1,78 @@
+(node:6) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test:ci
+> jest --ci --maxWorkers=2 --json --outputFile=jest-results.json
+
+(node:19) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:49) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:48) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL packages/ui/dkt3-chart-vars.test.ts
+  ● DKT-3: инвариант отсутствия фиксированных hex в графовом коде › цитированные hex-литералы в компонентах отсутствуют (вне белого списка)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "EdaFeatureSelectionOverview.tsx: {view===\"matrix\"&&<ExpandableChartPanel chartId=\"feature-matrix\" title=\"Матрица ",
+    + ]
+
+      172 |       }
+      173 |     }
+    > 174 |     expect(offenders).toEqual([]);
+          |                       ^
+      175 |   });
+      176 | });
+      177 |
+
+      at Object.<anonymous> (packages/ui/dkt3-chart-vars.test.ts:174:23)
+
+{"ts_level":"info","event":"render_cancelled","renderer_version":"print-renderer/1","request_id":"smoke-cyrillic"}
+{"ts_level":"info","event":"render_ok","renderer_version":"print-renderer/1","request_id":"pgv:djob-87b193f2712f485788c53ad7b05469ba","profile":"figure-landscape","width":2400,"height":1500,"bytes":11,"duration_ms":1,"sha256":"fixture","sanitizer_warnings":0}
+{"ts_level":"info","event":"render_ok","renderer_version":"print-renderer/1","request_id":"pgv:djob-87b193f2712f485788c53ad7b05469ba","profile":"figure-landscape","width":2400,"height":1500,"bytes":11,"duration_ms":1,"sha256":"fixture","sanitizer_warnings":0}
+{"ts_level":"info","event":"render_ok","renderer_version":"print-renderer/1","request_id":"pgv:djob-87b193f2712f485788c53ad7b05469ba","profile":"figure-landscape","width":2400,"height":1500,"bytes":11,"duration_ms":1,"sha256":"fixture","sanitizer_warnings":0}
+{"ts_level":"info","event":"render_ok","renderer_version":"print-renderer/1","request_id":"pgv:djob-87b193f2712f485788c53ad7b05469ba","profile":"figure-landscape","width":2400,"height":1500,"bytes":11,"duration_ms":1,"sha256":"fixture","sanitizer_warnings":0}
+
+Summary of all failing tests
+FAIL packages/ui/dkt3-chart-vars.test.ts
+  ● DKT-3: инвариант отсутствия фиксированных hex в графовом коде › цитированные hex-литералы в компонентах отсутствуют (вне белого списка)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "EdaFeatureSelectionOverview.tsx: {view===\"matrix\"&&<ExpandableChartPanel chartId=\"feature-matrix\" title=\"Матрица ",
+    + ]
+
+      172 |       }
+      173 |     }
+    > 174 |     expect(offenders).toEqual([]);
+          |                       ^
+      175 |   });
+      176 | });
+      177 |
+
+      at Object.<anonymous> (packages/ui/dkt3-chart-vars.test.ts:174:23)
+
+
+Test Suites: 1 failed, 1 skipped, 308 passed, 309 of 310 total
+Tests:       1 failed, 2 skipped, 3564 passed, 3567 total
+Snapshots:   0 total
+Time:        121.606 s
+Ran all test suites.
+Test results written to: jest-results.json
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

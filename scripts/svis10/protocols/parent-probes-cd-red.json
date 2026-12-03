@@ -1,0 +1,19 @@
+{
+  "base": "89b382800ff3cf1d82fdc7b720457953bac1b819",
+  "parent_source": "apps/api/print_render_payload.py via git show, pure builders only",
+  "C": {
+    "expected_column_count": 4,
+    "actual_headings": 2,
+    "actual_cells": 4,
+    "expected_assertion": "FAIL"
+  },
+  "D": {
+    "frozen_domain": [
+      -1,
+      1
+    ],
+    "wire_domain": null,
+    "expected_assertion": "FAIL"
+  },
+  "observed_expected_failures": 2
+}

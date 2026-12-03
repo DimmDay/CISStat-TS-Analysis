@@ -1,0 +1,8 @@
+(node:6) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Test Suites: 2 passed, 2 total
+Tests:       23 passed, 23 total
+Snapshots:   0 total
+Time:        6.137 s
+Ran all test suites within paths "packages/ui/dkt3-chart-vars.test.ts", "packages/ui/components/svis07-eda-source-wiring.test.tsx".

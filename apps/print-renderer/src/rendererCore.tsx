@@ -30,6 +30,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { deflateSync } from "node:zlib";
 import { pngCrc32 } from "./pngCrc32";
 import { frozenSvgViewport } from "./frozenSvgViewport";
+import { SharedPrintSection, SHARED_PRINT_VERSION, SHARED_WIRE_VERSION, SHARED_PRINT_CSS, SECTION_SPEC_KEYS, validateSharedSection } from "../../../packages/ui/print/sharedPrintPresenter";
+import { PLATFORM_NOTICE_TEXT, PLATFORM_NOTICE_VERSION } from "../../../packages/ui/print/scientificPresentation";
 import { CHART_VARS_LIGHT } from "../../../packages/ui/lib/chartVars";
 
 import type { PrintProfileId, UnitDeclaration, VisualPrintSnapshotV1 } from "../../../packages/ui/print/printSchema";
@@ -60,6 +62,7 @@ import type { PrintComparisonSnapshot } from "../../../packages/ui/print/printCo
 
 /** Версия payload рендера (versioned, паритет схем PGV-01). */
 export const RENDER_PAYLOAD_SCHEMA_VERSION = "pgv.render_payload/1";
+export const SUPPORTED_RENDER_PAYLOAD_VERSIONS = [RENDER_PAYLOAD_SCHEMA_VERSION, SHARED_WIRE_VERSION] as const;
 
 /** Версия рендерера (renderer_env.renderer_value снапшота, PGV-01 §6). */
 export const RENDERER_VERSION = "print-renderer/1";
@@ -93,12 +96,14 @@ export type RenderSectionContent =
   | { section_id: string; kind: "passport_record"; title?: string | null; record: PrintPassportRecord }
   | { section_id: string; kind: "passport_comparison"; title?: string | null; comparison: PrintComparisonSnapshot };
 
+export type SharedRenderSection = RenderSectionContent & {spec?: any; shared_chart?: any; shared_table?: any; shared_heatmap?: any};
+
 /** Payload POST /v1/render: frozen снапшот PGV-01 + контент секций. */
 export interface RenderPagePayload {
-  schema_version: typeof RENDER_PAYLOAD_SCHEMA_VERSION;
+  schema_version: typeof RENDER_PAYLOAD_SCHEMA_VERSION | typeof SHARED_WIRE_VERSION;
   request_id: string;
   snapshot: VisualPrintSnapshotV1;
-  sections: readonly RenderSectionContent[];
+  sections: readonly SharedRenderSection[];
   /** Опции рендера: timeout_s (зажим hard cap'ом, AC20); scale — только probe. */
   options?: { timeout_s?: number | null; scale?: number | null; page_set?: boolean };
 }
@@ -136,12 +141,13 @@ export function validateRenderPayload(raw: unknown): {
   }
   const value = raw as Record<string, unknown>;
 
-  if (value.schema_version !== RENDER_PAYLOAD_SCHEMA_VERSION) {
+  const shared = value.schema_version === SHARED_WIRE_VERSION;
+  if (value.schema_version !== RENDER_PAYLOAD_SCHEMA_VERSION && !shared) {
     out.push(
       violation(
         "schema_version_mismatch",
         "schema_version",
-        `ожидается ${RENDER_PAYLOAD_SCHEMA_VERSION}`,
+        `ожидается ${SUPPORTED_RENDER_PAYLOAD_VERSIONS.join(", ")}`,
       ),
     );
   }
@@ -152,6 +158,14 @@ export function validateRenderPayload(raw: unknown): {
   if (typeof snapshot !== "object" || snapshot === null) {
     out.push(violation("missing_field", "snapshot", "frozen snapshot (PGV-01) обязателен"));
     return { violations: out, payload: null };
+  }
+  if (shared) {
+    const notice = (snapshot as any).platform_notice;
+    if ((snapshot as any).print?.presenter_version !== SHARED_PRINT_VERSION || notice?.version !== PLATFORM_NOTICE_VERSION || notice?.text !== PLATFORM_NOTICE_TEXT) {
+      out.push(violation("invalid_payload", "snapshot.platform_notice", "versioned presenter and exact notice required"));
+    }
+  } else if ((snapshot as any).print?.presenter_version === SHARED_PRINT_VERSION) {
+    out.push(violation("invalid_payload", "schema_version", "shared snapshot requires v2 wire"));
   }
   // Python's durable snapshot may omit optional notes. If supplied, they
   // must be strings before the payload reaches SSR; never coerce or mutate it.
@@ -189,6 +203,7 @@ export function validateRenderPayload(raw: unknown): {
   if (!Array.isArray(sections) || sections.length === 0) {
     out.push(violation("empty_sections", "sections", "список секций не может быть пустым"));
   } else {
+    if (shared && (snapshot as any).display?.sections?.length !== sections.length) out.push(violation("invalid_payload", "sections", "frozen section coverage differs"));
     const seen = new Set<string>();
     sections.forEach((section, index) => {
       const path = `sections[${index}]`;
@@ -209,6 +224,17 @@ export function validateRenderPayload(raw: unknown): {
         out.push(violation("duplicate_section", `${path}.section_id`, "section_id не уникален"));
       } else {
         seen.add(sectionId);
+      }
+      if (shared) {
+        const meta = ((snapshot as any).display?.sections ?? [])[index];
+        const wanted = meta ? Object.fromEntries(SECTION_SPEC_KEYS.filter(k => k in meta).map(k => [k, meta[k]])) : null;
+        if (!wanted || !sameFrozenValue(rec.spec, wanted) || meta.section_id !== rec.section_id || meta.renderer_kind !== kind) out.push(violation("invalid_payload", path + ".spec", "section metadata differs from frozen snapshot"));
+        for (const key of ["shared_chart", "shared_table", "shared_heatmap"]) {
+          if (!sameFrozenValue(rec[key], meta?.[key])) out.push(violation("invalid_payload", path + "." + key, "content differs from frozen snapshot"));
+        }
+        const error = validateSharedSection(rec);
+        if (error) out.push(violation("invalid_payload", path, error));
+        if (rec.shared_chart || rec.shared_table || rec.shared_heatmap) return;
       }
       if (kind === "ih_conditional" && typeof rec.ih_input !== "object") {
         out.push(
@@ -613,10 +639,15 @@ const CSP_META =
   "default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src 'none'; script-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
 
 function renderSectionElement(
-  section: RenderSectionContent,
+  section: SharedRenderSection,
   pageIndex: number,
   pageCount: number,
+  shared = false,
+  width = 1900,
 ): React.ReactElement {
+  if (shared && (section.shared_chart || section.shared_table || section.shared_heatmap)) {
+    return React.createElement(SharedPrintSection, {key: section.section_id, section, width});
+  }
   if (section.kind === "passport_record") {
     // PGV-13 (P01): печатная страница паспорта -- компонент PGV-07
     // (PrintPassportPage): провенанс + ВСЕ группы существующей схемы,
@@ -643,7 +674,7 @@ function renderSectionElement(
   if (section.kind === "html_table") {
     return React.createElement(PrintTableSection, {
       key: section.section_id,
-      spec: {
+      spec: shared ? section.spec : {
         section_id: section.section_id,
         renderer_kind: "html_table",
         title: section.title ?? null,
@@ -663,7 +694,7 @@ function renderSectionElement(
     const domain: [number, number] = section.domain ?? defaultHeatDomain(section.cells);
     return React.createElement(PrintHeatmapSection, {
       key: section.section_id,
-      spec: {
+      spec: shared ? section.spec : {
         section_id: section.section_id,
         renderer_kind: "html_heatmap",
         title: section.title ?? null,
@@ -690,7 +721,7 @@ function renderSectionElement(
   if (section.kind === "html_cards") {
     return React.createElement(PrintCardsSection, {
       key: section.section_id,
-      spec: {
+      spec: shared ? section.spec : {
         section_id: section.section_id,
         renderer_kind: "html_cards",
         title: section.title ?? null,
@@ -730,7 +761,8 @@ function renderSectionElement(
   const viewport = frozenSvgViewport(sanitized.xml);
   return React.createElement(PrintChartSection, {
     key: section.section_id,
-    spec: {
+    legendMode: shared ? "source" : "legacy",
+    spec: shared ? section.spec : {
       section_id: section.section_id,
       renderer_kind: "recharts_svg",
       title: section.title ?? null,
@@ -787,6 +819,7 @@ export function buildPrintHtml(
   pageCount: number,
 ): string {
   const snapshot = payload.snapshot;
+  const shared = payload.schema_version === SHARED_WIRE_VERSION;
   const passportSnapshot = snapshot as unknown as {
     documents?: { print_kind?: string };
     checkpoint?: PrintPassportConfirmationMeta | null;
@@ -816,10 +849,14 @@ export function buildPrintHtml(
         profileId: profile.id,
         scale,
         headerMode: documentSections ? "none" : "meta",
+        platformNotice: shared ? (snapshot as any).platform_notice : undefined,
       },
       confirmation ? React.createElement(PrintPassportConfirmation, { checkpoint: confirmation }) : null,
       payload.sections.map((section) =>
-        renderSectionElement(section, pageIndex, pageCount),
+        React.createElement(React.Fragment, {key: section.section_id},
+          renderSectionElement(section, pageIndex, pageCount, shared, profile.width_px - 284),
+          shared && section.spec?.caption ? React.createElement("p", {style:{fontSize: PRINT_TYPE_SCALE.small}}, section.spec.caption) : null,
+          shared && section.spec?.notes?.length ? React.createElement("ul", {style:{fontSize:PRINT_TYPE_SCALE.small}}, section.spec.notes.map((note: string, i: number) => React.createElement("li", {key:i}, note))) : null),
       ),
     ),
   );
@@ -839,6 +876,7 @@ export function buildPrintHtml(
     // Reset: поверхность профиля — от (0,0); фон страницы белый на весь
     // документ (AC04: непрозрачный light-print, без прозрачных полей).
     "<style>html,body{margin:0;padding:0;background:#FFFFFF}</style>",
+    shared ? `<style>${SHARED_PRINT_CSS}</style>` : "",
     `<title>${escapeHtml(snapshot.display.title)}</title>`,
     "</head>",
     "<body>",
@@ -856,4 +894,14 @@ export function escapeHtml(value: string): string {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+/** Key order is not significant; frozen values and types are. */
+function sameFrozenValue(a: any, b: any): boolean {
+  if (a === b) return true;
+  if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((v, i) => sameFrozenValue(v, b[i]));
+  if (a && b && typeof a === "object" && typeof b === "object" && !Array.isArray(a) && !Array.isArray(b)) {
+    const keys = Object.keys(a); return keys.length === Object.keys(b).length && keys.every(k => Object.prototype.hasOwnProperty.call(b, k) && sameFrozenValue(a[k], b[k]));
+  }
+  return false;
 }

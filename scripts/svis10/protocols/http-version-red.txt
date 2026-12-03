@@ -1,0 +1,29 @@
+(node:6) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"ts_level":"info","event":"render_cancelled","renderer_version":"print-renderer/1","request_id":"smoke-cyrillic"}
+{"ts_level":"info","event":"render_ok","renderer_version":"print-renderer/1","request_id":"pgv:djob-87b193f2712f485788c53ad7b05469ba","profile":"figure-landscape","width":2400,"height":1500,"bytes":11,"duration_ms":1,"sha256":"fixture","sanitizer_warnings":0}
+{"ts_level":"info","event":"render_ok","renderer_version":"print-renderer/1","request_id":"pgv:djob-87b193f2712f485788c53ad7b05469ba","profile":"figure-landscape","width":2400,"height":1500,"bytes":11,"duration_ms":1,"sha256":"fixture","sanitizer_warnings":0}
+{"ts_level":"info","event":"render_ok","renderer_version":"print-renderer/1","request_id":"pgv:djob-87b193f2712f485788c53ad7b05469ba","profile":"figure-landscape","width":2400,"height":1500,"bytes":11,"duration_ms":1,"sha256":"fixture","sanitizer_warnings":0}
+FAIL apps/print-renderer/src/transportCancel.test.ts
+  ● SVIS-10 HTTP PNG and ZIP report the actual wire version
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "pgv.render_payload/2"
+    Received: "pgv.render_payload/1"
+
+      82 |         const req=http.request({host:'127.0.0.1',port:(server.address() as any).port,path:'/v1/render',method:'POST',headers:{'Content-Type':'application/json'}},res=>{res.resume();res.on('end',()=>resolve({status:res.statusCode!,version:res.headers['x-render-payload-version'] as string}));});req.on('error',reject);req.end(JSON.stringify(p));
+      83 |       });
+    > 84 |       expect(response.status).toBe(200);expect(response.version).toBe(version);
+         |                                                                  ^
+      85 |     }
+      86 |   }finally{server.closeAllConnections();await new Promise<void>(r=>server.close(()=>r()));}
+      87 | });
+
+      at Object.<anonymous> (apps/print-renderer/src/transportCancel.test.ts:84:66)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 5 passed, 6 total
+Snapshots:   0 total
+Time:        2.588 s, estimated 3 s
+Ran all test suites within paths "apps/print-renderer/src/transportCancel.test.ts".

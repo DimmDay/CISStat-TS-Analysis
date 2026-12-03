@@ -1,0 +1,18 @@
+test_explicit_version_and_notice_do_not_mutate_historical_input (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_explicit_version_and_notice_do_not_mutate_historical_input) ... ok
+test_frozen_signed_scale_is_not_replaced_by_observed_extrema (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_frozen_signed_scale_is_not_replaced_by_observed_extrema) ... ok
+test_header_on_new_passport_is_separate_from_scientific_sections (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_header_on_new_passport_is_separate_from_scientific_sections) ... ok
+test_legacy_pearson_only_fact_cannot_fake_selected_spearman (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_legacy_pearson_only_fact_cannot_fake_selected_spearman) ... ok
+test_legacy_wire_remains_v1_without_retroactive_notice (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_legacy_wire_remains_v1_without_retroactive_notice) ... ok
+test_new_shared_chart_carries_exact_producer_points_gaps_and_units (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_new_shared_chart_carries_exact_producer_points_gaps_and_units) ... ok
+test_one_column_and_explicit_units_precision_are_preserved (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_one_column_and_explicit_units_precision_are_preserved) ... ok
+test_real_column_ids_override_incompatible_static_headings (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_real_column_ids_override_incompatible_static_headings) ... ok
+test_selected_spearman_comes_from_the_same_frozen_response (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_selected_spearman_comes_from_the_same_frozen_response) ... ok
+test_square_matrix_table_preserves_row_labels_and_all_columns (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_square_matrix_table_preserves_row_labels_and_all_columns) ... ok
+test_table_refuses_ragged_rows_instead_of_mislabeling_values (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_table_refuses_ragged_rows_instead_of_mislabeling_values) ... ok
+test_vm_acceptance_distinguishes_legacy_and_complete_shared_wire (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_vm_acceptance_distinguishes_legacy_and_complete_shared_wire) ... ok
+test_wire_carries_exact_section_axes_legend_and_units (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_wire_carries_exact_section_axes_legend_and_units) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.053s
+
+OK

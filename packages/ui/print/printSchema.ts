@@ -647,7 +647,7 @@ function validateSection(
     const headings = asRecord(rec.table_headings);
     const row = strArray(headings.row);
     const column = strArray(headings.column);
-    if (!isRecord(rec.table_headings) || row.length === 0 || column.length === 0) {
+    if (!isRecord(rec.table_headings) || row.length === 0 || (column.length === 0 && !(rec.presenter_version === "pgv.print_presenter/2" && isRecord(rec.shared_table)))) {
       out.push(
         violation(
           "missing_table_headings",

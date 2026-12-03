@@ -90,7 +90,7 @@
   jest    (jest.yml,     push/PR)   npm ci + test:ci + renderer build + typecheck:all
   pytest  (test.yml,     ТОЛЬКО develop/refactor/*) полный python -m pytest tests/
 
-По умолчанию (пуш в main): svis-freeze + svis-modeling + svis-eda + svis-validation-preprocessing + svis-upload-source + svis-primitives + svis-temporal + svis-dataset-meta + svis-scenes + svis-contract + pgv-png-overflow + admin-resources + pgv-png-ssr + pgv-png + pgv16 + pgv1314cert + pgv14 + personal-demo + kabinet-demo-cert + warmup + authcert + auth25 + auth24 + auth23 + auth22 + auth21 + auth20 + auth19 + auth18 + auth17 + auth16 + auth15 + auth14 + auth13 + auth12 + auth11 + auth10 + auth09 + auth08 + auth06 + auth07 + auth05 + auth04 + auth03 + auth02 + auth01 + auth00 + rules + jest. Для пуша в
+По умолчанию (пуш в main): svis-print + svis-freeze + svis-modeling + svis-eda + svis-validation-preprocessing + svis-upload-source + svis-primitives + svis-temporal + svis-dataset-meta + svis-scenes + svis-contract + pgv-png-overflow + admin-resources + pgv-png-ssr + pgv-png + pgv16 + pgv1314cert + pgv14 + personal-demo + kabinet-demo-cert + warmup + authcert + auth25 + auth24 + auth23 + auth22 + auth21 + auth20 + auth19 + auth18 + auth17 + auth16 + auth15 + auth14 + auth13 + auth12 + auth11 + auth10 + auth09 + auth08 + auth06 + auth07 + auth05 + auth04 + auth03 + auth02 + auth01 + auth00 + rules + jest. Для пуша в
 develop/refactor добавьте --with-pytest. Гейты идут от быстрых к
 тяжёлым; по умолчанию все выбранные выполняются, итог — сводка и
 exit code. Использование в VS Code: интегрированный терминал (Ctrl+`),
@@ -118,6 +118,15 @@ RULES_CHECK = (
 
 # (имя, происхождение в CI, описание, команды)
 GATES: list[tuple[str, str, str, list[list[str]]]] = [
+    ("svis-print", "svis_print.yml shared presenter", "SVIS-10 versioned frozen bridge, exact columns/NA/signed scale, common fixed-size source presenters and legacy v1 compatibility; requires API requirements and npm ci", [
+        [sys.executable, "-m", "unittest", "tests.unit.test_svis10_print_bridge", "tests.unit.test_svis09_print_identity", "tests.api.test_svis09_export_binding_http", "-v"],
+        ["node", "node_modules/jest/bin/jest.js", "--runInBand", "--runTestsByPath", "apps/print-renderer/src/sharedPresenter.test.tsx", "apps/print-renderer/src/transportCancel.test.ts", "packages/ui/lib/scientificPresenters.test.ts", "packages/ui/components/svis07-eda-source-wiring.test.tsx", "packages/ui/dkt3-chart-vars.test.ts"],
+        ["npm", "run", "build", "--workspace=@cisstat/print-renderer"],
+    ]),
+    ("svis-print-native", "svis_print.yml Chromium", "SVIS-10 real Python -> compiled htmlWorker -> JS-off Chromium, explicit browser required, no VM certification", [
+        ["npm", "run", "build", "--workspace=@cisstat/print-renderer"],
+        [sys.executable, "scripts/svis10/run.py"],
+    ]),
     ("svis-contract", "svis_contract.yml contracts", "SVIS-01 scientific presentation contract: TS/Python/JSON-twin parity, malformed rejection with exact codes, verbatim platform notice and honest legacy v1 reading", [
         [sys.executable, "-m", "unittest", "tests.unit.test_svis01_contract", "-v"],
         ["node", "node_modules/jest/bin/jest.js", "--runInBand", "--runTestsByPath", "packages/ui/print/scientificPresentation.test.ts"],
@@ -614,6 +623,7 @@ def main() -> int:
                         help="AUTH-00: index после явного git add (default), head после commit перед push")
     parser.add_argument("--skip-install", action="store_true",
                         help="пропустить npm ci / pip install (повторные локальные прогоны)")
+    parser.add_argument("--with-svis-print-native", action="store_true", help="SVIS-10 real Chromium gate (explicit browser required)")
     parser.add_argument("--with-pytest", action="store_true",
                         help="добавить полный pytest-гейт (нужен для push в develop/refactor/*)")
     parser.add_argument("--with-auth02-postgres", action="store_true",
@@ -679,6 +689,8 @@ def main() -> int:
     args = parser.parse_args()
 
     excluded = set()
+    if not args.with_svis_print_native:
+        excluded.add("svis-print-native")
     if not args.with_pgv_png_overflow_native:
         excluded.add("pgv-png-overflow-native")
     if not args.with_admin_resources_postgres:

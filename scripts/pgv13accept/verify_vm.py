@@ -68,6 +68,19 @@ process.stdout.write(JSON.stringify(Object.fromEntries(files.map(p=>[p,h.createH
 '''
 
 
+def supported_frozen_wire(payload):
+    """Version provenance only; existing pixel/OCR/content checks remain mandatory."""
+    from apps.api.print_presenter import SHARED_PRINT_VERSION, SHARED_RENDER_PAYLOAD_VERSION
+    from apps.api.scientific_presentation import PLATFORM_NOTICE_TEXT, PLATFORM_NOTICE_VERSION
+    snapshot = payload.get('snapshot') or {}
+    marker = (snapshot.get('print') or {}).get('presenter_version')
+    if payload.get('schema_version') == 'pgv.render_payload/1':
+        return marker != SHARED_PRINT_VERSION
+    return (payload.get('schema_version') == SHARED_RENDER_PAYLOAD_VERSION
+            and marker == SHARED_PRINT_VERSION
+            and snapshot.get('platform_notice') == {'version': PLATFORM_NOTICE_VERSION, 'text': PLATFORM_NOTICE_TEXT})
+
+
 def command(args, *, data=None, env=None, timeout=120, check=True, heartbeat=False):
     done=threading.Event()
     def progress():
@@ -377,7 +390,7 @@ def validate_acceptance(report_path, review_path, *, page_sets=False):
             path=report_path.parent/(case['id']+suffix)
             O.require(O.sha(path.read_bytes())==case[key],'Reviewed payload/OCR evidence hash changed')
         payload=json.loads((report_path.parent/(case['id']+'.payload.json')).read_text(encoding='utf-8'))
-        O.require(payload.get('schema_version')=='pgv.render_payload/1' and payload.get('snapshot',{}).get('print',{}).get('profile_id')==case['profile']
+        O.require(supported_frozen_wire(payload) and payload.get('snapshot',{}).get('print',{}).get('profile_id')==case['profile']
             and payload.get('sections'),'Raw frozen render payload evidence missing')
         O.require(case.get('pixels',{}).get('passed') is True and case.get('ocr',{}).get('passed') is True,'Pixel/OCR evidence must pass')
         O.require(case.get('ocr_input',{}).get('pipeline')==O.OCR_PIPELINE and

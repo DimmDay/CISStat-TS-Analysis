@@ -1,0 +1,19 @@
+test_svis10_print_bridge (unittest.loader._FailedTest.test_svis10_print_bridge) ... ERROR
+
+======================================================================
+ERROR: test_svis10_print_bridge (unittest.loader._FailedTest.test_svis10_print_bridge)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_svis10_print_bridge
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/bbbe047222c0/CISStat-svis10-89b3828/tests/unit/test_svis10_print_bridge.py", line 7, in <module>
+    from apps.api.print_presenter import SHARED_PRINT_VERSION, prepare_shared_snapshot
+ModuleNotFoundError: No module named 'apps.api.print_presenter'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

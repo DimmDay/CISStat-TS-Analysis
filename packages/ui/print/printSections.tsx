@@ -38,6 +38,7 @@ export function describeAxis(axis: AxisSpec): string {
 // ── recharts_svg: фиксированная поверхность + легенда ────────────
 
 export interface PrintChartSectionProps {
+  legendMode?: "legacy" | "source";
   spec: PrintSectionSpec;
   /** Научная геометрия экранного графика (Recharts-элемент и т.п.). */
   children?: React.ReactNode;
@@ -50,7 +51,7 @@ export interface PrintChartSectionProps {
  * (§7: «SamplingBadge/легенда не теряются при раскрытии») и переданная
  * геометрия на фиксированной поверхности.
  */
-export function PrintChartSection({ spec, children, heightPx = 900 }: PrintChartSectionProps) {
+export function PrintChartSection({ spec, children, heightPx = 900, legendMode = "legacy" }: PrintChartSectionProps) {
   return (
     <section data-testid="print-chart-section" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
       {spec.title && <PrintSectionTitle>{spec.title}</PrintSectionTitle>}
@@ -78,7 +79,7 @@ export function PrintChartSection({ spec, children, heightPx = 900 }: PrintChart
       >
         {children}
       </div>
-      <PrintLegendStrip ordering={spec.legend_ordering} />
+      {legendMode === "legacy" ? <PrintLegendStrip ordering={spec.legend_ordering} /> : spec.legend_ordering.length > 0 ? <p style={{fontSize:PRINT_TYPE_SCALE.small}}>{spec.legend_ordering.join(" · ")}</p> : null}
     </section>
   );
 }

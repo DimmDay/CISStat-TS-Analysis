@@ -53,6 +53,8 @@ sampling, не первый SVG».
 """
 from __future__ import annotations
 
+from apps.api.scientific_presentation import PLATFORM_NOTICE_VERSION
+
 import hashlib
 from typing import Any, Mapping, Optional
 
@@ -102,7 +104,7 @@ PRINT_IDENTITY_VERSION = "pgv.print_identity/2"
 
 #: Версия builder'а identity/снапшота (меняется вместе с механикой
 #: сборки -- иначе identity не отражала бы изменившийся печатный вход).
-PRINT_IDENTITY_BUILDER_VERSION = "visual_exports/2"
+PRINT_IDENTITY_BUILDER_VERSION = "visual_exports/3"
 
 
 def _renderer_env_digest_of(renderer_env: Mapping[str, Any]) -> str:
@@ -154,7 +156,7 @@ def build_print_identity(
         "presentation_version": PRINT_SNAPSHOT_SCHEMA_VERSION,
         "builder_version": PRINT_IDENTITY_BUILDER_VERSION,
         "layout_version": (
-            f"{load_print_schema()['schema_version']}:{profile_id}"
+            f"pgv.print_presenter/2:{PLATFORM_NOTICE_VERSION}:{load_print_schema()['schema_version']}:{profile_id}"
         ),
     }
 
@@ -1348,6 +1350,12 @@ def build_visual_print_snapshot(
             (print_identity.get("renderer_env_digest"))
             or _renderer_env_digest_of(snapshot["renderer_env"])
         )
+    if print_identity:
+        from apps.api.print_presenter import prepare_shared_snapshot
+        try:
+            snapshot = prepare_shared_snapshot(snapshot, data)
+        except (ValueError, TypeError) as exc:
+            raise VisualExportError("invalid frozen print model: columns/rows or descriptors differ") from exc
     # Согласованность: канонизируемость payload -- гейт persist PGV-02;
     # здесь -- ранняя честная проверка сериализуемости снапшота.
     try:

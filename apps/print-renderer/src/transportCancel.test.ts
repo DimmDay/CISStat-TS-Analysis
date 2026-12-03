@@ -1,5 +1,6 @@
 /** @jest-environment node */
 import * as http from 'node:http';
+import {readFileSync} from 'node:fs';
 import {createRendererServer} from './server';
 import {PrintRenderWorker,readConfig} from './renderWorker';
 import {cyrillicScenario} from './smokeScenarios';
@@ -59,5 +60,28 @@ test('receiver enforces body cap before worker admission',async()=>{
       req.on('error',error=>{if(!received)reject(error);});req.end(Buffer.alloc(8388609,120));
     });
     expect(status).toBe(413);expect(render).not.toHaveBeenCalled();
+  }finally{server.closeAllConnections();await new Promise<void>(r=>server.close(()=>r()));}
+});
+
+test('SVIS-10 HTTP PNG and ZIP report the actual wire version',async()=>{
+  const {SECTION_SPEC_KEYS}=require('../../../packages/ui/print/sharedPrintPresenter');
+  const {PLATFORM_NOTICE_TEXT}=require('../../../packages/ui/print/scientificPresentation');
+  jest.spyOn(PrintRenderWorker.prototype,'dependencyManifest').mockReturnValue({dependency_status:'available',checks:{browser:true,fonts:true,bundle:true}} as any);
+  const render=jest.spyOn(PrintRenderWorker.prototype,'renderPayload');
+  const server=createRendererServer();await new Promise<void>(r=>server.listen(0,'127.0.0.1',r));
+  try{
+    for(const version of ['pgv.render_payload/1','pgv.render_payload/2'])for(const archive of [false,true]){
+      const p:any=JSON.parse(readFileSync("tests/fixtures/pgv_png_ssr/upload.chart.series.json","utf8"));p.schema_version=version;
+      if(version.endsWith('/2')){
+        p.snapshot.print.presenter_version='pgv.print_presenter/2';
+        p.snapshot.platform_notice={version:'platform_notice/1',text:PLATFORM_NOTICE_TEXT};
+        p.sections.forEach((s:any,i:number)=>{const meta=p.snapshot.display.sections[i];s.spec=Object.fromEntries(SECTION_SPEC_KEYS.filter((k:string)=>k in meta).map((k:string)=>[k,meta[k]]));});
+      }
+      render.mockResolvedValueOnce({png:Buffer.from('fixture-png'),archive:archive?Buffer.from('fixture-zip'):undefined,pageCount:1,width:2400,height:1500,ppi:300,sha256:'fixture',durationMs:1,sanitizerWarnings:[]} as any);
+      const response=await new Promise<{status:number;version:string|undefined}>((resolve,reject)=>{
+        const req=http.request({host:'127.0.0.1',port:(server.address() as any).port,path:'/v1/render',method:'POST',headers:{'Content-Type':'application/json'}},res=>{res.resume();res.on('end',()=>resolve({status:res.statusCode!,version:res.headers['x-render-payload-version'] as string}));});req.on('error',reject);req.end(JSON.stringify(p));
+      });
+      expect(response.status).toBe(200);expect(response.version).toBe(version);
+    }
   }finally{server.closeAllConnections();await new Promise<void>(r=>server.close(()=>r()));}
 });

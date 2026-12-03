@@ -1,4 +1,5 @@
 "use client";
+import { sourceHeatmapColor } from "../lib/scientificHeatmapColors";
 import { apiFetch } from "../lib/browserTransport";
 
 // packages/ui/components/PreprocessingMissingVisualizations.tsx
@@ -87,12 +88,7 @@ interface MatrixResponse {
 // Линейная интерполяция между "заполнено" (синий, как в легаси) и
 // "пропуск" (красный) по доле пропуска в бине -- та же пара цветов, что
 // px.imshow(color_continuous_scale=['#2563EB', '#FCA5A5']) в app.py.
-function shareColor(share: number): string {
-  const from = [37, 99, 235];   // #2563EB
-  const to = [239, 68, 68];     // красный (чуть насыщеннее легаси #FCA5A5 для читаемости на белом фоне)
-  const mix = from.map((c, i) => Math.round(c + (to[i] - c) * share));
-  return `rgb(${mix.join(",")})`;
-}
+const shareColor = (share: number) => sourceHeatmapColor(share, "missing-share/1");
 
 // SVIS-06 (DoD «матрицы не смешивают 0 и NA»): отсутствующий ключ колонки
 // в missing_share бина -- NA (честное «нет данных», нейтральная рамка),

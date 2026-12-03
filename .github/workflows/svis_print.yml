@@ -1,0 +1,33 @@
+name: SVIS-10 Shared print presenter
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: '1'
+  PYTHONIOENCODING: utf-8
+jobs:
+  shared-print:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+      - run: pip install -r requirements.txt -r apps/api/requirements.txt -r requirements-dev.txt
+      - run: npm ci
+      - run: python scripts/local_gates.py --only svis-print --skip-install
+      - if: runner.os == 'Linux'
+        run: node node_modules/playwright-core/cli.js install --with-deps chromium
+      - if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          export CISSTAT_TEST_CHROMIUM_PATH="$(node -e 'process.stdout.write(require("playwright-core").chromium.executablePath())')"
+          python scripts/local_gates.py --only svis-print-native --skip-install

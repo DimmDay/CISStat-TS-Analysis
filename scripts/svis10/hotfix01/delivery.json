@@ -1,0 +1,19 @@
+{
+  "task": "SVIS-10 hotfix01",
+  "base": "89b382800ff3cf1d82fdc7b720457953bac1b819 + delivered SVIS-10",
+  "cause": "DKT-3 fixed hex literal in NA text",
+  "runtime_scope": "web component foreground only",
+  "routes_changed": false,
+  "api": 288,
+  "bindings": 292,
+  "inventory_entries": 678,
+  "all_jest": {
+    "passed": 3565,
+    "failed": 0,
+    "skipped": 2,
+    "test_ids_unchanged": true,
+    "skip_set_unchanged": true
+  },
+  "commit_push_performed": false,
+  "vm_actions_performed": false
+}

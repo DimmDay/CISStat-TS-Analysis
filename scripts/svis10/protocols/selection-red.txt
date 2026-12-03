@@ -1,0 +1,24 @@
+test_selected_spearman_comes_from_the_same_frozen_response (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_selected_spearman_comes_from_the_same_frozen_response) ... FAIL
+test_legacy_pearson_only_fact_cannot_fake_selected_spearman (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_legacy_pearson_only_fact_cannot_fake_selected_spearman) ... FAIL
+
+======================================================================
+FAIL: test_selected_spearman_comes_from_the_same_frozen_response (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_selected_spearman_comes_from_the_same_frozen_response)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bbbe047222c0/CISStat-svis10-89b3828/tests/unit/test_svis10_print_bridge.py", line 102, in test_selected_spearman_comes_from_the_same_frozen_response
+    self.assertEqual(model["matrix"]["values"][0][1], 0.6)
+AssertionError: -0.2 != 0.6
+
+======================================================================
+FAIL: test_legacy_pearson_only_fact_cannot_fake_selected_spearman (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_legacy_pearson_only_fact_cannot_fake_selected_spearman)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bbbe047222c0/CISStat-svis10-89b3828/tests/unit/test_svis10_print_bridge.py", line 108, in test_legacy_pearson_only_fact_cannot_fake_selected_spearman
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.009s
+
+FAILED (failures=2)

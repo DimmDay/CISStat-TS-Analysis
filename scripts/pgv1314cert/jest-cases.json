@@ -412,6 +412,34 @@
     "PGV-08-FIX independent boundaries mini probes and full-size scale are valid"
   ],
   [
+    "apps/print-renderer/src/sharedPresenter.test.tsx",
+    "fixed-dimension shared source renders real Recharts paths, labels and HTML notes without browser measurement"
+  ],
+  [
+    "apps/print-renderer/src/sharedPresenter.test.tsx",
+    "historical v1 stays on the frozen SVG branch without a new notice"
+  ],
+  [
+    "apps/print-renderer/src/sharedPresenter.test.tsx",
+    "malformed shared models are rejected before SSR, including gaps and ID collisions"
+  ],
+  [
+    "apps/print-renderer/src/sharedPresenter.test.tsx",
+    "shared table formats values by column IDs, preserving NA and precision"
+  ],
+  [
+    "apps/print-renderer/src/sharedPresenter.test.tsx",
+    "signed shared heatmap retains center, labels and distinct NA"
+  ],
+  [
+    "apps/print-renderer/src/sharedPresenter.test.tsx",
+    "v2 metadata is used by SSR and the exact platform notice is printed once"
+  ],
+  [
+    "apps/print-renderer/src/sharedPresenter.test.tsx",
+    "v2 rejects a section spec substituted after freezing"
+  ],
+  [
     "apps/print-renderer/src/socketTransport.test.ts",
     "active endpoint or ambiguous error never unlinks"
   ],
@@ -466,6 +494,10 @@
   [
     "apps/print-renderer/src/transportCancel.test.ts",
     "HTTP limits are finite independently of Chromium"
+  ],
+  [
+    "apps/print-renderer/src/transportCancel.test.ts",
+    "SVIS-10 HTTP PNG and ZIP report the actual wire version"
   ],
   [
     "apps/print-renderer/src/transportCancel.test.ts",

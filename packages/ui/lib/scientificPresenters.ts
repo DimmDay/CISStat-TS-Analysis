@@ -493,15 +493,17 @@ function normalizeChartPoints(raw: unknown): { points: SpChartPoint[]; droppedNo
           ? rec.x
           : Number.NaN;
     const y = rec.y;
-    if (typeof t !== "number" || Number.isNaN(t)) {
+    if (typeof t !== "number" || !Number.isFinite(t)) {
       droppedMissing += 1;
       continue;
     }
     if (y === null || y === undefined) {
+      // Preserve the frozen gap in the common source/print geometry.
+      points.push({ t, y: null });
       droppedMissing += 1;
       continue;
     }
-    if (typeof y !== "number" || Number.isNaN(y)) {
+    if (typeof y !== "number" || !Number.isFinite(y)) {
       droppedNonFinite += 1;
       continue;
     }

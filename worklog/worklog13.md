@@ -1682,3 +1682,122 @@ AUTH-00-дельта CI-фикса: правка .github/workflows/svis_freeze.y
 ADMIN-RESOURCES, existing_route_semantics_preserved). Урок: любое
 изменение файла из корпуса fingerprint (workflow/скрипты/роуты)
 требует inventory --write до пуша.
+
+## Task ID: SVIS-10 - общий печатный presenter и устранение потерь моста (2026-12-02)
+
+Синхронизация до main@89b382800ff3cf1d82fdc7b720457953bac1b819 в отдельном
+checkout; прежние рабочие изменения сохранены. Изучены PGV runtime/spec,
+upgrade_science_visual.md, документация SVIS-04/09 и хвост журнала.
+Проектирование/риски: docs/svis10_shared_print_adr.md, проверка DoD и границ —
+docs/svis10_source_act.md. AGENTS: design → RED → реализация → GREEN →
+AUTH00/routes → renderer/typecheck/обе production builds → task-only ZIP.
+
+Новая ветка pgv.print_presenter/2 и pgv.render_payload/2 передаёт точный
+spec секций и frozen shared models; renderer сверяет их с snapshot до SSR.
+V01 builder visual_exports/3, P01/P02 pgv.passport_documents/4; identity
+учитывает presenter/notice. v1 не мигрируется; его SSR на трёх baseline
+fixtures побайтно совпадает с renderer исходного89b3828. Основной Git index,
+HEAD/main не изменены; commit/push не выполнялись.
+
+Print использует реальные общие TimeSeriesLineChartBody/ScientificChart и
+чистые table/heatmap VM с фиксированными dimensions, явным8.5pt и стабильными
+IDs. Исправлен null gap в общей scientific VM; оси не обрезаются у границ.
+Таблицы — actual column IDs, row labels, units/precision/NA без static-headings
+подстановки. Preview head/tail сохраняет покрытие без дублей. Матрицы —
+fixed domain/center/palette и общие screen/print color policies; NA не0.
+Pearson/Spearman сохраняются из одного фактического ответа, UI передаёт
+resolved method; старый Pearson-only снимок не выдаётся за Spearman.
+Источник больше не заменяет неизвестные пары нулём. HTTP PNG/ZIP возвращают
+правильную wire-version; readiness перечисляет обе поддержанные версии.
+VM acceptance допускает v2 лишь с точным presenter/notice без ослабления
+pixel/OCR gates. Recharts2.15.4 добавлен в runtime renderer; Docker копирует
+общие components и проверяет require compiled renderer после production prune.
+
+Platform notice — точный канонический текст/версия в новых снимках,
+отдельный блок рамки до header, включая headerMode=none. Измеряемая пагинация
+резервирует его на каждой странице; не создаёт лишний scientific unit.
+В native P01:60 метрик +2 content gaps →4 страницы; P02:60 метрик →3 страницы;
+каждая метрика ровно раз, notice по разу на каждой физической странице.
+
+RED: исходный мост из git show воспроизвёл C (2 headings на4 cells) и D
+(потерянный frozen domain[-1,1]); отдельные behavioral RED подтвердили
+Pearson−0.2 вместо Spearman+0.6 и неверный HTTP wire header. Контракты нового
+presenter отсутствовали на базе (ImportError/TS2307). Все соответствующие
+GREEN сохранены в scripts/svis10/protocols/.
+
+Проверки на Node22.23.5/Python3.12: штатный полный PGV1314 local CI —
+10 checks PASS (Python168, print Jest422, typography, Windows-parity oracle,
+routes, inventory, typecheck, renderer и production embedded/standalone).
+Адресный Python304 PASS,257 subtests, skips0. svis-print, svis-primitives,
+svis-upload-source, svis-eda, svis-freeze и svis-print-native PASS. Новый
+workflow Ubuntu/Windows; Chromium явно устанавливается для native Ubuntu.
+Exact PGV1314 catalog414→422: только реальные8 новых case IDs, без удаления
+старых. Корпуса пересекаются; количества не суммируются.
+
+Native: реальный Python → compiled htmlWorker → JS-off Chromium143.0.7499.0,
+13 сценариев (11 форм /16 PNG страниц +2 ожидаемых overflow), детерминированные
+SSR/PNG, pHYs300ppi, signed/NA/multi-series/table/mixed, A4 portrait/landscape,
+unknown units, zero network, frozen input не меняется. Host browser —
+отдельная тестовая установка, production pin1200 и sandbox не менялись.
+DOM/PNG и физические шрифты проверены; это не production/VM сертификат.
+
+Роуты: пути/методы не добавлены и не удалены; check_routes288 API /
+292 bindings /678 inventory entries, added=[]/missing=[]. У существующих
+renderer readyz/render дополнены version metadata; AUTH00 policy review и
+source fingerprints обновлены. Strict INDEX проверяется в отдельном index,
+без staging рабочего index. DDL/ACL/quota/holds/settlement/retention не менялись.
+
+Известная граница rollout: полный новый timeseries template не вмещается в
+малый default figure-landscape → честный413 вместо обрезки. Public rollout
+нужно объединить с SVIS-11 (выбор/default A4, композиция35–40%, metadata);
+A4 в проверенном корпусе проходит. Другие SOURCE-семейства остаются frozen
+SVG passthrough с сохранённой metadata; их полная shared-миграция не заявлена.
+
+Поставка: download/cisstat-svis10-shared-print.zip — только файлы текущей
+задачи; полный перечень scripts/svis10/files.txt, включая этот журнал,
+ADR/акт, CI/native/RED→GREEN evidence и синтетические PNG. Требуется coherent
+пересборка API/web/renderer одной будущей ревизии; команды подготовки в
+чате и docs/svis10_vm.md, переключение production после SVIS-11/native
+acceptance. Docker/VM/PG16/18/native Windows/live datasetup.ru не выполнялись;
+секреты VM не извлекались.
+
+### 2026-12-03 — SVIS-10 hotfix01: полный Jest / DKT-3
+
+Локальный прогон тимлида: все гейты до общего Jest PASS, затем DKT-3
+отклонил EdaFeatureSelectionOverview.tsx за цитированный hex в цвете NA.
+Приложенный auth00(10).log был зелёным (63 теста + INDEX parity);
+фактический failing Jest summary получен отдельно. Дефект внесён мной в
+SVIS-10: узкие SVIS/PGV проверки не включали общий DKT-3 invariant.
+
+Воспроизведение на точном составе ранее выданного ZIP, Node22.23.5:
+310 suites,3567 test IDs;3564PASS,1FAIL,2SKIP. Единственный FAIL совпал с
+Windows-отчётом пользователя. Усилен существующий EDA-тест роли текста NA:
+до исправления адресный корпус дал2FAIL/21PASS (DKT-3 и ожидаемая NA-role).
+
+Решение: литерал заменён на существующую CHART_VARS_LIGHT["chart-axis"].
+NA-ячейка имеет фиксированную светлую заливку sourceHeatmapColor, поэтому
+светлая текстовая роль сохраняет контраст и в тёмной теме страницы.
+Данные/выбранный Pearson-Spearman/NA/domain/freeze/print не менялись;
+новых palette tokens и DKT-3 whitelist entries нет. Компонентный тест
+проверяет роль NA до и после переключения метода. Existing DKT-3 suite
+добавлен в svis-print; scripts/local_gates.md дополнен этой зависимостью.
+
+GREEN: адресный корпус23/23, полный npm run test:ci —3565PASS,0FAIL,2SKIP,
+309PASS suites/1SKIP suite. Сопоставлены точные3567 test IDs и набор skips:
+без удаления/переименования/новых skips. Старые2SKIP — намеренно отключённые
+RED cases scripts/pgv10cert/test_p10cert_red_evidence.test.ts, не менялись.
+SVIS-print:51 Python +70 Jest +renderer build PASS. AUTH00 unit63/63 PASS;
+check_routes288API/292bindings/678entries, added=[]/missing=[].
+Typecheck обоих приложений и production embedded/standalone проверены.
+Strict INDEX проверяется отдельным временным index поверх полного SVIS-10;
+рабочий index/HEAD не меняются. Маршруты/DDL/ACL/квоты не затронуты;
+inventory.json и policy_review.json обновлены по новым source fingerprints.
+Markdown-карта inventory.md байтово не изменилась и в hotfix не включается.
+
+Поставка: download/cisstat-svis10-hotfix01-dkt3.zip, только дельта поверх
+уже применённого ZIP SVIS-10. Перечень/порядок применения:
+scripts/svis10/hotfix01/files.txt и README.md. После распаковки заново
+индексировать ВСЕ файлы hotfix, включая maps, затем прогнать
+svis-print,auth00,jest. Основной ZIP SVIS-10 повторно поверх hotfix не
+распаковывать. Commit/push/VM действия не выполнялись; согласованный
+порядок остаётся SVIS-10 → SVIS-11 → coherent release трёх образов.

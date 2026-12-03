@@ -1164,3 +1164,31 @@ folds/единица из фактов без причинных формули�
 корпус фикстур `scripts/svis07/fixtures/eda_source_fixtures.json`
 валидируется РЕАЛЬНЫМИ функциями обоих рантаймов. Роуты не затронуты;
 после staging manifest: `python scripts/local_gates.py --only svis-eda,auth00 --skip-install`.
+
+
+## SVIS-10 — общий print presenter
+
+Default `svis-print`: Python bridge/identity/HTTP binding + настоящие Recharts
+Jest + renderer build. Dependencies: Python3.12, requirements.txt,
+apps/api/requirements.txt, requirements-dev.txt; Node22 + npm ci. Linux/Windows
+CI — `.github/workflows/svis_print.yml`.
+
+`--only svis-print-native` либо `--with-svis-print-native`: renderer build,
+реальный Python wire → compiled htmlWorker → JS-off Chromium. Обязательно
+задать CISSTAT_TEST_CHROMIUM_PATH к исполняемому браузеру; отсутствие/ошибка
+browser — FAIL. Локальный gate не сертифицирует VM/PG/UDS sandbox. Native
+Ubuntu CI устанавливает pinned Playwright Chromium явно. A4 и pagination
+проверяются пиксельным PNG/DOM oracle, малый figure и огромная таблица —
+честным overflow, без скрытой обрезки. См. docs/svis10_shared_print_adr.md.
+
+
+### SVIS-10 hotfix01 — DKT-3
+
+`svis-print` также запускает существующий `packages/ui/dkt3-chart-vars.test.ts`:
+локальные hex-литералы в графических компонентах запрещены. Это обязательная
+зависимость для изменений общей source/print палитры; whitelist не расширен.
+Для NA с фиксированной светлой заливкой матрицы используется существующая
+текстовая роль `CHART_VARS_LIGHT["chart-axis"]`, включая тёмную тему страницы.
+Адресный гейт дополняет полный `jest`; успешный `svis-print` не заменяет
+`npm run test:ci` перед push. Состав тестов, skips и exact PGV1314 catalog
+данным hotfix не меняются.

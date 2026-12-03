@@ -2,7 +2,7 @@
   "name": "@cisstat/print-renderer",
   "version": "0.1.0",
   "private": true,
-  "description": "PGV-08 — Sandboxed renderer container: SSR print-бандла PGV-07 (react-dom/server) и растеризация в PNG headless Chromium (playwright-core, пин 1.57.0 == chromium-1200). No-network/non-root/hard timeout — см. build/.",
+  "description": "PGV-08 \u2014 Sandboxed renderer container: SSR print-\u0431\u0430\u043d\u0434\u043b\u0430 PGV-07 (react-dom/server) \u0438 \u0440\u0430\u0441\u0442\u0435\u0440\u0438\u0437\u0430\u0446\u0438\u044f \u0432 PNG headless Chromium (playwright-core, \u043f\u0438\u043d 1.57.0 == chromium-1200). No-network/non-root/hard timeout \u2014 \u0441\u043c. build/.",
   "main": "dist/apps/print-renderer/src/server.js",
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
@@ -13,7 +13,8 @@
   "dependencies": {
     "playwright-core": "1.57.0",
     "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react-dom": "18.3.1",
+    "recharts": "2.15.4"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

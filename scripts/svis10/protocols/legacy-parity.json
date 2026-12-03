@@ -1,0 +1,22 @@
+{
+  "base": "89b382800ff3cf1d82fdc7b720457953bac1b819",
+  "node": "v22.23.5",
+  "passed": true,
+  "cases": [
+    {
+      "name": "upload.chart.series.json",
+      "bytes": 8554,
+      "identical": true
+    },
+    {
+      "name": "upload.distribution.histogram.json",
+      "bytes": 8319,
+      "identical": true
+    },
+    {
+      "name": "upload.overview.tech_table.json",
+      "bytes": 9416,
+      "identical": true
+    }
+  ]
+}

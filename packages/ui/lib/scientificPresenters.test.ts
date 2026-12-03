@@ -372,7 +372,7 @@ describe("scientificPresenters: buildChartViewModel", () => {
     );
     expect(out.ok).toBe(true);
     if (!out.ok) return;
-    expect(out.vm.series[0].points.length).toBe(1);
+    expect(out.vm.series[0].points).toEqual([{ t: t0, y: 1 }, { t: t0 + 2, y: null }]);
     expect(out.vm.series[0].droppedNonFinite).toBe(2);
     expect(out.vm.series[0].droppedMissing).toBe(1);
   });

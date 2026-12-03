@@ -27,6 +27,7 @@ import {
   buildDependencyManifest,
   buildErrorBody,
   RENDER_PAYLOAD_SCHEMA_VERSION,
+  SUPPORTED_RENDER_PAYLOAD_VERSIONS,
   RENDERER_FONT_PROFILE,
   RENDERER_VERSION,
   validateRenderPayload,
@@ -163,6 +164,7 @@ async function computeReadiness(): Promise<{
         renderer_version: RENDERER_VERSION,
         font_profile: RENDERER_FONT_PROFILE,
         payload_version: RENDER_PAYLOAD_SCHEMA_VERSION,
+        payload_versions: SUPPORTED_RENDER_PAYLOAD_VERSIONS,
       },
     };
   } catch (error) {
@@ -209,7 +211,7 @@ async function handleRender(req: IncomingMessage, res: ServerResponse): Promise<
   const validation = validateRenderPayload(parsed);
   if (validation.violations.length > 0 || validation.payload === null) {
     sendJson(res, 422, {
-      ...buildErrorBody("invalid_payload", "payload не прошёл валидацию pgv.render_payload/1"),
+      ...buildErrorBody("invalid_payload", "payload не прошёл валидацию поддерживаемого print wire"),
       violations: validation.violations,
     });
     return;
@@ -249,13 +251,13 @@ async function handleRender(req: IncomingMessage, res: ServerResponse): Promise<
       res.writeHead(200,{"Content-Type":"application/zip","Content-Length":outcome.archive.length,
         "Content-Disposition":'attachment; filename="pages.zip"',"X-Render-Page-Count":String(outcome.pageCount),
         "X-Render-Sha256":outcome.sha256,"X-Renderer-Version":RENDERER_VERSION,
-        "X-Render-Payload-Version":RENDER_PAYLOAD_SCHEMA_VERSION,"X-Render-Width":String(outcome.width),
+        "X-Render-Payload-Version":payload.schema_version,"X-Render-Width":String(outcome.width),
         "X-Render-Height":String(outcome.height),"X-Render-Ppi":String(outcome.ppi)});
       res.end(outcome.archive);return;
     }
     sendPng(res, outcome.png, {
       "X-Renderer-Version": RENDERER_VERSION,
-      "X-Render-Payload-Version": RENDER_PAYLOAD_SCHEMA_VERSION,
+      "X-Render-Payload-Version": payload.schema_version,
       "X-Render-Profile": payload.snapshot.print.profile_id,
       "X-Render-Width": String(outcome.width),
       "X-Render-Height": String(outcome.height),

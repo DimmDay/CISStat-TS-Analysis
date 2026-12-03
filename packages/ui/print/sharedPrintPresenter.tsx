@@ -1,0 +1,143 @@
+/** SVIS-10: common source components/models; no fetch, fit or scientific math. */
+import React from "react";
+import { TimeSeriesLineChartBody, describeCounts } from "../components/TimeSeriesLineChart";
+import { ScientificChart } from "../components/scientific/ScientificChart";
+import { ScientificTable } from "../components/scientific/ScientificTable";
+import { buildChartViewModel, buildTableViewModel, buildHeatmapViewModel } from "../lib/scientificPresenters";
+import { sourceHeatmapColor } from "../lib/scientificHeatmapColors";
+import { PRINT_TYPE_SCALE } from "./printTheme";
+
+export const SHARED_PRINT_VERSION = "pgv.print_presenter/2";
+export const SHARED_WIRE_VERSION = "pgv.render_payload/2";
+export const SECTION_SPEC_KEYS = ["section_id", "renderer_kind", "title", "axes", "legend_ordering", "units", "table_headings", "heatmap_scale", "caption", "notes"];
+
+/** Fail before SSR: malformed frozen models must not silently lose values. */
+export function validateSharedSection(section: any): string | null {
+  try { return validateFrozenModel(section); } catch { return "invalid frozen model"; }
+}
+function validateFrozenModel(section: any): string | null {
+  const finite = (n: unknown) => typeof n === "number" && Number.isFinite(n);
+  const unit = (u: any) => u && ((typeof u.value === "string" && u.value.length > 0 && u.reason == null) || (u.value == null && typeof u.reason === "string" && u.reason.length > 0));
+  if (section.spec?.caption != null && typeof section.spec.caption !== "string") return "invalid caption";
+  if (section.spec?.notes != null && (!Array.isArray(section.spec.notes) || section.spec.notes.some((n: unknown) => typeof n !== "string"))) return "invalid notes";
+  const keys = ["shared_chart", "shared_table", "shared_heatmap"].filter(k => section[k] != null);
+  if (keys.length > 1) return "multiple shared models in one section";
+  if (section.shared_chart) {
+    if (section.kind !== "recharts_svg") return "chart kind mismatch";
+    const source = section.shared_chart;
+    if (source.kind === "timeseries") {
+      const d = source.data;
+      if (!d || typeof d.column !== "string" || !d.column || !unit(d.units) || !Array.isArray(d.points) || !d.points.length || d.points.some((p: any) => !p || !finite(p.t) || !finite(p.y))) return "invalid frozen timeseries points/units";
+      if (d.gaps != null && (!Array.isArray(d.gaps) || d.gaps.some((g: any) => !g || !finite(g.prev_t) || !finite(g.next_t) || g.next_t <= g.prev_t))) return "invalid frozen gaps";
+    } else if (source.kind === "scientific") {
+      const p = source.presentation, data = source.series_data;
+      if (!p || !data || !Array.isArray(p.series) || !p.series.length || !Array.isArray(p.axes)) return "invalid chart descriptor";
+      if (!p.axes.some((a: any) => a?.orientation === "x" && ["time", "linear"].includes(a.scale)) || !p.axes.some((a: any) => a?.orientation === "y" && a.scale === "linear")) return "unsupported chart axis scale";
+      const ids = p.series.map((s: any) => s?.id);
+      if (ids.some((id: any) => typeof id !== "string" || !id || id === "t") || new Set(ids).size !== ids.length || Object.keys(data).some(id => !ids.includes(id))) return "invalid chart series IDs";
+      for (const s of p.series) {
+        if (!s.label || !unit(s.units) || !Array.isArray(data[s.id])) return "invalid chart series";
+        const ts = new Set<number>();
+        for (const point of data[s.id]) {
+          if (!point || !finite(point.t) || (point.y !== null && !finite(point.y)) || ts.has(point.t)) return "invalid or duplicate chart points";
+          ts.add(point.t);
+        }
+      }
+      if (!buildChartViewModel(p, data).ok) return "invalid chart descriptor";
+    } else return "unknown shared chart";
+  }
+  if (section.shared_table) {
+    if (section.kind !== "html_table") return "table kind mismatch";
+    const t = section.shared_table;
+    if (!Array.isArray(t.columns) || !t.columns.length || !Array.isArray(t.rows)) return "invalid table shape";
+    const ids = t.columns.map((c: any) => c?.id);
+    if (ids.some((id: any) => typeof id !== "string" || !id) || new Set(ids).size !== ids.length) return "invalid table column IDs";
+    if (t.columns.some((c: any) => typeof c.label !== "string" || !c.label || !unit(c.units) || (c.precision != null && (!Number.isInteger(c.precision) || c.precision < 0 || c.precision > 100)))) return "invalid table descriptors";
+    for (const row of t.rows) {
+      if (!row || Array.isArray(row) || typeof row !== "object" || Object.keys(row).length !== ids.length || Object.keys(row).some(k => !ids.includes(k))) return "row/header identity differs";
+      if (Object.values(row).some(v => v != null && !["string", "boolean", "number"].includes(typeof v) || typeof v === "number" && !Number.isFinite(v))) return "invalid table cell";
+      if (t.columns.some((c: any) => c.type === "number" && row[c.id] != null && !finite(row[c.id]))) return "non-numeric cell in numeric column";
+    }
+  }
+  if (section.shared_heatmap) {
+    if (section.kind !== "html_heatmap") return "heatmap kind mismatch";
+    const {descriptor: d, matrix: m} = section.shared_heatmap;
+    if (!d || !m || !unit(d.units) || !["sequential", "diverging", "categorical"].includes(d.palette) || !["distinct", "absent"].includes(d.null_policy)) return "invalid heatmap policy";
+    if (d.color_policy != null && !["missing-share/1", "feature-correlation/1"].includes(d.color_policy)) return "unknown heatmap color policy";
+    if (!Array.isArray(m.row_ids) || !Array.isArray(m.column_ids) || !m.row_ids.length || !m.column_ids.length || [...m.row_ids,...m.column_ids].some(id => typeof id !== "string" || !id) || new Set(m.row_ids).size !== m.row_ids.length || new Set(m.column_ids).size !== m.column_ids.length) return "invalid heatmap IDs";
+    if (!Array.isArray(m.values) || m.values.length !== m.row_ids.length || m.values.some((row: any) => !Array.isArray(row) || row.length !== m.column_ids.length || row.some((v: any) => v !== null && !finite(v)))) return "invalid heatmap cells";
+    if (d.palette === "diverging" && (!finite(d.center) || d.center <= d.domain?.[0] || d.center >= d.domain?.[1])) return "invalid heatmap center";
+    if (!buildHeatmapViewModel(d, m).ok) return "invalid heatmap domain";
+  }
+  return null;
+}
+
+export function SharedPrintSection({section, width}: {section: any; width: number}) {
+  return <section data-testid="shared-print-section">
+    {section.spec?.title ? <h2 style={{fontSize:PRINT_TYPE_SCALE.body,margin:"0 0 8px"}}>{section.spec.title}</h2> : null}
+    <SharedPrintBody section={section} width={width} />
+  </section>;
+}
+function SharedPrintBody({section, width}: {section: any; width: number}) {
+  if (section.shared_chart?.kind === "timeseries") {
+    const data = section.shared_chart.data;
+    return <section data-testid="shared-timeseries" style={{fontSize:PRINT_TYPE_SCALE.small}}>
+      <TimeSeriesLineChartBody axisLabelsOutside data={data} width={width} height={420} fontSize={PRINT_TYPE_SCALE.small} chartId={`print-${section.section_id}`} />
+      <p data-testid="shared-series-legend"><span aria-hidden="true" style={{display:"inline-block",width:64,borderTop:"4px solid var(--chart-blue)",marginRight:12}} />{data.column}</p>
+      {describeCounts(data).map((text, i) => <p key={i} style={{margin:"4px 0"}}>{text}</p>)}
+    </section>;
+  }
+  if (section.shared_chart?.kind === "scientific") {
+    const source = section.shared_chart;
+    const result = buildChartViewModel(source.presentation, source.series_data);
+    if (!result.ok) throw new Error("invalid shared chart");
+    return <ScientificChart vm={result.vm} width={width - 100} height={500} fontSize={PRINT_TYPE_SCALE.small} chartId={`print-${section.section_id}`} />;
+  }
+  if (section.shared_table) {
+    const source = section.shared_table;
+    const result = buildTableViewModel(source, source.rows);
+    if (!result.ok || result.vm.ignoredCellCount) throw new Error("invalid shared table");
+    return <ScientificTable vm={result.vm} focusable={false} />;
+  }
+  if (section.shared_heatmap) {
+    const {descriptor, matrix} = section.shared_heatmap;
+    const result = buildHeatmapViewModel(descriptor, matrix);
+    if (!result.ok) throw new Error("invalid shared heatmap");
+    const vm = result.vm;
+    const scaleValues = vm.legend.kind === "continuous" ? [descriptor.domain[0], ...(descriptor.center != null ? [descriptor.center] : []), descriptor.domain[1]] : [];
+    const scaleColor = (value: number) => descriptor.color_policy ? sourceHeatmapColor(value, descriptor.color_policy) : (() => {
+      const probe = buildHeatmapViewModel(descriptor, {row_ids:["legend"],column_ids:["legend"],values:[[value]]});
+      if (!probe.ok) throw new Error("invalid legend scale");
+      return probe.vm.cells[0].color ?? "transparent";
+    })();
+    return <section data-testid="shared-heatmap">
+      <p>{vm.rowDimension} × {vm.columnDimension}{vm.unitsText ? `, ${vm.unitsText}` : ""}</p>
+      <table style={{borderCollapse:"collapse", width:"100%"}}>
+        <thead><tr><th scope="col">{vm.rowDimension}</th>{vm.columns.map(c => <th key={c} scope="col">{c}</th>)}</tr></thead>
+        <tbody>{vm.rows.map((r, ri) => <tr key={r}><th scope="row">{r}</th>{vm.columns.map((c, ci) => {
+          const cell = vm.cells[ri * vm.columns.length + ci];
+          const color = descriptor.color_policy ? sourceHeatmapColor(matrix.values[ri][ci], descriptor.color_policy) : cell.color;
+          return <td key={c} data-na={cell.isNa ? "true" : undefined} style={{backgroundColor: color ?? "transparent", border:"1px solid #D4D4D4", padding:12}}>{cell.text}</td>;
+        })}</tr>)}</tbody>
+      </table>
+      {vm.legend.kind === "continuous" ? <p data-testid="shared-heatmap-scale"><span aria-hidden="true" style={{display:"inline-block",width:200,height:28,marginRight:12,background:`linear-gradient(to right, ${scaleValues.map(scaleColor).join(", ")})`}} />Шкала: {vm.legend.min}{vm.legend.mid !== null ? ` — ${vm.legend.mid}` : ""} — {vm.legend.max}; {vm.naLabel} — отдельная метка</p> : <p>{vm.legend.entries.map(e => e.label).join("; ")}</p>}
+      {vm.clampedCount > 0 && <p>Вне domain: {vm.clampedCount} (зажим)</p>}
+    </section>;
+  }
+  throw new Error("unsupported shared section");
+}
+
+/** Local print CSS only; source components retain their screen defaults. */
+export const SHARED_PRINT_CSS = `
+.svis-print{font-size:${PRINT_TYPE_SCALE.body}px;line-height:1.25;color:#171717}
+.svis-print figure,.svis-print p{margin:0 0 8px}
+.svis-print .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.svis-print table{border-collapse:collapse;width:100%;font-size:inherit}
+.svis-print th,.svis-print td{border:1px solid #D4D4D4;padding:10px 12px;overflow-wrap:anywhere}
+.svis-print th{text-align:left;font-weight:600;background-color:#FAFAFA}
+.svis-print [data-na=true],.svis-print .svis-na{background:#E5E7EB;color:#404040}
+.svis-print .svis-axis-title-y{writing-mode:horizontal-tb!important;transform:none!important}
+.svis-print .svis-chart-legend{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:24px}
+.svis-print .svis-chart-legend li{display:flex;gap:12px;align-items:center}
+.svis-print .svis-chart-legend [data-testid=legend-swatch]{display:inline-block;width:64px;height:8px}
+`;

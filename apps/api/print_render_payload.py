@@ -48,6 +48,8 @@ row heading по духу §7 «row headers»); значения канониз�
 from __future__ import annotations
 
 from typing import Any, Mapping
+from copy import deepcopy
+from apps.api.print_presenter import SHARED_PRINT_VERSION, SHARED_RENDER_PAYLOAD_VERSION, SECTION_SPEC_KEYS, SHARED_CONTENT_KEYS
 
 # Контракт версии payload'а (паритет rendererCore.tsx PGV-08).
 RENDER_PAYLOAD_VERSION = "pgv.render_payload/1"
@@ -297,7 +299,10 @@ def section_content_from_visual_result(
             raise PrintRenderPayloadIncomplete(
                 f"missing_section_content: неизвестный renderer_kind {kind!r}"
             )
-        if kind == "recharts_svg":
+        shared_key = next((key for key in SHARED_CONTENT_KEYS if isinstance(section_rec.get(key), dict)), None)
+        if shared_key:
+            content = {shared_key: deepcopy(section_rec[shared_key])}
+        elif kind == "recharts_svg":
             # Frozen экранный SVG: секция снапшота (PGV-10) -- первичный
             # источник; {svg_xml} в data -- совместимость (§4.1 passthrough).
             content = _snapshot_section_svg(section_rec) or builder(data)
@@ -405,7 +410,14 @@ def build_render_payload(
         title = section_rec.get("title")
         if isinstance(title, str) and title:
             composed["title"] = title
-        if kind == "html_table":
+        shared = _rec(snapshot_payload.get("print")).get("presenter_version") == SHARED_PRINT_VERSION
+        if shared:
+            composed["spec"] = {key: deepcopy(section_rec[key]) for key in SECTION_SPEC_KEYS if key in section_rec}
+        shared_keys = [key for key in SHARED_CONTENT_KEYS if isinstance(content.get(key), dict)] if shared else []
+        if shared_keys:
+            for key in shared_keys:
+                composed[key] = deepcopy(content[key])
+        elif kind == "html_table":
             if "rows" not in content:
                 raise PrintRenderPayloadIncomplete(
                     f"missing_section_content: таблица {section_id!r} без "
@@ -490,7 +502,7 @@ def build_render_payload(
             composed["comparison"] = comparison
         sections.append(composed)
     return {
-        "schema_version": RENDER_PAYLOAD_VERSION,
+        "schema_version": SHARED_RENDER_PAYLOAD_VERSION if _rec(snapshot_payload.get("print")).get("presenter_version") == SHARED_PRINT_VERSION else RENDER_PAYLOAD_VERSION,
         "request_id": request_id,
         "snapshot": dict(snapshot_payload),
         "sections": sections,

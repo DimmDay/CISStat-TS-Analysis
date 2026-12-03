@@ -235,10 +235,16 @@ export function TimeSeriesLineChartBody({
   data,
   width,
   height,
+  fontSize = 11,
+  chartId,
+  axisLabelsOutside = false,
 }: {
   data: TimeSeriesChartData;
   width: number;
   height: number;
+  fontSize?: number;
+  chartId?: string;
+  axisLabelsOutside?: boolean;
 }) {
   const ts = data.points.map((p) => ({
     t: typeof p.t === "number" ? p.t : parseIsoAsUtcMs(p.x),
@@ -251,8 +257,11 @@ export function TimeSeriesLineChartBody({
   const ticks = computeUtcTicks(minT, maxT);
   const gran = tickGranularity(minT, maxT);
 
-  return (
-    <LineChart data={plotData} width={width} height={height} margin={{ top: 4, right: 16, bottom: 4, left: 0 }}>
+  const xTitle = data.time_kind === "year_only" ? "Год" : "Время (UTC)";
+  const yTitle = `Значение${formatAxisUnitsSuffix(data.units)}`;
+  return (<>
+    {axisLabelsOutside && <p style={{fontSize,margin:0}}>{yTitle}</p>}
+    <LineChart id={chartId} data={plotData} width={width} height={height} margin={{ top: fontSize > 11 ? 30 : 4, right: 16, bottom: fontSize > 11 ? 52 : 4, left: fontSize > 11 ? 44 : 0 }}>
       <CartesianGrid stroke="var(--chart-grid)" vertical={false} />
       <XAxis
         dataKey="t"
@@ -261,27 +270,28 @@ export function TimeSeriesLineChartBody({
         domain={["dataMin", "dataMax"]}
         ticks={ticks}
         tickFormatter={(t: number) => formatUtcAxisLabel(t, gran)}
-        tick={AXIS_TICK_STYLE}
+        tick={{...AXIS_TICK_STYLE, fontSize}}
         minTickGap={24}
+        padding={fontSize > 11 ? {left:130,right:150} : undefined}
       >
         {/* SVIS-05: постоянная подпись оси времени (§5.1); годовые данные --
             честная «Год», остальные -- UTC-ось (без сдвига смысла) */}
-        <Label
-          value={data.time_kind === "year_only" ? "Год" : "Время (UTC)"}
+        {!axisLabelsOutside && <Label
+          value={xTitle}
           position="insideBottom"
           offset={-2}
-          style={AXIS_LABEL_STYLE}
-        />
+          style={{...AXIS_LABEL_STYLE, fontSize}}
+        />}
       </XAxis>
-      <YAxis tick={AXIS_TICK_STYLE} width={48}>
+      <YAxis tick={{...AXIS_TICK_STYLE, fontSize}} width={fontSize > 11 ? 140 : 48}>
         {/* SVIS-05: постоянная подпись значения с единицами из доверенного
             слоя (XOR); отсутствие декларации -- честная причина, не тишина */}
-        <Label
-          value={`Значение${formatAxisUnitsSuffix(data.units)}`}
+        {!axisLabelsOutside && <Label
+          value={yTitle}
           angle={-90}
           position="insideLeft"
-          style={AXIS_LABEL_STYLE}
-        />
+          style={{...AXIS_LABEL_STYLE, fontSize}}
+        />}
       </YAxis>
       <Tooltip
         labelFormatter={(t: number) => formatFullUtc(t, data.time_kind)}
@@ -292,6 +302,7 @@ export function TimeSeriesLineChartBody({
         }
       />
       <Line
+        id={chartId ? `${chartId}-series` : undefined}
         type="monotone"
         dataKey="y"
         stroke={scatter ? "none" : BRAND}
@@ -303,7 +314,8 @@ export function TimeSeriesLineChartBody({
         isAnimationActive={false}
       />
     </LineChart>
-  );
+    {axisLabelsOutside && <p style={{fontSize,margin:0}}>{xTitle}</p>}
+  </>);
 }
 
 function EmptyFrame({ label }: { label: string }) {

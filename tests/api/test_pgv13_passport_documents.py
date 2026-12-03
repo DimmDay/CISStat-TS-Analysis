@@ -990,7 +990,7 @@ class TestPrintRenderPayloadBridge:
         assert basis["basis_kind"] == "passport_print_snapshot"
         assert basis["visual_result"] is None
         payload = build_print_render_payload_from_basis(basis, request_id="pgv:job-1")
-        assert payload["schema_version"] == "pgv.render_payload/1"
+        assert payload["schema_version"] == "pgv.render_payload/2"
         kinds = {s["kind"] for s in payload["sections"]}
         assert kinds == {"passport_record"}
         for section in payload["sections"]:

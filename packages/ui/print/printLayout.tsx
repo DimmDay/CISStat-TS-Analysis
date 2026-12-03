@@ -332,6 +332,8 @@ const ORIGIN_LABELS: Record<string, string> = {
 };
 
 export interface PrintPageFrameProps {
+  /** Only versioned NEW print snapshots opt in; historical v1 stays untouched. */
+  platformNotice?: {version: string; text: string};
   /** Frozen VisualPrintSnapshot/1 (PGV-01) — единственный источник фактов. */
   snapshot: VisualPrintSnapshotV1;
   /** Человекочитаемый источник: «модуль / остановка» (по умолчанию из view_id). */
@@ -367,6 +369,7 @@ export function PrintPageFrame({
   profileId,
   scale = 1,
   headerMode = "meta",
+  platformNotice,
 }: PrintPageFrameProps) {
   const profile = profileId ?? snapshot.print.profile_id;
   const dims = snapshot.dimensions;
@@ -390,6 +393,7 @@ export function PrintPageFrame({
       <style>{"*, *::before, *::after { animation: none !important; transition: none !important; }"}</style>
       <div
         data-testid="print-page-body"
+        className={platformNotice ? "svis-print" : undefined}
         style={{
           display: "flex",
           flexDirection: "column",
@@ -401,6 +405,7 @@ export function PrintPageFrame({
           gap: PRINT_SPACING_PX.band_gap,
         }}
       >
+        {platformNotice && <p data-testid="print-platform-notice" style={{fontSize:PRINT_TYPE_SCALE.small,lineHeight:1.25,margin:0,flexShrink:0,color:PRINT_PALETTE.ink_muted}}>{platformNotice.text}</p>}
         {/* ── Верх §7 ─────────────────────────────────────────── */}
         <header
           data-testid="print-header"

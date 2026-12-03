@@ -54,6 +54,8 @@ redis (AST-гейт тестов поставки), никакого DOM.
 """
 from __future__ import annotations
 
+from apps.api.scientific_presentation import PLATFORM_NOTICE_VERSION
+
 import hashlib
 from typing import Any, Optional
 
@@ -65,7 +67,7 @@ PASSPORT_PRINT_SNAPSHOT_SCHEMA_VERSION = "pgv.passport_print_snapshot/1"
 PASSPORT_COMPARISON_SNAPSHOT_SCHEMA_VERSION = (
     "pgv.passport_comparison_print_snapshot/1"
 )
-PASSPORT_DOCUMENTS_BUILDER_VERSION = "pgv.passport_documents/3"
+PASSPORT_DOCUMENTS_BUILDER_VERSION = "pgv.passport_documents/4"
 
 IDENTITY_DIGEST_ALGORITHM = "sha256(canonical_json)"
 
@@ -145,10 +147,12 @@ def _document_identity(
     """
     return {
         "builder_version": PASSPORT_DOCUMENTS_BUILDER_VERSION,
+        "platform_notice_version": PLATFORM_NOTICE_VERSION,
         "mode": mode,
         "snapshot_refs": snapshot_refs,
         "digest": _canonical_digest({
             "builder_version": PASSPORT_DOCUMENTS_BUILDER_VERSION,
+            "platform_notice_version": PLATFORM_NOTICE_VERSION,
             "run_id": str(run_id), "mode": mode, "profile_id": profile_id,
             "snapshot_refs": snapshot_refs, "content": content,
         }),
@@ -211,7 +215,10 @@ def _snapshot_skeleton(
     рамка печати PrintPageFrame (print/display/dimensions); исторические
     context/data_revision живут В ЗАПИСЯХ (§3.3), верхнеуровневые поля
     не фабрикуются."""
+    from apps.api.print_presenter import SHARED_PRINT_VERSION
+    from apps.api.scientific_presentation import PLATFORM_NOTICE_TEXT, PLATFORM_NOTICE_VERSION
     return {
+        "platform_notice": {"version": PLATFORM_NOTICE_VERSION, "text": PLATFORM_NOTICE_TEXT},
         "schema_version": (
             PASSPORT_PRINT_SNAPSHOT_SCHEMA_VERSION
             if print_kind == "P01"
@@ -270,6 +277,7 @@ def _snapshot_skeleton(
         },
         "print": {
             "profile_id": profile_id,
+            "presenter_version": SHARED_PRINT_VERSION,
             "page_count": 1,
             "theme": "light-print",
         },

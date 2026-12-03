@@ -631,12 +631,26 @@ def _columns_info_table(response: Mapping[str, Any]) -> dict[str, Any]:
 
 def _preview_table(response: Mapping[str, Any]) -> dict[str, Any]:
     preview = response.get("preview") or {}
-    return {
+    data = {
         "tables": [
             {"id": "head", "rows": preview.get("head") or []},
             {"id": "tail", "rows": preview.get("tail") or []},
         ]
     }
+    head, tail = preview.get("head") or [], preview.get("tail") or []
+    if head and all(isinstance(c, str) for c in head[0]):
+        data["columns"] = list(head[0])
+        total = response.get("rows")
+        indexed = {i: row for i, row in enumerate(head[1:])}
+        if isinstance(total, int) and not isinstance(total, bool):
+            for i, row in enumerate(tail):
+                indexed[total - len(tail) + i] = row
+            data["rows"] = [indexed[i] for i in sorted(indexed)]
+            data["caption"] = f"Превью: показано {len(indexed)} из {total} строк; пропущено {max(0, total-len(indexed))} строк середины"
+        else:
+            data["rows"] = list(head[1:]) + list(tail)
+            data["caption"] = "Превью: первые и последние строки; общий объём неизвестен"
+    return data
 
 
 def _quality_cards(response: Mapping[str, Any]) -> dict[str, Any]:
@@ -1019,6 +1033,7 @@ def _missing_coverage_heatmap(response: Mapping[str, Any]) -> dict[str, Any]:
         "bins": bins,
         "rows_per_bin": response.get("rows_per_bin"),
         "total_rows": response.get("total_rows"),
+        "heatmap_scale": {"domain": [0, 1], "center": None, "palette": "sequential", "null_policy": "distinct", "units": {"value": "доля", "reason": None}, "color_policy": "missing-share/1"},
         "row_headings": row_headings,
         "column_headings": columns,
         "cells": cells,
@@ -1658,12 +1673,16 @@ def _ih_results_data(response: Mapping[str, Any]) -> dict[str, Any]:
 
 
 def _timeseries_data(response: Mapping[str, Any]) -> dict[str, Any]:
-    return {
+    data = {
         "series": response.get("points") or [],
         "was_resorted": response.get("was_resorted"),
         "column": response.get("column"),
         "date_column": response.get("date_column"),
     }
+    if isinstance(response.get("units"), dict) and isinstance(response.get("gaps"), list):
+        from copy import deepcopy
+        data["shared_chart"] = {"kind": "timeseries", "data": deepcopy(dict(response))}
+    return data
 
 
 def _range_count(response: Mapping[str, Any]) -> int:
@@ -2295,8 +2314,10 @@ ADAPTER_SPECS: dict[str, VisualAdapterSpec] = {
             **(_correlation_pairs_matrix(r.get("correlation_matrix") or [])
                or {"row_headings": [], "column_headings": [], "cells": [],
                    "cell_texts": []}),
+            "matrix_methods": {method: _correlation_pairs_matrix(r.get("correlation_matrix") or [], method_key=method) for method in ("pearson", "spearman")},
             "applicable": r.get("applicable"),
             "reason": r.get("reason"),
+            "heatmap_scale": {"domain": [-1, 1], "center": 0, "palette": "diverging", "null_policy": "distinct", "units": {"value": None, "reason": "dimensionless"}, "color_policy": "feature-correlation/1"},
         },
         _DIMENSIONLESS, dict(_FULL),
         selection_keys=("method", "selected_column"),

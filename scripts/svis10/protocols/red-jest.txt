@@ -1,0 +1,13 @@
+FAIL apps/print-renderer/src/sharedPresenter.test.tsx
+  ● Test suite failed to run
+
+    [96mapps/print-renderer/src/sharedPresenter.test.tsx[0m:[93m6[0m:[93m36[0m - [91merror[0m[90m TS2307: [0mCannot find module '../../../packages/ui/print/sharedPrintPresenter' or its corresponding type declarations.
+
+    [7m6[0m import { SharedPrintSection } from "../../../packages/ui/print/sharedPrintPresenter";
+    [7m [0m [91m                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        1.952 s
+Ran all test suites within paths "apps/print-renderer/src/sharedPresenter.test.tsx".

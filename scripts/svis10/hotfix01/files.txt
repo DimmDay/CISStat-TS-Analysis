@@ -1,0 +1,28 @@
+# SVIS-10 hotfix01 — overlay on delivered SVIS-10 (base89b3828)
+# Explicit staging is required; no commit/push performed by agent.
+docs/auth00/inventory.json
+docs/auth00/policy_review.json
+packages/ui/components/EdaFeatureSelectionOverview.tsx
+packages/ui/components/svis07-eda-source-wiring.test.tsx
+scripts/local_gates.md
+scripts/local_gates.py
+scripts/svis10/hotfix01/README.md
+scripts/svis10/hotfix01/delivery.json
+scripts/svis10/hotfix01/files.txt
+scripts/svis10/hotfix01/protocols/all-jest-green.json
+scripts/svis10/hotfix01/protocols/all-jest-red.json
+scripts/svis10/hotfix01/protocols/auth00-tests.txt
+scripts/svis10/hotfix01/protocols/builds.txt
+scripts/svis10/hotfix01/protocols/case-parity.json
+scripts/svis10/hotfix01/protocols/focused-green.txt
+scripts/svis10/hotfix01/protocols/focused-red.txt
+scripts/svis10/hotfix01/protocols/index-preservation.json
+scripts/svis10/hotfix01/protocols/inventory.txt
+scripts/svis10/hotfix01/protocols/jest-green.txt
+scripts/svis10/hotfix01/protocols/jest-red.txt
+scripts/svis10/hotfix01/protocols/routes.json
+scripts/svis10/hotfix01/protocols/routes.stderr.txt
+scripts/svis10/hotfix01/protocols/strict-index.txt
+scripts/svis10/hotfix01/protocols/svis-print.txt
+scripts/svis10/hotfix01/protocols/typecheck.txt
+worklog/worklog13.md

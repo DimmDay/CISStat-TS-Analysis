@@ -343,7 +343,8 @@ def _validate_section(section: Any, path: str, out: list[PrintSchemaViolation]) 
         headings = _rec(rec.get("table_headings"))
         row = [c for c in headings.get("row", []) if isinstance(c, str)]
         column = [c for c in headings.get("column", []) if isinstance(c, str)]
-        if not row or not column:
+        shared_table = rec.get("presenter_version") == "pgv.print_presenter/2" and isinstance(rec.get("shared_table"), dict)
+        if not row or (not column and not shared_table):
             out.append(
                 _violation(
                     "missing_table_headings",

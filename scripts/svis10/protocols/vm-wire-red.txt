@@ -1,0 +1,14 @@
+test_vm_acceptance_distinguishes_legacy_and_complete_shared_wire (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_vm_acceptance_distinguishes_legacy_and_complete_shared_wire) ... ERROR
+
+======================================================================
+ERROR: test_vm_acceptance_distinguishes_legacy_and_complete_shared_wire (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_vm_acceptance_distinguishes_legacy_and_complete_shared_wire)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bbbe047222c0/CISStat-svis10-89b3828/tests/unit/test_svis10_print_bridge.py", line 112, in test_vm_acceptance_distinguishes_legacy_and_complete_shared_wire
+    from scripts.pgv13accept.verify_vm import supported_frozen_wire
+ImportError: cannot import name 'supported_frozen_wire' from 'scripts.pgv13accept.verify_vm' (/workspace/scratch/bbbe047222c0/CISStat-svis10-89b3828/scripts/pgv13accept/verify_vm.py)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.014s
+
+FAILED (errors=1)

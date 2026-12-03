@@ -57,7 +57,7 @@ class PrintIdentityContract(unittest.TestCase):
 
     def test_versions_pinned(self):
         self.assertEqual(PRINT_IDENTITY_VERSION, "pgv.print_identity/2")
-        self.assertEqual(PRINT_IDENTITY_BUILDER_VERSION, "visual_exports/2")
+        self.assertEqual(PRINT_IDENTITY_BUILDER_VERSION, "visual_exports/3")
 
     def test_identity_payload_fields(self):
         identity = _identity()
@@ -75,7 +75,7 @@ class PrintIdentityContract(unittest.TestCase):
         self.assertEqual(identity["renderer_env_digest"], "d" * 64)
         # Presentation/builder/layout versions входят в identity.
         self.assertEqual(identity["presentation_version"], "pgv.visual_print_snapshot/1")
-        self.assertEqual(identity["builder_version"], "visual_exports/2")
+        self.assertEqual(identity["builder_version"], "visual_exports/3")
         self.assertIn("layout_version", identity)
 
     def test_deterministic_digest(self):

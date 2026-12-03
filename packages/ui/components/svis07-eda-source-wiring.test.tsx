@@ -10,6 +10,7 @@
 
 import "@testing-library/jest-dom";
 import { fireEvent, render, screen } from "@testing-library/react";
+import { CHART_VARS_LIGHT } from "../lib/chartVars";
 
 import { EdaCorrelationOverview, type EdaCorrelationResponse } from "./EdaCorrelationOverview";
 import { EdaIhOverview, type EdaIhResponse } from "./EdaIhOverview";
@@ -345,6 +346,21 @@ describe("SVIS-07: EdaFeatureSelectionOverview — ассоциация ≠ пр
     const note = screen.getByTestId("eda-association-note");
     expect(note).toHaveTextContent("мера связи, не причинность");
     expect(note).toHaveTextContent("не доказанная причинность");
+  });
+
+  it("SVIS-10 matrix keeps missing cells distinct from zero after switching method", () => {
+    const profile = {...FEATURE_SELECT, correlation_matrix:[{row:"A",column:"A",pearson:1,spearman:1},{row:"B",column:"B",pearson:1,spearman:1},{row:"A",column:"B",pearson:-0.2,spearman:0.6}]};
+    const {container} = render(<EdaFeatureSelectionOverview profile={profile} loading={false} error={null} noDataset={false} parameters={{alpha:0.05,maxLag:3,correlationThreshold:0.3,vifThreshold:10,differenceOrder:0}} onParametersChange={()=>{}} />);
+    fireEvent.click(screen.getByRole("tab", {name:"Матрица"}));
+    expect(container.querySelector('[title="B × A: —"]')).toBeInTheDocument();
+    // NA tile is light in either theme: text uses the canonical light axis role.
+    expect(container.querySelector('[title="B × A: —"]')).toHaveStyle({color:CHART_VARS_LIGHT["chart-axis"]});
+    expect(container.querySelector('[title="A × B: -0,2"]')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", {name:"Spearman"}));
+    expect(container.querySelector('[title="A × B: 0,6"]')).toBeInTheDocument();
+    expect(container.querySelector('[title="B × A: —"]')).toBeInTheDocument();
+    // NA tile is light in either theme: text uses the canonical light axis role.
+    expect(container.querySelector('[title="B × A: —"]')).toHaveStyle({color:CHART_VARS_LIGHT["chart-axis"]});
   });
 
   it("VIF infinite honest clamp and p-value extremes honest", () => {

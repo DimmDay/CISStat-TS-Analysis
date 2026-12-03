@@ -1,0 +1,27 @@
+{
+  "task": "SVIS-10",
+  "base": "89b382800ff3cf1d82fdc7b720457953bac1b819",
+  "manifest": "scripts/svis10/files.txt",
+  "full_local_ci": "PASS",
+  "native_scenarios": 13,
+  "native_passed": true,
+  "runtime_images": [
+    "api",
+    "web",
+    "renderer"
+  ],
+  "schema_versions": [
+    "pgv.print_presenter/2",
+    "pgv.render_payload/2"
+  ],
+  "routes_added": [],
+  "routes_removed": [],
+  "existing_renderer_changes": [
+    "readyz supported versions",
+    "PNG/ZIP actual wire version header"
+  ],
+  "production_certified": false,
+  "rollout_blocker": "Complete SVIS-11 A4 default/profile UI/composition before public rollout; full new figure template honestly overflows",
+  "commit_push_performed": false,
+  "vm_secrets_read": false
+}

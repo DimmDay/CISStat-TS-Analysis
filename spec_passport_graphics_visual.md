@@ -90,6 +90,28 @@ flowchart TD
 
 Worker не получает пользовательские credentials, исходящую сеть, произвольный filesystem и user JS. Только локальные bundled templates/assets и typed escaped JSON. Non-root/sandbox, лимиты процессов/памяти, закрытый renderer interface. Первичные источники выбора технологии: https://playwright.dev/docs/screenshots и https://playwright.dev/docs/docker . Новая browser dependency не считается установленной из-за ранее исправленного PDF deployment.
 
+### 4.1.1 Версионированный shared print presenter (SVIS-10)
+
+Для новых снимков ветки `pgv.print_presenter/2` Python строит wire
+`pgv.render_payload/2` с точным `sections[].spec` и frozen shared models.
+Renderer сверяет их с snapshot до SSR. Общие source components получают
+фиксированные печатные dimensions; screen SVG других семейств остаётся
+passthrough с сохранённым viewport, без перестройки научной геометрии.
+У исторического v1 сохраняются прежний wire и отсутствие нового notice.
+
+Platform notice `platform_notice/1` замораживается с точным каноническим
+текстом и версией identity. Он выводится отдельным элементом рамки на
+каждой физической странице V01/P01/P02, включая headerMode=none; его
+высота резервируется измеряемой пагинацией. Table IDs, NA и declared
+heatmap domain/center/palette не заменяются статическими заголовками
+или observed extrema. Реализация/границы: [SVIS-10 ADR](docs/svis10_shared_print_adr.md).
+
+Это дополнение допускает новый presenter после успешного SSR/Chromium
+spike; оно не объявляет миграцию всех SOURCE-семейств и не меняет default
+профиль. Малый figure-landscape с полными новыми метаданными может дать
+честный 413; публичное включение следует совместить с композицией SVIS-11.
+Старые frozen bytes и финансовые/ACL/sandbox инварианты не изменяются.
+
 ## 5. Инвентарь всех остановок
 
 PGV-00 создаёт machine-readable registry: view_id, module_id, stop_id, render_site, renderer_kind, source_adapter, required refs, view params, applicability, caption schema, export status и tests. Один reusable chart может иметь несколько sites; регистрация файла не означает покрытия всех мест.
