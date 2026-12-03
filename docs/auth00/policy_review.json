@@ -10102,6 +10102,7 @@
     "tests/fixtures/pgv_png_ssr/upload.distribution.histogram.json",
     "tests/fixtures/pgv_png_ssr/upload.overview.tech_table.json",
     "tests/integration/test_admin_resources.py",
+    "tests/integration/test_auth04_sessions.py",
     "tests/integration/test_auth12_ledger.py",
     "tests/integration/test_auth15_demo.py",
     "tests/integration/test_auth16_lifecycle.py",

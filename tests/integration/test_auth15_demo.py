@@ -189,6 +189,20 @@ class CampaignSQLTests(unittest.TestCase):
         self.sessions.verify(c.token)
         self.assertEqual(self.rows("auth_demo_campaigns")[0]["issued_grants"], 1)
 
+    def test_demo_session_idle_stays_fifteen_minutes_and_grant_ceiling(self):
+        # AUTH-26 guard: demo sessions keep the 15-minute idle sliding and the
+        # grant-driven absolute ceiling; person-session limits do not leak.
+        a, _ = self.enter()
+        grant = self.rows("auth_demo_grants")[0]
+        row = next(
+            r for r in self.rows("auth_sessions") if r["demo_grant_id"] is not None
+        )
+        self.assertEqual(
+            row["idle_expires_at"] - row["issued_at"], timedelta(minutes=15)
+        )
+        self.assertEqual(row["absolute_expires_at"], grant["expires_at"])
+        self.sessions.verify(a.token)
+
     def test_expiry_cannot_issue_new_grant_for_known_marker(self):
         _, marker = self.enter()
         self.now += timedelta(minutes=60)

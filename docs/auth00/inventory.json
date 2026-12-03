@@ -792,7 +792,7 @@
     "apps/api/authentication/context.py": "607048045390a0158cdb427588eaadfd16d3577f6602dff6145fb063b9f61e6a",
     "apps/api/authentication/credentials.py": "775bf44bffe8e94a26a334d091387da318b67cf5b6366863420b6fc9e3a0ef03",
     "apps/api/authentication/csrf.py": "e8ccaceea75398b6ae9a36f485b8b4bcb2fe19fe0dbbac46caa4a3c011c47796",
-    "apps/api/authentication/demo.py": "73368ba0135d00e6c8e19b128c4d9378db2069963a1eb66a5f8df7059b4fd79a",
+    "apps/api/authentication/demo.py": "81940dce85db5b2f12ba3d54b01e59de241f471b383586f8e19569e6f66f89e2",
     "apps/api/authentication/demo_admin_migrations.py": "1ef33b139126c6b21463ef3fe47aa7863ca57d88069b67fa85ec699ab2606b08",
     "apps/api/authentication/demo_admin_notifications.py": "1f3864193c93faca09f8b03cf6d12a37a785cd32fa32c635ec533c5aa7e74db3",
     "apps/api/authentication/demo_cleanup.py": "7957c0eeaf48fc747439c05d484e3ea98ab256c8ab3f2baa4be5fd0718085a4c",
@@ -823,7 +823,7 @@
     "apps/api/authentication/providers/oidc.py": "07b5428dff37a48bacfa9b4d6a44697bc44276e88018d0ea9f002f5756b18019",
     "apps/api/authentication/repository.py": "e886c2bc82c085d11473480bafcdcab0398493b972e99eb3ba2fc7517094fd0f",
     "apps/api/authentication/session_migrations.py": "dd0bcc74d5d0aa4a57f27a8b3426466549af31ffef79c87b20c72289d0c63735",
-    "apps/api/authentication/sessions.py": "1465ab94a26ded46398ab6d6229e7412843802bb9eaf2bda0a7e7458882e374b",
+    "apps/api/authentication/sessions.py": "4cd795479d434eb4e6e35277dca4d215bf3657bcd33ae01f94c1ccdda90834a5",
     "apps/api/authentication/storage.py": "eab8c58d3de14f5ced71cd0f6bb9600d63c003e1e09335ee76cc1232f43787a3",
     "apps/api/backtesting.py": "68ba0434c09e8400389afe9c72db29d49d942565c3c5555932fb1bf5328b326e",
     "apps/api/billing/__init__.py": "a42825b06db3789c9d7e599fbb475994438ee4c543fc281fb7e704f469b137b0",
@@ -979,7 +979,7 @@
     "apps/api/routers/accounts.py": "11c85c988cb41c7e7037f840993fce05fbbfa20104b63701760c561f7365b348",
     "apps/api/routers/admin_resources.py": "3b21bbe7e08c85f11f834b274eb51bb5b9cf6057785407ddaff0af6e5f5c8abb",
     "apps/api/routers/api_keys.py": "9e0c62f1fc970b43b4c5034a480e8814b2002b38b7795e142fa1485c575b4b47",
-    "apps/api/routers/authentication.py": "a6cf00505c2f539715df2098ca6bd1f549d1091043627c3aba4089b739e6c6fd",
+    "apps/api/routers/authentication.py": "ac08afb18aa83d280839999450952de8525727b55b06df5fcb2cd4eaf095ae05",
     "apps/api/routers/billing.py": "6d6d8b15b7f8854b4b525fa20a6971ef9719d5d677f1459e27a535f6b33adf29",
     "apps/api/routers/demo.py": "b59544da01442940adaf7dd6a70f60d49b42e03caba17c9c5cc6cd0bd0a1f4dc",
     "apps/api/routers/diagnostics.py": "3e6651928f468d07b2bc9d9534ed2690ec8e574f8036fed860f1e1eb775de456",
@@ -1133,7 +1133,7 @@
     "docs/auth01/openapi.json": "65fb75463afbdbac1d6b60c3276cdcb4231300ed4df9553c50514f88940d7700",
     "docs/auth02/design.md": "c4f334b1460912cc9b451f9a373897f90ae01e49c9c5e17282203bd7da3a1f31",
     "docs/auth03/design.md": "7cc43cf4afaa222a9fc83af18e67f5df1b1172f02620b7012e991cecc4eb0b52",
-    "docs/auth04/design.md": "1773a64e80b4c6e6c48bad443a7e83f78aca6723cfa3186229bed9b96740bf1d",
+    "docs/auth04/design.md": "754ed0e552027cd15b6eb7c92d38ca9e5f39543de731d041acb90f7b06b027f8",
     "docs/auth05/design.md": "c57d9f99880fad324002a437fc00fea78ccf73db06db1d68222ee07659299684",
     "docs/auth06/design.md": "1906ee39876660f3f00bb422fb464f10b28713a30977e0dfb6259ea090f4ec59",
     "docs/auth08/design.md": "00c6bc4a7ef1c4bf5452c8436ab24387d894485769eafabf694f794007ee4ad8",
@@ -1499,8 +1499,9 @@
     "tests/fixtures/pgv_png_ssr/upload.distribution.histogram.json": "3d65198c8e9220a4bacf0901813c693f82d12142bc5940324279ddaa073b9a73",
     "tests/fixtures/pgv_png_ssr/upload.overview.tech_table.json": "3a61593190e4b4bfd9e28d701c5c23b7a78b327819dee68f02bf6bd562bea663",
     "tests/integration/test_admin_resources.py": "407628713114f15067c074d4192e6c2e8f17a26e30b47c2d1493ab7a012ce3ae",
+    "tests/integration/test_auth04_sessions.py": "ebf81b6983dee63400be673901b0eda62be7642d373ee0da100d8873271cb766",
     "tests/integration/test_auth12_ledger.py": "5bb663f6e1abffe6af47cf68c51c394bd457fd8633305649de96197bfe9a5699",
-    "tests/integration/test_auth15_demo.py": "4a9e28326b8e6cb56ab93aed8934e8705873b86b11b457ab2214cdca4efaf0a6",
+    "tests/integration/test_auth15_demo.py": "d6e9cd2fdd051a4ef80b2cc964e4e6f2798d49d799626e92a8e1aa96f455b1f4",
     "tests/integration/test_auth16_lifecycle.py": "234973e338894a17b65f4695527ede73e64ff85b64b70c8e2a9c1384eafd9c55",
     "tests/integration/test_auth17_team.py": "e8bee1bdd93977e6ffe8d38e5a0232bf89fce64e3dbcf6f8def486c1f30d82fd",
     "tests/integration/test_auth18_saga.py": "2c1cd66fdd7d65d3ff5b714e8a8267396ab2b92a9ac9257a53cb2d2ae99b8c66",
@@ -2106,7 +2107,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/authentication.py",
-          "line": 206,
+          "line": 207,
           "symbol": "me"
         },
         {
@@ -2172,7 +2173,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/authentication.py",
-          "line": 235,
+          "line": 236,
           "symbol": "sessions"
         },
         {
@@ -7390,7 +7391,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/authentication.py",
-          "line": 494,
+          "line": 495,
           "symbol": "email_consume"
         },
         {
@@ -7425,7 +7426,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/authentication.py",
-          "line": 482,
+          "line": 483,
           "symbol": "email_start"
         },
         {
@@ -7493,7 +7494,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/authentication.py",
-          "line": 243,
+          "line": 244,
           "symbol": "logout"
         },
         {
@@ -7527,7 +7528,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/authentication.py",
-          "line": 301,
+          "line": 302,
           "symbol": "mfa_enroll"
         },
         {
@@ -7558,7 +7559,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/authentication.py",
-          "line": 346,
+          "line": 347,
           "symbol": "mfa_replace"
         },
         {
@@ -7593,7 +7594,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/authentication.py",
-          "line": 314,
+          "line": 315,
           "symbol": "mfa_verify"
         },
         {
@@ -7628,7 +7629,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/authentication.py",
-          "line": 450,
+          "line": 451,
           "symbol": "oidc_callback"
         },
         {
@@ -7663,7 +7664,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/authentication.py",
-          "line": 439,
+          "line": 440,
           "symbol": "oidc_start"
         },
         {
@@ -7696,7 +7697,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/authentication.py",
-          "line": 269,
+          "line": 270,
           "symbol": "change_password"
         },
         {
@@ -7731,7 +7732,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/authentication.py",
-          "line": 359,
+          "line": 360,
           "symbol": "recovery"
         },
         {
@@ -7763,7 +7764,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/authentication.py",
-          "line": 371,
+          "line": 372,
           "symbol": "recovery_rotate"
         },
         {
@@ -7797,7 +7798,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/authentication.py",
-          "line": 250,
+          "line": 251,
           "symbol": "revoke_all"
         },
         {
@@ -7832,7 +7833,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/authentication.py",
-          "line": 259,
+          "line": 260,
           "symbol": "revoke"
         },
         {
@@ -7866,7 +7867,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/authentication.py",
-          "line": 332,
+          "line": 333,
           "symbol": "step_up"
         },
         {

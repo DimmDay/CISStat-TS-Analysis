@@ -14,8 +14,12 @@ from uuid import UUID, uuid4
 from .context import VerifiedCredential, auth_error, AuthHTTPException
 from .storage import PostgresAccessStore
 
-ABSOLUTE = timedelta(hours=8)
-IDLE = timedelta(minutes=15)
+# AUTH-26 revision of the AUTH-04 frozen contract (was absolute 8h / idle 15m):
+# person sessions slide 120 minutes of inactivity under a 12-hour absolute
+# ceiling, uniformly for every role. Demo sessions keep their own grant-driven
+# lifetime and DEMO_IDLE in demo.py and do not read these constants.
+ABSOLUTE = timedelta(hours=12)
+IDLE = timedelta(minutes=120)
 TOKEN = re.compile(r"s1_[A-Za-z0-9_-]{43}\Z")
 LOGIN_STATE = re.compile(r"[ok][12]_[A-Za-z0-9_-]{43}\Z")
 

@@ -27,7 +27,10 @@ rate buckets + process hash concurrency cap; shared forum credential сюда н
 подключается (AUTH-15/16), global campaign lockout не вводится.
 
 AuthSession: random 256-bit opaque SID, отдельно safe UUID session/family refs;
-в БД только SHA-256 domain-separated verifier. Frozen absolute 8h / idle 15m,
+в БД только SHA-256 domain-separated verifier. Absolute 12h / idle 120m с
+AUTH-26 (ревизия замороженного контракта AUTH-04: было 8h / 15m; единые
+значения для всех ролей; cookie Max-Age следует ABSOLUTE; Demo-сессии не
+выровнены — свой DEMO_IDLE 15m и грантовый потолок в AUTH-15),
 UTC server clock; idle ≤ absolute; expiry inclusive. Snapshot credential/subject
 versions + subject session_epoch, online check на каждом запросе. Identity lock
 перед session lock, current DB state без межзапросного positive cache.

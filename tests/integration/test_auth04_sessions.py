@@ -104,9 +104,29 @@ class SessionSQLTests(unittest.TestCase):
         self.assertNotIn("client-fixed", a.token)
 
     def test_inclusive_idle_expiry(self):
+        # AUTH-26: sliding idle window 120 minutes. A session touched at the
+        # old 15-minute boundary stays alive; a fresh session expires
+        # inclusively at exactly 120 minutes without any intermediate touch.
         a = self.login()
         self.now += timedelta(minutes=15)
-        self.error(lambda: self.service.verify(a.token), 401)
+        self.service.verify(a.token)
+        b = self.login()
+        self.now += timedelta(minutes=105)
+        self.service.verify(a.token)
+        self.now += timedelta(minutes=15)
+        self.error(lambda: self.service.verify(b.token), 401)
+
+    def test_issued_limits_idle_120m_absolute_12h(self):
+        # AUTH-26: person sessions are issued with idle=120m, absolute=12h.
+        a = self.login()
+        row = self.rows("auth_sessions")[0]
+        self.assertEqual(
+            row["idle_expires_at"] - row["issued_at"], timedelta(minutes=120)
+        )
+        self.assertEqual(
+            row["absolute_expires_at"] - row["issued_at"], timedelta(hours=12)
+        )
+        self.assertEqual(a.session["idle_expires_at"], row["idle_expires_at"].isoformat())
 
     def test_idle_touch_does_not_move_absolute_expiry(self):
         a = self.login()
@@ -553,9 +573,13 @@ class SessionHTTPTests(unittest.TestCase):
     def test_http_cookie_no_secret_body_and_research_pointer_removed(self):
         r = self.http_login()
         cookies = r.headers.get_list("set-cookie")
-        auth = next(c for c in cookies if c.startswith("__Host-cisstat_auth="))
+        auth = next(
+            c for c in cookies if c.startswith("__Host-cisstat_auth=s1_")
+        )
         for flag in ("Secure", "HttpOnly", "Path=/", "SameSite=lax"):
             self.assertIn(flag, auth)
+        # AUTH-26: cookie ceiling follows the 12-hour absolute session cap.
+        self.assertIn("Max-Age=43200", auth)
         self.assertNotIn("Domain=", auth)
         self.assertNotIn(PASS, r.text)
         self.assertNotIn(self.client.cookies.get("__Host-cisstat_auth"), r.text)

@@ -21,7 +21,6 @@ from .sessions import (
     public_session,
     token_digest,
     boundary,
-    IDLE,
 )
 from .demo_lifecycle import LifecyclePolicy
 from .demo_migrations import check_schema
@@ -29,6 +28,10 @@ from apps.api.billing.contract import MAX_UNITS
 from apps.api.billing.coordinator import audit
 
 RESUME_COOKIE = "__Host-cisstat_demo_resume"
+# AUTH-26: demo sessions are deliberately NOT aligned with the person-session
+# limits (sessions.IDLE/ABSOLUTE). The demo sliding idle stays 15 minutes and
+# the absolute ceiling stays grant-driven (demo.py:453 enter path).
+DEMO_IDLE = timedelta(minutes=15)
 
 
 class CampaignPolicy(LifecyclePolicy):
@@ -466,7 +469,7 @@ class DemoService(SessionService):
                 now,
                 now,
                 now,
-                min(now + IDLE, grant["expires_at"]),
+                min(now + DEMO_IDLE, grant["expires_at"]),
                 grant["expires_at"],
             ),
         ).fetchone()

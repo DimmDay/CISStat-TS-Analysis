@@ -94,9 +94,9 @@
 | api:GET:/v1/auth/csrf | apps.api.routers.authentication:csrf / service:platform | auth.entry / self authentication session | apps/api/routers/authentication.py:136 |
 | api:GET:/v1/auth/demo/limits | apps.api.routers.demo:limits / service:platform | demo.entry / private demo grant | apps/api/routers/demo.py:269 |
 | api:GET:/v1/auth/demo/me | apps.api.routers.demo:demo_me / service:platform | demo.entry / private demo grant | apps/api/routers/demo.py:137 |
-| api:GET:/v1/auth/me | apps.api.routers.authentication:me / service:platform | auth.session / self authentication session | apps/api/routers/authentication.py:206 |
+| api:GET:/v1/auth/me | apps.api.routers.authentication:me / service:platform | auth.session / self authentication session | apps/api/routers/authentication.py:207 |
 | api:GET:/v1/auth/personal-demo | apps.api.routers.authentication:personal_demo_info / service:platform | public.metadata / finite personal trial availability | apps/api/routers/authentication.py:158 |
-| api:GET:/v1/auth/sessions | apps.api.routers.authentication:sessions / service:platform | auth.session / self authentication session | apps/api/routers/authentication.py:235 |
+| api:GET:/v1/auth/sessions | apps.api.routers.authentication:sessions / service:platform | auth.session / self authentication session | apps/api/routers/authentication.py:236 |
 | api:GET:/v1/billing/{account_id}/refunds/{refund_id} | apps.api.routers.billing:refund_show / service:platform | billing.refund / refund order saga / trusted dispute records | apps/api/routers/billing.py:91 |
 | api:GET:/v1/billing/{account_id}/subscription | apps.api.routers.billing:subscription / service:platform | billing.owner / subscription seat quote/order/provider inbox | apps/api/routers/billing.py:46 |
 | api:GET:/v1/billing/{account_id}/topups | apps.api.routers.billing:topups / service:platform | billing.topup / top-up package catalog / immutable quote / durable order saga | apps/api/routers/billing.py:65 |
@@ -237,21 +237,21 @@
 | api:POST:/v1/auth/demo/leave | apps.api.routers.demo:leave / service:platform | demo.entry / private demo grant | apps/api/routers/demo.py:124 |
 | api:POST:/v1/auth/demo/prepare | apps.api.routers.demo:prepare / service:platform | demo.entry / private demo grant | apps/api/routers/demo.py:73 |
 | api:POST:/v1/auth/demo/resume | apps.api.routers.demo:resume / service:platform | demo.entry / private demo grant | apps/api/routers/demo.py:110 |
-| api:POST:/v1/auth/email/consume | apps.api.routers.authentication:email_consume / service:platform | auth.external / self authentication session | apps/api/routers/authentication.py:494 |
-| api:POST:/v1/auth/email/start | apps.api.routers.authentication:email_start / service:platform | auth.external / self authentication session | apps/api/routers/authentication.py:482 |
+| api:POST:/v1/auth/email/consume | apps.api.routers.authentication:email_consume / service:platform | auth.external / self authentication session | apps/api/routers/authentication.py:495 |
+| api:POST:/v1/auth/email/start | apps.api.routers.authentication:email_start / service:platform | auth.external / self authentication session | apps/api/routers/authentication.py:483 |
 | api:POST:/v1/auth/login | apps.api.routers.authentication:login / service:platform | auth.entry / self authentication session | apps/api/routers/authentication.py:165 |
-| api:POST:/v1/auth/logout | apps.api.routers.authentication:logout / service:platform | auth.session / self authentication session | apps/api/routers/authentication.py:243 |
-| api:POST:/v1/auth/mfa/enroll | apps.api.routers.authentication:mfa_enroll / service:platform | auth.mfa.entry / self MFA credential or scoped challenge | apps/api/routers/authentication.py:301 |
-| api:POST:/v1/auth/mfa/replace | apps.api.routers.authentication:mfa_replace / service:platform | auth.mfa.session / self MFA credential or scoped challenge | apps/api/routers/authentication.py:346 |
-| api:POST:/v1/auth/mfa/verify | apps.api.routers.authentication:mfa_verify / service:platform | auth.mfa.entry / self MFA credential or scoped challenge | apps/api/routers/authentication.py:314 |
-| api:POST:/v1/auth/oidc/callback | apps.api.routers.authentication:oidc_callback / service:platform | auth.external / self authentication session | apps/api/routers/authentication.py:450 |
-| api:POST:/v1/auth/oidc/start | apps.api.routers.authentication:oidc_start / service:platform | auth.external / self authentication session | apps/api/routers/authentication.py:439 |
-| api:POST:/v1/auth/password | apps.api.routers.authentication:change_password / service:platform | auth.session / self authentication session | apps/api/routers/authentication.py:269 |
-| api:POST:/v1/auth/recovery | apps.api.routers.authentication:recovery / service:platform | auth.mfa.entry / self MFA credential or scoped challenge | apps/api/routers/authentication.py:359 |
-| api:POST:/v1/auth/recovery/rotate | apps.api.routers.authentication:recovery_rotate / service:platform | auth.mfa.session / self MFA credential or scoped challenge | apps/api/routers/authentication.py:371 |
-| api:POST:/v1/auth/sessions/revoke-all | apps.api.routers.authentication:revoke_all / service:platform | auth.session / self authentication session | apps/api/routers/authentication.py:250 |
-| api:POST:/v1/auth/sessions/{session_id}/revoke | apps.api.routers.authentication:revoke / service:platform | auth.session / self authentication session | apps/api/routers/authentication.py:259 |
-| api:POST:/v1/auth/step-up | apps.api.routers.authentication:step_up / service:platform | auth.mfa.session / self MFA credential or scoped challenge | apps/api/routers/authentication.py:332 |
+| api:POST:/v1/auth/logout | apps.api.routers.authentication:logout / service:platform | auth.session / self authentication session | apps/api/routers/authentication.py:244 |
+| api:POST:/v1/auth/mfa/enroll | apps.api.routers.authentication:mfa_enroll / service:platform | auth.mfa.entry / self MFA credential or scoped challenge | apps/api/routers/authentication.py:302 |
+| api:POST:/v1/auth/mfa/replace | apps.api.routers.authentication:mfa_replace / service:platform | auth.mfa.session / self MFA credential or scoped challenge | apps/api/routers/authentication.py:347 |
+| api:POST:/v1/auth/mfa/verify | apps.api.routers.authentication:mfa_verify / service:platform | auth.mfa.entry / self MFA credential or scoped challenge | apps/api/routers/authentication.py:315 |
+| api:POST:/v1/auth/oidc/callback | apps.api.routers.authentication:oidc_callback / service:platform | auth.external / self authentication session | apps/api/routers/authentication.py:451 |
+| api:POST:/v1/auth/oidc/start | apps.api.routers.authentication:oidc_start / service:platform | auth.external / self authentication session | apps/api/routers/authentication.py:440 |
+| api:POST:/v1/auth/password | apps.api.routers.authentication:change_password / service:platform | auth.session / self authentication session | apps/api/routers/authentication.py:270 |
+| api:POST:/v1/auth/recovery | apps.api.routers.authentication:recovery / service:platform | auth.mfa.entry / self MFA credential or scoped challenge | apps/api/routers/authentication.py:360 |
+| api:POST:/v1/auth/recovery/rotate | apps.api.routers.authentication:recovery_rotate / service:platform | auth.mfa.session / self MFA credential or scoped challenge | apps/api/routers/authentication.py:372 |
+| api:POST:/v1/auth/sessions/revoke-all | apps.api.routers.authentication:revoke_all / service:platform | auth.session / self authentication session | apps/api/routers/authentication.py:251 |
+| api:POST:/v1/auth/sessions/{session_id}/revoke | apps.api.routers.authentication:revoke / service:platform | auth.session / self authentication session | apps/api/routers/authentication.py:260 |
+| api:POST:/v1/auth/step-up | apps.api.routers.authentication:step_up / service:platform | auth.mfa.session / self MFA credential or scoped challenge | apps/api/routers/authentication.py:333 |
 | api:POST:/v1/billing/webhooks/yookassa | apps.api.routers.billing:webhook / service:platform | billing.provider / subscription seat quote/order/provider inbox | apps/api/routers/billing.py:116 |
 | api:POST:/v1/billing/{account_id}/quotes | apps.api.routers.billing:quote / service:platform | billing.owner / subscription seat quote/order/provider inbox | apps/api/routers/billing.py:51 |
 | api:POST:/v1/billing/{account_id}/quotes/{quote_id}/confirm | apps.api.routers.billing:confirm / service:platform | billing.owner / subscription seat quote/order/provider inbox | apps/api/routers/billing.py:58 |

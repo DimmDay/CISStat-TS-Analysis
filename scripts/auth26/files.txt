@@ -1,0 +1,16 @@
+# AUTH-26 — task-only поставка (AGENTS.md: только файлы текущей задачи)
+# База main@91c2aed (SVIS-11.1); commit/push не выполняются.
+# Runtime api: пересборка образа api на VM требуется; web/renderer/postgres/caddy не менялись.
+apps/api/authentication/sessions.py
+apps/api/authentication/demo.py
+apps/api/routers/authentication.py
+tests/integration/test_auth04_sessions.py
+tests/integration/test_auth15_demo.py
+docs/auth04/design.md
+docs/auth00/inventory.json
+docs/auth00/inventory.md
+docs/auth00/policy_review.json
+worklog/worklog13.md
+scripts/auth26/files.txt
+scripts/auth26/pack_zip.py
+VM_COMMANDS_AUTH26.md

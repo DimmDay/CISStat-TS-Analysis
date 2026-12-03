@@ -2076,3 +2076,73 @@ baseline/rollback inputs, images и IPC volumes; base-only up не примен�
 Это technical rollout, pgv13_certified=false, не закрывает SVIS-12/13/16.
 Следующий шаг — пользовательская приёмка НОВОГО PNG из свежей карточки демо.
 Поставка журнала: download/cisstat-svis11-1-vm-worklog-60d6176.zip.
+
+---
+
+## Task ID: AUTH-26 — тайм-аут сессии 120 мин / потолок 12 ч, Demo без изменений (03.12.2026)
+
+### База 91c2aedf, прямое указание тимлида. Ревизия замороженного контракта
+AUTH-04 (docs/auth04/design.md: «Frozen absolute 8h / idle 15m»): скользящий
+тайм-аут неактивной сессии 120 минут, абсолютный потолок 12 часов, значения
+единые для всех ролей (person password/MFA/OIDC/email/team-select). Данные
+лимиты на Demo-сессии не распространяются: demo сохраняет скользящие 15 минут
+и грантовый абсолютный потолок (personal demo MONO = 14 дней).
+
+Точки изменения: sessions.py:ABSOLUTE/IDLE — единственный источник констант
+(выдача `_issue`/`_issue_external` + скользящий touch `_load`); demo.py ранее
+импортировал общий IDLE — разъединён на собственный DEMO_IDLE=15m (путь
+demo enter: min(now+DEMO_IDLE, grant.expires_at), absolute = grant.expires_at);
+cookie __Host-cisstat_auth max_age — захардкоженный литерал 8*3600 в
+routers/authentication.py:_authenticated, синхронизирован с ABSOLUTE = 12*3600
+(иначе рост серверного лимита незаметно неэффективен: браузер снимает cookie
+раньше). Существующие сессии продолжают жить по сохранённым в строке срокам
+(значения per-row, миграция БД не требуется); CHECK idle≤absolute и триггер
+иммутабельности 0020 выполняются для любых значений благодаря min().
+
+### TDD
+RED сохранён до правок кода: tests/integration/test_auth04_sessions.py —
+переписанный test_inclusive_idle_expiry (живость на 15-й минуте — старая
+граница; инклюзивное истечение ровно на 120-й минуте без промежуточного
+touch), новый test_issued_limits_idle_120m_absolute_12h (idle-120m/absolute-12h
+при выдаче) и Max-Age=43200 в cookie-тесте: 3 провала против старого кода
+(401 на 15-й минуте, 900s≠7200s, 28800≠43200), выбор реальной cookie по
+префиксу s1_ (ранее матчился delete-stub). Новый demo-guard в
+tests/integration/test_auth15_demo.py: demo idle = issued+15m, absolute =
+grant.expires_at — PASS до и после дельты (фиксирует неизменность Demo).
+GREEN: auth04 43/43 против pglite (2 WASM-движка auth+audit по протоколу
+pglite_check), auth15 20 OK (WASM-транспорт CISSTAT_AUTH15_WASM, 3 skip —
+HTTP-сцены), unit auth04 20 OK + auth15 5 OK. tests/integration/
+test_auth17_team.py на pglite: 17 ошибок AuthSchemaNotReady — доказано
+ stash-прогоном, что падает идентично ДО дельты (ограничение pglite-транспорта
+для цепочки миграций auth17, тот же класс причин, почему auth15 имеет
+собственный WASM-движок); нативная приёмка auth17 — в CI (postgres 16/18);
+логика select-наследования значения-агностична, константы покрыты auth04.
+
+### Роуты не затронуты
+AUTH-00: факт-сверка scripts/auth00/inventory.py — 678 entries
+(api 288/page 43/…), counts и policies идентичны замороженной карте;
+drift только по source-fingerprints изменённых файлов. Выполнено
+inventory.py --write (fingerprints + evidence-строки), затем --check PASS;
+policy_review.json +1 reviewed_sources (tests/integration/
+test_auth04_sessions.py; auth15-тест и 3 app-файла уже были в списке).
+Независимые контуры не тронуты: CSRF cookie 600s (GET /csrf), окна свежести
+step-up (15m/5m), rate-limit логина, worker-тикеты AUTH-13, цитаты/письма
+(их «15 минут» — другие TTL). Сборка: compileall чисто, import роутера OK.
+
+Изменённые/новые файлы: apps/api/authentication/sessions.py,
+apps/api/authentication/demo.py, apps/api/routers/authentication.py,
+tests/integration/test_auth04_sessions.py,
+tests/integration/test_auth15_demo.py, docs/auth04/design.md,
+docs/auth00/inventory.json, docs/auth00/inventory.md,
+docs/auth00/policy_review.json, worklog/worklog13.md,
+scripts/auth26/files.txt, scripts/auth26/pack_zip.py,
+VM_COMMANDS_AUTH26.md.
+Финальный прогон local_gates --only auth04,auth15,auth00: PASS/PASS/PASS
+(auth00 INDEX-parity — после staging поставки); live-PostgreSQL гейты
+(auth04-postgres/auth15-postgres) — native CI отдельно. В VM-командах
+git add --pathspec-from-file требует предварительного sed-фильтра
+комментариев files.txt (git 2.47.3 трактует «#» как pathspec — команда в
+VM_COMMANDS_AUTH26.md включает фильтр).
+Поставка ZIP: download/cisstat-auth26-session-limits.zip. Секреты VM не
+извлекались, commit/push не выполнялся. Требуется пересборка API-образа на VM
+(web/renderer не затронуты) — команды в чате.

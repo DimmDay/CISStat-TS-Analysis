@@ -194,7 +194,8 @@ def _authenticated(response, result):
     response.set_cookie(
         AUTH_COOKIE,
         result.token,
-        max_age=8 * 3600,
+        # AUTH-26: follows sessions.ABSOLUTE (12h); keep both in sync.
+        max_age=12 * 3600,
         secure=True,
         httponly=True,
         samesite="lax",
