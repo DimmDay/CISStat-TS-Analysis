@@ -1802,7 +1802,9 @@ svis-print,auth00,jest. Основной ZIP SVIS-10 повторно повер
 распаковывать. Commit/push/VM действия не выполнялись; согласованный
 порядок остаётся SVIS-10 → SVIS-11 → coherent release трёх образов.
 
-## Task ID: SVIS-11 - A4 portrait и понятные метаданные PNG/«Документов» (2026-12-03)
+---
+
+## Task ID: SVIS-11 - A4 portrait и понятные метаданные PNG/Документов (2026-12-03)
 
 База main@e37a3227ab992061b60d8332937716ced9638deb — опубликованный SVIS-10
 с DKT-3 hotfix, CI зелёный по сообщению тимлида. Работа в отдельном checkout,
@@ -1900,3 +1902,54 @@ index сохранён (before/after SHA256 совпадают).
 Поставка: download/cisstat-svis11-a4-science.zip; полный перечень
 scripts/svis11/files.txt. В ZIP только дельта задачи относительноe37a322;
 data/artifacts/objects и установленные зависимости не включены.
+
+---
+
+### Task ID: SVIS-11 - релиз46327a3 развёрнут на VM (2026-12-03)
+
+По переданным тимлидом выводам bash-команд завершён coherent release
+API/web/renderer ревизии46327a3ad9f4421f98790b74e1af28d578c7df78,
+tree5c11835ee0c9428e860b36f19f9c0c034d85f35b. Bundle:
+/opt/cisstat/releases/svis11-46327a3-20261203T104511Z, release12154a8956f7.
+Полный акт/точные image IDs/границы: worklog/svis11_vm_2026-12-03.md.
+
+Хостовый Python не имел pydantic: check_routes выполнили на committed
+Git archive в отдельном API-image контейнере (288API/292bindings/678entries,
+added=[]/missing=[]). AUTH00 HEAD-parity608 surfaces PASS. Первый capture
+выявил API без IPC mount при UDS renderer. Внешний baseline-link-repair.json
+сохранил текущие API/web image IDs, восстановил RO+nocopy/GID10001 связь с
+прежним renderer volume32b20b8b1929. Пробный UDS HTTP200 и Compose config
+прошли до применения. После разрешённого оператором перезапуска capture
+с transport=uds сохранил настоящий baseline; guard не обходили.
+
+До рестарта read-only SQL: workers queued0/running0/uncertain1;
+documents queued0/rendering1. Тимлид подтвердил принадлежность исследований
+и разрешил перезапуск. Ручной сброс state/удержаний не выполнялся; последнее
+состояние старого uncertain отдельно не проверялось.
+
+Собраны и проверены три immutable новых image; A/B четырёх arms дал
+CHROOT_RULE_CANDIDATE. Кандидат прошёл native/API-image/UDS, SIGKILL и
+force-recreate, recreate_verified=true. Дополнительно12 frozen новых форм
+SVIS-11 (24 страницы) прошли реальный renderer и API page-set validator:
+A4/landscape, длинные подписи, выборка, unknown units, таблица5страниц,
+матрица, multi/mixed, P01/P02. Small/large-screen PNG побайтно совпали.
+Evidence: bundle/svis11-candidate-i0f1fzik/report.json и сами PNG/ZIP.
+
+Preflight и apply --quiesced PASS. Production API healthy, web running,
+renderer healthy; production IPC=cisstat_renderer_ipc_12154a8956f7.
+Live native readiness/readonly/cancel/deadline/request_cap/lifetime_lock
+PASS;3 legacy PNG hashes совпали с candidate/recreate. PID512/peak150,
+memory2GiB, OOM/kill/PID max-events0, parent hardening и TCP closed PASS.
+Public web HTTP200 и api /health HTTP200. Секреты VM не извлекались.
+
+Необходимо сохранять baseline-link-repair.json вместе с base stack и
+stack.json (в указанном порядке) для дальнейших API/web recreates;
+renderer — base+renderer.json с project=deployment. Base-only up повторит
+потерю IPC. Bundle, rollback inputs/images/volumes сохраняются. Новых DDL
+миграций SVIS-11 нет. Старые candidate-проекты не удаляли.
+
+Это акт технического развёртывания, а не PGV13/14 visual/OCR certificate:
+pgv13_certified=false остаётся корректным. User-session export и визуальный
+осмотр реального PNG после обновления ожидают пользовательской проверки.
+Новых изменений runtime/роутов этим журналом не вносится. Commit/push агент
+не выполнял. Поставка журнала: download/cisstat-svis11-vm-worklog-46327a3.zip.
