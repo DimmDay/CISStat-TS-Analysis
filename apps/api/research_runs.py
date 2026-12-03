@@ -3085,6 +3085,39 @@ class DatasetFileStore:
             return suffix
         return ".csv"
 
+    def _run_source_path(self, run_id: str) -> Path:
+        # A hash is a filename, never a user-controlled path segment.
+        return self.uploads_dir / 'run-sources' / (hashlib.sha256(run_id.encode('utf-8')).hexdigest() + '.json')
+
+    def save_run_source(self, run_id: str, fingerprint: str, source: dict[str, Any]) -> None:
+        """Per-run upload facts. First write wins; shared file meta stays unchanged."""
+        if not run_id or not fingerprint:
+            return
+        path = self._run_source_path(run_id)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            with path.open('x', encoding='utf-8') as stream:
+                json.dump({'version':'cisstat.run_source/1','run_id':run_id,
+                           'fingerprint':fingerprint,'source':source}, stream, ensure_ascii=False)
+        except FileExistsError:
+            pass
+
+    def load_run_source(self, run_id: str, fingerprint: str) -> Optional[dict[str, Any]]:
+        try:
+            record = json.loads(self._run_source_path(run_id).read_text(encoding='utf-8'))
+        except FileNotFoundError:
+            return None
+        except (OSError, ValueError) as exc:
+            raise ValueError('Run source metadata is unavailable or corrupt') from exc
+        if (not isinstance(record, dict) or record.get('version') != 'cisstat.run_source/1'
+                or record.get('run_id') != run_id or record.get('fingerprint') != fingerprint):
+            raise ValueError('Run source metadata identity differs')
+        source = record.get('source')
+        if (not isinstance(source,dict) or source.get('source_kind') not in ('','file','db','demo')
+                or not isinstance(source.get('column_metadata'),dict)):
+            raise ValueError('Run source metadata is malformed')
+        return source
+
     def save_upload(
         self,
         contents: bytes,

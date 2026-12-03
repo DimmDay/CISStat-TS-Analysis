@@ -1204,3 +1204,17 @@ Ubuntu CI устанавливает pinned Playwright Chromium явно. A4 и 
 источник/счётчики, видимый цвет/легенда, полный состав строк/ячеек, повтор
 заголовков/шкал, P01/P02, pHYs300, детерминированность, отказ oversized row и
 page budget, API binding каждого настоящего ZIP + tamper rejection.
+
+
+### SVIS-11.1 — приёмка метаданных исходного ряда
+
+`svis-sheet` дополнен `tests.api.test_svis11_1_source_acceptance` и
+`packages/ui/lib/svis11_1.test.tsx`, серверным demo catalog parity. Проверяются
+настоящий multipart upload, отказ поддельного id/version/CSV до мутации, обычный
+файл с теми же байтами, eager/lazy source facts, idempotency, metadata-only
+изменение ref, session JSON и run-restore, календарные UTC-типы тиков и DST.
+`svis-sheet-native` дополнительно запускает `scripts/svis11_1/run.py`: реальный
+HTTP source → durable print input → compiled worker → JS-off Chromium, 147
+наблюдений/3 разрыва, имя/demo/усл.ед./раздельные времена, A4 300ppi, 35–40%,
+без переполнения/сетевых запросов; 15 исторических SSR сравниваются с oracle
+чистой базы2f6b86e. Это локальная регрессия, не PGV13/14 VM certification.

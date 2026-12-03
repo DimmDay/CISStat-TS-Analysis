@@ -1,0 +1,158 @@
+test_forged_demo_fails_before_creating_session (tests.api.test_svis11_1_source_acceptance.SourceAcceptanceTests.test_forged_demo_fails_before_creating_session) ... /workspace/scratch/bbbe047222c0/CISStat-svis10-89b3828/.venv/lib/python3.12/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+  _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-4C2D6EBF action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-4C2D6EBF operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-4C2D6EBF action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-4C2D6EBF operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-4C2D6EBF action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-4C2D6EBF operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-4C2D6EBF action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-4C2D6EBF operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+
+  test_forged_demo_fails_before_creating_session (tests.api.test_svis11_1_source_acceptance.SourceAcceptanceTests.test_forged_demo_fails_before_creating_session) (version='1') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-009960E8 action=write subject=subj-a0c5ef468c95dd4a via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-009960E8 action=write subject=subj-a0c5ef468c95dd4a via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-009960E8 action=write subject=subj-a0c5ef468c95dd4a via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-009960E8 action=write subject=subj-a0c5ef468c95dd4a via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+  test_forged_demo_fails_before_creating_session (tests.api.test_svis11_1_source_acceptance.SourceAcceptanceTests.test_forged_demo_fails_before_creating_session) (version='wrong') ... FAIL
+test_lazy_uses_capture_not_mutated_session_and_matches_eager_refs (tests.api.test_svis11_1_source_acceptance.SourceAcceptanceTests.test_lazy_uses_capture_not_mutated_session_and_matches_eager_refs) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-218A7B64 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-218A7B64 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-218A7B64 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-218A7B64 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-218A7B64 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-218A7B64 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-218A7B64 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-218A7B64 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-218A7B64 operation=freeze_visual:upload.chart.series producer_key=pgv.visual_result:upload.chart.series error=test unavailable
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/timeseries?column=value&date_column=date "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-218A7B64 action=write subject=subj-c61e2c86f5d8ba1e via=session_surrogate reason=owner
+FAIL
+test_manual_file_with_same_name_and_bytes_stays_file_and_unknown_units (tests.api.test_svis11_1_source_acceptance.SourceAcceptanceTests.test_manual_file_with_same_name_and_bytes_stays_file_and_unknown_units) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-66A0B2B4 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-66A0B2B4 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-66A0B2B4 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-66A0B2B4 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-66A0B2B4 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-66A0B2B4 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-66A0B2B4 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-66A0B2B4 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-66A0B2B4 action=write subject=subj-d9e52384c8b093e3 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/timeseries?column=value&date_column=date "HTTP/1.1 200 OK"
+FAIL
+test_real_demo_eager_freeze_has_name_source_units_label_and_time (tests.api.test_svis11_1_source_acceptance.SourceAcceptanceTests.test_real_demo_eager_freeze_has_name_source_units_label_and_time) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-BC0DE455 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-BC0DE455 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-BC0DE455 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-BC0DE455 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-BC0DE455 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-BC0DE455 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-BC0DE455 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-BC0DE455 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BC0DE455 action=write subject=subj-b51f5107c22a8148 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/timeseries?column=value&date_column=date "HTTP/1.1 200 OK"
+FAIL
+test_repeat_is_idempotent_and_metadata_change_creates_new_result (tests.api.test_svis11_1_source_acceptance.SourceAcceptanceTests.test_repeat_is_idempotent_and_metadata_change_creates_new_result) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-B505EAC3 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-B505EAC3 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-B505EAC3 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-B505EAC3 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-B505EAC3 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-B505EAC3 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-B505EAC3 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-B505EAC3 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B505EAC3 action=write subject=subj-bda3917fab8f5f90 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/timeseries?column=value&date_column=date "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B505EAC3 action=write subject=subj-bda3917fab8f5f90 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/timeseries?column=value&date_column=date "HTTP/1.1 200 OK"
+ERROR
+test_session_and_run_restore_keep_demo_declaration_after_manual_same_bytes (tests.api.test_svis11_1_source_acceptance.SourceAcceptanceTests.test_session_and_run_restore_keep_demo_declaration_after_manual_same_bytes) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-35B4C72F action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-35B4C72F operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-35B4C72F action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-35B4C72F operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-35B4C72F action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-35B4C72F operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-35B4C72F action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-35B4C72F operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+ERROR
+
+======================================================================
+ERROR: test_repeat_is_idempotent_and_metadata_change_creates_new_result (tests.api.test_svis11_1_source_acceptance.SourceAcceptanceTests.test_repeat_is_idempotent_and_metadata_change_creates_new_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bbbe047222c0/CISStat-ui-2f6b86e/tests/api/test_svis11_1_source_acceptance.py", line 73, in test_repeat_is_idempotent_and_metadata_change_creates_new_result
+    self.assertEqual(self.artifact(ref)[0].refs['presentation_generated_at'],old['presentation_generated_at'])
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'presentation_generated_at'
+
+======================================================================
+ERROR: test_session_and_run_restore_keep_demo_declaration_after_manual_same_bytes (tests.api.test_svis11_1_source_acceptance.SourceAcceptanceTests.test_session_and_run_restore_keep_demo_declaration_after_manual_same_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bbbe047222c0/CISStat-ui-2f6b86e/tests/api/test_svis11_1_source_acceptance.py", line 99, in test_session_and_run_restore_keep_demo_declaration_after_manual_same_bytes
+    self.assertEqual(restored.dataset.demo_id,'forecast_monitor_n150')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'DatasetInfo' object has no attribute 'demo_id'
+
+======================================================================
+FAIL: test_forged_demo_fails_before_creating_session (tests.api.test_svis11_1_source_acceptance.SourceAcceptanceTests.test_forged_demo_fails_before_creating_session) (version='1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bbbe047222c0/CISStat-ui-2f6b86e/tests/api/test_svis11_1_source_acceptance.py", line 66, in test_forged_demo_fails_before_creating_session
+    self.assertEqual(r.status_code,422,r.text)
+AssertionError: 200 != 422 : {"dataset_id":"ae481bf7-8fbc-47b6-8a7a-0b86dbe81b86","name":"forecast_monitor_synthetic_n150.csv","rows":1,"columns":2,"preview":{"head":[["date","value"],["2020-01-01","999"]],"tail":[["2020-01-01","999"]]},"columns_info":[{"name":"date","dtype":"object","type_icon":"categorical","non_null":1,"nulls":0,"unique":1},{"name":"value","dtype":"int64","type_icon":"numeric","non_null":1,"nulls":0,"unique":1}],"quality":{"cols_with_missing":0,"cols_with_outliers":0,"rows_total":1,"duplicates":0,"missing_cols":[],"outlier_cols":[]},"size_label":"0.0 KB","parse_warnings":[],"source_kind":"file","source_description":"Загруженный аналитиком файл данных","error":null}
+
+======================================================================
+FAIL: test_forged_demo_fails_before_creating_session (tests.api.test_svis11_1_source_acceptance.SourceAcceptanceTests.test_forged_demo_fails_before_creating_session) (version='wrong')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bbbe047222c0/CISStat-ui-2f6b86e/tests/api/test_svis11_1_source_acceptance.py", line 66, in test_forged_demo_fails_before_creating_session
+    self.assertEqual(r.status_code,422,r.text)
+AssertionError: 200 != 422 : {"dataset_id":"31f66ff9-572c-407c-a580-776ac5506f14","name":"forecast_monitor_synthetic_n150.csv","rows":150,"columns":2,"preview":{"head":[["date","value"],["2013-01-01","132.57"],["2013-02-01","140.18"],["2013-03-01","137.26"],["2013-04-01","128.17"],["2013-05-01","122.78"]],"tail":[["2025-02-01","213.98"],["2025-03-01","214.4"],["2025-04-01","204.41"],["2025-05-01","201.43"],["2025-06-01","192.41"]]},"columns_info":[{"name":"date","dtype":"object","type_icon":"text","non_null":150,"nulls":0,"unique":150},{"name":"value","dtype":"float64","type_icon":"numeric","non_null":147,"nulls":3,"unique":147}],"quality":{"cols_with_missing":1,"cols_with_outliers":1,"rows_total":150,"duplicates":0,"missing_cols":["value"],"outlier_cols":["value"]},"size_label":"2.6 KB","parse_warnings":[],"source_kind":"file","source_description":"Загруженный аналитиком файл данных","error":null}
+
+======================================================================
+FAIL: test_lazy_uses_capture_not_mutated_session_and_matches_eager_refs (tests.api.test_svis11_1_source_acceptance.SourceAcceptanceTests.test_lazy_uses_capture_not_mutated_session_and_matches_eager_refs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bbbe047222c0/CISStat-ui-2f6b86e/tests/api/test_svis11_1_source_acceptance.py", line 92, in test_lazy_uses_capture_not_mutated_session_and_matches_eager_refs
+    self.assertEqual(a.refs['dataset_source_kind'],'demo')
+AssertionError: 'file' != 'demo'
+- file
++ demo
+
+
+======================================================================
+FAIL: test_manual_file_with_same_name_and_bytes_stays_file_and_unknown_units (tests.api.test_svis11_1_source_acceptance.SourceAcceptanceTests.test_manual_file_with_same_name_and_bytes_stays_file_and_unknown_units)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bbbe047222c0/CISStat-ui-2f6b86e/tests/api/test_svis11_1_source_acceptance.py", line 59, in test_manual_file_with_same_name_and_bytes_stays_file_and_unknown_units
+    self.assertEqual(a.refs.get('dataset_source_kind'),'file')
+AssertionError: None != 'file'
+
+======================================================================
+FAIL: test_real_demo_eager_freeze_has_name_source_units_label_and_time (tests.api.test_svis11_1_source_acceptance.SourceAcceptanceTests.test_real_demo_eager_freeze_has_name_source_units_label_and_time)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bbbe047222c0/CISStat-ui-2f6b86e/tests/api/test_svis11_1_source_acceptance.py", line 38, in test_real_demo_eager_freeze_has_name_source_units_label_and_time
+    self.assertEqual(a.refs.get('dataset_name'),NAME)
+AssertionError: None != 'forecast_monitor_synthetic_n150.csv'
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.728s
+
+FAILED (failures=5, errors=2)

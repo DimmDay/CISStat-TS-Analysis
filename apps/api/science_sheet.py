@@ -66,6 +66,8 @@ def build_science_metadata(snapshot: dict[str, Any], data: dict[str, Any], refs:
     subject = {'name': source.get('column') or (snapshot.get('method') or {}).get('parameters',{}).get('selected_column') or dims.get('target_column') or snapshot.get('refs',{}).get('target_column'),
                'units': deepcopy(units), 'date_column': source.get('date_column') or dims.get('date_column') or snapshot.get('refs',{}).get('date_column'),
                'mode': dims.get('mode'), 'entity_column':dims.get('entity_column'),'entity_id':dims.get('entity_id')}
+    description = (refs.get('column_metadata') or {}).get(subject['name']) or {}
+    subject['display_name'] = source.get('display_name') or (description.get('display_name') or {}).get('value')
     notes=[]
     excluded=[(key,label) for key,label in [('excluded_bad_date','без даты'),('excluded_missing_value','без значения'),('excluded_non_finite_value','с бесконечным значением')] if _count(source.get(key))]
     if excluded:
@@ -78,6 +80,8 @@ def build_science_metadata(snapshot: dict[str, Any], data: dict[str, Any], refs:
         rule=source.get('gap_rule')
         notes.append(f"Разрывов: {len(source['gaps'])}. " + (rule if isinstance(rule,str) and rule.startswith('интервал') else 'Правило сохранено в метаданных результата.'))
     return {'version':SCIENCE_METADATA_VERSION,
+            'caption_policy':'svis11.1/1',
+            'timing':{'prepared_at':refs.get('presentation_generated_at')},
             'dataset':_dataset({'name':refs.get('dataset_name'),'source_kind':refs.get('dataset_source_kind'),'dataset_id':refs.get('dataset_id')}),
             'subject':subject,
             'coverage':{'input_rows':_count(source.get('input_count',counts.get('input_rows'))),
@@ -115,7 +119,11 @@ def science_sheet_error(snapshot: dict[str, Any]) -> str | None:
         value=m['coverage'].get(key)
         if value is not None and _count(value) is None:
             return 'invalid science coverage'
-    for group,keys in [('dataset',('name','dataset_id')),('subject',('name','date_column','entity_column','entity_id','mode'))]:
+    if m.get('caption_policy') not in (None,'svis11.1/1'):
+        return 'unknown science caption policy'
+    if m.get('caption_policy') and (not isinstance(m.get('timing'),dict) or (m['timing'].get('prepared_at') is not None and not isinstance(m['timing']['prepared_at'],str))):
+        return 'invalid science timing'
+    for group,keys in [('dataset',('name','dataset_id')),('subject',('name','display_name','date_column','entity_column','entity_id','mode'))]:
         if any(m[group].get(k) is not None and not isinstance(m[group][k],str) for k in keys):
             return 'invalid science labels'
     if m['dataset'].get('source_kind') not in (None,'file','db','demo'):

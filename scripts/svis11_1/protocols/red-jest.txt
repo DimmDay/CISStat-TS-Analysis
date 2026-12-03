@@ -1,0 +1,96 @@
+FAIL packages/ui/lib/svis11_1.test.tsx
+  ● all four UI demo generators match reviewed server bytes and forecast author declaration
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: {"display_name": "Синтетический показатель", "units": "усл. ед."}
+    Received: undefined
+
+      11 |  expect(catalog.datasets.map((r:any)=>r.id)).toEqual(DEMO_DATASETS.map(d=>d.id));
+      12 |  for(const d of DEMO_DATASETS){const entry=catalog.datasets.find((r:any)=>r.id===d.id);expect(createHash('sha256').update(d.generateCsv()).digest('hex')).toBe(entry.sha256);}
+    > 13 |  expect(catalog.datasets[0].columns.value).toEqual({display_name:'Синтетический показатель',units:'усл. ед.'});
+         |                                            ^
+      14 | });
+      15 | test('calendar ticks are aligned to UTC January rather than drifting across leap years',()=>{
+      16 |  const start=Date.UTC(2013,0,1),end=Date.UTC(2025,5,1),ticks=computeUtcTicks(start,end);
+
+      at Object.<anonymous> (packages/ui/lib/svis11_1.test.tsx:13:44)
+
+  ● calendar ticks are aligned to UTC January rather than drifting across leap years
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Array [
+    -   0,
+    -   1,
+    +   11,
+    +   21,
+        0,
+      ]
+
+      16 |  const start=Date.UTC(2013,0,1),end=Date.UTC(2025,5,1),ticks=computeUtcTicks(start,end);
+      17 |  expect(ticks.length).toBeGreaterThan(3);expect(ticks.length).toBeLessThanOrEqual(7);
+    > 18 |  for(const t of ticks){const d=new Date(t);expect([d.getUTCMonth(),d.getUTCDate(),d.getUTCHours()]).toEqual([0,1,0]);expect(t).toBeGreaterThanOrEqual(start);expect(t).toBeLessThanOrEqual(end);}
+         |                                                                                                     ^
+      19 | });
+      20 | test('calendar month ticks include the real leap February with proportional intervals',()=>{
+      21 |  const ticks=computeUtcTicks(Date.UTC(2024,0,1),Date.UTC(2024,5,1));
+
+      at Object.<anonymous> (packages/ui/lib/svis11_1.test.tsx:18:101)
+
+  ● calendar month ticks include the real leap February with proportional intervals
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 6
+    + Received  + 5
+
+      Array [
+    -   1704067200000,
+    -   1706745600000,
+    -   1709251200000,
+    -   1711929600000,
+    -   1714521600000,
+    -   1717200000000,
+    +   1705536000000,
+    +   1708128000000,
+    +   1710720000000,
+    +   1713312000000,
+    +   1715904000000,
+      ]
+
+      20 | test('calendar month ticks include the real leap February with proportional intervals',()=>{
+      21 |  const ticks=computeUtcTicks(Date.UTC(2024,0,1),Date.UTC(2024,5,1));
+    > 22 |  expect(ticks).toEqual(Array.from({length:6},(_,m)=>Date.UTC(2024,m,1)));
+         |                ^
+      23 |  expect(ticks[2]-ticks[1]).toBe(29*86400000);
+      24 |  expect(computeUtcTicks(0,0)).toEqual([0]);expect(computeUtcTicks(NaN,1)).toEqual([]);
+      25 | });
+
+      at Object.<anonymous> (packages/ui/lib/svis11_1.test.tsx:22:16)
+
+  ● new raw-observation caption distinguishes prepared/captured/print and retains column ID
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Представление сформировано:"
+    Received string:    "<div data-testid=\"print-page-body\" class=\"svis-print svis-science-sheet\" style=\"--chart-axis:#171717;--chart-axis-muted:#A3A3A3;--chart-axis-text:#737373;--chart-blue:#2563EB;--chart-blue-pale:#93C5FD;--chart-blue-soft:#60A5FA;--chart-border:#E5E5E5;--chart-brand:#2E3192;--chart-brand-soft:#E8EAF6;--chart-cyan:#0891B2;--chart-grid:#F0F0F0;--chart-neutral:#9CA3AF;--chart-reference:#D4D4D4;--chart-slate:#94A3B8;--chart-surface:#FFFFFF;--chart-violet:#7C3AED;--status-error:#DC2626;--status-error-bright:#F87171;--status-error-strong:#EF4444;--status-success:#16A34A;--status-success-bright:#4ADE80;--status-warning:#D97706;--status-warning-bright:#FBBF24;--status-warning-mid:#F59E0B;--wave-home-1:#F8FCFF;--wave-home-2:#EFF6FD;--wave-home-3:#E9EEFF;--wave-home-4:#DCEBFA;--wave-home-5:#D4E3FA;--wave-home-6:#D8E0FA;--wave-home-7:#D9E9FA;--wave-home-8:#C8DDF7;--wave-home-9:#C7D5F7;--wave-home-10:#E7F2FC;--wave-home-11:#D6E7FA;--wave-home-12:#D9E2FC;--wave-home-13:#D7E8FA;--wave-home-14:#D2DBFA;--wave-home-stroke:#FFFFFF;--wave-nav-1:#F7FBFE;--wave-nav-2:#EEF6FD;--wave-nav-3:#E7EEFF;--wave-nav-4:#DDECFB;--wave-nav-5:#D4E5FB;--wave-nav-6:#D0DAF8;--wave-nav-7:#D6E8FA;--wave-nav-8:#C9DCF8;--wave-nav-9:#C8D6F7;--wave-nav-10:#E5F1FC;--wave-nav-11:#D7E7FA;--wave-nav-12:#D8E1FB;--wave-nav-13:#D9EAFB;--wave-nav-14:#CBDDF8;--wave-nav-15:#C8D7F8;--wave-nav-16:#D9EAFB;--wave-nav-17:#D1DBFA;--wave-nav-18:#FFFFFF;--wave-nav-19:#FFFFFF;--wave-nav-20:#FFFFFF;height:100%;display:flex;flex-direction:column;padding:141.73228346456693px;box-sizing:border-box;gap:18px;font-size:39.583333333333336px;line-height:1.25;color:#171717\"><style>.svis-science-sheet p{margin:0;overflow-wrap:anywhere}.svis-science-sheet strong{font-weight:600}.svis-science-sheet ul{margin:0;padding-left:44px}.svis-science-sheet [data-testid=shared-timeseries] .recharts-line-curve{stroke-width:3px}</style><p data-testid=\"print-platform-notice\" style=\"margin:0;overflow-wrap:anywhere;font-size:35.416666666666664px;flex-shrink:0;color:#525252\">NOTICE</p><header data-testid=\"print-header\" style=\"flex-shrink:0;border-bottom:1px solid #E5E5E5;padding-bottom:12px\"><h1 style=\"font-size:66.66666666666667px;line-height:1.15;margin:0 0 12px;font-weight:700\">График</h1><div data-testid=\"print-meta\" style=\"display:flex;flex-direction:column;gap:6px\"><p data-testid=\"science-dataset\">Датасет: demo.csv. Источник: синтетический демонстрационный датасет.</p><p><strong>Исследуемый признак: </strong>value; усл. ед.</p><p><strong>Структура данных: </strong>не зафиксирована</p><p><strong>Период наблюдений: </strong>не зафиксирован</p><p><strong>Показанный период: </strong>не зафиксирован</p><p data-testid=\"science-counts\">Исходных строк: не зафиксировано; Валидных пар: не зафиксировано; Выбранных строк: не зафиксировано; Показанных точек: не зафиксировано.</p></div></header><div data-testid=\"print-page-content\" style=\"flex:1 1 auto;min-height:0\">GRAPH</div><footer data-testid=\"print-footer\" style=\"flex-shrink:0;border-top:1px solid #E5E5E5;padding-top:12px;font-size:35.416666666666664px;display:flex;flex-direction:column;gap:6px\"><p>Метод: Отображение сохранённых наблюдений.</p><p>Расчёт: время не зафиксировано. Результат зафиксирован: 2026-12-03 11:57 UTC.</p><p>Печать запрошена: 2026-12-03 11:58 UTC.</p><p>Версия данных: не зафиксирована. Результат: не зафиксирован. Лист A4 (книжная).</p><span style=\"align-self:flex-end\">Стр. 1 из 1</span></footer></div>"
+
+      30 | test('new raw-observation caption distinguishes prepared/captured/print and retains column ID',()=>{
+      31 |  const html=sheet('svis11.1/1');
+    > 32 |  expect(html).toContain('Представление сформировано:');expect(html).toContain('11:56');
+         |               ^
+      33 |  expect(html).toContain('Синтетический показатель');expect(html).toContain('value');
+      34 |  expect(html).not.toContain('Расчёт: время не зафиксировано');
+      35 |  expect(html).toContain('Результат зафиксирован:');expect(html).toContain('Печать запрошена:');
+
+      at Object.<anonymous> (packages/ui/lib/svis11_1.test.tsx:32:15)
+
+Test Suites: 1 failed, 1 total
+Tests:       4 failed, 1 passed, 5 total
+Snapshots:   0 total
+Time:        5.002 s
+Ran all test suites within paths "packages/ui/lib/svis11_1.test.tsx".

@@ -2508,15 +2508,19 @@ def adapter_spec(view_id: str) -> VisualAdapterSpec:
 def visual_result_ref(
     params: Optional[Mapping[str, Any]],
     response: Mapping[str, Any],
+    *, source_facts: Optional[Mapping[str, Any]] = None,
 ) -> str:
-    """vr-<sha256[:32]> от (params, response): те же данные и selection
-    -- тот же ref (идемпотентность §11); zoom/новая ревизия данных --
-    другой ref (AC08/§8: новый immutable артефакт)."""
+    """Legacy ref hashes (params,response) exactly as before. SVIS-11.1
+    source_facts adds a versioned identity/column-description snapshot, never
+    wall-clock. Same source facts/values/selection reuse a ref; metadata-only
+    changes create another immutable result instead of aliasing old history.
+    """
     from apps.api.artifact_store import canonical_json_bytes
 
-    body = canonical_json_bytes(
-        {"params": dict(params or {}), "response": response}
-    )
+    identity = {"params": dict(params or {}), "response": response}
+    if source_facts is not None:
+        identity['source_facts'] = dict(source_facts)
+    body = canonical_json_bytes(identity)
     return "vr-" + hashlib.sha256(body).hexdigest()[:32]
 
 
@@ -2531,6 +2535,10 @@ class SavedVisualResponse:
     computed_at -- время фиксации: от производителя; None -- честно «не
     сообщено», подстановка wall-clock запрещена (PGV-03-FIX, F-P3C2);
     для прямых вызовов кэша без времени -- момент сохранения.
+
+    SVIS-11.1: source_facts captures identity + column declarations together;
+    presentation_generated_at is the producer's first preparation of this ref,
+    distinct from execution.computed_at and export/capture clocks.
 
     SVIS-02: dataset_identity -- канонический снимок идентичности
     датасета (dataset_id/name/source_kind/fingerprint/revision/digest)
@@ -2549,6 +2557,8 @@ class SavedVisualResponse:
     computed_at: Optional[str]
     view_ids: tuple[str, ...] = ()
     dataset_identity: Optional[dict[str, Any]] = None
+    source_facts: Optional[dict[str, Any]] = None
+    presentation_generated_at: Optional[str] = None
 
 
 VISUAL_RESPONSE_CACHE_MAX_ENTRIES = 256
@@ -2572,6 +2582,7 @@ def save_visual_response(
     params: Optional[Mapping[str, Any]] = None,
     view_ids: tuple[str, ...] = (),
     computed_at: Any = _SAVE_MOMENT,
+    presentation_generated_at: Optional[str] = None,
 ) -> Optional[str]:
     """Сохранить фактический ответ (LRU, process-local) и вернуть его
     result_ref. Честные пропуски: нет датасета/run -- трассы ещё нет,
@@ -2598,8 +2609,15 @@ def save_visual_response(
         # источника: вложенные структуры не разделяются с вызывателем.
         response_snapshot = copy.deepcopy(dict(response))
         params_snapshot = copy.deepcopy(dict(params or {}))
-        # ref считается по снимку: сохранённое и его токен согласованы.
-        ref = visual_result_ref(params_snapshot, response_snapshot)
+        dataset_identity = _captured_dataset_identity(session)
+        # A real dataset identity enables v2. Legacy/test producers without
+        # identity keep their exact previous result_ref convention.
+        source_facts = None
+        if dataset_identity and dataset_identity.get('dataset_id'):
+            from apps.api.scientific_dataset_meta import column_meta_block
+            source_facts = {'version':'svis.source/2', 'dataset':dataset_identity,
+                            'columns':column_meta_block(session)}
+        ref = visual_result_ref(params_snapshot, response_snapshot, source_facts=source_facts)
     except Exception:
         # Неканоничный ответ/неизолируемый снимок -- честный пропуск кэша
         # (freeze ответит отказом гейта; повторная попытка не нужна).
@@ -2612,6 +2630,7 @@ def save_visual_response(
         # None -- производитель время не сообщил (честно, без
         # подстановки); строка -- время производителя (as-is).
         entry_computed_at = computed_at
+    previous = get_saved_visual_response(run_id, ref)
     entry = SavedVisualResponse(
         run_id=run_id,
         session_id=str(getattr(session, "session_id", "") or ""),
@@ -2622,7 +2641,10 @@ def save_visual_response(
         data_revision=_session_data_revision(session),
         computed_at=entry_computed_at,
         view_ids=tuple(view_ids),
-        dataset_identity=_captured_dataset_identity(session),
+        dataset_identity=dataset_identity,
+        source_facts=copy.deepcopy(source_facts),
+        # First preparation of this identical source, never export wall-clock.
+        presentation_generated_at=(previous.presentation_generated_at if previous else presentation_generated_at),
     )
     _VISUAL_RESPONSE_CACHE.pop(ref, None)
     _VISUAL_RESPONSE_CACHE[ref] = entry
@@ -2681,7 +2703,7 @@ def _dataset_identity_refs(identity: Optional[dict[str, Any]]) -> dict[str, str]
     if not isinstance(identity, dict):
         return {}
     refs: dict[str, str] = {}
-    for key, target in [('name','dataset_name'),('dataset_id','dataset_id')]:
+    for key, target in [('name','dataset_name'),('dataset_id','dataset_id'),('demo_id','demo_id'),('demo_version','demo_version')]:
         if isinstance(identity.get(key), str) and identity[key]:
             refs[target] = identity[key]
     fingerprint = identity.get("dataset_fingerprint")
@@ -2690,6 +2712,16 @@ def _dataset_identity_refs(identity: Optional[dict[str, Any]]) -> dict[str, str]
     kind = identity.get("source_kind")
     if isinstance(kind, dict) and isinstance(kind.get("value"), str) and kind.get("value"):
         refs["dataset_source_kind"] = kind["value"]
+    return refs
+
+
+def saved_visual_refs(saved: SavedVisualResponse) -> dict[str, Any]:
+    refs: dict[str, Any] = _dataset_identity_refs(saved.dataset_identity)
+    if saved.source_facts:
+        refs['visual_source_version'] = saved.source_facts['version']
+        refs['column_metadata'] = copy.deepcopy(saved.source_facts['columns'])
+    if saved.presentation_generated_at:
+        refs['presentation_generated_at'] = saved.presentation_generated_at
     return refs
 
 
@@ -2786,11 +2818,16 @@ def freeze_visual_from_response(
     created_by: Optional[str] = None,
     warnings: Optional[list[Any]] = None,
     extra_refs: Optional[dict[str, Any]] = None,
+    source_facts: Optional[Mapping[str, Any]] = None,
 ) -> Any:
     """Freeze VisualResult из фактического ответа (producer_freeze /
     producer_first_export): сборка payload -> freeze_visual_result
     (PGV-02) с CAS по явным expected_* (AC07: расхождение -> 409
     context_changed, ничего не регистрируется).
+
+    source_facts -- SVIS-11.1: the same deep-copied versioned facts used for
+    cache ref construction. Eager and lazy paths pass the identical snapshot;
+    None retains the legacy ref. No current Session is read by this function.
 
     extra_refs -- SVIS-02: аддитивные refs-ключи durable-метаданных
     (dataset_fingerprint/dataset_source_kind из снимка идентичности
@@ -2799,7 +2836,7 @@ def freeze_visual_from_response(
     payload = build_visual_result_payload(
         view_id,
         response,
-        result_ref=visual_result_ref(params, response),
+        result_ref=visual_result_ref(params, response, source_facts=source_facts),
         computed_at=computed_at,
         params=params,
         origin=origin,
@@ -2890,7 +2927,8 @@ def freeze_saved_visual(
         # идентичность момента ответа переносится в refs durable-
         # артефакта; legacy-записи кэша без снимка -- честное отсутствие
         # ключей (не фабрикация). Payload v1 не меняется.
-        extra_refs=_dataset_identity_refs(saved.dataset_identity),
+        extra_refs=saved_visual_refs(saved),
+        source_facts=saved.source_facts,
     )
 
 

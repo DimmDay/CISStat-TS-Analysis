@@ -1,0 +1,27 @@
+{
+  "identical_failures": true,
+  "baseline": [
+    "scripts/pgv03cert/test_p3cert_oracle_api.py::TestFreezeAtResponse::test_unwired_view_refused_with_honest_gap",
+    "scripts/pgv03cert/test_p3cert_oracle_api.py::TestScopeGuards::test_out_of_scope_error_names_followup_task",
+    "scripts/pgv03cert/test_p3cert_oracle_unit.py::TestPayloadHonesty::test_data_slice_keys_match_transcription[U08]",
+    "scripts/pgv03cert/test_p3cert_oracle_unit.py::TestPayloadHonesty::test_data_slice_keys_match_transcription[U14]",
+    "scripts/pgv03cert/test_p3cert_oracle_unit.py::TestPayloadHonesty::test_data_slice_keys_match_transcription[U16]",
+    "scripts/pgv03cert/test_p3cert_oracle_unit.py::TestPayloadHonesty::test_data_slice_keys_match_transcription[U17]",
+    "scripts/pgv03cert/test_p3cert_oracle_unit.py::TestPayloadHonesty::test_data_slice_keys_match_transcription[U18]",
+    "scripts/pgv03cert/test_p3cert_oracle_unit.py::TestAdapterRegistry::test_wired_views_are_48",
+    "scripts/pgv03cert/test_p3cert_oracle_unit.py::TestAdapterRegistry::test_unwired_views_are_20",
+    "scripts/pgv03cert/test_p3cert_oracle_unit.py::TestAdapterRegistry::test_adapter_specs_copy_defensive"
+  ],
+  "candidate": [
+    "scripts/pgv03cert/test_p3cert_oracle_api.py::TestFreezeAtResponse::test_unwired_view_refused_with_honest_gap",
+    "scripts/pgv03cert/test_p3cert_oracle_api.py::TestScopeGuards::test_out_of_scope_error_names_followup_task",
+    "scripts/pgv03cert/test_p3cert_oracle_unit.py::TestPayloadHonesty::test_data_slice_keys_match_transcription[U08]",
+    "scripts/pgv03cert/test_p3cert_oracle_unit.py::TestPayloadHonesty::test_data_slice_keys_match_transcription[U14]",
+    "scripts/pgv03cert/test_p3cert_oracle_unit.py::TestPayloadHonesty::test_data_slice_keys_match_transcription[U16]",
+    "scripts/pgv03cert/test_p3cert_oracle_unit.py::TestPayloadHonesty::test_data_slice_keys_match_transcription[U17]",
+    "scripts/pgv03cert/test_p3cert_oracle_unit.py::TestPayloadHonesty::test_data_slice_keys_match_transcription[U18]",
+    "scripts/pgv03cert/test_p3cert_oracle_unit.py::TestAdapterRegistry::test_wired_views_are_48",
+    "scripts/pgv03cert/test_p3cert_oracle_unit.py::TestAdapterRegistry::test_unwired_views_are_20",
+    "scripts/pgv03cert/test_p3cert_oracle_unit.py::TestAdapterRegistry::test_adapter_specs_copy_defensive"
+  ]
+}

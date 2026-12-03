@@ -1,0 +1,6 @@
+
+Test Suites: 5 passed, 5 total
+Tests:       84 passed, 84 total
+Snapshots:   0 total
+Time:        6.929 s
+Ran all test suites within paths "packages/ui/lib/svis11_1.test.tsx", "packages/ui/lib/demoDatasets.test.ts", "packages/ui/print/scienceSheet.test.tsx", "packages/ui/lib/scientificPresenters.test.ts", "packages/ui/components/TimeSeriesLineChart.test.tsx".

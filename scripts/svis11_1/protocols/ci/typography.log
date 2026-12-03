@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: p01 figure-landscape: physical fonts, page geometry, table padding and footer
+ok 1 - p01 figure-landscape: physical fonts, page geometry, table padding and footer
+  ---
+  duration_ms: 103.860078
+  type: 'test'
+  ...
+# Subtest: p02 figure-landscape: physical fonts, page geometry, table padding and footer
+ok 2 - p02 figure-landscape: physical fonts, page geometry, table padding and footer
+  ---
+  duration_ms: 35.482548
+  type: 'test'
+  ...
+# Subtest: p01 a4-landscape: physical fonts, page geometry, table padding and footer
+ok 3 - p01 a4-landscape: physical fonts, page geometry, table padding and footer
+  ---
+  duration_ms: 19.653039
+  type: 'test'
+  ...
+# Subtest: p02 a4-landscape: physical fonts, page geometry, table padding and footer
+ok 4 - p02 a4-landscape: physical fonts, page geometry, table padding and footer
+  ---
+  duration_ms: 18.524186
+  type: 'test'
+  ...
+# Subtest: p01 a4-portrait: physical fonts, page geometry, table padding and footer
+ok 5 - p01 a4-portrait: physical fonts, page geometry, table padding and footer
+  ---
+  duration_ms: 28.021558
+  type: 'test'
+  ...
+# Subtest: p02 a4-portrait: physical fonts, page geometry, table padding and footer
+ok 6 - p02 a4-portrait: physical fonts, page geometry, table padding and footer
+  ---
+  duration_ms: 21.049717
+  type: 'test'
+  ...
+# Subtest: physical conversion is independent of screen CSS 96 dpi
+ok 7 - physical conversion is independent of screen CSS 96 dpi
+  ---
+  duration_ms: 0.247624
+  type: 'test'
+  ...
+# Subtest: P01 long refs and long table labels request wrapping
+ok 8 - P01 long refs and long table labels request wrapping
+  ---
+  duration_ms: 25.91581
+  type: 'test'
+  ...
+# Subtest: outer overflow and 1 px rounding controls retain terminal 413 semantics
+ok 9 - outer overflow and 1 px rounding controls retain terminal 413 semantics
+  ---
+  duration_ms: 0.501907
+  type: 'test'
+  ...
+# Subtest: F-TYPO-01: content exceeding its body slot must not pass merely because surface fits
+ok 10 - F-TYPO-01: content exceeding its body slot must not pass merely because surface fits
+  ---
+  duration_ms: 76.530575
+  type: 'test'
+  ...
+# Subtest: F-TYPO-02: local sample runner covers the complete existing 11-case acceptance corpus
+ok 11 - F-TYPO-02: local sample runner covers the complete existing 11-case acceptance corpus
+  ---
+  duration_ms: 8.478925
+  type: 'test'
+  ...
+# Subtest: F-TYPO-03: sample runner must reject a wrong 413 code/retryable response
+ok 12 - F-TYPO-03: sample runner must reject a wrong 413 code/retryable response
+  ---
+  duration_ms: 50.448043
+  type: 'test'
+  ...
+# Subtest: control: a fitting 300 ppi page passes
+ok 13 - control: a fitting 300 ppi page passes
+  ---
+  duration_ms: 0.887039
+  type: 'test'
+  ...
+# Subtest: negative control: inner content hits footer while outer size fits
+ok 14 - negative control: inner content hits footer while outer size fits
+  ---
+  duration_ms: 0.161774
+  type: 'test'
+  ...
+# Subtest: negative control: internal horizontal truncation while outer size fits
+ok 15 - negative control: internal horizontal truncation while outer size fits
+  ---
+  duration_ms: 0.148314
+  type: 'test'
+  ...
+# Subtest: negative control: old 12px text at 300 ppi is unreadable
+ok 16 - negative control: old 12px text at 300 ppi is unreadable
+  ---
+  duration_ms: 0.102134
+  type: 'test'
+  ...
+# Subtest: control: explicit outer overflow is a refusal, not a clipped success
+ok 17 - control: explicit outer overflow is a refusal, not a clipped success
+  ---
+  duration_ms: 0.158599
+  type: 'test'
+  ...
+# Subtest: negative control: missing DOM measurements cannot pass
+ok 18 - negative control: missing DOM measurements cannot pass
+  ---
+  duration_ms: 0.103977
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1215.985552

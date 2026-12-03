@@ -231,6 +231,9 @@ def dataset_identity_block(session: Any) -> dict[str, Any]:
         "data_revision": revision if isinstance(revision, int) else None,
         "data_digest": str(getattr(session, "data_digest", "") or ""),
     }
+    for key in ('demo_id','demo_version'):
+        if getattr(dataset, key, ''):
+            identity[key] = str(getattr(dataset, key))
     return identity
 
 

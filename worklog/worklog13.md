@@ -1905,7 +1905,7 @@ data/artifacts/objects и установленные зависимости не
 
 ---
 
-### Task ID: SVIS-11 - релиз46327a3 развёрнут на VM (2026-12-03)
+## Task ID: SVIS-11 - релиз46327a3 развёрнут на VM (2026-12-03)
 
 По переданным тимлидом выводам bash-команд завершён coherent release
 API/web/renderer ревизии46327a3ad9f4421f98790b74e1af28d578c7df78,
@@ -1953,3 +1953,86 @@ pgv13_certified=false остаётся корректным. User-session export
 осмотр реального PNG после обновления ожидают пользовательской проверки.
 Новых изменений runtime/роутов этим журналом не вносится. Commit/push агент
 не выполнял. Поставка журнала: download/cisstat-svis11-vm-worklog-46327a3.zip.
+
+---
+
+## Task ID: SVIS-11.1 — приёмка метаданных исходного ряда (03.12.2026)
+
+База main@2f6b86e8f3740d0f9acd35acfd5c29f8844bc020. План/риски до
+реализации: docs/svis11_1_design.md. Обнаруженные на PNG проблемы исправлены
+в source→freeze→print, а не заменой unknown на догадки в шаблоне.
+
+Четыре действующие CSV-карточки передают demo_id/demo_version через прежний
+multipart upload. Серверный reviewed catalog проверяет id/version/filename/
+SHA256 до мутации сессии. Обычная загрузка совпадающих байтов/имени остаётся
+file. Для forecast_monitor_n150 автором каталога явно объявлены display name
+«Синтетический показатель», единицы «усл. ед.» (не выведены из значений).
+Генерация календарных дат явно UTC, hash parity проверяется также на DST host.
+
+Eager и lazy freeze используют один deep-copy сохранённого ответа/метаданных.
+Новый result_ref включает svis.source/2 facts (dataset identity/column values);
+метаданные меняют идентичность даже при прежних числах, повтор идемпотентен.
+Прямой legacy ref сохраняет старую формулу. Old artifacts не переписываются,
+export не читает актуальные описания сессии. На графике/в caption/section spec
+согласованы display label, техническая колонка, units, axes и legend.
+
+Producer простого ряда фиксирует время формирования представления отдельно
+от computed_at метода/capture/print request. None computed_at остаётся None.
+Caption policy svis11.1/1 и print builder visual_exports/5 предотвращают alias
+со старой печатью. UTC calendar ticks новых рядов приходятся на месяцы/годы,
+историческая fixed-ms политика остаётся для старых frozen данных.
+
+Session JSON сохраняет авторскую декларацию; per-run sidecar с привязкой к
+fingerprint сохраняет исходное происхождение при restore. Ручная повторная
+загрузка того же файла не меняет другой run. Повреждение per-run source даёт
+409, а не угадывание происхождения. Legacy без sidecar читает прежние правила.
+Дополнительный source sidecar находится в прежнем private uploads storage,
+самостоятельных HTTP/authorization boundaries не добавляет.
+
+TDD RED сохранён; 8 новых реальных HTTP/source проверок GREEN, UI click→
+FormData/CSV, UTC/DST/catalog/caption/calendar/malformed policy проверки GREEN.
+Native: реальный multipart→producer→durable result→HTTP export→compiled
+htmlWorker→JS-off Chromium:147 точек/3 разрыва, имя/demo/усл.ед./раздельные
+даты, календарные ticks2014…2024,2480×3508/300ppi,plot35–40%, no overflow/
+network, deterministic PNG. PNG просмотрен. 15 исторических SSR v1/v2/
+science sheet/P01/P02 совпадают с чистой compiled базой побайтно. Вся прежняя
+native family:16 cases/26 страниц, включая ожидаемый figure-overflow отказ;
+12 научных page sets приняты Python API validator с tamper rejection.
+
+Новых URL/HTTP methods/permissions нет. Контракт internal/public POST upload
+расширен optional form fields, GET timeseries — display_name/time_axis_policy.
+AUTH00 existing storage:datasets review, maps/fingerprints и local_gates.md
+обновлены; check_routes288API/292bindings/678entries, added=[]/missing=[].
+CI Ubuntu/Windows svis-sheet и native Linux job наследуют новые регрессии.
+
+Отдельный старый PGV03 cert corpus:10 прежних failures/17 skips воспроизведены
+на чистой базе (старые48/20 adapters/data-slices); этот архивный корпус не
+объявлен PASS и его coverage не ослаблена. Один затронутый ref-oracle обновлён
+под явную source identity. Текущие required gates проверяются отдельно.
+
+Поставка/полный перечень — scripts/svis11_1/files.txt и delivery.json;
+код/план/акт/VM runbook/протоколы — только дельта задачи. Установленные
+зависимости и data/artifacts/objects не входят. Новых DDL нет. Нужны три
+coherent API/web/renderer image и штатные candidate/recreate/live checks;
+старые overlays/IPC volumes сохранить, base-only compose up не использовать.
+SVIS-12/13/16 и PGV13/14 VM certification задачей не закрыты. Commit/push и
+VM rollout агент не выполнял, секреты VM не извлекались.
+
+Итоговый default local_gates:51/51 PASS. Полный Jest3581PASS/0FAIL/2 прежних
+SKIP,313PASS suites; renderer build/typecheck PASS. AUTH00 strict отдельного
+INDEX:608 discovery surfaces, full reviewed inventory/source parity PASS;
+исходный рабочий index сохранён. Локальные проверки не подменяют live
+PostgreSQL/VM certificate. После последнего LF-уточнения выполняется отдельный
+полный source-bound PGV1314 CI proof; результат и archive-overlay proof — ниже.
+
+Заключительный source-bound PGV1314 proof выполнен последовательно:10/10
+checks PASS, Python168/print Jest428, typography18, CP1252 parity, обе
+production web builds, renderer/typecheck/routes/inventory. Полные исходные
+fingerprints/протоколы — scripts/svis11_1/protocols/ci/. Дополнительная
+параллельная попытка пересеклась с typecheck:clean (.next) и повторена без
+параллельных сборок; её FAIL не выдаётся за product failure или PASS.
+
+Чистый archive2f6b86e + ZIP: inventory/check_routes PASS. Финальный manifest
+проверен по перечню файлов/CRC/SHA256, original INDEX byte-preserved.
+Поставка: download/cisstat-svis11-1-source-metadata.zip (один архив), план,
+акт, VM runbook, полный worklog13, code/tests и проверенный пример PNG внутри.

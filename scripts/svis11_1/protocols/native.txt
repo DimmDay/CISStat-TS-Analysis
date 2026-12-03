@@ -1,0 +1,23 @@
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A339C473 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A339C473 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A339C473 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A339C473 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A339C473 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/timeseries?column=value&date_column=date "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A339C473 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A339C473 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A339C473 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A339C473 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-A339C473/visuals "HTTP/1.1 202 Accepted"
+HTTP source print fixture saved
+(node:169) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:169) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:169) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"passed":true,"scope":"SVIS-11.1 host HTTP source/compiled worker/Chromium; no VM certificate","cases":[{"name":"real-demo-upload-eager-freeze-print","passed":true,"ticks":["2014-01-01","2016-01-01","2018-01-01","2020-01-01","2022-01-01","2024-01-01"],"points":147,"gaps":3,"metrics":{"width":2480,"height":3508,"overflow":false},"sha256":"595751f6a3245905f5aada001a2b799ba096c992c9fcb267058aa2a5978fcab0"},{"name":"immutable-historical-SSR","passed":true,"count":15}],"network_requests":0}

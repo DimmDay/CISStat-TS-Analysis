@@ -1,0 +1,38 @@
+{
+  "version": "cisstat.demo_catalog/1",
+  "datasets": [
+    {
+      "id": "forecast_monitor_n150",
+      "version": "1",
+      "filename": "forecast_monitor_synthetic_n150.csv",
+      "sha256": "89390fe00b86db06c05f834da29a3ced5925259f46ebc99df6c9a7eaa1db0e72",
+      "columns": {
+        "value": {
+          "display_name": "Синтетический показатель",
+          "units": "усл. ед."
+        }
+      }
+    },
+    {
+      "id": "retail_revenue",
+      "version": "1",
+      "filename": "demo_retail_revenue.csv",
+      "sha256": "555de70715f037e1f83203c712b1829ee76058f7b622262a9cbfdf01f3fd9408",
+      "columns": {}
+    },
+    {
+      "id": "energy_consumption",
+      "version": "1",
+      "filename": "demo_energy_consumption.csv",
+      "sha256": "e8a540c820337a192f3a166226dfa3ca73be44ed075f993a0ed382f4d757b180",
+      "columns": {}
+    },
+    {
+      "id": "finance_ohlcv",
+      "version": "1",
+      "filename": "demo_finance_ohlcv.csv",
+      "sha256": "7c12797cc328c3b2a81c94307c3926cfbc6edca1af4472ea92b97289afa23105",
+      "columns": {}
+    }
+  ]
+}

@@ -143,6 +143,7 @@ def register_uploaded_dataframe(
     dataset_fingerprint: str = "",
     extra_parse_warnings: Optional[list] = None,
     source_kind: str = "",
+    demo_declaration: Optional[dict] = None,
 ) -> UploadResponse:
     """ЕДИНАЯ регистрация DataFrame как датасета сессии (UPLOAD-DB-4).
 
@@ -206,12 +207,27 @@ def register_uploaded_dataframe(
         ),
         df,
     )
+    if demo_declaration is not None:
+        from apps.api.demo_catalog import apply_demo_declaration
+        apply_demo_declaration(session, demo_declaration)
     # PROGR-25-A: авто-фиксация исследуемого признака при ровно одном
     # кандидате (spec_progress_target_column.md §4-A) -- единая точка
     # target_column_rule; событие target_column_changed(source="auto")
     # сеется программно в точке фиксации (не фиктивный POST).
     # Неоднозначность (2+ кандидатов) -- честное «не выбран».
     auto_fix_and_seed(session)
+    # Provenance belongs to this run, not to the shared content-addressed file.
+    # Two uploads of identical bytes can have different declared origins.
+    try:
+        get_dataset_file_store().save_run_source(
+            session.ensure_run_id(), dataset_fingerprint,
+            {'source_kind':provenance_kind, 'name':name,
+             'demo_id':session.dataset.demo_id, 'demo_version':session.dataset.demo_version,
+             'column_metadata':session.column_metadata},
+        )
+    except Exception:
+        import logging
+        logging.getLogger(__name__).warning('Upload: run source metadata could not be saved')
     # КОНТРАКТ SessionStore: после мутации -- обязательно save().
     # В Memory save() -- no-op (алиасинг), но без него Redis-бэкенд
     # потеряет изменения при следующем get().
@@ -263,10 +279,13 @@ def register_uploaded_dataframe(
 
 
 async def handle_upload(
-    file: UploadFile, request: Request, response: Response
+    file: UploadFile, request: Request, response: Response,
+    *, demo_id: Optional[str] = None, demo_version: Optional[str] = None,
 ) -> UploadResponse:
     try:
         contents = await file.read()
+        from apps.api.demo_catalog import validate_demo_upload
+        declaration = validate_demo_upload(contents, file.filename or '', demo_id, demo_version)
         from apps.api.authentication.demo_lifecycle import REQUEST
 
         if REQUEST.get() is not None:
@@ -340,7 +359,8 @@ async def handle_upload(
             request=request,
             response=response,
             dataset_fingerprint=fingerprint,
-            source_kind="file",
+            source_kind="demo" if declaration else "file",
+            demo_declaration=declaration,
         )
     except HTTPException:
         raise

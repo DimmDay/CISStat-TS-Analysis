@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "scope": "SVIS-11.1 host HTTP source/compiled worker/Chromium; no VM certificate",
+  "cases": [
+    {
+      "name": "real-demo-upload-eager-freeze-print",
+      "passed": true,
+      "ticks": [
+        "2014-01-01",
+        "2016-01-01",
+        "2018-01-01",
+        "2020-01-01",
+        "2022-01-01",
+        "2024-01-01"
+      ],
+      "points": 147,
+      "gaps": 3,
+      "metrics": {
+        "width": 2480,
+        "height": 3508,
+        "overflow": false
+      },
+      "sha256": "595751f6a3245905f5aada001a2b799ba096c992c9fcb267058aa2a5978fcab0"
+    },
+    {
+      "name": "immutable-historical-SSR",
+      "passed": true,
+      "count": 15
+    }
+  ],
+  "network_requests": 0
+}

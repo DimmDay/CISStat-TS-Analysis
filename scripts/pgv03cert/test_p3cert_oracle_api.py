@@ -374,7 +374,7 @@ class TestBestEffort:
         assert list_visual_results(RUN_ID) == []
 
     def test_notify_registers_artifact_and_returns_ref(self):
-        from apps.api import promotion_integration
+        from apps.api import promotion_integration, visual_producers
 
         _seed_run()
         session = _Session()
@@ -384,7 +384,12 @@ class TestBestEffort:
             response=response, params={"selected_column": "v"},
         )
         assert outcome is not None
-        assert outcome.result_ref == visual_result_ref({"selected_column": "v"}, response)
+        # SVIS-11.1: a captured dataset identity is part of the v2 ref;
+        # legacy direct visual_result_ref(params,response) stays unchanged.
+        saved = visual_producers.get_saved_visual_response(RUN_ID, outcome.result_ref)
+        assert saved.source_facts['version'] == 'svis.source/2'
+        assert outcome.result_ref == visual_result_ref(
+            {"selected_column": "v"}, response, source_facts=saved.source_facts)
         assert len(_saved_artifacts()) == 1
 
 

@@ -1,0 +1,112 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /workspace/scratch/bbbe047222c0/CISStat-ui-2f6b86e/.tmp/svis11-1-baseline
+configfile: pytest.ini
+plugins: typeguard-4.6.1, anyio-4.16.0, platformdirs-4.14.9
+collected 302 items
+
+scripts/pgv03cert/test_p3cert_oracle_api.py .....F...................... [  9%]
+.F.                                                                      [ 10%]
+scripts/pgv03cert/test_p3cert_oracle_unit.py ........................... [ 19%]
+....................................................F.....F.FFFsssssssss [ 43%]
+ss.ssssss............................................................... [ 66%]
+........................................................................ [ 90%]
+.....................FF....F                                             [100%]
+
+=================================== FAILURES ===================================
+________ TestFreezeAtResponse.test_unwired_view_refused_with_honest_gap ________
+scripts/pgv03cert/test_p3cert_oracle_api.py:180: in test_unwired_view_refused_with_honest_gap
+    with pytest.raises(VisualViewOutOfScope):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE VisualViewOutOfScope
+_________ TestScopeGuards.test_out_of_scope_error_names_followup_task __________
+scripts/pgv03cert/test_p3cert_oracle_api.py:491: in test_out_of_scope_error_names_followup_task
+    with pytest.raises(VisualViewOutOfScope) as exc:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE VisualViewOutOfScope
+_______ TestPayloadHonesty.test_data_slice_keys_match_transcription[U08] _______
+scripts/pgv03cert/test_p3cert_oracle_unit.py:70: in test_data_slice_keys_match_transcription
+    assert set(payload["payload"]["data"].keys()) == case["expected_data_keys"], (
+E   AssertionError: U08: срез ответа расходится с транскрипцией
+E   assert {'caption', '...ws', 'tables'} == frozenset({'tables'})
+E     
+E     Extra items in the left set:
+E     'caption'
+E     'columns'
+E     'rows'
+E     Use -v to get more diff
+_______ TestPayloadHonesty.test_data_slice_keys_match_transcription[U14] _______
+scripts/pgv03cert/test_p3cert_oracle_unit.py:70: in test_data_slice_keys_match_transcription
+    assert set(payload["payload"]["data"].keys()) == case["expected_data_keys"], (
+E   AssertionError: U14: срез ответа расходится с транскрипцией
+E   assert {'acf', 'appl..._source', ...} == frozenset({'a...f', 'reason'})
+E     
+E     Extra items in the left set:
+E     'lag_unit_line'
+E     'row_count'
+E     'columns'
+E     'rows'
+E     Use -v to get more diff
+_______ TestPayloadHonesty.test_data_slice_keys_match_transcription[U16] _______
+scripts/pgv03cert/test_p3cert_oracle_unit.py:70: in test_data_slice_keys_match_transcription
+    assert set(payload["payload"]["data"].keys()) == case["expected_data_keys"], (
+E   AssertionError: U16: срез ответа расходится с транскрипцией
+E   assert {'applicable'...d_units', ...} == frozenset({'a...reason', ...})
+E     
+E     Extra items in the left set:
+E     'units'
+E     'period_units'
+E     'frequency_units'
+E     Use -v to get more diff
+_______ TestPayloadHonesty.test_data_slice_keys_match_transcription[U17] _______
+scripts/pgv03cert/test_p3cert_oracle_unit.py:70: in test_data_slice_keys_match_transcription
+    assert set(payload["payload"]["data"].keys()) == case["expected_data_keys"], (
+E   AssertionError: U17: срез ответа расходится с транскрипцией
+E   assert {'applicable'...d_units', ...} == frozenset({'a...reason', ...})
+E     
+E     Extra items in the left set:
+E     'units'
+E     'period_units'
+E     'frequency_units'
+E     Use -v to get more diff
+_______ TestPayloadHonesty.test_data_slice_keys_match_transcription[U18] _______
+scripts/pgv03cert/test_p3cert_oracle_unit.py:70: in test_data_slice_keys_match_transcription
+    assert set(payload["payload"]["data"].keys()) == case["expected_data_keys"], (
+E   AssertionError: U18: срез ответа расходится с транскрипцией
+E   assert {'alpha', 'al...horizon', ...} == frozenset({'a...n', 'points'})
+E     
+E     Extra items in the left set:
+E     'forecast_artifact_ref'
+E     'interval_bounds'
+E     Use -v to get more diff
+_________________ TestAdapterRegistry.test_wired_views_are_48 __________________
+scripts/pgv03cert/test_p3cert_oracle_unit.py:230: in test_wired_views_are_48
+    assert len(wired_view_ids()) == 48
+E   AssertionError: assert 68 == 48
+E    +  where 68 = len(('eda.correlation.acf_pacf', 'eda.descriptive.distribution.histogram', 'eda.descriptive.distribution.kde', 'eda.descriptive.distribution.scatter', 'eda.descriptive.stats', 'eda.distribution.tests', ...))
+E    +    where ('eda.correlation.acf_pacf', 'eda.descriptive.distribution.histogram', 'eda.descriptive.distribution.kde', 'eda.descriptive.distribution.scatter', 'eda.descriptive.stats', 'eda.distribution.tests', ...) = wired_view_ids()
+________________ TestAdapterRegistry.test_unwired_views_are_20 _________________
+scripts/pgv03cert/test_p3cert_oracle_unit.py:233: in test_unwired_views_are_20
+    assert len(unwired_view_ids()) == 20
+E   assert 0 == 20
+E    +  where 0 = len(())
+E    +    where () = unwired_view_ids()
+____________ TestAdapterRegistry.test_adapter_specs_copy_defensive _____________
+scripts/pgv03cert/test_p3cert_oracle_unit.py:269: in test_adapter_specs_copy_defensive
+    assert len(adapter_specs()) == 48, "копия не защищает реестр"
+E   AssertionError: копия не защищает реестр
+E   assert 68 == 48
+E    +  where 68 = len({'upload.overview.preview': VisualAdapterSpec(view_id='upload.overview.preview', module_id='upload', renderer_kind='ht...1573b8e00>, sampling=<function <lambda> at 0x7fa1573bbce0>, selection_keys=('selected_column', 'window', 'zoom')), ...})
+E    +    where {'upload.overview.preview': VisualAdapterSpec(view_id='upload.overview.preview', module_id='upload', renderer_kind='ht...1573b8e00>, sampling=<function <lambda> at 0x7fa1573bbce0>, selection_keys=('selected_column', 'window', 'zoom')), ...} = <function adapter_specs at 0x7fa1573f1300>()
+=========================== short test summary info ============================
+FAILED scripts/pgv03cert/test_p3cert_oracle_api.py::TestFreezeAtResponse::test_unwired_view_refused_with_honest_gap
+FAILED scripts/pgv03cert/test_p3cert_oracle_api.py::TestScopeGuards::test_out_of_scope_error_names_followup_task
+FAILED scripts/pgv03cert/test_p3cert_oracle_unit.py::TestPayloadHonesty::test_data_slice_keys_match_transcription[U08]
+FAILED scripts/pgv03cert/test_p3cert_oracle_unit.py::TestPayloadHonesty::test_data_slice_keys_match_transcription[U14]
+FAILED scripts/pgv03cert/test_p3cert_oracle_unit.py::TestPayloadHonesty::test_data_slice_keys_match_transcription[U16]
+FAILED scripts/pgv03cert/test_p3cert_oracle_unit.py::TestPayloadHonesty::test_data_slice_keys_match_transcription[U17]
+FAILED scripts/pgv03cert/test_p3cert_oracle_unit.py::TestPayloadHonesty::test_data_slice_keys_match_transcription[U18]
+FAILED scripts/pgv03cert/test_p3cert_oracle_unit.py::TestAdapterRegistry::test_wired_views_are_48
+FAILED scripts/pgv03cert/test_p3cert_oracle_unit.py::TestAdapterRegistry::test_unwired_views_are_20
+FAILED scripts/pgv03cert/test_p3cert_oracle_unit.py::TestAdapterRegistry::test_adapter_specs_copy_defensive
+================== 10 failed, 275 passed, 17 skipped in 1.23s ==================

@@ -104,7 +104,7 @@ PRINT_IDENTITY_VERSION = "pgv.print_identity/2"
 
 #: Версия builder'а identity/снапшота (меняется вместе с механикой
 #: сборки -- иначе identity не отражала бы изменившийся печатный вход).
-PRINT_IDENTITY_BUILDER_VERSION = "visual_exports/4"
+PRINT_IDENTITY_BUILDER_VERSION = "visual_exports/5"
 
 
 def _renderer_env_digest_of(renderer_env: Mapping[str, Any]) -> str:
@@ -1360,7 +1360,7 @@ def build_visual_print_snapshot(
             snapshot['print']['layout_version'] = SCIENCE_LAYOUT_VERSION
             snapshot['science_metadata'] = build_science_metadata(snapshot, data, dict(artifact_refs))
             if (data.get('shared_chart') or {}).get('kind') == 'timeseries':
-                name=snapshot['science_metadata']['subject']['name']
+                name=snapshot['science_metadata']['subject'].get('display_name') or snapshot['science_metadata']['subject']['name']
                 if name:
                     snapshot['display']['title'] = f'Динамика «{name}»'
         except (ValueError, TypeError) as exc:

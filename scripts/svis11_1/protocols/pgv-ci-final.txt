@@ -1,0 +1,73 @@
+{"node": "v22.23.5", "local_evidence": "/workspace/scratch/bbbe047222c0/svis11-1-ci-final/evidence", "scope": "complete CI procedure, not controls only"}
+PGV13/14 local: workspace_dependencies
+PGV13/14 local: renderer_build
+PGV13/14 local: pytest
+PGV13/14 local: print_jest
+PGV13/14 local: typography
+PGV13/14 local: windows_parity
+PGV13/14 local: routes
+PGV13/14 local: inventory
+PGV13/14 local: typecheck
+PGV13/14 local: web_builds
+PGV13/14 failed check: web_builds; log: /workspace/scratch/bbbe047222c0/svis11-1-ci-final/evidence/web_builds.log
+PGV13/14 diagnostic | ├ ○ /_not-found                          876 B          88.4 kB
+PGV13/14 diagnostic | ├ ƒ /account                             10.3 kB         101 kB
+PGV13/14 diagnostic | ├ ƒ /admin                               2.03 kB        92.4 kB
+PGV13/14 diagnostic | ├ ƒ /admin/demo-campaigns                6.25 kB        96.7 kB
+PGV13/14 diagnostic | ├ ƒ /admin/logs                          147 B           620 kB
+PGV13/14 diagnostic | ├ ƒ /admin/progress                      146 B           620 kB
+PGV13/14 diagnostic | ├ ƒ /admin/resources                     6.52 kB        96.9 kB
+PGV13/14 diagnostic | ├ ○ /analytics/ts-analysis               139 B          87.6 kB
+PGV13/14 diagnostic | ├ ƒ /api/v1/[...path]                    0 B                0 B
+PGV13/14 diagnostic | ├ ƒ /demo                                5.15 kB        92.7 kB
+PGV13/14 diagnostic | ├ ○ /eda                                 145 B           620 kB
+PGV13/14 diagnostic | ├ ○ /forecasting                         145 B           620 kB
+PGV13/14 diagnostic | ├ ƒ /login                               6.79 kB        97.2 kB
+PGV13/14 diagnostic | ├ ○ /modeling                            146 B           620 kB
+PGV13/14 diagnostic | ├ ○ /navigator                           145 B           620 kB
+PGV13/14 diagnostic | ├ ○ /preprocessing                       146 B           620 kB
+PGV13/14 diagnostic | ├ ○ /tasks                               146 B           620 kB
+PGV13/14 diagnostic | ├ ○ /upload                              146 B           620 kB
+PGV13/14 diagnostic | └ ○ /validation                          146 B           620 kB
+PGV13/14 diagnostic | + First Load JS shared by all            87.5 kB
+PGV13/14 diagnostic |   ├ chunks/1dd3208c-dba42b62f914e3d9.js  53.6 kB
+PGV13/14 diagnostic |   ├ chunks/528-c06e500d7a8458ce.js       31.9 kB
+PGV13/14 diagnostic |   └ other shared chunks (total)          2.01 kB
+PGV13/14 diagnostic | 
+PGV13/14 diagnostic | 
+PGV13/14 diagnostic | ○  (Static)   prerendered as static content
+PGV13/14 diagnostic | ƒ  (Dynamic)  server-rendered on demand
+PGV13/14 diagnostic | 
+PGV13/14 diagnostic | 
+PGV13/14 diagnostic | > @cisstat/ts-analysis-standalone@0.1.0 build
+PGV13/14 diagnostic | > next build
+PGV13/14 diagnostic | 
+PGV13/14 diagnostic | ⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+PGV13/14 diagnostic |   ▲ Next.js 14.2.35
+PGV13/14 diagnostic | 
+PGV13/14 diagnostic |    Creating an optimized production build ...
+PGV13/14 diagnostic |  ✓ Compiled successfully
+PGV13/14 diagnostic |    Linting and checking validity of types ...
+PGV13/14 diagnostic |    Collecting page data ...
+PGV13/14 diagnostic | 
+PGV13/14 diagnostic | > Build error occurred
+PGV13/14 diagnostic | Error: ENOENT: no such file or directory, open '/workspace/scratch/bbbe047222c0/CISStat-ui-2f6b86e/apps/standalone/.next/server/pages-manifest.json'
+PGV13/14 diagnostic |     at async open (node:internal/fs/promises:639:25)
+PGV13/14 diagnostic |     at async Object.readFile (node:internal/fs/promises:1252:14)
+PGV13/14 diagnostic |     at async readManifest (/workspace/scratch/bbbe047222c0/CISStat-ui-2f6b86e/node_modules/next/dist/build/index.js:165:23)
+PGV13/14 diagnostic |     at async /workspace/scratch/bbbe047222c0/CISStat-ui-2f6b86e/node_modules/next/dist/build/index.js:1043:35
+PGV13/14 diagnostic |     at async Span.traceAsyncFn (/workspace/scratch/bbbe047222c0/CISStat-ui-2f6b86e/node_modules/next/dist/trace/trace.js:154:20)
+PGV13/14 diagnostic |     at async build (/workspace/scratch/bbbe047222c0/CISStat-ui-2f6b86e/node_modules/next/dist/build/index.js:368:9) {
+PGV13/14 diagnostic |   errno: -2,
+PGV13/14 diagnostic |   code: 'ENOENT',
+PGV13/14 diagnostic |   syscall: 'open',
+PGV13/14 diagnostic |   path: '/workspace/scratch/bbbe047222c0/CISStat-ui-2f6b86e/apps/standalone/.next/server/pages-manifest.json'
+PGV13/14 diagnostic | }
+PGV13/14 diagnostic | npm error Lifecycle script `build` failed with error:
+PGV13/14 diagnostic | npm error code 1
+PGV13/14 diagnostic | npm error path /workspace/scratch/bbbe047222c0/CISStat-ui-2f6b86e/apps/standalone
+PGV13/14 diagnostic | npm error workspace @cisstat/ts-analysis-standalone@0.1.0
+PGV13/14 diagnostic | npm error location /workspace/scratch/bbbe047222c0/CISStat-ui-2f6b86e/apps/standalone
+PGV13/14 diagnostic | npm error command failed
+PGV13/14 diagnostic | npm error command sh -c next build
+{"state": "FAIL", "passed": false, "task_certification": {"PGV-13": false, "PGV-14": false}, "failed_check": "web_builds", "failed_log": "/workspace/scratch/bbbe047222c0/svis11-1-ci-final/evidence/web_builds.log", "detail": "Local web_builds failed; inspect its log", "error_type": "ValueError"}

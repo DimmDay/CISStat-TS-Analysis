@@ -429,7 +429,7 @@ class TestSnapshotHonesty(Svis09HttpBase):
         identity = snapshot["result"]["print_identity"]
         self.assertEqual(identity["version"], "pgv.print_identity/2")
         self.assertTrue(identity["digest"])
-        self.assertEqual(identity["builder_version"], "visual_exports/4")
+        self.assertEqual(identity["builder_version"], "visual_exports/5")
 
     def test_legacy_latest_marker_honest(self):
         # Клиент БЕЗ result_ref (legacy) -- честная метка latest, не

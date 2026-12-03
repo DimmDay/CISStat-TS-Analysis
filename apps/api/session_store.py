@@ -191,6 +191,9 @@ class DatasetInfo:
     # safe_source_description; SP_V023-паритет -- без DSN/SQL/путей).
     # Имя файла НЕ подменяет первоисточник (§5.1).
     source_description: str = ""
+    # SVIS-11.1: only a server-validated demo card, not inferred from a name.
+    demo_id: str = ""
+    demo_version: str = ""
 
 
 @dataclass
@@ -327,7 +330,8 @@ class AnalysisSession:
     # SVIS-02 (upgrade_science_visual.md §6): доверенный metadata-слой
     # единиц/display names колонок: {имя: {display_name?, units?,
     # authority="analyst", version, updated_at, updated_by}}. Заполняется
-    # ТОЛЬКО явным ручным workflow (scientific_dataset_meta.set_column_meta,
+    # явным ручным workflow или серверной декларацией demo_catalog
+    # (scientific_dataset_meta.set_column_meta,
     # CAS по expected_version); единицы не выводятся из значений колонок;
     # неизвестное честно маркируется (column_units -> reason).
     # Персистится (сериализация ниже, урок F1: несериализованное поле

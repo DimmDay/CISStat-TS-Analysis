@@ -28,6 +28,7 @@ function validateFrozenModel(section: any): string | null {
     if (source.kind === "timeseries") {
       const d = source.data;
       if (!d || typeof d.column !== "string" || !d.column || !unit(d.units) || !Array.isArray(d.points) || !d.points.length || d.points.some((p: any) => !p || !finite(p.t) || !finite(p.y))) return "invalid frozen timeseries points/units";
+      if ((d.display_name != null && (typeof d.display_name !== 'string' || !d.display_name)) || (d.time_axis_policy != null && d.time_axis_policy !== 'utc-calendar/1')) return "invalid frozen timeseries presentation policy";
       if (d.gaps != null && (!Array.isArray(d.gaps) || d.gaps.some((g: any) => !g || !finite(g.prev_t) || !finite(g.next_t) || g.next_t <= g.prev_t))) return "invalid frozen gaps";
     } else if (source.kind === "scientific") {
       const p = source.presentation, data = source.series_data;
@@ -82,8 +83,8 @@ function SharedPrintBody({section, width, layout}: {section: any; width: number;
   if (section.shared_chart?.kind === "timeseries") {
     const data = section.shared_chart.data;
     return <section data-testid="shared-timeseries" style={{fontSize:PRINT_TYPE_SCALE.small}}>
-      {layout ? <div data-testid="science-plot-frame"><TimeSeriesLineChartBody axisLabelsOutside data={data} width={width} height={layout.single ? (layout.profileId === "figure-landscape" ? 420 : Math.round(layout.pageHeight * .375)) - 2*PRINT_TYPE_SCALE.small*1.25 : 500} fontSize={PRINT_TYPE_SCALE.small} chartId={`print-${section.section_id}`} /></div> : <TimeSeriesLineChartBody axisLabelsOutside data={data} width={width} height={420} fontSize={PRINT_TYPE_SCALE.small} chartId={`print-${section.section_id}`} />}
-      <p data-testid="shared-series-legend"><span aria-hidden="true" style={{display:"inline-block",width:64,borderTop:layout?"4px solid var(--chart-brand)":"4px solid var(--chart-blue)",marginRight:12}} />{data.column}</p>
+      {layout ? <div data-testid="science-plot-frame"><TimeSeriesLineChartBody legacyTimeAxis={data.time_axis_policy!=="utc-calendar/1"} axisLabelsOutside data={data} width={width} height={layout.single ? (layout.profileId === "figure-landscape" ? 420 : Math.round(layout.pageHeight * .375)) - 2*PRINT_TYPE_SCALE.small*1.25 : 500} fontSize={PRINT_TYPE_SCALE.small} chartId={`print-${section.section_id}`} /></div> : <TimeSeriesLineChartBody legacyTimeAxis={data.time_axis_policy!=="utc-calendar/1"} axisLabelsOutside data={data} width={width} height={420} fontSize={PRINT_TYPE_SCALE.small} chartId={`print-${section.section_id}`} />}
+      <p data-testid="shared-series-legend"><span aria-hidden="true" style={{display:"inline-block",width:64,borderTop:layout?"4px solid var(--chart-brand)":"4px solid var(--chart-blue)",marginRight:12}} />{data.display_name||data.column}</p>
       {!layout && describeCounts(data).map((text, i) => <p key={i} style={{margin:"4px 0"}}>{text}</p>)}
     </section>;
   }

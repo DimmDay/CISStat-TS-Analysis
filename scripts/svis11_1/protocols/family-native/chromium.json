@@ -1,0 +1,516 @@
+{
+  "passed": true,
+  "node": "v22.23.5",
+  "browser": "143.0.7499.0",
+  "scope": "host compiled worker/Chromium, no VM certification",
+  "cases": [
+    {
+      "name": "timeseries",
+      "passed": true,
+      "pages": 1,
+      "metrics": [
+        {
+          "width": 2480,
+          "height": 3508,
+          "slotWidth": 2197,
+          "slotHeight": 2207,
+          "scrollWidth": 2197,
+          "scrollHeight": 2207,
+          "notices": 1,
+          "noticeFont": 35.4167,
+          "minTickFont": 35.4167,
+          "paths": 1,
+          "svg": [
+            {
+              "width": 2196.53125,
+              "height": 1227.453125
+            }
+          ]
+        }
+      ],
+      "unit_count": 1
+    },
+    {
+      "name": "large-screen",
+      "passed": true,
+      "pages": 1,
+      "metrics": [
+        {
+          "width": 2480,
+          "height": 3508,
+          "slotWidth": 2197,
+          "slotHeight": 2207,
+          "scrollWidth": 2197,
+          "scrollHeight": 2207,
+          "notices": 1,
+          "noticeFont": 35.4167,
+          "minTickFont": 35.4167,
+          "paths": 1,
+          "svg": [
+            {
+              "width": 2196.53125,
+              "height": 1227.453125
+            }
+          ]
+        }
+      ],
+      "unit_count": 1
+    },
+    {
+      "name": "long-fields",
+      "passed": true,
+      "pages": 1,
+      "metrics": [
+        {
+          "width": 2480,
+          "height": 3508,
+          "slotWidth": 2197,
+          "slotHeight": 2130,
+          "scrollWidth": 2197,
+          "scrollHeight": 2130,
+          "notices": 1,
+          "noticeFont": 35.4167,
+          "minTickFont": 35.4167,
+          "paths": 1,
+          "svg": [
+            {
+              "width": 2196.53125,
+              "height": 1227.453125
+            }
+          ]
+        }
+      ],
+      "unit_count": 1
+    },
+    {
+      "name": "sampled",
+      "passed": true,
+      "pages": 1,
+      "metrics": [
+        {
+          "width": 2480,
+          "height": 3508,
+          "slotWidth": 2197,
+          "slotHeight": 2151,
+          "scrollWidth": 2197,
+          "scrollHeight": 2151,
+          "notices": 1,
+          "noticeFont": 35.4167,
+          "minTickFont": 35.4167,
+          "paths": 1,
+          "svg": [
+            {
+              "width": 2196.53125,
+              "height": 1227.453125
+            }
+          ]
+        }
+      ],
+      "unit_count": 1
+    },
+    {
+      "name": "figure",
+      "passed": true,
+      "expected_refusal": "render_content_overflow"
+    },
+    {
+      "name": "landscape",
+      "passed": true,
+      "pages": 1,
+      "metrics": [
+        {
+          "width": 3508,
+          "height": 2480,
+          "slotWidth": 3225,
+          "slotHeight": 1273,
+          "scrollWidth": 3225,
+          "scrollHeight": 1273,
+          "notices": 1,
+          "noticeFont": 35.4167,
+          "minTickFont": 35.4167,
+          "paths": 1,
+          "svg": [
+            {
+              "width": 3224.53125,
+              "height": 841.453125
+            }
+          ]
+        }
+      ],
+      "unit_count": 1
+    },
+    {
+      "name": "unknown-units",
+      "passed": true,
+      "pages": 1,
+      "metrics": [
+        {
+          "width": 2480,
+          "height": 3508,
+          "slotWidth": 2197,
+          "slotHeight": 2102,
+          "scrollWidth": 2197,
+          "scrollHeight": 2102,
+          "notices": 1,
+          "noticeFont": 35.4167,
+          "minTickFont": 35.4167,
+          "paths": 1,
+          "svg": [
+            {
+              "width": 2196.53125,
+              "height": 1227.453125
+            }
+          ]
+        }
+      ],
+      "unit_count": 1
+    },
+    {
+      "name": "table",
+      "passed": true,
+      "pages": 5,
+      "metrics": [
+        {
+          "width": 2480,
+          "height": 3508,
+          "slotWidth": 2197,
+          "slotHeight": 2246,
+          "scrollWidth": 2197,
+          "scrollHeight": 2246,
+          "notices": 1,
+          "noticeFont": 35.4167,
+          "minTickFont": null,
+          "paths": 0,
+          "svg": []
+        },
+        {
+          "width": 2480,
+          "height": 3508,
+          "slotWidth": 2197,
+          "slotHeight": 2246,
+          "scrollWidth": 2197,
+          "scrollHeight": 2246,
+          "notices": 1,
+          "noticeFont": 35.4167,
+          "minTickFont": null,
+          "paths": 0,
+          "svg": []
+        },
+        {
+          "width": 2480,
+          "height": 3508,
+          "slotWidth": 2197,
+          "slotHeight": 2246,
+          "scrollWidth": 2197,
+          "scrollHeight": 2246,
+          "notices": 1,
+          "noticeFont": 35.4167,
+          "minTickFont": null,
+          "paths": 0,
+          "svg": []
+        },
+        {
+          "width": 2480,
+          "height": 3508,
+          "slotWidth": 2197,
+          "slotHeight": 2246,
+          "scrollWidth": 2197,
+          "scrollHeight": 2246,
+          "notices": 1,
+          "noticeFont": 35.4167,
+          "minTickFont": null,
+          "paths": 0,
+          "svg": []
+        },
+        {
+          "width": 2480,
+          "height": 3508,
+          "slotWidth": 2197,
+          "slotHeight": 2246,
+          "scrollWidth": 2197,
+          "scrollHeight": 2246,
+          "notices": 1,
+          "noticeFont": 35.4167,
+          "minTickFont": null,
+          "paths": 0,
+          "svg": []
+        }
+      ],
+      "unit_count": 96
+    },
+    {
+      "name": "heatmap",
+      "passed": true,
+      "pages": 1,
+      "metrics": [
+        {
+          "width": 2480,
+          "height": 3508,
+          "slotWidth": 2197,
+          "slotHeight": 2246,
+          "scrollWidth": 2197,
+          "scrollHeight": 2246,
+          "notices": 1,
+          "noticeFont": 35.4167,
+          "minTickFont": null,
+          "paths": 0,
+          "svg": []
+        }
+      ],
+      "unit_count": 7
+    },
+    {
+      "name": "multi",
+      "passed": true,
+      "pages": 1,
+      "metrics": [
+        {
+          "width": 2480,
+          "height": 3508,
+          "slotWidth": 2197,
+          "slotHeight": 2197,
+          "scrollWidth": 2197,
+          "scrollHeight": 2197,
+          "notices": 1,
+          "noticeFont": 35.4167,
+          "minTickFont": 35.4167,
+          "paths": 2,
+          "svg": [
+            {
+              "width": 2196.53125,
+              "height": 1227.453125
+            }
+          ]
+        }
+      ],
+      "unit_count": 1
+    },
+    {
+      "name": "mixed",
+      "passed": true,
+      "pages": 4,
+      "metrics": [
+        {
+          "width": 2480,
+          "height": 3508,
+          "slotWidth": 2197,
+          "slotHeight": 2102,
+          "scrollWidth": 2197,
+          "scrollHeight": 2102,
+          "notices": 1,
+          "noticeFont": 35.4167,
+          "minTickFont": 35.4167,
+          "paths": 1,
+          "svg": [
+            {
+              "width": 2196.53125,
+              "height": 500
+            }
+          ]
+        },
+        {
+          "width": 2480,
+          "height": 3508,
+          "slotWidth": 2197,
+          "slotHeight": 2102,
+          "scrollWidth": 2197,
+          "scrollHeight": 2102,
+          "notices": 1,
+          "noticeFont": 35.4167,
+          "minTickFont": null,
+          "paths": 0,
+          "svg": []
+        },
+        {
+          "width": 2480,
+          "height": 3508,
+          "slotWidth": 2197,
+          "slotHeight": 2102,
+          "scrollWidth": 2197,
+          "scrollHeight": 2102,
+          "notices": 1,
+          "noticeFont": 35.4167,
+          "minTickFont": null,
+          "paths": 0,
+          "svg": []
+        },
+        {
+          "width": 2480,
+          "height": 3508,
+          "slotWidth": 2197,
+          "slotHeight": 2102,
+          "scrollWidth": 2197,
+          "scrollHeight": 2102,
+          "notices": 1,
+          "noticeFont": 35.4167,
+          "minTickFont": 35.4167,
+          "paths": 2,
+          "svg": [
+            {
+              "width": 2196.53125,
+              "height": 500
+            }
+          ]
+        }
+      ],
+      "unit_count": 8
+    },
+    {
+      "name": "p01",
+      "passed": true,
+      "pages": 4,
+      "metrics": [
+        {
+          "width": 2480,
+          "height": 3508,
+          "slotWidth": 2197,
+          "slotHeight": 2848,
+          "scrollWidth": 2197,
+          "scrollHeight": 2848,
+          "notices": 1,
+          "noticeFont": 35.4167,
+          "minTickFont": null,
+          "paths": 0,
+          "svg": []
+        },
+        {
+          "width": 2480,
+          "height": 3508,
+          "slotWidth": 2197,
+          "slotHeight": 2848,
+          "scrollWidth": 2197,
+          "scrollHeight": 2848,
+          "notices": 1,
+          "noticeFont": 35.4167,
+          "minTickFont": null,
+          "paths": 0,
+          "svg": []
+        },
+        {
+          "width": 2480,
+          "height": 3508,
+          "slotWidth": 2197,
+          "slotHeight": 2848,
+          "scrollWidth": 2197,
+          "scrollHeight": 2848,
+          "notices": 1,
+          "noticeFont": 35.4167,
+          "minTickFont": null,
+          "paths": 0,
+          "svg": []
+        },
+        {
+          "width": 2480,
+          "height": 3508,
+          "slotWidth": 2197,
+          "slotHeight": 2848,
+          "scrollWidth": 2197,
+          "scrollHeight": 2848,
+          "notices": 1,
+          "noticeFont": 35.4167,
+          "minTickFont": null,
+          "paths": 0,
+          "svg": []
+        }
+      ],
+      "unit_count": 62
+    },
+    {
+      "name": "p02",
+      "passed": true,
+      "pages": 3,
+      "metrics": [
+        {
+          "width": 2480,
+          "height": 3508,
+          "slotWidth": 2197,
+          "slotHeight": 2848,
+          "scrollWidth": 2197,
+          "scrollHeight": 2848,
+          "notices": 1,
+          "noticeFont": 35.4167,
+          "minTickFont": null,
+          "paths": 0,
+          "svg": []
+        },
+        {
+          "width": 2480,
+          "height": 3508,
+          "slotWidth": 2197,
+          "slotHeight": 2848,
+          "scrollWidth": 2197,
+          "scrollHeight": 2848,
+          "notices": 1,
+          "noticeFont": 35.4167,
+          "minTickFont": null,
+          "paths": 0,
+          "svg": []
+        },
+        {
+          "width": 2480,
+          "height": 3508,
+          "slotWidth": 2197,
+          "slotHeight": 2848,
+          "scrollWidth": 2197,
+          "scrollHeight": 2848,
+          "notices": 1,
+          "noticeFont": 35.4167,
+          "minTickFont": null,
+          "paths": 0,
+          "svg": []
+        }
+      ],
+      "unit_count": 66
+    },
+    {
+      "name": "legacy",
+      "passed": true,
+      "pages": 1,
+      "metrics": [
+        {
+          "width": 2400,
+          "height": 1500,
+          "slotWidth": 2117,
+          "slotHeight": 493,
+          "scrollWidth": 2117,
+          "scrollHeight": 493,
+          "notices": 0,
+          "noticeFont": null,
+          "minTickFont": null,
+          "paths": 0,
+          "svg": []
+        }
+      ]
+    },
+    {
+      "name": "legacy-v2",
+      "passed": true,
+      "pages": 1,
+      "metrics": [
+        {
+          "width": 2480,
+          "height": 3508,
+          "slotWidth": 2197,
+          "slotHeight": 2472,
+          "scrollWidth": 2197,
+          "scrollHeight": 2472,
+          "notices": 1,
+          "noticeFont": 35.4167,
+          "minTickFont": 35.4167,
+          "paths": 1,
+          "svg": [
+            {
+              "width": 2196,
+              "height": 420
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "true-overflow-and-page-budget",
+      "passed": true
+    }
+  ],
+  "network_requests": 0
+}

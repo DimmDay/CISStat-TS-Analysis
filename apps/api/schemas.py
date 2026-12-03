@@ -1111,6 +1111,8 @@ class TimeSeriesResponse(BaseModel):
     observed_end: Optional[int] = None
     selected_count: Optional[int] = None
     column: str
+    display_name: Optional[str] = None
+    time_axis_policy: Literal['utc-calendar/1'] = 'utc-calendar/1'
     date_column: str
     points: List[TimeSeriesPoint]
     sampled: bool

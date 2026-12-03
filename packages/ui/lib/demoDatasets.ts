@@ -24,7 +24,9 @@
 // (n=150, MS, 3 пропуска, 4 IQR-выброса, все значения > 0)
 // зафиксирован тестами demoDatasets.test.ts.
 //
-// РЕАЛИЗАЦИЯ: генерация CSV на клиенте (без нового backend-кода) --
+// SVIS-11.1: генерация CSV на клиенте; demo id/version и SHA256 проверяются
+// серверным reviewed catalog. Календарная арифметика явно UTC.
+// РЕАЛИЗАЦИЯ: генерация CSV на клиенте --
 // сгенерированная строка оборачивается в File и идёт через ТОТ ЖЕ
 // doUpload(file), что и обычный drag-and-drop (см. TsAnalysisUpload.tsx)
 // -- демо-режим использует РЕАЛЬНЫЙ пайплайн загрузки/детекции/валидации
@@ -62,13 +64,13 @@ function isoDate(d: Date): string {
 
 function addDays(base: Date, days: number): Date {
   const d = new Date(base);
-  d.setDate(d.getDate() + days);
+  d.setUTCDate(d.getUTCDate() + days);
   return d;
 }
 
 function addMonths(base: Date, months: number): Date {
   const d = new Date(base);
-  d.setMonth(d.getMonth() + months);
+  d.setUTCMonth(d.getUTCMonth() + months);
   return d;
 }
 
@@ -84,6 +86,8 @@ function toCsv(headers: string[], rows: (string | number)[][]): string {
   return lines.join("\n");
 }
 
+export const DEMO_CATALOG_VERSION = '1';
+
 export interface DemoDataset {
   id: string;
   name: string;
@@ -92,6 +96,7 @@ export interface DemoDataset {
   rowsLabel: string;
   description: string;
   fileName: string;
+  columnDescriptions?: Record<string, {display_name: string; units: string}>;
   generateCsv: () => string;
 }
 
@@ -228,6 +233,7 @@ export const DEMO_DATASETS: DemoDataset[] = [
     description:
       "Месячный ряд (тренд + годовая сезонность) с выбросами и пропусками -- быстрый прогон до «Прогнозирования» без нейро-моделей.",
     fileName: "forecast_monitor_synthetic_n150.csv",
+    columnDescriptions: {value: {display_name: "Синтетический показатель", units: "усл. ед."}},
     generateCsv: generateForecastMonitor,
   },
   {

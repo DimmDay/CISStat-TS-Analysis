@@ -117,8 +117,8 @@ def prepare_shared_snapshot(snapshot: dict[str, Any], data: dict[str, Any]) -> d
                 source = chart["data"]
                 section["axes"] = [
                     {"name": "Год" if source.get("time_kind") == "year_only" else "Время (UTC)", "scale": "time", "limits": None, "units": {"value": None, "reason": "not_applicable"}},
-                    {"name": "Значение", "scale": "linear", "limits": None, "units": deepcopy(source["units"])},
+                    {"name": source.get("display_name") or "Значение", "scale": "linear", "limits": None, "units": deepcopy(source["units"])},
                 ]
-                section["legend_ordering"] = [source["column"]]
+                section["legend_ordering"] = [source.get("display_name") or source["column"]]
                 section["units"] = [deepcopy(source["units"])]
     return out

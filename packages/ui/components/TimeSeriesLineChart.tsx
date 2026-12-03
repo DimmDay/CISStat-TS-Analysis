@@ -31,7 +31,7 @@
 
 import { Line, LineChart, CartesianGrid, Label, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { buildPeriodLabel } from "../lib/scientificUploadSource";
-import { formatAxisUnitsSuffix, type SpUnitsLike } from "../lib/scientificPresenters";
+import { computeCalendarTimeTicksMs, formatAxisUnitsSuffix, type SpUnitsLike } from "../lib/scientificPresenters";
 
 const BRAND = "var(--chart-brand)";
 const AXIS_TICK_STYLE = { fontSize: 11, fill: "var(--chart-axis-text)" };
@@ -57,6 +57,8 @@ export interface TimeSeriesChartData {
   observed_end?: number | null;
   selected_count?: number | null;
   column: string;
+  display_name?: string | null;
+  time_axis_policy?: 'utc-calendar/1';
   date_column: string;
   points: TimeSeriesPoint[];
   sampled: boolean;
@@ -109,6 +111,10 @@ const TICK_STEPS_MS: number[] = [
 ];
 
 export function computeUtcTicks(minT: number, maxT: number, targetCount = 7): number[] {
+  return computeCalendarTimeTicksMs(minT,maxT,targetCount);
+}
+
+function computeLegacyUtcTicks(minT: number, maxT: number, targetCount = 7): number[] {
   if (!Number.isFinite(minT) || !Number.isFinite(maxT)) return [];
   if (maxT <= minT) return [minT]; // одна дата/вырожденный диапазон
   let step = TICK_STEPS_MS[TICK_STEPS_MS.length - 1];
@@ -241,6 +247,7 @@ export function TimeSeriesLineChartBody({
   fontSize = 11,
   chartId,
   axisLabelsOutside = false,
+  legacyTimeAxis = false,
 }: {
   data: TimeSeriesChartData;
   width: number;
@@ -248,6 +255,7 @@ export function TimeSeriesLineChartBody({
   fontSize?: number;
   chartId?: string;
   axisLabelsOutside?: boolean;
+  legacyTimeAxis?: boolean;
 }) {
   const ts = data.points.map((p) => ({
     t: typeof p.t === "number" ? p.t : parseIsoAsUtcMs(p.x),
@@ -257,11 +265,11 @@ export function TimeSeriesLineChartBody({
   const scatter = data.render_mode === "scatter";
   const minT = plotData.length ? plotData[0].t : 0;
   const maxT = plotData.length ? plotData[plotData.length - 1].t : 1;
-  const ticks = computeUtcTicks(minT, maxT);
+  const ticks = legacyTimeAxis ? computeLegacyUtcTicks(minT,maxT) : computeUtcTicks(minT, maxT);
   const gran = tickGranularity(minT, maxT);
 
   const xTitle = data.time_kind === "year_only" ? "Год" : "Время (UTC)";
-  const yTitle = `Значение${formatAxisUnitsSuffix(data.units)}`;
+  const yTitle = `${data.display_name||'Значение'}${formatAxisUnitsSuffix(data.units)}`;
   return (<>
     {axisLabelsOutside && <p style={{fontSize,margin:0}}>{yTitle}</p>}
     <LineChart id={chartId} data={plotData} width={width} height={height} margin={{ top: fontSize > 11 ? 30 : 4, right: 16, bottom: fontSize > 11 ? 52 : 4, left: fontSize > 11 ? 44 : 0 }}>
@@ -301,7 +309,7 @@ export function TimeSeriesLineChartBody({
         formatter={(value: number | string | (number | string)[]) =>
           value == null || typeof value !== "number"
             ? ["нет данных (разрыв)", ""]
-            : [value.toFixed(4), data.column]
+            : [value.toFixed(4), data.display_name||data.column]
         }
       />
       <Line
@@ -341,6 +349,10 @@ export function TimeSeriesLineChart({ data, loading }: { data: TimeSeriesChartDa
           <TimeSeriesLineChartBody data={data} width={0} height={0} />
         </ResponsiveContainer>
       </div>
+      <p data-testid="timeseries-source-legend" className="text-xs mt-1.5">
+        <span aria-hidden="true" style={{display:'inline-block',width:24,borderTop:`2px solid ${BRAND}`,marginRight:6}} />
+        {data.display_name||data.column}
+      </p>
       <div className="text-[11px] text-neutral-500 mt-1.5">
         {describeCounts(data).map((line, index) => (
           <p key={index}>{line}</p>

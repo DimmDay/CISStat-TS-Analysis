@@ -563,6 +563,7 @@ def freeze_visual_result_best_effort(
     params: Optional[dict[str, Any]] = None,
     computed_at: Optional[str] = None,
     origin: str = "producer_freeze",
+    saved_response: Any = None,
 ) -> Optional[Any]:
     """Freeze ОДНОГО вида из фактического ответа (best-effort: любой
     сбой -- durable-receipt, None; научная операция не ломается).
@@ -574,11 +575,15 @@ def freeze_visual_result_best_effort(
             run_id,
             subject,
             view_id=view_id,
-            response=response,
+            response=saved_response.response if saved_response else response,
             session_id=session_id,
-            params=params,
-            computed_at=computed_at,
+            params=saved_response.params if saved_response else params,
+            computed_at=saved_response.computed_at if saved_response else computed_at,
             origin=origin,
+            extra_refs=_visual_producers.saved_visual_refs(saved_response) if saved_response else None,
+            source_facts=saved_response.source_facts if saved_response else None,
+            expected_context_id=saved_response.context_id if saved_response and saved_response.source_facts else None,
+            expected_data_revision=saved_response.data_revision if saved_response and saved_response.source_facts else None,
         )
     except Exception as exc:
         _record_failure(
@@ -601,6 +606,7 @@ def notify_visual_result(
     params: Optional[dict[str, Any]] = None,
     computed_at: Optional[str] = None,
     http_response: Any = None,
+    presentation_generated_at: Optional[str] = None,
 ) -> Optional[Any]:
     """PGV-03 (spec_passport_graphics_visual.md §6): фиксация print
     inputs (VisualResult/1) в момент выдачи фактического ответа.
@@ -639,10 +645,12 @@ def notify_visual_result(
         # PGV-03-FIX (F-P3C2): время производителя -- как есть; None --
         # честная запись «не сообщено» без подстановки wall-clock.
         computed_at=computed_at,
+        presentation_generated_at=presentation_generated_at,
     )
     if ref is None:
         return None  # честный пропуск: кэш не принял (нет run/dataset)
     artifacts: dict[str, Any] = {}
+    saved = _visual_producers.get_saved_visual_response(run_id, ref)
     for view_id in view_ids:
         artifact = freeze_visual_result_best_effort(
             run_id,
@@ -655,6 +663,7 @@ def notify_visual_result(
             # PGV-03-FIX (F-P3C2): как есть -- None -> честная причина
             # producer_not_reported (время вызова не подставляется).
             computed_at=computed_at,
+            saved_response=saved,
         )
         artifacts[view_id] = artifact
     outcome = SimpleNamespace(

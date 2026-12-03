@@ -1581,6 +1581,12 @@ def restore_run(request: Request, response: Response, run_id: str) -> RestoreRes
     )
 
     restore_kind = resolve_restore_source_kind(source.meta)
+    try:
+        run_source = get_dataset_file_store().load_run_source(run.run_id, run.dataset_fingerprint)
+    except ValueError as exc:
+        raise HTTPException(409, detail='Сохранённые сведения об источнике повреждены; загрузите датасет повторно.') from exc
+    if run_source:
+        restore_kind = run_source['source_kind']
     session.set_dataset(
         DatasetInfo(
             dataset_id=str(uuid4()),
@@ -1591,10 +1597,18 @@ def restore_run(request: Request, response: Response, run_id: str) -> RestoreRes
             dataset_fingerprint=run.dataset_fingerprint,
             source_kind=restore_kind,
             source_description=safe_source_description(restore_kind) or "",
+            demo_id=str((run_source or {}).get('demo_id') or ''),
+            demo_version=str((run_source or {}).get('demo_version') or ''),
         ),
         df,
     )
     session.run_id = run.run_id  # run переживает cookie -- приёмка плана
+    # Original author declarations only; no lookup in today's demo catalog.
+    if run_source and isinstance(run_source.get('column_metadata'), dict):
+        session.column_metadata = {
+            k:dict(v) for k,v in run_source['column_metadata'].items()
+            if k in df.columns and isinstance(v,dict)
+        }
 
     # DOCLOG-0 (§15.1): restore проверил владение (gate выше); новая
     # сессия НАСЛЕДУЕТ субъект владельца bound-запуска -- это

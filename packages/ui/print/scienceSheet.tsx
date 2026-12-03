@@ -30,6 +30,7 @@ export function ScienceDatasetLine({facts,compact=false}:{facts:any;compact?:boo
 function Fact({label,children}:{label:string;children:React.ReactNode}){return <p><strong>{label}: </strong>{children}</p>;}
 export function ScienceSheetContents({snapshot,pageIndex,pageCount,documentMode,children}:{snapshot:any;pageIndex:number;pageCount:number;documentMode:boolean;children:React.ReactNode}){
  const m=snapshot.science_metadata??{},subject=m.subject??{},c=m.coverage??{};
+ const currentCaption=m.caption_policy==='svis11.1/1';
  const compact=snapshot.print.profile_id==='figure-landscape';
  const units=[...new Set((subject.units??[]).map((u:any)=>formatUnitsText(u)).filter(Boolean))].join('; ')||'единицы не зафиксированы';
  const sameRange=c.observed_start!=null&&c.observed_start===c.displayed_start&&c.observed_end===c.displayed_end;
@@ -48,7 +49,7 @@ export function ScienceSheetContents({snapshot,pageIndex,pageCount,documentMode,
    <h1 style={{fontSize:compact?ptToPx(14):PRINT_TYPE_SCALE.title,lineHeight:1.15,margin:'0 0 12px',fontWeight:700}}>{snapshot.display.title}</h1>
    <div data-testid="print-meta" style={{display:'flex',flexDirection:'column',gap:6}}>
     <ScienceDatasetLine facts={m} compact={compact}/>
-    <Fact label="Исследуемый признак">{subject.name||'не зафиксирован'}; {units}</Fact>
+    <Fact label="Исследуемый признак">{currentCaption&&subject.display_name?`${subject.display_name} (${subject.name})`:subject.name||'не зафиксирован'}; {units}</Fact>
     <Fact label="Структура данных">{STRUCTURE_LABELS[subject.mode]||'не зафиксирована'}{subject.date_column?`; временная колонка: ${subject.date_column}`:''}{subject.entity_column?`; сущность: ${subject.entity_column}`:''}{subject.entity_id?`; выбрано: ${subject.entity_id}`:''}</Fact>
     <Fact label={sameRange?'Период наблюдений и показа':'Период наблюдений'}>{period(c.observed_start,c.observed_end,c.time_kind)}</Fact>
     {!sameRange&&<Fact label="Показанный период">{period(c.displayed_start,c.displayed_end,c.time_kind)}</Fact>}
@@ -59,7 +60,7 @@ export function ScienceSheetContents({snapshot,pageIndex,pageCount,documentMode,
   <div data-testid="print-page-content" style={{flex:'1 1 auto',minHeight:0}}>{children}</div>
   <footer data-testid="print-footer" style={{flexShrink:0,borderTop:`1px solid ${PRINT_PALETTE.border}`,paddingTop:12,fontSize:PRINT_TYPE_SCALE.small,display:'flex',flexDirection:'column',gap:6}}>
    <p>Метод: {method}.{params.length>0?' '+params.map(([k,v])=>`${PARAMETER_LABELS[k]}: ${String(v)}`).join('; '):''}{extraParams?' Дополнительные параметры — в метаданных результата.':''}</p>
-   {!documentMode&&<p>Расчёт: {scienceTimestamp(snapshot.times.computed_at)}. Результат зафиксирован: {scienceTimestamp(snapshot.times.captured_at)}.</p>}
+   {!documentMode&&<p>{currentCaption&&snapshot.method?.method==='timeseries_points'?'Представление сформировано: ':currentCaption?'Расчёт завершён: ':'Расчёт: '}{scienceTimestamp(currentCaption&&snapshot.method?.method==='timeseries_points'?m.timing?.prepared_at:snapshot.times.computed_at)}. Результат зафиксирован: {scienceTimestamp(snapshot.times.captured_at)}.</p>}
    {!compact&&<p>Печать запрошена: {scienceTimestamp(snapshot.times.render_requested_at)}.</p>}
    <p>Версия данных: {snapshot.refs?.data_revision??snapshot.expected_context?.data_revision??'не зафиксирована'}. Результат: {String(snapshot.result?.result_ref||snapshot.identity?.digest||'не зафиксирован').slice(0,16)}. {printProfileLabel(snapshot.print.profile_id)}.</p>
    {warnings.length>0&&<div data-testid="print-notes"><strong>Ограничения:</strong><ul>{warnings.map((note,i)=><li key={i}>{note}</li>)}</ul></div>}
@@ -104,7 +105,9 @@ export function scienceSheetError(snapshot:any):string|null{
  for(const k of ['input_rows','valid_pairs','selected_rows','displayed_points','displayed_rows','matrix_rows','matrix_columns']){
   const n=m.coverage[k];if(n!=null&&(!Number.isInteger(n)||n<0))return 'invalid science coverage';
  }
- for(const [group,keys] of [['dataset',['name','dataset_id']],['subject',['name','date_column','entity_column','entity_id','mode']]] as const){
+ if(m.caption_policy!=null&&m.caption_policy!=='svis11.1/1')return 'unknown science caption policy';
+ if(m.caption_policy&&(!m.timing||typeof m.timing!=='object'||Array.isArray(m.timing)||(m.timing.prepared_at!=null&&typeof m.timing.prepared_at!=='string')))return 'invalid science timing';
+ for(const [group,keys] of [['dataset',['name','dataset_id']],['subject',['name','display_name','date_column','entity_column','entity_id','mode']]] as const){
   if(keys.some(k=>m[group][k]!=null&&typeof m[group][k]!=='string'))return 'invalid science labels';
  }
  if(m.dataset.source_kind!=null&&!['file','db','demo'].includes(m.dataset.source_kind))return 'invalid science source kind';

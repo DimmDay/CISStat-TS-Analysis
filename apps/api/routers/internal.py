@@ -9,7 +9,7 @@ AUTH-11: named AuthSession, current Account/object/operation guard одинак�
 от durable scoped programmatic API keys.
 """
 from apps.api.scientific import ScientificRoute, scientific_guard
-from fastapi import APIRouter, UploadFile, File, HTTPException, Request, Response, Depends
+from fastapi import APIRouter, UploadFile, File, Form, HTTPException, Request, Response, Depends
 import pandas as pd
 
 from apps.api.upload_common import handle_upload
@@ -67,9 +67,10 @@ def get_regularity(payload: RegularityRequest):
     }
 
 @router.post("/upload", response_model=UploadResponse)
-async def upload_file(request: Request, response: Response, file: UploadFile = File(...)):
+async def upload_file(request: Request, response: Response, file: UploadFile = File(...),
+                      demo_id: str | None = Form(None), demo_version: str | None = Form(None)):
     # Логика — в upload_common.py (общая с public.py, не дублируем).
-    return await handle_upload(file, request, response)
+    return await handle_upload(file, request, response, demo_id=demo_id, demo_version=demo_version)
 
 
 # ── Управление правилами (зеркало public без API-ключа) ──────

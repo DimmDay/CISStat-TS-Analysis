@@ -140,3 +140,20 @@ data_digest} с честными причинами (db → `source_without_file
   run — приёмка SVIS-13 (здесь: resolve-правило и паритет полей).
 - Перенос producers на научное представление (потребление блока
   `dataset` и слоя единиц в payload'ах) — SVIS-04/09/10.
+
+
+## Дополнение SVIS-11.1 (03.12.2026)
+
+Для четырёх browser CSV-карточек происхождение подтверждается серверным
+catalog id/version/filename/SHA256. `authority="demo_catalog"` — отдельная
+явная авторская декларация синтетических единиц/display name; ручной workflow
+по-прежнему пишет `analyst`. Неизвестные единицы других демо не угадываются.
+Валидированные декларации применяются до первого сохранения/промоушена и
+переживают session JSON. Per-run source sidecar отделяет происхождение от
+общего файла по content hash; run-restore читает исходный снимок.
+
+Eager и lazy freeze используют один SavedVisualResponse. Новый result_ref
+с `svis.source/2` учитывает dataset identity и column description values,
+старый прямой ref без source_facts сохраняет прежнюю формулу. Dataset/column
+снимок копируется глубоко; export не читает актуальные описания. Изменение
+метаданных создаёт новую идентичность без переписывания истории.

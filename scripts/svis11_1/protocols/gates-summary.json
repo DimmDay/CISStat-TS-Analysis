@@ -1,0 +1,319 @@
+{
+  "base": "2f6b86e8f3740d0f9acd35acfd5c29f8844bc020",
+  "required_gate_count": 51,
+  "all_passed": true,
+  "gates": [
+    {
+      "gate": "svis-sheet",
+      "state": "PASS",
+      "seconds": 19.2
+    },
+    {
+      "gate": "svis-print",
+      "state": "PASS",
+      "seconds": 17.5
+    },
+    {
+      "gate": "svis-contract",
+      "state": "PASS",
+      "seconds": 3.5
+    },
+    {
+      "gate": "svis-scenes",
+      "state": "PASS",
+      "seconds": 5.4
+    },
+    {
+      "gate": "svis-dataset-meta",
+      "state": "PASS",
+      "seconds": 4.8
+    },
+    {
+      "gate": "svis-temporal",
+      "state": "PASS",
+      "seconds": 8.2
+    },
+    {
+      "gate": "svis-primitives",
+      "state": "PASS",
+      "seconds": 6.0
+    },
+    {
+      "gate": "svis-upload-source",
+      "state": "PASS",
+      "seconds": 20.3
+    },
+    {
+      "gate": "svis-validation-preprocessing",
+      "state": "PASS",
+      "seconds": 11.6
+    },
+    {
+      "gate": "svis-eda",
+      "state": "PASS",
+      "seconds": 8.7
+    },
+    {
+      "gate": "svis-modeling",
+      "state": "PASS",
+      "seconds": 24.5
+    },
+    {
+      "gate": "svis-freeze",
+      "state": "PASS",
+      "seconds": 7.3
+    },
+    {
+      "gate": "pgv-png-overflow",
+      "state": "PASS",
+      "seconds": 13.5
+    },
+    {
+      "gate": "admin-resources",
+      "state": "PASS",
+      "seconds": 13.2
+    },
+    {
+      "gate": "pgv-png-ssr",
+      "state": "PASS",
+      "seconds": 11.2
+    },
+    {
+      "gate": "pgv-png",
+      "state": "PASS",
+      "seconds": 10.3
+    },
+    {
+      "gate": "pgv16",
+      "state": "PASS",
+      "seconds": 7.5
+    },
+    {
+      "gate": "pgv1314cert",
+      "state": "PASS",
+      "seconds": 251.9
+    },
+    {
+      "gate": "pgv14",
+      "state": "PASS",
+      "seconds": 67.2
+    },
+    {
+      "gate": "personal-demo",
+      "state": "PASS",
+      "seconds": 5.4
+    },
+    {
+      "gate": "kabinet-demo-cert",
+      "state": "PASS",
+      "seconds": 19.7
+    },
+    {
+      "gate": "warmup",
+      "state": "PASS",
+      "seconds": 3.5
+    },
+    {
+      "gate": "authcert",
+      "state": "PASS",
+      "seconds": 0.0
+    },
+    {
+      "gate": "auth25",
+      "state": "PASS",
+      "seconds": 0.5
+    },
+    {
+      "gate": "auth24",
+      "state": "PASS",
+      "seconds": 0.5
+    },
+    {
+      "gate": "auth23",
+      "state": "PASS",
+      "seconds": 0.5
+    },
+    {
+      "gate": "auth22",
+      "state": "PASS",
+      "seconds": 0.3
+    },
+    {
+      "gate": "auth21",
+      "state": "PASS",
+      "seconds": 0.3
+    },
+    {
+      "gate": "auth20",
+      "state": "PASS",
+      "seconds": 0.3
+    },
+    {
+      "gate": "auth19",
+      "state": "PASS",
+      "seconds": 0.5
+    },
+    {
+      "gate": "auth18",
+      "state": "PASS",
+      "seconds": 0.3
+    },
+    {
+      "gate": "auth17",
+      "state": "PASS",
+      "seconds": 0.6
+    },
+    {
+      "gate": "auth16",
+      "state": "PASS",
+      "seconds": 0.3
+    },
+    {
+      "gate": "auth15",
+      "state": "PASS",
+      "seconds": 0.3
+    },
+    {
+      "gate": "auth14",
+      "state": "PASS",
+      "seconds": 5.2
+    },
+    {
+      "gate": "auth13",
+      "state": "PASS",
+      "seconds": 1.6
+    },
+    {
+      "gate": "auth12",
+      "state": "PASS",
+      "seconds": 0.1
+    },
+    {
+      "gate": "auth11",
+      "state": "PASS",
+      "seconds": 3.0
+    },
+    {
+      "gate": "auth10",
+      "state": "PASS",
+      "seconds": 0.4
+    },
+    {
+      "gate": "auth09",
+      "state": "PASS",
+      "seconds": 0.6
+    },
+    {
+      "gate": "auth08",
+      "state": "PASS",
+      "seconds": 0.6
+    },
+    {
+      "gate": "auth06",
+      "state": "PASS",
+      "seconds": 11.1
+    },
+    {
+      "gate": "auth07",
+      "state": "PASS",
+      "seconds": 10.6
+    },
+    {
+      "gate": "auth05",
+      "state": "PASS",
+      "seconds": 0.7
+    },
+    {
+      "gate": "auth04",
+      "state": "PASS",
+      "seconds": 2.8
+    },
+    {
+      "gate": "auth03",
+      "state": "PASS",
+      "seconds": 0.9
+    },
+    {
+      "gate": "auth02",
+      "state": "PASS",
+      "seconds": 0.2
+    },
+    {
+      "gate": "auth01",
+      "state": "PASS",
+      "seconds": 2.3
+    },
+    {
+      "gate": "auth00",
+      "state": "PASS",
+      "seconds": 85.2
+    },
+    {
+      "gate": "rules",
+      "state": "PASS",
+      "seconds": 0.8
+    },
+    {
+      "gate": "jest",
+      "state": "PASS",
+      "seconds": 131.4
+    }
+  ],
+  "jest": {
+    "success": true,
+    "numPassedTests": 3581,
+    "numFailedTests": 0,
+    "numPendingTests": 2,
+    "numPassedTestSuites": 313
+  },
+  "ci": {
+    "passed": true,
+    "checks": [
+      "workspace_dependencies",
+      "renderer_build",
+      "pytest",
+      "print_jest",
+      "typography",
+      "windows_parity",
+      "routes",
+      "inventory",
+      "typecheck",
+      "web_builds"
+    ],
+    "pytest_cases": 168,
+    "print_jest_cases": 428
+  },
+  "native": {
+    "passed": true,
+    "scope": "SVIS-11.1 host HTTP source/compiled worker/Chromium; no VM certificate",
+    "cases": [
+      {
+        "name": "real-demo-upload-eager-freeze-print",
+        "passed": true,
+        "ticks": [
+          "2014-01-01",
+          "2016-01-01",
+          "2018-01-01",
+          "2020-01-01",
+          "2022-01-01",
+          "2024-01-01"
+        ],
+        "points": 147,
+        "gaps": 3,
+        "metrics": {
+          "width": 2480,
+          "height": 3508,
+          "overflow": false
+        },
+        "sha256": "595751f6a3245905f5aada001a2b799ba096c992c9fcb267058aa2a5978fcab0"
+      },
+      {
+        "name": "immutable-historical-SSR",
+        "passed": true,
+        "count": 15
+      }
+    ],
+    "network_requests": 0
+  },
+  "scope": "Local/host proof; no live PostgreSQL or PGV13/14 VM certification"
+}

@@ -4,7 +4,7 @@
 и прямая интеграция в сторонние ИТ-системы). Авторизация по API-ключу.
 """
 from apps.api.scientific import ScientificRoute, scientific_guard
-from fastapi import APIRouter, UploadFile, File, Depends, HTTPException, Request, Response
+from fastapi import APIRouter, UploadFile, File, Form, Depends, HTTPException, Request, Response
 import pandas as pd
 
 from apps.api.auth import require_api_key
@@ -179,8 +179,9 @@ def update_rules(payload: RulesUpdateRequest):
 
 
 @router.post("/upload", response_model=UploadResponse)
-async def upload_file(request: Request, response: Response, file: UploadFile = File(...)):
+async def upload_file(request: Request, response: Response, file: UploadFile = File(...),
+                      demo_id: str | None = Form(None), demo_version: str | None = Form(None)):
     # Логика — в upload_common.py (общая с internal.py, не дублируем).
     # Обновляет AnalysisSession (session_store.py) через cookie сессии,
     # чтобы Home page знала об активном датасете после F5.
-    return await handle_upload(file, request, response)
+    return await handle_upload(file, request, response, demo_id=demo_id, demo_version=demo_version)

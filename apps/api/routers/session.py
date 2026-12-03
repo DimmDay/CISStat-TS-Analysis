@@ -1824,8 +1824,11 @@ def get_dataset_timeseries(column: str, date_column: str, request: Request, resp
         raise HTTPException(status_code=422, detail=f"Колонка '{column}' не числовая -- график недоступен")
 
     result = build_timeseries_points(df[date_column], df[column])
+    from apps.api.scientific_dataset_meta import get_column_meta
+    description = get_column_meta(session, column) or {}
     payload = TimeSeriesResponse(
         column=column,
+        display_name=description.get('display_name'),
         date_column=date_column,
         points=[TimeSeriesPoint(**p) for p in result["points"]],
         sampled=result["sampled"],
@@ -1861,6 +1864,7 @@ def get_dataset_timeseries(column: str, date_column: str, request: Request, resp
         response=payload.model_dump(mode="json"),
         params={"selected_column": column},
         http_response=response,
+        presentation_generated_at=_promotion._now_iso(),
     )
     return payload
 

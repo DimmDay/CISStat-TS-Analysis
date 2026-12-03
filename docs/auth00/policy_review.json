@@ -7587,7 +7587,7 @@
     "storage:datasets": {
       "policy": "storage.internal",
       "stage": "storage",
-      "resource": "uploads + checkpoints",
+      "resource": "uploads + per-run source provenance + checkpoints",
       "effects": [
         "file_read",
         "file_write"
@@ -8635,12 +8635,12 @@
       "id": "storage:datasets",
       "kind": "storage",
       "method": "CALL",
-      "path": "{CISSTAT_DATA_DIR|repo/data}/uploads/{fingerprint}{ext}; checkpoints/{run_id}/{checkpoint_id}.csv",
+      "path": "{CISSTAT_DATA_DIR|repo/data}/uploads/{fingerprint}{ext}; uploads/run-sources/{sha256(run_id)}.json; checkpoints/{run_id}/{checkpoint_id}.csv",
       "operation": "storage:datasets",
       "evidence": [
         {
           "source": "apps/api/research_runs.py",
-          "line": 2785,
+          "line": 3048,
           "symbol": "DatasetFileStore"
         }
       ]
@@ -9564,6 +9564,7 @@
     }
   ],
   "reviewed_sources": [
+    ".gitattributes",
     ".github/workflows/admin_resources.yml",
     ".github/workflows/auth00.yml",
     ".github/workflows/auth11.yml",
@@ -9634,6 +9635,7 @@
     "apps/api/billing/resource_admin.py",
     "apps/api/billing/resource_contract.py",
     "apps/api/billing/resource_migrations.py",
+    "apps/api/data/demo_catalog.json",
     "apps/api/delivery_outbox.py",
     "apps/api/document_jobs.py",
     "apps/api/document_lifecycle.py",
@@ -9792,6 +9794,7 @@
     "docs/svis09_freeze_adr.md",
     "docs/svis10_shared_print_adr.md",
     "docs/svis10_vm.md",
+    "docs/svis11_1_design.md",
     "docs/svis11_design.md",
     "docs/svis11_vm.md",
     "package-lock.json",
@@ -9890,6 +9893,7 @@
     "packages/ui/components/svis08-source-wiring.test.tsx",
     "packages/ui/components/svis09-export-wiring.test.tsx",
     "packages/ui/components/svis11-profile.test.tsx",
+    "packages/ui/components/svis11_1-demo-upload.test.tsx",
     "packages/ui/components/upload-png-date-context.test.tsx",
     "packages/ui/context/AppShellContext.tsx",
     "packages/ui/context/AuthContext.tsx",
@@ -9906,6 +9910,7 @@
     "packages/ui/lib/browserTransport.ts",
     "packages/ui/lib/demo-cert.test.ts",
     "packages/ui/lib/demo.ts",
+    "packages/ui/lib/demoDatasets.ts",
     "packages/ui/lib/documentation.ts",
     "packages/ui/lib/exportErrors.ts",
     "packages/ui/lib/forecasting.ts",
@@ -9929,6 +9934,7 @@
     "packages/ui/lib/scientificUploadSource.test.ts",
     "packages/ui/lib/scientificUploadSource.ts",
     "packages/ui/lib/scientificValidationSource.ts",
+    "packages/ui/lib/svis11_1.test.tsx",
     "packages/ui/lib/tasks.ts",
     "packages/ui/lib/team.ts",
     "packages/ui/lib/visualExports.errors.test.ts",
@@ -9984,6 +9990,7 @@
     "scripts/personal_demo/migrate.py",
     "scripts/personal_demo/requirements.txt",
     "scripts/personal_demo/verify_postgres.py",
+    "scripts/pgv03cert/test_p3cert_oracle_api.py",
     "scripts/pgv1314cert/cifix/verify_ci_local.py",
     "scripts/pgv1314cert/extra_client.py",
     "scripts/pgv1314cert/jest-cases.json",
@@ -10072,6 +10079,11 @@
     "scripts/svis11/legacy_parity.cjs",
     "scripts/svis11/run.py",
     "scripts/svis11/validate_archives.py",
+    "scripts/svis11_1/demo_catalog.cjs",
+    "scripts/svis11_1/legacy-ssr.json",
+    "scripts/svis11_1/native.cjs",
+    "scripts/svis11_1/run.py",
+    "scripts/svis11_1/source_fixture.py",
     "spec_auth.md",
     "spec_auth_architecture.md",
     "spec_billing_accounts.md",
@@ -10085,6 +10097,7 @@
     "tests/api/test_svis07_eda_http.py",
     "tests/api/test_svis08_modeling_http.py",
     "tests/api/test_svis09_export_binding_http.py",
+    "tests/api/test_svis11_1_source_acceptance.py",
     "tests/fixtures/pgv_png_ssr/upload.chart.series.json",
     "tests/fixtures/pgv_png_ssr/upload.distribution.histogram.json",
     "tests/fixtures/pgv_png_ssr/upload.overview.tech_table.json",

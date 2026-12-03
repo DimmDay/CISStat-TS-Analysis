@@ -1,0 +1,81 @@
+{
+  "base": "2f6b86e8f3740d0f9acd35acfd5c29f8844bc020",
+  "scope": "Compiled clean base, all retained SVIS-11 native inputs including v1/v2/science-sheet/1/P01/P02",
+  "cases": [
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/figure.json",
+      "payload_sha256": "68464148d33c4f6292fc2c0a584d2af3b86f111b16a0731d9fb0bbf5adaa655d",
+      "html_sha256": "08e26e6f81806dea7c4522ec4a8c1907ed15457476beae59a9c1a83c0ff52599"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/heatmap.json",
+      "payload_sha256": "750742a81a8ea89f7897dbf54d4745e2b3bbded03dd74015b18a3a6facf52f82",
+      "html_sha256": "ad88319686c42a98ae0e7f05805f0646b0f41e6d92e4d32088e5478c2607f964"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/landscape.json",
+      "payload_sha256": "188ff39455a692f492158d958c8865f7dd21905b89e6023d92c386e7f510cf49",
+      "html_sha256": "0fddea75ebd4fb0bbaf82d11a322ecfebe57dc833de28a17c2cf9529a976d607"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/large-screen.json",
+      "payload_sha256": "b2145b4def37fecacc4064d0a5576481636bc8ef524386ce9bc37d470c717f75",
+      "html_sha256": "3087c687e77ca015bffc9f50400bdf795148c5caa96f27fc8596472b058a4ceb"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/legacy-v2.json",
+      "payload_sha256": "5a9fe614a58cf8ec9ef84d2ec12e0d431851aeee7cddcf8e9bbc4a58565bd02f",
+      "html_sha256": "36a89b368b991b71380fca5035f0bc4066b394bd72f790b51ef7ba056648ce27"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/legacy.json",
+      "payload_sha256": "d53bbb33111268d2ec8df3a86b123bb6e924343b7fe1d1cc8d33afe9804ca8cb",
+      "html_sha256": "33cdb90483cdd49a42827d2db1c18a7011dcaa2d56f3bda0bc6d019f61bd5ba9"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/long-fields.json",
+      "payload_sha256": "9d35a5ce32f1809530c0c8e4a8c76457d7a6a1d909f8ebd271c4bafd2fc01225",
+      "html_sha256": "15c433dd4a204523fec8c5ec19ff678eff1f5548360682879ca258e295fe2cc5"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/mixed.json",
+      "payload_sha256": "865075a7f83e0a60d1a0b3065050364b013e994227c6da1313ea88a4eae74f49",
+      "html_sha256": "e4c5d0697b184a1a3f10d90f87307766ef4c8f2e8a24a8cde49dfc71d749583c"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/multi.json",
+      "payload_sha256": "b0d1d873fe00da65b2e77251256d2e2ea073e222fcca123cafeea6bb45035a76",
+      "html_sha256": "bc98cd48c6c1b87f2776390cb047035459289d1be9b4f402a9b6d2328e5deab0"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/p01.json",
+      "payload_sha256": "a7ae085a4f36227165385974be6ad7b330d614aa120257ea1dcd6d2518ce787c",
+      "html_sha256": "e671a8d2c6f8ee7ab9bdcefe470e35f3c0658dadc2cf92413264803663160318"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/p02.json",
+      "payload_sha256": "7a1c864df8f70e1e58b17422ffcdf77eae6b361174cae9e28dce2a230536b85b",
+      "html_sha256": "bd942cf23bd712ee34ceb1262e292e593f999cdf5ac02cb1abe68768ba6be8a5"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/sampled.json",
+      "payload_sha256": "24f3ee7bc216b096b41745729547f05f831af92b86922bca1b4236d20308cc4b",
+      "html_sha256": "b7e77d30de30430b4943fbacfec7fa73fe43cede1e7f24272acade8f97c57e77"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/table.json",
+      "payload_sha256": "f9ae8b74e3777aa8a2518840386a8f72540918389badf5cae540086b9586948a",
+      "html_sha256": "acbfef200972e046d7a6ce5d989469ddad6c57e34fad994d5ceb6d8c075e272e"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/timeseries.json",
+      "payload_sha256": "fb53636b0aca846ab153f8be19ed68a43fe60623aba85608298539033ae42139",
+      "html_sha256": "3087c687e77ca015bffc9f50400bdf795148c5caa96f27fc8596472b058a4ceb"
+    },
+    {
+      "path": "scripts/svis11/protocols/native/fixtures/unknown-units.json",
+      "payload_sha256": "39f38af0629342811c230ae2d49ee6e1b08eee6c8b26f6d1edf05d335a7ba38f",
+      "html_sha256": "b00d4ab223a69adaf812bc791ac1591cfb682065c2b742966abd3d97fc6d50af"
+    }
+  ]
+}

@@ -206,6 +206,30 @@ export function computeTimeTicksMs(minT: number, maxT: number, targetCount = 7):
   return ticks;
 }
 
+/** SVIS-11.1: UTC month/year boundaries; a month is not 30 fixed days.
+ * Kept separate from fixed-ms for immutable historical print inputs. */
+export function computeCalendarTimeTicksMs(minT: number, maxT: number, targetCount = 7): number[] {
+  if (!Number.isFinite(minT) || !Number.isFinite(maxT) || Math.abs(minT)>8.64e15 || Math.abs(maxT)>8.64e15) return [];
+  if (maxT <= minT) return [minT];
+  const count = Number.isFinite(targetCount) ? Math.max(2,Math.min(100,Math.floor(targetCount))) : 7;
+  if ((maxT-minT)/(count-1) <= 14*86400000) return computeTimeTicksMs(minT,maxT,count);
+  const lo=new Date(minT),hi=new Date(maxT);
+  const firstMonth=lo.getUTCFullYear()*12+lo.getUTCMonth();
+  const lastMonth=hi.getUTCFullYear()*12+hi.getUTCMonth();
+  const steps=[1,2,3,6,12,24,60,120];
+  while(steps[steps.length-1]<(lastMonth-firstMonth)) steps.push(steps[steps.length-1]*2);
+  for(const step of steps){
+    const ticks:number[]=[];
+    for(let month=Math.ceil(firstMonth/step)*step;month<=lastMonth;month+=step){
+      const d=new Date(0);d.setUTCFullYear(Math.floor(month/12),((month%12)+12)%12,1);
+      const t=d.getTime();if(t>=minT&&t<=maxT)ticks.push(t);
+      if(ticks.length>count)break;
+    }
+    if(ticks.length&&ticks.length<=count)return ticks;
+  }
+  return [minT];
+}
+
 /** Гранулярность подписи тиков по выбранному шагу лестницы. */
 export function timeTickGranularity(minT: number, maxT: number): SpTimeGranularity {
   if (!Number.isFinite(minT) || !Number.isFinite(maxT) || maxT <= minT) return "day";

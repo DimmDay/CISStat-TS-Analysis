@@ -1,0 +1,141 @@
+PASS scripts/pgv07cert/test_p7cert_oracles.test.tsx
+PASS apps/print-renderer/src/rendererCore.test.ts
+PASS packages/ui/print/printLayout.test.tsx
+PASS packages/ui/print/printPassport.test.tsx
+PASS apps/print-renderer/src/pageSetWorker.test.ts
+PASS apps/print-renderer/src/pageSet.test.ts
+PASS scripts/pgv08cert/test_p8cert_oracles.test.ts
+PASS apps/print-renderer/src/transportCancel.test.ts
+{"ts_level":"info","event":"render_cancelled","renderer_version":"print-renderer/1","request_id":"smoke-cyrillic"}
+{"ts_level":"info","event":"render_ok","renderer_version":"print-renderer/1","request_id":"pgv:djob-87b193f2712f485788c53ad7b05469ba","profile":"figure-landscape","width":2400,"height":1500,"bytes":11,"duration_ms":1,"sha256":"fixture","sanitizer_warnings":0}
+{"ts_level":"info","event":"render_ok","renderer_version":"print-renderer/1","request_id":"pgv:djob-87b193f2712f485788c53ad7b05469ba","profile":"figure-landscape","width":2400,"height":1500,"bytes":11,"duration_ms":1,"sha256":"fixture","sanitizer_warnings":0}
+{"ts_level":"info","event":"render_ok","renderer_version":"print-renderer/1","request_id":"pgv:djob-87b193f2712f485788c53ad7b05469ba","profile":"figure-landscape","width":2400,"height":1500,"bytes":11,"duration_ms":1,"sha256":"fixture","sanitizer_warnings":0}
+{"ts_level":"info","event":"render_ok","renderer_version":"print-renderer/1","request_id":"pgv:djob-87b193f2712f485788c53ad7b05469ba","profile":"figure-landscape","width":2400,"height":1500,"bytes":11,"duration_ms":1,"sha256":"fixture","sanitizer_warnings":0}
+PASS packages/ui/print/scientificPresentation.test.ts
+PASS apps/print-renderer/src/launchGuard.test.ts
+PASS scripts/pgv07cert/test_p7cert_findings.test.tsx
+PASS apps/print-renderer/src/sharedPresenter.test.tsx
+PASS packages/ui/print/printSchema.test.ts
+PASS apps/print-renderer/src/backendPayload.test.tsx
+PASS apps/print-renderer/src/rendererFix.test.ts
+PASS scripts/pgv08cert/test_p8cert_red_evidence.test.ts
+PASS scripts/pgv07cert/probe_findings.test.tsx
+  ● Console
+
+    console.log
+      P1 RESULT: REJECTED :: value=0,11 | is_white_noise=Нет | is_ok=Нет | tested_lag=1 | applicable=Да
+
+      at Object.<anonymous> (scripts/pgv07cert/probe_findings.test.tsx:50:13)
+
+    console.log
+      P1b RESULT: REJECTED :: strength=0,35 | is_seasonal=Да | period=7 | applicable=Да
+
+      at Object.<anonymous> (scripts/pgv07cert/probe_findings.test.tsx:66:13)
+
+    console.log
+      P1c RESULT: REJECTED :: objectObject=false lostValue=false lostStrength=false
+
+      at Object.<anonymous> (scripts/pgv07cert/probe_findings.test.tsx:109:13)
+
+    console.log
+      P2 RESULT: barrel exports=42 hasPrintLegendStrip=true
+
+      at Object.<anonymous> (scripts/pgv07cert/probe_findings.test.tsx:122:13)
+
+    console.log
+      P3 RESULT: "2026-10-27 12:34 UTC" :: CONFIRMED (ложная зона)
+
+      at Object.<anonymous> (scripts/pgv07cert/probe_findings.test.tsx:131:13)
+
+    console.log
+      P3b RESULT: "2026-10-27 12:34 Europe/Moscow"
+
+      at Object.<anonymous> (scripts/pgv07cert/probe_findings.test.tsx:139:13)
+
+    console.log
+      P4 RESULT: chunks=[0] :: CONFIRMED (аномалия)
+
+      at Object.<anonymous> (scripts/pgv07cert/probe_findings.test.tsx:148:13)
+
+    console.log
+      P5 RESULT: below="rgb(255, 255, 255)" above="rgb(37, 99, 235)"
+
+      at Object.<anonymous> (scripts/pgv07cert/probe_findings.test.tsx:157:13)
+
+    console.log
+      P6 RESULT: colors=["rgb(37, 99, 235)","rgb(147, 197, 253)","rgb(37, 99, 235)"] unique=2 :: CONFIRMED (коллизия свотчей)
+
+      at Object.<anonymous> (scripts/pgv07cert/probe_findings.test.tsx:169:13)
+
+    console.log
+      P7 RESULT: footer-версия=true meta-revision=true
+
+      at Object.<anonymous> (scripts/pgv07cert/probe_findings.test.tsx:185:13)
+
+    console.log
+      P8 RESULT: "снимок пас…"
+
+      at Object.<anonymous> (scripts/pgv07cert/probe_findings.test.tsx:193:13)
+
+    console.log
+      P9 RESULT: groups=basic_stats,freq,stationarity,determinism,autocorrelation,normality,trend,seasonality,hurst,correlations,fft,wavelet
+
+      at Object.<anonymous> (scripts/pgv07cert/probe_findings.test.tsx:201:13)
+
+    console.log
+      P10 RESULT: sectionsEqual=true
+
+      at Object.<anonymous> (scripts/pgv07cert/probe_findings.test.tsx:212:13)
+
+PASS packages/ui/print/scienceSheet.test.tsx
+PASS apps/print-renderer/src/socketTransport.test.ts
+PASS packages/ui/print/printTheme.test.ts
+PASS apps/print-renderer/src/pngCrc32.test.ts
+PASS scripts/pgv07cert/probe_extra.test.tsx
+  ● Console
+
+    console.log
+      E1: signed(-0.04)="−0" signed(0)="0" signed(-50)="−50"
+
+      at Object.<anonymous> (scripts/pgv07cert/probe_extra.test.tsx:13:13)
+
+    console.log
+      E2: domain[10,0] v=5 → "rgb(255, 255, 255)" (ожидалось промежуточное, got white if span<=0)
+
+      at Object.<anonymous> (scripts/pgv07cert/probe_extra.test.tsx:17:13)
+
+    console.log
+      E3: 16-чар ISO "2026-10-27 12:34 UTC"; 15-чар "—"
+
+      at Object.<anonymous> (scripts/pgv07cert/probe_extra.test.tsx:21:13)
+
+    console.log
+      E4: 999.999(2)=1 000; -1234567.891(2)=-1 234 567,89
+
+      at Object.<anonymous> (scripts/pgv07cert/probe_extra.test.tsx:25:13)
+
+PASS scripts/pgv07cert/probe_dead_branch.test.tsx
+  ● Console
+
+    console.log
+      D1: [{"label":"nested","value":"не применимо: R","muted":true}]
+
+      at Object.<anonymous> (scripts/pgv07cert/probe_dead_branch.test.tsx:8:13)
+
+    console.log
+      D2: [{"label":"nested.value","value":"1,5"},{"label":"nested.applicable","value":"Да"}]
+
+      at Object.<anonymous> (scripts/pgv07cert/probe_dead_branch.test.tsx:13:13)
+
+    console.log
+      D3: [{"label":"nested.a","value":"1"},{"label":"nested.deep.b","value":"2"}]
+
+      at Object.<anonymous> (scripts/pgv07cert/probe_dead_branch.test.tsx:18:13)
+
+
+Test Suites: 23 passed, 23 total
+Tests:       428 passed, 428 total
+Snapshots:   0 total
+Time:        5.949 s, estimated 7 s
+Ran all test suites matching packages/ui/print|apps/print-renderer/src|scripts/pgv07cert|scripts/pgv08cert.
+Test results written to: ../svis11-1-ci-sequential/evidence/jest.json

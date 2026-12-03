@@ -1,0 +1,4 @@
+# Reviewed demo identities are hashes of UTF-8 CSV bytes on every platform.
+/.gitattributes text eol=lf
+tests/fixtures/svis11_1/*.csv text eol=lf
+apps/api/data/demo_catalog.json text eol=lf

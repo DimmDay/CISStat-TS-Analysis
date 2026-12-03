@@ -168,7 +168,7 @@ import { useTargetColumn } from "../hooks/useTargetColumn";
 // (packages/ui/lib/knowledge) -- никаких текстовых констант в компоненте.
 import { describeNode } from "../lib/knowledge/knowledge";
 import { DatasetPassportPanel } from "./DatasetPassportPanel";
-import { DEMO_DATASETS, demoDatasetToFile } from "../lib/demoDatasets";
+import { DEMO_CATALOG_VERSION, DEMO_DATASETS, demoDatasetToFile } from "../lib/demoDatasets";
 // MNS-LINK-3: узловый deep-link Наставника -- якорь #stop=<node_id> и
 // same-route событие (панель «Прогресс» доступна на всех вкладках).
 import { GOTO_STOP_EVENT, stopFromHash, type GotoStopDetail } from "../lib/stopLinks";
@@ -943,13 +943,14 @@ export function TsAnalysisUpload() {
   }, [setActiveDataset, refreshSession, fetchStats, refetchTargetColumn]);
 
   const doUpload = useCallback(
-    async (file: File) => {
+    async (file: File, demoId?: string) => {
       setUploading(true);
       setUploadError(null);
       setUploadAuthRequired(false);
       try {
         const formData = new FormData();
         formData.append("file", file);
+        if (demoId) { formData.append("demo_id", demoId); formData.append("demo_version", DEMO_CATALOG_VERSION); }
         const resp = await apiFetch(apiUrl("/upload"), {
           method: "POST",
           body: formData,
@@ -1736,7 +1737,7 @@ export function TsAnalysisUpload() {
                       onClick={() => {
                         const file = demoDatasetToFile(ds);
                         setFileName(file.name);
-                        doUpload(file);
+                        doUpload(file, ds.id);
                       }}
                       className="text-left border border-neutral-200 rounded-lg p-3 hover:border-brand hover:bg-brand-light transition-colors"
                     >
@@ -2263,8 +2264,8 @@ export function TsAnalysisUpload() {
                        Единицы -- из доверенного слоя SVIS-02 (units ответа). */
                     <FigureFrame
                       testId="figure-upload-chart"
-                      title={`Ряд признака «${timeseries?.column ?? selectedFeature ?? "—"}»`}
-                      subtitle={selectedFeature ? buildUnitsSubtitle(selectedFeature, timeseries?.units) : null}
+                      title={`Ряд признака «${timeseries?.display_name ?? timeseries?.column ?? selectedFeature ?? "—"}»`}
+                      subtitle={selectedFeature ? buildUnitsSubtitle(timeseries?.display_name ?? selectedFeature, timeseries?.units) : null}
                       caption={buildDatasetSourceCaption(uploadData)}
                       ariaLabel="Научное представление: линейный график ряда признака"
                     >
