@@ -113,7 +113,7 @@ function traceBody(mode: TraceMode): Record<string, unknown> {
   };
 }
 
-function makeRouter() {
+function makeRouter({ statsDelayMs = 0 }: { statsDelayMs?: number } = {}) {
   return function router(input: RequestInfo | URL, init?: RequestInit) {
     const url = String(input);
     if (url.includes("/v1/progress/trace")) {
@@ -152,7 +152,7 @@ function makeRouter() {
       return jsonOk({ date_column: "Week", suggested_column: "Week", candidates: [{ name: "Week", score: 1 }], has_dataset: true, passport_history_reset: false });
     }
     if (url.includes("/dataset/stats")) {
-      return jsonOk({
+      const response = jsonOk({
         min_non_null_for_stats: 2,
         columns: [
           { name: "Week", non_null_count: 6, stats: { mean: 2020.1, median: 2020, std: 1.4, skewness: 0, kurtosis: -1.2, q1: 2019, q3: 2021, iqr: 2, distribution_hint: "Равномерное" } },
@@ -160,6 +160,9 @@ function makeRouter() {
           { name: "Stock", non_null_count: 6, stats: { mean: 310, median: 310, std: 99, skewness: 0, kurtosis: -1.2, q1: 240, q3: 380, iqr: 140, distribution_hint: "Близко к нормальному" } },
         ],
       });
+      return statsDelayMs
+        ? new Promise<void>((resolve) => setTimeout(resolve, statsDelayMs)).then(() => response)
+        : response;
     }
     if (url.includes("/dataset/eda-correlation")) {
       return jsonOk({ column: "Flow", applicable: true, reason: null, n_observations: 64, missing_count: 0, requested_max_lags: 32, max_lag: 16, alpha: 0.05, order_source: "time_column", order_column: "Week", order_warning: null, frequency: "W", acf: [{ lag: 0, value: 1, confidence_lower: -0.2, confidence_upper: 0.2, significant: false }, { lag: 1, value: 0.66, confidence_lower: -0.2, confidence_upper: 0.2, significant: true }], pacf: [{ lag: 0, value: 1, confidence_lower: -0.2, confidence_upper: 0.2, significant: false }, { lag: 1, value: 0.61, confidence_lower: -0.2, confidence_upper: 0.2, significant: true }], significant_acf_lags: [1], significant_pacf_lags: [1], ljung_box_lag: 10, ljung_box_pvalue: 0.03, is_white_noise: false, suggested_p: 1, suggested_q: 1 });
@@ -240,17 +243,23 @@ describe("PROGR-AUDIT-3-CERT: EDA seed/full projection, удержание, вс
 
   it("C2: отказ seed удерживает; клик-ретрай при отказе снова удерживает; восстановление -- объединённый снапшот", async () => {
     traceMode = "fail";
-    global.fetch = jest.fn(makeRouter()) as jest.Mock;
+    // Медленный профиль должен быть показан ДО перехода на другую остановку.
+    // Паузы 300/400 мс не гарантировали этого на загруженном runner.
+    // Задержка остаётся в фикстуре для регрессионной проверки синхронизации.
+    global.fetch = jest.fn(makeRouter({ statsDelayMs: 2000 })) as jest.Mock;
     render(<TsAnalysisEDA />);
-    await screen.findAllByRole("button", { name: /Сезонность и периодичность/ }, { timeout: 30000 });
-    await settle(300);
+    await screen.findByRole("table", { name: "Описательные статистики по числовым признакам" }, { timeout: 30000 });
+    // Первичный отказ seed и повтор для первого действительно показанного результата.
+    await waitFor(() => expect(traceGets).toBeGreaterThanOrEqual(2), { timeout: 30000 });
     // Активная descriptive просмотрена локально, seed не получен --
     // разрушительная карта НЕ отправляется (H27/§21.4).
     expect(edaPosts.length).toBe(0);
 
     // Новый просмотр -> ретрай (снова 500) -> продолжение удержания.
+    const beforeSeasonalityTraceGets = traceGets;
     fireEvent.click(screen.getByRole("button", { name: /Сезонность и периодичность/ }));
-    await settle(400);
+    await screen.findByRole("img", { name: "FFT-спектр для Flow" }, { timeout: 30000 });
+    await waitFor(() => expect(traceGets).toBeGreaterThan(beforeSeasonalityTraceGets), { timeout: 30000 });
     expect(edaPosts.length).toBe(0);
 
     // ВОССТАНОВЛЕНИЕ: /trace стал 200 (fresh сессия); следующий новый

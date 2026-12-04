@@ -2425,3 +2425,58 @@ inventory --check и строгая временная INDEX parity608 discovery
 scripts/admin_unlimited/files.txt; raw first/final proof в вложенном
 scripts/admin_unlimited/protocols/local-evidence.zip. CRC/точный состав/байты
 поставки проверены. Итоговая production UI-приёмка и rollout этой версии впереди.
+
+---
+
+## EDA-SEED-CI-FIX — C2 синхронизация по показанному результату (04.12.2026)
+
+База main@b0d0f5cddf941c816925bdf6681c070eae94e82b (ADMIN-RESOURCES-2).
+Отказ GitHub Jest/windows-2025: cert C2 ожидал descriptive=done, получил pending.
+Локальный исходный cert-файл7/7 PASS не опровергает флак: его C2 ожидал только
+кнопки и wall-clock паузы300/400ms, затем уходил с descriptive/seasonality,
+не убедившись, что результат показан. Кнопки существуют уже во время loading;
+при задержке статистик descriptive действительно ещё не просмотрен, и pending
+соответствует продуктовому контракту. Продуктовую семантику менять не требуется.
+
+Процесс/риски: воспроизвести тот же отказ с медленным ответом, заменить только
+необоснованное ожидание времени на наблюдаемые стадии, сохранить все оракулы
+удержания/retry/union и проверить их чувствительность. Новых route/permission/
+transport/scientific вычислений нет. Tests-only patch: один cert-файл и журнал;
+manifest/raw evidence добавлены для поставки. Нет новых retries/skips и роста
+таймаутов; число cert cases C1–C7 неизменно.
+
+TDD RED: фикстура /dataset/stats с ответом через2000ms при прежних шагах C2
+воспроизвела ровно Expected done / Received pending на descriptive.
+GREEN: C2 ожидает видимую таблицу описательных статистик и реальный повтор seed,
+затем видимый FFT для Flow и следующий seed-запрос; только после этого включает
+восстановление /trace и открывает корреляцию. Ожидания отсутствия POST до seed,
+ровно одного полного POST после восстановления и его трёх done + IH pending
+остались прежними. Задержка2000ms сохраняется как регрессионная нагрузка.
+Обе связанные cert/repo suites:12 PASS (7+5).
+
+Контроль силы оракула: C2 отдельно убил три временных product-мутанта — потеря
+локальных просмотров при успешном seed, снятие hold при seed failure, снятие
+retry. Все три дали ожидаемые семантические FAIL; selectors запускали только C2,
+поэтому6 невыбранных cases в mutation logs не являются новыми skips в коде.
+TsAnalysisEDA.tsx восстановлен побайтно из исходного source; в поставку не входит.
+Полный Jest с двумя workers, AUTH00/check_routes и Node22 typecheck/build
+запущены; окончательные результаты фиксируются ниже после завершения.
+
+Текущий test не входит в AUTH00 source_fingerprints; discovery/HTTP-контракты
+не меняются. Карта роутов и scripts/local_gates не требуют редакции: oracle уже
+в default полном Jest (тот же npm run test:ci, что в Linux/Windows matrix).
+Для этого tests-only исправления отдельный перезапуск/изменение образов на VM
+не требуется. Незавершённое применение ADMIN-RESOURCES-2 остаётся отдельной
+coherent release операцией. Commit/push/извлечение секретов не выполнялись.
+
+Финальная проверка Node22.23.5/Linux: полный npm run test:ci с2 workers —
+3593 PASS/0 FAIL/2 прежних optional SKIP,314 PASS suites/1 прежний SKIP,
+151,621s. Delayed C2 отдельно5/5 PASS; три semantic mutants3/3 KILLED.
+AUTH00:63 tests + inventory --check + строгая INDEX/source parity608 surfaces
+PASS82,3s. Actual ASGI check_routes:288 API/292 bindings/680 entries,
+added=[]/missing=[]. Обе Next production builds и typecheck обеих оболочек
+PASS, telemetry отключена. Сам Windows-run здесь не выполнялся: его подтвердит
+следующий GitHub CI после push тимлида.
+Поставка: download/cisstat-eda-seed-ci-fix.zip,4 файла по manifest
+scripts/eda_seed_ci/files.txt, включая этот worklog и raw proof ZIP.
+Состав/CRC/байты архива проверены; основной INDEX/HEAD/main не менялись.
