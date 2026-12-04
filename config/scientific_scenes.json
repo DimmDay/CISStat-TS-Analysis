@@ -1,6 +1,6 @@
 {
   "schema_version": "pgv.scientific_scene_inventory/1",
-  "inventory_version": "sv00-b10287ba49a6eb91",
+  "inventory_version": "sv00-b6b2c5e73348b9fa",
   "generated_from": "packages/ui/lib/scientificScenes.ts",
   "pgv_task": "SVIS-00",
   "acceptance_ladder": [
@@ -1010,7 +1010,8 @@
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[upload.distribution.scatter]",
       "view_params": [
         "selected_column",
-        "sampling"
+        "sampling",
+        "composition"
       ],
       "required_refs": [
         "context_id",
@@ -1021,7 +1022,19 @@
       "print_sections": [
         "chart"
       ],
-      "states": [],
+      "states": [
+        {
+          "axis_id": "composition",
+          "values": [
+            "single",
+            "distribution-triptych/1"
+          ],
+          "default": [
+            "distribution-triptych/1"
+          ],
+          "note": "PGV-DISTRIBUTION-3: один общий лист трёх графиков; single сохранён для истории"
+        }
+      ],
       "sections": [],
       "acceptance": {
         "source": "pending",

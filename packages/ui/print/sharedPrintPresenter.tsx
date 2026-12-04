@@ -5,6 +5,7 @@ import { ScientificChart } from "../components/scientific/ScientificChart";
 import { ScientificTable } from "../components/scientific/ScientificTable";
 import { buildChartViewModel, buildTableViewModel, buildHeatmapViewModel } from "../lib/scientificPresenters";
 import { sourceHeatmapColor } from "../lib/scientificHeatmapColors";
+import { DistributionTriptych } from "../components/DistributionCharts";
 import { PRINT_TYPE_SCALE } from "./printTheme";
 
 export const SHARED_PRINT_VERSION = "pgv.print_presenter/2";
@@ -30,6 +31,14 @@ function validateFrozenModel(section: any): string | null {
       if (!d || typeof d.column !== "string" || !d.column || !unit(d.units) || !Array.isArray(d.points) || !d.points.length || d.points.some((p: any) => !p || !finite(p.t) || !finite(p.y))) return "invalid frozen timeseries points/units";
       if ((d.display_name != null && (typeof d.display_name !== 'string' || !d.display_name)) || (d.time_axis_policy != null && d.time_axis_policy !== 'utc-calendar/1')) return "invalid frozen timeseries presentation policy";
       if (d.gaps != null && (!Array.isArray(d.gaps) || d.gaps.some((g: any) => !g || !finite(g.prev_t) || !finite(g.next_t) || g.next_t <= g.prev_t))) return "invalid frozen gaps";
+    } else if (source.kind === "distribution-triptych/1") {
+      const d=source.data;
+      const count=(n:any)=>Number.isInteger(n)&&n>=0;
+      if (!d || typeof d.column!=="string" || !d.column || !unit(d.units) || !Array.isArray(d.scatter) || !Array.isArray(d.histogram)) return "invalid frozen distribution";
+      if (d.scatter.some((p:any)=>!p||!finite(p.x)||!finite(p.y))) return "invalid scatter";
+      if (d.histogram.some((b:any)=>!b||!finite(b.x0)||!finite(b.x1)||b.x0>=b.x1||!count(b.count))) return "invalid histogram";
+      if (!count(d.non_null_count)||!count(d.scatter_original_count)||d.scatter_original_count!==d.non_null_count||d.scatter.length>d.non_null_count||d.histogram.reduce((n:number,b:any)=>n+b.count,0)!==d.non_null_count) return "invalid distribution population";
+      if (d.kde==null ? typeof d.kde_not_applicable_reason!=="string"||!d.kde_not_applicable_reason : !Array.isArray(d.kde)||!d.kde.length||d.kde.some((p:any)=>!p||!finite(p.x)||!finite(p.y)||p.y<0)) return "invalid KDE";
     } else if (source.kind === "scientific") {
       const p = source.presentation, data = source.series_data;
       if (!p || !data || !Array.isArray(p.series) || !p.series.length || !Array.isArray(p.axes)) return "invalid chart descriptor";
@@ -80,6 +89,9 @@ export function SharedPrintSection({section, width, layout}: {section: any; widt
   </section>;
 }
 function SharedPrintBody({section, width, layout}: {section: any; width: number; layout?:{pageHeight:number;single:boolean;profileId:string}}) {
+  if (section.shared_chart?.kind === "distribution-triptych/1") {
+    return <DistributionTriptych data={section.shared_chart.data} width={width} height={layout ? Math.round(layout.pageHeight*.375) : 900} fontSize={PRINT_TYPE_SCALE.small} id={`print-${section.section_id}`}/>;
+  }
   if (section.shared_chart?.kind === "timeseries") {
     const data = section.shared_chart.data;
     return <section data-testid="shared-timeseries" style={{fontSize:PRINT_TYPE_SCALE.small}}>

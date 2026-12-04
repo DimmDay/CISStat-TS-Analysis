@@ -113,6 +113,20 @@ def prepare_shared_snapshot(snapshot: dict[str, Any], data: dict[str, Any]) -> d
         if kind == "recharts_svg" and isinstance(data.get("shared_chart"), dict):
             section["shared_chart"] = deepcopy(data["shared_chart"])
             chart = section["shared_chart"]
+            if chart.get("kind") == "distribution-triptych/1":
+                source_unit = deepcopy(chart["data"]["units"])
+                dimensionless = {"value": None, "reason": "dimensionless"}
+                density_unit = {"value": "1/" + source_unit["value"], "reason": None} if source_unit.get("value") else deepcopy(source_unit)
+                section["axes"] = [
+                    {"name": name, "scale": "linear", "limits": None, "units": deepcopy(unit)}
+                    for name, unit in [("Точечный: Позиция в очищенном ряде", dimensionless),
+                        ("Точечный: Значение", source_unit), ("Гистограмма: Значение", source_unit),
+                        ("Гистограмма: Число наблюдений", dimensionless), ("KDE: Значение", source_unit),
+                        ("KDE: Плотность", density_unit)]
+                ]
+                section["legend_ordering"] = []
+                section["units"] = [deepcopy(chart["data"]["units"])]
+                section["title"] = None
             if chart.get("kind") == "timeseries":
                 source = chart["data"]
                 section["axes"] = [

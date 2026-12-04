@@ -400,6 +400,9 @@ const EXPANDABLE_AXIS: SceneStateAxis = {
 };
 
 const VIEW_STATES_BY_ID: Record<string, SceneStateAxis[]> = {
+  "upload.distribution.scatter": [
+    {axis_id: "composition", values: ["single", "distribution-triptych/1"], default: ["distribution-triptych/1"], note: "PGV-DISTRIBUTION-3: один общий лист трёх графиков; single сохранён для истории"},
+  ],
   "eda.correlation.acf_pacf": [
     { axis_id: "display", values: ["acf", "pacf", "table"], default: ["acf"], note: "переключаемое представление; секции acf/pacf/table" },
     { axis_id: "max_lags", values: ["20", "40", "60", "100"], default: ["20"], note: "параметр расчёта ACF/PACF" },

@@ -27,6 +27,10 @@ const outgoing = [
   "accept-ranges",
   "retry-after",
   "x-request-id",
+  // Response-bound scientific identity, already issued by the protected API.
+  "x-visual-result-ref",
+  "x-visual-context-id",
+  "x-visual-data-revision",
 ];
 const patterns = routes.map(({ method, path }) => ({
   method,

@@ -1691,7 +1691,10 @@ def get_dataset_distribution(
                 "eda.descriptive.distribution.kde",
             ),
             response=empty_distribution.model_dump(mode="json"),
-            params={"selected_column": column, "start": start, "end": end},
+            # PGV-DISTRIBUTION-3: version the producer identity so an old
+            # single-view artifact cannot alias this complete frozen response.
+            params={"selected_column": column, "start": start, "end": end,
+                    "source_presentation_version": "distribution-triptych/1"},
             http_response=response,
         )
         return empty_distribution
@@ -1728,7 +1731,10 @@ def get_dataset_distribution(
             "eda.descriptive.distribution.kde",
         ),
         response=payload.model_dump(mode="json"),
-        params={"selected_column": column, "start": start, "end": end},
+        # PGV-DISTRIBUTION-3: version the producer identity so an old
+            # single-view artifact cannot alias this complete frozen response.
+            params={"selected_column": column, "start": start, "end": end,
+                    "source_presentation_version": "distribution-triptych/1"},
         http_response=response,
     )
     return payload

@@ -10161,6 +10161,18 @@
     "tests/unit/test_svis09_print_identity.py",
     "tests/unit/test_svis10_print_bridge.py",
     "tests/unit/test_svis11_science_sheet.py",
-    "validation/engine.py"
+    "validation/engine.py",
+    "apps/api/distribution_presentation.py",
+    "tests/api/test_distribution_triptych.py",
+    "packages/ui/lib/distributionTriptych.test.tsx",
+    "docs/distribution_triptych_design.md",
+    "scripts/distribution_triptych/run.py",
+    "scripts/distribution_triptych/source_fixture.py",
+    "scripts/distribution_triptych/native.cjs",
+    "tests/unit/test_distribution_presentation.py",
+    "docs/distribution_triptych_vm.md",
+    "scripts/distribution_triptych/pack_zip.py",
+    "packages/ui/lib/visualExportRegistry.pg10coverage.test.ts",
+    "packages/ui/server/firstPartyProxy.test.ts"
   ]
 }

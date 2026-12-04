@@ -120,13 +120,14 @@ RULES_CHECK = (
 GATES: list[tuple[str, str, str, list[list[str]]]] = [
     ("svis-sheet", "svis_sheet.yml A4 science + source acceptance", "SVIS-11 new A4 defaults, frozen captions/passport lineage, profile selection/Documents parity and strict page-set eligibility", [
         ["node","scripts/svis11_1/demo_catalog.cjs","--check"],
-        [sys.executable,"-m","unittest","tests.unit.test_svis11_science_sheet","tests.api.test_svis09_export_binding_http","tests.api.test_svis11_1_source_acceptance","-v"],
-        ["node","node_modules/jest/bin/jest.js","--runInBand","--runTestsByPath","packages/ui/print/scienceSheet.test.tsx","packages/ui/lib/svis11_1.test.tsx","packages/ui/components/svis11_1-demo-upload.test.tsx","packages/ui/print/printSchema.test.ts","packages/ui/components/svis11-profile.test.tsx","packages/ui/components/PassportDocumentsPanel.test.tsx","packages/ui/components/PrintDocumentsPanel.test.tsx","packages/ui/dkt3-chart-vars.test.ts"],
+        [sys.executable,"-m","unittest","tests.unit.test_svis11_science_sheet","tests.api.test_svis09_export_binding_http","tests.api.test_svis11_1_source_acceptance","tests.api.test_distribution_triptych.DistributionTriptychTests","tests.unit.test_distribution_presentation","-v"],
+        ["node","node_modules/jest/bin/jest.js","--runInBand","--runTestsByPath","packages/ui/server/firstPartyProxy.test.ts","packages/ui/components/TsAnalysisUpload.test.tsx","packages/ui/components/upload-png-date-context.test.tsx","packages/ui/lib/visualExportRegistry.pg10coverage.test.ts","packages/ui/lib/distributionTriptych.test.tsx","packages/ui/print/scienceSheet.test.tsx","packages/ui/lib/svis11_1.test.tsx","packages/ui/components/svis11_1-demo-upload.test.tsx","packages/ui/print/printSchema.test.ts","packages/ui/components/svis11-profile.test.tsx","packages/ui/components/PassportDocumentsPanel.test.tsx","packages/ui/components/PrintDocumentsPanel.test.tsx","packages/ui/dkt3-chart-vars.test.ts"],
     ]),
     ("svis-sheet-native", "svis_sheet.yml Chromium", "SVIS-11 actual Python builders/compiled worker/Chromium/API ZIP validation; physical geometry, captions, full page coverage, true overflow; explicit browser required", [
         ["npm","run","build","--workspace=@cisstat/print-renderer"],
         [sys.executable,"scripts/svis11/run.py"],
         [sys.executable,"scripts/svis11_1/run.py"],
+        [sys.executable,"scripts/distribution_triptych/run.py"],
     ]),
     ("svis-print", "svis_print.yml shared presenter", "SVIS-10 versioned frozen bridge, exact columns/NA/signed scale, common fixed-size source presenters and legacy v1 compatibility; requires API requirements and npm ci", [
         [sys.executable, "-m", "unittest", "tests.unit.test_svis10_print_bridge", "tests.unit.test_svis09_print_identity", "tests.api.test_svis09_export_binding_http", "-v"],

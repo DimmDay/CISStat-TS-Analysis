@@ -1857,7 +1857,7 @@ ADAPTER_SPECS: dict[str, VisualAdapterSpec] = {
     ),
     "upload.distribution.scatter": _spec(
         "upload.distribution.scatter", "recharts_svg", "distribution_scatter",
-        lambda r: {"series": r.get("scatter") or []},
+        lambda r: {"series": r.get("scatter") or [], "distribution": copy.deepcopy(dict(r))},
         _units_unknown, lambda r, p: _series_sampling(
             r, sampled_key="scatter_sampled", count_of=_series_count, params=p
         ),

@@ -31,6 +31,8 @@ export interface VisualExportButtonProps {
   viewId: string;
   /** Accessible название вида (§10.1). */
   label?: string;
+  /** Optional visible action text; label still names the scientific view. */
+  buttonText?: string;
   /**
    * Сериализатор frozen геометрии ЭТОГО view (serializeChartSvgSafe
    * над ref-ом СВОЕГО chart-контейнера). Для таблиц/карточек не
@@ -73,6 +75,7 @@ type Phase =
 export function VisualExportButton({
   viewId,
   label = "Скачать PNG",
+  buttonText = label,
   getScreenSvg,
   dateColumn,
   captureIdentity = false,
@@ -182,7 +185,7 @@ export function VisualExportButton({
               : "border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-100"
         } ${compact ? "text-[11px] px-2 py-0.5" : ""}`}
       >
-        {isQueued ? "PNG в очереди" : phase.kind === "submitting" ? "Подготовка PNG…" : label}
+        {isQueued ? "PNG в очереди" : phase.kind === "submitting" ? "Подготовка PNG…" : buttonText}
       </button>
       {phase.kind === "error" && (
         <span role="alert" data-testid={`visual-export-error-${viewId}`} className="text-[11px] text-red-700">

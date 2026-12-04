@@ -2112,12 +2112,43 @@ describe("SVIS-05: эталонный источник «Загрузка» (SOU
     await waitFor(() => expect(screen.getByTestId("figure-upload-distribution")).toBeTruthy());
 
     const frame = screen.getByTestId("figure-upload-distribution");
+    expect(within(frame).getAllByRole("button", {name: /Скачать PNG/i})).toHaveLength(1);
+    expect(within(frame).getByTestId("visual-export-upload.distribution.scatter")).toHaveAttribute("aria-label", "Скачать PNG: три графика распределения");
+    expect(within(frame).getByTestId("visual-export-upload.distribution.scatter")).toHaveTextContent("Скачать PNG");
+    expect(within(frame).queryByTestId("visual-export-upload.distribution.histogram")).toBeNull();
+    expect(within(frame).queryByTestId("visual-export-upload.distribution.kde")).toBeNull();
+    expect(within(frame).getByTestId("visual-export-upload.distribution.scatter")).toBeDisabled(); // No response ref in this fixture.
     // колонтитул §5.4 один раз на составную форму (не копия над ячейкой)
     expect(frame.textContent?.split("CISStat DataTime Lab").length - 1).toBe(1);
     expect(screen.getByTestId("figure-section-scatter")).toBeTruthy();
     expect(screen.getByTestId("figure-section-histogram")).toBeTruthy();
     expect(screen.getByTestId("figure-section-kde")).toBeTruthy();
     expect(screen.getByTestId("figure-subtitle").textContent).toContain("единицы: млн руб.");
+  });
+
+  it("distribution one click uses displayed HTTP ref and one SVG-free triptych request", async () => {
+    mockUploadWithTimeseries({value:"млн руб.",reason:null});
+    const base=global.fetch as jest.Mock;
+    global.fetch=jest.fn((input,init)=>{
+      const url=String(input);
+      if(url.includes("/dataset/distribution"))return Promise.resolve({ok:true,status:200,headers:new Headers({"X-Visual-Result-Ref":"vr-shown","X-Visual-Context-Id":"ctx-shown","X-Visual-Data-Revision":"0"}),json:async()=>({...okDistributionResponse,units:{value:"млн руб.",reason:null}})});
+      if(url.includes("/trace"))return Promise.resolve({ok:true,status:200,json:async()=>({run_id:"RUN-SHOWN",context_id:"ctx-current"})});
+      if(url.endsWith("/visuals"))return Promise.resolve({ok:true,status:202,json:async()=>({job:{job_id:"job-triptych"}})});
+      return base(input,init);
+    }) as typeof fetch;
+    render(<AppShellProvider><TsAnalysisUpload/></AppShellProvider>);
+    dropFiles(screen.getByTestId("dropzone-input"),[new File(["date,value\n2023-01-01,10"],"test.csv",{type:"text/csv"})]);
+    fireEvent.click(await screen.findByText("Распределение"));
+    const button=await screen.findByTestId("visual-export-upload.distribution.scatter");
+    await waitFor(()=>expect(button).toBeEnabled());
+    fireEvent.click(button);
+    await waitFor(()=>expect((global.fetch as jest.Mock).mock.calls.filter(([url])=>String(url).endsWith("/visuals"))).toHaveLength(1));
+    const call=(global.fetch as jest.Mock).mock.calls.find(([url])=>String(url).endsWith("/visuals"));
+    const body=JSON.parse(call[1].body);
+    expect(body.view_id).toBe("upload.distribution.scatter");expect(body.result_ref).toBe("vr-shown");
+    expect(body.expected_context_id).toBe("ctx-shown");expect(body.expected_data_revision).toBe(0);
+    expect(body.profile_id).toBe("a4-portrait");expect(body.selection).toEqual({selected_column:"value",composition:"distribution-triptych/1"});
+    expect(body.screen_svg).toBeUndefined();
   });
 
   it("preview tab: explicit middle skip and original column names", async () => {

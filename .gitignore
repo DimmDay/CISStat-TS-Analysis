@@ -159,3 +159,6 @@ deployment/cisstat-stack/backups/
 
 # Reviewed SVIS-11.1 CI evidence, not application/operator logs.
 !scripts/svis11_1/protocols/ci/*.log
+
+# Reviewed task evidence, binary archive avoids Git EOL conversion.
+!scripts/distribution_triptych/protocols/local-evidence.zip

@@ -2146,3 +2146,102 @@ VM_COMMANDS_AUTH26.md включает фильтр).
 Поставка ZIP: download/cisstat-auth26-session-limits.zip. Секреты VM не
 извлекались, commit/push не выполнялся. Требуется пересборка API-образа на VM
 (web/renderer не затронуты) — команды в чате.
+
+---
+
+## Task ID: PGV-DISTRIBUTION-3 — один лист трёх графиков распределения (04.12.2026)
+
+База main@34a041d2d7af45aab2d22df68e48295fe63e489b, по прямому указанию тимлида.
+Изучены AGENTS/upgrade_science_visual/контур source→freeze→print и приложенная
+визуализация: маленькая одиночная histogram SVG внутри широкой A4 рамки.
+Проект/риски: docs/distribution_triptych_design.md; применение: docs/distribution_triptych_vm.md.
+
+В «Загрузка → Распределение» оставлена одна кнопка на три графика. Новый явный
+composition=distribution-triptych/1 у существующего upload.distribution.scatter
+фиксирует один полный сохранённый ответ. Привязка клиента берётся прямо из
+заголовков показанного HTTP-ответа, не из позднего latest. До ответа/при смене
+признака кнопка disabled; отсутствие даты сохраняет точную прежнюю подсказку.
+Сервер требует result_ref и совпадение признака, проверяет полные массивы/units/
+counts/KDE; legacy-срез не дополняет из текущей Session. На экспорте нет науки.
+
+Три настоящих общих Recharts body строятся с фиксированными печатными размерами:
+100% полезной ширины A4 при полях 12 мм, 37,5% высоты, ticks 8,5 pt. Подписи
+осей вынесены горизонтально, единицы корректны, KDE NA — третья панель с причиной.
+Тики печати имеют до 4 значащих цифр (длинные — экспоненциально) без изменения точных frozen значений.
+Dockerfile renderer явно копирует новый импорт DistributionCharts.tsx.
+Отдельные исторические view/API/готовые PNG сохраняются; вариант входит в
+print identity. Новых URL/HTTP methods/permissions/DDL нет.
+
+TDD: UI RED (3 кнопки вместо 1); на чистой базе HTTP RED (composition отсутствует
+в allowlist), compiled presenter contracts RED (unknown shared chart). GREEN
+нового HTTP/валидации 8 tests, экран/print/date/coverage 100 tests. Старые coverage
+проверки адаптированы к явному общему действию, знаменатель 38 не уменьшен.
+Scene inventory имеет новую state-ось; 26 mutation fixtures перегенерированы
+только по inventory_version, expected-коды прежние. Первый drift FAIL сохранён.
+
+Native реальный multipart→distribution→durable→POST export без SVG→compiled
+htmlWorker→Chromium 158.0.8127.0 (временный host browser, production pin не менялся):
+forecast/constant/retail три PNG, 2480×3508/300ppi, общий блок 2196,53×1316px, без
+переполнения/обрезанных ticks/сетевых запросов, deterministic SSR/PNG. 15
+исторических SSR побайтно совпали с существующими clean-base hashes. PNG просмотрен.
+Штатная загрузка Chromium была закрыта сетью; временный бинарный пакет получен
+через npm только для локального native proof. Ни зависимости, ни бинарник в ZIP не входят.
+
+ASGI check_routes: 288 API/292 bindings/678 entries, added=[]/missing=[].
+AUTH00 review/fingerprints обновлены. Семейства svis-sheet/print/contract/upload-source/
+scenes/pgv16/rules проверены; полные финальные результаты ниже после завершения.
+Отдельный архивный pgv03/10/11/12 корпус: 186 PASS/5 FAIL, те же 5 FAILED IDs
+воспроизведены на чистой 34a041d, дельта-0; старые оракулы не ослаблялись.
+
+Рабочий INDEX/HEAD/main не менялись; source/INDEX review ведётся во временном
+отдельном index. Commit/push/VM rollout/извлечение секретов не выполнялись.
+Нужны coherent api/web/renderer одной committed ревизии со штатными
+candidate/recreate/drain/apply/live и сохранением IPC overlays/holds.
+SVIS-12/13/16 и PGV13/14 production certification этой задачей не закрываются.
+
+Дополнительный RED→GREEN настоящего first-party proxy: старый outgoing
+allowlist удалял X-Visual-Result-Ref/Context-Id/Data-Revision, из-за чего
+прямой API proof не доказывал доступность кнопки через web. Передаются ровно
+эти 3 безопасных response headers; forged role/subject и reserved CSRF сигнал
+по-прежнему фильтруются. Оракул обеих оболочек: RED null → GREEN exact ref/ctx/0;
+default svis-sheet теперь включает proxy-оракул. В старой тестовой настройке
+NODE_ENV присваивание заменено Object.assign/Reflect.deleteProperty: Next
+объявляет NODE_ENV readonly в merged TS typings, runtime-семантика теста прежняя.
+
+Приёмка именно retail выявила обрезание тика «65 000»; увеличены поля числовых
+осей, добавлен постоянный retail native-case с проверкой bounding boxes каждого
+тика. Итоговый retail PNG содержит 730 наблюдений и все три панели без обрезки.
+
+Отдельная upgrade-регрессия закрыла reuse старого single-result при тех же
+числах/метаданных: внутренний source_presentation_version=distribution-triptych/1
+в params producer'а отделяет новый полный ответ от прежнего producer key.
+Он не добавлен к HTTP-параметрам и не выдаётся как пользовательский выбор.
+RED same ref → GREEN разные refs; повтор нового ответа идемпотентен, старый
+physical artifact после нового экспорта байтово неизменен.
+
+Финальный source-bound PGV1314 local CI: PASS 10/10 — renderer build, 168
+Python tests (51 subtests), точный print-Jest catalog 428, typography 18,
+CP1252 parity, actual ASGI routes/inventory, typecheck и обе Next production
+builds. Source fence/evidence validation PASS. task_certification PGV13/14=false
+сохранены: локальная поставка не выдаёт VM сертификат.
+Полный Jest финального UI/proxy: 3590 PASS/0 FAIL/2 прежних optional SKIP,
+314 PASS suites/1 SKIP. Адресный renderer/UI/date/coverage 100 PASS, proxy seam
+и HTTP upgrade дополнительно включены в default svis-sheet (PASS). AUTH00
+63 unit tests PASS; strict INDEX/source parity проверяется с полным manifest.
+Предварительные CI-попытки, остановленные для исправлений/ревью source, не
+заявляются final proof; их raw logs сохранены отдельно. Native-попытка,
+пересёкшаяся с очисткой dist в CI, повторена после renderer build; product
+fail ей не приписан. Обнаруженный неполный временный INDEX (inventory.md)
+исправлен полным manifest, без изменения правил source/route проверки.
+
+Поставка: download/cisstat-distribution-triptych.zip, точный перечень
+scripts/distribution_triptych/files.txt (включая карты, fixtures и этот worklog).
+Raw first/final proof и 3 PNG в protocols/local-evidence.zip; отдельный retail
+PNG выдан для просмотра. ZIP проверен по точному множеству файлов/CRC/байтам.
+Ни зависимости, ни data/artifacts/objects, ни локальные браузеры в поставку не входят.
+
+Финальный AUTH00 gate PASS 80,9 c: 63 tests + inventory --check + strict
+INDEX parity 608 discovery surfaces, полный manifest включая inventory.md.
+
+Чистый archive 34a041d + фактический ZIP overlay: inventory --check и ASGI
+check_routes PASS. Итоговый архив 66 файлов, CRC и побайтная сверка PASS.

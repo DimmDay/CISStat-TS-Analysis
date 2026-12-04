@@ -222,7 +222,7 @@ test("production http upstream requires explicit operator allowlist (VM cisstat-
   const prevNodeEnv = process.env.NODE_ENV,
     prevAllow = process.env.CISSTAT_PROXY_HTTP_UPSTREAMS;
   try {
-    process.env.NODE_ENV = "production";
+    Object.assign(process.env, {NODE_ENV: "production"});
     delete process.env.CISSTAT_PROXY_HTTP_UPSTREAMS;
     // 1) production + http + без allowlist -> 503 (прежнее fail-closed поведение)
     expect(
@@ -268,8 +268,8 @@ test("production http upstream requires explicit operator allowlist (VM cisstat-
       ).status,
     ).toBe(200);
   } finally {
-    if (prevNodeEnv === undefined) delete process.env.NODE_ENV;
-    else process.env.NODE_ENV = prevNodeEnv;
+    if (prevNodeEnv === undefined) Reflect.deleteProperty(process.env, "NODE_ENV");
+    else Object.assign(process.env, {NODE_ENV: prevNodeEnv});
     if (prevAllow === undefined) delete process.env.CISSTAT_PROXY_HTTP_UPSTREAMS;
     else process.env.CISSTAT_PROXY_HTTP_UPSTREAMS = prevAllow;
   }
@@ -278,14 +278,14 @@ test("production http upstream requires explicit operator allowlist (VM cisstat-
 test("https upstream never requires allowlist, even in production", async () => {
   const prevNodeEnv = process.env.NODE_ENV;
   try {
-    process.env.NODE_ENV = "production";
+    Object.assign(process.env, {NODE_ENV: "production"});
     delete process.env.CISSTAT_PROXY_HTTP_UPSTREAMS;
     expect(
       (await proxyRequest(request(), config, upstream)).status,
     ).toBe(200);
   } finally {
-    if (prevNodeEnv === undefined) delete process.env.NODE_ENV;
-    else process.env.NODE_ENV = prevNodeEnv;
+    if (prevNodeEnv === undefined) Reflect.deleteProperty(process.env, "NODE_ENV");
+    else Object.assign(process.env, {NODE_ENV: prevNodeEnv});
   }
 });
 
@@ -305,4 +305,20 @@ test('AUTH-15 demo resume cookie crosses only the fixed first-party proxy', asyn
  const r=await proxyRequest(new Request(origin+'/api/v1/auth/demo/me',{headers:{origin,cookie:'__Host-cisstat_demo_resume=d1_private; portal=SECRET'}}),config,upstream);
  expect(r.status).toBe(200);
  expect(new Headers(upstream.mock.calls[0][1].headers).get('cookie')).toBe('__Host-cisstat_demo_resume=d1_private');
+});
+
+test("shown visual identity survives both first-party shells, unrelated upstream headers stay filtered", async () => {
+  for (const site of [origin, "https://embedded.example"]) {
+    upstream.mockResolvedValue(new Response('{"column":"revenue"}', {headers:{
+      "content-type":"application/json", "X-Visual-Result-Ref":"vr-shown-result",
+      "X-Visual-Context-Id":"ctx-shown", "X-Visual-Data-Revision":"0",
+      "x-role":"ADMIN", "x-subject-id":"forged", "x-cisstat-csrf":"required",
+    }}));
+    const response=await proxyRequest(new Request(site+"/api/v1/session/dataset/distribution?column=revenue",{headers:{"sec-fetch-site":"same-origin"}}),{...config,origin:site},upstream);
+    expect(response.status).toBe(200);
+    expect(response.headers.get("X-Visual-Result-Ref")).toBe("vr-shown-result");
+    expect(response.headers.get("X-Visual-Context-Id")).toBe("ctx-shown");
+    expect(response.headers.get("X-Visual-Data-Revision")).toBe("0");
+    for (const name of ["x-role","x-subject-id","x-cisstat-csrf"])expect(response.headers.has(name)).toBe(false);
+  }
 });

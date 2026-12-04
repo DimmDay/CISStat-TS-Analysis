@@ -82,6 +82,11 @@ function wiredViewIdsFromSources(): Map<string, string[]> {
   return found;
 }
 
+// PGV-DISTRIBUTION-3: these three registered historical sites share one
+// explicit composed export control. All 38 scientific sites stay in denominator.
+const groupedDistribution = new Set(["upload.distribution.scatter","upload.distribution.histogram","upload.distribution.kde"]);
+const exportControl = (id:string) => groupedDistribution.has(id) ? "upload.distribution.scatter" : id;
+
 describe("PGV-10: «Скачать PNG» на всех render sites трёх остановок", () => {
   const sites = registrySites();
   const scope = sites.filter(
@@ -95,7 +100,7 @@ describe("PGV-10: «Скачать PNG» на всех render sites трёх о�
   it("каждый сайт скоупа (38) монтирует VisualExportButton", () => {
     expect(scope).toHaveLength(38);
     const missing = scope.filter((site) => {
-      if (wired.has(site.view_id)) return false;
+      if (wired.has(exportControl(site.view_id))) return false;
       // Субвиды Обзора стабилизации дисперсии монтируются шаблоном
       // viewId={`preprocessing.variance_stab.${view}`} (кнопка следует
       // активному субвиду): префикс покрывает все пять view.
@@ -126,6 +131,14 @@ describe("PGV-10: «Скачать PNG» на всех render sites трёх о�
     expect(chartScope.length).toBeGreaterThan(0);
     const varianceTemplatePrefix = "preprocessing.variance_stab.";
     for (const site of chartScope) {
+      if (groupedDistribution.has(site.view_id)) {
+        const source = readFileSync(resolve(__dirname,"../components/TsAnalysisUpload.tsx"),"utf-8");
+        expect(wired.get(exportControl(site.view_id))).toContain("TsAnalysisUpload.tsx");
+        expect(source).toContain('composition:"distribution-triptych/1"');
+        expect(source).toContain('sourceIdentity={distributionIdentity}');
+        expect(source).toContain('X-Visual-Result-Ref');
+        continue; // Frozen full response is rendered by shared chart bodies, not screen SVG.
+      }
       const files = wired.get(site.view_id) ?? (site.view_id.startsWith(varianceTemplatePrefix) ? wired.get(varianceTemplatePrefix) ?? [] : []);
       const mounted = files.some((file) => {
         // Frozen геометрия -- СВОЙ узел: файл-поверхность обязан

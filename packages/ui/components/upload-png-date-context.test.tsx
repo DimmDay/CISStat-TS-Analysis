@@ -22,7 +22,7 @@ const uploaded = {
   ],
   quality: {cols_with_missing: 0, cols_with_outliers: 0, rows_total: 4, duplicates: 0, missing_cols: [], outlier_cols: []},
 };
-const views = ["upload.chart.series", "upload.distribution.scatter", "upload.distribution.histogram", "upload.distribution.kde"];
+const views = ["upload.chart.series", "upload.distribution.scatter"];
 function json(status: number, body: unknown) {
   return {ok: status >= 200 && status < 300, status, json: async () => body};
 }
@@ -38,7 +38,7 @@ async function start(restored: boolean, date: string | null = "month") {
       entity_col: {selected: "(нет)", confidence: 95, candidates: []},
     });
     if (url.includes("/dataset/timeseries")) return json(200, {column: "revenue", date_column: date, points: [], sampled: false, original_count: 4});
-    if (url.includes("/dataset/distribution")) return json(200, {column: "revenue", non_null_count: 4, scatter: [], histogram: [], kde: []});
+    if (url.includes("/dataset/distribution")) return {...json(200, {column: "revenue", non_null_count: 4, scatter: [], histogram: [], kde: []}),headers:new Headers({"X-Visual-Result-Ref":"vr-date-distribution","X-Visual-Context-Id":"ctx-date","X-Visual-Data-Revision":"0"})};
     if (url.includes("/dataset/stats")) return json(200, {columns: [], min_non_null_for_stats: 2});
     if (url.includes("/date-column") && init?.method === "POST") datePosts.push(url);
     if (url.includes("/runs/") && url.endsWith("/visuals")) {
@@ -72,16 +72,21 @@ test.each([false, true])("Upload raw PNG requests carry displayed date before St
   }
   expect(calls.exports.map(x => x.view_id)).toEqual(views);
   expect(calls.exports.every(x => x.date_column === "month" && x.expected_context_id === "ctx-date")).toBe(true);
-  expect(calls.exports.every(x => String(x.screen_svg).includes("own-svg"))).toBe(true);
+  expect(String(calls.exports[0].screen_svg)).toContain("series-own-svg");
+  expect(calls.exports[1].screen_svg).toBeUndefined();
+  expect(calls.exports[1].result_ref).toBe("vr-date-distribution");
+  expect(calls.exports[1].selection).toEqual({selected_column:"revenue",composition:"distribution-triptych/1"});
+  expect(screen.queryByTestId("visual-export-upload.distribution.histogram")).toBeNull();
+  expect(screen.queryByTestId("visual-export-upload.distribution.kde")).toBeNull();
   expect(calls.datePosts).toEqual([]);
 });
 
 test("Upload without a date offers a precise reason and sends no export", async () => {
   const calls = await start(false, null);
   fireEvent.click(screen.getByRole("button", {name: /^Распределение/}));
-  const button = await screen.findByTestId("visual-export-upload.distribution.histogram");
+  const button = await screen.findByTestId("visual-export-upload.distribution.scatter");
   await waitFor(() => expect(button).toBeDisabled());
-  expect(screen.getByTestId("visual-export-disabled-reason-upload.distribution.histogram")).toHaveTextContent("временную колонку");
+  expect(screen.getByTestId("visual-export-disabled-reason-upload.distribution.scatter")).toHaveTextContent("временную колонку");
   fireEvent.click(button);
   expect(calls.exports).toEqual([]);
   expect(calls.datePosts).toEqual([]);

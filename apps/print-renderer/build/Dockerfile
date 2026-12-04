@@ -12,6 +12,7 @@ COPY apps/print-renderer/tsconfig.build.json apps/print-renderer/tsconfig.build.
 COPY packages/ui/print/ packages/ui/print/
 COPY packages/ui/components/scientific/ packages/ui/components/scientific/
 COPY packages/ui/components/TimeSeriesLineChart.tsx packages/ui/components/TimeSeriesLineChart.tsx
+COPY packages/ui/components/DistributionCharts.tsx packages/ui/components/DistributionCharts.tsx
 COPY packages/ui/lib/ packages/ui/lib/
 COPY config/ config/
 RUN npm run build --workspace=@cisstat/print-renderer

@@ -1097,6 +1097,7 @@ def build_visual_print_snapshot(
         raise UnknownExportView(site_view_id)
     if screen_svg:
         validate_screen_svg(screen_svg)
+    triptych = site_view_id == "upload.distribution.scatter" and (selection_values or {}).get("composition") == "distribution-triptych/1"
 
     payload_rec = result_payload.get("payload") or {}
     data = payload_rec.get("data")
@@ -1104,6 +1105,15 @@ def build_visual_print_snapshot(
         raise VisualSourceUnavailable(
             "frozen visual_result без data -- печатный вход неполон (§3.6)"
         )
+    if triptych:
+        from apps.api.distribution_presentation import frozen_triptych_source
+        try:
+            source = frozen_triptych_source(data, selection_values or {})
+        except ValueError as exc:
+            raise VisualSourceUnavailable("source_unavailable: полный сохранённый результат распределения недоступен") from exc
+        data = {**data, "shared_chart": {"kind": "distribution-triptych/1", "data": source},
+                "units": source["units"], "counts": {"selected_rows": source["non_null_count"],
+                "displayed_points": len(source["scatter"])}}
     execution = result_payload.get("execution") or {}
     parameters = result_payload.get("parameters") or {}
     sampling = result_payload.get("sampling") or {}
@@ -1132,7 +1142,7 @@ def build_visual_print_snapshot(
         }
         kind = section["renderer_kind"]
         if kind == "recharts_svg":
-            if not screen_svg:
+            if not screen_svg and not triptych:
                 raise PrintScreenSvgRequired(
                     f"view {site_view_id!r}: печатная секция графика требует "
                     "frozen экранный SVG (сериализация узла конкретного "
@@ -1141,8 +1151,9 @@ def build_visual_print_snapshot(
             section["axes"] = [
                 dict(axis) for axis in CHART_AXES.get(site_view_id, _axes(_X_TIME, _Y_VALUE))
             ]
-            section["screen_svg"] = screen_svg
-            section["screen_svg_sha256"] = _screen_svg_digest(screen_svg)
+            if screen_svg:
+                section["screen_svg"] = screen_svg
+                section["screen_svg_sha256"] = _screen_svg_digest(screen_svg)
             legend = data.get("legend_ordering")
             if isinstance(legend, list):
                 section["legend_ordering"] = [str(item) for item in legend]
@@ -1359,6 +1370,10 @@ def build_visual_print_snapshot(
             from apps.api.science_sheet import SCIENCE_LAYOUT_VERSION, build_science_metadata
             snapshot['print']['layout_version'] = SCIENCE_LAYOUT_VERSION
             snapshot['science_metadata'] = build_science_metadata(snapshot, data, dict(artifact_refs))
+            if triptych:
+                name = snapshot['science_metadata']['subject'].get('display_name') or source['column']
+                snapshot['display']['title'] = f'Распределение признака «{name}»'
+                snapshot['method']['method'] = 'distribution_triptych'
             if (data.get('shared_chart') or {}).get('kind') == 'timeseries':
                 name=snapshot['science_metadata']['subject'].get('display_name') or snapshot['science_metadata']['subject']['name']
                 if name:
@@ -1641,6 +1656,11 @@ def request_visual_export(
     # SVIS-09: resolved display selection проверяется на allowlist вида
     # ДО resolve/build (связь selection -- до создания артефакта).
     selection_values = validate_display_selection(view_id, selection)
+    if view_id == "upload.distribution.scatter" and "composition" in selection_values:
+        if selection_values["composition"] != "distribution-triptych/1":
+            raise VisualExportError("invalid_selection: неизвестная композиция распределения")
+        if not result_ref:
+            raise VisualSourceUnavailable("source_unavailable: общий лист требует ссылку показанного ответа")
     if screen_svg:
         validate_screen_svg(screen_svg)
     if screen_svg and len(screen_svg) > 8_000_000:

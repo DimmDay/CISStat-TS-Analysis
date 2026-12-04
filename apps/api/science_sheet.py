@@ -41,7 +41,7 @@ def _time(value: Any) -> float | int | None:
 
 def build_science_metadata(snapshot: dict[str, Any], data: dict[str, Any], refs: dict[str, Any]) -> dict[str, Any]:
     chart = data.get('shared_chart') or {}
-    source = chart.get('data') or {} if chart.get('kind') == 'timeseries' else data
+    source = chart.get('data') or {} if chart.get('kind') in ('timeseries','distribution-triptych/1') else data
     dims = snapshot.get('dimensions') or {}
     units = source.get('units')
     if isinstance(units, dict):

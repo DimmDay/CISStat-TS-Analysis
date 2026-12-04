@@ -501,6 +501,7 @@ export function TsAnalysisUpload() {
   const [statsLoading, setStatsLoading] = useState(false);
   const [distribution, setDistribution] = useState<DistributionChartData | null>(null);
   const [distributionLoading, setDistributionLoading] = useState(false);
+  const [distributionIdentity,setDistributionIdentity] = useState<VisualSourceIdentity|null>(null);
 
   // ── SVIS-09: response-bound identity показанных frozen результатов
   // остановки «Загрузка» (view_id -> result_ref/context/data_revision).
@@ -643,10 +644,19 @@ export function TsAnalysisUpload() {
     }
     let cancelled = false;
     setDistributionLoading(true);
+    setDistributionIdentity(null);
     apiFetch(sessionApiUrl(`/dataset/distribution?column=${encodeURIComponent(selectedFeature)}`), {
       credentials: "include",
     })
-      .then((r) => (r.ok ? r.json() : null))
+      .then(async (r) => {
+        const data = r.ok ? await r.json() as DistributionChartData : null;
+        if (!cancelled) {
+          const ref=r.headers?.get("X-Visual-Result-Ref");
+          const revision=r.headers?.get("X-Visual-Data-Revision");
+          setDistributionIdentity(ref ? {result_ref:ref,context_id:r.headers.get("X-Visual-Context-Id"),data_revision:revision!==null&&revision!==undefined&&/^\d+$/.test(revision)?Number(revision):null,digest:null} : null);
+        }
+        return data;
+      })
       .then((data: DistributionChartData | null) => {
         // Защита от гонки: пока запрос летел, пользователь мог уже
         // переключить признак -- не затираем более свежий выбор устаревшим ответом.
@@ -2317,6 +2327,10 @@ export function TsAnalysisUpload() {
                       caption={buildDatasetSourceCaption(uploadData)}
                       ariaLabel="Научное представление: распределение признака"
                     >
+                      <VisualExportButton key={`${selectedFeature}:${transformEpoch}`} viewId="upload.distribution.scatter" label="три графика распределения" buttonText="Скачать PNG" dateColumn={confidentDateCol}
+                        sourceIdentity={distributionIdentity} selection={{selected_column:distribution?.column??selectedFeature,composition:"distribution-triptych/1"}}
+                        disabled={distributionLoading||!distributionIdentity?.result_ref||distribution?.column!==selectedFeature}
+                        disabledReason={confidentDateCol === null ? undefined : "Дождитесь сохранения показанного распределения; если результат недоступен, обновите представление."} />
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                         <FigureSection testId="figure-section-scatter" title="Точечный график">
                           {distributionLoading && !distribution ? (
@@ -2325,9 +2339,7 @@ export function TsAnalysisUpload() {
                             </div>
                           ) : (
                             <>
-                              <VisualExportChartScope viewId="upload.distribution.scatter" dateColumn={confidentDateCol} sourceIdentity={identityFor("upload.distribution.scatter")} selection={selectedFeature ? { selected_column: selectedFeature } : undefined} label="точечный график">
-                                <ScatterDistributionChart data={distribution} />
-                              </VisualExportChartScope>
+                              <ScatterDistributionChart data={distribution} />
                               <SamplingBadge data={distribution} />
                             </>
                           )}
@@ -2338,9 +2350,7 @@ export function TsAnalysisUpload() {
                               <Loader2 size={14} className="animate-spin" aria-hidden="true" />
                             </div>
                           ) : (
-                            <VisualExportChartScope viewId="upload.distribution.histogram" dateColumn={confidentDateCol} sourceIdentity={identityFor("upload.distribution.histogram")} selection={selectedFeature ? { selected_column: selectedFeature } : undefined} label="гистограмма">
                               <HistogramDistributionChart data={distribution} />
-                            </VisualExportChartScope>
                           )}
                         </FigureSection>
                         <FigureSection testId="figure-section-kde" title="KDE (плотность)">
@@ -2349,9 +2359,7 @@ export function TsAnalysisUpload() {
                               <Loader2 size={14} className="animate-spin" aria-hidden="true" />
                             </div>
                           ) : (
-                            <VisualExportChartScope viewId="upload.distribution.kde" dateColumn={confidentDateCol} sourceIdentity={identityFor("upload.distribution.kde")} selection={selectedFeature ? { selected_column: selectedFeature } : undefined} label="KDE">
                               <KdeDistributionChart data={distribution} />
-                            </VisualExportChartScope>
                           )}
                         </FigureSection>
                       </div>

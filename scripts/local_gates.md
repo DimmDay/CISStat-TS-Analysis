@@ -1218,3 +1218,14 @@ HTTP source → durable print input → compiled worker → JS-off Chromium, 147
 наблюдений/3 разрыва, имя/demo/усл.ед./раздельные времена, A4 300ppi, 35–40%,
 без переполнения/сетевых запросов; 15 исторических SSR сравниваются с oracle
 чистой базы2f6b86e. Это локальная регрессия, не PGV13/14 VM certification.
+
+
+PGV-DISTRIBUTION-3 (04.12.2026): existing `svis-sheet` / `svis_sheet.yml`
+включает HTTP upload→distribution→response-bound общий экспорт без SVG,
+проверки несовпадения признака/ref, идемпотентности и одиночного legacy.
+Jest проверяет одну кнопку и три настоящих fixed-size графика/NA KDE.
+`svis-sheet-native` дополнительно запускает `scripts/distribution_triptych/run.py`:
+реальный Python→compiled htmlWorker→Chromium, 100% полезной ширины и 37,5%
+высоты A4, 300ppi, no overflow/network и исторический SSR. Отсутствие браузера
+останавливает opt-in gate с ошибкой. URL/HTTP methods/permissions без изменений;
+composition=distribution-triptych/1 — явно разрешённый вариант существующего view.
