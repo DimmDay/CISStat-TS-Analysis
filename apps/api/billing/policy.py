@@ -113,7 +113,7 @@ class BudgetPolicy:
             and (type(limit_units) is not int or not 0 <= limit_units <= MAX_UNITS)
         ):
             raise ValueError("finite integer policy required")
-        if limit_units is None and metric in ("cu", "concurrency"):
+        if limit_units is None and metric == "cu":
             raise ValueError("finite monetary/resource budget required")
         import re
 
@@ -125,11 +125,28 @@ class BudgetPolicy:
         with self.store.transaction() as tx:
             c = tx.connection
             check_schema(c)
+            account = None
+            if limit_units is None and metric == "concurrency":
+                from .unlimited_migrations import check_schema as unlimited_schema
+
+                unlimited_schema(c)
+                # Match admission's account-before-scope lock order.
+                account = c.execute(
+                    "SELECT account_id,plan FROM auth_accounts WHERE account_id=(SELECT account_id FROM auth_budget_scopes WHERE scope_id=%s) FOR UPDATE",
+                    (sid,),
+                ).fetchone()
             scope = c.execute(
                 "SELECT * FROM auth_budget_scopes WHERE scope_id=%s FOR UPDATE", (sid,)
             ).fetchone()
             if not scope:
                 auth_error(503, "budget_not_configured")
+            if limit_units is None and metric == "concurrency":
+                from .resource_unlimited import internal_root_scope
+
+                if not account or not internal_root_scope(
+                    account["plan"], account["account_id"], scope
+                ):
+                    raise ValueError("unlimited concurrency requires internal root account")
             if scope["kind"] == "account" and metric in ("api", "analysis"):
                 raise ValueError("Account counters derive only from current caps")
             old = c.execute(

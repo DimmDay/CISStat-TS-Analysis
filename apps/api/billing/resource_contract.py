@@ -27,7 +27,8 @@ class Allocation(Body):
     api_period: str = Field(pattern=r"^[0-9]{4}-(0[1-9]|1[0-2])$")
     reason: str = Field(min_length=1, max_length=256, pattern=r"\S")
     limits: ResourceLimits
-    concurrency: int = Field(ge=1, le=32, strict=True)
+    # NULL is authorized against persisted Account/scope by the service.
+    concurrency: int | None = Field(ge=1, le=32, strict=True)
     credit_micro_cu: int = Field(default=0, ge=0, le=1000000000000, strict=True)
     credit_expires_at: AwareDatetime | None = None
     expand_parent_budgets: bool = Field(default=False, strict=True)

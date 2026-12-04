@@ -189,7 +189,7 @@ GATES: list[tuple[str, str, str, list[list[str]]]] = [
         [sys.executable,"scripts/pgv_png_overflow/verify_postgres.py"],
     ]),
     ("admin-resources", "admin_resources.yml contracts", "Named administrator self/email quotas, exact CU, idempotency and reviewed routes", [
-        [sys.executable, "-m", "unittest", "tests.unit.test_admin_resources", "tests.unit.test_admin_resources_gates", "-v"],
+        [sys.executable, "-m", "unittest", "tests.unit.test_admin_resources", "tests.unit.test_admin_resources_gates", "tests.unit.test_admin_unlimited", "-v"],
         ["node", "node_modules/jest/bin/jest.js", "--runInBand", "--runTestsByPath", "packages/ui/components/AdminResources.test.tsx"],
         [sys.executable, "scripts/admin_resources/check_routes.py"],
     ]),

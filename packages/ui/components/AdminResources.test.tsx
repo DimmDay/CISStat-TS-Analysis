@@ -69,18 +69,82 @@ const reply = (status: number, body: unknown) => ({
   json: async () => body,
 });
 function server() {
+  let version = account.entitlement_version;
   transport.mockImplementation(async (url: string, init?: RequestInit) => {
     if (url.endsWith("/lookup"))
       return reply(200, {
         label: JSON.parse(String(init?.body)).email ?? "Мой текущий аккаунт",
         accounts: [account],
       });
-    if (url.endsWith("/allocations"))
-      return reply(200, { entitlement_version: 4 });
-    return reply(200, base);
+    if (url.endsWith("/allocations")) {
+      version = 4;
+      return reply(200, { entitlement_version: version });
+    }
+    return reply(200, { ...base, account: { ...account, entitlement_version: version } });
   });
 }
 beforeEach(() => transport.mockReset());
+test("internal account can explicitly remove all quotas and see preserved holds", async () => {
+  const internal = { ...base, account: { ...account, plan: "internal" },
+    can_unlimit: true, scopes: [base.scopes[0]],
+    effective_limits: base.limits,
+    budgets: [{ ...base.budgets[0], metric: "concurrency", scope_id: account.account_id,
+      scope_kind: "account", limit_units: "2", spent: "0", reserved: "2", available: "0" }] };
+  let saved = false;
+  transport.mockImplementation(async (url: string, init?: RequestInit) => {
+    if (url.endsWith("/lookup")) return reply(200, { label: "Мой аккаунт", accounts: [internal.account] });
+    if (url.endsWith("/allocations")) { saved = true; return reply(200, { entitlement_version: 4 }); }
+    return reply(200, saved ? { ...internal, account: { ...internal.account, entitlement_version: 4 }, concurrency: null,
+      budgets: [{ ...internal.budgets[0], limit_units: null, available: null }] } : internal);
+  });
+  render(<AdminResources />);
+  await screen.findByText("Лимиты и начисления");
+  fireEvent.click(screen.getByRole("button", { name: "Все ресурсы без ограничений" }));
+  fireEvent.change(screen.getByLabelText("Основание изменения"), { target: { value: "Администратор: собственные исследования" } });
+  fireEvent.click(screen.getByRole("button", { name: "Применить ресурсы" }));
+  await screen.findByText("Изменения сохранены.");
+  const posted = JSON.parse(String(transport.mock.calls.find(([url]) => url.endsWith("/allocations"))[1].body));
+  expect(posted.concurrency).toBeNull();
+  expect(Object.values(posted.limits)).toEqual([null, null, null]);
+  expect(screen.getByRole("checkbox", { name: "Без ограничения числа операций" })).toBeChecked();
+  expect(screen.getAllByText("без ограничения").length).toBeGreaterThanOrEqual(2);
+  expect(screen.getByText(/Остановка исполнителя ещё не подтверждена/)).toBeInTheDocument();
+});
+test("finite 25 shows pending and only confirms the fresh server state", async () => {
+  let resolve!: (value: unknown) => void;
+  let saved = false;
+  transport.mockImplementation(async (url: string) => {
+    if (url.endsWith("/lookup")) return reply(200, { label: "Мой аккаунт", accounts: [account] });
+    if (url.endsWith("/allocations")) return new Promise(r => { resolve = r; });
+    return reply(200, saved ? { ...base, account: { ...account, entitlement_version: 4 }, concurrency: 25 } : base);
+  });
+  render(<AdminResources />);
+  await screen.findByText("Лимиты и начисления");
+  expect(screen.queryByRole("button", { name: "Все ресурсы без ограничений" })).not.toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText("Одновременных операций"), { target: { value: "25" } });
+  fireEvent.change(screen.getByLabelText("Основание изменения"), { target: { value: "Проверка 25" } });
+  fireEvent.click(screen.getByRole("button", { name: "Применить ресурсы" }));
+  await waitFor(() => expect(resolve).toBeDefined());
+  expect(screen.getByRole("button", { name: "Применение ресурсов…" })).toBeDisabled();
+  expect(screen.queryByText("Изменения сохранены.")).not.toBeInTheDocument();
+  saved = true;
+  resolve(reply(200, { entitlement_version: 4 }));
+  await screen.findByText("Изменения сохранены.");
+  expect(screen.getByLabelText("Одновременных операций")).toHaveValue(25);
+  expect(screen.getByRole("status").parentElement).toBe(screen.getByRole("button", { name: "Применить ресурсы" }).parentElement);
+});
+test("a stale reread cannot silently confirm unchanged limits", async () => {
+  server();
+  const normal = transport.getMockImplementation()!;
+  transport.mockImplementation(async (url: string, init?: RequestInit) =>
+    url.includes("/accounts/") && !url.endsWith("/allocations") ? reply(200, base) : normal(url, init));
+  render(<AdminResources />);
+  await screen.findByText("Лимиты и начисления");
+  fireEvent.change(screen.getByLabelText("Основание изменения"), { target: { value: "Проверка ответа" } });
+  fireEvent.click(screen.getByRole("button", { name: "Применить ресурсы" }));
+  expect(await screen.findByRole("alert")).toHaveTextContent("состояние не обновилось");
+  expect(screen.queryByText("Изменения сохранены.")).not.toBeInTheDocument();
+});
 test("self and email expose used grant/held job and post real quota command", async () => {
   server();
   render(<AdminResources />);

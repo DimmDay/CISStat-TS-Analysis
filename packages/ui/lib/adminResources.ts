@@ -30,7 +30,8 @@ export type ResourceView = {
   api_period: string;
   limits: Limits;
   effective_limits: Limits;
-  concurrency: number;
+  concurrency: number | null;
+  can_unlimit: boolean;
   budgets: Budget[];
   scopes: {
     scope_id: string;
@@ -74,6 +75,8 @@ const messages: Record<string, string> = {
   resource_period_changed: "Начался новый месяц. Обновите состояние аккаунта.",
   resource_wallet_locked: "Кошелёк заблокирован. Начисление недоступно.",
   resource_account_inactive: "Аккаунт или срок доступа неактивен.",
+  resource_unlimited_unavailable:
+    "Безлимит доступен внутреннему аккаунту без вышестоящих бюджетов и грантов.",
   resource_forum_managed:
     "Общий форумный доступ управляется через демо-кампании.",
   mfa_required: "Подтвердите личный вход с MFA.",

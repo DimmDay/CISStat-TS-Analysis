@@ -1117,6 +1117,13 @@ The native gate fails on missing DSN, zero tests or any skipped test. CI runs
 contracts on Linux/Windows with Node22 and PostgreSQL16/18 native matrices.
 `--with-admin-resources-postgres` also includes it in the default run.
 
+ADMIN-RESOURCES-2: default also runs `tests.unit.test_admin_unlimited` and the
+shared UI null/finite25/pending/stale-read tests. The same strict native suite
+now applies explicit0039 and covers two real uncertain holds, finite25,
+unlimited INTERNAL admission/replay, ordinary/shared-chain denial, audit
+rollback, downgrade and schema guards. Missing native execution is not a PASS.
+VM schema/activation: `docs/admin_unlimited_vm.md`.
+
 ## PGV-PNG-OVERFLOW
 
 Default `pgv-png-overflow`: proof/correlation tests, layout/navigation Jest, actual

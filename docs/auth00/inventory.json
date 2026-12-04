@@ -5,14 +5,14 @@
   "counts": {
     "api": 288,
     "framework": 8,
-    "internal_operation": 42,
+    "internal_operation": 43,
     "legacy_authority": 1,
     "legacy_widget": 250,
     "page": 43,
     "proxy": 2,
     "renderer": 4,
     "static_asset": 1,
-    "storage": 19,
+    "storage": 20,
     "task_alias": 4,
     "transport": 3,
     "worker": 13
@@ -703,7 +703,7 @@
       ]
     },
     "admin.resources": {
-      "observed": "ADMIN-RESOURCES: named durable ADMIN auth_session, current platform.resources.manage; MFA, mutation freshness <=5min, exact Origin/CSRF. Account CAS, finite budgets, preserved spent/reserved, promotional-only credit, immutable idempotency receipt and mandatory named audit in one transaction. Verified email only, explicit MULTI Account selection; no API key/legacy admin/campaign bypass.",
+      "observed": "ADMIN-RESOURCES: named durable ADMIN auth_session, current platform.resources.manage; MFA, mutation freshness <=5min, exact Origin/CSRF. Account CAS, finite commercial budgets, explicit unlimited concurrency only for INTERNAL root Account after0039, preserved spent/reserved, promotional-only credit, immutable idempotency receipt and mandatory named audit in one transaction. Verified email only, explicit MULTI Account selection; no API key/legacy admin/campaign bypass.",
       "target": "Named MFA administrator controls own or verified-email Account numeric ceilings and own grants; parent expansion explicit, no status/lifetime/feature/financial-lock bypass.",
       "follow_up": [
         "AUTH-CERT"
@@ -789,7 +789,7 @@
     "apps/api/authentication/audit_outbox.py": "c581d051f05104d8301333991c8fd84a5b8790f06cc0e5acb02c0a0d4179b8e0",
     "apps/api/authentication/auth19_migrations.py": "f5b0e9298fe666651b6c7b5e9b4209d1c6b2798604c60b4efc85d559590aeda8",
     "apps/api/authentication/auth20_migrations.py": "dcec7c8f3777da792b7ccd5d75e83f3fe31a0e6bc064fa98068718d10fcc854b",
-    "apps/api/authentication/context.py": "607048045390a0158cdb427588eaadfd16d3577f6602dff6145fb063b9f61e6a",
+    "apps/api/authentication/context.py": "e847c50a205e54df8d9afe2ff333b599e616dd317634f577edb6eee2a389f05d",
     "apps/api/authentication/credentials.py": "775bf44bffe8e94a26a334d091387da318b67cf5b6366863420b6fc9e3a0ef03",
     "apps/api/authentication/csrf.py": "e8ccaceea75398b6ae9a36f485b8b4bcb2fe19fe0dbbac46caa4a3c011c47796",
     "apps/api/authentication/demo.py": "81940dce85db5b2f12ba3d54b01e59de241f471b383586f8e19569e6f66f89e2",
@@ -834,23 +834,25 @@
     "apps/api/billing/compute_runtime.py": "da5c48e9ab325c9f7772149c7a3d6cd3a45648b1fbc71c0d35a491f11cb021ce",
     "apps/api/billing/compute_units.py": "6a27a09984abca5009b78eaf036c25bc2c38b3701273ae9af2ee8207d73a8845",
     "apps/api/billing/contract.py": "d0eceaccb09f7e85e282e4e368a82f07d76a1d6b3ee86a632cfa98844db7af52",
-    "apps/api/billing/coordinator.py": "317536b36e8bb97476d1953c63c70e3fe648d301629ff588b93c1be483d2ebba",
+    "apps/api/billing/coordinator.py": "39a703ac4c32924b885384c4b3f7274553c96dcd8b6735171caff1ef811b7527",
     "apps/api/billing/migrations.py": "0c336c7beada72e3e4633226991e488ba89c648f26a73d502699b6b650b45f4b",
-    "apps/api/billing/policy.py": "0f7f4d15cf387d77fdbaa56575a98d9fa23bdb37a27e187be9b6406fae95bfae",
+    "apps/api/billing/policy.py": "829da8e7b0f5b1b90ea437049e3b429bb5c77aa387efdbf9a9bfead522b8e059",
     "apps/api/billing/provider.py": "8cef270b61da99466b70ea666bc50cd8bd4b291f311bf792006b0abca0a831ad",
     "apps/api/billing/reconciliation.py": "0da6956fe4d01e5ba8f31ee5efe5227b66c56541c4b604a01386ea01a7a40ea0",
     "apps/api/billing/refund_contract.py": "b07fc7436707d9fcc878bf3513517f173cd27c823cf872401716bc9f6e791f1c",
     "apps/api/billing/refund_migrations.py": "c2257492a73e3916b4a16e0342ae0962c798438b0c8bea3174afa36b1f9a07fd",
     "apps/api/billing/refunds.py": "c5cc0e2ce8ee0dd8dcbffaccaef75c92ff4af755a69f93d4bca2eadcc9d12b94",
-    "apps/api/billing/resource_admin.py": "485157d093184ac7fff6738b34cb135b7864062751cad49dfba2317163ab9040",
-    "apps/api/billing/resource_contract.py": "8ec00602ee05ecdfa72588a0beb15a0b193e2fe526629fcb63791e8094ab97a9",
+    "apps/api/billing/resource_admin.py": "5d1fa3c6ae5fca39886b2bd4d2065bbb0bc7d275708abd5a9f46636af4314e98",
+    "apps/api/billing/resource_contract.py": "045ecd47f1acc9d8b6a6a9fa19485d1bb492f4d5c22eedce349992f9c57b0915",
     "apps/api/billing/resource_migrations.py": "1f30c6793ce32ef5ed23e91f11054eaf3b536f361b3059f9d4ab9b70e666f60d",
+    "apps/api/billing/resource_unlimited.py": "e5beff714b38a9656d4f04ff482a1495e262eca01ae0110e5d75055a5bb0a3eb",
     "apps/api/billing/subscription_contract.py": "a6a2d2d5c736fddcbf8c8501f359e08d5aee923c526cfe3979d237fd0abb7b3b",
     "apps/api/billing/subscription_migrations.py": "4763181fdb578a12267ba3ad59617d04e671af55bf0adba205f7576f1c194307",
     "apps/api/billing/subscriptions.py": "fc3c626f46dc8061a3e2f084684307c4b4b6b6933386e6ec406a8d0cec5f1fe6",
     "apps/api/billing/topup_contract.py": "678fb46593198e326d01088699b3d0b4e8933b24c35995fb2ef628368a5eece6",
     "apps/api/billing/topup_migrations.py": "092bd2319527e06bb2bea3f2f0045888aa9c15e0bff501abf29dea2ec1957060",
     "apps/api/billing/topups.py": "a027330539b79a83a4bcffa7861521be8e746a8e9144372bf47d9d62326ecc8f",
+    "apps/api/billing/unlimited_migrations.py": "eb62243bed6e4d1172d2207f8ae3c0f5604e59ac603ee4e8886d225d18f775e5",
     "apps/api/billing/wallet.py": "a380ba2ce9cfd80c1a5f159cc8b46092684105851aeb1cd6db562d48137340c2",
     "apps/api/billing/wallet_migrations.py": "e4f15d4d57f5b13cfd2079936e527e07edcdb9e2f324769cb82f867f4ec6d391",
     "apps/api/billing/wallet_views.py": "2d67833f9d3a24ca56080a11fd3489f6c540e2735a3ef5b426a07af877484e40",
@@ -910,6 +912,7 @@
     "apps/api/migrations/0036_personal_demo.sql": "f7fb1d99dd59b67e617a6e3e08300bae5d99e6a5ee11f550984c99c0d9df6a7f",
     "apps/api/migrations/0037_demo_admin_notifications.sql": "b02d3f7132b7eff687d2f4536f4c087db725c2bb55a0be44113f0aca164d07ee",
     "apps/api/migrations/0038_admin_resources.sql": "1fb26211fcc7842a633d686decbd74bfab3694fd38251221510ffa0e78eb2f29",
+    "apps/api/migrations/0039_resource_unlimited.sql": "b12308c0a3368ac925bb28a63ab1d4e949b410cc941e9443b3bf630a6adf45c0",
     "apps/api/missing_correction.py": "1bb0037b37d88a475f596d299b99ee8d056ae29f26aef8ee068e8b252a26d04e",
     "apps/api/model_execution.py": "aead3daf512fa90227bbc385a52e785614fa0e2b58faabcac97edc363f84aa45",
     "apps/api/model_impls/__init__.py": "eb7ad3a5bdad4a122ce7f26cdeaddbd27c444023613be51686c699ea169f5adc",
@@ -1126,8 +1129,10 @@
     "deployment/cisstat-stack/docker-compose.renderer-uds.yml": "f8cedd2f4e8fade8a212f24fcacf984b64d57227761301ad607420b8b7f1b5ec",
     "deployment/cisstat-stack/docker-compose.yml": "6649c20ab87f7214c10b46cbf8edb5a7d7c2c5a1cf41f6e69384ca208f43da98",
     "docs/ROLES_AND_PLANS_SPEC.md": "f0e0291838f128b97d32520595b4b3f60229e71e35a293aab0231a6cec4c867e",
-    "docs/admin_resources.md": "0fb1a0864e4f261b79cda750b2f9b01a0f26dc517571a9024eb5454bc2da0e20",
+    "docs/admin_resources.md": "f38a5eac61e3bb59d8b88d67a9fea44bb53c2dffc280edf8ee72ce445c156086",
     "docs/admin_resources_vm.md": "f4e51ab4993df0c05d438639883615f54d7b9d7ab61ac23d6a1f51be0b50e9d6",
+    "docs/admin_unlimited_design.md": "00c24318414a4791d906310412c366f3ab6880086ab69a3e6312f5144212cf86",
+    "docs/admin_unlimited_vm.md": "3fd416cf23bdb8bff2271766c10ce25f4e047153a479155f15af54e18ece6b96",
     "docs/auth00/operation_variants.md": "82743622e1cfac71938ede0c6e13178566fe9104678a10a7b2e42cd797d56632",
     "docs/auth00/threat_model.md": "e0a6c25975ee152e270d91263139cff0e5042495c24a120c251762e6c22bca13",
     "docs/auth01/design.md": "809f3ad18292bccdf806b17251753c3dbed48c2a581a47dc38570d25c02346dc",
@@ -1198,8 +1203,8 @@
     "docs/svis11_vm.md": "619c897875bf1dcedde7f9b229c9038e6523dc11f33c66d642ac5c13cca6a73f",
     "package-lock.json": "13684f7828b972e726d094b103f7a786637dc3c572027de76ccbbbbb0db483bc",
     "packages/ui/components/AccountScreen.tsx": "fb22d5d37f612fab3419c30775ea23a26003a1c5b842522b53a1861d45651144",
-    "packages/ui/components/AdminResources.test.tsx": "a42be2ccc232b51b39487d57221d419752b6c174a863d338b3628b9d96d88071",
-    "packages/ui/components/AdminResources.tsx": "6f9715a76ef52e96eead705afe515e71d9d27da1206a34b5b7421b17c273289c",
+    "packages/ui/components/AdminResources.test.tsx": "531efe35444243e8a40f0418249b5154d82f3251456ba74624e41cf003b79d76",
+    "packages/ui/components/AdminResources.tsx": "25907fa26326c7f0a539bc427e9ca9002d72c650ff51eb81fe35f75229558841",
     "packages/ui/components/BacktestComparisonChart.tsx": "780a70be6c9027af2129d486fde977177a32c8564e653d62f68295bb5c037283",
     "packages/ui/components/BacktestOofChart.tsx": "e6287347944136ebaa848b526caa0218767e4d1e77d0e55fec4c14e7aaf31fd7",
     "packages/ui/components/BillingPanel.tsx": "61c9539ea06f76d20ad0f324fb9bc280f7519b184cd2e12dbfa5f943ef246adc",
@@ -1302,7 +1307,7 @@
     "packages/ui/lib/access-contract.generated.ts": "700bbae74f3ddc3a94758dc7966b4677f3d3e444a2e0b6393a106ca038b0bb11",
     "packages/ui/lib/admin.ts": "9c2e3421812ea6765eb3d82c8f139a8482a65ffd1a5b7a165d71d5651ba2ddd6",
     "packages/ui/lib/adminLogs.ts": "f3c0eec849064c87e4cb82d5813113de4e11d9abb69d9caf39fb57fb91c69c59",
-    "packages/ui/lib/adminResources.ts": "eb423517aa7dedc2b9e85eb93f601e1d96a74be2f8caf8da50244eafb6d4b639",
+    "packages/ui/lib/adminResources.ts": "a42ec17ad9fbd778c798717de92205658dc0059f568c96f486f17272c5b89e75",
     "packages/ui/lib/apiClient.ts": "66d5def66d841c17846486834ba7af032f42543300277e8dc78efbe097f605f2",
     "packages/ui/lib/authClient.ts": "88892a783340c42bfce9f4e61e0c3c4f94b7174be07a4d51500a34262a444903",
     "packages/ui/lib/billing.ts": "2073ca5312f31f76c6c7310a7fbaf6b4c85f53a0d7248facd901d3d4057cbde3",
@@ -1391,8 +1396,8 @@
     "scripts/distribution_triptych/run.py": "7a5d263a6fde9449e5a4b66dc8f608d0746301899fc20f26092f78e8b9965f5e",
     "scripts/distribution_triptych/source_fixture.py": "62cacc0215d2c3e78ea7cf7a16b622f251b1b804cc510c8ab2d8fb30e36ae022",
     "scripts/email_upload_fix/demo_files.js": "68f93512bb115a3b6d9f874128f324f1120c8ebe8b9a3e5e51e24dfd53be82f7",
-    "scripts/local_gates.md": "3d59750e322f32c6ab9f89f25d1a24ba0b2ea93bd50673f02faf1e3f4872c645",
-    "scripts/local_gates.py": "fd65a3447014dcab8d98f86460f37211b89f1e6d2c05367b6a413cabb6bb3fcb",
+    "scripts/local_gates.md": "2b0771d920febc4369c98ca7866e711e1ee128a0bdd28c4d250e0ac2cc9d7f9e",
+    "scripts/local_gates.py": "691503f3cd69a88412109fd3d2936f338faccc5e1d985abed5e96697d4b300f5",
     "scripts/personal_demo/manage.py": "959b0b0eff2709835c4790fc1960ef8c544d81555a1e8c13530428b6eabcddba",
     "scripts/personal_demo/migrate.py": "43dc907ac5cf03629891a9f28d99271181e30ae9c1e54fea67e40692a31544f2",
     "scripts/personal_demo/requirements.txt": "308192db4c425a3dd616a762632f3e01d4ca97efa7973b63b4fb99cb4e0a1d40",
@@ -1509,7 +1514,7 @@
     "tests/fixtures/pgv_png_ssr/upload.chart.series.json": "f5940fd06ae9eea6ffd2d37213d8a29b88cd455b8cc1e1961b76d334b6e35eec",
     "tests/fixtures/pgv_png_ssr/upload.distribution.histogram.json": "3d65198c8e9220a4bacf0901813c693f82d12142bc5940324279ddaa073b9a73",
     "tests/fixtures/pgv_png_ssr/upload.overview.tech_table.json": "3a61593190e4b4bfd9e28d701c5c23b7a78b327819dee68f02bf6bd562bea663",
-    "tests/integration/test_admin_resources.py": "407628713114f15067c074d4192e6c2e8f17a26e30b47c2d1493ab7a012ce3ae",
+    "tests/integration/test_admin_resources.py": "63368227b889b7641c74b51cc29ccb11732789655ca500eacd7970c2327cc992",
     "tests/integration/test_auth04_sessions.py": "ebf81b6983dee63400be673901b0eda62be7642d373ee0da100d8873271cb766",
     "tests/integration/test_auth12_ledger.py": "5bb663f6e1abffe6af47cf68c51c394bd457fd8633305649de96197bfe9a5699",
     "tests/integration/test_auth15_demo.py": "d6e9cd2fdd051a4ef80b2cc964e4e6f2798d49d799626e92a8e1aa96f455b1f4",
@@ -1527,6 +1532,7 @@
     "tests/integration/test_pgv_png_ssr.py": "aeac6fbbc790f60176c953e97841d0933ef00073aa46caa4eae4d13942d60947",
     "tests/unit/test_admin_resources.py": "3a8fad1275c0e4c1aa5102cd235c389ff2f5f6e865a330a5717e8434e4283eef",
     "tests/unit/test_admin_resources_gates.py": "227376957a4db449c5f923c2fad683e3496ac999bb286b7b5c231d861f7b83bd",
+    "tests/unit/test_admin_unlimited.py": "60c019541f35e41cf6b3f26c8f5c36017ce047e532d47ca63a2852a3b3dc5527",
     "tests/unit/test_auth00_inventory.py": "6bbf427a56886676f01bc89bd9bc84b104a8f8f321a2ee7c2a63beec1c1a2821",
     "tests/unit/test_auth00_local_output.py": "d1126bdb8c0f089f9b91b6e404209a5191b9586e8c8d4c37a44c31640a49d9cf",
     "tests/unit/test_auth00_precommit.py": "b80a8d2b9c145bf7dcfb1afb4b65170b29f8a1520b3546ca3b86671286cd76be",
@@ -13356,6 +13362,30 @@
       "admission": "Trusted transaction, named ADMIN/MFA, mandatory audit and immutable receipt; explicit migration CLI"
     },
     {
+      "id": "internal_operation:admin.resources.unlimited_migration",
+      "kind": "internal_operation",
+      "method": "CLI",
+      "path": "python -m apps.api.billing.unlimited_migrations --apply/--check; trusted DB operator",
+      "operation": "internal_operation:admin.resources.unlimited_migration",
+      "evidence": [
+        {
+          "source": "apps/api/billing/unlimited_migrations.py",
+          "line": 1,
+          "symbol": "main"
+        }
+      ],
+      "discovery": "manual-reviewed",
+      "policy": "admin.resources",
+      "stage": "platform",
+      "stage_namespace": "service",
+      "resource": "Account resource allocation",
+      "effects": [
+        "write"
+      ],
+      "canonical_operation": "account.resources.admin",
+      "admission": "Explicit0039 operator migration; nullable concurrency only for INTERNAL root Account, plan-downgrade guard, finite CU and immutable usage retained; no request-time DDL"
+    },
+    {
       "id": "internal_operation:pgv13.coordinated_release",
       "kind": "internal_operation",
       "method": "CLI",
@@ -21095,6 +21125,30 @@
       ],
       "canonical_operation": "account.resources.admin",
       "admission": "Trusted transaction, named ADMIN/MFA, mandatory audit and immutable receipt; explicit migration CLI"
+    },
+    {
+      "id": "storage:admin.resources.0039",
+      "kind": "storage",
+      "method": "INTERNAL",
+      "path": "Explicit INTERNAL root-account concurrency NULL; immutable usage/holds retained",
+      "operation": "storage:admin.resources.0039",
+      "evidence": [
+        {
+          "source": "apps/api/migrations/0039_resource_unlimited.sql",
+          "line": 1,
+          "symbol": "0039_resource_unlimited"
+        }
+      ],
+      "discovery": "manual-reviewed",
+      "policy": "admin.resources",
+      "stage": "platform",
+      "stage_namespace": "service",
+      "resource": "Account resource allocation",
+      "effects": [
+        "write"
+      ],
+      "canonical_operation": "account.resources.admin",
+      "admission": "Explicit0039 operator migration; nullable concurrency only for INTERNAL root Account, plan-downgrade guard, finite CU and immutable usage retained; no request-time DDL"
     },
     {
       "id": "storage:artifacts",

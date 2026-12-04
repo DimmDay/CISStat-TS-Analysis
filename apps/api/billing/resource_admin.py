@@ -14,7 +14,8 @@ from apps.api.authentication.demo import DemoService
 from apps.api.authentication.sessions import boundary
 from apps.api.billing.coordinator import ReservationCoordinator, utc_month
 from apps.api.billing.policy import BudgetPolicy
-from apps.api.billing.resource_migrations import check_schema
+from apps.api.billing.unlimited_migrations import check_schema
+from apps.api.billing.resource_unlimited import internal_root_scope
 from apps.api.workers.connection import bind_connection
 
 
@@ -156,12 +157,12 @@ class ResourceAdminService(DemoService):
         scopes = self._scopes(c, a.account_id)
         budgets = self._budgets(c, scopes, period)
         own_slots = [
-            int(b["limit_units"])
+            None if b["limit_units"] is None else int(b["limit_units"])
             for b in budgets
             if b["own"]
             and b["metric"] == "concurrency"
-            and b["limit_units"] is not None
         ]
+        finite_slots = [n for n in own_slots if n is not None]
         wallet = c.execute(
             "SELECT status FROM auth_wallets WHERE account_id=%s", (a.account_id,)
         ).fetchone()
@@ -193,7 +194,9 @@ class ResourceAdminService(DemoService):
                 and (s["ends_at"] is None or now < s["ends_at"])
                 for s in scopes
             ),
-            concurrency=min(own_slots) if own_slots else 1,
+            concurrency=min(finite_slots) if finite_slots else None if own_slots else 1,
+            can_unlimit=(a.plan == "internal" and (not scopes or (
+                len(scopes) == 1 and internal_root_scope(a.plan, a.account_id, scopes[0])))),
             budgets=budgets,
             scopes=[
                 dict(
@@ -362,6 +365,8 @@ class ResourceAdminService(DemoService):
             if utc_month(now) != body.api_period:
                 auth_error(409, "resource_period_changed")
             before = self._view(c, row)
+            if body.concurrency is None and not before["can_unlimit"]:
+                auth_error(403, "resource_unlimited_unavailable")
             c.execute(
                 "INSERT INTO auth_account_resource_limits(account_id,limits,changed_by,updated_at) VALUES (%s,%s::jsonb,%s,%s) ON CONFLICT(account_id) DO UPDATE SET limits=EXCLUDED.limits,changed_by=EXCLUDED.changed_by,updated_at=EXCLUDED.updated_at",
                 (
@@ -417,19 +422,18 @@ class ResourceAdminService(DemoService):
                         body.concurrency,
                         body.reason,
                     )
-                    cu = c.execute(
-                        "SELECT limit_units FROM auth_resource_budgets WHERE scope_id=%s AND metric='cu' AND period='lifetime' FOR UPDATE",
-                        (sid,),
-                    ).fetchone()
-                    self._set_budget(
-                        c,
-                        policy,
-                        sid,
-                        "cu",
-                        "lifetime",
-                        (cu["limit_units"] if cu else 0) + body.credit_micro_cu,
-                        body.reason,
-                    )
+                    # INTERNAL work has no commercial CU charge. Preserve any
+                    # historical CU budget without inventing a zero-CU ceiling.
+                    if a.plan != "internal":
+                        cu = c.execute(
+                            "SELECT limit_units FROM auth_resource_budgets WHERE scope_id=%s AND metric='cu' AND period='lifetime' FOR UPDATE",
+                            (sid,),
+                        ).fetchone()
+                        self._set_budget(
+                            c, policy, sid, "cu", "lifetime",
+                            (cu["limit_units"] if cu else 0) + body.credit_micro_cu,
+                            body.reason,
+                        )
                     if scope["kind"] == "grant":
                         for metric, limit in [
                             ("api", body.limits.max_api_calls_per_month),

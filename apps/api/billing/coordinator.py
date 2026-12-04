@@ -348,6 +348,13 @@ class ReservationCoordinator:
                     ).fetchone()
                     if not row:
                         auth_error(503, "budget_not_configured")
+                    if metric == "concurrency" and row["limit_units"] is None:
+                        from .resource_unlimited import internal_root_scope
+                        from .unlimited_migrations import check_schema as unlimited_schema
+
+                        unlimited_schema(c)
+                        if not internal_root_scope(a.plan, a.account_id, scope):
+                            auth_error(503, "budget_not_configured")
                     budgets.append((row, n))
             safe = {
                 **safe,

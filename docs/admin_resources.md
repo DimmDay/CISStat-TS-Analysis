@@ -56,3 +56,9 @@ AUTH01 generator; default/strict opt-in native gates и CI. Полный pgv1314
 каталог367/168 не меняется: новые suites вне его selection. Node22 обе Next
 builds/renderer/full evidence. Основной INDEX/HEAD/refs не менять; no commit/push.
 ZIP текущих файлов, worklog12 и пошаговая VM/пользовательская инструкция.
+
+Дополнение ADMIN-RESOURCES-2: [внутренний аккаунт без квот](admin_unlimited_design.md)
+и [применение0039](admin_unlimited_vm.md). Явная ADMIN/MFA allocation допускает
+concurrency=null только для INTERNAL корневого Account. UI позволяет одним
+выбором убрать его числовые квоты; spent/reserved и uncertain holds сохраняются.
+Обычные планы и shared sponsor/grant по-прежнему используют конечную concurrency.

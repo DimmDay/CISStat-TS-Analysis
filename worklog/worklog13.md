@@ -2345,3 +2345,83 @@ production visual/OCR/content/job-download акт и пользовательс�
 Изменён только этот журнал; source/routes/local_gates не менялись,
 повторная сборка и source gates для документационного отчёта не требовались.
 Commit/push не выполнялись; старые bundles/images/IPC volumes не удалялись.
+
+---
+
+## ADMIN-RESOURCES-2 — внутренний аккаунт без ресурсных квот (04.12.2026)
+
+База6a24061. Оператор сообщил: два uncertain render резерва занимают
+concurrency2 и блокируют запрос PNG V01; попытка назначить25 не даёт видимого
+результата. Требование — собственные ресурсы администратора без квот.
+Причина конкретного несохранения25 на VM без HTTP-ответа не установлена:
+прежняя кнопка не меняла подпись, а ошибки/результат показывались выше формы.
+Проект/риски: docs/admin_unlimited_design.md; применение: docs/admin_unlimited_vm.md.
+
+Существующий named ADMIN/MFA allocation endpoint принимает concurrency=null
+только для INTERNAL Account с единственным корневым account scope без
+parent/grant. Роль не повышает plan и не обходит object access. Новый UI-выбор
+«Все ресурсы без ограничений» очищает overrides строк/API/исследований до
+безлимитных INTERNAL defaults и включает настоящую NULL concurrency.
+Затем требуются основание и явное применение. Commercial CU INTERNAL не
+нужны; новые фиктивные zero-CU budgets для него не создаются, старые сохраняются.
+
+Новая явная0039 после неизменной0038 заменяет один CHECK и добавляет SQL guards:
+CU остаются конечными; nullable concurrency возможна только у INTERNAL
+корневого account scope. Перед сменой INTERNAL на другой plan требуется
+конечная concurrency не ниже расхода+резерва; приостановка/закрытие Account
+разрешены. Это защищает и при возврате старых образов. Admission дополнительно
+проверяет текущую допустимость NULL. Request-time DDL нет. До0039 новая панель503;
+миграция не меняет usage postings/reservations/jobs/stop proofs/holds.
+
+UI показывает процесс применения и сообщения рядом с кнопкой. Успех требует
+HTTP receipt и перечитанной версии Account не старше receipt; устаревший GET
+не выдаётся за сохранённый результат. NULL отображается как «без ограничения»,
+reserved2 остаётся видимым. Повтор после потери ответа сохраняет idempotency key.
+Finite25 и возврат конечных квот поддержаны. Technical capacity, sandbox,
+размеры запросов и deadlines конечны и не являются квотами Account.
+
+TDD: UI RED — отсутствие безлимитного действия. Отдельно воспроизведён отказ
+оригинального HEAD BudgetPolicy на NULL. GREEN: 26 Python unit/regression и
+8 shared UI tests. Первый PostgreSQL/Unix socket запуск заблокирован средой;
+полная suite затем выполнена через поддерживаемый локальный TCP, без ослабления
+guards. Приёмка выявила незарегистрированный новый код ошибки (добавлен в
+общий каталог) и устаревший контекст PNG-фикстур после подтверждения даты.
+Фикстуры теперь связывают реальный показанный GET response; context_changed
+guard не ослаблен. Ожидание исключения downgrade исправлено на штатный
+RepositoryConflict, в который durable store переводит SQL constraint violation.
+
+Строгий native PostgreSQL16.2/HTTP/MFA: 19 PASS/0 SKIP,45,287s.
+Два настоящих uncertain holds → finite25/reserved2/available23; затем
+NULL/reserved2/availableNULL и новый PNG job202. Старые jobs/reservations/
+postings побайтно/по полям неизменны при allocation; replay/CAS, named audit
+rollback, ordinary/shared-chain denial, MFA/API-key/CSRF, schema receipt и
+disabled guards, finite restore/downgrade проверены. Здесь проверяется admission,
+не готовность реального PNG через Chromium на production.
+Дополнительно настоящий single-user PostgreSQL: вся SQL цепочка0001→0039,
+upgrade существующего бюджета с двумя holds без смены version/usage, finite25,
+NULL, новый posting, запреты NULL-CU/ordinary NULL/reset/history-delete/
+downgrade и конечная квота перед downgrade PASS.
+
+Node22.23.5: typecheck обеих оболочек и обе Next production builds PASS.
+Первую сборку отклонил автоматический review из-за возможной Next telemetry;
+штатный NEXT_TELEMETRY_DISABLED=1 проверен в установленном Next и использован
+при успешном повторе. Разрешение на передачу телеметрии не запрашивали.
+Default admin-resources включает новые unit/UI проверки; строгий native gate
+сохраняет запрет missing DSN/нулевого/skip результата, CI PG16/18 matrix прежняя.
+AUTH00 actual ASGI:288 API/292 bindings/680 entries, added=[]/missing=[].
+Добавлены только0039 storage и migration CLI surfaces; URL/method/permissions
+не менялись, body concurrency стал nullable с серверной проверкой Account.
+Review/fingerprints и scripts/local_gates обновлены. Финальная INDEX parity и
+упаковка фиксируются ниже после завершения проверки.
+
+На VM эти изменения/0039/allocation ещё не применялись. Для них требуется
+новая coherent committed ревизия с полным PGV release protocol; одиночный
+base-only API up запрещён из-за потери IPC. Commit/push не выполнялись.
+
+Финальные admin-resources/auth00/rules PASS:14,2/70,6/0,7s. AUTH00:63 tests,
+inventory --check и строгая временная INDEX parity608 discovery surfaces,
+полная reviewed inventory/source parity. Основной Git index/HEAD/refs прежние.
+Поставка: download/cisstat-admin-unlimited.zip,24 файла по точному manifest
+scripts/admin_unlimited/files.txt; raw first/final proof в вложенном
+scripts/admin_unlimited/protocols/local-evidence.zip. CRC/точный состав/байты
+поставки проверены. Итоговая production UI-приёмка и rollout этой версии впереди.

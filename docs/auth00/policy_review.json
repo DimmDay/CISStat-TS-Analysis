@@ -687,7 +687,7 @@
       ]
     },
     "admin.resources": {
-      "observed": "ADMIN-RESOURCES: named durable ADMIN auth_session, current platform.resources.manage; MFA, mutation freshness <=5min, exact Origin/CSRF. Account CAS, finite budgets, preserved spent/reserved, promotional-only credit, immutable idempotency receipt and mandatory named audit in one transaction. Verified email only, explicit MULTI Account selection; no API key/legacy admin/campaign bypass.",
+      "observed": "ADMIN-RESOURCES: named durable ADMIN auth_session, current platform.resources.manage; MFA, mutation freshness <=5min, exact Origin/CSRF. Account CAS, finite commercial budgets, explicit unlimited concurrency only for INTERNAL root Account after0039, preserved spent/reserved, promotional-only credit, immutable idempotency receipt and mandatory named audit in one transaction. Verified email only, explicit MULTI Account selection; no API key/legacy admin/campaign bypass.",
       "target": "Named MFA administrator controls own or verified-email Account numeric ceilings and own grants; parent expansion explicit, no status/lifetime/feature/financial-lock bypass.",
       "follow_up": [
         "AUTH-CERT"
@@ -8544,6 +8544,28 @@
       ],
       "canonical_operation": "renderer.ipc.deadline",
       "admission": "fixed configured endpoint only; helper cannot execute science or publish a rendition"
+    },
+    "storage:admin.resources.0039": {
+      "policy": "admin.resources",
+      "stage": "platform",
+      "stage_namespace": "service",
+      "resource": "Account resource allocation",
+      "effects": [
+        "write"
+      ],
+      "canonical_operation": "account.resources.admin",
+      "admission": "Explicit0039 operator migration; nullable concurrency only for INTERNAL root Account, plan-downgrade guard, finite CU and immutable usage retained; no request-time DDL"
+    },
+    "internal_operation:admin.resources.unlimited_migration": {
+      "policy": "admin.resources",
+      "stage": "platform",
+      "stage_namespace": "service",
+      "resource": "Account resource allocation",
+      "effects": [
+        "write"
+      ],
+      "canonical_operation": "account.resources.admin",
+      "admission": "Explicit0039 operator migration; nullable concurrency only for INTERNAL root Account, plan-downgrade guard, finite CU and immutable usage retained; no request-time DDL"
     }
   },
   "extra_surfaces": [
@@ -9561,6 +9583,34 @@
           "symbol": "test-only host launcher"
         }
       ]
+    },
+    {
+      "id": "storage:admin.resources.0039",
+      "kind": "storage",
+      "method": "INTERNAL",
+      "path": "Explicit INTERNAL root-account concurrency NULL; immutable usage/holds retained",
+      "operation": "storage:admin.resources.0039",
+      "evidence": [
+        {
+          "source": "apps/api/migrations/0039_resource_unlimited.sql",
+          "line": 1,
+          "symbol": "0039_resource_unlimited"
+        }
+      ]
+    },
+    {
+      "id": "internal_operation:admin.resources.unlimited_migration",
+      "kind": "internal_operation",
+      "method": "CLI",
+      "path": "python -m apps.api.billing.unlimited_migrations --apply/--check; trusted DB operator",
+      "operation": "internal_operation:admin.resources.unlimited_migration",
+      "evidence": [
+        {
+          "source": "apps/api/billing/unlimited_migrations.py",
+          "line": 1,
+          "symbol": "main"
+        }
+      ]
     }
   ],
   "reviewed_sources": [
@@ -10173,6 +10223,12 @@
     "docs/distribution_triptych_vm.md",
     "scripts/distribution_triptych/pack_zip.py",
     "packages/ui/lib/visualExportRegistry.pg10coverage.test.ts",
-    "packages/ui/server/firstPartyProxy.test.ts"
+    "packages/ui/server/firstPartyProxy.test.ts",
+    "apps/api/billing/resource_unlimited.py",
+    "apps/api/billing/unlimited_migrations.py",
+    "apps/api/migrations/0039_resource_unlimited.sql",
+    "docs/admin_unlimited_design.md",
+    "docs/admin_unlimited_vm.md",
+    "tests/unit/test_admin_unlimited.py"
   ]
 }

@@ -8,7 +8,7 @@ from uuid import uuid4
 from unittest.mock import patch
 from tests.integration import test_personal_demo_http as fixture
 from tests.integration import test_pgv_png_fix as png
-from apps.api.billing.resource_migrations import apply_migration, check_schema
+from apps.api.billing.unlimited_migrations import apply_migration, check_schema
 
 D = fixture.Deployment
 BASE = "/v1/admin/resources"
@@ -486,11 +486,14 @@ class AdminResourceTests(unittest.TestCase):
             D.post(
                 c, "/v1/session/date-column", json={"column": "date", "confirmed": True}
             )
+            shown = c.get("/v1/session/dataset")
+            self.assertEqual(shown.status_code, 200, shown.text)
+            shown_context = shown.headers["X-Visual-Context-Id"]
             trace = c.get("/v1/progress/trace").json()
             export = lambda view: D.post(
                 c,
                 f"/v1/documentation/runs/{trace['run_id']}/visuals",
-                json={"view_id": view, "expected_context_id": trace["context_id"]},
+                json={"view_id": view, "expected_context_id": shown_context},
             )
             first = export("upload.overview.tech_table")
             self.assertEqual(first.status_code, 202, first.text)
@@ -509,3 +512,145 @@ class AdminResourceTests(unittest.TestCase):
             self.assertEqual(self.dep.rows("auth_worker_jobs")[0]["state"], "uncertain")
             second = export("upload.quality.teaser")
             self.assertEqual(second.status_code, 202, second.text)
+
+    def held_admin(self, c):
+        """Two real uncertain workers and their reservation/posting history."""
+        from apps.api.workers.authority import WorkerAuthority
+
+        self.dep.admin_client(c)
+        aid = self.lookup(c, self=True)["accounts"][0]["account_id"]
+        D.upload(c)
+        D.post(c, "/v1/session/date-column", json={"column": "date", "confirmed": True})
+        # Date confirmation changes the scientific context. Bind the real
+        # displayed overview response, not an unrelated later trace/latest.
+        shown = c.get("/v1/session/dataset")
+        self.assertEqual(shown.status_code, 200, shown.text)
+        shown_context = shown.headers["X-Visual-Context-Id"]
+        trace = c.get("/v1/progress/trace").json()
+        def export(view):
+            return D.post(c, f"/v1/documentation/runs/{trace['run_id']}/visuals",
+                          json={"view_id": view, "expected_context_id": shown_context})
+        # Explicit named allocation before worker admission; no raw counter edits.
+        r = self.allocate(c, self.view(c, aid), concurrency=2)
+        self.assertEqual(r.status_code, 200, r.text)
+        authority = WorkerAuthority(self.dep.store, self.dep.worker_key)
+        for view in ("upload.overview.tech_table", "upload.quality.teaser"):
+            accepted = export(view)
+            self.assertEqual(accepted.status_code, 202, accepted.text)
+            row = next(j for j in self.dep.rows("auth_worker_jobs")
+                       if j["external_id"] == accepted.json()["job"]["job_id"])
+            claimed = authority.claim(row["worker_id"])
+            authority.uncertain(row["worker_id"], expected_fence=claimed.fence)
+        self.assertEqual(export("upload.overview.preview").status_code, 429)
+        return aid, export
+
+    def test_internal_two_uncertain_holds_raise_2_to_25_and_persist(self):
+        with self.dep.http() as c:
+            aid, export = self.held_admin(c)
+            before = {name: self.dep.rows(name) for name in (
+                "auth_worker_jobs", "auth_reservations", "auth_usage_postings")}
+            r = self.allocate(c, self.view(c, aid), concurrency=25)
+            self.assertEqual(r.status_code, 200, r.text)
+            v = self.view(c, aid)
+            b = next(b for b in v["budgets"] if b["metric"] == "concurrency")
+            self.assertEqual((v["concurrency"], b["limit_units"], b["reserved"], b["available"]),
+                             (25, "25", "2", "23"))
+            for name, rows in before.items():
+                self.assertEqual(self.dep.rows(name), rows)
+            self.assertEqual(export("upload.overview.preview").status_code, 202)
+            self.assertEqual(self.view(c, aid)["concurrency"], 25)
+
+    def test_internal_unlimited_preserves_two_uncertain_holds_and_admits_png(self):
+        with self.dep.http() as c:
+            aid, export = self.held_admin(c)
+            before = {name: self.dep.rows(name) for name in (
+                "auth_worker_jobs", "auth_reservations", "auth_usage_postings")}
+            v = self.view(c, aid)
+            body = self.body(v, concurrency=None, limits={})
+            r = self.allocate(c, v, body)
+            self.assertEqual(r.status_code, 200, r.text)
+            self.assertEqual(self.allocate(c, v, body).json(), r.json())
+            v = self.view(c, aid)
+            self.assertIsNone(v["concurrency"])
+            self.assertTrue(v["can_unlimit"])
+            self.assertTrue(all(x is None for x in v["effective_limits"].values()))
+            b = next(b for b in v["budgets"] if b["metric"] == "concurrency")
+            self.assertEqual((b["limit_units"], b["reserved"], b["available"]), (None, "2", None))
+            for name, rows in before.items():
+                self.assertEqual(self.dep.rows(name), rows)
+            self.assertEqual(export("upload.overview.preview").status_code, 202)
+            self.assertEqual(len([j for j in self.dep.rows("auth_worker_jobs")
+                                  if j["state"] == "uncertain"]), 2)
+
+    def test_unlimited_rejects_ordinary_plan_and_shared_parent_atomically(self):
+        from apps.api.billing.policy import BudgetPolicy
+
+        _, target = self.user()
+        with self.dep.http() as c:
+            self.dep.admin_client(c)
+            v = self.view(c, target.account_id)
+            self.assertFalse(v["can_unlimit"])
+            r = self.allocate(c, v, concurrency=None)
+            self.assertEqual(r.status_code, 403, r.text)
+            self.assertEqual(r.json()["detail"]["code"], "resource_unlimited_unavailable")
+            self.assertEqual(self.view(c, target.account_id), v)
+            aid = self.lookup(c, self=True)["accounts"][0]["account_id"]
+            policy = BudgetPolicy(self.dep.store)
+            sponsor = policy.create_scope("sponsor", reason="shared fixture")
+            policy.create_scope("account", account_id=aid, parent_id=sponsor["scope_id"], reason="shared fixture")
+            v = self.view(c, aid)
+            self.assertFalse(v["can_unlimit"])
+            r = self.allocate(c, v, concurrency=None, expand_parent_budgets=True)
+            self.assertEqual(r.status_code, 403, r.text)
+            self.assertEqual(self.view(c, aid), v)
+            self.assertFalse(self.dep.rows("auth_resource_commands"))
+
+    def test_unlimited_named_audit_failure_rolls_back_without_hold_changes(self):
+        with self.dep.http() as c:
+            aid, _ = self.held_admin(c)
+            v = self.view(c, aid)
+            before = {name: self.dep.rows(name) for name in (
+                "auth_worker_jobs", "auth_reservations", "auth_usage_postings", "auth_resource_budgets",
+                "auth_account_resource_limits", "auth_resource_commands")}
+            with self.dep.store.transaction() as tx:
+                tx.connection.execute(
+                    "CREATE FUNCTION reject_unlimited_audit() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.payload->'details'->>'command'='admin_resource_allocation' THEN RAISE EXCEPTION 'test audit unavailable'; END IF; RETURN NEW; END $$; CREATE TRIGGER reject_unlimited_audit BEFORE INSERT ON auth_audit_outbox FOR EACH ROW EXECUTE FUNCTION reject_unlimited_audit()",
+                    prepare=False,
+                )
+            r = self.allocate(c, v, concurrency=None, limits={})
+            self.assertEqual(r.status_code, 503, r.text)
+            self.assertEqual(self.view(c, aid), v)
+            for name, rows in before.items():
+                self.assertEqual(self.dep.rows(name), rows)
+
+    def test_downgrade_requires_finite_quota_first_without_releasing_holds(self):
+        from apps.api.authentication.errors import RepositoryConflict
+        with self.dep.http() as c:
+            aid, _ = self.held_admin(c)
+            r = self.allocate(c, self.view(c, aid), concurrency=None, limits={})
+            self.assertEqual(r.status_code, 200, r.text)
+            before = self.dep.rows("auth_worker_jobs")
+            with self.assertRaises(RepositoryConflict):
+                with self.dep.store.transaction() as tx:
+                    v = tx.connection.execute("SELECT entitlement_version FROM auth_accounts WHERE account_id=%s", (aid,)).fetchone()
+                    tx.accounts.update(aid, expected_version=v["entitlement_version"], plan="starter")
+            self.assertEqual(self.view(c, aid)["account"]["plan"], "internal")
+            r = self.allocate(c, self.view(c, aid), concurrency=25)
+            self.assertEqual(r.status_code, 200, r.text)
+            with self.dep.store.transaction() as tx:
+                v = tx.connection.execute("SELECT entitlement_version FROM auth_accounts WHERE account_id=%s", (aid,)).fetchone()
+                tx.accounts.update(aid, expected_version=v["entitlement_version"], plan="starter")
+            self.assertEqual(self.view(c, aid)["account"]["plan"], "starter")
+            self.assertEqual(self.view(c, aid)["concurrency"], 25)
+            self.assertEqual(self.dep.rows("auth_worker_jobs"), before)
+
+    def test_0039_checksum_and_disabled_guard_fail_closed(self):
+        with self.dep.http() as c:
+            self.dep.admin_client(c)
+            with self.dep.store.transaction() as tx:
+                tx.connection.execute("ALTER TABLE auth_resource_budgets DISABLE TRIGGER auth39_concurrency_guard")
+            self.assertEqual(D.post(c, BASE + "/lookup", json={"self": True}).status_code, 503)
+            with self.dep.store.transaction() as tx:
+                tx.connection.execute("ALTER TABLE auth_resource_budgets ENABLE TRIGGER auth39_concurrency_guard")
+                tx.connection.execute("UPDATE auth_schema_versions SET checksum=%s WHERE version='0039_resource_unlimited'", ("0" * 64,))
+            self.assertEqual(D.post(c, BASE + "/lookup", json={"self": True}).status_code, 503)

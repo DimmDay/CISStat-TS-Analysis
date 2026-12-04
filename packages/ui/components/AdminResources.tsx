@@ -13,6 +13,7 @@ type Form = {
   api: string;
   analysis: string;
   concurrency: string;
+  unlimitedConcurrency: boolean;
   credit: string;
   expiry: string;
   reason: string;
@@ -42,7 +43,8 @@ function formFor(v: ResourceView): Form {
     rows: value("max_dataset_rows", "rows"),
     api: value("max_api_calls_per_month", "api"),
     analysis: value("max_analyses_total", "analysis"),
-    concurrency: String(v.concurrency),
+    concurrency: v.concurrency === null ? "" : String(v.concurrency),
+    unlimitedConcurrency: v.concurrency === null,
     credit: "0",
     expiry: "",
     reason: "",
@@ -69,6 +71,7 @@ export function AdminResources() {
     );
     setView(v);
     setForm(formFor(v));
+    return v;
   }
   async function lookup(self: boolean) {
     setBusy(true);
@@ -143,7 +146,8 @@ export function AdminResources() {
           max_api_calls_per_month: integer(form.api, 0, 1000000000, true),
           max_analyses_total: integer(form.analysis, 0, 1000000000, true),
         },
-        concurrency: integer(form.concurrency, 1, 32),
+        concurrency: form.unlimitedConcurrency && view.can_unlimit
+          ? null : integer(form.concurrency, 1, 32),
         credit_micro_cu: microCu(form.credit),
         credit_expires_at: form.expiry
           ? new Date(form.expiry).toISOString()
@@ -154,7 +158,7 @@ export function AdminResources() {
       const signature = JSON.stringify([view.account.account_id, body]);
       if (pending.current?.signature !== signature)
         pending.current = { signature, key: commandKey() };
-      await resourcesRequest(
+      const receipt = await resourcesRequest<{ entitlement_version: number }>(
         "/accounts/" +
           encodeURIComponent(view.account.account_id) +
           "/allocations",
@@ -162,9 +166,11 @@ export function AdminResources() {
       );
       pending.current = null;
       setForm({ ...form, credit: "0", expiry: "" });
-      setSuccess("Изменения сохранены.");
       try {
-        await load(view.account.account_id);
+        const fresh = await load(view.account.account_id);
+        if (fresh.account.entitlement_version < receipt.entitlement_version)
+          throw new Error("stale resource projection");
+        setSuccess("Изменения сохранены.");
       } catch {
         setError(
           "Изменения сохранены, но состояние не обновилось. Нажмите «Обновить состояние» перед следующей выдачей.",
@@ -178,7 +184,7 @@ export function AdminResources() {
       setBusy(false);
     }
   }
-  const field = (key: keyof Form, title: string, min = 0, max = 1000000000) => (
+  const field = (key: keyof Form, title: string, min = 0, max = 1000000000, disabled = false) => (
     <label className="block" key={key}>
       {title}
       <input
@@ -188,6 +194,7 @@ export function AdminResources() {
         min={min}
         max={max}
         step="1"
+        disabled={disabled}
         value={String(form?.[key] ?? "")}
         onChange={(e) =>
           setForm((f) => (f ? { ...f, [key]: e.target.value } : f))
@@ -195,6 +202,13 @@ export function AdminResources() {
       />
     </label>
   );
+  const feedback = <>
+    {error && <div role="alert">
+      {error}{" "}
+      <a href="/login?return_to=%2Fadmin%2Fresources">Подтвердить вход заново</a>
+    </div>}
+    {success && <p role="status">{success}</p>}
+  </>;
   return (
     <section
       className="mx-auto max-w-5xl space-y-5 p-6"
@@ -246,15 +260,7 @@ export function AdminResources() {
           </select>
         </label>
       )}
-      {error && (
-        <div role="alert">
-          {error}{" "}
-          <a href="/login?return_to=%2Fadmin%2Fresources">
-            Подтвердить вход заново
-          </a>
-        </div>
-      )}
-      {success && <p role="status">{success}</p>}
+      {!(view && form) && feedback}
       {!!accounts.length && (
         <button
           disabled={busy || (!view && accounts.length !== 1)}
@@ -297,11 +303,29 @@ export function AdminResources() {
                 задним числом не списываются.
               </p>
             )}
+            {view.can_unlimit && (
+              <div className="space-y-2">
+                <button type="button" onClick={() => setForm({
+                  ...form, rows: "", api: "", analysis: "", concurrency: "",
+                  unlimitedConcurrency: true, credit: "0", expiry: "",
+                })}>Все ресурсы без ограничений</button>
+                <p>Внутренний аккаунт: без квот на строки, API, исследования и
+                  число операций. Резервы незавершённых задач сохраняются.
+                  Для сохранения укажите основание и примените ресурсы.</p>
+              </div>
+            )}
             <div className="grid gap-3 md:grid-cols-2">
               {field("rows", "Строк в датасете", 1)}
               {field("api", "API-запросов в месяц")}
               {field("analysis", "Всего исследований")}
-              {field("concurrency", "Одновременных операций", 1, 32)}
+              {field("concurrency", "Одновременных операций", 1, 32, form.unlimitedConcurrency)}
+              {view.can_unlimit && <label>
+                <input type="checkbox" checked={form.unlimitedConcurrency}
+                  onChange={e => setForm({ ...form,
+                    unlimitedConcurrency: e.target.checked,
+                    concurrency: e.target.checked ? "" : String(view.concurrency ?? 2),
+                  })} />{" "}Без ограничения числа операций
+              </label>}
               <label>
                 Добавить CU
                 <input
@@ -327,8 +351,7 @@ export function AdminResources() {
             </div>
             {!view.wallet.enabled && (
               <p>
-                У внутреннего аккаунта нет коммерческого кошелька; числовые
-                квоты доступны.
+                Коммерческие CU этому аккаунту не требуются.
               </p>
             )}
             <label className="block">
@@ -349,7 +372,10 @@ export function AdminResources() {
                 className="block w-full rounded border p-2"
               />
             </label>
-            <button onClick={() => void apply()}>Применить ресурсы</button>
+            <button onClick={() => void apply()} aria-busy={busy}>
+              {busy ? "Применение ресурсов…" : "Применить ресурсы"}
+            </button>
+            {feedback}
           </fieldset>
           <p>
             Кошелёк: {view.wallet.status}; доступно{" "}
