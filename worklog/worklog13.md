@@ -2245,3 +2245,103 @@ INDEX parity 608 discovery surfaces, полный manifest включая invent
 
 Чистый archive 34a041d + фактический ZIP overlay: inventory --check и ASGI
 check_routes PASS. Итоговый архив 66 файлов, CRC и побайтная сверка PASS.
+
+---
+
+## PGV-DISTRIBUTION-3 — VM rollout 6a24061 (04.12.2026)
+
+По прямому указанию тимлида checkout синхронизирован с main:
+`6a240614c9034b4a6d25ae6192786c61597c4a5f`, tree
+`ccf66b00e2ac528aa62df73ac525163f23d9b856`.
+Команды выполнял оператор на VM, по одной; результаты ниже — из его вывода.
+Bundle вне checkout:
+`/opt/cisstat/releases/distribution-3-6a24061-20261204T095055Z`.
+
+| Роль | Image ID нового комплекта |
+|---|---|
+| API | `sha256:5e9bda34c4dc07ebceced3010c9a7ffb6561865007ad7973a27f5319acc98b26` |
+| web | `sha256:301782bbf10af19f8f7a7869fe93e932e7c8df3e40117cd211284c7c3514f35b` |
+| print-renderer | `sha256:0a913a8a596f620f18919073af9f711e9b6b210d84d21eda99a46f5bb9ace5fa` |
+
+### Восстановление baseline перед capture
+
+Первый capture безопасно отказал: `API/web baseline compose input lists differ`.
+API был запущен только с base Compose и без IPC mount; web сохранял четыре
+ordered inputs. Production renderer project — `deployment`, не старые кандидаты;
+его действующий RW-том — `cisstat_renderer_ipc_0c22575f671c`.
+
+В bundle создан `baseline-link-repair.json`. Overlay сохранил фактические
+образы API `sha256:5b67504db80a281e88872bde950140020be52c24f4fcb32eee722fce690a7d50`
+и web `sha256:ffe65ebd986705c08b52e99ededeef17ab7106e75d17b81dc3a5dc6a0e114614`,
+восстановил API RO/nocopy mount существующего renderer IPC, GID10001 и UDS
+settings. Compose config --quiet PASS; UDS /readyz от UID/GID10001:10001 HTTP200.
+После прямого разрешения оператора API/web force-recreate, оба Healthy.
+
+Фактический ordered stack baseline:
+1. `/opt/cisstat/CISStat-TS-Analysis/deployment/cisstat-stack/docker-compose.yml`
+2. `/opt/cisstat/releases/svis11-46327a3-20261203T104511Z/baseline-link-repair.json`
+3. `/opt/cisstat/releases/svis11-46327a3-20261203T104511Z/stack.json`
+4. `/opt/cisstat/releases/svis11-1-60d6176-20261203T152343Z/stack.json`
+5. `/opt/cisstat/releases/distribution-3-6a24061-20261204T095055Z/baseline-link-repair.json`
+
+Повторный capture PASS, transport=uds. Baseline guards не обходили;
+полные Env/config и секреты не выводили, в Git VM-overlay не включали.
+
+### Новый A/B, candidate, SIGKILL/recreate, check
+
+prepare-ipc PASS: отдельные volumes `cisstat_renderer_ipc_69f9271a327a` и
+`cisstat_renderer_ipc_69f9271a327a_candidate`.
+Новый source-bound A/B нового renderer при pids-limit512: `CHROOT_RULE_CANDIDATE`.
+namespaces-chroot PASS; builtin/reference/namespaces — ожидаемые контрольные
+отказы. Sandbox не отключали, host policy не меняли.
+
+Candidate `cisstat-pgv13-69f9271a327a-candidate` Healthy.
+Первая verifier-команда не задала обязательный CISSTAT_UDS_RENDERER_IMAGE:
+FAIL на sandbox_report (`pin must match new-image A/B report`), до UDS-проверки.
+Исходный `candidate-first.json` сохранён; повтор с явным immutable pin записан
+в `candidate-first-accepted.json`, PASS, mode=candidate-api-image нового API.
+
+После deliberate SIGKILL только кандидата выполнен force-recreate на том же
+candidate volume. `candidate-recreated.json`: passed=true, recreate_verified=true,
+lifetime_lock=true. Container ID сменился с
+`908a574b7ffcda1a44cfb0e2aa532198c4043b49ca950c5b35cd6494426f35bc` на
+`8449cbcdd270fd170d3afe30da1f4b23d7269595c3b5747e8fb92d0520b82b44`.
+Обе приёмки: cancel/deadline/request_cap, RO mount, три PNG-профиля с CRC,
+размерами и 300ppi PASS; PNG hashes до/после recreate совпали. check PASS.
+
+### Drain, apply, live
+
+Перед переключением read-only SQL: worker queued0/running0/uncertain2;
+document queued0/rendering2. Две uncertain-записи без stop proof:
+`7460b45f-a302-470b-8d02-8c96bf33d43d` (27.11) и
+`8bfdb971-4fab-4f34-8b00-53838f8140f6` (03.12), связанные document jobs
+`djob-e574b0181b7e4c2983f9ad0259f265d2` и
+`djob-0b676ad6636f4432accd333890a01afe`.
+Оператор подтвердил принадлежность задач и разрешил перезапуск.
+Истечение lease/deadline не трактовали как stop proof.
+
+Для drain остановлены API/web publishers. Повторный read-only SQL после
+остановки: queued0/running0/uncertain2, documents queued0/rendering2.
+Состояния, финансовые удержания и научные данные вручную не меняли.
+После `apply --quiesced`: phase=started, все три immutable images совпали
+с bundle; readiness_checked=false на этом шаге не выдавали за приёмку.
+
+API и renderer затем healthy; web running без собственного healthcheck.
+`live.json`: passed=true, mode=live-api, volume=`cisstat_renderer_ipc_69f9271a327a`,
+renderer container=`5d9f17ef67467716b9ca6d58ffee46ccfbe5c042c2ca0f9012814d06545cc52b`.
+Native API→UDS→renderer: RO mount, lifetime lock, cancel/deadline/request cap,
+три PNG-профиля/CRC/размеры/300ppi PASS; hashes совпали с candidate.
+Renderer10001:10001, socket0660, directory0750, TCP закрыт, parent hardening PASS;
+PID512/2GiB, pids_events.max=0, oom/oom_kill=0.
+recreate_verified=false у live-отчёта ожидаем: recreate доказан отдельным
+candidate-recreated.json, live запускался без previous-report.
+Публичные проверки: datasetup.ru HTTP200, api.datasetup.ru/health HTTP200.
+
+Цепочка действующего docs/pgv13_release.md до live выполнена.
+`pgv13_certified=false` сохранён: это transport/structural PNG acceptance;
+production visual/OCR/content/job-download акт и пользовательская проверка
+нового triptych через реальную загрузку/сохранение этим отчётом не заменяются.
+После apply состояния старых DB jobs отдельно повторно не измерялись.
+Изменён только этот журнал; source/routes/local_gates не менялись,
+повторная сборка и source gates для документационного отчёта не требовались.
+Commit/push не выполнялись; старые bundles/images/IPC volumes не удалялись.
