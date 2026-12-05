@@ -31,8 +31,10 @@ def tsv(words):
     result = io.StringIO()
     writer = csv.DictWriter(result, fields, delimiter='\t', lineterminator='\n')
     writer.writeheader()
+    # Compact fixed boxes fit every band crop at any scale policy (crop is ink
+    # bbox plus 8px padding on each side, so 17x17 is the guaranteed minimum).
     for i, word in enumerate(words):
-        writer.writerow(dict(zip(fields, [5,1,1,1,1,i+1,100+i*110,100,100,30,95,word])))
+        writer.writerow(dict(zip(fields, [5,1,1,1,1,i+1,8,8,8,8,95,word])))
     return result.getvalue()
 
 
@@ -82,8 +84,11 @@ class OracleTests(unittest.TestCase):
             self.o.check_ocr(tsv(['Паспорт']).replace('\t95\t','\t1\t'), ['Паспорт'], [], (2480,3508))
 
     def test_ocr_outside_image(self):
+        row = ('level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\t'
+               'left\ttop\twidth\theight\tconf\ttext\n'
+               '5\t1\t1\t1\t1\t1\t2470\t100\t100\t30\t95\tПаспорт\n')
         with self.assertRaisesRegex(ValueError, 'bounds|clipp'):
-            self.o.check_ocr(tsv(['Паспорт']).replace('\t100\t100\t','\t2470\t100\t'), ['Паспорт'], [], (2480,3508))
+            self.o.check_ocr(row, ['Паспорт'], [], (2480,3508))
 
     def test_ocr_empty_or_malformed(self):
         for value in ['', 'not tsv', tsv([])]:

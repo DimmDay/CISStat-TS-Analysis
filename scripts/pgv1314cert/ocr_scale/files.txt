@@ -1,0 +1,8 @@
+docs/auth00/inventory.json
+docs/pgv1314_ocr_v2.md
+scripts/pgv13accept/oracles.py
+tests/unit/test_pgv13_accept.py
+tests/unit/test_pgv13_ocr_pipeline.py
+worklog/worklog13.md
+scripts/pgv1314cert/ocr_scale/files.txt
+scripts/pgv1314cert/ocr_scale/protocols.zip

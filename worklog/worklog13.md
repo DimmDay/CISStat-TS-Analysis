@@ -2565,3 +2565,73 @@ hashes повторно проверены штатным validate_local. Native
 scripts/pgv1314cert/ocr_v2/protocols.zip, SHA256 6611b15f2fc95a239626f37309ce2112481b024dec55649efa75ecf22adcf9a7.
 ZIP только текущих новых/изменённых файлов: cisstat-pgv1314-ocr-v2.zip.
 Полный список путей, exact состав и CRC/байты сверены при упаковке.
+
+---
+
+## PGV1314-OCR-SCALE — пиксельное правило масштаба band, выбор ряда по доказательствам (05.12.2026)
+
+База main/server f8c3b3f523ba9a4467fd9af404f4ae5ab4ec3019 (поставка OCR-V2
+уже в дереве); image 7649bec не менялся, commit/push не выполнялись,
+сертификация до нового полного акта отрицательная.
+
+VM-диагностика (read-only, tesseract5.3.4, сохранённые PNG native-2).
+A/флаги по корпусу: ber_count=1 у всех p01 (3 у reused), vej=False ровно
+на двух failing cases (figure-landscape, a4-landscape) — Вейвлет misread
+«Вейивлет-анализ» conf48 на layout band; БЕРЁЗА присутствует везде.
+B/per-band s3/s2/s1: a4-landscape page-002 band1 (top635,h664) — s3
+ber=Y vej=N, s2 ber=N vej=Y («BEPE3A»), s1 ber=Y vej=Y; figure-landscape
+page-005 band1 (top658,h439) — s3 ber=Y vej=N, s2/s1 ber=Y vej=Y.
+C/page-level: choices=[1] на обеих ключевых страницах — ber=1 vej=True;
+choices=[2,1] на a4-page-002 — ber_count=0. Вывод: ряд (3,2,1) ломает
+Вейвлет на плотных band (3x), ряд (2,1) ломает БЕРЁЗА (2x на band635–1299);
+единственный линейный ряд, верный на обеих ключевых band — (1,).
+Корпусный сухой прогон политики (1,) тем же оракулом pages.py:80/84:
+25/25 страниц, 11/11 кейсов PASS — Вейвлет, 37, БЕРЁЗА-counts и все
+per-page needles сохранены. Ряд (2,1) окончательно отклонён.
+
+Локальный TDD выявил вторую границу: при безусловном (1,) независимый
+мелкошрифтовый контроль теряет «Страница» (footer10px, short band ink<=32
+без увеличения не сегментируется) — ранее upscaling обеспечивал сегментацию
+мелких глифов. Итоговое правило — двухуровневое, чисто пиксельное,
+expected-text-слепое, по ink height до всякого масштабирования:
+short bands (<=32px) сохраняют лестницу Lanczos3x/2x/1x под 24MP cap
+(поведение байт-в-байт как в native-2), layout bands (>32px) — родное
+разрешение 1x. Один вызов на band/language, без retries/fuzzy/whitelist.
+OCR_PIPELINE остаётся pgv13.pixel_bands_bilingual/2 (разбивка band, PSM-
+политика и дисциплина вызовов не менялись); политика масштаба записывается
+в evidence рядом с psm_policy (scale_policy).
+
+TDD: RED — пересчитанные проекции test_regions_include_footer... под 1x
+(56,116),(56,3416) (прогон на (3,2,1) дал ровно расхождение проекций);
+scale-пины short=3/layout=1 по границе 32px (31/32/33). GREEN — одна точка
+выбора ряда в oracles.py:102 + константа OCR_SCALE_POLICY; мок short-band
+приведён к scale-независимому боксу (8,8,10,10); unit-double приёмочных
+тестов tsv() сделан scale-робастным (компактные боксы 8,8,8,8 — гарантия
+кропа 17x17 из конструкции ink bbox+8px паддинг), test_ocr_outside_image
+отвязан от геометрии двойника явной TSV-строкой. Real-tesseract контролы
+(локально 5.5.0, rus/eng traineddata e16e5e03…/7d4322bd…): test_ocr 3/3
+PASS — provenance-кропы при layout-1x читают 37/«Паспорт свойств ряда»/
+gap-фразы, мелкий двуязычный контроль PASS («Страница» восстановлена
+short-band 3x). Pixel-моки 10/10.
+
+Гейты: SELECTION-pytest локального набора pgv1314cert — дельта к чистой
+базе f8c3b3f5 нулевая (бит-в-бит те же 21 средовое падение тестов
+скомпилированного рендерера/registry в пересозданной песочнице без node-
+тулчейна; на VM local-3 проходят штатно); все OCR-тесты кандидата PASS.
+routes/AUTH-00: added=[]/missing=[], entries680, status ok; inventory.json
+перегенерирован (--write, ровно 3 строки хешей изменённых исходников);
+windows_parity PASS. Node-стадии local (renderer/jest/typography/typecheck/
+builds) выполняются на VM как local-3 по штатному порядку. git diff --check
+— планируется перед поставкой; контрольные прогоны выполнены на f8c3b3f5.
+
+Поставка: 6 файлов по scripts/pgv1314cert/ocr_scale/files.txt; raw proof —
+scripts/pgv1314cert/ocr_scale/protocols.zip (VM-диагностика A/A2/B/C,
+корпусный сухой прогон (1,), RED/GREEN протоколы, логи гейтов, baseline-
+дельта). ZIP текущих новых/изменённых файлов: cisstat-pgv1314-ocr-scale.zip.
+После review/gates/push тимлида/pull VM: explicit OCR controls (test_ocr),
+свежий local-3 в новом out, полный native-3 в новом out; native-2 сохраняется
+как FAIL-доказательство, старые FAIL/review не переписываются; затем human
+review каждой страницы и штатный issue по docs/pgv1314_final_certification.md.
+Ограничения неизменны: host-only (API/web/renderer bytes не менялись,
+runtime-equivalence от image 7649bec), секреты не получались, до нового
+полного акта сертификация отрицательная.

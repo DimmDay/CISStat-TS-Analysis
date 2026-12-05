@@ -38,10 +38,11 @@ class PixelOCRTests(unittest.TestCase):
             with patch.object(O, 'capture', side_effect=capture):
                 result = O.recognize_png(path)
             self.assertEqual(len(result['regions']), 2)
+            self.assertEqual([r['scale'] for r in result['regions']],[1,1])
             self.assertEqual(path.read_bytes(), before)
             self.assertEqual(result['source_sha256'], O.sha(before))
             words = list(csv.DictReader(io.StringIO(result['tsv']), delimiter='\t'))
-            self.assertEqual([(int(w['left']), int(w['top'])) for w in words], [(40,100),(40,3400)])
+            self.assertEqual([(int(w['left']), int(w['top'])) for w in words], [(56,116),(56,3416)])
             self.assertTrue(O.check_ocr(result['tsv'], ['БЕРЁЗА'], [], (2480,3508), {'БЕРЁЗА':2})['passed'])
             with self.assertRaisesRegex(ValueError, 'occurrence'):
                 O.check_ocr(result['tsv'], ['БЕРЁЗА'], [], (2480,3508), {'БЕРЁЗА':3})
@@ -59,12 +60,13 @@ class PixelOCRTests(unittest.TestCase):
                 commands=[]
                 def capture(cmd):
                     commands.append(cmd)
-                    return 'left\ttop\twidth\theight\tconf\ttext\n24\t24\t30\t30\t95\t7\n'
+                    return 'left\ttop\twidth\theight\tconf\ttext\n8\t8\t10\t10\t95\t7\n'
                 with self.subTest(height=height),patch.object(O,'capture',side_effect=capture):
                     result=O.recognize_png(path)
                     self.assertEqual(len(commands),2)
                     self.assertTrue(all(cmd[cmd.index('--psm')+1]==expected for cmd in commands))
                     self.assertEqual(result['regions'][0]['psm'],int(expected))
+                    self.assertEqual(result['regions'][0]['scale'],3 if height<=32 else 1)
                     self.assertEqual(result['regions'][0]['ink_height_px'],height)
 
     def test_sparse_mode_is_fixed_without_expected_text_or_retry(self):
