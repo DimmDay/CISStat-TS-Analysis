@@ -2480,3 +2480,88 @@ PASS, telemetry отключена. Сам Windows-run здесь не выпо�
 Поставка: download/cisstat-eda-seed-ci-fix.zip,4 файла по manifest
 scripts/eda_seed_ci/files.txt, включая этот worklog и raw proof ZIP.
 Состав/CRC/байты архива проверены; основной INDEX/HEAD/main не менялись.
+
+---
+
+## PGV1314-OCR-V2 — продолжение полной приёмки научного листа (04.12.2026)
+
+База main/server7649beca65147ccd7457c51e0bf75b45fdb224c5; image tree
+3cfd70b9bbce37a004d17893e5c8da69ddd41b45. API465ce2f…, webd0b6fbd…,
+rendererecfcc174… работают на этой ревизии. Health/UDS/candidate-recreate/live
+сами по себе не являются PNG/content/visual/OCR/job-download актом.
+Выбранный успешный same-image ab-repeat.json имеет SHA256
+44986cbf2c0a4d64d294dc7bcddb08829d11f41e5f2376d9dede43d3abf4b8e9;
+оператор сохранил отдельный cert-inputs-ab-repeat без изменения исходного
+bundle/failed ab.json. Node22.23.5 и host venv подготовлены; VM local-2 PASS.
+
+Первая полная native-приёмка: automated=false, report SHA256
+6aff7d6a881938d7c7d86a08dcd1e696d2644e66819a8bf6e6094145d7d2aaaa.
+Четыре failed cases: p01-figure-landscape (число37), p01-a4-landscape
+(заголовок), p01-missing/p01-corrupt (старые banner/code expectations).
+Все их12 страниц скачаны и прошли per-page проверку; temporary cleanup PASS.
+Это не принято как успешный акт. Оператор подготовил диагностический ZIP49
+файлов/6454568байт, SHA256
+6334fe6013d2fe32e9a26d956a1774ac6146ea6362c7ac66e4cf0a21d6da82a0.
+Из-за недоступности SCP передал unscaled crops через base64 в выводе bash.
+
+В просмотренных исходных пикселях правильные37 и «Паспорт свойств ряда»;
+нет оснований менять runtime ради ошибочных OCR3/7 и «своиств». Read-only
+probe оператора: PSM3 не устраняет3/7; PSM11 правильно распознаёт число и
+заголовок обеих первых страниц. Научный gap-баннер также прочитан правильно;
+scienceMode по SVIS намеренно оставляет технический status/reason в metadata.
+Старый semantic oracle ожидал legacy banner и codes в PNG.
+
+Процесс/риски: TDD, versioned pixel-only segmentation, независимая проверка
+причин в hash-bound metadata, сохранение всех11 cases/чисел/групп/counts,
+затем полный local/route/index/build и новая VM-приёмка. OCR не должен
+исправлять слова по ожиданиям, собирать фразы из альтернатив или терять
+единичные значения; gap нельзя заменить выдуманным содержимым или общим
+успешным статусом. Первый RED13 tests:3 assertions FAIL/3 missing-helper ERROR.
+
+Реализация host-only: pipeline pixel_bands_bilingual/2 применяет PSM11 к
+layout bands и PSM6 к ink height<=32 исходныхpx. Политика фиксирована по
+пикселям до upscale, одинакова для языков, без retries/whitelist/fuzzy merge.
+Независимый real-OCR control поймал потерю мелкой отдельной7 при безусловном
+PSM11; короткие полосы сохраняют этот контроль. Старые malformed/bounds/
+confidence/occurrence/count и no-cross-language guards сохранены.
+Gap OCR требует полный научный смысл; unpack/saved-case/issue независимо
+требуют science_sheet/1, ровно present+gap, null passport и точные fixture
+status/reason missing_snapshot_record либо content_key_mismatch с исходной
+деталью. Подмена payload/metadata даже с согласованными новыми hashes
+отвергается. Изменённый reason не считывается как собственное ожидание.
+
+Регрессионные crops/provenance, реальные Tesseract controls, проверки выбора
+режима на границе31/32/33px и metadata mutants добавлены в поставку.
+PGV14/default local gate/Linux+Windows matrix включают OCR unit suite;
+полный pgv1314cert local расширен с168 до182 точных pytest cases, без удаления
+прежних. Fingerprints включают новые fixtures/controls. Actual check_routes
+PASS:288 API/292bindings/680entries, added=[]/missing=[]. После review map
+обновляет только13 source hashes; counts/entries/policies не меняются.
+
+Реальный Tesseract5.5.0 здесь:3 controls PASS, включая полученные PNG crops и
+малые числа/три БЕРЁЗА. rus/eng traineddata hashes совпадают с VM5.3.4;
+саму версию5.3.4 здесь не подменяли и VM PASS не заявляем. Первоначальные
+unit dependency/blank-test-fixture ошибки исправлены в среде/тесте; runtime
+не менялся. Полный Node22 local и AUTH00 со временным отдельным index
+выполняются; окончательные результаты и поставка фиксируются ниже.
+
+Образы/VM/production DB не изменялись; commit/push запрещены и не выполнялись.
+После review/gates/push тимлида/pull VM необходимы explicit OCR controls,
+новый local-3 и полный native-2, затем human review каждой страницы и issue.
+Старый FAIL и review не переписывать; существующий release candidate сохраняем.
+Новые образы/A-B/apply для данного host-only исправления не требуются, если
+runtime-equivalence guard подтверждает исходные image bytes. Порядок и точные
+пути — docs/pgv1314_ocr_v2.md. Сертификация до нового полного акта отрицательная.
+
+Финальные проверки PGV1314-OCR-V2: полный Node22.23.5 local PASS по всем10
+стадиям;182 pytest/0 skipped,428 print Jest/0 pending,18 typography/0 skipped,
+CP1252 parity, routes/inventory, typecheck обеих оболочек и обе production
+builds PASS. Real Tesseract controls3/3 PASS. AUTH00:63 tests и strict
+временная INDEX parity608 discovery surfaces PASS78,3s; основной INDEX/HEAD
+неизменны. git diff --check PASS. Source fingerprints и immutable local
+hashes повторно проверены штатным validate_local. Native VM/new review/issue
+не выполнялись, флаги сертификации не выдавались.
+Поставка:22 файла по scripts/pgv1314cert/ocr_v2/files.txt; полный raw proof —
+scripts/pgv1314cert/ocr_v2/protocols.zip, SHA256 6611b15f2fc95a239626f37309ce2112481b024dec55649efa75ecf22adcf9a7.
+ZIP только текущих новых/изменённых файлов: cisstat-pgv1314-ocr-v2.zip.
+Полный список путей, exact состав и CRC/байты сверены при упаковке.

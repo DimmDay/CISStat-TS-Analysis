@@ -9,6 +9,30 @@ from scripts.pgv13accept import oracles as O
 
 
 class OCRTests(unittest.TestCase):
+    def test_native_diagnostic_crops_recognize_exact_table_number_heading_and_gap(self):
+        """VM pixels, not HTML; these crops do not replace every-page review."""
+        O.ocr_environment()
+        root=Path(__file__).resolve().parents[2]/'tests/fixtures/pgv13_ocr_v2'
+        provenance=json.loads((root/'provenance.json').read_text(encoding='utf-8'))
+        expected={
+            'figure-table.png':([],['37']),
+            'a4-heading.png':(['Паспорт свойств ряда'],[]),
+            'missing-explanation.png':(['Содержимое сохранённого паспорта недоступно',
+                                      'Значения не подменены текущими данными'],[]),
+        }
+        for row in provenance['crops']:
+            path=root/row['fixture'];before=path.read_bytes()
+            self.assertEqual(O.sha(before),row['fixture_sha256'])
+            with self.subTest(fixture=path.name):
+                recognized=O.recognize_png(path)
+                with Image.open(path) as image:size=image.size
+                text,numbers=expected[path.name]
+                self.assertTrue(O.check_document_ocr(recognized['tsv'],recognized['latin_tsv'],text,numbers,size)['passed'])
+                self.assertEqual(before,path.read_bytes())
+                for absent in ('НЕСУЩЕСТВУЮЩИЙ РАЗДЕЛ','9999'):
+                    with self.assertRaises(ValueError):
+                        O.check_document_ocr(recognized['tsv'],recognized['latin_tsv'],[absent],[],size)
+
     def test_small_bilingual_source_pixels_sparse_page_and_exact_counts(self):
         O.ocr_environment()
         image=Image.new('RGB',O.GEOMETRY['a4-portrait'],'white')

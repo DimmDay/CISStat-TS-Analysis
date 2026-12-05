@@ -71,7 +71,13 @@ def expected_case(case):
         needles+=['Числовые метрики','Качественные и категориальные изменения','не определено'];numbers=['7','100']
     if kind=='set':needles+=['Подтверждение паспорта']
     if kind=='compare-reused':needles+=['Подтверждение чекпоинта']
-    if kind in ('missing','corrupt'):needles+=['Паспорт недоступен','missing_artifact' if kind=='missing' else 'corrupt']
+    if kind in ('missing','corrupt'):
+        # science_sheet/1 keeps technical status/reason in the hash-bound
+        # metadata. The PNG must contain the actual scientific explanation.
+        # Host pages.unpack independently checks the exact fixture status/reason.
+        needles+=['Содержимое сохранённого паспорта недоступно',
+                  'Значения не подменены текущими данными',
+                  'точная причина сохранена в метаданных документа']
     if kind=='compare-missing':needles+=['Полнота','partial']
     return needles,numbers,({'БЕРЁЗА':3 if kind=='set' else 1} if not compare else {})
 

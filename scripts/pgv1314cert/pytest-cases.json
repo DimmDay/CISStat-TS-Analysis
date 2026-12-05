@@ -163,8 +163,22 @@
  "tests.unit.test_pgv13_accept.RunnerTests::test_native_pipeline_writes_bound_images_and_pending_visual_review",
  "tests.unit.test_pgv13_accept.RunnerTests::test_no_docker_writes_failure_not_success",
  "tests.unit.test_pgv13_accept.RunnerTests::test_production_renderer_is_refused_before_temporary_resources",
+ "tests.unit.test_pgv13_ocr_pipeline.PixelOCRTests::test_bad_crop_coordinates_are_rejected_before_projection",
+ "tests.unit.test_pgv13_ocr_pipeline.PixelOCRTests::test_finalize_reports_ocr_failure_without_calling_it_postgres_failure",
+ "tests.unit.test_pgv13_ocr_pipeline.PixelOCRTests::test_phrases_are_not_assembled_across_languages",
+ "tests.unit.test_pgv13_ocr_pipeline.PixelOCRTests::test_regions_include_footer_and_project_words_to_original_pixels",
+ "tests.unit.test_pgv13_ocr_pipeline.PixelOCRTests::test_single_digit_short_bands_use_block_segmentation_by_pixel_height_only",
+ "tests.unit.test_pgv13_ocr_pipeline.PixelOCRTests::test_small_font_wrong_word_and_low_confidence_still_fail",
+ "tests.unit.test_pgv13_ocr_pipeline.PixelOCRTests::test_source_contract_preserves_unknown_group_key",
+ "tests.unit.test_pgv13_ocr_pipeline.PixelOCRTests::test_sparse_mode_is_fixed_without_expected_text_or_retry",
+ "tests.unit.test_pgv13_ocr_pipeline.PixelOCRTests::test_upscale_adapts_to_pixel_budget_without_dropping_a_region",
+ "tests.unit.test_pgv13_ocr_pipeline.PixelOCRTests::test_wrong_russian_letter_is_not_normalized_into_the_expected_word",
  "tests.unit.test_pgv14_accept.EveryPageTests::test_all_eleven_page_sets_run_and_finalize_with_exact_page_review",
  "tests.unit.test_pgv14_accept.EveryPageTests::test_new_vm_runner_cannot_use_legacy_single_page_mode",
  "tests.unit.test_pgv14_accept.EveryPageTests::test_renderer_limit_codes_remain_terminal_after_transport",
- "tests.unit.test_pgv14_accept.EveryPageTests::test_review_requires_all_pages_and_hashes_including_last_page"
+ "tests.unit.test_pgv14_accept.EveryPageTests::test_review_requires_all_pages_and_hashes_including_last_page",
+ "tests.unit.test_pgv14_accept.ScienceGapTests::test_gap_metadata_is_checked_during_unpack_and_saved_case_revalidation",
+ "tests.unit.test_pgv14_accept.ScienceGapTests::test_saved_gap_reason_is_rechecked_even_if_payload_and_metadata_hashes_are_rebound",
+ "tests.unit.test_pgv14_accept.ScienceGapTests::test_science_gap_has_visible_explanation_and_exact_machine_reason_in_metadata",
+ "tests.unit.test_pgv14_accept.ScienceGapTests::test_science_gap_rejects_wrong_missing_fabricated_or_unbound_reason"
 ]

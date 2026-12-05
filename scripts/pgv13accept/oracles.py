@@ -17,7 +17,8 @@ from scripts.pgv13uds.verify_vm import png_checks
 GEOMETRY = {'figure-landscape': (2400, 1500), 'a4-portrait': (2480, 3508),
             'a4-landscape': (3508, 2480)}
 REVIEW_CHECKS = ('legible', 'cyrillic_correct', 'no_overlap', 'no_clipping', 'values_and_reasons_correct')
-OCR_PIPELINE = 'pgv13.pixel_bands_bilingual/1'
+OCR_PIPELINE = 'pgv13.pixel_bands_bilingual/2'
+OCR_PSM_POLICY = {'layout':11, 'short_band':6, 'short_band_max_ink_height_px':32}
 OCR_MAX_PIXELS = 24_000_000
 
 
@@ -61,6 +62,11 @@ def recognize_png(path, executable='tesseract'):
     """Recognize every ink band once, with no payload/expected-text input.
 
     Split only on >=64 entirely ink-free rows, retaining the distant footer.
+    Sparse-text segmentation (PSM 11) preserves isolated table cells and bold
+    Cyrillic headings. Very short ink bands (<=32 source px) use block mode 6:
+    sparse mode drops isolated small single-digit cells as noise. The policy
+    depends only on pixels and is identical for both languages, with no retries,
+    expected-text hints, fuzzy spelling or merging of alternative OCR outputs.
     Disjoint crops prevent duplicate words/counts. Upscaling helps segmentation
     of small source glyphs; it is not evidence of human print legibility.
     """
@@ -88,6 +94,8 @@ def recognize_png(path, executable='tesseract'):
     regions = []
     with tempfile.TemporaryDirectory(prefix='pgv13-pixel-ocr-') as temp:
         for index,(top,bottom) in enumerate(bands):
+            ink_height=bottom-top
+            psm=OCR_PSM_POLICY['short_band'] if ink_height<=OCR_PSM_POLICY['short_band_max_ink_height_px'] else OCR_PSM_POLICY['layout']
             left,_,right,_ = ink.crop((0,top,source.width,bottom)).getbbox()
             box = (max(0,left-8), max(0,top-8), min(source.width,right+8), min(source.height,bottom+8))
             crop = source.crop(box)
@@ -97,7 +105,7 @@ def recognize_png(path, executable='tesseract'):
             crop.save(target,format='PNG',dpi=(300*scale,300*scale))
             raw_hashes = {}
             for language,writer in writers.items():
-                text = capture([executable,str(target),'stdout','-l',language,'--psm','6',
+                text = capture([executable,str(target),'stdout','-l',language,'--psm',str(psm),
                                 '-c','tessedit_create_tsv=1'])
                 raw_hashes[language] = sha(text.encode())
                 reader = csv.DictReader(io.StringIO(text),delimiter='\t')
@@ -116,9 +124,9 @@ def recognize_png(path, executable='tesseract'):
                     ox,oy = box[0]+x//scale, box[1]+y//scale
                     ex,ey = box[0]+math.ceil((x+w)/scale), box[1]+math.ceil((y+h)/scale)
                     writer.writerow(dict(zip(fields,[ox,oy,ex-ox,ey-oy,row['conf'],row['text']])))
-            regions.append({'box':list(box),'scale':scale,'input_sha256':sha(target.read_bytes()),
+            regions.append({'box':list(box),'scale':scale,'psm':psm,'ink_height_px':ink_height,'input_sha256':sha(target.read_bytes()),
                             'raw_tsv_sha256':raw_hashes})
-    return {'pipeline':OCR_PIPELINE,'source_sha256':sha(raw),'regions':regions,
+    return {'pipeline':OCR_PIPELINE,'psm_policy':dict(OCR_PSM_POLICY),'source_sha256':sha(raw),'regions':regions,
             'tsv':outputs['rus+eng'].getvalue(),'latin_tsv':outputs['eng'].getvalue()}
 
 

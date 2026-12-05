@@ -1,0 +1,70 @@
+{
+  "source_revision": "7649beca65147ccd7457c51e0bf75b45fdb224c5",
+  "report_sha256": "6aff7d6a881938d7c7d86a08dcd1e696d2644e66819a8bf6e6094145d7d2aaaa",
+  "scope": "Unscaled diagnostic crops from downloaded synthetic native PNGs; not full-page acceptance",
+  "crops": [
+    {
+      "source": "p01-figure-landscape-page-001.png",
+      "source_sha256": "24950100d10e3e2427e2e40503b626014abf832023f805b6e21c6c30c4fd8528",
+      "crop_box": [
+        140,
+        720,
+        1070,
+        865
+      ],
+      "ocr_words": [
+        "mean",
+        "0",
+        "n",
+        "3/7"
+      ],
+      "fixture": "figure-table.png",
+      "fixture_sha256": "f92d9991b2f72e4f64544bf5f555bd5bae957373f6d86e919737a961d3359446"
+    },
+    {
+      "source": "p01-a4-landscape-page-001.png",
+      "source_sha256": "2a90feaf2e0e3b1c288dd83aaa363669d39ebf3a0cbf82a38df5a164f33bb309",
+      "crop_box": [
+        123,
+        240,
+        1403,
+        402
+      ],
+      "ocr_words": [
+        "Паспорт",
+        "своиств",
+        "ряда:",
+        "Загрузка",
+        "Датасет:"
+      ],
+      "fixture": "a4-heading.png",
+      "fixture_sha256": "0fce4c99b852c9438eb5c7e9499d0fa8cb400533a7fb978f7803097a40c7c019"
+    },
+    {
+      "source": "p01-missing-page-002.png",
+      "source_sha256": "fecf7ae3d92c4dbd9f0089e63f4ef1504dd252510e1cb6252a51f9e2554b62fd",
+      "crop_box": [
+        138,
+        708,
+        2190,
+        836
+      ],
+      "ocr_words": [
+        "Содержимое",
+        "сохраненного",
+        "паспорта",
+        "недоступно.",
+        "Значения",
+        "не",
+        "подменены",
+        "текущими",
+        "данными;",
+        "точная",
+        "причина",
+        "сохранена"
+      ],
+      "fixture": "missing-explanation.png",
+      "fixture_sha256": "561c10aa271a09f4cc00fa763afbb16cff63fc4de526c09c0579962d1c2d2c9f"
+    }
+  ]
+}

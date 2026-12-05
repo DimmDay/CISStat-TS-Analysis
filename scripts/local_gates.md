@@ -1236,3 +1236,14 @@ Jest проверяет одну кнопку и три настоящих fixed
 высоты A4, 300ppi, no overflow/network и исторический SSR. Отсутствие браузера
 останавливает opt-in gate с ошибкой. URL/HTTP methods/permissions без изменений;
 composition=distribution-triptych/1 — явно разрешённый вариант существующего view.
+
+PGV13/14 OCR v2 (04.12.2026): default `pgv14` и Linux/Windows matrix дополнены
+`tests.unit.test_pgv13_ocr_pipeline`. Тот же модуль включён в точный pytest
+inventory полного `pgv1314cert local`. Gap metadata controls находятся в
+`tests.unit.test_pgv14_accept`. Explicit pixel controls:
+`python -m unittest scripts.pgv13accept.test_ocr -v` (Tesseract rus/eng;
+на Windows без Tesseract это не заменяет VM-проверку). Они проверяют исходные
+diagnostic PNG crops, малые числа/кириллицу и точные counts. Routes/guards/runtime
+без изменений; AUTH00 обновляет только reviewed-source hashes.
+Host-only пакет не требует image rebuild. Старые local/native reports не
+переиспользовать: порядок свежей полной приёмки — `docs/pgv1314_ocr_v2.md`.

@@ -4,6 +4,34 @@ from pathlib import Path
 from scripts.pgv13accept import oracles as O
 
 
+def validate_gap_content(case,payload):
+    """Independent metadata oracle for the two deliberately unavailable fixtures.
+
+    The scientific PNG explains the gap; exact machine status/reason remain in
+    source_payload, bound to the downloaded ZIP and JSON sidecar by unpack.
+    Do not derive expectations from the supplied record or report flags.
+    """
+    expected={
+        'p01-missing':('missing_artifact','missing_snapshot_record'),
+        'p01-corrupt':('corrupt','content_key_mismatch: Байты объекта расходятся с content-key -- чтение '
+                       'отклонено (T8, целостность)'),
+    }.get(case.get('id'))
+    if expected is None:return
+    O.require(payload.get('snapshot',{}).get('print',{}).get('layout_version')=='pgv.science_sheet/1',
+              'Gap fixture requires the scientific layout')
+    sections=payload.get('sections',[])
+    O.require(isinstance(sections,list) and len(sections)==2 and
+              all(s.get('kind')=='passport_record' for s in sections),
+              'Gap fixture must retain exactly two passport records')
+    present,gap=(s.get('record',{}) for s in sections)
+    O.require(present.get('content_status')=='present' and isinstance(present.get('passport'),dict),
+              'Gap fixture lost its present passport')
+    O.require((gap.get('content_status'),gap.get('content_gap_reason'))==expected,
+              'Gap fixture metadata status/reason differs')
+    O.require('passport' in gap and gap['passport'] is None,
+              'Gap fixture contains fabricated passport content')
+
+
 def _join_tsv(parts):
     rows=[];header=None
     for text in parts:
@@ -18,6 +46,7 @@ def unpack(case,raw,payload):
     metadata=base64.b64decode(case['metadata_base64'],validate=True)
     parsed=json.loads(metadata)
     O.require(parsed.get('source_payload')==payload,'Metadata frozen-input binding differs')
+    validate_gap_content(case,payload)
     if case['delivery_format']=='zip':
         import zipfile
         verified=validate_page_set(raw,payload)
@@ -77,6 +106,8 @@ def validate_saved_case(case,folder):
         text_path=folder/(stem+'.ocr.tsv');latin_path=folder/(stem+'.latin.ocr.tsv')
         for path,key in [(text_path,'ocr_tsv_sha256'),(latin_path,'latin_ocr_tsv_sha256')]:O.require(O.sha(path.read_bytes())==row[key],'Per-page OCR changed')
         text=text_path.read_text(encoding='utf-8');latin=latin_path.read_text(encoding='utf-8')
-        O.require(row.get('ocr_input',{}).get('pipeline')==O.OCR_PIPELINE and row['ocr_input'].get('source_sha256')==row['png_sha256'],'OCR pixel source changed')
+        O.require(row.get('ocr_input',{}).get('pipeline')==O.OCR_PIPELINE and
+                  row['ocr_input'].get('psm_policy')==O.OCR_PSM_POLICY and
+                  row['ocr_input'].get('source_sha256')==row['png_sha256'],'OCR pixel source changed')
         O.check_document_ocr(text,latin,['Паспорт','Источник','Стр'],[str(row['index']),str(len(members))],O.GEOMETRY[case['profile']]);texts.append(text);latins.append(latin)
     O.check_document_ocr(_join_tsv(texts),_join_tsv(latins),case['expected_text'],case['expected_numbers'],O.GEOMETRY[case['profile']],case.get('expected_counts',{}))

@@ -233,6 +233,6 @@ class CertificationTests(unittest.TestCase):
     def test_expectations_preserve_known_numeric_and_reused_oracles(self):
         self.assertEqual(C.expected_case(CASES[4])[1],['7','100'])
         self.assertEqual(C.expected_case(CASES[3])[2],{'БЕРЁЗА':3})
-        self.assertIn('corrupt',C.expected_case(CASES[9])[0])
+        self.assertIn('Содержимое сохранённого паспорта недоступно',C.expected_case(CASES[9])[0])
 
 if __name__=='__main__':unittest.main()
