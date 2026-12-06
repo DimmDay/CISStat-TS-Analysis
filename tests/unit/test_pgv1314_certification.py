@@ -160,17 +160,54 @@ class CertificationTests(unittest.TestCase):
     def test_native_refusal_harness_rejects_wrong_http_code_retryability_and_png_success(self):
         from scripts.pgv1314cert import extra_client
         from apps.api.png_renderer_client import PngRendererClient
-        payload={'sections':[{'kind':'passport_record','record':{'passport':{}}}]}
+        payload={'snapshot':{'refs':{'run_id':'RUN-LIMIT-UNIT'},
+                            'print':{'profile_id':'a4-portrait'},
+                            'times':{'render_requested_at':'2026-12-06T12:00:00Z'}},
+                 'sections':[{'kind':'passport_record','record':{'schema_version':'pgv.passport_history/1',
+                              'snapshot_ref':'rs-'+'a'*32,'content_status':'present','passport':{}}}]}
         def response(*args,**kwargs):
             p=json.loads(args[2]);code='export_too_large' if len(p['sections'])==21 else 'render_content_overflow'
             raise urllib.error.HTTPError('http://private/v1/render',413,'refused',{'X-Render-Retryable':'false'},io.BytesIO(json.dumps({'error':{'code':code,'retryable':False}}).encode()))
         with patch.object(PngRendererClient,'_unix_request',side_effect=response):
             self.assertTrue(extra_client.run({'payload':payload,'socket':'/private'})['passed'])
-        for kind in ('wrong-code','retryable','png'):
-            def bad(*args,**kwargs):
-                if kind=='png':return b'not an expected refusal'
-                raise urllib.error.HTTPError('http://private/v1/render',413,'refused',{'X-Render-Retryable':'true'},io.BytesIO(json.dumps({'error':{'code':'payload_too_large' if kind=='wrong-code' else 'export_too_large','retryable':True}}).encode()))
-            with self.subTest(kind=kind),patch.object(PngRendererClient,'_unix_request',side_effect=bad),self.assertRaises(extra_client.AcceptanceFailure):extra_client.run({'payload':payload,'socket':'/private'})
+        for control in ('page_cap','oversized_atom'):
+            for kind in ('http-status','wrong-code','retryable','retryable-header','png'):
+                def bad(*args,**kwargs):
+                    p=json.loads(args[2]);active='page_cap' if len(p['sections'])==21 else 'oversized_atom'
+                    selected=active==control
+                    if selected and kind=='png':return b'not an expected refusal'
+                    code='export_too_large' if active=='page_cap' else 'render_content_overflow'
+                    if selected and kind=='wrong-code':code='payload_too_large'
+                    status=422 if selected and kind=='http-status' else 413
+                    retryable=selected and kind=='retryable'
+                    header='true' if selected and kind=='retryable-header' else 'false'
+                    raise urllib.error.HTTPError('http://private/v1/render',status,'refused',{'X-Render-Retryable':header},io.BytesIO(json.dumps({'error':{'code':code,'retryable':retryable}}).encode()))
+                with self.subTest(control=control,kind=kind),patch.object(PngRendererClient,'_unix_request',side_effect=bad),self.assertRaises(extra_client.AcceptanceFailure):extra_client.run({'payload':payload,'socket':'/private'})
+                self.assertEqual(extra_client.CURRENT_CASE,control)
+
+    def test_failed_limit_probe_records_only_allowlisted_diagnostics(self):
+        from scripts.pgv1314cert import vm
+        m,report,_,_=native_context()
+        for stdout in (json.dumps({'passed':False,'case':'page_cap','error_type':'AcceptanceFailure','detail':'SECRET-DIAGNOSTIC-SENTINEL'}),
+                       json.dumps({'case':'SECRET-DIAGNOSTIC-SENTINEL','error_type':'SECRET-DIAGNOSTIC-SENTINEL'}),
+                       'non-JSON SECRET-DIAGNOSTIC-SENTINEL'):
+            with tempfile.TemporaryDirectory() as tmp:
+                out=Path(tmp);(out/'p01-figure-landscape.payload.json').write_text('{}',encoding='utf-8')
+                def command(args,**kwargs):
+                    if args[:2]==['docker','inspect']:return json.dumps({'Image':m['images']['print-renderer']})
+                    if args[:2]==['docker','run']:return SimpleNamespace(returncode=1,stdout=stdout,stderr='SECRET-STDERR-SENTINEL')
+                    return '{}'
+                with patch.object(vm.A,'command',side_effect=command),patch.object(vm.V,'validate_renderer_meta',return_value=m['candidate_volume']),patch.object(vm.A,'cleanup_owned') as cleanup:
+                    with self.assertRaisesRegex(ValueError,'Native page limit control failed'):
+                        vm.run_budgets(m,report,out)
+                    cleanup.assert_called_once()
+                raw=(out/'page-budgets-failure.json').read_text(encoding='utf-8');saved=json.loads(raw)
+                self.assertEqual(saved['exit_code'],1);self.assertFalse(saved['passed'])
+                self.assertEqual(saved['phase'],'native_page_limits')
+                self.assertNotIn('SECRET',raw)
+                if 'AcceptanceFailure' in stdout:
+                    self.assertEqual(saved['control'],'page_cap');self.assertEqual(saved['client_error_type'],'AcceptanceFailure')
+                self.assertFalse((out/'page-budgets.json').exists())
 
     def test_native_metrics_mutant_is_rejected(self):
         m,r,l,e=native_context();e['after']['memory_events']['oom_kill']=1

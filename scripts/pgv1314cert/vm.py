@@ -62,7 +62,23 @@ def run_budgets(m,report,out):
             '--mount','type=volume,source='+m['candidate_volume']+',target=/run/cisstat-renderer,readonly,volume-nocopy',
             '--entrypoint','python',m['images']['api'],'-c',A.BOOTSTRAP],
             data=json.dumps({'source':source,'config':config}),timeout=180,check=False,heartbeat=True)
-        require(raw.returncode==0,'Native page limit control failed (see isolated renderer logs)')
+        if raw.returncode!=0:
+            # Docker stderr and arbitrary exception details can contain runtime
+            # configuration. Preserve only finite diagnostic fields, not raw output.
+            try:failure=json.loads(raw.stdout)
+            except (ValueError,TypeError):failure={}
+            if not isinstance(failure,dict):failure={}
+            control=failure.get('case')
+            error_type=failure.get('error_type')
+            allowed={'AcceptanceFailure','RendererClientError','RendererUnavailable','RendererTimeout',
+                     'RendererBusy','RendererDependencyUnavailable','RendererPayloadInvalid','HTTPError',
+                     'PermissionError','ModuleNotFoundError','OSError','ValueError','KeyError','TypeError',
+                     'JSONDecodeError','MemoryError','TimeoutError','ConnectionResetError','BrokenPipeError'}
+            write_new(out/'page-budgets-failure.json',{
+                'passed':False,'phase':'native_page_limits','exit_code':raw.returncode,
+                'control':control if control in ('setup','page_cap','oversized_atom') else 'unavailable',
+                'client_error_type':error_type if isinstance(error_type,str) and error_type in allowed else 'unavailable'})
+        require(raw.returncode==0,'Native page limit control failed; inspect page-budgets-failure.json')
         result=json.loads(raw.stdout);require(result.get('passed') is True,'Native page limit controls failed')
     finally:
         A.cleanup_owned('container',name,run_id);cleanup=True

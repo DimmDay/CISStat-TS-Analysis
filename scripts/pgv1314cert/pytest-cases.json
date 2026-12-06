@@ -1,4 +1,9 @@
 [
+ "scripts.pgv1314cert.test_limit_controls::test_actual_validator_still_rejects_inconsistent_control_input[coverage]",
+ "scripts.pgv1314cert.test_limit_controls::test_actual_validator_still_rejects_inconsistent_control_input[spec]",
+ "scripts.pgv1314cert.test_limit_controls::test_actual_validator_still_rejects_inconsistent_control_input[wire]",
+ "scripts.pgv1314cert.test_limit_controls::test_oversized_control_freezes_the_same_large_record_that_renderer_receives",
+ "scripts.pgv1314cert.test_limit_controls::test_run_sends_controls_accepted_by_actual_compiled_v2_validator",
  "scripts.pgv13cert.test_contracts::test_actual_foreign_principal_and_missing_run_uniform_denial",
  "scripts.pgv13cert.test_contracts::test_all_groups_survive_without_session_or_scientific_calls",
  "scripts.pgv13cert.test_contracts::test_confirmation_missing_time_and_source_are_visible_reasons",
@@ -106,6 +111,7 @@
  "tests.unit.test_pgv1314_certification.CertificationTests::test_delivery_manifest_is_host_only_after_docs_commit",
  "tests.unit.test_pgv1314_certification.CertificationTests::test_evidence_paths_are_confined_and_hashes_required",
  "tests.unit.test_pgv1314_certification.CertificationTests::test_expectations_preserve_known_numeric_and_reused_oracles",
+ "tests.unit.test_pgv1314_certification.CertificationTests::test_failed_limit_probe_records_only_allowlisted_diagnostics",
  "tests.unit.test_pgv1314_certification.CertificationTests::test_foreign_image_revision_volume_and_compiled_substitution_fail",
  "tests.unit.test_pgv1314_certification.CertificationTests::test_issue_revalidates_pages_and_writes_an_immutable_scoped_certificate",
  "tests.unit.test_pgv1314_certification.CertificationTests::test_jest_exact_multiset_remains_required_with_duplicate_parameter_titles",

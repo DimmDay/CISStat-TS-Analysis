@@ -1247,3 +1247,15 @@ diagnostic PNG crops, малые числа/кириллицу и точные c
 без изменений; AUTH00 обновляет только reviewed-source hashes.
 Host-only пакет не требует image rebuild. Старые local/native reports не
 переиспользовать: порядок свежей полной приёмки — `docs/pgv1314_ocr_v2.md`.
+
+PGV1314-LIMIT-CONTROLS (06.12.2026): существующий default `pgv1314cert`
+включает `scripts/pgv1314cert/test_limit_controls.py` через SELECTION полного
+Node22 local. Проверяются настоящие compiled v2 validator и Python builders;
+exact pytest catalog дополнен без удаления старых cases. Linux/Windows controls
+сохраняют независимые HTTP-status/code/retryability/header/output mutants и
+allowlisted failure-diagnostics control в `test_pgv1314_certification.py`.
+Для focused проверки сначала собрать renderer, затем
+`python -m pytest scripts/pgv1314cert/test_limit_controls.py tests/unit/test_pgv1314_certification.py -q`.
+HTTP routes/guards/runtime прежние; AUTH00 обновляет reviewed sources/hashes.
+Это host-only fix harness; реальный Native413/Chromium остаётся обязательным
+на VM. Новый local/native и per-page review — `docs/pgv1314_limit_controls_fix.md`.

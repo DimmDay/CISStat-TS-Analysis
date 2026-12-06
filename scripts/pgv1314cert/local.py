@@ -14,7 +14,7 @@ SELECTION=['scripts/pgv13cert/test_contracts.py','scripts/pgv13cert/test_local_a
  'scripts/pgv13cert/test_deployment.py','tests/api/test_pgv13_passport_documents.py',
  'scripts/pgv14/test_page_sets.py','tests/unit/test_pgv13_accept.py','tests/unit/test_pgv14_accept.py',
  'tests/unit/test_pgv1314_certification.py','tests/unit/test_pgv1314_ci.py',
- 'tests/unit/test_pgv13_ocr_pipeline.py']
+ 'tests/unit/test_pgv13_ocr_pipeline.py','scripts/pgv1314cert/test_limit_controls.py']
 CHECKS=('workspace_dependencies','renderer_build','pytest','print_jest','typography','windows_parity','routes','inventory','typecheck','web_builds')
 
 

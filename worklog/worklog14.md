@@ -150,3 +150,99 @@ named ADMIN/MFA boundary; повторные нажатия без повтор�
 review тимлида теперь 23 файла; пересобрана pack_zip.py (новый SHA256 в чате).
 UX-наблюдение для тимлида вне scope: 5-минутное окно может истекать при
 заполнении основания; UI мог бы предупреждать о близком истечении окна MFA.
+
+---
+
+## PGV1314-LIMIT-CONTROLS — frozen v2 coverage отрицательных controls (06.12.2026)
+
+База main/server9a7bc4f1926028fdf50dad059651a114accc4cbc. Синхронизирован
+чистый main, AGENTS/актуальный release protocol изучены. Оператор предъявил
+успешные check и candidate-after-recreate, разрешил прерывание двух собственных
+rendering documents. Worker registry:completed12/failed4/uncertain2, document
+failed4/ready9/rendering2. Web/API остановлены штатно; uncertain/jobs/holds не
+сбрасывались. Apply --quiesced выполнен оператором, phase=started:
+api f1198cbbbc651f1f53592632dfd911048c1f23afad57bf34d8f0568e0a9b8a03,
+web d79ca739d9aa48dd283986ac0761ff912b76ee559db43f8e50fb49df2c6f01ad,
+renderer3b3066a416362789e732ff84d3de3092677c84055e4cabe11f48c4088c8912a4.
+Bundle /opt/cisstat/releases/pgv13-9a7bc4f-20261206T121018Z.
+
+Первый live отказал в api_png_roundtrip/RendererClientError. Последующий
+ограниченный readyz probe через API:200/ready/available, все четыре checks
+true. Повторный полный live-repeat PASS (тот же production rendererCID,
+socket inode/volume и counters, cancel/deadline/request_cap, три PNG профиля).
+Первоначальный FAIL сохранён, причина его transient readyz отказа не доказана.
+Public web/API HTTP200. Сертификация по этим данным не объявлялась.
+
+Для полного акта сохранены отдельные cert-inputs-live-repeat с canonical
+live.json=успешный live-repeat; исходный failed live.json перенесён ТОЛЬКО
+в копии под live-original-failed.json. Оригинальный bundle неизменен;
+выбранный live SHA256
+54de67e72bfd8aab6fb8c042e438b277073ab35693c837d52844c845f7d029ea.
+validate_release копии успешен. Оператор выполнил explicit Tesseract5.3.4
+controls3/3 PASS и полный local всех10 стадий PASS для9a7bc4f.
+
+Полный native:11/11 job/download/PNG/per-page/OCR cases automated_passed=true,
+failed_cases=[], temporary_cleanup PASS. Далее отказал обязательный отдельный
+page-limit control; bindings/task certificate не выданы. Этот подэтап не
+выдаётся за окончательный акт, p01_p02_accepted/pgv13_certified остаются false.
+
+Диагностика на VM без Chromium/jobs: original v2 —1 renderer/1 frozen section,
+0 violations; page_cap —21/1,22 invalid_payload violations (coverage + spec);
+oversized_atom —1/1, входной validator принимает. Первая диагностическая
+команда требовала64-символьный container ID, assertion не принял короткий
+Docker ID; исправлена на12–64, никаких render/DB изменений не произошло.
+Причина бюджетного отказа — stale host harness менял sections без пересборки
+frozen snapshot/spec, поэтому валидный runtime отвергал JSON до проверки413.
+
+Процесс/риски: reproduced RED на настоящих product builders и compiled
+validator, исправление только host controls, независимые отрицательные guards,
+полный local/route/index/build и новый native в новых каталогах. Нельзя
+считать422 правильным page-budget refusal, убирать проверки, менять20-page
+лимит, downgrade wire или переписывать прежние отчёты для получения PASS.
+Тесты пересекают JSON-границу: Python алиасы snapshot/composed record не могут
+скрыть рассогласование второй нагрузки oversized_atom.
+
+TDD RED:2 semantic FAIL/3 PASS —22 violations page_cap и несогласованный
+oversized frozen record. Дополнительный RED — отсутствует безопасный failure
+artifact. GREEN focused:26 cases/45 subtests PASS. Контрольные payload собираются
+штатными чистыми build_passport_print_snapshot + build_render_payload pinned
+API, сохраняют v2/science_sheet, согласованные metadata/spec/records, уникальные
+21 IDs либо1 действительно oversized record. Исходный synthetic source input
+побайтно/по JSON не меняется; production данные/наука/jobs не захватываются.
+
+Exact HTTP413/export_too_large|render_content_overflow, body/header
+retryable=false и запрет PNG/ZIP вместо refusal сохранены. Независимые
+wrong-status/code/retryability/header/output mutants проверяются для обоих
+controls. Реальные HTTP413/Chromium новой нагрузки здесь ещё не проверены:
+локальный транспорт — явно объявленный double, validator — настоящий compiled.
+
+Добавлен finite CURRENT_CASE и immutable page-budgets-failure.json только
+exit code/control/allowlisted exception class: raw stdout/stderr/detail
+не пишутся, sentinel controls подтверждают отсутствие утечки. Cleanup finally
+сохранён. Новый compiled-regression module включён в полный Node22 local;
+pytest catalog182→188, шесть added/ноль removed, новый reviewed source
+в AUTH00. Политики/routes/discovery не меняются, map обновляет7 source hashes.
+Полный local и строгая временная INDEX parity выполняются; финал — ниже.
+
+API/web/renderer/runtime/SQL/HTTP/UDS/hardening не изменялись. Образы9a7bc4f
+пересобирать/повторно apply не требуется при успешном image-equivalence guard.
+После ZIP→review/gates→push тимлида→pull VM нужны свежие local-limit-fix и
+native-limit-fix, затем human per-page review и issue. Первые успешные document
+artifacts и failure оставляем неизменными. Новые пути/порядок:
+docs/pgv1314_limit_controls_fix.md. Commit/push и получение секретов запрещены
+и не выполнялись.
+
+Финал PGV1314-LIMIT-CONTROLS: полный Node22.23.5 local PASS всех10 стадий,
+188 pytest/0 skipped,428 print Jest/0 pending,18 typography/0 skipped,
+CP1252 parity, actual check_routes, inventory, typecheck обеих оболочек
+и обе production builds PASS. AUTH00:63 tests + strict временная INDEX
+parity608 discovery surfaces PASS75,9s. Политики/entries/counts неизменны;
+reviewed_sources добавляет только новый test module (порядок списка
+канонизирован, другие поля побайтно/по JSON не изменены).
+Source fence и все hashes local повторно проверены штатным validate_local.
+git diff --check PASS; основной HEAD/INDEX не изменялись, commit/push нет.
+Поставка:13 файлов по scripts/pgv1314cert/limits_fix/files.txt; полный raw
+proof — scripts/pgv1314cert/limits_fix/protocols.zip, SHA256 ab67e5b43d5a60fa09f4377560b60b665a3c2e24a5ebd60deaf21a426501e272.
+ZIP текущей задачи — cisstat-pgv1314-limit-controls-fix.zip; exact состав,
+CRC и байты проверены. Настоящий повтор native/HTTP413/per-page review/issue
+на VM ещё впереди; флаги PGV-13/14 не выдавались.
