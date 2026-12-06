@@ -1,0 +1,122 @@
+{
+  "task": "ADMIN-RESOURCES-3 resource schema gate",
+  "base": "main@8a884660",
+  "manifest": "scripts/admin_resources_fix/files.txt",
+  "files": {
+    "apps/api/authentication/context.py": {
+      "size": 31623,
+      "crc32": "0c179225",
+      "sha256": "70fc1620f7085a237ab08be4b31463493dfc8c901386786812a6943bc496de40"
+    },
+    "apps/api/billing/resource_admin.py": {
+      "size": 22779,
+      "crc32": "00e27e50",
+      "sha256": "516a70a402353e76b1491407ff2ed4e70603af81e7df316db1dde13b2a2e3691"
+    },
+    "docs/admin_resources_schema_gate.md": {
+      "size": 4592,
+      "crc32": "8e17d2bc",
+      "sha256": "b219e1fd00f8ba052cc9d0a671697ef5fb9370dba5c93027316e3650b5cb5c8e"
+    },
+    "docs/admin_resources_schema_gate_vm.md": {
+      "size": 4074,
+      "crc32": "28793ea2",
+      "sha256": "9af853de8205080b1a6db3f41760dda407ea22417a8a961c4fef5d7d48056499"
+    },
+    "docs/auth00/inventory.json": {
+      "size": 762104,
+      "crc32": "0e0c664d",
+      "sha256": "4141ad7ee6c3ec3b9c09682bc7c5153489931d2ac4360327db98492fd9a77842"
+    },
+    "packages/ui/components/AdminResources.tsx": {
+      "size": 17433,
+      "crc32": "f5c6094e",
+      "sha256": "98662d0dea038aeaee20c36d348e63d9eaa3e0ac7ebf5088b0f76b571c808947"
+    },
+    "packages/ui/components/AdminResources.test.tsx": {
+      "size": 13238,
+      "crc32": "5c3b3894",
+      "sha256": "1ab5c65c4cc221b3ef8891610ac0ea6ab515aa35d5854608332fec8ee19816de"
+    },
+    "packages/ui/lib/adminResources.ts": {
+      "size": 6089,
+      "crc32": "b9a0fe1c",
+      "sha256": "f46ef411abdcbaed98a50f30f23526996d13f52f93c1555ca41c81483acb9219"
+    },
+    "scripts/admin_resources_fix/files.txt": {
+      "size": 1075,
+      "crc32": "4a68a88d",
+      "sha256": "ce948ad302bd9b5687d218aadaae8f07248edf346e9a63196d9f4e2a0ed928c8"
+    },
+    "scripts/admin_resources_fix/pack_zip.py": {
+      "size": 3736,
+      "crc32": "16c4a72c",
+      "sha256": "581b0b65949cdb6dd0bf70cb6fbdeabfeb2fd305aa4729768760b0c669270629"
+    },
+    "scripts/admin_resources_fix/run_native.sh": {
+      "size": 802,
+      "crc32": "49426f1a",
+      "sha256": "a2a1726546e1cb9c4cf4d88f2236442a6b6599e8d6467194c7a7b3f373942514"
+    },
+    "scripts/admin_resources_fix/protocols/red_evidence.txt": {
+      "size": 2085,
+      "crc32": "d0082244",
+      "sha256": "1ec62475e01310e371307c50640d3acd1d32e5ef3f0f085716c789dd8da102ab"
+    },
+    "scripts/admin_resources_fix/protocols/green_native_full.txt": {
+      "size": 731,
+      "crc32": "dab58e1c",
+      "sha256": "d93dfb16595faf5429f6c9d928f30489fbda2c2bf7f6ba0fdda18ff0d7f0b779"
+    },
+    "scripts/admin_resources_fix/protocols/green_unit_gates.txt": {
+      "size": 27,
+      "crc32": "440d2879",
+      "sha256": "925c54225e62bf7c4ab52f201f1e659e6793d1c40160489322985fa34d4fe1cb"
+    },
+    "scripts/admin_resources_fix/protocols/green_jest_admin.txt": {
+      "size": 1017,
+      "crc32": "a0d9219f",
+      "sha256": "d1d4962287e952202921e98c30a3fdf75c59cba73c5fc9359d88a9930063e0e0"
+    },
+    "scripts/admin_resources_fix/protocols/green_auth00_units.txt": {
+      "size": 163,
+      "crc32": "8725d817",
+      "sha256": "ff4b52e412d559561a8d2f4ae4689362c33c657a7eaad84c2cce88b00cbcd6ea"
+    },
+    "scripts/admin_resources_fix/protocols/green_check_routes.txt": {
+      "size": 490,
+      "crc32": "4afcaaf9",
+      "sha256": "b83d3b50774ef333cb572e713ed4f01745ac4449d035637d6bc20aeb3144bf80"
+    },
+    "scripts/admin_resources_fix/protocols/green_index_parity.txt": {
+      "size": 275,
+      "crc32": "fa955a43",
+      "sha256": "67245c39761ba58c657fc88722f2818ff46990a42bdee22222ed25a58729ae30"
+    },
+    "scripts/admin_resources_fix/protocols/green_typecheck_builds.txt": {
+      "size": 6244,
+      "crc32": "8eb1c68d",
+      "sha256": "51358035ee6e096947ab7f7159ead282218da47338a7d4c78694428de8007773"
+    },
+    "scripts/admin_resources_fix/protocols/diag_403_variants.txt": {
+      "size": 3906,
+      "crc32": "e0ac0537",
+      "sha256": "dfa9c95fddb2bb7de5620c6a4c30eb0ad32d97da98a1aeec7a2cfb670cccff7c"
+    },
+    "scripts/admin_resources_fix/test_repro_noop_allocate.py": {
+      "size": 11634,
+      "crc32": "a62595a9",
+      "sha256": "769b9d990ff148ce77efacf24a5735728095ae8c3948939702b8fd2c35552061"
+    },
+    "tests/integration/test_admin_resources.py": {
+      "size": 33777,
+      "crc32": "05576fd8",
+      "sha256": "0309c68de0d7bd947ea4528dc0da9db2df6ef863f32d7d60b91e5a8bdbc930e6"
+    },
+    "worklog/worklog13.md": {
+      "size": 235584,
+      "crc32": "27f71dad",
+      "sha256": "b0087e4e90054d92d3756e54af997e247740260ed166d90ecacdb524f1c2a82c"
+    }
+  }
+}

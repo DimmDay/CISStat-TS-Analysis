@@ -654,3 +654,67 @@ class AdminResourceTests(unittest.TestCase):
                 tx.connection.execute("ALTER TABLE auth_resource_budgets ENABLE TRIGGER auth39_concurrency_guard")
                 tx.connection.execute("UPDATE auth_schema_versions SET checksum=%s WHERE version='0039_resource_unlimited'", ("0" * 64,))
             self.assertEqual(D.post(c, BASE + "/lookup", json={"self": True}).status_code, 503)
+
+
+class AdminResourceSchemaGateTests(unittest.TestCase):
+    """Production incident after ADMIN-RESOURCES-2: API/web images require the
+    0038/0039 resource schema while the VM database has not applied it. A fully
+    valid named MFA admin session must receive a distinct actionable code
+    instead of the generic authority-outage code, the UI must not suggest a
+    re-login that cannot help, and the documented migration runbook must
+    restore the panel for the same session."""
+
+    def setUp(self):
+        png.reset_document_stores()
+        self.fixture = fixture.PersonalDemoHTTPTests(
+            "test_verified_email_starts_research_without_operator_provisioning"
+        )
+        self.fixture.setUp()
+        self.addCleanup(self.fixture.doCleanups)
+        self.addCleanup(png.reset_document_stores)
+        self.dep = self.fixture.dep
+        # Deliberately NOT applying the 0038/0039 resource migrations here:
+        # exact production state (durable stores at 0037, no resource tables).
+
+    @staticmethod
+    def _allocation(aid):
+        return dict(
+            expected_version=1,
+            idempotency_key=uuid4().hex,
+            api_period="2026-12",
+            limits={},
+            concurrency=2,
+            credit_micro_cu=0,
+            reason="Schema gate probe",
+            expand_parent_budgets=False,
+        )
+
+    def test_unapplied_resource_migrations_report_distinct_code_and_recover(self):
+        with self.dep.http() as c:
+            self.dep.admin_client(c)
+            r = D.post(c, BASE + "/lookup", json={"self": True})
+            self.assertEqual(r.status_code, 503, r.text)
+            self.assertEqual(r.json()["detail"]["code"], "resource_schema_not_ready")
+            aid = uuid4()  # arbitrary id: the schema gate precedes account lookup
+            shown = c.get(
+                BASE + "/accounts/" + str(aid), headers={"Origin": fixture.STANDALONE}
+            )
+            self.assertEqual(shown.status_code, 503, shown.text)
+            self.assertEqual(
+                shown.json()["detail"]["code"], "resource_schema_not_ready"
+            )
+            changed = D.post(
+                c,
+                BASE + "/accounts/" + str(aid) + "/allocations",
+                json=self._allocation(aid),
+            )
+            self.assertEqual(changed.status_code, 503, changed.text)
+            self.assertEqual(
+                changed.json()["detail"]["code"], "resource_schema_not_ready"
+            )
+            # The documented remediation restores the panel without re-login.
+            with self.dep.store.transaction() as tx:
+                apply_migration(tx.connection)
+            ok = D.post(c, BASE + "/lookup", json={"self": True})
+            self.assertEqual(ok.status_code, 200, ok.text)
+            self.assertTrue(ok.json()["accounts"])

@@ -1,0 +1,17 @@
+PASS packages/ui/components/AdminResources.test.tsx
+  ✓ internal account can explicitly remove all quotas and see preserved holds (255 ms)
+  ✓ finite 25 shows pending and only confirms the fresh server state (120 ms)
+  ✓ a stale reread cannot silently confirm unchanged limits (45 ms)
+  ✓ self and email expose used grant/held job and post real quota command (135 ms)
+  ✓ lost response reuses exact credit idempotency key and decimal micro-CU (100 ms)
+  ✓ email with multiple accounts requires explicit selection (52 ms)
+  ✓ fresh MFA refusal provides a safe login return link (9 ms)
+  ✓ unapplied server resource migrations show an operational message without relogin (9 ms)
+  ✓ server outage fallback does not suggest a relogin that cannot help (16 ms)
+  ✓ CU parsing is exact, finite and bounded (32 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        4.045 s
+Ran all test suites within paths "packages/ui/components/AdminResources.test.tsx".

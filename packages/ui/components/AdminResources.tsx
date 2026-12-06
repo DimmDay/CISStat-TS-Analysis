@@ -4,6 +4,7 @@ import { commandKey } from "../lib/team";
 import {
   cu,
   microCu,
+  ResourceFailure,
   resourcesRequest,
   type ResourceAccount,
   type ResourceView,
@@ -59,12 +60,15 @@ export function AdminResources() {
   const [form, setForm] = useState<Form | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [errorRelogin, setErrorRelogin] = useState(false);
   const [success, setSuccess] = useState("");
   const pending = useRef<{ signature: string; key: string } | null>(null);
-  const showError = (e: unknown) =>
+  const showError = (e: unknown) => {
     setError(
       e instanceof Error ? e.message : "Управление ресурсами недоступно.",
     );
+    setErrorRelogin(e instanceof ResourceFailure && e.relogin);
+  };
   async function load(aid: string) {
     const v = await resourcesRequest<ResourceView>(
       "/accounts/" + encodeURIComponent(aid),
@@ -76,6 +80,7 @@ export function AdminResources() {
   async function lookup(self: boolean) {
     setBusy(true);
     setError("");
+    setErrorRelogin(false);
     setSuccess("");
     setView(null);
     setForm(null);
@@ -91,8 +96,10 @@ export function AdminResources() {
       setAccounts(result.accounts);
       if (result.accounts.length === 1)
         await load(result.accounts[0].account_id);
-      else if (!result.accounts.length)
+      else if (!result.accounts.length) {
+        setErrorRelogin(false);
         setError("У пользователя нет доступного аккаунта.");
+      }
     } catch (e) {
       showError(e);
     } finally {
@@ -107,6 +114,7 @@ export function AdminResources() {
     setForm(null);
     pending.current = null;
     setError("");
+    setErrorRelogin(false);
     setSuccess("");
     if (!aid) return;
     setBusy(true);
@@ -121,6 +129,7 @@ export function AdminResources() {
   async function apply() {
     if (!view || !form) return;
     setError("");
+    setErrorRelogin(false);
     setSuccess("");
     setBusy(true);
     try {
@@ -172,6 +181,7 @@ export function AdminResources() {
           throw new Error("stale resource projection");
         setSuccess("Изменения сохранены.");
       } catch {
+        setErrorRelogin(false);
         setError(
           "Изменения сохранены, но состояние не обновилось. Нажмите «Обновить состояние» перед следующей выдачей.",
         );
@@ -205,7 +215,9 @@ export function AdminResources() {
   const feedback = <>
     {error && <div role="alert">
       {error}{" "}
-      <a href="/login?return_to=%2Fadmin%2Fresources">Подтвердить вход заново</a>
+      {errorRelogin && (
+        <a href="/login?return_to=%2Fadmin%2Fresources">Подтвердить вход заново</a>
+      )}
     </div>}
     {success && <p role="status">{success}</p>}
   </>;

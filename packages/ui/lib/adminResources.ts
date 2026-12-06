@@ -57,6 +57,10 @@ export class ResourceFailure extends Error {
   constructor(
     readonly code: string,
     message: string,
+    readonly status = 0,
+    // A repeated personal login can only help identity/permission failures;
+    // server-side outages and unapplied migrations reject it unchanged.
+    readonly relogin = false,
   ) {
     super(message);
   }
@@ -77,6 +81,8 @@ const messages: Record<string, string> = {
   resource_account_inactive: "Аккаунт или срок доступа неактивен.",
   resource_unlimited_unavailable:
     "Безлимит доступен внутреннему аккаунту без вышестоящих бюджетов и грантов.",
+  resource_schema_not_ready:
+    "Миграции ресурсов ещё не применены на сервере. Управление квотами недоступно до применения миграций эксплуатации.",
   resource_forum_managed:
     "Общий форумный доступ управляется через демо-кампании.",
   mfa_required: "Подтвердите личный вход с MFA.",
@@ -126,6 +132,8 @@ export async function resourcesRequest<T>(
             : response.status === 422
               ? "Проверьте числовые значения и срок начисления."
               : "Управление ресурсами временно недоступно."),
+      response.status,
+      response.status === 401 || response.status === 403,
     );
   }
   return response.json();

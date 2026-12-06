@@ -1,0 +1,2 @@
+auth00 INDEX-parity: ok (608 discovery surfaces; full reviewed inventory/source parity)
+Command: GIT_INDEX_FILE=<tmp> git read-tree HEAD && git add --pathspec-from-file=scripts/admin_resources_fix/files.txt && python3 scripts/auth00/check_committed.py --target index; exit 0

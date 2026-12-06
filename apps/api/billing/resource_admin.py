@@ -11,6 +11,7 @@ from apps.api.accounts.entitlements import (
 from apps.api.accounts.models import Account
 from apps.api.authentication.context import auth_error
 from apps.api.authentication.demo import DemoService
+from apps.api.authentication.errors import AuthSchemaNotReady
 from apps.api.authentication.sessions import boundary
 from apps.api.billing.coordinator import ReservationCoordinator, utc_month
 from apps.api.billing.policy import BudgetPolicy
@@ -23,6 +24,20 @@ def digest(value):
     return hashlib.sha256(
         json.dumps(value, sort_keys=True, separators=(",", ":"), default=str).encode()
     ).hexdigest()
+
+
+def _check_schema(c):
+    """Report unapplied resource migrations as their own actionable code.
+
+    The generic boundary wrapper turns any exception into
+    auth_authority_unavailable, which the panel shows with a re-login hint
+    that cannot help an operations-level schema gap (production incident
+    after ADMIN-RESOURCES-2: images at 7649beca, database without 0038/0039).
+    """
+    try:
+        check_schema(c)
+    except AuthSchemaNotReady:
+        auth_error(503, "resource_schema_not_ready")
 
 
 class ResourceAdminService(DemoService):
@@ -72,7 +87,7 @@ class ResourceAdminService(DemoService):
     def lookup(self, token, origin, body):
         with self._tx() as tx:
             c = tx.connection
-            check_schema(c)
+            _check_schema(c)
             actor = self._admin(c, token, origin)
             if body.self:
                 rows = [self._target(c, actor["account_id"])]
@@ -223,7 +238,7 @@ class ResourceAdminService(DemoService):
     def show(self, token, origin, aid):
         with self._tx() as tx:
             c = tx.connection
-            check_schema(c)
+            _check_schema(c)
             self._admin(c, token, origin)
             return self._view(c, self._target(c, aid))
 
@@ -343,7 +358,7 @@ class ResourceAdminService(DemoService):
     def allocate(self, token, origin, aid, body):
         with self._tx() as tx:
             c = tx.connection
-            check_schema(c)
+            _check_schema(c)
             actor = self._admin(c, token, origin, mutation=True)
             row = self._target(c, aid, lock=True)
             a = Account(**row)

@@ -254,6 +254,42 @@ test("fresh MFA refusal provides a safe login return link", async () => {
   ).toHaveAttribute("href", "/login?return_to=%2Fadmin%2Fresources");
 });
 
+test("unapplied server resource migrations show an operational message without relogin", async () => {
+  transport.mockResolvedValue(
+    reply(503, {
+      detail: {
+        code: "resource_schema_not_ready",
+        message: "Миграции ресурсов не применены",
+      },
+    }),
+  );
+  render(<AdminResources />);
+  const alert = await screen.findByRole("alert");
+  expect(alert).toHaveTextContent("Миграции ресурсов");
+  expect(
+    screen.queryByRole("link", { name: "Подтвердить вход заново" }),
+  ).not.toBeInTheDocument();
+});
+
+test("server outage fallback does not suggest a relogin that cannot help", async () => {
+  transport.mockResolvedValue(
+    reply(503, {
+      detail: {
+        code: "auth_authority_unavailable",
+        message: "Сервис аутентификации недоступен",
+      },
+    }),
+  );
+  render(<AdminResources />);
+  const alert = await screen.findByRole("alert");
+  expect(alert).toHaveTextContent(
+    "Управление ресурсами временно недоступно.",
+  );
+  expect(
+    screen.queryByRole("link", { name: "Подтвердить вход заново" }),
+  ).not.toBeInTheDocument();
+});
+
 import { microCu } from "../lib/adminResources";
 test("CU parsing is exact, finite and bounded", () => {
   expect(microCu("0.000001")).toBe(1);

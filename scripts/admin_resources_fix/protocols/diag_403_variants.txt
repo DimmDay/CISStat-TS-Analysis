@@ -1,0 +1,35 @@
+Disposable PG: postgresql://postgres:@/postgres?host=/tmp/authcert-pgserver-wkzp7tfs
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.2, pluggy-1.6.0 -- /home/z/.venv/bin/python3
+cachedir: .pytest_cache
+metadata: {'Python': '3.12.16', 'Platform': 'Linux-5.10.134-013.15.kangaroo.al8.x86_64-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.0.2', 'pluggy': '1.6.0'}, 'Plugins': {'Faker': '40.1.2', 'metadata': '3.1.1', 'asyncio': '1.3.0', 'ddtrace': '4.2.2', 'cov': '7.0.0', 'json-report': '1.5.0', 'anyio': '4.13.0', 'typeguard': '4.6.1'}}
+rootdir: /home/z/my-project/CISStat-TS-Analysis
+configfile: pytest.ini
+plugins: Faker-40.1.2, metadata-3.1.1, asyncio-1.3.0, ddtrace-4.2.2, cov-7.0.0, json-report-1.5.0, anyio-4.13.0, typeguard-4.6.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 3 items
+
+scripts/admin_resources_fix/test_repro_noop_allocate.py::TestNoopUnlimitedAllocateRepro::test_noop_unlimited_allocate LOOKUP: 200 {"label":"Мой текущий аккаунт","accounts":[{"account_id":"abe07dca-4e0d-43a0-860c-856090567801","account_type":"mono","plan":"internal","status":"active","entitlement_version":2,"plan_expires_at":null}]}
+LOOKUP: plan=internal status=active entitlement_version=2
+SHOW: 200
+VIEW: can_unlimit=True can_allocate=True concurrency=1 limits={'max_dataset_rows': None, 'max_api_calls_per_month': None, 'max_analyses_total': None}
+BUDGETS: []
+SCOPES: []
+HTTP ALLOCATE expand=True -> 200 {"command_id":"1e8d6083-a180-4223-bcdf-6956ceeb2202","account_id":"abe07dca-4e0d-43a0-860c-856090567801","entitlement_version":3,"credited_micro_cu":"0"}
+HTTP ALLOCATE expand=False -> 409 {"detail":{"code":"resource_policy_conflict","message":"Ресурсы изменились; обновите состояние и повторите","request_id":"req-ec59aff65091"}}
+SHOW 2: 200
+VIEW 2: can_unlimit=True concurrency=None managed=True budgets=[{"scope_id": "abe07dca-4e0d-43a0-860c-856090567801", "scope_kind": "account", "own": true, "metric": "analysis", "period": "lifetime", "limit_units": null, "spent": "0", "reserved": "0", "available": null}, {"scope_id": "abe07dca-4e0d-43a0-860c-856090567801", "scope_kind": "account", "own": true, "metric": "api", "period": "2026-12", "limit_units": null, "spent": "0", "reserved": "0", "available": null}, {"scope_id": "abe07dca-4e0d-43a0-860c-856090567801", "scope_kind": "account", "own": true, "metric": "concurrency", "period": "lifetime", "limit_units": null, "spent": "0", "reserved": "0", "available": null}] scopes=[{"scope_id": "abe07dca-4e0d-43a0-860c-856090567801", "kind": "account", "status": "active", "ends_at": null}]
+HTTP ALLOCATE 2 expand=True -> 200 {"command_id":"98e087d3-f0d8-4dd6-97f1-8b4d91909853","account_id":"abe07dca-4e0d-43a0-860c-856090567801","entitlement_version":4,"credited_micro_cu":"0"}
+HTTP ALLOCATE 2 expand=False -> 409 {"detail":{"code":"resource_policy_conflict","message":"Ресурсы изменились; обновите состояние и повторите","request_id":"req-20541d853f36"}}
+PASSED
+scripts/admin_resources_fix/test_repro_noop_allocate.py::TestNoopUnlimitedAllocateRepro::test_stale_mfa_show_ok_allocate_403 A0 fresh allocate -> 200 <no-code:200>
+A1 show 200 / allocate stale -> 403 mfa_required
+A2 allocate after re-login -> 200 <no-code:200>
+PASSED
+scripts/admin_resources_fix/test_repro_noop_allocate.py::TestNoopUnlimitedAllocateRepro::test_unlimited_guard_and_locked_null_concurrency_view B0 view concurrency=1 can_unlimit=False
+B1 null concurrency -> 403 resource_unlimited_unavailable
+B2 finite concurrency -> 200 <no-code:200>
+C0 null concurrency row rejected by schema; view concurrency=1
+PASSED
+
+============================== 3 passed in 31.77s ==============================

@@ -1,0 +1,12 @@
+Disposable PG: postgresql://postgres:@/postgres?host=/tmp/authcert-pgserver-56a4trss
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.2, pluggy-1.6.0
+rootdir: /home/z/my-project/CISStat-TS-Analysis
+configfile: pytest.ini
+plugins: Faker-40.1.2, metadata-3.1.1, asyncio-1.3.0, ddtrace-4.2.2, cov-7.0.0, json-report-1.5.0, anyio-4.13.0, typeguard-4.6.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 20 items
+
+tests/integration/test_admin_resources.py ....................           [100%]
+
+======================== 20 passed in 67.39s (0:01:07) =========================

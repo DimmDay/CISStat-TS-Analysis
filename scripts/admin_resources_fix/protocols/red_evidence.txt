@@ -1,0 +1,36 @@
+# RED evidence — ADMIN-RESOURCES-3 schema gate
+
+## Native RED (до фикса), disposable PostgreSQL 16.2 (pgserver, локальный TCP/сокет)
+
+Команда:
+  python3 -m pytest tests/integration/test_admin_resources.py::AdminResourceSchemaGateTests -q
+  (через scripts/admin_resources_fix/run_native.sh; БД без 0038/0039 — точное
+  состояние прод-базы при образах 7649beca)
+
+Наблюдение:
+  self.assertEqual(r.json()["detail"]["code"], "resource_schema_not_ready")
+E   AssertionError: 'auth_authority_unavailable' != 'resource_schema_not_ready'
+WARNING  apps.api.authentication.sessions:sessions.py:50 Auth operation failed
+operation=lookup category=AuthSchemaNotReady
+FAILED tests/integration/test_admin_resources.py::AdminResourceSchemaGateTests::test_unapplied_resource_migrations_report_distinct_code_and_recover
+======================== 1 failed, 19 passed in 33.27s =========================
+
+19 прежних сценариев PASS на той же машине — код ADMIN-RESOURCES-2 корректен
+при применённой схеме; отказ возникает только при неготовой схеме (prod).
+
+## UI RED (до фикса), Jest/jsdom
+
+Команда:
+  node node_modules/jest/bin/jest.js --runInBand --runTestsByPath \
+    packages/ui/components/AdminResources.test.tsx
+
+Наблюдение:
+  ● unapplied server resource migrations show an operational message without relogin
+    expect(element).toHaveTextContent("Миграции ресурсов")
+  ● server outage fallback does not suggest a relogin that cannot help
+    expected document not to contain element, found
+    <a href="/login?return_to=%2Fadmin%2Fresources">Подтвердить вход заново</a>
+Test Suites: 1 failed, Tests: 2 failed, 8 passed
+
+Второе падение — точный прод-симптом: при 503 auth_authority_unavailable панель
+рендерит ссылку повторного входа, которая не может помочь.
