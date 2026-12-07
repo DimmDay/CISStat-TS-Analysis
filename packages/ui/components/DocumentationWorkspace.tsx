@@ -620,12 +620,30 @@ export function DocumentationWorkspace({
       aria-label="Документы исследования"
     >
       {/* PGV-15 (§10.2): фильтр семейств -- аддитивные печатные типы.
-          Default «Документы»: прежний D01-D12 поток без изменений. */}
+          Default «Документы»: прежний D01-D12 поток без изменений.
+
+          DOCUI-FAMILY-COLUMN (постановка тимлида, 2026-12-07): бейджи
+          семейств ЗАФИКСИРОВАНЫ в столбец (а. Документы, б. Паспорта
+          свойств, в. Визуализации — порядок Object.keys(FAMILY_LABELS)),
+          форма -- по паттерну главного меню «О платформе, Загрузка,
+          Валидация…» (ModuleNav BADGE_BASE, Task w/n): pill rounded-full,
+          единая высота h-9, whitespace-nowrap, px-3/[13px] ↔ lg:px-4/
+          lg:text-sm; состояния -- активный bg-brand font-medium text-white,
+          неактивный bg-neutral-100 text-neutral-700 hover-ревизии. Равные
+          ширины по максимальному бейджу: механика flex-col + w-fit даёт
+          каждому бейджу ширину самого широкого («Паспорта свойств») --
+          адаптация контракта inline-grid+auto-cols-fr меню к вертикали.
+          Прежняя динамическая чип-форма (py-1/text-xs, горизонтальный
+          flex-wrap) устранена. Тёмная тема (п.2 постановки): текст бейджа
+          белый, фон чёрный -- scoped-правило .dark .pgv15-family-filter
+          .pgv15-family-chip (globals.css, §6.2, специфичность (0,3,0));
+          состояние активного бейджа в тёмной различают font-medium +
+          dark:ring-1 dark:ring-brand. aria-pressed сохранён. */}
       <div
         data-testid="pgv15-family-filter"
         role="group"
         aria-label="Семейство документов"
-        className="flex flex-wrap gap-2"
+        className="pgv15-family-filter flex w-fit flex-col gap-2"
       >
         {(Object.keys(FAMILY_LABELS) as DocumentationFamily[]).map((value) => (
           <button
@@ -634,10 +652,10 @@ export function DocumentationWorkspace({
             data-testid={`pgv15-family-${value}`}
             aria-pressed={family === value}
             onClick={() => setFamily(value)}
-            className={`rounded-full px-3 py-1 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
+            className={`pgv15-family-chip inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand lg:px-4 lg:text-sm ${
               family === value
-                ? "bg-brand/20 font-medium text-brand"
-                : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200 dark:bg-white/10 dark:text-neutral-200"
+                ? "bg-brand font-medium text-white dark:ring-1 dark:ring-brand"
+                : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200 hover:text-neutral-900"
             }`}
           >
             {FAMILY_LABELS[value]}

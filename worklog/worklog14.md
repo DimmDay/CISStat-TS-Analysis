@@ -445,3 +445,122 @@ runtime/routes/policies/DDL/local_gates не меняются. Новых обр
 Исходники приложения не менялись, повторные сборки для записи не требуются.
 Поставка — полный worklog14.md и ZIP только с worklog/worklog14.md;
 точный состав, CRC и совпадение байтов с исходником проверены.
+
+---
+
+## DOCUI-FAMILY-COLUMN — бейджи семейств «Документы»: столбец + паттерн меню + читаемая тёмная тема (07.12.2026)
+
+### База 4a43b71b (ADMIN-RESOURCES-4, 07.12.2026), синхронизация по прямому указанию тимлида. Предыдущая секция: ADMIN-RESOURCES-4 релиз/приёмка.
+
+Постановка тимлида: страница https://datasetup.ru/documentation, первая
+секция layout — бейджи «Документы», «Паспорта свойств», «Визуализации»
+(фильтр семейств PGV-15, data-testid pgv15-family-filter в
+DocumentationWorkspace). Сейчас форма бейджей динамическая (чипы py-1/text-xs
+размером по контенту, горизонтальный flex-wrap). Задачи: (1) зафиксировать
+расположение в столбец а. Документы, б. Паспорта свойств, в. Визуализации;
+форма бейджей — по паттерну главного меню «О платформе, Загрузка,
+Валидация…»; (2) тёмная тема нечитаема: сделать текст бейджа белым, фон
+чёрным. Проверить затронутость роутов; при необходимости обновить
+scripts/local_gates и карту роутов. По завершении — ZIP новых/обновлённых
+файлов в download/ открытого контейнера сессии.
+
+### Спроектированное решение
+
+Точки изменения (2 файла исходников + 1 новый тест):
+1. packages/ui/components/DocumentationWorkspace.tsx — единственный источник
+   трёх бейджей (общий для standalone и embedded).
+2. packages/ui/globals.css — scoped-ревизия тёмной темы (§6.2, прецедент
+   .dark .doclog4-badge.doclog4-badge).
+3. packages/ui/pgv15-family-filter-ui.test.tsx — новый гвард-тест
+   (паттерн doclog4-badge-dark.test.tsx).
+
+Дизайн:
+- Столбец: контейнер flex flex-wrap gap-2 → flex w-fit flex-col gap-2.
+  Порядок бейджей не менялся (Object.keys(FAMILY_LABELS): documents,
+  passports, visuals = а. Документы, б. Паспорта свойств, в. Визуализации).
+- Форма по паттерну меню (ModuleNav BADGE_BASE, Task w/n): pill
+  rounded-full, единая высота h-9 (36px), whitespace-nowrap,
+  px-3/[13px] ↔ lg:px-4/lg:text-sm, inline-flex items-center
+  justify-center, transition-colors, focus-visible ring (доступность).
+  Равные ширины по максимальному бейджу («Паспорта свойств»): механика
+  flex-col + w-fit даёт каждому бейджу ширину самого широкого — адаптация
+  контракта inline-grid+grid-flow-col+auto-cols-fr меню к вертикали.
+  Состояния по паттерну меню: активный bg-brand font-medium text-white;
+  неактивный bg-neutral-100 text-neutral-700 hover:bg-neutral-200
+  hover:text-neutral-900. aria-pressed сохранён. Прежняя динамическая
+  чип-форма устранена (py-1/text-xs/bg-brand/20/dark:bg-white/10/
+  dark:text-neutral-200 сняты).
+- Тёмная тема (п.2 постановки): текст бейджа — белый, фон — чёрный для
+  ВСЕХ трёх бейджей. Scoped-правило .dark .pgv15-family-filter
+  .pgv15-family-chip: color rgb(var(--c-white-fg)) (#FFFFFF в обеих темах,
+  «текст на цветных заливках», DKT-2R) + background-color
+  rgb(var(--c-black)) (#000000, в .dark НЕ инвертируется, §6.2),
+  специфичность (0,3,0) — строго выше (0,2,0) любой dark:-утилиты
+  независимо от порядка источника/чанков (причина FIX-4). Ловушки учтены:
+  dark:text-white НЕ подходит — plain-токен white в .dark инвертируется в
+  поверхность #16171C, а ревизия .dark .text-white не матчит utility
+  dark:text-white; прежняя нечитаемость активного чипа = text-brand
+  (brand-bright) на bg-brand/20. Различение активного бейджа в тёмной:
+  font-medium (не затронут цветовым правилом) + dark:ring-1 dark:ring-brand
+  (#4A4ED9 на чёрном, скомпилирован как .dark\:ring-1:is(.dark *)) —
+  состояние читаемо, цвет не единственный носитель (§12.3).
+- Светлая тема — байт-инвариант (правило только под .dark); активный/
+  неактивный бейджи соответствуют паттерну меню.
+
+Риски и снятие:
+- R1 ловушка токена white (инверсия в #16171C) — снята scoped-правилом с
+  --c-white-fg; гвард вычисляет специфичности и токены.
+- R2 падение существующих тестов — pgv15-оракулы assert aria-pressed/
+  testid (классов не касаются); doclog4-badge-dark смотрит другие области;
+  ModuleNav не менялся. Прогон всех смежных suites подтверждает.
+- R3 смена ширины первой секции layout на desktop (столбец ~150px вместо
+  строки) — требуется постановкой; остальные области не менялись.
+- R4 каскад — правило после @tailwind utilities в globals.css (бэкстоп
+  поверх специфичности); в собранном чанке standalone правило на 43351,
+  .dark .text-white на 42681 — порядок источника дополнительно в пользу
+  правила.
+- R5 инцидент сборки: первый next build упал (webpack) — в тексте
+  CSS-комментария последовательность dark:text-*/dark:bg-* содержит */,
+  преждевременно закрывающую block-комментарий. Исправлено разрывом
+  звёздочки пробелом (dark:text-* / dark:bg-*). Повторная сборка PASS.
+
+Роуты: НЕ затронуты — правки только className/layout существующего
+компонента и CSS-ревизия; новых страниц/эндпоинтов нет; файлы не входят в
+reviewed-инвентарь AUTH-00 (docs/auth00/inventory.json: 680 entries / 849
+fingerprints — совпадений нет; фактический прогон: HEAD-parity ok 608
+discovery surfaces, inventory --check ok: api 288/page 43/… — counts
+прежние). scripts/local_gates и карта роутов НЕ требуют обновления.
+Маршрут /documentation в сборке: 1.14 kB / 622 kB first load, без новых
+маршрутов.
+
+### TDD
+RED: pgv15-family-filter-ui.test.tsx — 18/28 падений до правки (столбец,
+форма меню, маркер, scoped-правило, специфичность, кольцо активного) —
+RED подтверждён на реальном прогоне jest. GREEN: 28/28 после правки
+компонента и CSS. Смежные suites: DocumentationWorkspace.test.tsx,
+DocumentationWorkspace.pgv15.test.tsx, doclog4-badge-dark.test.tsx,
+ModuleNav.test.tsx, documentation page.test.tsx, tailwind-preset.test.ts,
+documentation-{environment-lost,new-tab-action,recheck-fix}.test.tsx —
+все PASS (суммарно 141 тест двух прогонов, 0 fail).
+
+### Сборка и визуальная приёмка
+npm run build (standalone, production): EXIT=0 после исправления
+CSS-комментария; маршрут /documentation собран. Скомпилированный CSS
+содержит .dark .pgv15-family-filter .pgv15-family-chip и все utility
+(w-fit/flex-col/h-9/rounded-full/px-3/text-[13px]/lg:px-4/lg:text-sm/
+dark:ring-1/dark:ring-brand). Визуальная приёмка на production-сборке
+(next start + реальный Chromium): светлая тема — бейджи в столбце
+а/б/в, активный «Документы» = сплошной индиго с белым текстом, форма
+идентична pill-бейджам главного меню; тёмная тема — все три бейджа чёрные
+с белым текстом, кольцо бренда на активном различает состояние; клик
+«Паспорта свойств» в тёмной теме — aria-pressed=true, кольцо перешло,
+честный no-run печатных семейств показан. Скриншоты обеих тем сняты.
+
+### Поставка
+ZIP новых/изменённых файлов задачи — download/ (открытый контейнер
+сессии): packages/ui/components/DocumentationWorkspace.tsx (M),
+packages/ui/globals.css (M), packages/ui/pgv15-family-filter-ui.test.tsx
+(N), worklog/worklog14.md (M, дельта = добавленная секция). Commit/push в
+DimmDay/CISStat-TS-Analysis/main не выполнялись (AGENTS.md); INDEX/HEAD/refs
+не менялись. Пересборка образа веб-оболочки на VM требуется (фронтенд в
+бандле образа) — команды приведены в чате при выпуске.
