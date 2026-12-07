@@ -316,3 +316,132 @@ docs/admin_resources_environment_store_vm.md и docs/pgv13_release.md.
 Main HEAD/основной INDEX/refs неизменны, commit/push/VM-действия не выполнялись,
 секреты VM не получались. Исправление на production требует rollout и
 пользовательской приёмки после live.
+
+---
+
+## ADMIN-RESOURCES-4 — релиз 3980559 на VM и приёмка безлимита (07.12.2026)
+
+Релиз выполнен оператором на VM по одной bash-команде с передачей результатов
+в чат. Источники акта — эти выводы и подтверждение UI оператором; агент
+не подключался к VM и не получал её секреты. CI зелёный по сообщению тимлида.
+Локальный чистый checkout синхронизирован с опубликованной ревизией:
+
+- revision: `3980559b9d4197f3b21d8064c0c908aa8734ab1f`;
+- tree: `6af62be7d9ab2a41d6bc83647072f08cfe052a12`;
+- bundle: `/opt/cisstat/releases/admin-resources-env-3980559-retry-20261207T104515Z`;
+- release/IPC ID: `ee39100a342a`;
+- production stack project: `cisstat-stack`, renderer project: `deployment`;
+- candidate project: `cisstat-pgv13-ee39100a342a-candidate`.
+
+### Остановка сборки из-за диска и восстановление
+
+Первый build в `admin-resources-env-3980559-20261207T093841Z` завершился
+общим отказом вспомогательной команды после создания обоих build-логов.
+Три образа уже существовали; отдельное чтение build.json показало верные
+revision/tree для всех трёх. Прямой AUTH00 HEAD-parity выявил точную причину:
+`[Errno 28] No space left on device`. На `/` оставалось 96MiB, заполнение100%.
+Docker показывал 55.69GB образов и 7.029GB освобождаемого build cache.
+Оператор очистил только build cache, результат `Total: 7.029GB`; последующий
+AUTH00 HEAD-parity PASS, 608 discovery surfaces/full inventory/source parity.
+
+Предложенный затем повторный build в новом каталоге
+`admin-resources-env-3980559-retry-20261207T095951Z` снова исчерпал диск уже
+во время API/web build: free_GiB=0.0, marker no_space, renderer build не начат.
+Это эксплуатационный отказ, не регрессия Admin-Resources. Проверены LVM
+ubuntu-vg76.94g/free0 и два полностью занятых диска40G; повторную сборку
+после первой очистки предложили преждевременно, без достаточного запаса места.
+Оператор увеличил дисковое пространство; итоговый размер в чат не передавался.
+После этого штатный build в каталоге104515Z вернул built=true и проверенные
+immutable image IDs. Первые failed bundles/логи в ходе процедуры не переписывали;
+старые release images/контейнеры/volumes массовой очистке не подвергались.
+
+После перезапуска shell первый capture отказал с Incomplete release manifest.
+Явное восстановление PGV13_BUNDLE в путь успешно собранного комплекта104515Z
+устранило отказ. Capture вернул captured=true/transport=uds, topology repair
+не потребовался; baseline и ordered Compose inputs сохранены штатным CLI.
+
+### Согласованный комплект образов и baseline
+
+| Роль | Новый image ID | Сохранённый baseline image ID |
+| --- | --- | --- |
+| api | `sha256:35982d1afce3bed332acd1a25c98833fa22cbc0cb716b1d061c16bc6dc2a68f7` | `sha256:f1198cbbbc651f1f53592632dfd911048c1f23afad57bf34d8f0568e0a9b8a03` |
+| web | `sha256:66766f589dcb94a8f61369b81a96ef7e194b05c52f3f41289f33a7671bdc1080` | `sha256:d79ca739d9aa48dd283986ac0761ff912b76ee559db43f8e50fb49df2c6f01ad` |
+| print-renderer | `sha256:b945cbc555640eaccab9ff35397cf2108294e6231fd9b8376bdf9293dd85dcdd` | `sha256:3b3066a416362789e732ff84d3de3092677c84055e4cabe11f48c4088c8912a4` |
+
+Prepare-ipc PASS: созданы отдельные тома cisstat_renderer_ipc_ee39100a342a
+и cisstat_renderer_ipc_ee39100a342a_candidate. A/B нового renderer завершился
+CHROOT_RULE_CANDIDATE: builtin/reference — No usable sandbox; namespaces —
+отказ sys_chroot; namespaces-chroot — exit0/isolation_ok/smoke passed.
+Sandbox не отключали и --no-sandbox не применяли.
+
+### Candidate, recreate и production
+
+Кандидат поднят отдельно с ожиданием Healthy. candidate-first.json PASS:
+renderer CID e6c349f9d327e1a99be847a2c2966a3dc7366563d260bdcb944689e454e2940f,
+новый API image, UDS readiness/readonly/lifetime_lock/TCP-closed/hardening
+подтверждены. Cancel/deadline/request_cap PASS; три PNG-профиля PASS.
+Затем только кандидат получил SIGKILL и force-recreate с ожиданием Healthy.
+candidate-recreated.json PASS, recreate_verified=true:
+CID200770402e8b3b431e12a6e00f59ebc738e765d84c456c6bd924dfce3eb8ceb0,
+socket inode5284958 вместо5284962; повторные PNG hashes совпали.
+
+Preflight check PASS для трёх новых immutable images. Перед drain выполнен
+read-only SQL-срез: workers delivery/completed4, render/completed8,
+render/failed4, render/uncertain2; documents failed4/ready9/rendering2.
+Queued/running в worker registry отсутствовали; uncertain не объявляли
+доказательством остановки дочерних процессов и резервы не сбрасывали.
+Web/API остановлены штатно docker stop, оба имени подтверждены выводом.
+Docker сообщил о deprecated --time: для следующих остановок использовать
+--timeout. Затем штатный apply --quiesced завершился phase=started с exact
+новыми image IDs; readiness_checked=false на этом шаге сохранён честно.
+
+Production live.json PASS (mode=live-api/phase=complete):
+renderer CID d981231a810610b7392b8457769dc126bfd320f70e9546297b95a9df3592072b,
+volume cisstat_renderer_ipc_ee39100a342a, socket inode5284977 до/после тот же;
+renderer UID/GID10001, socket0660/directory0750, TCP закрыт, hardening и
+lifetime_lock true. PIDs limit512/peak149, memory2GiB, max/OOM/OOM-kill
+events0. API→UDS readiness/readonly и cancel/deadline/request_cap PASS.
+Live recreate_verified=false — ожидаемо: принудительное пересоздание проверяли
+отдельно на кандидате, не заявляли повтор этой проверки на production.
+
+PNG hashes одинаковы в candidate-first/candidate-recreated/live:
+
+| Профиль | Байты | SHA256 |
+| --- | ---: | --- |
+| figure-landscape | 244388 | `f465b1e3da9f9eb20131fd413f25d76c0fdf782400f0f0632fc977ce9a99813a` |
+| a4-landscape | 320733 | `c74acbcc278e8404c593ff9c732176b5db2948a050df9aa7334508fc34bef841` |
+| a4-portrait | 205445 | `680d5e5b5074369b8e8e6c824468c559fd0715f74da21379448f254e14e65bac` |
+
+Для всех PNG подтверждены signature/CRC/dimensions/pHYs300ppi/IDAT/IEND.
+Внешняя проверка: https://datasetup.ru/ → web HTTP200,
+https://api.datasetup.ru/health → api HTTP200.
+
+### UI-приёмка и итог
+
+Оператор выполнил проверку /admin/resources после релиза и подтвердил:
+«UI-проверка: безлимит администратора работает». ADMIN-RESOURCES-4 принят
+на VM и в пользовательском интерфейсе; прежний сценарий недоступности
+применения безлимита закрыт этой приёмкой. Отдельный raw POST/GET receipt,
+SQL-срез лимитов и новое пользовательское PNG-задание в чат не передавались;
+такие дополнительные проверки за выполненные не выдаются. Состояния старых
+jobs/holds после apply отдельно повторно не измеряли; команды сброса
+reservations/postings/jobs в процессе выпуска не выполнялись.
+
+Новых миграций при этом выпуске не требовалось и не применялось. Rollback
+не выполнялся; bundle/baseline/ordered overlays/images/IPC volumes сохраняются.
+Следующие перезапуски — с сохранёнными ordered inputs и новым stack.json,
+не base-only up. Полный PGV13/14 content/visual/OCR/job-download акт этим
+техническим rollout не выполнялся: pgv13_certified=false остаётся корректным.
+
+В этой документационной задаче изменён только worklog/worklog14.md;
+runtime/routes/policies/DDL/local_gates не меняются. Новых образов и действий
+на VM для записи журнала не требуется. Commit/push агентом не выполнялись.
+
+Проверка самой записи: git diff --check и AUTH00 inventory --check PASS
+(680 entries, counts прежние); прежнее содержимое журнала сохранено побайтно,
+дельта состоит только из добавленной секции. Повторный actual check_routes
+в пересозданной среде остановился на импорте отсутствующего statsmodels;
+новый успешный ASGI-прогон для этой документационной задачи не заявляется.
+Исходники приложения не менялись, повторные сборки для записи не требуются.
+Поставка — полный worklog14.md и ZIP только с worklog/worklog14.md;
+точный состав, CRC и совпадение байтов с исходником проверены.
