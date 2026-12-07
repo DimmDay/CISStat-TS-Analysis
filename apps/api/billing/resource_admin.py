@@ -401,7 +401,10 @@ class ResourceAdminService(DemoService):
             policy = BudgetPolicy(
                 self.store, actor=str(actor["subject_id"]), tenant=a.tenant_id
             )
-            with bind_connection(c, self.store):
+            # The production router supplies no store: _tx resolves ENV
+            # locally, while BudgetPolicy retains its resolved authority.
+            # Bind that authority so nested writes share this transaction.
+            with bind_connection(c, policy.store):
                 ReservationCoordinator._root(c, a, now)
                 chain = ReservationCoordinator._chain(c, a.account_id)
                 ReservationCoordinator._scope_lifetime(chain, now)

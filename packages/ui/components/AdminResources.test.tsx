@@ -110,6 +110,31 @@ test("internal account can explicitly remove all quotas and see preserved holds"
   expect(screen.getAllByText("без ограничения").length).toBeGreaterThanOrEqual(2);
   expect(screen.getByText(/Остановка исполнителя ещё не подтверждена/)).toBeInTheDocument();
 });
+test("checkbox alone posts null concurrency with Admin ресурсы and preserves other limits", async () => {
+  const limits = { max_dataset_rows: 123, max_api_calls_per_month: 456, max_analyses_total: 50 };
+  const internal = { ...base, account: { ...account, plan: "internal" },
+    can_unlimit: true, scopes: [base.scopes[0]], limits, effective_limits: limits,
+    budgets: [{ ...base.budgets[0], metric: "concurrency", scope_id: account.account_id,
+      scope_kind: "account", limit_units: "2", spent: "0", reserved: "2", available: "0" }] };
+  let saved = false;
+  transport.mockImplementation(async (url: string) => {
+    if (url.endsWith("/lookup")) return reply(200, { label: "Мой аккаунт", accounts: [internal.account] });
+    if (url.endsWith("/allocations")) { saved = true; return reply(200, { entitlement_version: 4 }); }
+    return reply(200, saved ? { ...internal, account: { ...internal.account, entitlement_version: 4 }, concurrency: null,
+      budgets: [{ ...internal.budgets[0], limit_units: null, available: null }] } : internal);
+  });
+  render(<AdminResources />);
+  const checkbox = await screen.findByRole("checkbox", { name: "Без ограничения числа операций" });
+  fireEvent.click(checkbox);
+  fireEvent.change(screen.getByLabelText("Основание изменения"), { target: { value: "Admin ресурсы" } });
+  fireEvent.click(screen.getByRole("button", { name: "Применить ресурсы" }));
+  await screen.findByText("Изменения сохранены.");
+  const posted = JSON.parse(String(transport.mock.calls.find(([url]) => url.endsWith("/allocations"))[1].body));
+  expect(posted).toMatchObject({ concurrency: null, limits, credit_micro_cu: 0, reason: "Admin ресурсы" });
+  expect(screen.getByRole("checkbox", { name: "Без ограничения числа операций" })).toBeChecked();
+  expect(screen.getByLabelText("Всего исследований")).toHaveValue(50);
+  expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+});
 test("finite 25 shows pending and only confirms the fresh server state", async () => {
   let resolve!: (value: unknown) => void;
   let saved = false;

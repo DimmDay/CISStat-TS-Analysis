@@ -1,0 +1,66 @@
+{
+  "task": "ADMIN-RESOURCES-4",
+  "base": "bae9c6d400c815bf5016995192c6528de9b01c13",
+  "runtime_changed": [
+    "apps/api/billing/resource_admin.py"
+  ],
+  "source_sha256": {
+    "apps/api/billing/resource_admin.py": "e403d830d8d07fbdf1cb0268b07d5056da989eee526819fe6acf4df65aa1a049",
+    "packages/ui/components/AdminResources.test.tsx": "d7f07fb56bb04a602db72ce535517a391b0dc335fd7a242eb7e23fa3c1907b99",
+    "tests/integration/test_admin_resources.py": "53768d2fb129c8a64e69df1b1999a321cabf940d10ad184193cf649943156e0a"
+  },
+  "python": "Python 3.12.16",
+  "packages": {
+    "psycopg": "3.3.9",
+    "pydantic": "2.14.1",
+    "fastapi": "0.141.1",
+    "starlette": "0.52.1"
+  },
+  "node": "v22.23.5",
+  "checks": {
+    "native_strict": {
+      "passed": true,
+      "tests": 23,
+      "skipped": 0
+    },
+    "ui": {
+      "passed": true,
+      "tests": 11
+    },
+    "unit": {
+      "passed": true,
+      "tests": 11
+    },
+    "auth00": {
+      "passed": true,
+      "tests": 63,
+      "index_surfaces": 608
+    },
+    "admin_resources_gate": true,
+    "rules_gate": true,
+    "actual_routes": true,
+    "typecheck_both": true,
+    "next_build_both": true
+  },
+  "production_deployed": false,
+  "pgv13_certified": false,
+  "files": [
+    "apps/api/billing/resource_admin.py",
+    "docs/admin_resources_environment_store.md",
+    "docs/admin_resources_environment_store_vm.md",
+    "docs/auth00/inventory.json",
+    "packages/ui/components/AdminResources.test.tsx",
+    "tests/integration/test_admin_resources.py",
+    "scripts/admin_resources_env/files.txt",
+    "scripts/admin_resources_env/protocols.zip",
+    "scripts/admin_resources_env/delivery.json",
+    "worklog/worklog14.md"
+  ],
+  "routes_changed": false,
+  "new_migrations": false,
+  "new_api_image_required": true,
+  "release_protocol": "docs/pgv13_release.md",
+  "design": "docs/admin_resources_environment_store.md",
+  "operator_instructions": "docs/admin_resources_environment_store_vm.md",
+  "protocols": "scripts/admin_resources_env/protocols.zip"
+}

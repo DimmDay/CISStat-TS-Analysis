@@ -582,6 +582,91 @@ class AdminResourceTests(unittest.TestCase):
             self.assertEqual(len([j for j in self.dep.rows("auth_worker_jobs")
                                   if j["state"] == "uncertain"]), 2)
 
+    def test_environment_store_checkbox_applies_and_replays_without_injection(self):
+        """Production router path: ENV authority, fresh MFA, checkbox only."""
+        import apps.api.main as main
+
+        with self.dep.http() as c, patch.object(main.app.state, "auth_access_store", None):
+            self.assertIsNone(getattr(main.app.state, "auth_resource_admin_service", None))
+            self.dep.admin_client(c)
+            aid = self.lookup(c, self=True)["accounts"][0]["account_id"]
+            v = self.view(c, aid)
+            self.assertTrue(v["can_unlimit"])
+            body = self.body(v, concurrency=None, reason="Admin ресурсы")
+            self.assertEqual(body["limits"], v["limits"])
+            with self.assertNoLogs("apps.api.authentication.sessions", level="WARNING"):
+                result = self.allocate(c, v, body)
+                self.assertEqual(result.status_code, 200, result.text)
+            self.assertEqual(self.allocate(c, v, body).json(), result.json())
+            after = self.view(c, aid)
+            self.assertIsNone(after["concurrency"])
+            self.assertEqual(after["limits"], v["limits"])
+            self.assertGreaterEqual(after["account"]["entitlement_version"],
+                                    result.json()["entitlement_version"])
+            self.assertEqual(len(self.dep.rows("auth_resource_commands")), 1)
+            self.assertFalse(self.dep.rows("auth_wallet_lots"))
+
+    def test_environment_store_unlimited_preserves_holds_and_restores_finite(self):
+        import apps.api.main as main
+
+        with self.dep.http() as c:
+            aid, export = self.held_admin(c)
+            with patch.object(main.app.state, "auth_access_store", None):
+                before = {name: self.dep.rows(name) for name in (
+                    "auth_worker_jobs", "auth_reservations", "auth_usage_postings")}
+                r = self.allocate(c, self.view(c, aid), concurrency=None,
+                                  reason="Admin ресурсы")
+                self.assertEqual(r.status_code, 200, r.text)
+                v = self.view(c, aid)
+                b = next(b for b in v["budgets"] if b["metric"] == "concurrency")
+                self.assertEqual((v["concurrency"], b["limit_units"], b["reserved"], b["available"]),
+                                 (None, None, "2", None))
+                restored = self.allocate(c, v, concurrency=25)
+                self.assertEqual(restored.status_code, 200, restored.text)
+                self.assertEqual(self.view(c, aid)["concurrency"], 25)
+                for name, rows in before.items():
+                    self.assertEqual(self.dep.rows(name), rows)
+                self.assertEqual(export("upload.overview.preview").status_code, 202)
+
+    def test_environment_store_credit_and_audit_rollback_share_transaction(self):
+        import apps.api.main as main
+
+        _, target = self.user()
+        with self.dep.http() as c, patch.object(main.app.state, "auth_access_store", None):
+            self.dep.admin_client(c)
+            v = self.view(c, target.account_id)
+            body = self.body(v, concurrency=3, credit_micro_cu=1000001)
+            # Failure occurs after the nested policy/wallet writes. Neither
+            # those writes nor overrides/receipts may escape the outer tx.
+            before = {name: self.dep.rows(name) for name in (
+                "auth_budget_scopes", "auth_resource_budgets", "auth_wallets",
+                "auth_wallet_lots", "auth_wallet_postings", "auth_resource_commands",
+                "auth_account_resource_limits")}
+            with self.dep.store.transaction() as tx:
+                tx.connection.execute(
+                    "CREATE FUNCTION reject_environment_audit() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.payload->'details'->>'command'='admin_resource_allocation' THEN RAISE EXCEPTION 'test audit unavailable'; END IF; RETURN NEW; END $$; CREATE TRIGGER reject_environment_audit BEFORE INSERT ON auth_audit_outbox FOR EACH ROW EXECUTE FUNCTION reject_environment_audit()",
+                    prepare=False,
+                )
+            from apps.api.billing.resource_admin import ResourceAdminService
+
+            with (patch.object(ResourceAdminService, "_audit", wraps=ResourceAdminService._audit) as audit,
+                  self.assertLogs("apps.api.authentication.sessions", level="WARNING")):
+                refused = self.allocate(c, v, body)
+            audit.assert_called_once()
+            self.assertEqual(refused.status_code, 503, refused.text)
+            self.assertEqual(refused.json()["detail"]["code"], "auth_authority_unavailable")
+            self.assertEqual(self.view(c, target.account_id), v)
+            for name, rows in before.items():
+                self.assertEqual(self.dep.rows(name), rows)
+            with self.dep.store.transaction() as tx:
+                tx.connection.execute("DROP TRIGGER reject_environment_audit ON auth_audit_outbox")
+            result = self.allocate(c, v, body)
+            self.assertEqual(result.status_code, 200, result.text)
+            self.assertEqual(self.allocate(c, v, body).json(), result.json())
+            self.assertEqual(self.dep.rows("auth_wallet_lots")[0]["available"], 1000001)
+            self.assertEqual(self.view(c, target.account_id)["concurrency"], 3)
+            self.assertEqual(len(self.dep.rows("auth_resource_commands")), 1)
+
     def test_unlimited_rejects_ordinary_plan_and_shared_parent_atomically(self):
         from apps.api.billing.policy import BudgetPolicy
 

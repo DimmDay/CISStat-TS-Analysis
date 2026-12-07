@@ -246,3 +246,73 @@ proof — scripts/pgv1314cert/limits_fix/protocols.zip, SHA256 ab67e5b43d5a60fa0
 ZIP текущей задачи — cisstat-pgv1314-limit-controls-fix.zip; exact состав,
 CRC и байты проверены. Настоящий повтор native/HTTP413/per-page review/issue
 на VM ещё впереди; флаги PGV-13/14 не выдавались.
+
+---
+
+## ADMIN-RESOURCES-4 — применение квот с хранилищем из окружения (07.12.2026)
+
+База main bae9c6d400c815bf5016995192c6528de9b01c13, чистый клон по прямому
+указанию тимлида. Изучены AGENTS.md, ADMIN-RESOURCES/ADMIN-RESOURCES-2 из
+worklog13 и ADMIN-RESOURCES-3 из этого журнала. Новый сценарий: свежая named
+ADMIN/MFA сессия → /admin/resources → только галочка «Без ограничения числа
+операций» → «Admin ресурсы» → «Применить ресурсы» → безличная недоступность.
+Проект/план/риски до изменения runtime: docs/admin_resources_environment_store.md.
+
+Корневая причина воспроизведена на полном apps.api.main и PostgreSQL16.2:
+router.service получает store=None, штатный SessionService._tx разрешает
+PostgresAccessStore из ENV только локально; self.store остаётся None.
+Lookup/show успешны, allocation создаёт разрешённый BudgetPolicy, затем
+bind_connection(c, self.store) падает AttributeError при чтении _dsn.
+Boundary возвращает точный 503 auth_authority_unavailable; UI показывает
+«Управление ресурсами временно недоступно». Такой же код есть в серверной
+ревизии 9a7bc4f. Прежние native fixtures всегда инжектировали auth_access_store
+и маскировали этот путь. Ранее доказанный 403 mfa_required — отдельный отказ;
+он не объясняет этот 503 со свежим MFA и готовыми 0038/0039.
+
+TDD RED на исходном API: три новых ENV-теста FAIL, в log
+allocate category=AttributeError. Runtime-фикс одной привязки:
+bind_connection(c, policy.store), без изменения общего SessionService.
+BudgetPolicy хранит уже разрешённый store; policy/wallet записи остаются
+на исходном connection и в одной транзакции с audit/receipt. Guards/MFA/
+CAS/idempotency/NULL-concurrency и holds сохраняются.
+
+Окончательный строгий native gate scripts/admin_resources/verify_postgres.py:
+23/23 PASS, 45.920s, ноль skips. Три новых кейса без injected service/store:
+точный checkbox payload с «Admin ресурсы», fresh HTTP login+MFA, lookup/show,
+apply/replay, сохранённая NULL и свежая версия; два настоящих uncertain
+holds → NULL/reserved2 → finite25 → новый PNG202 без изменения старых
+jobs/reservations/usage; ordinary Account credit с настоящим SQL trigger
+отказа mandatory named audit → полный rollback scopes/budgets/wallet/overrides/
+receipt → повтор → один credit lot/receipt. Тестовый HTTP использует in-process
+TestClient, не datasetup.ru по сети. PostgreSQL16.2 локальный TCP; AF_UNIX
+песочницей запрещён, временный сервер остановлен finally. Pydantic2.14.1
+согласован с API requirements, Python3.12.16/psycopg3.3.9.
+
+UI 11/11 PASS: отдельная галочка (не кнопка всех квот) и заданное основание,
+неизменные прочие лимиты, подтверждение только по receipt+свежему GET.
+Unit 11/11 PASS; default admin-resources/rules PASS (13.4/0.6s).
+AUTH00 полный gate PASS76.9s: 63 tests, inventory --check, строгие pre/post
+INDEX fences608 discovery surfaces на отдельном временном index.
+Фактический check_routes PASS: 288API/292bindings/680entries,
+added=[]/missing=[]. Независимая JSON-дельта к bae9c6d: entries/policies/counts
+неизменны, ровно3 source fingerprints (API и два тестовых файла).
+inventory.md/proxy allowlist/URL/method/permissions/DDL не меняются.
+scripts/local_gates/CI не требуют правки: existing suites автоматически
+собирают новые UI/native кейсы, native остаётся строгим opt-in PG-гейтом.
+
+Node22.23.5: обе typecheck и обе Next production builds PASS, telemetry off.
+Промежуточные неуспехи сохранены: audit-оракул уточнён под настоящий SQL
+trigger и перевод ProgrammingError в AuthSchemaNotReady; первоначальный
+AUTH00 drift во время редактирования снят после финального --write, без
+ослабления проверки. Полный общий Jest/PGV1314/native Chromium не запускались:
+изменение runtime ограничено этой API-привязкой, PGV-флаги не выдавались.
+
+Поставка: cisstat-admin-resources-env-store.zip, 10 файлов строго по
+scripts/admin_resources_env/files.txt, CRC/точный состав/исходные байты
+проверяются при упаковке; raw RED/GREEN/route/index/build evidence внутри
+protocols.zip. Полный актуальный worklog14 входит в ZIP. Новых миграций нет;
+новый API image требуется через coherent API/web/renderer release по
+docs/admin_resources_environment_store_vm.md и docs/pgv13_release.md.
+Main HEAD/основной INDEX/refs неизменны, commit/push/VM-действия не выполнялись,
+секреты VM не получались. Исправление на production требует rollout и
+пользовательской приёмки после live.
