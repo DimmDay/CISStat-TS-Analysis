@@ -818,7 +818,7 @@
 | worker:apps/api/document_render_worker.py:730 | apps/api/document_render_worker.py:run / service:platform | worker.authority / authorized frozen print input | apps/api/document_render_worker.py:730 |
 | worker:apps/api/document_render_worker.py:767 | apps/api/document_render_worker.py:target / service:platform | worker.authority / queued operation | apps/api/document_render_worker.py:767 |
 | worker:apps/api/document_render_worker.py:789 | apps/api/document_render_worker.py:self._loop / service:platform | worker.authority / queued operation | apps/api/document_render_worker.py:789 |
-| worker:apps/api/png_renderer_client.py:495 | apps/api/png_renderer_client.py:watch / service:platform | renderer.ipc / request-owned IPC connection | apps/api/png_renderer_client.py:495 |
+| worker:apps/api/png_renderer_client.py:505 | apps/api/png_renderer_client.py:watch / service:platform | renderer.ipc / request-owned IPC connection | apps/api/png_renderer_client.py:505 |
 | worker:apps/api/workers/process.py:176 | apps/api/workers/process.py:supervise / service:platform | compute.calibrated / independent physical wall deadline and aggregate Linux process-group RSS | apps/api/workers/process.py:176 |
 | worker:delivery.run_once | worker:delivery.run_once / service:platform | worker.authority / delivery outbox; research runs; checkpoint files | apps/api/delivery_worker.py:118 |
 | worker:document.process | worker:document.process / service:documentation | worker.authority / render job; snapshot; rendition | apps/api/document_render_worker.py:384 |

@@ -22,6 +22,11 @@ test("separates missing service configuration from a busy operation", () => {
   expect(visualExportErrorText(503, "unexpected_unknown")).toBe("Экспорт временно недоступен — повторите позднее.");
 });
 
+test.each([visualExportErrorText, passportDocumentErrorText])("explains missing renderer transport without exposing an endpoint", (explain) => {
+  expect(explain(503, "renderer_transport_unconfigured"))
+    .toBe("Связь с исполнителем печати не настроена — обратитесь к администратору.");
+});
+
 test("invalid envelopes cannot supply arbitrary code/message values", () => {
   for (const body of [null, [], {detail:"secret-like text"}, {code:42, message:{token:"never"}}]) {
     expect(parseExportErrorBody(body)).toEqual({code:null, message:null});

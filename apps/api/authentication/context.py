@@ -187,6 +187,7 @@ _MESSAGES = {
     'compute_capacity_exceeded':'Вычислительные мощности заняты; повторите позже',
     'compute_route_required':'Защищённый вычислительный контур недоступен',
     "worker_service_unavailable": "Служебная авторизация worker недоступна",
+    "renderer_transport_unconfigured": "Связь с исполнителем печати не настроена",
     "worker_not_found": "Задание worker не найдено",
     "worker_fenced": "Попытка задания больше не действительна",
     "worker_uncertain": "Результат исполнения требует сверки; резерв удерживается",

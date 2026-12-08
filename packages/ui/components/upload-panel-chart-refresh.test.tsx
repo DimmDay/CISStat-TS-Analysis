@@ -20,7 +20,7 @@
 // ряд 4 точки): футер графика обязан показать «Показано 4 из 4 точек»
 // (SVIS-03 честный бейдж counts).
 
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor, act } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import { TsAnalysisUpload } from "./TsAnalysisUpload";
 import { AppShellProvider } from "../context/AppShellContext";
@@ -339,8 +339,9 @@ function refreshMock(detectionSequence: unknown[]) {
 // ── Сценарий тимлида: панель -> «Структура» -> микросервис ->
 //    «Подтвердить структуру данных» -> возврат на «График» ──────────────
 
-async function renderPanelDataset(detectionSequence: unknown[] = [panelDetection, univariateDetection]) {
+async function renderPanelDataset(detectionSequence: unknown[] = [panelDetection, univariateDetection], beforeRender?: () => void) {
   const mocks = refreshMock(detectionSequence);
+  beforeRender?.();
   render(
     <AppShellProvider>
       <TsAnalysisUpload />
@@ -350,6 +351,101 @@ async function renderPanelDataset(detectionSequence: unknown[] = [panelDetection
   await waitFor(() => expect(screen.getByText("Превью датасета")).toBeInTheDocument());
   return mocks;
 }
+
+describe("PGV-SVIS finance regression: export binds the shown timeseries response", () => {
+  function bindingTransport(fail = false, hasIdentity = true) {
+    const original = global.fetch as jest.Mock;
+    const posts: Record<string, unknown>[] = [];
+    const reply = (status: number, data: unknown, headers: Record<string, string> = {}) => ({
+      ok: status >= 200 && status < 300, status, json: async () => data,
+      headers: { get: (key: string) => headers[key.toLowerCase()] ?? null },
+    });
+    global.fetch = jest.fn(async (url: string, init?: RequestInit) => {
+      if (url.includes("/visual-sources")) return reply(200, { sources: [{ view_id: "upload.chart.series",
+        latest_result: { result_ref: "vr-old", context_id: "ctx-old", data_revision: 0 } }] });
+      if (url.includes("/trace")) return reply(200, { run_id: "run-shown", context_id: "ctx-current", nodes: [] });
+      if (url.includes("/visuals")) {
+        posts.push(JSON.parse(String(init?.body)));
+        return reply(202, { job: { job_id: "job-shown" } });
+      }
+      const response = await original(url, init);
+      if (url.includes("/dataset/timeseries")) {
+        if (fail) return reply(503, {});
+        return { ...response, status: 200, headers: { get: (key: string) => !hasIdentity ? null : ({
+          "x-visual-result-ref": "vr-shown", "x-visual-context-id": "ctx-shown",
+          "x-visual-data-revision": "0",
+        } as Record<string, string>)[key.toLowerCase()] ?? null } };
+      }
+      return response;
+    }) as jest.Mock;
+    return posts;
+  }
+
+  it("uses exact response headers, including revision zero, instead of the upload-wide latest map", async () => {
+    let posts: Record<string, unknown>[] = [];
+    await renderPanelDataset(undefined, () => { posts = bindingTransport(); });
+    fireEvent.click(screen.getByRole("button", { name: /^График/ }));
+    const button = await screen.findByTestId("visual-export-upload.chart.series");
+    await waitFor(() => expect(button).toBeEnabled());
+    // jsdom does not lay out ResponsiveContainer. Supply only the local
+    // SVG geometry; data fetching, identities and export command stay real.
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("width", "926"); svg.setAttribute("height", "354");
+    screen.getByTestId("export-chart-scope-upload.chart.series").querySelector("div")!.appendChild(svg);
+    fireEvent.click(button);
+    await waitFor(() => expect(posts).toHaveLength(1));
+    expect(posts[0]).toMatchObject({ result_ref: "vr-shown", expected_context_id: "ctx-shown",
+      expected_data_revision: 0, selection: { selected_column: "revenue" } });
+  });
+
+  it.each(["failed", "missing headers"])("does not fall back to latest when the timeseries response is %s", async (failure) => {
+    let posts: Record<string, unknown>[] = [];
+    await renderPanelDataset(undefined, () => { posts = bindingTransport(failure === "failed", failure !== "missing headers"); });
+    fireEvent.click(screen.getByRole("button", { name: /^График/ }));
+    const button = await screen.findByTestId("visual-export-upload.chart.series");
+    await waitFor(() => expect(button).toBeDisabled());
+    fireEvent.click(button);
+    expect(posts).toEqual([]);
+  });
+
+  it("blocks export while the transformed series is pending and binds its replacement response", async () => {
+    let posts: Record<string, unknown>[] = [];
+    let release!: () => void;
+    const pending = new Promise<void>((resolve) => { release = resolve; });
+    let calls = 0;
+    await renderPanelDataset(undefined, () => {
+      posts = bindingTransport();
+      const transport = global.fetch as jest.Mock;
+      global.fetch = jest.fn(async (url: string, init?: RequestInit) => {
+        const response = await transport(url, init);
+        if (!url.includes("/dataset/timeseries") || ++calls === 1) return response;
+        await pending;
+        return { ...response, headers: { get: (key: string) => ({
+          "x-visual-result-ref": "vr-transformed", "x-visual-context-id": "ctx-transformed",
+          "x-visual-data-revision": "1",
+        } as Record<string, string>)[key.toLowerCase()] ?? null } };
+      }) as jest.Mock;
+    });
+    fireEvent.click(screen.getByRole("button", { name: /^График/ }));
+    await waitFor(() => expect(screen.getByTestId("visual-export-upload.chart.series")).toBeEnabled());
+    await applyEntityFilterAndConfirm();
+    fireEvent.click(screen.getByRole("button", { name: /^График/ }));
+    const blocked = await screen.findByTestId("visual-export-upload.chart.series");
+    expect(blocked).toBeDisabled();
+    fireEvent.click(blocked);
+    expect(posts).toEqual([]);
+    await act(async () => { release(); });
+    const button = await screen.findByTestId("visual-export-upload.chart.series");
+    await waitFor(() => expect(button).toBeEnabled());
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("width", "926"); svg.setAttribute("height", "354");
+    screen.getByTestId("export-chart-scope-upload.chart.series").querySelector("div")!.appendChild(svg);
+    fireEvent.click(button);
+    await waitFor(() => expect(posts).toHaveLength(1));
+    expect(posts[0]).toMatchObject({ result_ref: "vr-transformed", expected_context_id: "ctx-transformed",
+      expected_data_revision: 1, selection: { selected_column: "revenue" } });
+  });
+});
 
 async function applyEntityFilterAndConfirm() {
   fireEvent.click(screen.getByRole("button", { name: /^Структура/ }));

@@ -95,6 +95,31 @@ class GuardedChromium(unittest.TestCase):
         self.assertEqual(r.status_code, 202, r.text)
         return trace, r.json()["job"]["job_id"]
 
+    def prepare_oversized_table(self, c):
+        """A real indivisible row; shared charts no longer print screen height.
+
+        The oversized label belongs to a non-target text column so that the
+        same dataset's next normal numeric chart can still be exported.
+        """
+        import csv
+        import io
+
+        D.login(c, "pgv-png-owner")
+        text = io.StringIO()
+        writer = csv.writer(text)
+        writer.writerow(["date", "value", "Oversized column label " * 1000])
+        for i in range(24):
+            writer.writerow([f"{2020 + i // 12}-{i % 12 + 1:02d}-15", 100 + i, "text"])
+        uploaded = c.post("/v1/internal/upload",
+                          files={"file": ("oversized-label.csv", text.getvalue().encode(), "text/csv")},
+                          headers={"Origin": "https://datasetup.ru", "X-CSRF-Token": D.csrf(c)})
+        self.assertEqual(uploaded.status_code, 200, uploaded.text)
+        trace = c.get("/v1/progress/trace").json()
+        self.assertEqual(c.get("/v1/session/dataset").status_code, 200)
+        queued = self.fixture.export(c, trace, "upload.overview.tech_table")
+        self.assertEqual(queued.status_code, 202, queued.text)
+        return trace, queued.json()["job"]["job_id"]
+
     def slots(self):
         return [
             b["reserved"]
@@ -138,11 +163,74 @@ class GuardedChromium(unittest.TestCase):
             )
             self.assertEqual(self.dep.rows("auth_worker_jobs")[0]["state"], "completed")
 
+    def test_finance_graph_response_binding_accepts_current_and_rejects_stale_revision(self):
+        with self.dep.http() as c:
+            D.login(c, "pgv-png-owner")
+            data = (ROOT / "tests/fixtures/svis11_1/demo_finance_ohlcv.csv").read_bytes()
+            uploaded = c.post("/v1/internal/upload", data={"demo_id": "finance_ohlcv", "demo_version": "1"},
+                              files={"file": ("demo_finance_ohlcv.csv", data, "text/csv")},
+                              headers={"Origin": "https://datasetup.ru", "X-CSRF-Token": D.csrf(c)})
+            self.assertEqual(uploaded.status_code, 200, uploaded.text)
+            old_context = c.get("/v1/progress/trace").json()["context_id"]
+            self.assertEqual(D.post(c, "/v1/session/target-column", json={"column": "open"}).status_code, 200)
+            shown = c.get("/v1/session/dataset/timeseries?column=open&date_column=date")
+            self.assertEqual(shown.status_code, 200, shown.text)
+            trace = c.get("/v1/progress/trace").json()
+            body = {"view_id": "upload.chart.series", "date_column": "date",
+                    "screen_svg": '<svg xmlns="http://www.w3.org/2000/svg" width="926" height="354"><path d="M0 10L50 20"/></svg>',
+                    "selection": {"selected_column": "open"},
+                    "result_ref": shown.headers["X-Visual-Result-Ref"],
+                    "expected_context_id": shown.headers["X-Visual-Context-Id"],
+                    "expected_data_revision": int(shown.headers["X-Visual-Data-Revision"])}
+            endpoint = f'/v1/documentation/runs/{trace["run_id"]}/visuals'
+            for wrong in [{"expected_context_id": old_context}, {"expected_data_revision": 1}]:
+                refused = D.post(c, endpoint, json={**body, **wrong})
+                self.assertEqual(refused.status_code, 409, refused.text)
+                self.assertEqual(refused.json()["code"], "context_changed")
+                self.assertFalse(self.dep.rows("document_jobs"))
+            queued = D.post(c, endpoint, json=body)
+            self.assertEqual(queued.status_code, 202, queued.text)
+            report = self.worker().run_once()
+            self.assertEqual(report["ready"], 1, (report, self.dep.rows("auth_worker_jobs")))
+            job = self.dep.rows("document_jobs")[0]
+            downloaded = c.get(f'/v1/documentation/renditions/{job["rendition_id"]}/content')
+            self.assertEqual(downloaded.status_code, 200)
+            self.assertTrue(downloaded.content.startswith(b"\x89PNG\r\n\x1a\n"))
+            self.assertTrue(all(n == 0 for n in self.slots()))
+
+    def test_finance_types_table_real_page_set_is_published_and_downloadable(self):
+        """Actual OHLCV source → PNG page archive → guarded publication."""
+        with self.dep.http() as c:
+            D.login(c, "pgv-png-owner")
+            data = (ROOT / "tests/fixtures/svis11_1/demo_finance_ohlcv.csv").read_bytes()
+            uploaded = c.post("/v1/internal/upload", data={"demo_id": "finance_ohlcv", "demo_version": "1"},
+                              files={"file": ("demo_finance_ohlcv.csv", data, "text/csv")},
+                              headers={"Origin": "https://datasetup.ru", "X-CSRF-Token": D.csrf(c)})
+            self.assertEqual(uploaded.status_code, 200, uploaded.text)
+            selected = D.post(c, "/v1/session/target-column", json={"column": "open"})
+            self.assertEqual(selected.status_code, 200, selected.text)
+            shown = c.get("/v1/session/dataset")
+            self.assertEqual(shown.status_code, 200, shown.text)
+            trace = c.get("/v1/progress/trace").json()
+            queued = D.post(c, f'/v1/documentation/runs/{trace["run_id"]}/visuals',
+                            json={"view_id": "upload.overview.tech_table", "date_column": "date",
+                                  "expected_context_id": trace["context_id"]})
+            self.assertEqual(queued.status_code, 202, queued.text)
+            report = self.worker().run_once()
+            self.assertEqual(report["ready"], 1, (report, self.dep.rows("auth_worker_jobs")))
+            self.assertTrue(all(n == 0 for n in self.slots()))
+            job = self.dep.rows("document_jobs")[0]
+            self.assertEqual(job["state"], "ready")
+            response = c.get(f'/v1/documentation/renditions/{job["rendition_id"]}/content')
+            self.assertEqual(response.status_code, 200, response.text[:100] if response.status_code != 200 else "")
+            self.assertIn(response.content[:4], (b"PK\x03\x04", b"\x89PNG"))
+            self.assertEqual(self.dep.rows("auth_worker_jobs")[0]["state"], "completed")
+
     def test_genuine_oversize_gets_terminal_code_releases_slot_and_allows_next_export(
         self,
     ):
         with self.dep.http() as c:
-            trace, jid = self.prepare(c, height=3000)
+            trace, jid = self.prepare_oversized_table(c)
             worker = self.worker()
             result = worker.run_once()
             self.assertEqual(result["failed"], 1, (result, worker.status()))
@@ -160,6 +248,7 @@ class GuardedChromium(unittest.TestCase):
                 ("failed", "render_content_overflow"),
             )
             small = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300"><path d="M20 240 L300 30 L580 180" stroke="#2563eb" fill="none" stroke-width="4"/><text x="20" y="285" font-size="36">Синтетический ряд</text></svg>'
+            self.assertEqual(c.get("/v1/session/dataset/timeseries?column=value&date_column=date").status_code, 200)
             r = self.fixture.export(c, trace, "upload.chart.series", small)
             self.assertEqual(r.status_code, 202, r.text)
             self.assertEqual(worker.run_once()["ready"], 1)
@@ -287,7 +376,7 @@ class GuardedChromium(unittest.TestCase):
         from apps.api.workers.authority import WorkerAuthority
 
         with self.dep.http() as c:
-            trace, jid = self.prepare(c, height=3000)
+            trace, jid = self.prepare_oversized_table(c)
             with self.dep.store.transaction() as tx:
                 tx.connection.execute(
                     "CREATE FUNCTION reject_overflow_audit() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.payload->'details'->>'transition'='stopped_reconciled' THEN RAISE EXCEPTION 'test audit unavailable'; END IF; RETURN NEW; END $$; CREATE TRIGGER reject_overflow_audit BEFORE INSERT ON auth_audit_outbox FOR EACH ROW EXECUTE FUNCTION reject_overflow_audit()",

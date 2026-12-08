@@ -49,13 +49,14 @@ class FreshUploadPngTests(unittest.TestCase):
     def prepare(self, client):
         Deployment.login(client, "pgv-png-owner")
         uploaded = Deployment.upload(client)
-        response = Deployment.post(client, "/v1/session/date-column", json={"column": "date", "confirmed": True})
-        self.assertEqual(response.status_code, 200, response.text)
+        # Match the immediate preview export: the UI supplies its detected
+        # date column in the command. A separate confirmation POST changes
+        # context and would deliberately invalidate the original preview.
         trace = client.get("/v1/progress/trace").json()
         return uploaded, trace
 
     def export(self, client, trace, view, svg=None):
-        payload = {"view_id": view, "expected_context_id": trace["context_id"]}
+        payload = {"view_id": view, "date_column": "date", "expected_context_id": trace["context_id"]}
         if svg:
             payload["screen_svg"] = svg
         return Deployment.post(client, f'/v1/documentation/runs/{trace["run_id"]}/visuals', json=payload)
@@ -113,9 +114,32 @@ class FreshUploadPngTests(unittest.TestCase):
             runs = self.dep.rows("research_runs")
             self.assertEqual(next(r["data_revision"] for r in runs if r["run_id"] == trace["run_id"]), 0)
 
+    def test_missing_renderer_transport_has_explicit_503_and_no_job_or_hold(self):
+        with self.dep.http() as client:
+            _, trace = self.prepare(client)
+            # Rebind the currently displayed table before simulating config loss.
+            self.assertEqual(client.get("/v1/session/dataset").status_code, 200)
+            with patch.dict(os.environ, {"CISSTAT_PNG_RENDERER_IPC": "", "CISSTAT_PNG_RENDERER_URL": ""}):
+                refused = self.export(client, trace, "upload.overview.tech_table")
+            self.assertEqual(refused.status_code, 503, refused.text)
+            self.assertEqual(refused.json()["detail"]["code"], "renderer_transport_unconfigured")
+            self.assertFalse(self.dep.rows("document_jobs"))
+            self.assertFalse(self.dep.rows("auth_worker_jobs"))
+            self.assertFalse(self.dep.rows("auth_reservations"))
+            self.assertFalse(self.dep.rows("auth_usage_postings"))
+            # Frozen input can be retried once the deployment configuration is restored.
+            with patch.dict(os.environ, {"CISSTAT_PNG_RENDERER_IPC": "/run/cisstat-renderer/render.sock"}):
+                queued = self.export(client, trace, "upload.overview.tech_table")
+            self.assertEqual(queued.status_code, 202, queued.text)
+            self.assertEqual(len(self.dep.rows("auth_worker_jobs")), 1)
+            self.assertEqual(len(self.dep.rows("document_jobs")), 1)
+            self.cancel(client, queued.json()["job"]["job_id"])
+
     def test_missing_service_then_provisioned_render_download_and_slot_release(self):
         """Only the renderer HTTP bytes are a protocol double; managed lifecycle is real."""
-        import base64
+        import copy
+        import hashlib
+        import json
         import threading
         from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
         from apps.api.workers.bootstrap import ensure_service_credential, generate_key
@@ -124,16 +148,39 @@ class FreshUploadPngTests(unittest.TestCase):
         from apps.api.document_jobs import DocumentDeliveryService
         from apps.api.png_renderer_client import PngRendererClient
 
-        png = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j5N0AAAAASUVORK5CYII=")
+        from apps.api.print_schema import resolve_print_profile
+        from scripts.pgv14.test_page_sets import package, png as protocol_png
+
+        expected_png = []
 
         class Renderer(BaseHTTPRequestHandler):
             def do_POST(inner):
-                inner.rfile.read(int(inner.headers["Content-Length"]))
+                payload = json.loads(inner.rfile.read(int(inner.headers["Content-Length"])))
+                assert len(payload["sections"]) == 1
+                ref = payload["snapshot"]["result"]["result_ref"]
+
+                def bind_visual(manifest, members):
+                    page = manifest["pages"][0]
+                    page.update(role="V01", page_role="V01", source_refs=[ref])
+                    manifest["dependencies"] = [ref]
+                    metadata = json.loads(members["metadata.json"])
+                    metadata["pages"] = copy.deepcopy(manifest["pages"])
+                    members["metadata.json"] = json.dumps(metadata).encode()
+                    manifest["metadata"].update(
+                        size_bytes=len(members["metadata.json"]),
+                        sha256=hashlib.sha256(members["metadata.json"]).hexdigest(),
+                    )
+
+                # Current V01 returns a bound page-set, even for one page.
+                # The renderer is a protocol double, not a pixel/SSR oracle.
+                content = package(payload, n=1, mutate=bind_visual)
+                profile = resolve_print_profile(payload["snapshot"]["print"]["profile_id"])
+                expected_png.append(protocol_png(profile["width_px"], profile["height_px"]))
                 inner.send_response(200)
-                inner.send_header("Content-Type", "image/png")
-                inner.send_header("Content-Length", str(len(png)))
+                inner.send_header("Content-Type", "application/zip")
+                inner.send_header("Content-Length", str(len(content)))
                 inner.end_headers()
-                inner.wfile.write(png)
+                inner.wfile.write(content)
             def log_message(inner, *args):
                 pass
 
@@ -166,10 +213,15 @@ class FreshUploadPngTests(unittest.TestCase):
                     server.shutdown(); server.server_close(); thread.join(5)
                 self.assertEqual(self.dep.rows("auth_worker_jobs")[0]["state"], "completed")
                 self.assertTrue(all(r["reserved"] == 0 for r in self.dep.rows("auth_resource_budgets") if r["metric"] == "concurrency"))
-                rendition = self.dep.rows("document_renditions")[0]
+                rendition = next(r for r in self.dep.rows("document_renditions") if r["format"] == "png")
                 download = client.get(f'/v1/documentation/renditions/{rendition["rendition_id"]}/content')
                 self.assertEqual(download.status_code, 200, download.text)
-                self.assertEqual(download.content, png)
+                self.assertEqual(download.content, expected_png[0])
+                with patch.dict(os.environ, {"CISSTAT_PNG_RENDERER_IPC": "", "CISSTAT_PNG_RENDERER_URL": ""}):
+                    replay = self.export(client, trace, "upload.overview.tech_table")
+                self.assertEqual(replay.status_code, 202, replay.text)
+                self.assertEqual(replay.json()["job"]["job_id"], queued.json()["job"]["job_id"])
+                self.assertEqual(len(self.dep.rows("document_jobs")), 1)
                 second = self.export(client, trace, "upload.quality.teaser")
                 self.assertEqual(second.status_code, 202, second.text)
                 self.cancel(client, second.json()["job"]["job_id"])
@@ -210,7 +262,9 @@ class FreshUploadPngTests(unittest.TestCase):
             self.assertTrue(set(views) <= frozen)
             svg = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300"><path d="M0 200 L600 0"/></svg>'
             # Exact observed old UI payload: artifacts exist, but metadata is absent.
-            refused = self.export(client, trace, views[0], svg)
+            refused = Deployment.post(client, f'/v1/documentation/runs/{trace["run_id"]}/visuals', json={
+                "view_id": views[0], "screen_svg": svg, "expected_context_id": trace["context_id"],
+            })
             self.assertEqual(refused.status_code, 409, refused.text)
             self.assertEqual(refused.json()["code"], "source_unavailable")
             self.assertIn("date_column", refused.json()["message"])

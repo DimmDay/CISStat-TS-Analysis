@@ -7,6 +7,18 @@ Unit/subprocess doubles не выдаются за успешную сборку
 
 ## Контракт релиза
 
+**При последующих обновлениях сохраняйте release overlays.** Пересоздание
+API/web только с `deployment/cisstat-stack/docker-compose.yml` удаляет
+IPC env, GID10001 и RO volume API; renderer остаётся network:none/UDS,
+а API начинает обращаться к несуществующему localhost:8907. Инцидент
+08.12.2026 подтверждён Compose labels, отсутствием IPC mount и пятью
+ConnectionRefusedError. Любой новый rollout выполняется этим протоколом
+с сохранением ordered Compose inputs. Перед выпуском проверяются UDS
+из live API, candidate/recreate и coherent image markers, а не один health200.
+Новые защищённые print jobs без явно настроенного IPC/URL получают 503
+renderer_transport_unconfigured до резервирования. Готовые документы
+по-прежнему доступны; исторические uncertain требуют собственного proof.
+
 * `release.py build` принимает только чистый committed checkout, проверяет
   AUTH-00 HEAD до/после build и собирает api/web/renderer из одной ревизии.
   Revision определяется на VM в момент сборки, а не подменяется базой b27b62f:

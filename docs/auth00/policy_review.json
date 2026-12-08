@@ -8533,7 +8533,7 @@
       "canonical_operation": "apps/api/document_render_worker.py:self._loop",
       "admission": "recheck revoke/grant/reservation + fencing before execution and publication"
     },
-    "worker:apps/api/png_renderer_client.py:495": {
+    "worker:apps/api/png_renderer_client.py:505": {
       "policy": "renderer.ipc",
       "stage": "platform",
       "stage_namespace": "service",
@@ -9952,6 +9952,7 @@
     "packages/ui/components/svis09-export-wiring.test.tsx",
     "packages/ui/components/svis11-profile.test.tsx",
     "packages/ui/components/svis11_1-demo-upload.test.tsx",
+    "packages/ui/components/upload-panel-chart-refresh.test.tsx",
     "packages/ui/components/upload-png-date-context.test.tsx",
     "packages/ui/context/AppShellContext.tsx",
     "packages/ui/context/AuthContext.tsx",
@@ -10168,6 +10169,7 @@
     "tests/fixtures/pgv_png_ssr/upload.chart.series.json",
     "tests/fixtures/pgv_png_ssr/upload.distribution.histogram.json",
     "tests/fixtures/pgv_png_ssr/upload.overview.tech_table.json",
+    "tests/integration/authcert_harness.py",
     "tests/integration/test_admin_resources.py",
     "tests/integration/test_auth04_sessions.py",
     "tests/integration/test_auth12_ledger.py",
@@ -10219,6 +10221,7 @@
     "tests/unit/test_pgv_png_ops.py",
     "tests/unit/test_pgv_png_overflow.py",
     "tests/unit/test_pgv_png_overflow_recovery.py",
+    "tests/unit/test_pgv_svis_transport.py",
     "tests/unit/test_pgv_png_ssr_gates.py",
     "tests/unit/test_svis00_scenes.py",
     "tests/unit/test_svis02_dataset_meta.py",

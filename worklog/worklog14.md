@@ -564,3 +564,140 @@ packages/ui/globals.css (M), packages/ui/pgv15-family-filter-ui.test.tsx
 DimmDay/CISStat-TS-Analysis/main не выполнялись (AGENTS.md); INDEX/HEAD/refs
 не менялись. Пересборка образа веб-оболочки на VM требуется (фронтенд в
 бандле образа) — команды приведены в чате при выпуске.
+
+---
+
+## PGV-SVIS-FINANCE — PNG таблицы типов и графика OHLCV, расследование (08.12.2026)
+
+База `1479ca40e52e9314a56e21446511be87add254d3`, main синхронизирован
+по прямому указанию тимлида; commit/push не выполнялись.
+
+График: воспроизведён stale binding. TsAnalysisUpload брал result_ref и
+context_id из общей карты, загруженной независимо от показанного ответа
+timeseries. RED на исходном компоненте подтверждает vr-old/ctx-old вместо
+vr-shown/ctx-shown и активную кнопку после ошибки запроса. Исправление:
+атомарная пара data/identity из X-Visual-* заголовков, request key по
+dataset/column/date/transformEpoch, блокировка экспорта до готовности
+пары, без fallback на latest. Revision 0 не теряется; reset кнопки при
+смене источника. VisualExportChartScope передаёт disabled/reason.
+
+GREEN svis-freeze: 38 Python и 19 Jest. В default gate добавлен
+upload-panel-chart-refresh.test.tsx, обновлён scripts/local_gates.md.
+Новые native finance-тесты проходят на disposable PostgreSQL и реальном
+Chromium 143: stale context/revision →409 без jobs; current response →202
+→guarded worker→ready→PNG download. Таблица OHLCV также проходит весь
+путь page-set/публикации/download и штатного освобождения concurrency.
+
+Первый production-дефект («Остановка исполнителя не подтверждена» у
+таблицы) **остаётся открытым**: локальный успешный HTTP-прогон не является
+воспроизведением production UDS и не устанавливает причину uncertain.
+Запрошена одна read-only команда метаданных последних render jobs на VM,
+без секретов/payload/delegation. Holds не сбрасывались. Полная поставка
+и завершение задачи ожидают этих данных; PGV certification не заявлялась.
+
+В полном native-прогоне 4 PASS / 2 FAIL: два прежних overflow oracle
+ожидают отказ по screen SVG height=3000, но shared presenter уже
+перестраивает график в фиксированный печатный viewport и выдаёт ready.
+Старые проверки не ослаблены, полный native gate зелёным не объявлен.
+Подробный план, риски и результаты — docs/pgv_svis_finance_export.md.
+
+Роуты не затронуты: check_routes PASS, 288 API / 680 entries,
+added=[]/missing=[], entries побайтно по значениям равны HEAD; только
+source fingerprints AUTH-00 обновлены. Node22 renderer build и обе
+production web-сборки PASS. Для выкладки frontend потребуется новый web
+image после review/commit/push тимлида; до диагностики первого дефекта
+команду rollout не выдаём.
+
+Уточнение VM-диагностики: получены 5 последних render jobs за
+08.12.2026 09:39–09:58 UTC; все uncertain/worker_uncertain, phase=0,
+fence=3, без stop_proof в строке БД. По коду uncertain() не записывает
+proof в БД: evidence может остаться в signed spool. NULL в БД не является
+доказательством crash/таймаута или отсутствия подтверждения в spool.
+Следующий шаг — read-only allowlist полей spool, привязанный к worker_id.
+
+Получен spool: все 5 child остановлены, exit_code=0, outcome=completed,
+remote_unknown=true; wall 0.87–1.08 s, RSS 390–393 MB. Локальный join
+подтверждён; remote completion не подтверждён. Нельзя трактовать это как
+зависший локальный процесс или автоматически освободить hold. Для точной
+причины запрошен ограниченный allowlist кодов из operational worker log.
+
+Журнал VM: 5/5 сообщений содержат ConnectionRefusedError и
+renderer_unavailable. Следующий проверяемый участок — выбранный transport
+и доступность endpoint из API и чистого child. Причина layout/payload
+этими данными не подтверждается; автоматического fallback транспорта нет.
+
+### PGV-SVIS-FINANCE — итог, восстановление VM и поставка (08.12.2026)
+
+Первый дефект устранён на VM и принят тимлидом: новый PNG таблицы
+«Типы данных» demo_finance_ohlcv.csv готов и скачивается. Причина:
+plain Compose recreate API/web без PGV13 release overlay. У обоих
+Compose labels указывали только базовый docker-compose.yml; API не имел
+IPC mount/env, использовал default localhost:8907, где renderer отсутствует.
+Renderer оставался network:none/UDS с volume ee39100a342a. Пять отказов
+ConnectionRefusedError не были дефектом layout или ресурсной квоты.
+
+Оператор создал `/opt/cisstat/releases/pgv-svis-transport-repair-1479ca4/stack.json`
+с текущими pinned API/web images и существующим IPC volume. Перед
+изменением active=[] / uncertain8. Остановлены и пересозданы API/web,
+renderer не трогали. Восстановлены endpoint, GID10001, RO+nocopy mount API.
+Parent/child readiness: uds, expected_socket=true, ready=true;
+child_stop_confirmed=true. Секреты и сырые логи не получались. Восемь
+uncertain не сбрасывались, не requeue и не settle по предположению.
+Точные сохранённые image IDs и акт — docs/pgv_svis_finance_vm.md.
+
+Второй дефект исправлен в коде поставки: timeseries points, identity и
+request key сохраняются атомарно из показанного HTTP-ответа. График не
+берёт identity из upload-wide latest map. При смене dataset/column/date/
+transformEpoch, ошибке или неполных заголовках экспорт заблокирован;
+новый результат сбрасывает старое queued/error состояние кнопки. Данные
+revision0 сохраняются. Старые реальные context/revision по-прежнему409.
+Этот frontend ещё предстоит установить на VM новым релизом.
+
+Регрессионная защита backend: register_render для нового print job после
+проверки аккаунта, до AUTH13 admit требует явный IPC/URL. При потере
+конфигурации — 503 renderer_transport_unconfigured, без document/worker
+jobs, reservations и usage postings. UI объясняет причину в визуализациях
+и паспортах без endpoint/секретов. Готовая rendition/replay не блокируется;
+Python D01–D12 и explicit legacy TCP совместимы. Network readiness в
+пользовательский запрос не добавлялся. Реальная потеря remote после
+admit сохраняет прежний unknown hold. Защита входит в ZIP, не в уже
+работающие образы после конфигурационного repair.
+
+TDD: исходный компонент отправлял vr-old/ctx-old вместо показанного
+ответа — RED; отсутствие transport давало202/admit вместо503 — native
+и unit RED; новые UI тексты давали generic — RED. Конечные проверки:
+
+- svis-freeze: Python38 + Jest19 PASS;
+- svis-upload-source: Python18 + Jest289 PASS;
+- pgv-png: pytest16 + unittest15 + Jest21 PASS;
+- pgv-png-overflow: unittest9 + Jest8 + check_routes PASS;
+- auth13: unittest30 PASS;
+- оба native-корпуса PostgreSQL — по6 PASS, без skips;
+- реальный host Chromium143 geometry oracle — 6+3 случаев PASS;
+- renderer, embedded, standalone production builds Node22 PASS;
+- AUTH00 INDEX-parity PASS на отдельном временном индексе.
+
+Ранние падения старых fixture исправлены без ослабления проверок:
+immediate preview больше не вставляет context-changing подтверждение
+даты между показом и экспортом; дата передаётся как в UI, отдельный
+отрицательный запрос без date_column сохранён. Protocol double отдаёт
+bound page-set/manifest/metadata, проверяется production validator; ready
+replay без transport не создаёт новый job. Два overflow-теста получили
+настоящую oversized-строку из CSV вместо экранной высоты SVG, которую
+shared presenter уже не использует. Реальные413/remote completion,
+освобождение slot и успешный следующий график того же run, audit rollback
+и exactly-once signed-spool recovery проверяются по-прежнему.
+
+Default/local/CI gates дополнены transport unit и графическим UI regression;
+native PGV PNG workflow согласован с объявленными test dependencies.
+API288/page43 и HTTP/page entries остались прежними, новых путей/методов
+нет; существующие print endpoints получили специфический503 до admit.
+AUTH00 map: прежний IPC deadline worker anchor495→505, fingerprints,
+три новых reviewed test sources; всего680 entries, actual routes added=[]/
+missing=[]. Основной INDEX/HEAD/refs не менялись, commit/push запрещены
+и не выполнялись. Пакет task-only, полный список путей в VM-документе.
+
+Host browser не является финальным Docker/UDS/OCR актом. PGV13/14 certified
+не заявлены. После ZIP→review/gates→commit/push тимлида нужен coherent
+PGV13 rollout всех трёх образов и UI-приёмка графика. Не пересоздавать API
+из одного base Compose; текущий repair file сохранить для capture/rollback.

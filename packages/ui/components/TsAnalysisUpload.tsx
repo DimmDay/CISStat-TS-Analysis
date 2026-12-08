@@ -139,6 +139,7 @@ import { VisualExportButton, VisualExportChartScope } from "./VisualExportButton
 import {
   listVisualSources,
   resolveCurrentRunForExport,
+  visualSourceIdentityFromHeaders,
   type VisualSourceIdentity,
 } from "../lib/visualExports";
 import { DecompositionBadges, type DecompositionData } from "./DecompositionBadges";
@@ -541,7 +542,12 @@ export function TsAnalysisUpload() {
     [exportIdentities],
   );
   // ── Остановка «График» (2026-08-14): линейный график + декомпозиция ──
-  const [timeseries, setTimeseries] = useState<TimeSeriesChartData | null>(null);
+  const [timeseriesResult, setTimeseriesResult] = useState<{
+    data: TimeSeriesChartData;
+    identity: VisualSourceIdentity | null;
+    requestKey: string;
+  } | null>(null);
+  const timeseries = timeseriesResult?.data ?? null;
   const [timeseriesLoading, setTimeseriesLoading] = useState(false);
   const [decomposition, setDecomposition] = useState<DecompositionData | null>(null);
   const [decompositionSeries, setDecompositionSeries] = useState<DecompositionSeriesData | null>(null);
@@ -690,6 +696,11 @@ export function TsAnalysisUpload() {
   // а не для блокировки функциональности после ручной коррекции.
   const confidentDateCol =
     detection && detection.dateCol.selected !== "(не использовать)" ? detection.dateCol.selected : null;
+  // Identity and points belong to the same response. A previous dataset or
+  // transformed series cannot become exportable during the next request.
+  const timeseriesRequestKey = JSON.stringify([
+    uploadData?.dataset_id, selectedFeature, confidentDateCol, transformEpoch,
+  ]);
 
   // ── Линейный график (остановка «График», авто при заходе -- в отличие
   // от декомпозиции ниже, LTTB-сэмплинг быстрый, не требует STL) ──
@@ -705,23 +716,26 @@ export function TsAnalysisUpload() {
   // старыми (дефект воспроизведён тестом upload-panel-chart-refresh).
   useEffect(() => {
     if (!selectedFeature || !confidentDateCol || !isUploaded) {
-      setTimeseries(null);
+      setTimeseriesResult(null);
       return;
     }
     let cancelled = false;
     setTimeseriesLoading(true);
+    setTimeseriesResult(null);
     apiFetch(
       sessionApiUrl(
         `/dataset/timeseries?column=${encodeURIComponent(selectedFeature)}&date_column=${encodeURIComponent(confidentDateCol)}`
       ),
       { credentials: "include" }
     )
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data: TimeSeriesChartData | null) => {
-        if (!cancelled) setTimeseries(data);
+      .then(async (r) => {
+        const data: TimeSeriesChartData | null = r.ok ? await r.json() : null;
+        if (!cancelled) setTimeseriesResult(data ? {
+          data, identity: visualSourceIdentityFromHeaders(r.headers), requestKey: timeseriesRequestKey,
+        } : null);
       })
       .catch(() => {
-        if (!cancelled) setTimeseries(null);
+        if (!cancelled) setTimeseriesResult(null);
       })
       .finally(() => {
         if (!cancelled) setTimeseriesLoading(false);
@@ -730,7 +744,7 @@ export function TsAnalysisUpload() {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedFeature, confidentDateCol, isUploaded, transformEpoch]);
+  }, [selectedFeature, confidentDateCol, isUploaded, transformEpoch, uploadData?.dataset_id]);
 
   // Сбрасываем декомпозицию при смене признака -- старый результат для
   // другой колонки не должен "залипать" под новым выбором (пользователь
@@ -2280,7 +2294,11 @@ export function TsAnalysisUpload() {
                       ariaLabel="Научное представление: линейный график ряда признака"
                     >
                       <FigureSection testId="figure-section-series" title="Линейный график">
-                        <VisualExportChartScope viewId="upload.chart.series" dateColumn={timeseries?.date_column ?? confidentDateCol} sourceIdentity={identityFor("upload.chart.series")} selection={selectedFeature ? { selected_column: selectedFeature } : undefined} label="линейный график признака">
+                        <VisualExportChartScope key={`${timeseriesRequestKey}:${timeseriesResult?.identity?.result_ref ?? "pending"}`} viewId="upload.chart.series"
+                          dateColumn={timeseries?.date_column ?? confidentDateCol} sourceIdentity={timeseriesResult?.identity}
+                          selection={timeseries ? { selected_column: timeseries.column } : undefined} label="линейный график признака"
+                          disabled={timeseriesLoading || !timeseriesResult?.identity || timeseriesResult.requestKey !== timeseriesRequestKey || timeseries?.column !== selectedFeature || timeseries?.date_column !== confidentDateCol}
+                          disabledReason={timeseriesLoading ? "Дождитесь загрузки ряда для экспорта PNG." : "Показанный ряд не привязан к сохранённому ответу — обновите представление."}>
                           <TimeSeriesLineChart data={timeseries} loading={timeseriesLoading} />
                         </VisualExportChartScope>
                       </FigureSection>

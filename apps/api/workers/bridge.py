@@ -285,6 +285,14 @@ def register_render(registry, job, subject):
     context = ctx(request)
     if context.account_id != getattr(subject, "account_id", None):
         auth_error(404, "scientific_object_not_found")
+    if job.print_revision_id:
+        from apps.api.png_renderer_client import renderer_transport_configured_from_env
+
+        # A plain Compose recreate can drop the API's UDS release overlay.
+        # Refuse before admitting/reserving new work instead of dispatching
+        # a default localhost call that becomes an unknown remote execution.
+        if not renderer_transport_configured_from_env():
+            auth_error(503, "renderer_transport_unconfigured")
     auth = authority(request)
     now = datetime.now(UTC)
     deadline = now + timedelta(minutes=15)

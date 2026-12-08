@@ -5,7 +5,7 @@ import { TsAnalysisUpload } from "./TsAnalysisUpload";
 
 jest.mock("sonner", () => ({ toast: { success: jest.fn(), error: jest.fn(), warning: jest.fn() } }));
 // Scientific SVGs are stubs; Upload, Button, ChartScope and HTTP client are real.
-jest.mock("./TimeSeriesLineChart", () => ({ TimeSeriesLineChart: () => <svg id="series-own-svg" /> }));
+jest.mock("./TimeSeriesLineChart", () => ({ TimeSeriesLineChart: () => <svg id="series-own-svg" width="926" height="354" /> }));
 jest.mock("./DistributionCharts", () => ({
   ScatterDistributionChart: () => <svg id="scatter-own-svg" />,
   HistogramDistributionChart: () => <svg id="histogram-own-svg" />,
@@ -37,7 +37,8 @@ async function start(restored: boolean, date: string | null = "month") {
       date_col: {selected: date ?? "(не использовать)", confidence: date ? 95 : 0, candidates: date ? [{name: date, score: .95}] : []},
       entity_col: {selected: "(нет)", confidence: 95, candidates: []},
     });
-    if (url.includes("/dataset/timeseries")) return json(200, {column: "revenue", date_column: date, points: [], sampled: false, original_count: 4});
+    if (url.includes("/dataset/timeseries")) return {...json(200, {column: "revenue", date_column: date, points: [], sampled: false, original_count: 4}),
+      headers: new Headers({"X-Visual-Result-Ref":"vr-date-series","X-Visual-Context-Id":"ctx-date","X-Visual-Data-Revision":"0"})};
     if (url.includes("/dataset/distribution")) return {...json(200, {column: "revenue", non_null_count: 4, scatter: [], histogram: [], kde: []}),headers:new Headers({"X-Visual-Result-Ref":"vr-date-distribution","X-Visual-Context-Id":"ctx-date","X-Visual-Data-Revision":"0"})};
     if (url.includes("/dataset/stats")) return json(200, {columns: [], min_non_null_for_stats: 2});
     if (url.includes("/date-column") && init?.method === "POST") datePosts.push(url);
@@ -67,12 +68,15 @@ test.each([false, true])("Upload raw PNG requests carry displayed date before St
   await waitFor(() => expect((global.fetch as jest.Mock).mock.calls.some(([url]) => String(url).includes("/dataset/timeseries"))).toBe(true));
   for (const view of views) {
     if (view.endsWith("scatter")) fireEvent.click(screen.getByRole("button", {name: /^Распределение/}));
-    fireEvent.click(await screen.findByTestId(`visual-export-${view}`));
+    const button = await screen.findByTestId(`visual-export-${view}`);
+    await waitFor(() => expect(button).toBeEnabled());
+    fireEvent.click(button);
     await waitFor(() => expect(screen.getByTestId(`visual-export-${view}`)).toHaveAttribute("data-export-state", "queued"));
   }
   expect(calls.exports.map(x => x.view_id)).toEqual(views);
   expect(calls.exports.every(x => x.date_column === "month" && x.expected_context_id === "ctx-date")).toBe(true);
   expect(String(calls.exports[0].screen_svg)).toContain("series-own-svg");
+  expect(calls.exports[0]).toMatchObject({result_ref: "vr-date-series", expected_data_revision: 0});
   expect(calls.exports[1].screen_svg).toBeUndefined();
   expect(calls.exports[1].result_ref).toBe("vr-date-distribution");
   expect(calls.exports[1].selection).toEqual({selected_column:"revenue",composition:"distribution-triptych/1"});

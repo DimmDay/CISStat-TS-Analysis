@@ -175,10 +175,10 @@ GATES: list[tuple[str, str, str, list[list[str]]]] = [
     ]),
     ("svis-freeze", "svis_freeze.yml freeze/identity", "SVIS-09 exact accepted-source freeze and history compatibility: response-bound result_ref/context/data_revision captured at display time (no fresh proof at click) with resolved display selection validated against the view allowlist BEFORE artifact creation, early binding checks against the frozen result (stale UI race -> 409 context_changed with zero artifacts, unknown selection key -> 422), honest binding marker response_bound|latest, versioned print identity pgv.print_identity/2 covering profile/selection/full SVG sha256/presentation+builder+layout versions/pinned renderer env with repeat-identical no-duplicate and byte-identical legacy v1 keys, complete frozen snapshot (warnings/counts/legend/provenance from durable facts, computed_at unknown never replaced by export time), shared validator parity with honest legacy absence", [
         [sys.executable, "-m", "unittest", "tests.unit.test_svis09_print_identity", "tests.api.test_svis09_export_binding_http", "-v"],
-        ["node", "node_modules/jest/bin/jest.js", "--runInBand", "--runTestsByPath", "packages/ui/lib/visualExports.svis09.test.ts", "packages/ui/components/svis09-export-wiring.test.tsx"],
+        ["node", "node_modules/jest/bin/jest.js", "--runInBand", "--runTestsByPath", "packages/ui/lib/visualExports.svis09.test.ts", "packages/ui/components/svis09-export-wiring.test.tsx", "packages/ui/components/upload-panel-chart-refresh.test.tsx"],
     ]),
     ("pgv-png-overflow", "pgv_png_overflow.yml contracts", "Real frozen SVG geometry, bound terminal refusal and durable job navigation", [
-        [sys.executable,"-m","unittest","tests.unit.test_pgv_png_overflow","tests.unit.test_pgv_png_overflow_recovery","-v"],
+        [sys.executable,"-m","unittest","tests.unit.test_pgv_png_overflow","tests.unit.test_pgv_png_overflow_recovery","tests.unit.test_pgv_svis_transport","-v"],
         ["node","node_modules/jest/bin/jest.js","--runInBand","--runTestsByPath","scripts/pgv_png_overflow/layout.test.tsx","scripts/pgv_png_overflow/navigation.test.tsx"],
         [sys.executable,"scripts/pgv_png_overflow/check_routes.py"],
     ]),
@@ -215,7 +215,7 @@ GATES: list[tuple[str, str, str, list[list[str]]]] = [
          "packages/ui/components/VisualExportButton.test.tsx", "packages/ui/components/upload-png-date-context.test.tsx"],
     ]),
     ("pgv-png-postgres", "pgv_png_fix.yml postgres", "Native missing credential, bootstrap, PNG delivery, slot release, retry and foreign denial", [
-        [sys.executable, "-m", "pip", "install", "-r", "apps/api/requirements.txt", "-r", "scripts/authcert/requirements.txt"],
+        [sys.executable, "-m", "pip", "install", "-r", "scripts/pgv_png_fix/requirements.txt", "-r", "scripts/authcert/requirements.txt"],
         [sys.executable, "scripts/pgv_png_fix/verify_postgres.py"],
     ]),
     ("pgv16", "pgv16.yml security/retention/ops/coverage", "PGV-16 honest mandatory delivery audit, SSRF preflight, print-rendition retention, print_renderer ops section and registry coverage gate", [

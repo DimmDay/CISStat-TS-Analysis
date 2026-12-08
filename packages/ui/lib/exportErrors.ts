@@ -20,6 +20,7 @@ export function parseExportErrorBody(value: unknown): ErrorFields {
 export function exportAuthorityErrorText(code: string | null): string | null {
   const messages: Record<string, string> = {
     worker_service_unavailable: "Сервис печати не настроен — обратитесь к администратору.",
+    renderer_transport_unconfigured: "Связь с исполнителем печати не настроена — обратитесь к администратору.",
     budget_not_configured: "Лимиты печати не настроены — обратитесь к администратору.",
     concurrency_exceeded: "Достигнут лимит одновременных операций — дождитесь завершения текущей задачи и повторите экспорт.",
     authentication_required: "Для экспорта необходимо войти в аккаунт.",

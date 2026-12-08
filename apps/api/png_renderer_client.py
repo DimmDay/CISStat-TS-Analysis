@@ -193,6 +193,16 @@ def _error_code_of(body: bytes) -> str:
 # ── Конфигурация (env allowlist: только CISSTAT_PNG_RENDERER_*) ───────
 
 
+def renderer_transport_configured_from_env(env: dict | None = None) -> bool:
+    """Queue admission requires an operator-selected endpoint, never a default.
+
+    The localhost default remains available for standalone development clients;
+    it is not evidence that a protected deployment has a renderer transport.
+    """
+    source = os.environ if env is None else env
+    return any(str(source.get(key) or "").strip() for key in (ENV_RENDERER_IPC, ENV_RENDERER_URL))
+
+
 def renderer_enabled_from_env(env: dict | None = None) -> bool:
     source = os.environ if env is None else env
     raw = str(source.get(ENV_RENDERER_ENABLED, "")).strip().lower()

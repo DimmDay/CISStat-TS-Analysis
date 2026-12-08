@@ -11,13 +11,27 @@
 //  3. человеческая фраза отказа расширена честно (binding/selection
 //     коды сохраняют прежние тексты).
 
-import { captureVisualSourceIdentity, requestVisualExport } from "./visualExports";
+import { captureVisualSourceIdentity, requestVisualExport, visualSourceIdentityFromHeaders } from "./visualExports";
 
 const fetchMock = jest.fn();
 jest.mock("./browserTransport", () => ({ apiFetch: (...args: unknown[]) => fetchMock(...args) }));
 jest.mock("./apiClient", () => ({ getApiBase: () => "/api" }));
 
 beforeEach(() => fetchMock.mockReset());
+
+test("shown-response headers preserve revision zero and reject incomplete or unsafe identities", () => {
+  const headers = (values: Record<string, string>) => ({ get: (key: string) => values[key] ?? null });
+  const good = { "X-Visual-Result-Ref": "vr-shown", "X-Visual-Context-Id": "ctx-shown", "X-Visual-Data-Revision": "0" };
+  expect(visualSourceIdentityFromHeaders(headers(good))).toEqual({ result_ref: "vr-shown", context_id: "ctx-shown", data_revision: 0, digest: null });
+  for (const key of Object.keys(good)) {
+    const incomplete: Record<string, string> = { ...good }; delete incomplete[key];
+    expect(visualSourceIdentityFromHeaders(headers(incomplete))).toBeNull();
+  }
+  for (const revision of ["-1", "NaN", "1.5", "9007199254740993"]) {
+    expect(visualSourceIdentityFromHeaders(headers({ ...good, "X-Visual-Data-Revision": revision }))).toBeNull();
+  }
+  expect(visualSourceIdentityFromHeaders(undefined)).toBeNull();
+});
 
 describe("SVIS-09: requestVisualExport несёт response-bound identity и selection", () => {
   test("result_ref/expected_data_revision/selection попадают в тело POST", async () => {

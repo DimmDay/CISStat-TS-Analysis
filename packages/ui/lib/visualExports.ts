@@ -139,6 +139,19 @@ export interface VisualSourceIdentity {
   digest: string | null;
 }
 
+/** Bind export to the same response as the displayed data, never a later latest. */
+export function visualSourceIdentityFromHeaders(
+  headers?: Pick<Headers, "get">,
+): VisualSourceIdentity | null {
+  const resultRef = headers?.get("X-Visual-Result-Ref");
+  const contextId = headers?.get("X-Visual-Context-Id");
+  const revision = headers?.get("X-Visual-Data-Revision");
+  if (!resultRef || !contextId || revision == null || !/^\d+$/.test(revision)) return null;
+  const dataRevision = Number(revision);
+  if (!Number.isSafeInteger(dataRevision)) return null;
+  return { result_ref: resultRef, context_id: contextId, data_revision: dataRevision, digest: null };
+}
+
 export interface RequestVisualExportInput {
   runId: string;
   viewId: string;

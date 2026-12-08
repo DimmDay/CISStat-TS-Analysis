@@ -49,5 +49,5 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: python -m pip install -r apps/api/requirements.txt -r scripts/authcert/requirements.txt
+      - run: python -m pip install -r scripts/pgv_png_fix/requirements.txt -r scripts/authcert/requirements.txt
       - run: python scripts/local_gates.py --only pgv-png-postgres --skip-install

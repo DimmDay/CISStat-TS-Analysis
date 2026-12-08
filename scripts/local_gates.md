@@ -1,5 +1,35 @@
 # Локальные гейты перед передачей в GitHub
 
+## PGV-SVIS: response-bound экспорт ряда (08.12.2026)
+
+База `1479ca4`. В default `svis-freeze` добавлен
+`packages/ui/components/upload-panel-chart-refresh.test.tsx`: экспорт
+использует identity именно показанного ответа timeseries, сохраняет revision
+0, блокируется при ошибке/неполных заголовках/ожидании преобразованного ряда.
+Native finance-регрессии добавлены в существующий
+`tests/integration/test_pgv_png_overflow.py`: реальный multipart OHLCV,
+таблица типов → worker → Chromium → публикация → download; график принимает
+identity ответа и отклоняет stale context/revision до создания job.
+Они входят в прежний `pgv-png-overflow-native`, требующий disposable PG и
+реального `CISSTAT_TEST_CHROMIUM_PATH`. Host-прогон не заменяет VM UDS и
+final-image certification. Существующие guards и требования не ослаблены.
+
+В default `pgv-png-overflow` добавлен `tests.unit.test_pgv_svis_transport`:
+нет явного IPC/URL →503 renderer_transport_unconfigured до AUTH-13 admit,
+без job/hold; explicit UDS/TCP допустимы, foreign account →404 первым,
+Python D01–D12 не требуют container transport. В `pgv-png` проверяется
+понятный текст обоих print-семейств. Существующий `pgv-png-postgres`
+подхватывает реальный HTTP-тест no-job/no-reservation/no-posting и retry
+после восстановления конфигурации. Fixture немедленного preview-export
+передаёт выбранную дату в команде, как UI; отдельный context-changing
+POST подтверждения даты не имитируется между показом и экспортом.
+Protocol double этого набора отдаёт bound page-set/manifest/metadata;
+native workflow и local_gates используют scripts/pgv_png_fix/requirements.txt
+(включает pytest для существующего package fixture). Два native overflow
+сценария используют реальную oversized-строку таблицы из CSV: отказ413,
+положительное remote completion, slot release/следующий успешный экспорт,
+rollback при audit failure и recovery подписанного spool остаются обязательны.
+
 ## SVIS-PRIMITIVES (01.12.2026)
 
 База 6cb9773, manifest `scripts/svis04/`. Новый default gate

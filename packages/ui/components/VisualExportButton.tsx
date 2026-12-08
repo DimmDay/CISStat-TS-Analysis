@@ -219,6 +219,8 @@ export function VisualExportChartScope({
   selection,
   sourceIdentity,
   children,
+  disabled,
+  disabledReason,
   className = "",
 }: {
   viewId: string;
@@ -228,6 +230,8 @@ export function VisualExportChartScope({
   captureIdentity?: boolean;
   selection?: Record<string, string | number | boolean | null>;
   sourceIdentity?: VisualSourceIdentity | null;
+  disabled?: boolean;
+  disabledReason?: string | null;
   children: React.ReactNode;
   className?: string;
 }) {
@@ -244,6 +248,8 @@ export function VisualExportChartScope({
         captureIdentity={captureIdentity}
         selection={selection}
         sourceIdentity={sourceIdentity}
+        disabled={disabled}
+        disabledReason={disabledReason}
         compact
         getScreenSvg={() => serializeChartSvgSafe(() => ref.current)}
       />

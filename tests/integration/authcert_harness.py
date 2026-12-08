@@ -310,6 +310,10 @@ class Deployment:
             "CISSTAT_WORKER_PROOF_DIR": os.path.join(self.tmp, "proof"),
             "CISSTAT_DELIVERY_WORKER_ENABLED": "0",
             "CISSTAT_DOCUMENT_RENDER_WORKER_ENABLED": "0",
+            # Print admission must see an explicit transport. Native suites
+            # inject their own real/protocol renderer into the stopped worker.
+            "CISSTAT_PNG_RENDERER_IPC": "",
+            "CISSTAT_PNG_RENDERER_URL": "http://127.0.0.1:8907",
             "CISSTAT_DEMO_SWEEPER_ENABLED": "0",
             "CISSTAT_AUTH_AUDIT_OUTBOX_INTERVAL": "0",
             "CISSTAT_AUTH_ALLOWED_ORIGINS": ORIGINS,
