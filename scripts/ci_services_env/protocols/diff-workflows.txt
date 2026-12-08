@@ -1,0 +1,673 @@
+diff --git a/.github/workflows/admin_resources.yml b/.github/workflows/admin_resources.yml
+index 326077e6..81fb1126 100644
+--- a/.github/workflows/admin_resources.yml
++++ b/.github/workflows/admin_resources.yml
+@@ -44,8 +44,6 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U pgvtest -d postgres"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://pgvtest:pgv-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres
+     steps:
+       - uses: actions/checkout@v6
+         with:
+@@ -54,4 +52,8 @@ jobs:
+         with:
+           python-version: '3.12'
+       - run: python -m pip install -r apps/api/requirements.txt -r scripts/authcert/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://pgvtest:pgv-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres
+       - run: python scripts/local_gates.py --only admin-resources-postgres --skip-install
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://pgvtest:pgv-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres
+diff --git a/.github/workflows/auth02.yml b/.github/workflows/auth02.yml
+index bba9f788..d0284713 100644
+--- a/.github/workflows/auth02.yml
++++ b/.github/workflows/auth02.yml
+@@ -34,20 +34,30 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U auth02test -d auth02test"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://auth02test:auth02-local-test@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth02test
+     steps:
+       - uses: actions/checkout@v6
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12'
+       - run: python -m pip install -r scripts/auth02/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth02test:auth02-local-test@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth02test
+       - run: python scripts/auth02/verify_postgres.py
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth02test:auth02-local-test@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth02test
+       - name: Expected-failure constraint oracles (four isolated mutants)
+         run: python scripts/auth02/mutation_rehearsal.py
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth02test:auth02-local-test@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth02test
+       - name: Seed restart probe
+         run: python scripts/auth02/restart_probe.py seed --state "${{ runner.temp }}/auth02-restart.json"
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth02test:auth02-local-test@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth02test
+       - name: Restart PostgreSQL service
+         run: docker restart ${{ job.services.postgres.id }}
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth02test:auth02-local-test@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth02test
+       - name: Verify durability after restart
+         run: python scripts/auth02/restart_probe.py verify --state "${{ runner.temp }}/auth02-restart.json"
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth02test:auth02-local-test@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth02test
+diff --git a/.github/workflows/auth03.yml b/.github/workflows/auth03.yml
+index 7855db0c..c631cd54 100644
+--- a/.github/workflows/auth03.yml
++++ b/.github/workflows/auth03.yml
+@@ -34,12 +34,14 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U auth03test -d auth03test"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://auth03test:auth03-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth03test
+     steps:
+       - uses: actions/checkout@v6
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12'
+       - run: python -m pip install -r scripts/auth03/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth03test:auth03-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth03test
+       - run: python scripts/auth03/verify_postgres.py
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth03test:auth03-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth03test
+diff --git a/.github/workflows/auth04.yml b/.github/workflows/auth04.yml
+index 53dd7008..1fbc250a 100644
+--- a/.github/workflows/auth04.yml
++++ b/.github/workflows/auth04.yml
+@@ -34,12 +34,14 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U auth04test -d auth04test"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://auth04test:auth04-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth04test
+     steps:
+       - uses: actions/checkout@v6
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12'
+       - run: python -m pip install -r scripts/auth04/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth04test:auth04-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth04test
+       - run: python scripts/auth04/verify_postgres.py
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth04test:auth04-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth04test
+diff --git a/.github/workflows/auth05.yml b/.github/workflows/auth05.yml
+index 8d759198..1aab8114 100644
+--- a/.github/workflows/auth05.yml
++++ b/.github/workflows/auth05.yml
+@@ -34,12 +34,14 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U auth05test -d auth05test"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://auth05test:auth05-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth05test
+     steps:
+       - uses: actions/checkout@v6
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12'
+       - run: python -m pip install -r scripts/auth05/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth05test:auth05-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth05test
+       - run: python scripts/auth05/verify_postgres.py
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth05test:auth05-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth05test
+diff --git a/.github/workflows/auth06.yml b/.github/workflows/auth06.yml
+index f681b94a..623b5a74 100644
+--- a/.github/workflows/auth06.yml
++++ b/.github/workflows/auth06.yml
+@@ -42,8 +42,6 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U auth06test -d auth06test"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://auth06test:auth06-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth06test
+     steps:
+       - uses: actions/checkout@v6
+       - uses: actions/setup-node@v6
+@@ -53,5 +51,11 @@ jobs:
+         with:
+           python-version: '3.12'
+       - run: npm ci --ignore-scripts --no-audit --no-fund
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth06test:auth06-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth06test
+       - run: python -m pip install -r scripts/auth06/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth06test:auth06-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth06test
+       - run: python scripts/auth06/verify_postgres.py
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth06test:auth06-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth06test
+diff --git a/.github/workflows/auth08.yml b/.github/workflows/auth08.yml
+index 8f993af5..8fd13326 100644
+--- a/.github/workflows/auth08.yml
++++ b/.github/workflows/auth08.yml
+@@ -34,12 +34,14 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U auth08test -d auth08test"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://auth08test:auth08-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth08test
+     steps:
+       - uses: actions/checkout@v6
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12'
+       - run: python -m pip install -r scripts/auth08/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth08test:auth08-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth08test
+       - run: python scripts/auth08/verify_postgres.py
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth08test:auth08-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth08test
+diff --git a/.github/workflows/auth09.yml b/.github/workflows/auth09.yml
+index 8d27d07a..10499d37 100644
+--- a/.github/workflows/auth09.yml
++++ b/.github/workflows/auth09.yml
+@@ -34,12 +34,14 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U auth09test -d auth09test"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://auth09test:auth09-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth09test
+     steps:
+       - uses: actions/checkout@v6
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12'
+       - run: python -m pip install -r apps/api/requirements.txt -r scripts/auth09/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth09test:auth09-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth09test
+       - run: python scripts/auth09/verify_postgres.py
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth09test:auth09-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth09test
+diff --git a/.github/workflows/auth10.yml b/.github/workflows/auth10.yml
+index c72a45eb..02cbeebc 100644
+--- a/.github/workflows/auth10.yml
++++ b/.github/workflows/auth10.yml
+@@ -34,12 +34,14 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U auth10test -d auth10test"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://auth10test:auth10-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth10test
+     steps:
+       - uses: actions/checkout@v6
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12'
+       - run: python -m pip install -r apps/api/requirements.txt -r scripts/auth10/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth10test:auth10-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth10test
+       - run: python scripts/auth10/verify_postgres.py
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth10test:auth10-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth10test
+diff --git a/.github/workflows/auth11.yml b/.github/workflows/auth11.yml
+index 931d4965..26538c8b 100644
+--- a/.github/workflows/auth11.yml
++++ b/.github/workflows/auth11.yml
+@@ -34,12 +34,14 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U auth11test -d auth11test"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://auth11test:auth11-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth11test
+     steps:
+       - uses: actions/checkout@v6
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12'
+       - run: python -m pip install -r apps/api/requirements.txt -r scripts/auth11/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth11test:auth11-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth11test
+       - run: python scripts/auth11/verify_postgres.py
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth11test:auth11-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth11test
+diff --git a/.github/workflows/auth12.yml b/.github/workflows/auth12.yml
+index ab70b4eb..06f187f0 100644
+--- a/.github/workflows/auth12.yml
++++ b/.github/workflows/auth12.yml
+@@ -34,12 +34,14 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U auth12test -d auth12test"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://auth12test:auth12-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth12test
+     steps:
+       - uses: actions/checkout@v6
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12'
+       - run: python -m pip install -r apps/api/requirements.txt -r scripts/auth12/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth12test:auth12-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth12test
+       - run: python scripts/auth12/verify_postgres.py
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth12test:auth12-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth12test
+diff --git a/.github/workflows/auth13.yml b/.github/workflows/auth13.yml
+index 164ef631..2ed339ed 100644
+--- a/.github/workflows/auth13.yml
++++ b/.github/workflows/auth13.yml
+@@ -34,12 +34,14 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U auth13test -d auth13test"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://auth13test:auth13-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth13test
+     steps:
+       - uses: actions/checkout@v6
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12'
+       - run: python -m pip install -r apps/api/requirements.txt -r scripts/auth13/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth13test:auth13-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth13test
+       - run: python scripts/auth13/verify_postgres.py
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth13test:auth13-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth13test
+diff --git a/.github/workflows/auth14.yml b/.github/workflows/auth14.yml
+index 8660d0d6..b77029be 100644
+--- a/.github/workflows/auth14.yml
++++ b/.github/workflows/auth14.yml
+@@ -34,12 +34,14 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U auth14test -d auth14test"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://auth14test:auth14-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth14test
+     steps:
+       - uses: actions/checkout@v6
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12'
+       - run: python -m pip install -r apps/api/requirements.txt -r scripts/auth14/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth14test:auth14-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth14test
+       - run: python scripts/auth14/verify_postgres.py
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth14test:auth14-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth14test
+diff --git a/.github/workflows/auth15.yml b/.github/workflows/auth15.yml
+index 820c0fae..e124f75d 100644
+--- a/.github/workflows/auth15.yml
++++ b/.github/workflows/auth15.yml
+@@ -34,12 +34,14 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U auth15test -d auth15test"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://auth15test:auth15-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth15test
+     steps:
+       - uses: actions/checkout@v6
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12'
+       - run: python -m pip install -r apps/api/requirements.txt -r scripts/auth15/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth15test:auth15-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth15test
+       - run: python scripts/auth15/verify_postgres.py
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth15test:auth15-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth15test
+diff --git a/.github/workflows/auth16.yml b/.github/workflows/auth16.yml
+index 5265b924..07d86080 100644
+--- a/.github/workflows/auth16.yml
++++ b/.github/workflows/auth16.yml
+@@ -34,12 +34,14 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U auth16test -d auth16test"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://auth16test:auth16-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth16test
+     steps:
+       - uses: actions/checkout@v6
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12'
+       - run: python -m pip install -r apps/api/requirements.txt -r scripts/auth16/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth16test:auth16-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth16test
+       - run: python scripts/auth16/verify_postgres.py
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth16test:auth16-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth16test
+diff --git a/.github/workflows/auth17.yml b/.github/workflows/auth17.yml
+index a1bee507..b31b8fa0 100644
+--- a/.github/workflows/auth17.yml
++++ b/.github/workflows/auth17.yml
+@@ -34,12 +34,14 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U auth17test -d auth17test"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://auth17test:auth17-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth17test
+     steps:
+       - uses: actions/checkout@v6
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12'
+       - run: python -m pip install -r apps/api/requirements.txt -r scripts/auth17/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth17test:auth17-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth17test
+       - run: python scripts/auth17/verify_postgres.py
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth17test:auth17-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth17test
+diff --git a/.github/workflows/auth18.yml b/.github/workflows/auth18.yml
+index c93057b6..a4e61b1a 100644
+--- a/.github/workflows/auth18.yml
++++ b/.github/workflows/auth18.yml
+@@ -34,12 +34,14 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U auth18test -d auth18test"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://auth18test:auth18-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth18test
+     steps:
+       - uses: actions/checkout@v6
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12'
+       - run: python -m pip install -r apps/api/requirements.txt -r scripts/auth18/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth18test:auth18-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth18test
+       - run: python scripts/auth18/verify_postgres.py
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth18test:auth18-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth18test
+diff --git a/.github/workflows/auth19.yml b/.github/workflows/auth19.yml
+index c439609b..eeb0f42b 100644
+--- a/.github/workflows/auth19.yml
++++ b/.github/workflows/auth19.yml
+@@ -34,12 +34,14 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U auth19test -d auth19test"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://auth19test:auth19-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth19test
+     steps:
+       - uses: actions/checkout@v6
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12'
+       - run: python -m pip install -r apps/api/requirements.txt -r scripts/auth19/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth19test:auth19-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth19test
+       - run: python scripts/auth19/verify_postgres.py
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth19test:auth19-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth19test
+diff --git a/.github/workflows/auth20.yml b/.github/workflows/auth20.yml
+index c90c523b..6fee9d59 100644
+--- a/.github/workflows/auth20.yml
++++ b/.github/workflows/auth20.yml
+@@ -34,12 +34,14 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U auth20test -d auth20test"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://auth20test:auth20-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth20test
+     steps:
+       - uses: actions/checkout@v6
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12'
+       - run: python -m pip install -r scripts/auth20/requirements.txt -r apps/api/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth20test:auth20-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth20test
+       - run: python scripts/auth20/verify_postgres.py
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth20test:auth20-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth20test
+diff --git a/.github/workflows/auth21.yml b/.github/workflows/auth21.yml
+index 1178cc40..7d577523 100644
+--- a/.github/workflows/auth21.yml
++++ b/.github/workflows/auth21.yml
+@@ -34,12 +34,14 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U auth21test -d auth21test"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://auth21test:auth21-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth21test
+     steps:
+       - uses: actions/checkout@v6
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12'
+       - run: python -m pip install -r scripts/auth21/requirements.txt -r apps/api/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth21test:auth21-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth21test
+       - run: python scripts/auth21/verify_postgres.py
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth21test:auth21-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth21test
+diff --git a/.github/workflows/auth22.yml b/.github/workflows/auth22.yml
+index 55785a5c..18b1f2bf 100644
+--- a/.github/workflows/auth22.yml
++++ b/.github/workflows/auth22.yml
+@@ -34,12 +34,14 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U auth22test -d auth22test"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://auth22test:auth22-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth22test
+     steps:
+       - uses: actions/checkout@v6
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12'
+       - run: python -m pip install -r scripts/auth22/requirements.txt -r apps/api/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth22test:auth22-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth22test
+       - run: python scripts/auth22/verify_postgres.py
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth22test:auth22-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth22test
+diff --git a/.github/workflows/auth23.yml b/.github/workflows/auth23.yml
+index de7f233f..2957b1dc 100644
+--- a/.github/workflows/auth23.yml
++++ b/.github/workflows/auth23.yml
+@@ -34,12 +34,14 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U auth23test -d auth23test"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://auth23test:auth23-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth23test
+     steps:
+       - uses: actions/checkout@v6
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12'
+       - run: python -m pip install -r scripts/auth23/requirements.txt -r apps/api/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth23test:auth23-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth23test
+       - run: python scripts/auth23/verify_postgres.py
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth23test:auth23-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth23test
+diff --git a/.github/workflows/auth24.yml b/.github/workflows/auth24.yml
+index 846e5555..b1429676 100644
+--- a/.github/workflows/auth24.yml
++++ b/.github/workflows/auth24.yml
+@@ -34,12 +34,14 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U auth24test -d auth24test"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://auth24test:auth24-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth24test
+     steps:
+       - uses: actions/checkout@v6
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12'
+       - run: python -m pip install -r scripts/auth24/requirements.txt -r apps/api/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth24test:auth24-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth24test
+       - run: python scripts/auth24/verify_postgres.py
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth24test:auth24-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth24test
+diff --git a/.github/workflows/auth25.yml b/.github/workflows/auth25.yml
+index ebf81209..b77d3468 100644
+--- a/.github/workflows/auth25.yml
++++ b/.github/workflows/auth25.yml
+@@ -34,12 +34,14 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U auth25test -d auth25test"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://auth25test:auth25-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth25test
+     steps:
+       - uses: actions/checkout@v6
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12'
+       - run: python -m pip install -r scripts/auth25/requirements.txt -r apps/api/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth25test:auth25-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth25test
+       - run: python scripts/auth25/verify_postgres.py
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth25test:auth25-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth25test
+diff --git a/.github/workflows/personal_demo.yml b/.github/workflows/personal_demo.yml
+index 1a6005f5..fd28b426 100644
+--- a/.github/workflows/personal_demo.yml
++++ b/.github/workflows/personal_demo.yml
+@@ -42,17 +42,21 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U personaltest -d postgres"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://personaltest:personal-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres
+     steps:
+       - uses: actions/checkout@v6
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12'
+       - run: python -m pip install -r apps/api/requirements.txt -r scripts/personal_demo/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://personaltest:personal-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres
+       - uses: actions/setup-node@v6
+         with:
+           node-version: '22'
+           cache: npm
+       - run: npm ci --ignore-scripts --no-audit --no-fund
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://personaltest:personal-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres
+       - run: python scripts/personal_demo/verify_postgres.py
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://personaltest:personal-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres
+diff --git a/.github/workflows/pgv_png_fix.yml b/.github/workflows/pgv_png_fix.yml
+index 122ca6a4..66db1697 100644
+--- a/.github/workflows/pgv_png_fix.yml
++++ b/.github/workflows/pgv_png_fix.yml
+@@ -42,12 +42,14 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U pgvtest -d postgres"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://pgvtest:pgv-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres
+     steps:
+       - uses: actions/checkout@v6
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12'
+       - run: python -m pip install -r scripts/pgv_png_fix/requirements.txt -r scripts/authcert/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://pgvtest:pgv-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres
+       - run: python scripts/local_gates.py --only pgv-png-postgres --skip-install
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://pgvtest:pgv-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres
+diff --git a/.github/workflows/pgv_png_overflow.yml b/.github/workflows/pgv_png_overflow.yml
+index a3222d6b..e1be6620 100644
+--- a/.github/workflows/pgv_png_overflow.yml
++++ b/.github/workflows/pgv_png_overflow.yml
+@@ -44,8 +44,6 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U pgvtest -d postgres"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://pgvtest:pgv-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres
+     steps:
+       - uses: actions/checkout@v6
+         with:
+@@ -58,8 +56,18 @@ jobs:
+           node-version: '22'
+           cache: npm
+       - run: npm ci
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://pgvtest:pgv-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres
+       - run: node node_modules/playwright-core/cli.js install --with-deps chromium
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://pgvtest:pgv-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres
+       - name: Select installed native test browser
+         run: node -e "require('fs').appendFileSync(process.env.GITHUB_ENV, 'CISSTAT_TEST_CHROMIUM_PATH='+require('playwright-core').chromium.executablePath()+'\n')"
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://pgvtest:pgv-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres
+       - run: python -m pip install -r apps/api/requirements.txt -r scripts/authcert/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://pgvtest:pgv-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres
+       - run: python scripts/local_gates.py --only pgv-png-overflow-native --skip-install
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://pgvtest:pgv-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres
+diff --git a/.github/workflows/pgv_png_ssr.yml b/.github/workflows/pgv_png_ssr.yml
+index 231815e1..98c6a2f3 100644
+--- a/.github/workflows/pgv_png_ssr.yml
++++ b/.github/workflows/pgv_png_ssr.yml
+@@ -42,8 +42,6 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U pgvtest -d postgres"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://pgvtest:pgv-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres
+     steps:
+       - uses: actions/checkout@v6
+       - uses: actions/setup-python@v6
+@@ -54,5 +52,11 @@ jobs:
+           node-version: '22'
+           cache: npm
+       - run: npm ci
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://pgvtest:pgv-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres
+       - run: python -m pip install -r apps/api/requirements.txt -r scripts/authcert/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://pgvtest:pgv-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres
+       - run: python scripts/local_gates.py --only pgv-png-ssr-postgres --skip-install
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://pgvtest:pgv-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres
+diff --git a/.github/workflows/warmup.yml b/.github/workflows/warmup.yml
+index 22293edf..85951fe0 100644
+--- a/.github/workflows/warmup.yml
++++ b/.github/workflows/warmup.yml
+@@ -33,12 +33,14 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U warmuptest -d warmuptest"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://warmuptest:warmup-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/warmuptest
+     steps:
+       - uses: actions/checkout@v6
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12'
+       - run: python -m pip install -r scripts/warmup/requirements.txt -r apps/api/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://warmuptest:warmup-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/warmuptest
+       - run: python scripts/warmup/verify_postgres.py
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://warmuptest:warmup-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/warmuptest
+diff --git a/app/eda/auth14.yml b/app/eda/auth14.yml
+index 8660d0d6..b77029be 100644
+--- a/app/eda/auth14.yml
++++ b/app/eda/auth14.yml
+@@ -34,12 +34,14 @@ jobs:
+         options: >-
+           --health-cmd "pg_isready -U auth14test -d auth14test"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+-    env:
+-      CISSTAT_AUTH_TEST_DSN: postgresql://auth14test:auth14-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth14test
+     steps:
+       - uses: actions/checkout@v6
+       - uses: actions/setup-python@v6
+         with:
+           python-version: '3.12'
+       - run: python -m pip install -r apps/api/requirements.txt -r scripts/auth14/requirements.txt
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth14test:auth14-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth14test
+       - run: python scripts/auth14/verify_postgres.py
++        env:
++          CISSTAT_AUTH_TEST_DSN: postgresql://auth14test:auth14-ci-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth14test

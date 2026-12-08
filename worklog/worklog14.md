@@ -733,3 +733,56 @@ source/verifier/A/B. Holds/данные/ключи не сбрасываются
 CLI flags и имена pins — по указанным исходникам. Поставка: Markdown и
 ZIP с сохранённой папкой и этой копией worklog14.md. Commit/push не
 выполнялись; копия worklog основана на committed f6cca74.
+
+---
+
+## CI-SERVICES-ENV-FIX — реализация: перенос DSN в step-level env, TDD (09.12.2026)
+
+База main@811d089429dd3f34eea95921f60a20537ae27ddd. По запросу тимлида
+дефект реализован по TDD. Сначала авторитетная инвентаризация собственным
+line-сканером по всем 67 YAML репозитория (без фильтров gitignore —
+предварительный grep по корню оказался неполным): ровно 30 файлов с
+нарушением — 29 в .github/workflows (admin_resources, auth02–auth25 кроме
+01/07, personal_demo, pgv_png_fix, pgv_png_overflow, pgv_png_ssr, warmup)
+плюс копия app/eda/auth14.yml; в каждом ровно один ключ
+CISSTAT_AUTH_TEST_DSN с ${{ job.services.postgres.ports[5432] }}.
+
+TDD. RED: новый stdlib-only тест tests/unit/
+test_auth00_ci_workflows.py (встроен в auth00-семейство: pattern
+test_auth00*.py гоняется и в CI auth00.yml, и в локальном auth00-гейте —
+scripts/local_gates правки не требует) фиксирует таблицу contexts
+availability: job-level env запрещены job/runner/steps/env; services env —
+плюс secrets; discovery 51 workflow + workflow-подобные копии, fail-loud
+на неизвестных структурах. RED-прогон: ровно 30 нарушений
+(protocols/red.txt). GREEN: собственный трансформационный скрипт перенёс
+DSN в step-level env КАЖДОГО run-шага соответствующего job'а (70 шагов;
+семантика прежнего job-level env сохранена точно — checkout/setup-python
+DSN не потребляют), индекс порта нормализован к документированной
+ports['5432']; step-выражения ${{ runner.temp }} и
+${{ job.services.postgres.id }} внутри run не тронуты (там job доступен).
+Повторный прогон: 3/3 OK (protocols/green.txt), повторный скан: 0
+нарушений (protocols/scan-zero.txt), PyYAML-сверка: 51/51 workflow
+парсятся, job-контекстов в job-level env нет (protocols/
+yaml-structure.txt). Полный дифф — protocols/diff-workflows.txt.
+
+Гейт AUTH-00 (check_routes). Роуты не затронуты: приложение/страницы не
+менялись, actual counts прежние — api 288, page 43, entries 680,
+added=[]/missing=[]. Карта потребовала только fingerprints: 11 дефектных
+workflow входят в reviewed_sources policy_review.json — inventory.py
+--write обновил ровно 11 хеш-строк docs/auth00/inventory.json,
+inventory.md не изменился. Полный auth00-гейт на отдельном временном
+индексе (GIT_INDEX_FILE, основной INDEX/HEAD/refs не тронуты):
+check_committed --target index дважды PASS, unittest discover
+test_auth00* 66/66 (63 прежних + 3 новых), inventory --check ok
+(protocols/auth00_gate.txt). Сборка приложений/образов не затронута:
+runtime-код не менялся; для CI-артефактов эквивалент сборки — структурная
+валидация всех 51 workflow (yaml-structure.txt).
+
+Поставка: ZIP с новыми/изменёнными файлами только этой задачи
+(cisstat-ci-services-env-811d0894.zip, CRC и точные байты сверены),
+files.txt = git diff + untracked, delivery.json со сводкой. Пересборка
+образов на VM не требуется: образы не содержат .github/workflows и не
+затрагиваются. После commit/push тимлида CI впервые реально запустит
+Postgres-гейты 30 workflow (on: push) — первый прогон может вскрыть
+отдельные несвязанные проблемы шагов; сам класс «failure без jobs»
+устранён. Commit/push не выполнялись (AGENTS.md).

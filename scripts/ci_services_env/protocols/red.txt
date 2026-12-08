@@ -1,0 +1,52 @@
+test_job_level_env_uses_only_available_contexts (tests.unit.test_auth00_ci_workflows.CiWorkflowContextTests.test_job_level_env_uses_only_available_contexts) ... FAIL
+test_service_env_uses_only_available_contexts (tests.unit.test_auth00_ci_workflows.CiWorkflowContextTests.test_service_env_uses_only_available_contexts) ... ok
+test_workflow_inventory (tests.unit.test_auth00_ci_workflows.CiWorkflowContextTests.test_workflow_inventory) ... ok
+
+======================================================================
+FAIL: test_job_level_env_uses_only_available_contexts (tests.unit.test_auth00_ci_workflows.CiWorkflowContextTests.test_job_level_env_uses_only_available_contexts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/z/my-project/CISStat-TS-Analysis/tests/unit/test_auth00_ci_workflows.py", line 227, in test_job_level_env_uses_only_available_contexts
+    self.assertEqual(
+AssertionError: Lists differ: [".github/workflows/admin_resources.yml:48[6462 chars]est"] != []
+
+First list contains 30 additional elements.
+First extra element 0:
+".github/workflows/admin_resources.yml:48: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://pgvtest:pgv-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres"
+
+Diff is 7144 characters long. Set self.maxDiff to None to see it. : job-level env с недоступными контекстами:
+.github/workflows/admin_resources.yml:48: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://pgvtest:pgv-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres
+.github/workflows/auth02.yml:38: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://auth02test:auth02-local-test@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth02test
+.github/workflows/auth03.yml:38: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://auth03test:auth03-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth03test
+.github/workflows/auth04.yml:38: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://auth04test:auth04-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth04test
+.github/workflows/auth05.yml:38: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://auth05test:auth05-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth05test
+.github/workflows/auth06.yml:46: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://auth06test:auth06-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth06test
+.github/workflows/auth08.yml:38: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://auth08test:auth08-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth08test
+.github/workflows/auth09.yml:38: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://auth09test:auth09-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth09test
+.github/workflows/auth10.yml:38: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://auth10test:auth10-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth10test
+.github/workflows/auth11.yml:38: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://auth11test:auth11-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth11test
+.github/workflows/auth12.yml:38: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://auth12test:auth12-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth12test
+.github/workflows/auth13.yml:38: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://auth13test:auth13-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth13test
+.github/workflows/auth14.yml:38: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://auth14test:auth14-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth14test
+.github/workflows/auth15.yml:38: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://auth15test:auth15-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth15test
+.github/workflows/auth16.yml:38: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://auth16test:auth16-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth16test
+.github/workflows/auth17.yml:38: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://auth17test:auth17-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth17test
+.github/workflows/auth18.yml:38: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://auth18test:auth18-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth18test
+.github/workflows/auth19.yml:38: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://auth19test:auth19-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth19test
+.github/workflows/auth20.yml:38: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://auth20test:auth20-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth20test
+.github/workflows/auth21.yml:38: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://auth21test:auth21-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth21test
+.github/workflows/auth22.yml:38: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://auth22test:auth22-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth22test
+.github/workflows/auth23.yml:38: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://auth23test:auth23-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth23test
+.github/workflows/auth24.yml:38: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://auth24test:auth24-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth24test
+.github/workflows/auth25.yml:38: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://auth25test:auth25-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth25test
+.github/workflows/personal_demo.yml:46: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://personaltest:personal-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres
+.github/workflows/pgv_png_fix.yml:46: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://pgvtest:pgv-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres
+.github/workflows/pgv_png_overflow.yml:48: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://pgvtest:pgv-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres
+.github/workflows/pgv_png_ssr.yml:46: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://pgvtest:pgv-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres
+.github/workflows/warmup.yml:37: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://warmuptest:warmup-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/warmuptest
+app/eda/auth14.yml:38: job-level env 'CISSTAT_AUTH_TEST_DSN' использует недоступные контексты ['job']: postgresql://auth14test:auth14-ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/auth14test
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.077s
+
+FAILED (failures=1)

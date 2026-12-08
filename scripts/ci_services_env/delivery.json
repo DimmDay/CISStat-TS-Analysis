@@ -1,0 +1,77 @@
+{
+  "task": "CI-SERVICES-ENV-FIX",
+  "base": "811d089429dd3f34eea95921f60a20537ae27ddd",
+  "github_deployed": false,
+  "defect": "job.services в job-level env: workflow отклоняется при валидации (Unrecognized named-value: job), run = failure без единого job",
+  "fix": "CISSTAT_AUTH_TEST_DSN перенесён в step-level env каждого run-шага job'а (70 шагов, семантика job-level env сохранена), ports[5432] -> ports['5432']",
+  "validation": {
+    "tdd": {
+      "red": "30 нарушений (protocols/red.txt)",
+      "green": "test_auth00_ci_workflows 3/3 OK (protocols/green.txt)",
+      "scan_zero": "повторная инвентаризация: 0 нарушений (protocols/scan-zero.txt)",
+      "yaml_structure": "51/51 workflow parse OK (protocols/yaml-structure.txt)"
+    },
+    "auth00_gate": "check_committed --target index x2 PASS + unittest test_auth00* 66/66 + inventory --check ok, временный индекс GIT_INDEX_FILE (protocols/auth00_gate.txt)",
+    "routes": {
+      "actual_api": 288,
+      "page": 43,
+      "entries": 680,
+      "added": [],
+      "removed": [],
+      "counts_changed": false
+    },
+    "inventory_fingerprints_updated": 11,
+    "inventory_md_changed": false,
+    "builds": "runtime-код и образы не затронуты; эквивалент сборки для CI — структурная валидация 51 workflow"
+  },
+  "vm": {
+    "image_rebuild_required": false,
+    "reason": ".github/workflows не входит в образы; release.py/capture/A-B/live не зависят от GitHub CI"
+  },
+  "git": {
+    "commit_push": false,
+    "main_index_head_refs_untouched": true
+  },
+  "files": {
+    ".github/workflows/admin_resources.yml": "282d4766580fe3873afb57d0808b6247afa6d5b27d1e9931e33a729942ea61bf",
+    ".github/workflows/auth02.yml": "8198bce3803f6c6277241d53d39aba071260a4f02d988e2ec6a20950c82588d0",
+    ".github/workflows/auth03.yml": "b20a3497a1a7931caf46006f338d0bf9e00c9791b91ef2088012d42662b02315",
+    ".github/workflows/auth04.yml": "75dd8375e71decb3ec2330466f732dc6f514373a982781e7e5a43f67c7d578b5",
+    ".github/workflows/auth05.yml": "9f351d08fb033b91cfdaa59fcdcdafac6b96e0b697e6adc9f1830cf00c7d55cb",
+    ".github/workflows/auth06.yml": "1b3ac374da0f0dfed82fe8cf7f6c19cd942dbe84df92a7831b66a8907739a8cc",
+    ".github/workflows/auth08.yml": "570b9b1ade01268ff79a615da1600b097136d32b1ff5a8747a54e3750f820a25",
+    ".github/workflows/auth09.yml": "8a6323dcee41f278f1cef2430564362d9e0563657634e3ba723f68024ba8024f",
+    ".github/workflows/auth10.yml": "40a7cba5648bccda00ad1e26ca4378bc639f36fa8e3024947a76914d866b3995",
+    ".github/workflows/auth11.yml": "af72bb5de04f2f0b1d36be21ffac8c003f1e48b3b258ff5509c09a954e229169",
+    ".github/workflows/auth12.yml": "88a14ea81ddad1189aa2a312e3d628d84bd614c26ab3acbabef060dbee5ac00b",
+    ".github/workflows/auth13.yml": "f0960509b528e3e764b1973f3a83b6c01fdf25615e7f0296268a3f651d392948",
+    ".github/workflows/auth14.yml": "a036d9aa90fd142cdefb2fa9d9c8c6db757efcd45806e6fe362c9b365f812431",
+    ".github/workflows/auth15.yml": "4c6b1c0783cffffafda971977a45440adeb428a773de53ca45edb1674fa31378",
+    ".github/workflows/auth16.yml": "f9b3bc3ea14615e8944818737a27eff4035032e028c8b9b31c33c8ba0805d6c9",
+    ".github/workflows/auth17.yml": "33ecd934a0337fc4ef844cf5ddeccee85041660dd75d5a40814b9b5037aecb57",
+    ".github/workflows/auth18.yml": "484bc34c3a6e155272ecb4b220e45937101593737febf7fa16f33435a13e88c0",
+    ".github/workflows/auth19.yml": "44b062d4306fd5f3a45bb93313b6ae5c53375da8d2e4a56546a2aeebcd8680d8",
+    ".github/workflows/auth20.yml": "82c28fd11c7ad7b95f8657a40b22151d1673ee4cc920c5e45a73682d17429810",
+    ".github/workflows/auth21.yml": "d832810661f114f93a47e78514ad701287e725b40104e7c02073a0ed5a6f66c3",
+    ".github/workflows/auth22.yml": "e417623d94acedeb5e540b2fc5985f46c54ce8c61cc3933fa99212af3e04f674",
+    ".github/workflows/auth23.yml": "6332838626d9815ae6467cc0acaf3a276ed1eace14600e01f20de5d2e75d70fc",
+    ".github/workflows/auth24.yml": "a9a5e9726706d22324dfea4e08474c38f7aeb62ef9ab6df6b8c13bfae75f8c06",
+    ".github/workflows/auth25.yml": "b38f93c4e911b65d1356b716688ef076f910046ca0831f8e8bada3e22c6988fb",
+    ".github/workflows/personal_demo.yml": "05df7e6cbc61e2b69e274d94f93b13869c2357daf20d4ee8a99ce13075aa65a3",
+    ".github/workflows/pgv_png_fix.yml": "b034c40d6356bd038d720638c5621f347913615a8458ca18d67630c809598119",
+    ".github/workflows/pgv_png_overflow.yml": "afab276b924d3bc7d0ca6e548ad5e7d7555b7ff492aa7b657280e79d28079957",
+    ".github/workflows/pgv_png_ssr.yml": "7bf61a395d2d92a12a977fe78bedcc5cf8a74cbf330ca44c0cfc2cdd2c93b822",
+    ".github/workflows/warmup.yml": "d571a43b67bbc84e329209e044a122759a5c4398ad0ec0b78c812e9c5a680f74",
+    "app/eda/auth14.yml": "a036d9aa90fd142cdefb2fa9d9c8c6db757efcd45806e6fe362c9b365f812431",
+    "docs/auth00/inventory.json": "db46304df90ee06cd846d3034346da9c97566140f690c250e148fd3797798cb6",
+    "scripts/ci_services_env/files.txt": "670f413dd50c501245994d3b12f580eb99dfb84d801d867f332a77379534431a",
+    "scripts/ci_services_env/protocols/auth00_gate.txt": "688dc5383f495b3a4a52d3078f5a10a6d93e326f7025f314d240d7c43ec6d274",
+    "scripts/ci_services_env/protocols/diff-workflows.txt": "037f92218e9b7ac4e0a8e8f61b9060d6c81a7fbb8293686c62afecba8597ca45",
+    "scripts/ci_services_env/protocols/green.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scripts/ci_services_env/protocols/red.txt": "fb5199685beec75927d61deaacc8a3515d1af85512eef4c6dda344f9ae780e6a",
+    "scripts/ci_services_env/protocols/scan-zero.txt": "b0f97b47eb8228c618e81c3da0286c78ffd18dfd1e68b0b638402d0623619f2b",
+    "scripts/ci_services_env/protocols/yaml-structure.txt": "fdc2fcfee0a6a133f9020b479f128a4c067a0ce76f226fdee815d63796273726",
+    "tests/unit/test_auth00_ci_workflows.py": "2359158cdc19e6c53f5136fc2413e39da16a85f4a208a0991452082ae4ce08e3",
+    "worklog/worklog14.md": "b63596991666e1d7d7e71043d0e3abc36a50680026fde115e2f945a5d4392bf5"
+  }
+}
