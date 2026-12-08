@@ -153,7 +153,7 @@ UX-наблюдение для тимлида вне scope: 5-минутное �
 
 ---
 
-## PGV1314-LIMIT-CONTROLS — frozen v2 coverage отрицательных controls (06.12.2026)
+## PGV1314-LIMIT-CONTROLS — frozen v2 coverage of negative controls (December 6, 2026)
 
 База main/server9a7bc4f1926028fdf50dad059651a114accc4cbc. Синхронизирован
 чистый main, AGENTS/актуальный release protocol изучены. Оператор предъявил
@@ -701,3 +701,35 @@ Host browser не является финальным Docker/UDS/OCR актом.
 не заявлены. После ZIP→review/gates→commit/push тимлида нужен coherent
 PGV13 rollout всех трёх образов и UI-приёмка графика. Не пересоздавать API
 из одного base Compose; текущий repair file сохранить для capture/rollback.
+
+
+---
+
+## REGULAR-RELEASE-08 — обновляемый регламент на VM (08.12.2026)
+
+По запросу тимлида создан regular_release_on_december_08/2026.md:
+последовательность нового штатного релиза от точного committed SHA и
+сборки трёх образов до capture, IPC, A/B, candidate/recreate, preflight,
+drain, apply, live UDS, HTTP, UI-приёмки и отката. Команды сверены с
+release.py/probe.py/verify_vm.py ревизии f6cca74; сохранение ordered
+Compose overlays и image pins обязательно. Описано возобновление сессии
+из несекретного operator-context.env выбранного bundle, а также отличие
+перезапуска установленного web от выпуска новой версии.
+
+В исходных данных регламента зафиксирован фактически установленный
+f6cca74, bundle pgv-svis-finance-f6cca74-20261208T115908Z, успешные
+candidate/recreate/live и HTTP200. UI-приёмка таблица/open/close нового
+релиза ещё ожидает подтверждения; PGV13/14 certification не заявлена.
+Отдельно отмечен известный CI-дефект job.services в job-level env.
+
+При rollback новый verifier/A/B/fingerprint не выдаются за evidence старого
+образа: сначала сверка baseline images, UDS readiness старого API/child,
+HTTP и UI; расширенный native baseline требует согласованных старых
+source/verifier/A/B. Holds/данные/ключи не сбрасываются.
+
+Изменений runtime, API/page routes, policy, образов или VM этот документ
+не выполняет. Повторные функциональные сборки/гейты для текста не нужны;
+командные блоки проверяются bash -n, встроенный Python — синтаксически,
+CLI flags и имена pins — по указанным исходникам. Поставка: Markdown и
+ZIP с сохранённой папкой и этой копией worklog14.md. Commit/push не
+выполнялись; копия worklog основана на committed f6cca74.
