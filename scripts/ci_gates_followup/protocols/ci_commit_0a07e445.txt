@@ -1,0 +1,36 @@
+CI-GATES-FOLLOWUP — полный разбор красных прогонов коммита 0a07e445 (09.12.2026)
+
+Источник: GitHub REST API (неаутентифицированные чтения публичного репозитория),
+сверка head_sha=0a07e445aee50f0c029804fb5f244dfbcb887a8c по всем 50 запускам.
+
+Запущено 50 workflow из 51 (test.yml не запускался на push в main).
+Упали ровно 4 workflow (10 job'ов), остальные 46 зелёные:
+  1. auth02.yml        "AUTH-02 durable storage"            run #134, id 48128155111
+  2. auth03.yml        "AUTH-03 unified context"            run #133, id 48128154610
+  3. warmup.yml        "F-CERT-H1 storage warmup"           run #87,  id 48128153859
+  4. pgv_png_ssr.yml   "PGV canonical backend SSR boundary" run #42,  id 48128154337
+
+Зелёные на том же коммите (выборка): authcert #89, auth00 #145, auth04 #132,
+auth23 #97, admin_resources #40, personal_demo #83, pgv_png_fix #47,
+pgv_png_overflow #38, pgv1314cert #53, pgv14 #55, kabinet_demo_cert #85,
+jest #151. Важно: auth02/auth03/warmup/pgv_png_fix/pgv_png_ssr падали на
+ЧЕТЫРЁХ предыдущих коммитах на валидации (дефект job-level env); 0a07e445 —
+первый коммит, где workflow реально исполнились, поэтому все причины ниже —
+ранее замаскированные латентные дефекты, а не регрессия фикса.
+
+По job'ам:
+  auth02:        postgres (16) FAILURE, postgres (18) FAILURE, contracts x2 OK
+  auth03:        contracts (ubuntu-24.04) FAILURE, contracts (windows-2025) FAILURE
+  warmup:        postgres (16) FAILURE, postgres (18) FAILURE,
+                 contracts (ubuntu-24.04) FAILURE, contracts (windows-2025) FAILURE
+  pgv_png_ssr:   postgres-гейт (СВОДКА: FAIL pgv-png-ssr-postgres) — из лога тимлида
+
+Тайминги шагов AUTH-02 (API jobs 48128155111):
+  postgres (18): step 9 "Restart PostgreSQL service" 18:24:58Z->18:24:59Z (~1s, success);
+                 step 10 "Verify durability after restart" 18:24:59Z->18:25:09Z
+                 (ровно ~10s, failure) — бюджет 50x0.2s исчерпан.
+  postgres (16): step 9 18:25:42Z->18:25:42Z (success);
+                 step 10 18:25:42Z->18:25:52Z (ровно ~10s, failure).
+
+Логи job'ов неаутентифицированно недоступны (403 admin rights);
+диагностика ниже выполнена локальным воспроизведением (см. остальные протоколы).

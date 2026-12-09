@@ -1,0 +1,16 @@
+.github/workflows/warmup.yml
+docs/auth00/inventory.json
+scripts/auth02/restart_probe.py
+scripts/auth03/requirements.txt
+scripts/local_gates.py
+scripts/warmup/requirements.txt
+tests/integration/test_pgv_png_ssr.py
+scripts/ci_gates_followup/delivery.json
+scripts/ci_gates_followup/files.txt
+scripts/ci_gates_followup/protocols/ci_commit_0a07e445.txt
+scripts/ci_gates_followup/protocols/auth03_argon2.txt
+scripts/ci_gates_followup/protocols/auth02_restart_probe.txt
+scripts/ci_gates_followup/protocols/pgv_png_ssr_warnings.txt
+scripts/ci_gates_followup/protocols/warmup_two_causes.txt
+scripts/ci_gates_followup/protocols/scan_zero_and_yaml.txt
+worklog/worklog14.md

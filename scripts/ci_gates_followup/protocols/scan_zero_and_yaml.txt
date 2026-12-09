@@ -1,0 +1,7 @@
+Повторный скан job-level job.services по всем workflow (паритет scan-zero предыдущей поставки):
+нарушений: 0 []
+YAML-парсинг изменённых workflow:
+  .github/workflows/warmup.yml OK
+py_compile изменённых скриптов:
+  scripts/auth02/restart_probe.py OK
+  scripts/local_gates.py OK

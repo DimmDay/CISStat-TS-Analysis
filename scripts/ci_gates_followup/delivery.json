@@ -1,0 +1,60 @@
+{
+  "task": "CI-GATES-FOLLOWUP",
+  "base": "0a07e445aee50f0c029804fb5f244dfbcb887a8c",
+  "github_deployed": false,
+  "context": "после push 0a07e445 CI впервые реально исполнил Postgres-гейты; упали 4 workflow из 50 (10 job'ов) — все причины латентные, маскировавшиеся дефектом job-level env, ни одна не является регрессией переноса DSN",
+  "failures_and_fixes": {
+    "auth03_contracts_ubuntu_windows": {
+      "cause": "scripts/auth03/requirements.txt без argon2-cffi; цепочка context.py -> demo.py -> credentials.py импортирует argon2 на уровне модуля; 1 тест — чистый ModuleNotFoundError, 2 — тот же дефект, завёрнутый в 503 auth_authority_unavailable",
+      "fix": "argon2-cffi==25.1.0 (пин как auth04/apps-api; windows доказан auth04 contracts)",
+      "verification": "CI-паритет venv: до фикса ровно те же 3 ошибки, после — 41/41 OK"
+    },
+    "auth02_postgres_16_18": {
+      "cause": "restart_probe.py ждал готовность фиксированным бюджетом 50x0.2s (~10s); API-тайминги: рестарт ~1s, verify ровно ~10s и failure",
+      "fix": "deadline-ожидание 120s (connect_timeout=3 на попытку, выход на первом успехе, текст ошибки сохранён)",
+      "verification": "py_compile OK; smoke seed->verify на реальном PG (pgserver) OK 0.4s; полный рестарт-путь — CI-only, контрольный workflow_dispatch после push"
+    },
+    "pgv_png_ssr_postgres": {
+      "cause": "assertNotIn('warnings', snapshot) от 27.11.2026 противоречит контракту SVIS-09 (0e69158d, 02.12.2026): frozen снапшот несёт полный состав, 'warnings' — frozen факт ([]), render-слой — passthrough",
+      "fix": "assertEqual(snapshot.get('warnings'), []) — замысел «рендер не фабрикует warnings» сохранён",
+      "verification": "локально полная цепочка на pgserver: до фикса AssertionError ровно на 'warnings': [], после — OK (upload -> freeze -> 3 job'а -> node SSR, 3 строки); fixture-путь 3/3 ok"
+    },
+    "warmup_postgres_16_18": {
+      "cause": "пин pgserver>=0.6 не существует на PyPI (максимум 0.1.4); pip install детерминированно падал за ~6s; комментарий «паритет auth25» ложен (у auth25 pgserver нет)",
+      "fix": "psycopg[binary]>=3.1 + bare pgserver по прецеденту scripts/authcert (зелёному на этом коммите)",
+      "verification": "pip --dry-run: до фикса No matching distribution, после — exit 0"
+    },
+    "warmup_contracts_ubuntu_windows": {
+      "cause": "test_13 (пин порядка старта D3) импортирует apps.api.main, а contracts-job не имел ни одного pip-шага; первый отсутствующий пакет цепочки — ModuleNotFoundError за ~1s",
+      "fix": "шаг pip install -r apps/api/requirements.txt в contracts-job; прецедент admin_resources.yml contracts (та же матрица, зелёный на этом коммите)",
+      "verification": "все 15 unit-тестов OK со стеком; интеграционные оракулы warmup на pgserver 4/4 OK"
+    }
+  },
+  "validation": {
+    "scan_zero": "повторный скан job-level job.services по 51 YAML: 0 нарушений (protocols/scan_zero_and_yaml.txt)",
+    "syntax": "py_compile restart_probe/local_gates OK; PyYAML-парсинг изменённых workflow OK",
+    "ci_inventory": "50 запусков head_sha=0a07e445: ровно 4 workflow / 10 job'ов упали, тайминги шагов auth02 из API (protocols/ci_commit_0a07e445.txt)"
+  },
+  "routes": {
+    "affected": false,
+    "reason": "семантика api/page не менялась: app/, страницы, access_registry.v1.json, policy_review.json нетронуты; сравнения с пинами 98e80182/af3c3d93 в pgv-png-overflow/admin-resources проходят. Поправка к прежней редакции: сама карта docs/auth00/inventory.json ТРЕБОВАЛА обновления (отпечатки двух изменённых reviewed_sources) — см. auth00_map_refresh"
+  },
+  "local_gates": {
+    "structural_changes": false,
+    "note": "единственная правка — примечание о CI-only рестарт-пробе в описании гейта auth02-postgres; она же оказалась источником drift карты auth00 (scripts/local_gates.py входит в reviewed_sources), карта обновлена штатно — см. auth00_map_refresh"
+  },
+  "auth00_map_refresh": {
+    "regression": "после применения первого ZIP локальные гейты упали на 4 шагах: auth00 (WORKTREE не соответствует reviewed inventory), pgv-png-overflow и admin-resources (общий scripts/auth06/check_routes.py -> inventory.check -> Inventory drift), pgv1314cert (checks routes + inventory в run_local). Один корень на все четыре",
+    "cause": "followup изменил два источника, входящих в reviewed_sources карты docs/auth00/policy_review.json: scripts/local_gates.py (примечание в описании auth02-postgres) и tests/integration/test_pgv_png_ssr.py (ассерт по SVIS-09), но карту docs/auth00/inventory.json не обновил — замороженные SHA-256 перестали совпадать",
+    "procedure": "легитимный путь, не «перегенерация ради PASS»: check_committed.py назвал ровно 2 дрейфовавших файла и никаких посторонних; их diffs перечитаны (2 строки описания; assertEqual с комментарием SVIS-09 — оба намеренные); карта обновлена документированной командой scripts/auth00/inventory.py --write («Обновление после review»)",
+    "diff_scope": "inventory.json после --write: ровно 2 строки отпечатков (local_gates.py, test_pgv_png_ssr.py); inventory.md байт-идентичен; counts/entries не изменились (680 записей, api 288)",
+    "validation": "inventory --check OK; auth06/check_routes.py OK (288 api / 292 bindings, added/missing пусто); pgv_png_overflow/check_routes.py OK; admin_resources/check_routes.py OK; после явного git add всех файлов поставки check_committed.py --target index -> INDEX-parity ok (608 discovery surfaces); unittest test_auth00* — 66 OK. Стейджинг обязателен: у auth00-гейта нет автоматического staging (default target=index)"
+  },
+  "vm": {
+    "image_rebuild_required": false,
+    "bash_commands_required": false,
+    "reason": "изменения только в .github/workflows, scripts/*/requirements.txt, CI-скрипте restart_probe.py, интеграционном тесте и описании локального гейта; ни один путь не входит в runtime-образы; release.py/capture/A-B/live не зависят от GitHub CI"
+  },
+  "post_push_control": "ручной workflow_dispatch auth02 (рестарт-проба под docker) + автопрогон push; ожидаемое зелёное состояние 4/4 workflow",
+  "commit_push": "не выполнялись (AGENTS.md)"
+}

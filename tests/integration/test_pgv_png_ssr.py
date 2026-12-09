@@ -33,7 +33,13 @@ class BackendSsrBoundary(unittest.TestCase):
                 self.assertEqual(queued.status_code,202,queued.text)
                 job=DocumentDeliveryService.create_default().registry.get_job(queued.json()['job']['job_id'])
                 payload=_build_print_payload(_load_print_render_input_default(job.basis_artifact_id),job)
-                self.assertNotIn('warnings',payload['snapshot'])
+                # SVIS-09: the frozen snapshot carries the full composition,
+                # so 'warnings' IS present -- as the frozen fact (empty for a
+                # fresh upload). The render layer must not fabricate or drop
+                # it; the former assertNotIn predated SVIS-09 (27.11 vs
+                # 02.12.2026) and only ran once the CI-SERVICES-ENV fix let
+                # this workflow execute at all.
+                self.assertEqual(payload['snapshot'].get('warnings'),[])
                 file=Path(directory)/(view+'.json')
                 file.write_text(json.dumps(payload),encoding='utf8')
                 files.append(str(file))

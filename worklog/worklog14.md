@@ -786,3 +786,139 @@ files.txt = git diff + untracked, delivery.json со сводкой. Перес�
 Postgres-гейты 30 workflow (on: push) — первый прогон может вскрыть
 отдельные несвязанные проблемы шагов; сам класс «failure без jobs»
 устранён. Commit/push не выполнялись (AGENTS.md).
+
+---
+
+## CI-GATES-FOLLOWUP — разбор первых реальных прогонов Postgres-гейтов: auth02/auth03/warmup/pgv_png_ssr (09.12.2026)
+
+База main@0a07e445 (CI-SERVICES-ENV-FIX implementation). Прогноз прошлого
+поставки («первый прогон может вскрыть отдельные несвязанные проблемы
+шагов») подтвердился: локальные гейты зелёные, CI — красный. Полная
+инвентаризация по GitHub API (head_sha=0a07e445, все 50 запусков, протокол
+scripts/ci_gates_followup/protocols/ci_commit_0a07e445.txt): упали ровно 4
+workflow (10 job'ов) — auth02 #134, auth03 #133, warmup #87, pgv_png_ssr
+#42; остальные 46 зелёные. Все четыре на предыдущих коммитах падали на
+валидации, т.е. каждая причина ниже — латентный дефект, впервые
+исполненный, а не регрессия переноса DSN. Повторный скан job-level
+job.services по всем 51 YAML: 0 нарушений (scan_zero_and_yaml.txt) — фикс
+CI-SERVICES-ENV цел.
+
+AUTH-03 contracts (ubuntu+windows, errors=3 на 41 тест). Корень один:
+scripts/auth03/requirements.txt без argon2-cffi; unit-контракты импортируют
+context.py -> demo.py -> credentials.py, а тот хеширует argon2'ом на уровне
+модуля: первый тест падает чистым ModuleNotFoundError, два других — тем же
+исключением, завёрнутым в 503 auth_authority_unavailable (except Exception
+в resolve_request_context). Воспроизведено в CI-паритетном venv (только
+scripts/auth03/requirements.txt): те же 3 ошибки на тех же тестах. Фикс:
+argon2-cffi==25.1.0 в requirements (пин как auth04 и apps/api;
+windows-совместимость доказана auth04 contracts, зелёным на этом же
+коммите). После фикса в том же venv: 41/41 OK (protocols/auth03_argon2.txt).
+
+AUTH-02 postgres (16+18). Обе матрицы: рестарт сервиса success (~1s),
+«Verify durability after restart» ровно ~10s и failure «test database not
+ready after restart» (тайминги шагов из API jobs). Причина: restart_probe.py
+ждал готовность фиксированным бюджетом 50x0.2s (~10-15s); docker restart
+возвращает управление при старте контейнерного процесса, а готовность
+PostgreSQL на загруженных раннерах приходит позже. Фикс: deadline-ожидание
+120s в verify-ветке (каждая попытка дешёвая: connect_timeout=3; текст
+ошибки сохранён). Сквозной smoke seed->verify на реальном PG (pgserver):
+OK за 0.4s; полный рестарт-путь исполняется только в CI — контрольный
+ручной workflow_dispatch auth02 после push. В scripts/local_gates
+(auth02-postgres гейт) добавлено явное примечание, что restart-probe —
+CI-only, локально не исполняется (protocols/auth02_restart_probe.txt).
+
+PGV-PNG-SSR postgres. verify_postgres.py: FAILED (failures=1) —
+tests/integration/test_pgv_png_ssr.py:36 assertNotIn('warnings',
+snapshot) написан 27.11.2026 под старый контракт, SVIS-09 (0e69158d,
+02.12.2026) закрепил полный состав frozen снапшота: 'warnings' — frozen
+факт (пустой список не фабрикуется), render-слой — passthrough
+(dict(snapshot_payload)). Воспроизведена полная цепочка локально (pgserver
+как disposable DSN — fixture PersonalDemoHTTPTests патчит H.pg на
+CISSTAT_AUTH_TEST_DSN, паритет CI; npm ci + build print-renderer): ровно
+AssertionError на 'warnings': []. Фикс: ассерт на контракт SVIS-09 —
+assertEqual(snapshot.get('warnings'), []) с комментарием об истории; замысел
+«рендер не фабрикует warnings» сохранён. После фикса: полный интеграционный
+прогон OK (upload -> freeze -> 3 job'а -> payload -> node verify_ssr.js,
+3 строки) и fixture-путь 3/3 SSR ok (protocols/pgv_png_ssr_warnings.txt).
+
+WARMUP — впервые исполненный workflow упал всеми 4 job'ами по двум
+независимым причинам (protocols/warmup_two_causes.txt). (A) postgres 16+18:
+pip install падает за ~6s — пин pgserver>=0.6 не существует на PyPI
+(максимум 0.1.4; воспроизведено dry-run'ом в свежем venv); комментарий
+«паритет auth25» ложен — цепочка auth25 без pgserver. Фикс:
+psycopg[binary]>=3.1 + bare pgserver по прецеденту scripts/authcert
+(зелёного на этом коммите); dry-run после фикса exit 0. (B) contracts
+ubuntu+windows: test_13 (пин порядка старта, D3) импортирует apps.api.main,
+а contracts-job не имел ни одного pip-шага; в CI первый отсутствующий пакет
+цепочки даёт ModuleNotFoundError за ~1s (воспроизведено). Фикс: шаг
+pip install -r apps/api/requirements.txt в contracts-job — прецедент
+admin_resources.yml contracts (та же матрица, тот же install, зелёный на
+0a07e445). После фикса: все 15 unit-тестов OK со стеком; интеграционные
+оракулы warmup на pgserver 4/4 OK.
+
+Роуты: не затронуты — app/, страницы, access_registry, policy_review,
+inventory не менялись; карта роутов обновления не требует. scripts/
+local_gates: структурных правок нет (гейты ссылаются на те же скрипты и
+requirements, которые стали зелёными); единственная правка — примечание о
+CI-only рестарт-пробе в описании auth02-postgres. Образы VM: пересборка не
+требуется — изменения только в .github/workflows, scripts/*/requirements,
+CI-скрипте restart_probe, интеграционном тесте и описании локального гейта;
+ни один из этих путей не входит в runtime-образы, release.py/capture/A-B/
+live не зависят от GitHub CI. Команды bash для VM не нужны.
+
+Поставка: ZIP с новыми/изменёнными файлами этой задачи
+(cisstat-ci-gates-followup-0a07e445.zip в download/), files.txt + delivery
+в scripts/ci_gates_followup/. Итоговый контроль: py_compile изменённых
+скриптов OK, PyYAML-парсинг изменённых workflow OK, scan-zero 0 нарушений.
+Контроль после push тимлида: ручной workflow_dispatch auth02 (рестарт-проба
+под docker) и автоматический прогон push — ожидаемое зелёное состояние
+4/4 workflow. Commit/push не выполнялись (AGENTS.md).
+
+### CI-GATES-FOLLOWUP-AUTH00MAP — дрейф reviewed-инвентаря после поставки followup: один корень на четыре красных гейта (09.12.2026)
+
+Симптом: после применения поставки CI-GATES-FOLLOWUP локальный прогон
+scripts/local_gates.py упал на четырёх шагах — auth00 (WORKTREE не
+соответствует reviewed inventory), pgv-png-overflow, admin-resources,
+pgv1314cert. Причина общая для всех четырёх, и это мой недосмотр поставки:
+followup изменил два источника, входящих в reviewed_sources карты
+docs/auth00/policy_review.json — scripts/local_gates.py (примечание о
+CI-only рестарт-пробе в описании auth02-postgres) и
+tests/integration/test_pgv_png_ssr.py (ассерт по контракту SVIS-09), — но
+не обновил замороженную карту docs/auth00/inventory.json, отпечатки SHA-256
+которой перестали совпадать (Inventory drift). Через эту общую точку
+ломались: сам auth00 (check_committed.py), auth06/check_routes.py — первый
+шаг гейтов pgv-png-overflow и admin-resources, — и оба соответствующих
+check'а (routes, inventory) внутри run_local гейта pgv1314cert. Утверждение
+в delivery.json «inventory.json не менялись» было ошибочным; исправлено.
+
+Легитимность обновления карты: сообщение гейта прямо требует не
+перегенерировать инвентарь ради PASS, а сверить названные источники с
+картой поставки. check_committed.py назвал ровно два дрейфовавших файла и
+ни одного постороннего; их diffs перечитаны — только два намеренных
+изменения (строка описания гейта; assertEqual с комментарием SVIS-09).
+Карта обновлена документированной процедурой scripts/auth00/inventory.py
+--write («Обновление после review»), а не ручной правкой. Контроль объёма:
+в inventory.json изменились ровно 2 строки отпечатков, inventory.md
+байт-идентичен, counts/entries не тронуты (680 записей, api 288) — то есть
+семантика роутов/страниц не менялась, и сравнения pgv-png-overflow/admin-
+resources с историческими пинами (98e80182, af3c3d93) по-прежнему осмыслены.
+
+Валидация после обновления: scripts/auth00/inventory.py --check OK;
+scripts/auth06/check_routes.py OK (288 api / 292 bindings, added/missing
+пусто); scripts/pgv_png_overflow/check_routes.py OK;
+scripts/admin_resources/check_routes.py OK. После явного git add всех
+файлов поставки (у auth00-гейта нет автоматического staging, default
+target=index): check_committed.py --target index — INDEX-parity ok (608
+discovery surfaces; полный reviewed inventory/source parity); unittest
+discover test_auth00* — 66 OK. Для pgv1314cert дрейфозависимые проверки
+routes/inventory теперь зелёные; полная Node22-сборка этим фиксом не
+затрагивается и требует прежнего окружения (Node22, npm workspace).
+
+Поставка: обновлённый ZIP (cisstat-ci-gates-followup-0a07e445-r2.zip в
+download/) поверх первого — добавлен docs/auth00/inventory.json, в
+scripts/ci_gates_followup/ обновлены delivery.json (секции routes,
+local_gates, новая auth00_map_refresh) и files.txt. Порядок применения для
+локальных гейтов: распаковать ZIP в корень чекаута, затем явный git add
+всех файлов из scripts/ci_gates_followup/files.txt, затем
+python scripts/local_gates.py --only auth00,pgv-png-overflow,admin-resources,pgv1314cert --skip-install
+(полный прогон — без --only). Commit/push не выполнялись (AGENTS.md).

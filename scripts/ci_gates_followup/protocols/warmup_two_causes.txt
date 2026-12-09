@@ -1,0 +1,45 @@
+CI-GATES-FOLLOWUP — warmup: две независимые причины, 4 job'а (09.12.2026)
+
+Workflow warmup.yml падал на всех последних коммитах, но до 0a07e445 — на
+валидации (дефект job-level env); 0a07e445 — первый реальный прогон: упали
+ВСЕ 4 job'а по двум независимым причинам.
+
+ПРИЧИНА A — postgres (16)+(18): pip install падает за ~6s (API: шаг
+"Run python -m pip install -r scripts/warmup/requirements.txt -r
+apps/api/requirements.txt" FAILURE, verify_postgres.py skipped).
+Воспроизведение: свежий venv, pip install --dry-run тех же требований:
+  ERROR: Could not find a version that satisfies the requirement
+         pgserver>=0.6 (from versions: 0.0.1 ... 0.1.4)
+  ERROR: No matching distribution found for pgserver>=0.6
+На PyPI у pgserver нет версии >=0.6 (максимум 0.1.4). Комментарий в
+requirements ссылался на «паритет scripts/auth25/requirements.txt», но
+цепочка auth25 (auth23 -> auth22 -> ...) вообще не содержит pgserver.
+Рабочий прецедент репозитория — scripts/authcert/requirements.txt: bare
+`pgserver` (резолвится в 0.1.4) + psycopg[binary]; authcert #89 на
+0a07e445 зелёный.
+Фикс: scripts/warmup/requirements.txt ->
+  psycopg[binary]>=3.1
+  pgserver
+(+ честный комментарий об истории пина). pip --dry-run после фикса: exit 0.
+
+ПРИЧИНА B — contracts (ubuntu)+(windows): unittest discover
+"test_warmup*.py" падает за 1-3s. Причина: тест
+LifespanOrderingContract.test_13_lifespan_warms_before_telemetry_and_workers
+делает `import apps.api.main` (пин порядка старта D3), цепочка импортов
+тянет fastapi/scipy/pandas/..., а contracts-job warmup.yml не имел НИ ОДНОГО
+pip-шага. Воспроизведение в venv без полного стека: тот же
+ModuleNotFoundError по цепочке main -> trace_hook -> pipeline_graph ->
+routers.session -> chart_data -> scipy (в CI падает ещё раньше — на первом
+отсутствующем пакете). Локально зелёно, потому что dev-стек полный.
+Фикс: в contracts-job warmup.yml добавлен шаг
+  - run: python -m pip install -r apps/api/requirements.txt
+перед unittest. Прецедент — admin_resources.yml contracts (та же матрица
+ubuntu-24.04/windows-2025, тот же install) — зелёный на 0a07e445, т.е.
+windows-совместимость полного стека доказана.
+
+Проверка после фикса: в окружении с полным стеком
+python -m unittest discover -s tests/unit -p "test_warmup*.py" ->
+Ran 15 tests ... OK (5.35s) — все 15, включая test_13. Интеграционные
+оракулы warmup (tests/integration/test_warmup_fcert_h1.py, 4 теста на
+pgserver) — OK (проверено отдельно, 9.9s): репро дедлока, lifespan-прогрев,
+coexistence, идемпотентность, advisory-no-op.

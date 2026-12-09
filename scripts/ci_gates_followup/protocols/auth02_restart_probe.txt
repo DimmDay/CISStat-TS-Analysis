@@ -1,0 +1,34 @@
+CI-GATES-FOLLOWUP — auth02 postgres: restart probe, бюджет готовности (09.12.2026)
+
+Симптом (лог CI + API jobs run 48128155111): обе матрицы postgres (16) и (18):
+шаг "Restart PostgreSQL service" success (~1s), затем "Verify durability
+after restart" живёт ровно ~10s и падает: "test database not ready after
+restart" (exit 1).
+
+Причина: скрипт scripts/auth02/restart_probe.py ждал готовность фиксированным
+циклом for _ in range(50): sleep(0.2) — ~10-15s при быстрых отказах
+подключения. `docker restart` сервиса возвращается, когда контейнерный
+процесс стартовал, но PostgreSQL начинает принимать подключения позже;
+на загруженных 2-ядрых раннерах окно готовности стабильно превышало ~10s
+(замер API: шаг verify завершён ровно через 10s с failure на обеих версиях).
+Данные/схема при этом переживают рестарт — assertion-путь после готовности
+не достижим из-за раннего SystemExit. Шаг CI-only (docker restart), в
+локальные гейты не входит (auth02-postgres гейт гоняет только verify_postgres
+и mutation_rehearsal) — потому дефект не ловился локально.
+
+Фикс: deadline-ожидание в restart_probe.py:
+  deadline = time.monotonic() + 120.0
+  while True:
+      if store.readiness()["ok"]: break
+      if time.monotonic() >= deadline:
+          raise SystemExit("test database not ready after restart")
+      time.sleep(0.25)
+Каждая попытка дешёвая (connect_timeout=3 в PostgresAccessStore._connection),
+цикл выходит на первом успехе; бюджет ограничивает только реально сломанный
+сервис. Текст ошибки сохранён (паритет диагностики).
+
+Проверка: py_compile OK; сквозной smoke на реальном PostgreSQL (pgserver,
+disposable): seed -> verify без рестарта — готовность на первой итерации,
+"restart probe verified: identity/external/account/membership/versions
+durable", 0.4s. Полноценный рестарт-путь проверяется только в CI (docker),
+поэтому контрольный прогон — ручной workflow_dispatch auth02 после push.

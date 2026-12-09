@@ -1,0 +1,34 @@
+CI-GATES-FOLLOWUP — pgv_png_ssr postgres: устаревший контракт 'warnings' (09.12.2026)
+
+Симптом (лог CI): гейт pgv-png-ssr-postgres: npm build OK,
+verify_postgres.py -> FAILED (failures=1), СВОДКА: FAIL pgv-png-ssr-postgres.
+
+Причина: tests/integration/test_pgv_png_ssr.py:36
+    self.assertNotIn('warnings', payload['snapshot'])
+Тест написан 27.11.2026 (PGV-PNG-SSR) под старый контракт «в render payload
+нет опциональных ключей». SVIS-09 (commit 0e69158d, 02.12.2026) закрепил
+«полный состав frozen снапшота»: build_visual_print_snapshot несёт
+'warnings' ИЗ frozen факта (пустой frozen список — пустой список, не
+фабрикация), а render-слой пропускает снапшот как есть:
+print_render_payload.build_render_payload -> "snapshot": dict(snapshot_payload)
+(passthrough, ничего не добавляет и не удаляет). Для свежей загрузки
+'warnings' == [] — ключ легитимно присутствует. Расхождение не проявлялось:
+workflow до CI-SERVICES-ENV-FIX ни разу не исполнялся.
+
+Воспроизведение локально (полная цепочка, Docker недоступен в песочнице):
+pgserver как disposable DSN (CISSTAT_AUTH_TEST_DSN=URI pgserver; fixture
+PersonalDemoHTTPTests патчит H.pg на этот DSN — паритет CI service-контейнера)
++ npm ci + npm run build --workspace=@cisstat/print-renderer ->
+unittest tests.integration.test_pgv_png_ssr: ровно AssertionError
+'warnings' unexpectedly found in {..., 'warnings': []} (failures=1).
+
+Фикс: ассерт заменён на контракт SVIS-09 с сохранением исходного замысла
+(рендер не фабрикует warnings):
+    self.assertEqual(payload['snapshot'].get('warnings'), [])
+с комментарием об истории (27.11 vs 02.12.2026).
+
+Проверка после фикса: полный интеграционный прогон на реальном PG —
+Ran 1 test ... OK (8.3s): upload -> freeze -> 3 visual job'а ->
+_build_print_payload -> node verify_ssr.js (returncode 0, 3 строки).
+Отдельно fixture-путь: node scripts/pgv_png_ssr/verify_ssr.js на
+tests/fixtures/pgv_png_ssr/*.json — 3/3 view SSR ok (exit 0).

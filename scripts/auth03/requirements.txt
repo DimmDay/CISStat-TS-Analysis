@@ -1,5 +1,10 @@
 -r ../auth01/requirements.txt
 -r ../auth02/requirements.txt
+# AUTH-03 unit contracts import the full context path (context.py ->
+# demo.py -> credentials.py), and credentials.py hashes with argon2 at
+# module level. Same pin as scripts/auth04/requirements.txt and
+# apps/api/requirements.txt.
+argon2-cffi==25.1.0
 # Legacy research-pointer compatibility tests use the real SessionStore.
 numpy==2.3.5
 pandas==2.2.3

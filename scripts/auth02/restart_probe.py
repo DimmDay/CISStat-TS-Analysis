@@ -66,12 +66,21 @@ def main():
     if not re.fullmatch(r"auth02_restart_[a-f0-9]{32}", state["schema"]):
         raise SystemExit("unexpected test schema")
     store = PostgresAccessStore(dsn, schema=state["schema"])
-    for _ in range(50):
+    # `docker restart` in CI returns once the container process is started,
+    # not once PostgreSQL accepts connections; on loaded 2-core runners the
+    # readiness window after a restart regularly exceeded the former fixed
+    # 50x0.2s (~10-15s) budget and the durability gate failed spuriously.
+    # Wait on a deadline instead: each readiness attempt is cheap
+    # (connect_timeout=3 in PostgresAccessStore._connection) and the loop
+    # exits on the first success, so the budget only bounds a genuinely
+    # broken service.
+    deadline = time.monotonic() + 120.0
+    while True:
         if store.readiness()["ok"]:
             break
-        time.sleep(0.2)
-    else:
-        raise SystemExit("test database not ready after restart")
+        if time.monotonic() >= deadline:
+            raise SystemExit("test database not ready after restart")
+        time.sleep(0.25)
     with store.transaction(readonly=True) as tx:
         identity = tx.identities.by_external("restart-probe", "external-sub")
         account = tx.accounts.get(state["account"])

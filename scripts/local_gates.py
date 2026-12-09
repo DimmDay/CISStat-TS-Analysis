@@ -470,7 +470,7 @@ GATES: list[tuple[str, str, str, list[list[str]]]] = [
         [sys.executable, "-m", "unittest", "discover", "-s", "tests/unit",
          "-p", "test_auth02_storage.py", "-v"],
     ]),
-    ("auth02-postgres", "auth02.yml postgres", "AUTH-02 LIVE PostgreSQL (CISSTAT_AUTH_TEST_DSN required)", [
+    ("auth02-postgres", "auth02.yml postgres", "AUTH-02 LIVE PostgreSQL (CISSTAT_AUTH_TEST_DSN required); the restart-durability probe (docker restart of the service container) is CI-only and never runs locally", [
         [sys.executable, "-m", "pip", "install", "-r", "scripts/auth02/requirements.txt"],
         [sys.executable, "scripts/auth02/verify_postgres.py"],
         [sys.executable, "scripts/auth02/mutation_rehearsal.py"],

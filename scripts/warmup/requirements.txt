@@ -1,4 +1,8 @@
 # F-CERT-H1 native gate (warmup-postgres): disposable PostgreSQL runner.
-# Паритет scripts/auth25/requirements.txt: драйвер + сервер для pgserver.
-psycopg>=3.1
-pgserver>=0.6
+# Паритет scripts/authcert/requirements.txt: драйвер + embedded-сервер pgserver.
+# Пин pgserver>=0.6 не существует на PyPI (последняя версия 0.1.4) -- из-за
+# него pip install в warmup-postgres детерминированно падал в CI
+# "No matching distribution found" (первый реальный прогон 09.12.2026,
+# после CI-SERVICES-ENV-FIX разблокировал этот workflow).
+psycopg[binary]>=3.1
+pgserver
