@@ -1,0 +1,45 @@
+    > 80 |     expect(banner).toBeDefined();
+         |                    ^
+      81 |     // Заголовок -- первая строка баннера (span), не aria-label.
+      82 |     const title = banner!.querySelector("span")!;
+      83 |     expect(title.textContent).toBe("Ресурсы в продакшн");
+
+      at Object.<anonymous> (packages/ui/components/AdminHome.test.tsx:80:20)
+
+  ● AdminHome banners › поясняющий текст баннера описывает функционал панели ресурсов
+
+    TypeError: Cannot read properties of undefined (reading 'querySelector')
+
+      92 |       (a) => a.getAttribute("href") === "/admin/resources",
+      93 |     );
+    > 94 |     const description = banner!.querySelector(
+         |                                 ^
+      95 |       "span.mt-1.block",
+      96 |     )!.textContent as string;
+      97 |     // Стабильные факты функционала /admin/resources (ADMIN-RESOURCES):
+
+      at Object.<anonymous> (packages/ui/components/AdminHome.test.tsx:94:33)
+
+  ● AdminHome banners › дизайн баннера -- по шаблону: все четыре баннера в одном классе-шаблоне
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 4
+    Received length: 3
+    Received array:  [<a class="block h-full rounded-lg border border-neutral-200 bg-white p-4 transition-colors hover:border-brand" href="/admin/demo-campaigns"><span class="text-sm font-semibold text-neutral-900">Демо-кампании</span><span class="mt-1 block text-xs text-neutral-600">Общая пара для самообслуживания или организатора, отдельные участники, конечные сроки и ресурсные бюджеты.</span></a>, <a class="block h-full rounded-lg border border-neutral-200 bg-white p-4 transition-colors hover:border-brand" href="/admin/progress"><span class="text-sm font-semibold text-neutral-900">Прогресс запусков</span><span class="mt-1 block text-xs text-neutral-600">Агрегаты микросервиса «Прогресс» по корпусу (§10 spec_progress): статусы, время по стадиям, проблемные узлы, частоты правил, банк кейсов (§9).</span></a>, <a class="block h-full rounded-lg border border-neutral-200 bg-white p-4 transition-colors hover:border-brand" href="/admin/logs"><span class="text-sm font-semibold text-neutral-900">Журналы и поддержка</span><span class="mt-1 block text-xs text-neutral-600">DOCLOG-7 §14.2: технические события, аудит доступа, доставка и документы; support-гранты и диагностический пакет «без данных».</span></a>]
+
+      107 |     const links = bannerLinks();
+      108 |     const classes = links.map((a) => a.className);
+    > 109 |     expect(links).toHaveLength(4);
+          |                   ^
+      110 |     // Единый шаблон карточки-баннера: обычный шаблон страницы, тёмная
+      111 |     // тема -- через общие token-классы (bg-white/text-neutral-*/border).
+      112 |     for (const cls of classes) {
+
+      at Object.<anonymous> (packages/ui/components/AdminHome.test.tsx:109:19)
+
+Test Suites: 1 failed, 1 total
+Tests:       4 failed, 2 passed, 6 total
+Snapshots:   0 total
+Time:        3.656 s
+Ran all test suites matching packages/ui/components/AdminHome.test.tsx.

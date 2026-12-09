@@ -1,0 +1,26 @@
+{
+  "task": "ADMIN-BANNER-RESOURCES",
+  "date": "2026-12-10",
+  "base_revision": "3a60a74ba3d08997449db239e33c63fe2d41f50f",
+  "summary": "Четвёртый баннер лендинга /admin «Ресурсы в продакшн» -> /admin/resources: сетка 2x2, второй ряд/второе место (порядок SECTIONS + md:grid-cols-2), дизайн по общему шаблону (token-классы, тёмная тема через .dark-ревизию токенов), 6 оракулов гварда AdminHome.test.tsx. Runtime-роуты не затронуты.",
+  "routes": {
+    "affected": false,
+    "check_routes": "PASS actual 289 = inventory 289, bindings 293, entries 681, added=[]/missing=[]",
+    "inventory_check": "ok (page 43, counts unchanged)"
+  },
+  "tdd": {
+    "red": "4 failed / 2 passed на исходном компоненте (protocols/red_evidence.txt)",
+    "green": "6/6 AdminHome.test.tsx (protocols/green.txt)",
+    "adjacent": "admin-семья 36/36; полный packages/ui/components 204 сюиты / 2167 тестов PASS (protocols/green_adjacent_admin.txt, green_components_all.txt)"
+  },
+  "gates": {
+    "auth00": "check_committed (INDEX) ok 609 discovery surfaces x2; unittest discover test_auth00* 69 OK; inventory --check ok (protocols/auth00_gate.txt)",
+    "builds": "typecheck обеих оболочек PASS; обе Next production builds PASS; print-renderer build PASS (protocols/typecheck_builds.txt)",
+    "git_diff_check": "PASS"
+  },
+  "files": "scripts/admin_banner_resources/files.txt",
+  "zip": "cisstat-admin-banner-resources-3a60a74.zip",
+  "excluded": "локальные данные data/artifacts/objects не включаются (задача их не создаёт)",
+  "vm": "пересборка web-образа (фронтенд в бандле); выпуск только полным coherent bundle API/web/renderer по regular_release/08_december_2026.md от согласованного committed SHA; base-only up запрещён",
+  "commit_push": "не выполнялись (AGENTS.md); INDEX staged только для локального гейта"
+}

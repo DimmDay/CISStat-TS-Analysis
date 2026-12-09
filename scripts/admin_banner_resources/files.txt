@@ -1,0 +1,15 @@
+packages/ui/components/AdminHome.tsx
+packages/ui/components/AdminHome.test.tsx
+worklog/worklog14.md
+scripts/admin_banner_resources/files.txt
+scripts/admin_banner_resources/delivery.json
+scripts/admin_banner_resources/pack_zip.py
+scripts/admin_banner_resources/protocols/red_evidence.txt
+scripts/admin_banner_resources/protocols/green.txt
+scripts/admin_banner_resources/protocols/green_adjacent_admin.txt
+scripts/admin_banner_resources/protocols/green_components_all.txt
+scripts/admin_banner_resources/protocols/green_check_routes.json
+scripts/admin_banner_resources/protocols/green_inventory_check.json
+scripts/admin_banner_resources/protocols/auth00_gate.txt
+scripts/admin_banner_resources/protocols/typecheck_builds.txt
+scripts/admin_banner_resources/protocols/pack_report.txt

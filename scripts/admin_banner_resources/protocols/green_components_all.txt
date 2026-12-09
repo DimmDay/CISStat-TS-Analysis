@@ -1,0 +1,8 @@
+PASS packages/ui/components/AdminGate.test.tsx
+PASS packages/ui/components/AdminProgressDashboard.test.tsx
+
+Test Suites: 204 passed, 204 total
+Tests:       2167 passed, 2167 total
+Snapshots:   0 total
+Time:        167.885 s
+Ran all test suites matching packages/ui/components.

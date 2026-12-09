@@ -1,0 +1,68 @@
+{
+  "zip": "/home/z/my-project/download/cisstat-admin-banner-resources-3a60a74.zip",
+  "files": {
+    "packages/ui/components/AdminHome.tsx": {
+      "bytes": 4152,
+      "crc32": "cc7ef3c1"
+    },
+    "packages/ui/components/AdminHome.test.tsx": {
+      "bytes": 6048,
+      "crc32": "18e79939"
+    },
+    "worklog/worklog14.md": {
+      "bytes": 107040,
+      "crc32": "11fbca0e"
+    },
+    "scripts/admin_banner_resources/files.txt": {
+      "bytes": 779,
+      "crc32": "8b80eee9"
+    },
+    "scripts/admin_banner_resources/delivery.json": {
+      "bytes": 2173,
+      "crc32": "d0c02357"
+    },
+    "scripts/admin_banner_resources/pack_zip.py": {
+      "bytes": 2321,
+      "crc32": "fe94885c"
+    },
+    "scripts/admin_banner_resources/protocols/red_evidence.txt": {
+      "bytes": 3623,
+      "crc32": "bd90f2b8"
+    },
+    "scripts/admin_banner_resources/protocols/green.txt": {
+      "bytes": 959,
+      "crc32": "9f024035"
+    },
+    "scripts/admin_banner_resources/protocols/green_adjacent_admin.txt": {
+      "bytes": 496,
+      "crc32": "772ffad4"
+    },
+    "scripts/admin_banner_resources/protocols/green_components_all.txt": {
+      "bytes": 277,
+      "crc32": "abf0e3ef"
+    },
+    "scripts/admin_banner_resources/protocols/green_check_routes.json": {
+      "bytes": 138,
+      "crc32": "32bac317"
+    },
+    "scripts/admin_banner_resources/protocols/green_inventory_check.json": {
+      "bytes": 264,
+      "crc32": "6f5baaff"
+    },
+    "scripts/admin_banner_resources/protocols/auth00_gate.txt": {
+      "bytes": 466,
+      "crc32": "0c6f48c6"
+    },
+    "scripts/admin_banner_resources/protocols/typecheck_builds.txt": {
+      "bytes": 6462,
+      "crc32": "06d3b024"
+    },
+    "scripts/admin_banner_resources/protocols/pack_report.txt": {
+      "bytes": 452,
+      "crc32": "d1207dd0"
+    }
+  },
+  "sha256": "(printed to chat only; not embedded — self-reference)",
+  "count": 15
+}
+ZIP_SHA256=cc8fb8d53ae2636820e7b42b5d4a25de5994f74069cc4a14ff71c28c3f280d1c

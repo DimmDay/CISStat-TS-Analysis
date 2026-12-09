@@ -1158,3 +1158,105 @@ inventory --check, actual ASGI check_routes и AUTH01 generated parity PASS
 (289 API/293 bindings/681 entries, added/missing=[]). runtime-файлы этой
 проверенной распаковки побайтно совпадают с окончательным пакетом; последняя
 дельта поставки — только запись проверки и binary evidence/метаданные.
+
+---
+
+## ADMIN-BANNER-RESOURCES — четвёртый баннер лендинга /admin: «Ресурсы в продакшн» (10.12.2026)
+
+База main@3a60a74 (PGV-SVIS-PASSPORT-SOURCES). Постановка тимлида: на
+странице https://datasetup.ru/admin три тематических баннера с переходом на
+свои страницы; разместить четвёртый баннер в сетке 2x2 — второй ряд, второе
+место; дизайн — по шаблону страницы; заголовок «Ресурсы в продакшн»;
+поясняющий текст — по функционалу панели; ссылка — /admin/resources.
+
+### Спроектированное решение
+
+Единственная точка изменения — packages/ui/components/AdminHome.tsx:
+массив SECTIONS (три баннера: Демо-кампании, Прогресс запусков, Журналы и
+поддержка) рендерится списком <li> в сетке `grid gap-3 md:grid-cols-2`.
+CSS grid auto-placement при двух колонках даёт 4-й элемент потока в ячейке
+(второй ряд, второе место) — постановка достигается ДОБАВЛЕНИЕМ четвёртой
+записи в конец массива, без правок layout/CSS. Новый баннер:
+
+- href: /admin/resources (обычный <a> по шаблону — не next/link);
+- title: «Ресурсы в продакшн» (дословно по постановке);
+- description: «Квоты аккаунтов — строки, API-вызовы, исследования,
+  параллельность, promotional CU; безлимитный INTERNAL-аккаунт;
+  применение с основанием и подтверждением receipt.» — стабильные факты
+  функционала панели (ADMIN-RESOURCES/-2/-4: лимиты
+  max_dataset_rows/max_api_calls_per_month/max_analyses_total/concurrency,
+  promotional CU, NULL-concurrency INTERNAL, применение с основанием и
+  подтверждением receipt + свежей версией Account).
+
+Дизайн по шаблону: новые записи не вводят ни одного нового класса —
+баннер получает точный набор существующих token-классов (block h-full
+rounded-lg border border-neutral-200 bg-white p-4 transition-colors
+hover:border-brand; text-sm font-semibold text-neutral-900; mt-1 block
+text-xs text-neutral-600). Тёмная тема — .dark-ревизия токенов
+globals.css §6.1 (bg-white → поверхность #16171C, neutral-* зеркальная
+рампа), применяемая к четырём баннерам одинаково по построению: новых
+CSS-правил не требуется, активный/неактивный стили — по шаблону (hover
+border-brand). Embedded-оболочка получает тот же баннер автоматически
+(общий компонент; apps/embedded/app/admin/page.tsx рендерит тот же
+AdminHome). Риски сняты: R1 — нарушение порядка/первые три баннера
+закреплены оракулами (href+заголовки); R2 — pgv1314 print-Jest каталог
+не затрагивается (печёт только packages/ui/print + print-renderer —
+packages/ui/components вне скоупа, дрейфа evidence_validation нет);
+R3 — AdminHome.tsx и новый тест не входят в reviewed-инвентарь AUTH-00
+(аналог DOCUI-FAMILY-COLUMN) — карта fingerprints не дрейфует.
+
+### TDD
+
+Новый гвард packages/ui/components/AdminHome.test.tsx (6 тестов): класс
+сетки md:grid-cols-2; четыре ссылки в порядке сетки (4-я — /admin/resources,
+последний <li> — второй ряд/второе место, jsdom не исполняет layout —
+оракул порядок+класс, причина зафиксирована в комментарии); первые три
+баннера без изменений (href+заголовки); заголовок 4-го «Ресурсы в
+продакшн» (первый span, не aria-label) и обычный <a>; поясняющий текст
+содержит «Квоты аккаунтов»/«INTERNAL»/«receipt»/«основанием»; все четыре
+баннера в одном классе-шаблоне (bg-white/border/hover:border-brand).
+RED на исходном компоненте: 4 failed / 2 passed (оракулы сетки и
+неизменности первых трёх зелёны до дельты — protocols/red_evidence.txt).
+GREEN после правки: 6/6 (protocols/green.txt). Смежные: admin-семья
+AdminGate/AdminResources/AdminProgressDashboard/adminLogs-dashboard/
+adminLogs-audit-reasons — 36/36; полный каталог
+packages/ui/components — 204 сюиты / 2167 тестов, все PASS.
+
+### Роуты не затронуты
+
+Файлы задачи не входят в reviewed-инвентарь AUTH-00 (source_fingerprints
+854: AdminHome отсутствует; совпадений нет), новые страницы/эндпоинты не
+добавляются. Фактическая ASGI-сверка PASS: actual 289 = inventory 289,
+registry bindings 293, entries 681, added=[]/missing=[] (счётчики
+прошлой записи PGV-SVIS-PASSPORT-SOURCES); inventory --check ok (page 43,
+counts прежние). scripts/local_gates и карта роутов обновления не требуют.
+
+### Сборка и гейт AUTH-00
+
+Node22.23.5: typecheck обеих оболочек PASS; обе Next production builds
+PASS (NEXT_TELEMETRY_DISABLED=1, два «Compiled successfully»);
+renderer build PASS (общий пакет ui в воркспейсе — контрольная сборка).
+AUTH-00 гейт: явный git add файлов задачи → check_committed (INDEX)
+PASS, unittest discover test_auth00* PASS, inventory --check ok,
+повторный check_committed PASS; основной HEAD/refs не менялись,
+commit/push не выполнялись (AGENTS.md).
+
+### Поставка и граница
+
+ZIP новых/изменённых файлов задачи — download/ (открытый контейнер
+сессии): packages/ui/components/AdminHome.tsx (M),
+packages/ui/components/AdminHome.test.tsx (N), worklog/worklog14.md
+(M, дельта = добавленная секция), scripts/admin_banner_resources/
+(протоколы RED/GREEN/гейтов + files.txt/delivery.json). Локальные
+data/artifacts/objects в поставку не включаются (их задача не создаёт).
+Пересборка образов на VM требуется: фронтенд в бандле web-образа; из-за
+нескольких ожидающих выката ревизий (passport-sources API+web,
+CI-REDFIX security_audit.py в API) выпуск — только полным coherent
+bundle API/web/renderer по regular_release/08_december_2026.md от
+согласованного committed SHA; base-only up запрещён (потеря IPC).
+Визуальная приёмка сетки 2x2 на production (тёмная/светлая тема) — за
+оператором после релиза: страница /admin за AdminGate (named ADMIN+MFA),
+локальный production-рендер баннеров без валидной сессии недоступен;
+локальная доказательная база — структурные оракулы jsdom + обе
+production-сборки. PGV-флаги и certification этим UI-действом не
+затрагиваются; secrets VM не получались.
