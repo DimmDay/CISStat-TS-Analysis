@@ -769,6 +769,10 @@
   },
   {
     "method": "POST",
+    "path": "/v1/documentation/runs/{run_id}/passport-sources/recover"
+  },
+  {
+    "method": "POST",
     "path": "/v1/documentation/runs/{run_id}/retention/sweep"
   },
   {

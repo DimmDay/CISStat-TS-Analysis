@@ -602,10 +602,20 @@ Preview соответствует скачиваемой версии/проф�
 | GET /v1/documentation/runs/{run_id}/visual-sources | Доступные frozen inputs/views/applicability/metadata, без запуска науки |
 | POST /v1/documentation/runs/{run_id}/visuals | view_id/result_ref/selection/expected context/profile → V01 revision/job |
 | GET /v1/documentation/runs/{run_id}/passport-sources | Durable versions/checkpoints/trajectories/gaps без session DataFrame |
+| POST /v1/documentation/runs/{run_id}/passport-sources/recover | Явное идемпотентное восстановление адресуемых источников из проверенных durable passport artifacts; write ACL, без capture/пересчёта/рендеринга |
 | POST /v1/documentation/runs/{run_id}/passport-documents | refs/checkpoint, single/set/compare, complete/partial → P01/P02 |
 | Existing revision/rendition/jobs/content | PNG/page-set options, текущие polling/cancel/retry/delivery; один job store |
 
 POST создаёт freeze/document/render, GET не меняет scientific state. Idempotency scoped по subject/tenant/run/action+payload digest; иной payload с прежним key → 409. Cache key: snapshot hash+view/selection+profile+theme/font/renderer versions+page index. Retry возвращает existing ready bytes/job, не science.
+
+Уточнение PGV-SVIS-PASSPORT-SOURCES (09.12.2026): каждый физический capture
+start/validation/exit/modeling_entry/panel_entry регистрирует источник для
+печати сразу после promotion, независимо от EDA-checkpoint. P01 создаётся
+отдельной явной командой. POST recovery восстанавливает только отсутствующие
+адресуемые записи по исходным snapshot_id/времени/context/revision и не создаёт
+freeze/document/render. Идемпотентность — прежний pgv-passport:<snapshot_id>;
+существующая история неизменна. GET остаётся read-only. При одиночных снимках
+без checkpoint пикер выбирает «Один паспорт», при checkpoint — прежний комплект.
 
 Порядок: AuthN → tenant/run/object access → documentation.write/export и artifact.data.read для чувствительного содержимого → version policy → refs. Read не даёт data export автоматически. Uniform 404 для чужих объектов. Captions не содержат credentials/SQL/DSN/локальные пути; плановые watermark/retention сохраняются. Worker использует service capability, не admin cookie. Revoke после queue закрывает delivery; доступ проверяется заново.
 

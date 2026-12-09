@@ -36,6 +36,7 @@ import {
 import type { JobPayload } from "../lib/documentation";
 import {
   listPassportSources,
+  recoverPassportSources,
   passportDocumentErrorText,
   requestPassportDocument,
   type PassportDocumentMode,
@@ -110,6 +111,8 @@ export function PassportDocumentsPanel({ runId }: { runId: string }) {
   const [compareRefs, setCompareRefs] = useState<string[]>([]);
   const [selectedCheckpoint, setSelectedCheckpoint] = useState<string | null>(null);
   const [sourcesError, setSourcesError] = useState<string | null>(null);
+  const [recovering, setRecovering] = useState(false);
+  const [recoveryNote, setRecoveryNote] = useState<string | null>(null);
 
   // ── Создание печатного представления: job + сводка (§10.2) ─────────
   const [creating, setCreating] = useState(false);
@@ -147,14 +150,39 @@ export function PassportDocumentsPanel({ runId }: { runId: string }) {
       nextSnapshots.length === 0 && nextCheckpoints.length === 0 ? "empty" : "ready",
     );
     // Выбор по умолчанию: первый чекпоинт траектории (§8 default).
-    setSelectedCheckpoint((current) => current ?? nextCheckpoints[0]?.checkpoint_id ?? null);
-    setSelectedRef((current) => current ?? nextSnapshots[0]?.snapshot_ref ?? null);
+    setSelectedCheckpoint((current) => nextCheckpoints.some(item => item.checkpoint_id === current)
+      ? current : nextCheckpoints[0]?.checkpoint_id ?? null);
+    setSelectedRef((current) => nextSnapshots.some(item => item.snapshot_ref === current)
+      ? current : nextSnapshots[0]?.snapshot_ref ?? null);
+    // A start/validation/exit passport does not require an EDA handoff.
+    if (nextCheckpoints.length === 0 && nextSnapshots.length > 0) setMode("single");
     setCompareRefs([]);
   }, [runId]);
 
   useEffect(() => {
     void loadSources();
   }, [loadSources]);
+
+  const handleRecover = async () => {
+    setRecovering(true);
+    setRecoveryNote(null);
+    setSourcesError(null);
+    try {
+      const result = await recoverPassportSources(runId);
+      if (!result.ok || !result.data) {
+        setSourcesError("Не удалось восстановить список паспортов. Повторите попытку позже.");
+        return;
+      }
+      setRecoveryNote(result.data.skipped.length
+        ? `Добавлено источников: ${result.data.created}. Не удалось прочитать паспортов: ${result.data.skipped.length}. Содержимое не пересчитывалось.`
+        : result.data.created
+          ? `Добавлено источников: ${result.data.created}. Выберите паспорт и создайте печатное представление.`
+          : "Дополнительных сохранённых паспортов не найдено.");
+      await loadSources();
+    } finally {
+      setRecovering(false);
+    }
+  };
 
   // ── Поллинг созданного job (§17) -> готовые байты/metadata ─────────
   useEffect(() => {
@@ -286,7 +314,7 @@ export function PassportDocumentsPanel({ runId }: { runId: string }) {
   }, []);
 
   const canCreate = (() => {
-    if (creating || sourcesPhase !== "ready") return false;
+    if (creating || recovering || sourcesPhase !== "ready") return false;
     if (mode === "single") return Boolean(selectedRef);
     if (mode === "set") return Boolean(selectedCheckpoint);
     // compare: чекпоинт-траектория ЛИБО ровно два явных снимка
@@ -327,11 +355,23 @@ export function PassportDocumentsPanel({ runId }: { runId: string }) {
           {sourcesPhase === "idle" && ""}
           {sourcesPhase === "ready" && `Снимков: ${snapshots.length}; чекпоинтов: ${checkpoints.length}.`}
         </p>
-        {sourcesError && sourcesPhase !== "ready" && (
+        {sourcesError && (
           <p role="alert" className="mt-1 text-xs text-neutral-700">
             {sourcesError}
           </p>
         )}
+
+        {(sourcesPhase === "empty" || sourcesPhase === "ready") && (
+          <div className="mt-2">
+            <button type="button" disabled={recovering || creating}
+              onClick={() => void handleRecover()}
+              className="rounded-lg border border-neutral-300 px-3 py-1.5 text-sm focus-visible:ring-2 focus-visible:ring-brand disabled:opacity-50">
+              {recovering ? "Поиск сохранённых паспортов…" : "Найти сохранённые паспорта"}
+            </button>
+            <p className="mt-1 text-xs text-neutral-500">Для паспортов, рассчитанных ранее: восстановить список из сохранённых данных без повторного расчёта.</p>
+          </div>
+        )}
+        {recoveryNote && <p role="status" className="mt-2 text-xs">{recoveryNote}</p>}
 
         {sourcesPhase === "ready" && (
           <>

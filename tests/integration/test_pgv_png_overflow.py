@@ -399,3 +399,52 @@ class GuardedChromium(unittest.TestCase):
             posts = len(self.dep.rows("auth_usage_postings"))
             authority.reconcile()
             self.assertEqual(len(self.dep.rows("auth_usage_postings")), posts)
+
+    def test_upload_passport_start_to_real_p01_download_without_modeling_or_session(self):
+        """The user's demo -> start -> Documents path, with actual Chromium bytes."""
+        import io
+        import zipfile
+        from apps.api.session_store import SESSION_COOKIE_NAME
+        from tests.integration.test_pgv_passport_sources import PassportSourcesTests
+
+        with self.dep.http() as c:
+            # Reuse the exact HTTP upload/stops/capture scenario; no record seeding.
+            run, capture = PassportSourcesTests.capture(self, c)
+            listed = c.get(f"/v1/documentation/runs/{run}/passport-sources").json()
+            self.assertEqual(len(listed["snapshots"]), 1)
+            self.assertFalse(listed["checkpoints"])
+            source = listed["snapshots"][0]
+            self.assertEqual(source["passport"], capture["passport"])
+            c.cookies.delete(SESSION_COOKIE_NAME)
+            with patch("apps.api.routers.session.calculate_ts_passport", side_effect=AssertionError("science on print")):
+                created = D.post(c, f"/v1/documentation/runs/{run}/passport-documents",
+                    json={"mode":"single", "snapshot_refs":[source["snapshot_ref"]], "profile_id":"a4-portrait"})
+                self.assertEqual(created.status_code, 202, created.text)
+                report = self.worker().run_once()
+                self.assertEqual(report["ready"], 1, (report, self.dep.rows("auth_worker_jobs")))
+            job = next(row for row in self.dep.rows("document_jobs") if row["job_id"] == created.json()["job"]["job_id"])
+            downloaded = c.get(f'/v1/documentation/renditions/{job["rendition_id"]}/content')
+            self.assertEqual(downloaded.status_code, 200)
+            if downloaded.content.startswith(b"PK"):
+                with zipfile.ZipFile(io.BytesIO(downloaded.content)) as archive:
+                    self.assertIsNone(archive.testzip())
+                    pages = [archive.read(name) for name in archive.namelist() if name.endswith(".png")]
+                    self.assertTrue(pages)
+                    self.assertTrue(all(page.startswith(b"\x89PNG\r\n\x1a\n") for page in pages))
+                    proof_dir = os.environ.get("CISSTAT_PASSPORT_EXAMPLE_DIR")
+                    if proof_dir:
+                        Path(proof_dir).mkdir(parents=True, exist_ok=True)
+                        (Path(proof_dir) / "passport-start-pages.zip").write_bytes(downloaded.content)
+                        (Path(proof_dir) / "passport-start-page-1.png").write_bytes(pages[0])
+            else:
+                self.assertTrue(downloaded.content.startswith(b"\x89PNG\r\n\x1a\n"))
+            self.assertTrue(all(n == 0 for n in self.slots()))
+            saved = c.get(f"/v1/documentation/runs/{run}/print-documents")
+            self.assertEqual(saved.status_code, 200, saved.text)
+            self.assertEqual(saved.json()["documents"][0]["print_kind"], "P01")
+            # Reopen/retry uses the exact same saved revision/job, without another admission.
+            replay = D.post(c, f"/v1/documentation/runs/{run}/passport-documents",
+                json={"mode":"single", "snapshot_refs":[source["snapshot_ref"]], "profile_id":"a4-portrait"})
+            self.assertEqual(replay.status_code, 202, replay.text)
+            self.assertEqual(replay.json()["job"]["job_id"], job["job_id"])
+            self.assertEqual(len(self.dep.rows("auth_worker_jobs")), 1)

@@ -29,7 +29,9 @@ def main():
         e["id"]: e for e in doc["entries"] if e["kind"] in {"api", "page"}
     }
     a, b = by(base), by(current)
-    assert set(a) == set(b)
+    added = {"api:POST:/v1/documentation/runs/{run_id}/passport-sources/recover"}
+    assert set(b) - set(a) == added
+    assert not set(a) - set(b)
     for id in a:
         for field in (
             "method",
@@ -46,7 +48,7 @@ def main():
         json.dumps(
             {
                 "status": "ok",
-                "added": [],
+                "added": sorted(added),
                 "removed": [],
                 "existing_route_semantics_preserved": True,
                 "response_change": "optional latest_job metadata per print revision; existing GET",

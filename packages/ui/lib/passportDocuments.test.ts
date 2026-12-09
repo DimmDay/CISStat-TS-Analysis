@@ -7,6 +7,7 @@
 
 import {
   listPassportSources,
+  recoverPassportSources,
   listPrintDocuments,
   passportDocumentErrorText,
   requestPassportDocument,
@@ -155,4 +156,12 @@ describe("passportDocumentErrorText — человеческие фразы ко
   it("5xx без кода: временная недоступность сервиса", () => {
     expect(passportDocumentErrorText(503, null)).toContain("временно недоступен");
   });
+});
+
+it("recovery is an explicit POST with an encoded run and credentials", async () => {
+  fetchMock.mockResolvedValueOnce(jsonResponse(200,{run_id:"RUN/1",created:1,skipped:[]}));
+  const result = await recoverPassportSources("RUN/1");
+  expect(fetchMock).toHaveBeenCalledWith("/api/v1/documentation/runs/RUN%2F1/passport-sources/recover",
+    expect.objectContaining({method:"POST",credentials:"include",body:"{}"}));
+  expect(result.data?.created).toBe(1);
 });

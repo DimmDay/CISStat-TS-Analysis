@@ -150,6 +150,13 @@ def notify_passport_captured(
             session_id=session_id,
             stage=stage,
         )
+        # Every physical capture is a print source, before any EDA handoff.
+        # Use the exact promoted bytes/context; recovery uses the same path.
+        from apps.api.passport_checkpoints import ensure_passport_artifact_record
+
+        ensure_passport_artifact_record(
+            run_id, subject, artifact=artifact, session_id=session_id,
+        )
         return artifact
     except Exception as exc:
         _record_failure(

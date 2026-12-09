@@ -1289,3 +1289,21 @@ allowlisted failure-diagnostics control в `test_pgv1314_certification.py`.
 HTTP routes/guards/runtime прежние; AUTH00 обновляет reviewed sources/hashes.
 Это host-only fix harness; реальный Native413/Chromium остаётся обязательным
 на VM. Новый local/native и per-page review — `docs/pgv1314_limit_controls_fix.md`.
+
+## PGV-SVIS-PASSPORT-SOURCES (09.12.2026)
+
+Паспорт start индексируется для печати в момент promotion, до modeling_entry.
+В `pgv-png` добавлены PassportDocumentsPanel и passportDocuments client tests:
+start-only → Single/A4; явное восстановление legacy-источников и отказ/retry.
+`pgv-png-postgres` дополнен `test_pgv_passport_sources.py`: настоящий demo upload,
+остановки, start, read-only список, POST recovery без SessionStore/науки,
+целостность, идемпотентность/гонка, CSRF, uniform foreign/missing404 и storage503.
+CI pgv_png_fix.yml автоматически выполняет эти же команды на PG16/18.
+Новый случай `pgv-png-overflow-native` проверяет demo→capture→P01→AUTH13→
+реальный Chromium→download/reopen/replay со снятой research-cookie.
+
+Добавлен ровно один API-маршрут POST
+`/v1/documentation/runs/{run_id}/passport-sources/recover` (write object ACL).
+AUTH00/01 и compiled first-party proxy allowlist обновлены; исторические
+route-delta validators admin_resources/pgv_png_overflow допускают ровно эту
+просмотренную добавку, все прежние semantic comparisons сохранены.

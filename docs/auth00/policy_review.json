@@ -8566,6 +8566,18 @@
       ],
       "canonical_operation": "account.resources.admin",
       "admission": "Explicit0039 operator migration; nullable concurrency only for INTERNAL root Account, plan-downgrade guard, finite CU and immutable usage retained; no request-time DDL"
+    },
+    "api:POST:/v1/documentation/runs/{run_id}/passport-sources/recover": {
+      "policy": "document.object",
+      "stage": "documentation",
+      "stage_namespace": "service",
+      "resource": "run/passport artifact/source record",
+      "effects": [
+        "command",
+        "persistence"
+      ],
+      "canonical_operation": "apps.api.routers.documentation:recover_passport_sources_route",
+      "admission": "authorize_run_access(write) before durable read/index; no session/science/render admission"
     }
   },
   "extra_surfaces": [
@@ -10233,6 +10245,8 @@
     "tests/unit/test_svis09_print_identity.py",
     "tests/unit/test_svis10_print_bridge.py",
     "tests/unit/test_svis11_science_sheet.py",
-    "validation/engine.py"
+    "validation/engine.py",
+    "tests/integration/test_pgv_passport_sources.py",
+    "docs/pgv_passport_sources.md"
   ]
 }

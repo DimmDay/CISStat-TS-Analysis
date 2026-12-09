@@ -1431,6 +1431,24 @@ def list_passport_sources_route(request: Request, run_id: str) -> dict[str, Any]
         return _export_flat_error(404, "not_found", "Паспортные источники недоступны")
 
 
+@router.post("/runs/{run_id}/passport-sources/recover")
+def recover_passport_sources_route(request: Request, run_id: str) -> dict[str, Any]:
+    """Restore source records from durable passport artifacts, without capture."""
+    from apps.api.passport_documents import (
+        PassportDocumentAccessDenied, recover_passport_sources,
+    )
+
+    subject, session_id = _subject_and_session(request)
+    try:
+        return recover_passport_sources(run_id, subject, session_id=session_id)
+    except PassportDocumentAccessDenied:
+        return _export_flat_error(404, "not_found", "Паспортные источники недоступны")
+    except AuthHTTPException:
+        raise
+    except Exception:
+        return _export_flat_error(503, "passport_sources_unavailable", "Не удалось восстановить список паспортов. Повторите попытку позже.")
+
+
 @router.post("/runs/{run_id}/passport-documents", status_code=202)
 def request_passport_document_route(
     request: Request, run_id: str, payload: dict[str, Any]

@@ -11,11 +11,13 @@ import "@testing-library/jest-dom";
 import { PassportDocumentsPanel } from "./PassportDocumentsPanel";
 import {
   listPassportSources,
+  recoverPassportSources,
   requestPassportDocument,
   passportDocumentErrorText,
 } from "../lib/passportDocuments";
 import { getJob, cancelJob } from "../lib/documentation";
 
+const mockRecoverSources = recoverPassportSources as jest.Mock;
 const mockListSources = listPassportSources as jest.Mock;
 const mockRequestDocument = requestPassportDocument as jest.Mock;
 const mockGetJob = getJob as jest.Mock;
@@ -24,6 +26,7 @@ const mockCancelJob = cancelJob as jest.Mock;
 jest.mock("../lib/passportDocuments", () => ({
   __esModule: true,
   listPassportSources: jest.fn(),
+  recoverPassportSources: jest.fn(),
   requestPassportDocument: jest.fn(),
   passportDocumentErrorText: jest.fn(
     (status: number | null, code: string | null) =>
@@ -96,6 +99,7 @@ const SOURCES = {
 beforeEach(() => {
   mockListSources.mockReset().mockResolvedValue(SOURCES);
   mockRequestDocument.mockReset();
+  mockRecoverSources.mockReset();
   mockGetJob.mockReset();
   mockCancelJob.mockReset();
 });
@@ -401,4 +405,44 @@ describe("PassportDocumentsPanel — job: ZIP страниц доступен (�
     await waitFor(() => expect(state.textContent).toContain("ошибка"));
     expect(state.textContent).toContain("render_dependency_unavailable");
   });
+});
+
+it("start-only source opens Single and submits its exact ref without EDA handoff", async () => {
+  mockListSources.mockResolvedValue({ ...SOURCES, data: {
+    ...SOURCES.data, snapshots: [SOURCES.data.snapshots[0]], checkpoints: [],
+  }});
+  mockRequestDocument.mockResolvedValue({ok:false, status:503, error:{code:"worker_service_unavailable"}});
+  render(<PassportDocumentsPanel runId="RUN-1" />);
+  const create = await screen.findByRole("button", {name:"Создать печатное представление"});
+  await waitFor(() => expect(create).toBeEnabled());
+  expect(screen.getByTestId("pgv15-mode-single")).toHaveAttribute("aria-pressed", "true");
+  fireEvent.click(create);
+  await waitFor(() => expect(mockRequestDocument).toHaveBeenCalledWith(expect.objectContaining({
+    runId:"RUN-1", mode:"single", snapshotRefs:["rs-start0000000001"], profileId:"a4-portrait",
+  })));
+});
+
+it("legacy empty picker recovers explicitly, then offers the recovered Single passport", async () => {
+  mockListSources.mockResolvedValueOnce({ok:true,status:200,data:{run_id:"RUN-1",snapshots:[],checkpoints:[]}})
+    .mockResolvedValueOnce({...SOURCES,data:{...SOURCES.data,snapshots:[SOURCES.data.snapshots[0]],checkpoints:[]}});
+  mockRecoverSources.mockResolvedValue({ok:true,status:200,data:{run_id:"RUN-1",created:1,skipped:[]}});
+  render(<PassportDocumentsPanel runId="RUN-1" />);
+  const recover = await screen.findByRole("button", {name:"Найти сохранённые паспорта"});
+  expect(mockRecoverSources).not.toHaveBeenCalled();
+  fireEvent.click(recover);
+  await waitFor(() => expect(mockRecoverSources).toHaveBeenCalledWith("RUN-1"));
+  await waitFor(() => expect(screen.getByTestId("pgv15-create-print")).toBeEnabled());
+  expect(screen.getByText(/Добавлено источников: 1/)).toBeInTheDocument();
+  expect(mockRequestDocument).not.toHaveBeenCalled();
+});
+
+it("recovery error stays visible and allows a retry without claiming an empty successful result", async () => {
+  mockListSources.mockResolvedValue({ok:true,status:200,data:{run_id:"RUN-1",snapshots:[],checkpoints:[]}});
+  mockRecoverSources.mockResolvedValue({ok:false,status:503,error:{code:"passport_sources_unavailable"}});
+  render(<PassportDocumentsPanel runId="RUN-1" />);
+  fireEvent.click(await screen.findByRole("button", {name:"Найти сохранённые паспорта"}));
+  expect(await screen.findByRole("alert")).toHaveTextContent("Не удалось восстановить список паспортов");
+  await waitFor(() => expect(screen.getByRole("button", {name:"Найти сохранённые паспорта"})).toBeEnabled());
+  expect(mockListSources).toHaveBeenCalledTimes(1);
+  expect(mockRequestDocument).not.toHaveBeenCalled();
 });

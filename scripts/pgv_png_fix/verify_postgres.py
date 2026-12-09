@@ -13,6 +13,7 @@ def main():
         print("Set CISSTAT_AUTH_TEST_DSN to a disposable PostgreSQL database; no tests ran.", file=sys.stderr)
         return 2
     suite = unittest.defaultTestLoader.discover(str(ROOT / "tests/integration"), pattern="test_pgv_png_fix.py")
+    suite.addTests(unittest.defaultTestLoader.discover(str(ROOT / "tests/integration"), pattern="test_pgv_passport_sources.py"))
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     return 0 if result.wasSuccessful() and result.testsRun > 0 and not result.skipped else 1
 

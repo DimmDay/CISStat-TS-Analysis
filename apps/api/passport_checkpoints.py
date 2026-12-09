@@ -262,6 +262,51 @@ def ensure_passport_snapshot_record(
 # ── Заморозка чекпоинта ──────────────────────────────────────────────
 
 
+class PassportRecordSourceInvalid(ValueError):
+    """Saved passport bytes cannot substantiate an addressable source."""
+
+
+def ensure_passport_artifact_record(
+    run_id: str, subject: Any, *, artifact: Any, session_id: str = "",
+) -> tuple[Any, bool]:
+    """Index a physical passport from verified durable bytes, without science.
+
+    Shared by capture delivery and explicit legacy recovery. Context belongs
+    to the original artifact, never to the session doing the recovery.
+    """
+    from types import SimpleNamespace
+    from apps.api.passport_history import _read_artifact_payload
+
+    _authorized_service(run_id, subject, session_id)
+    if artifact.run_id != run_id or artifact.kind != "passport":
+        raise PassportRecordSourceInvalid("invalid_passport_artifact")
+    payload, error = _read_artifact_payload(artifact)
+    if error is not None:
+        # Do not expose paths/exception messages from the object store.
+        raise PassportRecordSourceInvalid(error.split(":", 1)[0])
+    snapshot_id = payload.get("snapshot_id")
+    stage = payload.get("stage")
+    if (not isinstance(snapshot_id, str) or not snapshot_id
+            or artifact.producer_key != f"passport:{snapshot_id}"
+            or artifact.refs.get("snapshot_id") != snapshot_id
+            or stage not in {"start", "validation", "exit", "modeling_entry", "panel_entry"}
+            or artifact.refs.get("stage") != stage
+            or not isinstance(payload.get("passport"), dict)
+            or not isinstance(payload.get("fingerprint"), str)
+            or not payload["fingerprint"]
+            or artifact.refs.get("fingerprint") != payload["fingerprint"]
+            or not isinstance(payload.get("captured_at"), str)
+            or _parse_ts(payload["captured_at"]) is None):
+        raise PassportRecordSourceInvalid("invalid_passport_provenance")
+    snapshot = SimpleNamespace(**{key: payload.get(key) for key in (
+        "snapshot_id", "stage", "fingerprint", "target_column", "date_column", "captured_at",
+    )})
+    return ensure_passport_snapshot_record(
+        run_id, subject, session_snapshot=snapshot, session_id=session_id,
+        context_id=artifact.context_id, data_revision=artifact.data_revision,
+    )
+
+
 def _stage_snapshot_at(
     session: Any, stage: str, confirmed_at: datetime
 ) -> Optional[Any]:

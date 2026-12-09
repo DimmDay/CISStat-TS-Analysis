@@ -1,0 +1,80 @@
+{
+  "task": "PGV-SVIS-PASSPORT-SOURCES",
+  "base_revision": "79c9e95994b6510921133601b4d6a45614c3b42a",
+  "manifest": "scripts/pgv_passport_sources/files.txt",
+  "behavior": "Each captured physical passport is immediately a durable print source; explicit idempotent legacy recovery; start-only picker selects Single.",
+  "new_routes": [
+    "POST /v1/documentation/runs/{run_id}/passport-sources/recover"
+  ],
+  "route_counts": {
+    "api": 289,
+    "bindings": 293,
+    "entries": 681,
+    "discovery_surfaces": 609
+  },
+  "tests": {
+    "native_pg_and_chromium": {
+      "passed": 21,
+      "skipped": 0
+    },
+    "passport_api": {
+      "passed": 100
+    },
+    "ui_regression": {
+      "suites": 6,
+      "passed": 74
+    },
+    "auth00": {
+      "passed": 69,
+      "index_parity": true
+    },
+    "pgv1314_local": {
+      "checks": 10,
+      "passed": true,
+      "pytest": 188,
+      "print_jest": 428,
+      "typography": 18,
+      "web_builds": [
+        "embedded",
+        "standalone"
+      ]
+    },
+    "local_gates": [
+      "pgv-png",
+      "auth01",
+      "auth06",
+      "auth00",
+      "pgv-png-overflow",
+      "admin-resources"
+    ]
+  },
+  "known_baseline_failure": {
+    "test": "tests/api/test_doclog_recheck_fix.py::TestCancelRaceGate::test_complete_render_finishes_running_job",
+    "reason": "Unchanged double RenderedSpec lacks format; same AttributeError reproduced on isolated clean HEAD git archive.",
+    "evidence": "protocols.zip/task/baseline-cancel-isolated.log"
+  },
+  "runtime_images": "New coherent api/web/print-renderer release required; no DDL or new environment variables.",
+  "vm_runbook": "docs/pgv_passport_sources_vm.md",
+  "certification": {
+    "PGV-13": false,
+    "PGV-14": false,
+    "SVIS-16": false,
+    "production_rollout_performed": false
+  },
+  "evidence_sha256": "d3e05006a8e956aa53f4aaf7c9094b1582d34cb6abd2f0141afc3ff78826d66d",
+  "git_commit_or_push_performed": false,
+  "clean_overlay_verification": {
+    "base": "79c9e95994b6510921133601b4d6a45614c3b42a",
+    "clean_archive_plus_actual_zip": true,
+    "inventory_check": "PASS",
+    "actual_asgi_routes": "PASS",
+    "generated_auth01": "PASS",
+    "api": 289,
+    "bindings": 293,
+    "entries": 681,
+    "runtime_files_equal_final_delivery": true,
+    "final_source_bound_local_validation": "PASS",
+    "main_index_unchanged": true,
+    "commit_push": false
+  }
+}

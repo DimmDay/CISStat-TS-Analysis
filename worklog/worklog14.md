@@ -1036,3 +1036,125 @@ security_audit импортируется чисто; образы VM перес
 postgres — verify_postgres + mutation_rehearsal на сервисном контейнере
 (без изменений) + self-managed roundtrip (без docker restart).
 Commit/push не выполнялись (AGENTS.md).
+
+---
+
+## PGV-SVIS-PASSPORT-SOURCES — паспорт «Загрузки» → источник P01 без EDA-handoff (09.12.2026)
+
+База main@79c9e95994b6510921133601b4d6a45614c3b42a. Рабочий сценарий
+тимлида: карточка демо → остановки «Загрузка» → «Рассчитать паспорт на
+загрузке» → Документы/Паспорта свойств показывают отсутствие источников.
+AGENTS.md изучен; проект и риски до runtime-изменений —
+docs/pgv_passport_sources.md, выпуск/приёмка — docs/pgv_passport_sources_vm.md.
+
+Причина доказана кодом и реальным HTTP/PostgreSQL16.2: capture сохраняет
+session snapshot и durable artifact kind=passport, но PassportHistoryReader
+перечисляет отдельные ReportSnapshot с idempotency_key=pgv-passport:<id>.
+Такие адресуемые записи прежде создавались только при EDA modeling_entry/
+panel_entry, а не при start/validation/exit. Поэтому start-паспорт существовал,
+но пикер возвращал snapshots=[]/checkpoints=[]. Отсутствие готовой P01 до
+явной команды сборки — штатно; отсутствие источника рассчитанного паспорта —
+дефект. Дополнительно UI всегда выбирал set и требовал checkpoint даже
+при наличии единственного start-снимка: кнопка создания оставалась disabled.
+
+TDD RED: пользовательский demo multipart (серверно проверенные id/version/
+filename/hash) → target/date → реальные GET остановок → start200 → sources
+пустой, 0!=1. Отдельный UI RED: start-only ответ → disabled вместо доступной
+сборки. Протоколы исходных отказов сохранены, fixtures не засеивают passports
+или rs вручную и не проходят modeling_entry ради получения start-источника.
+
+Решение: notify_passport_captured после успешного promotion каждого физического
+паспортного снимка вызывает общий ensure_passport_artifact_record. Он читает
+проверенные по content-key/SHA256 исходные artifact bytes, сверяет kind/run/
+producer_key/snapshot_id/stage/fingerprint/время и вызывает существующий
+ensure_passport_snapshot_record с context/revision именно исходного artifact.
+Текущая сессия не подставляет metadata. Прежний ключ идемпотентности и immutable
+history сохранены; существующий handoff использует ту же физическую rs-запись.
+Capture сохраняет прежний best-effort контракт promotion с failure receipt.
+
+Старые уже рассчитанные паспорта: явная кнопка «Найти сохранённые паспорта»
+и POST /v1/documentation/runs/{run_id}/passport-sources/recover. Write object
+ACL проверяется до чтения артефактов; named request проходит обычный CSRF.
+Команда создаёт только недостающие rs-факты, без SessionStore/DataFrame/
+capture/science/EDA-confirmation/render jobs и нового расхода ресурсов.
+GET passport-sources остаётся read-only. Отсутствующие/битые bytes дают
+skipped с безопасным reason без путей/сырого исключения; storage failure —
+явный503, повтор безопасен. Существующие записи/исторические artifacts,
+готовые документы и holds/uncertain не переписываются и не сбрасываются.
+
+UI автоматически выбирает Single, когда снимки есть без EDA-checkpoint;
+при checkpoint сохраняет прежний default комплекта. Профиль A4 и точный
+выбранный rs передаются обычному P01 pipeline. Восстановление только по
+кнопке, с loading/error/retry/result; оно само не создаёт печатную работу.
+
+Проверки:
+- Новый required-mode HTTP/PG корпус 8/8 PASS, без skips: start доступен
+  до моделирования; read-only GET; recovery без research-cookie/SessionStore/
+  науки; прежний паспорт по содержимому/времени; идемпотентность и две
+  конкурирующие команды → одна rs-запись; foreign/missing uniform404 до
+  artifact-list; CSRF403; corrupt не заменяется сессией; storage503/retry.
+- Объединённый реальный PostgreSQL/Chromium корпус 21/21 PASS (80.16s,
+  без skips): прежние PNG/overflow/audit/hold/spool проверки и новый demo →
+  start → P01 → AUTH13 bounded child → настоящий Chromium143 → публикация
+  → защищённый download. Получен ZIP трёх PNG A4/300ppi; API production
+  page-set validator принимает комплект, CRC/download проверены; источники
+  равны capture. Research-cookie удалена до печати, calculate_ts_passport
+  tripwire запрещает науку при экспорте. Reopen/replay возвращает тот же
+  ready job, concurrency освобождена. Пример включён в binary proof.
+- UI/клиент/смежные паспорта/Документы/proxy: 6 suites, 74/74 PASS;
+  две новые client/picker suites — 31/31 (пересекающийся набор).
+- Паспортная API регрессия PGV04/05/13/15: 100/100 PASS. Более широкий
+  DOCLOG-recheck прогон: 117 PASS/1 прежний FAIL; отказ TestCancelRaceGate.
+  test_complete_render_finishes_running_job — устаревший double spec без
+  format. На отдельном чистом git archive HEAD@79c9e95 тот же один тест
+  падает тем же AttributeError document_jobs.py:2610; это не дельта задачи.
+  Сам document_jobs.py и смысл этого оракула не менялись.
+- Node22.23.5 renderer build и typecheck обеих оболочек PASS.
+- pgv-png, auth01, auth06, pgv-png-overflow, admin-resources PASS. Первый
+  временный INDEX случайно включал generated pytest temp symlinks и был
+  корректно отклонён AUTH00; временный индекс исправлен ограничением
+  task-paths, временные файлы вынесены из checkout, guard не ослаблялся.
+  Полный AUTH00 затем PASS77.4s: 69 tests + inventory --check + strict
+  временные pre/post INDEX fences609 discovery surfaces; основной INDEX
+  побайтно неизменен.
+
+Роуты затронуты ровно одной добавкой recovery POST: api288→289,
+registry bindings292→293, inventory680→681, discovery608→609; страницы43
+прежние. AUTH00 policy_review/inventory, AUTH01 registry/generated OpenAPI/TS
+и обеим оболочкам compiled proxy allowlist обновлены. Исторические route-delta
+validators admin_resources/pgv_png_overflow допускают ровно эту просмотренную
+добавку; все сравнения прежних route semantics сохранены. Фактический ASGI
+check_routes PASS, added/missing=[] относительно новой карты.
+
+Гейты/CI: pgv-png дополнен picker/client suites, pgv-png-postgres strict runner
+собирает новый HTTP/PG модуль; существующий pgv_png_fix.yml автоматически
+гоняет его на PG16/18. Новый настоящий P01/Chromium case входит в прежний
+pgv-png-overflow-native. scripts/local_gates.md и API-спецификация дополнены.
+Новых DDL/миграций/секретов/env-переменных нет. Для VM требуются новые API и
+web (включая proxy allowlist), поставляемые только полным coherent bundle
+API/web/renderer по regular_release/08_december_2026.md. Base-only up не
+использовать. Команды и пользовательская приёмка находятся в VM-документе.
+
+Границы: host Chromium launcher не является final-image/UDS/AppArmor/OCR
+сертификатом; production rollout и UI-приёмка datasetup.ru выполняются
+оператором после review/gates/commit/push. Сохраняются прежние честные
+legacy-предупреждения печати о неизвестной версии паспортной схемы — версии
+задним числом не фабрикуются. Полная SVIS-16/PGV13/14 certification не
+заявляется. Commit/push/VM-действия и получение VM secrets не выполнялись.
+Поставка task-only: scripts/pgv_passport_sources/files.txt, delivery.json,
+pack_zip.py, binary protocols.zip, полный worklog14.md и docs. ZIP проверяет
+точный состав, CRC и побайтное соответствие исходникам.
+
+Финальный source-bound PGV1314 local CI: PASS всех10 стадий — dependency
+parity, renderer build, exact188 pytest/0 skip, exact428 print-Jest/0 pending,
+18 typography/0 skip, CP1252 filesystem parity, actual ASGI routes/inventory,
+обе typecheck и обе Next production builds на Node22.23.5; evidence_validation
+и повторная проверка всех source fingerprints PASS. Сертификационные флаги
+PGV-13/14 остались false по контракту. Полный общий Jest/все default гейты
+в этой задаче не запускались: выше указан фактически выполненный scoped набор.
+
+Контроль поставки: чистый git archive HEAD@79c9e95 + фактический task ZIP →
+inventory --check, actual ASGI check_routes и AUTH01 generated parity PASS
+(289 API/293 bindings/681 entries, added/missing=[]). runtime-файлы этой
+проверенной распаковки побайтно совпадают с окончательным пакетом; последняя
+дельта поставки — только запись проверки и binary evidence/метаданные.

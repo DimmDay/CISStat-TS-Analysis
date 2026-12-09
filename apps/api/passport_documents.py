@@ -918,6 +918,33 @@ def _job_json(job: Any) -> dict[str, Any]:
 # ── Пикер источников (GET passport-sources, §10/§11) ─────────────────
 
 
+def recover_passport_sources(
+    run_id: str, subject: Any, *, session_id: str = "",
+) -> dict[str, Any]:
+    """Explicit, idempotent indexing of saved passports; GET stays read-only.
+
+    No session/capture/scientific operation or render admission. Existing
+    records are immutable. Retry after a storage failure safely resumes.
+    """
+    _authorized_run_or_denied(run_id, subject, session_id, action="write")
+    from apps.api.artifact_store import get_artifact_registry
+    from apps.api.passport_checkpoints import (
+        PassportRecordSourceInvalid, ensure_passport_artifact_record,
+    )
+
+    created = 0
+    skipped = []
+    for artifact in get_artifact_registry().list_artifacts(run_id, kind="passport"):
+        try:
+            _, new = ensure_passport_artifact_record(
+                run_id, subject, artifact=artifact, session_id=session_id,
+            )
+            created += int(new)
+        except PassportRecordSourceInvalid as exc:
+            skipped.append({"artifact_id": artifact.artifact_id, "reason": str(exc)})
+    return {"run_id": run_id, "created": created, "skipped": skipped}
+
+
 def list_passport_sources(
     run_id: str, subject: Any, *, session_id: str = ""
 ) -> dict[str, Any]:

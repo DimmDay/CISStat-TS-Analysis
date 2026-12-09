@@ -36,6 +36,8 @@ def main():
         "api:POST:/v1/admin/resources/accounts/{account_id}/allocations",
         "page:standalone:/admin/resources",
         "page:embedded:/admin/resources",
+        # PGV-SVIS passport source recovery: reviewed additive route, no old semantics changed.
+        "api:POST:/v1/documentation/runs/{run_id}/passport-sources/recover",
     }
     assert set(new) - set(old) == expected
     assert not set(old) - set(new)

@@ -191,6 +191,16 @@ export function listPassportSources(
   );
 }
 
+/** Explicit recovery indexes saved bytes; never recalculates a passport. */
+export function recoverPassportSources(runId: string): Promise<ApiResult<{
+  run_id: string; created: number; skipped: Array<{artifact_id: string; reason: string}>;
+}>> {
+  return requestJson(
+    documentationApiUrl(`/runs/${encodeURIComponent(runId)}/passport-sources/recover`),
+    {method: "POST", body: "{}"},
+  );
+}
+
 /** GET print-documents: сохранённые печатные документы (PGV-15 листинг). */
 export function listPrintDocuments(
   runId: string,

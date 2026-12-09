@@ -11,7 +11,7 @@
 
 | Вид | Число |
 |---|---:|
-| api | 288 |
+| api | 289 |
 | framework | 8 |
 | internal_operation | 43 |
 | legacy_authority | 1 |
@@ -274,7 +274,8 @@
 | api:POST:/v1/documentation/runs/{run_id}/monitoring/actuals | apps.api.routers.monitoring:register_actuals / service:documentation | document.object / run/document/revision/rendition/job/profile | apps/api/routers/monitoring.py:116 |
 | api:POST:/v1/documentation/runs/{run_id}/monitoring/comparisons | apps.api.routers.monitoring:create_comparison / service:documentation | document.object / run/document/revision/rendition/job/profile | apps/api/routers/monitoring.py:182 |
 | api:POST:/v1/documentation/runs/{run_id}/monitoring/comparisons/{comparison_id}/decisions | apps.api.routers.monitoring:create_decision / service:documentation | document.object / run/document/revision/rendition/job/profile | apps/api/routers/monitoring.py:243 |
-| api:POST:/v1/documentation/runs/{run_id}/passport-documents | apps.api.routers.documentation:request_passport_document_route / service:documentation | document.object / run/document/revision/rendition/job/profile | apps/api/routers/documentation.py:1434 |
+| api:POST:/v1/documentation/runs/{run_id}/passport-documents | apps.api.routers.documentation:request_passport_document_route / service:documentation | document.object / run/document/revision/rendition/job/profile | apps/api/routers/documentation.py:1452 |
+| api:POST:/v1/documentation/runs/{run_id}/passport-sources/recover | apps.api.routers.documentation:recover_passport_sources_route / service:documentation | document.object / run/passport artifact/source record | apps/api/routers/documentation.py:1434 |
 | api:POST:/v1/documentation/runs/{run_id}/retention/sweep | apps.api.routers.documentation:retention_sweep / service:documentation | document.object / run/document/revision/rendition/job/profile | apps/api/routers/documentation.py:1150 |
 | api:POST:/v1/documentation/runs/{run_id}/visuals | apps.api.routers.documentation:request_visual_export_route / service:documentation | document.object / run/document/revision/rendition/job/profile | apps/api/routers/documentation.py:1270 |
 | api:POST:/v1/internal/models/backtest | apps.api.routers.internal:run_backtest_internal / scientific:modeling | scientific.operation / submitted data / research session / rule namespace | apps/api/routers/internal.py:202 |
