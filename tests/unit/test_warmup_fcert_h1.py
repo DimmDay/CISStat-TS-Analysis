@@ -450,5 +450,119 @@ class HealthPeekContract(unittest.TestCase):
         self.assertNotIn("postgresql://", serialized)
 
 
+class SecurityAuditProbeSearchPathParityTests(unittest.TestCase):
+    """CI-REDFIX (09.12.2026): probe audit-приёмника обязан резолвить
+    security_audit_records тем же способом, что и путь записи.
+
+    Найденный дефект: PostgresAuditSink.readiness_probe() проверял
+    жёстко ``to_regclass('public.security_audit_records')``. INSERT же
+    резолвит таблицу через search_path подключения (self._dsn, включая
+    options=-csearch_path=<schema> -- поддерживаемая per-schema
+    конфигурация; именно её исполняет auth09-харнесс интеграционных
+    гейтов). В такой конфигурации при required-режиме (CISSTAT_STORAGE_
+    MODE=required) probe всегда False -> RuntimeError в get_audit_sink()
+    -> record_mandatory -> fail-closed 503 mandatory_audit_unavailable на
+    любом endpoint'е с обязательным аудитом (в CI -- GET
+    /v1/documentation/renditions/{id}/content,
+    test_auth13_workers.test_actual_sync_render_ready_and_settled_once:
+    AssertionError 503 != 200, run #112 коммита 7deeaaf8).
+
+    Контракт: probe использует НЕквалифицированное имя -- ровно ту же
+    резолюцию, что и INSERT. Для public-DSN поведение идентично прежнему."""
+
+    def test_probe_resolves_table_via_search_path_not_public(self) -> None:
+        from apps.api.security_audit import PostgresAuditSink
+
+        executed: list[str] = []
+
+        class FakeCursor:
+            def __init__(self, outer: "FakeConn") -> None:
+                self._outer = outer
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def execute(self, sql, *args):
+                executed.append(sql)
+
+            def fetchone(self):
+                # Таблица найдена через search_path (не через public.).
+                return ("auth09_x.security_audit_records",)
+
+        class FakeConn:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def cursor(self):
+                return FakeCursor(self)
+
+        with mock.patch(
+            "psycopg.connect", lambda *a, **k: FakeConn()
+        ):
+            probe = PostgresAuditSink(
+                "postgresql://u:test@127.0.0.1:5432/db"
+                "?options=-csearch_path%3Dauth09_x"
+            ).readiness_probe()
+
+        self.assertTrue(probe["ok"], probe)
+        regclass_calls = [sql for sql in executed if "to_regclass" in sql]
+        self.assertEqual(
+            len(regclass_calls), 1,
+            "probe обязан ровно один to_regclass-запрос: " + repr(executed),
+        )
+        self.assertNotIn(
+            "public.security_audit_records", regclass_calls[0],
+            "probe не должен квалифицировать таблицу схемой public: "
+            + regclass_calls[0],
+        )
+        self.assertIn(
+            "to_regclass('security_audit_records')", regclass_calls[0],
+            "probe резолвит таблицу через search_path подключения: "
+            + regclass_calls[0],
+        )
+
+    def test_probe_honest_failure_when_table_absent(self) -> None:
+        from apps.api.security_audit import PostgresAuditSink
+
+        class FakeCursor:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def execute(self, sql, *args):
+                pass
+
+            def fetchone(self):
+                return (None,)
+
+        class FakeConn:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def cursor(self):
+                return FakeCursor()
+
+        with mock.patch(
+            "psycopg.connect", lambda *a, **k: FakeConn()
+        ):
+            probe = PostgresAuditSink(
+                "postgresql://u:test@127.0.0.1:5432/db"
+            ).readiness_probe()
+
+        self.assertFalse(probe["ok"], probe)
+        self.assertIn("миграция 0009", probe["error"])
+
+
 if __name__ == "__main__":
     unittest.main()

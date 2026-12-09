@@ -1,0 +1,11 @@
+test_auth02_requirements_declare_pgserver (tests.unit.test_auth00_ci_workflows.Auth02RestartDurabilityContractTests.test_auth02_requirements_declare_pgserver) ... ok
+test_auth02_restart_probe_is_a_self_managed_roundtrip_step (tests.unit.test_auth00_ci_workflows.Auth02RestartDurabilityContractTests.test_auth02_restart_probe_is_a_self_managed_roundtrip_step) ... ok
+test_auth02_workflow_never_restarts_the_service_container (tests.unit.test_auth00_ci_workflows.Auth02RestartDurabilityContractTests.test_auth02_workflow_never_restarts_the_service_container) ... ok
+test_job_level_env_uses_only_available_contexts (tests.unit.test_auth00_ci_workflows.CiWorkflowContextTests.test_job_level_env_uses_only_available_contexts) ... ok
+test_service_env_uses_only_available_contexts (tests.unit.test_auth00_ci_workflows.CiWorkflowContextTests.test_service_env_uses_only_available_contexts) ... ok
+test_workflow_inventory (tests.unit.test_auth00_ci_workflows.CiWorkflowContextTests.test_workflow_inventory) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.081s
+
+OK

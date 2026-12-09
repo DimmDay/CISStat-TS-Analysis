@@ -1,2 +1,5 @@
 pydantic==2.14.1
 psycopg[binary]==3.3.6
+
+# Restart-durability probe (roundtrip): self-managed disposable server.
+pgserver

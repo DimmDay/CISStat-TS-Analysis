@@ -17,6 +17,7 @@ import pandas as pd
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from apps.api import security_audit
 from apps.api.authentication.errors import RepositoryConflict, VersionConflict
 from apps.api.authentication.mfa_migrations import apply_migration
 from apps.api.authentication.sessions import SessionService
@@ -95,9 +96,26 @@ class OwnershipSQLTests(unittest.TestCase):
             session_store.reset_session_store_for_testing,
             research_runs.reset_research_run_store_for_testing,
             research_runs.reset_dataset_file_store_for_testing,
+            # CI-REDFIX (09.12.2026): audit-sink -- процессный синглтон,
+            # биндящийся к DATABASE_URL первого record_* вызова. Харнесс
+            # патчит DATABASE_URL на per-test схему; без сброса sink
+            # оставался бы привязан к схеме предыдущего теста (cleanup
+            # её дропает) -> stale-schema записи. Прецедент сброса:
+            # tests/integration/test_warmup_fcert_h1.py,
+            # tests/integration/test_pgv_png_fix.py,
+            # tests/integration/authcert_harness.py.
+            security_audit.reset_audit_for_testing,
         ):
             reset()
             self.addCleanup(reset)
+        # CI-REDFIX (09.12.2026): прогрев audit-sink ДО обслуживания --
+        # порядок «миграция до первого запроса» (контракт F-CERT-H1,
+        # паритет authcert_harness: первый connect синглтона гоняет
+        # durable-DDL; ленивый прогрев внутри первого запроса
+        # самодедлочится против его же trace_events транзакции).
+        # Здесь же фиксируется привязка синглтона к DSN ИМЕННО этого
+        # теста (сброс выше + текущий DATABASE_URL).
+        security_audit.get_audit_sink()._connect().close()
         from apps.api.routers import authentication, documentation, progress, session
         from apps.api.trace_hook import TraceHookMiddleware
 

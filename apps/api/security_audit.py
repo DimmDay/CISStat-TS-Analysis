@@ -483,8 +483,18 @@ class PostgresAuditSink(AuditSink):
                 self._dsn, autocommit=True, connect_timeout=3
             ) as conn, conn.cursor() as cur:
                 cur.execute("SELECT 1")
+                # CI-REDFIX (09.12.2026): резолюция таблицы обязана
+                # совпадать с путём записи (append/_INSERT_SQL) --
+                # НЕквалифицированное имя, т.е. search_path самого
+                # подключения (self._dsn, включая supported
+                # options=-csearch_path=<schema>). Прежний
+                # to_regclass('public.security_audit_records') в
+                # per-schema конфигурации всегда давал NULL, что при
+                # required-режиме роняло get_audit_sink() -> fail-closed
+                # 503 mandatory_audit_unavailable на всех endpoint'ах с
+                # обязательным аудитом (AUTH-13 CI run #112, 7deeaaf8).
                 cur.execute(
-                    "SELECT to_regclass('public.security_audit_records')"
+                    "SELECT to_regclass('security_audit_records')"
                 )
                 if cur.fetchone()[0] is None:
                     return {

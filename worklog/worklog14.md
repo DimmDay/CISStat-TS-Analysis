@@ -922,3 +922,117 @@ local_gates, новая auth00_map_refresh) и files.txt. Порядок при�
 всех файлов из scripts/ci_gates_followup/files.txt, затем
 python scripts/local_gates.py --only auth00,pgv-png-overflow,admin-resources,pgv1314cert --skip-install
 (полный прогон — без --only). Commit/push не выполнялись (AGENTS.md).
+
+---
+
+## CI-REDFIX — два реальных падения Postgres-гейтов на 7deeaaf8: mandatory-audit 503 в auth13 и рестарт-проба auth02 (09.12.2026)
+
+База main@7deeaaf8 (CI-GATES-FOLLOWUP). Прогноз прошлой поставки снова
+подтвердился: локальные гейты зелёные, CI — красный. По GitHub API
+(неаутентифицированные чтения; логи job'ов по-прежнему 403 admin rights) на
+head 7deeaaf8 упали ровно 2 workflow — auth02 #135 и auth13 #112
+(протокол scripts/ci_redfix/protocols/ci_runs_auth02_auth13_7deeaaf8.txt с
+таймингами шагов). Остальные 48 workflow зелёные: фиксы
+CI-GATES-FOLLOWUP (auth03 argon2, warmup pip, pgv_png_ssr warnings)
+подтверждены реальными прогонами.
+
+### Failure 1 — AUTH-13: test_actual_sync_render_ready_and_settled_once, 503 != 200
+
+Симптом: POST /v1/documentation/revisions/{rev}/renditions (format md) —
+202/ready, затем GET /v1/documentation/renditions/{rid}/content — 503
+(строка 590, Ran 34 tests). Воспроизведено локально 1-в-1 на disposable
+pgserver-DSN: тот же единственный failure на той же строке; падает даже в
+изоляции; тело 503 — mandatory_audit_unavailable.
+
+Цепочка: content-endpoint обязан вести fail-closed mandatory-аудит тройку
+(§14.1/AC11); record_mandatory -> get_audit_sink(); харнесс auth09
+(наследуется auth13) патчит DATABASE_URL на per-test схему
+(options=-csearch_path=auth09_<hex>) с CISSTAT_STORAGE_MODE=required;
+_probe durable-приёмника проверял жёстко to_regclass('public.security_
+audit_records')_, таблица же резолвится путём записи через search_path
+подключения — probe всегда False -> RuntimeError внутри get_audit_sink()
+-> MandatoryAuditFailure -> 503. Латентный дефект самого приложения
+(диспропорция probe↔INSERT — производственный дефект per-schema
+конфигураций), впервые исполненный в CI: job'ы auth13 до 0a07e445 вообще
+не исполнялись (#111 на 0a07e445 тоже красный).
+
+TDD. RED: unit-контракт SecurityAuditProbeSearchPathParityTests в
+tests/unit/test_warmup_fcert_h1.py (паттерн test_warmup* — warmup.yml и
+локальный warmup-гейт; psycopg замокан) — probe обязан резолвить таблицу
+неквалифицированным именем, ровно как INSERT; воспроизведённый
+34-тестовый suite. GREEN (2 фикса, оба обязательны — доказано
+экспериментом): (A) apps/api/security_audit.py: readiness_probe
+проверяет to_regclass('security_audit_records') через тот же DSN —
+паритет с путём записи; для public-DSN поведение прежнее. (B) харнесс
+tests/integration/test_auth09_objects.py: per-test сброс
+security_audit.reset_audit_for_testing() + прогрев
+get_audit_sink()._connect().close() ДО обслуживания — паритет
+authcert_harness и порядок F-CERT-H1 («миграция до первого запроса»).
+Без (B), только с (A), suite по-прежнему красный (протокол
+probe_fix_only_suite.txt): синглтон биндится к схеме первого
+audit-пользователя, cleanup её дропает, следующая mandatory-запись
+падает — stale-schema дрейф. Итог: auth13 34/34 OK, auth09 20/20 OK,
+auth12 35/35 OK (смоук потребителей харнесса), warmup units 17/17 OK.
+
+### Failure 2 — AUTH-02: рестарт-проба «test database not ready after restart»
+
+Тайминги run #135: «Restart PostgreSQL service» success ~0-1s, «Verify
+durability after restart» — ровно ~120-121s failure в ОБЕИХ матрицах (16
+и 18). Бюджет 120s исчерпан при нуле успешных попыток readiness (~480
+попыток); до deadline-фикса та же стена падала на ~10s. То есть после
+docker restart сервисного контейнера published endpoint
+127.0.0.1:<port> не восстанавливается ВОВСЕ (не «позже») — дефект
+самого механизма рестарта, а не бюджета; на runner'ах GitHub
+разрешение портов после ручного docker restart сервисного контейнера
+не является контрактом.
+
+Фикс: механизм заменён на честный и runner-независимый. scripts/auth02/
+restart_probe.py получил действие roundtrip: одноразовый РЕАЛЬНЫЙ сервер
+PostgreSQL через pgserver (прецедент scripts/authcert/requirements.txt;
+зелёный pgv_png_ssr на CI) -> seed записей -> фактический рестарт
+процесса СУБД (fast shutdown postmaster'а -> start -> WAL recovery) ->
+readiness-deadline 120s (последний readiness-payload теперь входит в
+текст отказа — «молчаливая стена» без диагностики сама по себе была
+дефектом наблюдаемости) -> durability-verify (те же ассерты) -> cleanup.
+pgserver везёт PostgreSQL 16.2; версия сервера печатается в лог шага
+(честное заявление покрытия; матрица 16/18 продолжает обслуживать
+verify_postgres + mutation_rehearsal на сервисном контейнере).
+.github/workflows/auth02.yml: тройка seed/docker restart/verify заменена
+ОДНИМ шагом «Restart durability probe (self-managed disposable server)»;
+сервисный контейнер больше не рестартует вовсе. scripts/auth02/
+requirements.txt: + pgserver. seed/verify сохранены для ручной
+диагностики; messages прежние.
+
+TDD. RED: tests/unit/test_auth00_ci_workflows.py — новый класс
+Auth02RestartDurabilityContractTests (встроен в auth00-семейство):
+запрет docker restart по всему workflow; ровно один шаг restart_probe.py
+roundtrip с --state; pgserver в requirements; скан исполнимых строк
+(полн line-комментарии выброшены — поясняющий комментарий шага не
+запускает контейнеры). RED-прогон: 3/3 failures. GREEN: 6/6 OK. Локально
+roundtrip воспроизведён и встроен в auth02-postgres гейт local_gates
+(путь рестарта больше не CI-only — закрыт разрыв паритета, отмеченный в
+CI-GATES-FOLLOWUP): auth02 + auth02-postgres PASS, roundtrip 3.0s.
+
+Роуты: не затронуты — app/страницы не менялись (security_audit.py —
+только probe-семантика; endpoint'ы, map, policy_review не тронуты).
+Карта: refresh документированной процедурой scripts/auth00/inventory.py
+--write — ровно 2 строки отпечатков (apps/api/security_audit.py,
+scripts/local_gates.py — оба легитимно в reviewed_sources); counts/
+entries прежние (680, api 288); inventory.md байт-идентичен. auth06/
+check_routes.py OK: 288 api / 292 bindings, added/missing пусто.
+INDEX-parity: явный git add файлов поставки, check_committed.py --target
+index — ok (608 discovery surfaces); unittest discover test_auth00* —
+69/69 (63 прежних + 3 новых). Сборка: py_compile изменённых скриптов OK;
+auth02.yml парсится (PyYAML) и проходит оба contexts-сканера; apps.api.
+security_audit импортируется чисто; образы VM пересборка не требуется
+для CI (security_audit.py — runtime-код, попадёт в API-образ только со
+следующим coherent-релизом; release.py/capture/A-B/live не зависят от CI).
+
+Поставка: ZIP с новыми/изменёнными файлами только этой задачи
+(download/cisstat-ci-redfix-7deeaaf8.zip), files.txt + delivery.json +
+протоколы RED/GREEN в scripts/ci_redfix/. Пересборка образов на VM не
+нужна, команды bash не требуются. Ожидаемое после push тимлида: auth02
+#136 и auth13 #113 зелёные; auth13 postgres — fixed suite 34/34; auth02
+postgres — verify_postgres + mutation_rehearsal на сервисном контейнере
+(без изменений) + self-managed roundtrip (без docker restart).
+Commit/push не выполнялись (AGENTS.md).

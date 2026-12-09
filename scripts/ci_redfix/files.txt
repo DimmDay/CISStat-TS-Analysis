@@ -1,0 +1,31 @@
+CI-REDFIX — новые/изменённые файлы задачи (база main@7deeaaf8, 09.12.2026)
+
+Изменённые (git diff):
+.github/workflows/auth02.yml
+apps/api/security_audit.py
+docs/auth00/inventory.json
+scripts/auth02/requirements.txt
+scripts/auth02/restart_probe.py
+scripts/local_gates.py
+tests/integration/test_auth09_objects.py
+tests/unit/test_auth00_ci_workflows.py
+tests/unit/test_warmup_fcert_h1.py
+
+Новые (untracked):
+scripts/ci_redfix/delivery.json
+scripts/ci_redfix/files.txt
+scripts/ci_redfix/protocols/red_auth02_contract.txt
+scripts/ci_redfix/protocols/red_probe_parity.txt
+scripts/ci_redfix/protocols/probe_fix_only_suite.txt
+scripts/ci_redfix/protocols/green_probe_parity.txt
+scripts/ci_redfix/protocols/green_auth00_workflows.txt
+scripts/ci_redfix/protocols/auth00_check_committed_index.txt
+scripts/ci_redfix/protocols/auth00_unit_suite.txt
+scripts/ci_redfix/protocols/auth02_local_gates.txt
+scripts/ci_redfix/protocols/green_auth13_full_suite.txt
+scripts/ci_redfix/protocols/green_auth09_suite.txt
+scripts/ci_redfix/protocols/green_auth12_suite.txt
+scripts/ci_redfix/protocols/green_warmup_units.txt
+scripts/ci_redfix/protocols/green_restart_roundtrip.txt
+scripts/ci_redfix/protocols/ci_runs_auth02_auth13_7deeaaf8.txt
+worklog/worklog14.md

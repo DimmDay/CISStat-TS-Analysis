@@ -247,5 +247,92 @@ class CiWorkflowContextTests(unittest.TestCase):
         )
 
 
+class Auth02RestartDurabilityContractTests(unittest.TestCase):
+    """AUTH-00 контракт рестарт-пробы AUTH-02 (CI-REDFIX, 09.12.2026).
+
+    Найденный дефект: шаг «Restart PostgreSQL service» делал
+    ``docker restart`` сервисного контейнера runner'а. На GitHub-hosted
+    runner'ах после такого рестарта published endpoint
+    127.0.0.1:<port> не восстанавливается вовсе (не «позже», а никогда:
+    run #135 коммита 7deeaaf8, обе матрицы postgres 16/18 — readiness
+    не вернулась ни за одну из 480 попыток бюджета 120s; до deadline-
+    фикса та же стена падала на ~10s). docker restart возвращает
+    управление при старте контейнерного процесса, а доступность
+    опубликованного порта на runner'е — не его контракт.
+
+    Контракт: рестарт-проба запускает СОБСТВЕННЫЙ одноразовый сервер
+    PostgreSQL (pgserver, прецедент scripts/authcert и green-прецедент
+    pgv_png_ssr на CI) и перезапускает РЕАЛЬНЫЙ процесс СУБД внутри
+    шага: stop (fast shutdown postmaster'а) -> start -> readiness ->
+    durability verify. Сервисный контейнер job'а продолжает
+    обслуживать verify_postgres.py и mutation_rehearsal.py; контейнер
+    вообще не рестартует."""
+
+    WORKFLOW = ROOT / ".github" / "workflows" / "auth02.yml"
+    REQUIREMENTS = ROOT / "scripts" / "auth02" / "requirements.txt"
+
+    @staticmethod
+    def _executable_lines(path: Path) -> list[str]:
+        """Исполнимые строки YAML (полн line-комментарии выброшены).
+
+        Контракт -- про исполнимые команды: поясняющие комментарии в
+        workflow не запускают контейнеры и не должны ронять контрактный
+        тест (шаг roundtrip сам документирует, почему контейнер не
+        рестартует)."""
+        lines = []
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.lstrip().startswith("#"):
+                continue
+            lines.append(line)
+        return lines
+
+    def test_auth02_workflow_never_restarts_the_service_container(self):
+        text = "\n".join(self._executable_lines(self.WORKFLOW))
+        self.assertNotIn(
+            "docker restart",
+            text,
+            "auth02.yml: рестарт сервисного контейнера через docker restart "
+            "не восстанавливает published port на GitHub-hosted runner'ах "
+            "(см. докстринг класса); рестартовать СУБД должен сам probe",
+        )
+
+    def test_auth02_restart_probe_is_a_self_managed_roundtrip_step(self):
+        lines = self._executable_lines(self.WORKFLOW)
+        text = "\n".join(lines)
+        roundtrip_steps = [
+            line.strip() for line in lines
+            if "restart_probe.py roundtrip" in line
+        ]
+        self.assertEqual(
+            len(roundtrip_steps), 1,
+            "auth02.yml: ожидается ровно один шаг самостоятельного "
+            "рестарт-пробного roundtrip (seed->restart->verify в одном "
+            "шаге), найдено: " + repr(roundtrip_steps),
+        )
+        self.assertIn("--state", roundtrip_steps[0])
+        # Прежний три-шаговый путь (seed -> рестарт контейнера -> verify)
+        # больше не участвует в workflow.
+        for legacy in ("restart_probe.py seed", "restart_probe.py verify"):
+            self.assertNotIn(
+                legacy, text,
+                f"auth02.yml: устаревший шаг {legacy!r} должен быть заменён "
+                "на roundtrip",
+            )
+
+    def test_auth02_requirements_declare_pgserver(self):
+        text = self.REQUIREMENTS.read_text(encoding="utf-8")
+        declared = [
+            line.strip() for line in text.splitlines()
+            if line.strip() and not line.strip().startswith("#")
+        ]
+        pgserver_lines = [line for line in declared if "pgserver" in line]
+        self.assertEqual(
+            pgserver_lines, ["pgserver"],
+            "scripts/auth02/requirements.txt: roundtrip использует "
+            "pgserver (прецедент scripts/authcert/requirements.txt); "
+            "найдено: " + repr(pgserver_lines),
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

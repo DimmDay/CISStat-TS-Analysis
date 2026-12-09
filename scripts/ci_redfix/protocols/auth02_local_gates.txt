@@ -1,0 +1,12 @@
+4/4 constraint mutants detected by assertion failures, no infrastructure errors
+    $ /home/z/.venv/bin/python3 scripts/auth02/restart_probe.py roundtrip --state /tmp/local-auth02-restart.json
+restart probe server: PostgreSQL 16.2 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 10.2.1 20210130 (Red Hat 10.2.1-11), 64-bit
+restart probe pgdata: /tmp/auth02-restart-pg-yqi6mles
+restart probe verified: identity/external/account/membership/versions durable
+--- auth02-postgres: PASS (3.0 c)
+
+=== СВОДКА ===
+  PASS  auth02      0.2 c
+  PASS  auth02-postgres     3.0 c
+
+ИТОГ: выбранные гейты зелёные

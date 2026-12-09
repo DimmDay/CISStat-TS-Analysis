@@ -1,0 +1,10 @@
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/z/my-project/CISStat-TS-Analysis/tests/unit/test_warmup_fcert_h1.py", line 519, in test_probe_resolves_table_via_search_path_not_public
+    self.assertNotIn(
+AssertionError: 'public.security_audit_records' unexpectedly found in "SELECT to_regclass('public.security_audit_records')" : probe не должен квалифицировать таблицу схемой public: SELECT to_regclass('public.security_audit_records')
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.076s
+
+FAILED (failures=1)

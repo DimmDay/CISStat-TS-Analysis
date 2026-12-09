@@ -1,0 +1,64 @@
+{
+  "task": "CI-REDFIX",
+  "date": "2026-12-09",
+  "base_commit": "7deeaaf804b37d01598d501e7887a4ed24542f33",
+  "author": "CISStat DataTime Lab, senior developer session",
+  "summary": "Two real GitHub-CI failures of the Postgres gates on head 7deeaaf8 are fixed: (1) auth13 test_actual_sync_render_ready_and_settled_once 503 != 200; (2) auth02 restart_probe 'test database not ready after restart'.",
+  "failure_1_auth13_503": {
+    "symptom": "GET /v1/documentation/renditions/{id}/content -> 503 mandatory_audit_unavailable (auth13 postgres, run #112, 34 tests, 1 failure at line 590)",
+    "root_cause": "PostgresAuditSink.readiness_probe() checked to_regclass('public.security_audit_records') while the INSERT path resolves the table via the connection search_path. The auth09 integration harness runs a per-test schema DSN (options=-csearch_path=auth09_<hex>) with CISSTAT_STORAGE_MODE=required, so the probe always returned ok=False -> RuntimeError inside get_audit_sink() -> record_mandatory fail-closed -> 503. Latent defect, first-ever real execution of the job after the CI-SERVICES-ENV-FIX unmasking (auth13 was already red on 0a07e445 run #111).",
+    "reproduction": "Local disposable pgserver DSN: 34-test suite with exactly 1 failure at line 590; the failing test fails even in isolation; response body confirms mandatory_audit_unavailable.",
+    "fixes": [
+      "apps/api/security_audit.py: readiness_probe resolves the audit table exactly like the write path (unqualified to_regclass('security_audit_records') via the same DSN/search_path); public-DSN behavior unchanged",
+      "tests/integration/test_auth09_objects.py (shared harness): per-test security_audit.reset_audit_for_testing() + priming get_audit_sink()._connect().close() BEFORE serving -- parity with authcert_harness and the F-CERT-H1 order contract; without this, after the probe fix the suite still fails (protocol probe_fix_only_suite.txt): the singleton binds to an earlier test's schema, which cleanup drops -> stale-schema appends"
+    ],
+    "red_green": [
+      "RED: protocols/red_probe_parity.txt (probe uses public-qualified name)",
+      "RED: reproduced 34-test suite failure (protocols/ci_runs_auth02_auth13_7deeaaf8.txt)",
+      "RED (probe fix alone): protocols/probe_fix_only_suite.txt -- stale-sink cross-test drift",
+      "GREEN: protocols/green_auth13_full_suite.txt -- 34/34 OK; green_auth09_suite.txt 20/20; green_auth12_suite.txt 35/35"
+    ],
+    "unit_contracts": "tests/unit/test_warmup_fcert_h1.py SecurityAuditProbeSearchPathParityTests (2 tests, psycopg mocked): probe must use the search_path-resolved name and never the public-qualified one; honest failure text preserved"
+  },
+  "failure_2_auth02_restart": {
+    "symptom": "restart_probe.py verify: 'test database not ready after restart' after exhausting the 120s deadline in BOTH postgres 16/18 matrices (run #135, step timings in protocols/ci_runs_auth02_auth13_7deeaaf8.txt)",
+    "root_cause": "docker restart of the GitHub-hosted runner's service container: the command succeeds (~0-1s) but the published endpoint 127.0.0.1:<port> never becomes reachable again on these runners (0 of ~480 readiness attempts; before the deadline fix the same wall failed at ~10s). The restart MECHANISM is the defect, not the budget.",
+    "fixes": [
+      "scripts/auth02/restart_probe.py: new `roundtrip` action -- self-managed disposable PostgreSQL server via pgserver (precedent scripts/authcert/requirements.txt and green pgv_png_ssr on CI): seed -> REAL postmaster restart (cleanup() fast shutdown -> get_server() start -> WAL recovery) -> readiness deadline loop (120s, last readiness payload now included in the failure message) -> durability verify -> cleanup. pgserver bundles PostgreSQL 16.2 (server version printed honestly in the step output). seed/verify actions kept for manual diagnostics",
+      ".github/workflows/auth02.yml: the seed/docker-restart/verify trio replaced by ONE step 'Restart durability probe (self-managed disposable server)'; the service container is never restarted and keeps serving verify_postgres.py + mutation_rehearsal.py",
+      "scripts/auth02/requirements.txt: pgserver declared",
+      "scripts/local_gates.py: auth02-postgres gate now runs the roundtrip locally (previously CI-only path) -- closes the local/CI parity gap noted in CI-GATES-FOLLOWUP"
+    ],
+    "red_green": [
+      "RED: protocols/red_auth02_contract.txt (3 failures: docker restart present, no roundtrip step, no pgserver)",
+      "GREEN: protocols/green_auth00_workflows.txt (6/6), auth02_local_gates.txt (auth02 + auth02-postgres PASS, roundtrip 3.0s), green_restart_roundtrip.txt"
+    ],
+    "unit_contracts": "tests/unit/test_auth00_ci_workflows.py Auth02RestartDurabilityContractTests (3 tests, comment-aware executable-line scan): no docker restart anywhere in auth02.yml; exactly one restart_probe.py roundtrip step with --state; pgserver declared in scripts/auth02/requirements.txt"
+  },
+  "routes": {
+    "check_routes": "scripts/auth06/check_routes.py OK: actual_api 288, inventory_api 288, registry_bindings 292, added=[], missing=[] -- routes/pages untouched",
+    "inventory": "docs/auth00/inventory.json refreshed by the documented scripts/auth00/inventory.py --write procedure: exactly 2 fingerprint lines changed (apps/api/security_audit.py, scripts/local_gates.py -- both legitimately in reviewed_sources), counts/entries unchanged (680 entries, api 288), inventory.md untouched",
+    "snapshot": "check_committed.py --target index after explicit git add: INDEX-parity ok (608 discovery surfaces); unittest discover test_auth00*: 69/69 OK (63 previous + 3 new + warmup-family pins)"
+  },
+  "build": {
+    "runtime_import": "apps.api.security_audit imports cleanly",
+    "py_compile": "all changed python files compile (protocols/green_warmup_units.txt)",
+    "yaml": "auth02.yml parses (PyYAML) and passes the auth00 contexts scanners; step list verified",
+    "images": "no VM image rebuild REQUIRED for CI itself; apps/api/security_audit.py is runtime code and lands in the API image only with the next coherent release build (release.py/pipeline unchanged)"
+  },
+  "verification_matrix": {
+    "auth13_postgres_suite": "34/34 OK (green_auth13_full_suite.txt)",
+    "auth09_suite": "20/20 OK (green_auth09_suite.txt)",
+    "auth12_suite": "35/35 OK (green_auth12_suite.txt)",
+    "warmup_units": "17/17 OK incl. new probe contracts (green_warmup_units.txt)",
+    "auth00_units": "69/69 OK (auth00_unit_suite.txt)",
+    "auth02_gates": "auth02 PASS + auth02-postgres PASS incl. roundtrip (auth02_local_gates.txt)"
+  },
+  "delivery": {
+    "zip": "download/cisstat-ci-redfix-7deeaaf8.zip",
+    "files_txt": "scripts/ci_redfix/files.txt (git diff + untracked of this task only)",
+    "protocols_dir": "scripts/ci_redfix/protocols/"
+  },
+  "commit_push": "NOT performed (AGENTS.md: commit/push to DimmDay/CISStat-TS-Analysis/main forbidden; staging (git add) of delivery files only for the INDEX-parity fence",
+  "expected_ci_after_push": "auth02 #136 and auth13 #113 green: auth13 postgres matrix runs the fixed suite (503 eliminated at the sink-init layer); auth02 postgres matrix runs verify_postgres + mutation_rehearsal (service container, unchanged) + self-managed roundtrip (no container restart); contracts jobs unchanged"
+}

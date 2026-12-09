@@ -1,0 +1,34 @@
+CI-REDFIX — инвентаризация упавших прогонов на head-коммите 7deeaaf804b37d01598d501e7887a4ed24542f33
+(источник: GitHub REST API, неаутентифицированные чтения публичного репозитория; логи job'ов — 403 admin rights, как и в раунде CI-GATES-FOLLOWUP)
+
+auth02.yml "AUTH-02 durable storage" run #135, id 48264539012, push, 2026-12-09T08:49:25Z: FAILURE
+  postgres (16), job 148166493927 (runner 1000004137):
+    step 9  "Restart PostgreSQL service"        08:53:48Z -> 08:53:48Z (~0s, success)
+    step 10 "Verify durability after restart"   08:53:48Z -> 08:55:49Z (~121s, FAILURE)
+            "test database not ready after restart" — deadline 120s исчерпан
+  postgres (18), job 148166494375 (runner 1000004180):
+    step 9  08:57:53Z -> 08:57:54Z (~1s, success)
+    step 10 08:57:54Z -> 08:59:54Z (~120s, FAILURE) — та же причина
+  contracts (ubuntu-24.04) / contracts (windows-2025): success
+  Вывод: readiness не восстановилась НИ за одну попытку из ~480 (120s / 0.25s);
+  до deadline-фикса (run #134 на 0a07e445) та же стена падала ровно на бюджете
+  ~10s. docker restart сервисного контейнера возвращает управление при старте
+  контейнерного процесса; published endpoint на GitHub-hosted runner'е после
+  него не восстанавливается вовсе.
+
+auth13.yml "AUTH-13 Worker guard, fencing and reconciliation" run #112, id 48264539319, push: FAILURE
+  contracts (ubuntu-24.04) / contracts (windows-2025): success
+  postgres (16), job 148166495632: step 6 verify_postgres.py 08:55:42Z -> 08:56:34Z, FAILURE
+  postgres (18), job 148166495797: step 6 verify_postgres.py 08:59:24Z -> 09:00:38Z (~74s), FAILURE
+  Лог (из чата тимлида):
+    FAIL: test_actual_sync_render_ready_and_settled_once
+    (test_auth13_workers.WorkerSQLTests.test_actual_sync_render_ready_and_settled_once)
+    tests/integration/test_auth13_workers.py:590 AssertionError: 503 != 200
+    Ran 34 tests in 71.485s
+
+Локальная репродукция (disposable pgserver DSN, /tmp/pg-repro-auth13):
+  - полный suite tests/integration test_auth13*.py: Ran 34 tests, ровно 1 failure,
+    та же строка 590, 503 != 200 — дефект воспроизводится без CI-специфики;
+  - одиночный прогон test_actual_sync_render_ready_and_settled_once: 503 != 200
+    (падает даже в изоляции);
+  - тело 503: {"detail":{"code":"mandatory_audit_unavailable",...}}.

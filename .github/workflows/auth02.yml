@@ -49,15 +49,15 @@ jobs:
         run: python scripts/auth02/mutation_rehearsal.py
         env:
           CISSTAT_AUTH_TEST_DSN: postgresql://auth02test:auth02-local-test@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth02test
-      - name: Seed restart probe
-        run: python scripts/auth02/restart_probe.py seed --state "${{ runner.temp }}/auth02-restart.json"
-        env:
-          CISSTAT_AUTH_TEST_DSN: postgresql://auth02test:auth02-local-test@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth02test
-      - name: Restart PostgreSQL service
-        run: docker restart ${{ job.services.postgres.id }}
-        env:
-          CISSTAT_AUTH_TEST_DSN: postgresql://auth02test:auth02-local-test@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth02test
-      - name: Verify durability after restart
-        run: python scripts/auth02/restart_probe.py verify --state "${{ runner.temp }}/auth02-restart.json"
-        env:
-          CISSTAT_AUTH_TEST_DSN: postgresql://auth02test:auth02-local-test@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/auth02test
+      - name: Restart durability probe (self-managed disposable server)
+        run: python scripts/auth02/restart_probe.py roundtrip --state "${{ runner.temp }}/auth02-restart.json"
+        # CI-REDFIX (09.12.2026): probe starts its own real PostgreSQL
+        # server (pgserver) and restarts the postmaster process itself
+        # (fast shutdown -> start -> recovery -> durability verify).
+        # The former `docker restart ${{ job.services.postgres.id }}`
+        # of the service container left the published endpoint
+        # permanently unreachable on GitHub-hosted runners (run #135 on
+        # 7deeaaf8, postgres 16 and 18 matrices alike), so the
+        # container is no longer restarted at all. The service
+        # container above keeps serving verify_postgres.py and
+        # mutation_rehearsal.py.

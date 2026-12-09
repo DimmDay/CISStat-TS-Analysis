@@ -104,6 +104,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -470,10 +471,12 @@ GATES: list[tuple[str, str, str, list[list[str]]]] = [
         [sys.executable, "-m", "unittest", "discover", "-s", "tests/unit",
          "-p", "test_auth02_storage.py", "-v"],
     ]),
-    ("auth02-postgres", "auth02.yml postgres", "AUTH-02 LIVE PostgreSQL (CISSTAT_AUTH_TEST_DSN required); the restart-durability probe (docker restart of the service container) is CI-only and never runs locally", [
+    ("auth02-postgres", "auth02.yml postgres", "AUTH-02 LIVE PostgreSQL (CISSTAT_AUTH_TEST_DSN required); restart-durability probe runs as a self-managed roundtrip (pgserver: real postmaster restart) in BOTH CI and local gate -- CI-REDFIX 09.12.2026", [
         [sys.executable, "-m", "pip", "install", "-r", "scripts/auth02/requirements.txt"],
         [sys.executable, "scripts/auth02/verify_postgres.py"],
         [sys.executable, "scripts/auth02/mutation_rehearsal.py"],
+        [sys.executable, "scripts/auth02/restart_probe.py", "roundtrip",
+         "--state", str(Path(tempfile.gettempdir()) / "local-auth02-restart.json")],
     ]),
     ("auth01", "auth01.yml", "AUTH-01 registry / OpenAPI / generated TS parity", [
         [sys.executable, "-m", "pip", "install", "-r", "scripts/auth01/requirements.txt"],
