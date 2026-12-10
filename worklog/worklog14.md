@@ -1401,3 +1401,101 @@ API-контейнеру (команда в docs и чате); DSN остаёт�
 будет установлена по результату этой команды. Реализация reader не является
 утверждением о восстановлении доступа пользователя. Поставка — ZIP только
 новых/изменённых файлов этой задачи с полным worklog14 и протоколами.
+
+---
+
+## ARP-01 — контракт профиля и перехода после trial (10.12.2026)
+
+Постановка: спроектировать и реализовать ARP-01 с учётом VM-результата.
+Известная база fa06b784ebc55ef3e37a1e6cd7a7401473676a70 + поставка ARP-00
+ad5fdd2c86152e139295e3eeca4e84f097b3b6c987bf9079efa8df384e7746af.
+Новая синхронизация не запрашивалась/не выполнялась. Сохранены предыдущие
+рабочие изменения; ZIP ARP-01 формируется по сравнению с начальным состоянием
+этой задачи, без повторного включения неизменённых ARP-00 файлов. AGENTS.md
+изучен; commit/push запрещены и не выполнялись.
+
+Принят docs/arp01/adr_individual_access.md: разделены edit_policy (только
+prepared revision), issue_access (явный новый период по сохранённой revision)
+и runtime consumption. Выбран immutable administrative period, новый scope
+kind=access_period с отдельным approved root sponsor и один versioned active
+head на прежнем Account. Account/tenant/Identity/история сохраняются.
+Старые unique account/grant, immutable trial scope/receipt/lot/postings не
+удаляются и не переписываются. Новый funding path отделён от stable global
+Account counters analysis/API/concurrency; legacy CU budgets не считаются
+новым wallet funding. Никакого period→legacy fallback после активации.
+
+Профиль: starter/professional/enterprise, полный nullable numeric replacement,
+null=тарифное наследование, отсутствие поля=ошибка,0 отдельно от NULL;
+finite concurrency1…32. Total analyses через все периоды без reset, API по
+календарному UTC-месяцу. MONO/MULTI отдельно; для MULTI нужен account-bound
+ack. Нет role/feature/internal/demo/paid/resume/expand-parent overrides.
+Время aware→UTC, start только server-now, [start,end), максимум366 дней.
+Финансирование — отдельный одобренный sponsor и finite available всех
+нужных budget rows/UTC-месяцев, с scope/budget CAS и shared-funding ack.
+Старый пилотный pool не одобряется автоматически и не продлевается.
+
+Новые CU — только явный promotional credit0…1e12 micro-CU, expiry=new period
+end, без lot при0. Старые expired100 не оживают, purchased/refund/dispute
+история сохраняется. Wallet spendable + new credit должен покрыть envelope.
+В санитаризованном примере total20 при spent10 даёт ещё10; новый credit100
+при spendable0 даёт100, а не200. Prepared profile/approved source в fixture
+являются гипотетическими будущими фактами, не созданными на VM.
+
+Выявлен риск реальных readers: start/extend/worker publication перечитывают
+текущий Account chain. Контракт v1 требует quiescent target без открытых
+reservations/workers/reserved; иначе access_transition_busy, без cancel/
+release/сброса uncertain. Edit prepared policy не меняет runtime. Общие
+резервы других пользователей сохраняются и уменьшают parent availability.
+После первой активации нужен contract-aware coherent release и совместимая
+rollback цель: старые образы на обычном Account без legacy grant могут
+обойти period ceiling. ADR требует readiness/release/rollback fence до
+первого issue; ни один такой binding пока не активируется.
+
+Реализация: apps/api/accounts/personal_access_contract.py — strict frozen
+Pydantic commands/internal snapshots, safe JSON parser (duplicate keys,
+nonfinite/type/extra fields rejected), canonical SHA256 digest, pure
+build_transition_plan с version/target/lifecycle/funding/time/usage guards.
+Plan.runtime_effect=none. Typed snapshots не являются browser DTO/authority.
+Функция не аутентифицирует, не пишет и не заменяет будущую UoW под named
+ADMIN/fresh MFA/Origin/CSRF/CAS/idempotency/mandatory audit. Serializer warnings
+с invalid model_construct payload подавлены перед безопасной revalidation.
+Нет подключения модуля к runtime, HTTP/UI/permissions/DDL/выдачи доступа.
+
+JSON schemas и examples генерируются scripts/arp01/check_contract.py
+--write и проверяются --check; version arp.personal_access/1. Пять схем:
+commands, prepared profile, account snapshot, funding snapshot, transition
+plan. Три примера; одна sanitized VM fixture, без PII/реального Account UUID.
+Spec обновлён по результату ARP-00 и контракту ARP-01. Gates admin-resources
+и admin-resources-postgres расширены; native runner требует три непустые
+suite, отсутствие DSN/skip/пустая обязательная suite не PASS. Unit guards
+ARP-00 адаптированы к третьей suite, отдельный тест ловит пропажу ARP-01.
+Существующий CI admin_resources.yml подхватывает проверки без нового
+workflow/dependency и без ослабления прежних тестов.
+
+Схема проверена по исходникам и настоящему PostgreSQL до0039. Плановый
+номер0040_admin_personal_access закреплён в ADR, с обязательной повторной
+сверкой перед ARP-04; файла0040.sql/мигратора нет. Native proof: действуют
+unique account/grant и scope guard; попытки продлить/reparent старый scope,
+создать второй legacy grant, продлить trial receipt/lot атомарно отклоняются,
+все строки после отказов совпадают. Предложенная миграция не применяется.
+
+TDD: RED сохранён до реализации, scaffold не принимал контракт и не
+выполнял планирование; GREEN19 новых unit cases с отрицательными subtests.
+Проверены VM arithmetic, integer/null/zero, UTC/digest, period/month boundary,
+MULTI/identity/membership/finance locks, все CAS, finite funding/coverage,
+expired CU exclusion и отсутствие serializer payload warnings.
+Итоговые проверки PASS: admin-resources37 Python +11 Jest; AUTH0069 tests,
+inventory и INDEX-parity; native35 tests0 skips (23 прежних+10 ARP-00+2 новых);
+AUTH01 generated OpenAPI/TS parity; schema/examples parity; py_compile;
+git diff --check. Фактический check_routes API289/bindings293/inventory682,
+added=[]/missing=[]. Новых HTTP/internal-operation entries нет: контракт
+пассивен; обновлены AUTH00 source fingerprints и reviewed sources.
+
+VM команды/rebuild/restart/DDL/release bundle этому этапу не требуются.
+Runtime/Docker/frontend builds не выполнялись: изменены пассивный Python
+контракт/документация/dev-gates, не пути исполнения приложения. Сборочная
+проверка — компиляция Python и детерминированная генерация/проверка схем и
+примеров. Нового допуска на VM нет; запись/финансирование/consumer resolver
+остаются ARP-03/04/05, UX — ARP-02, HTTP/native/rollout — ARP-07/08.
+Поставка — только ARP-01 delta + полный worklog14, файлы и протоколы по
+scripts/arp01/files.txt. Секреты VM не читались, commit/push не выполнялись.

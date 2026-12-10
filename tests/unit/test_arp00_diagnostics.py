@@ -103,7 +103,11 @@ class StrictRegressionGateTests(unittest.TestCase):
         existing = unittest.TestSuite([unittest.FunctionTestCase(lambda: None)])
         with patch.dict(os.environ, {"CISSTAT_AUTH_TEST_DSN": "test-only"}), patch(
             "unittest.defaultTestLoader.discover",
-            side_effect=[existing, unittest.TestSuite()],
+            side_effect=[
+                existing,
+                unittest.TestSuite(),
+                unittest.TestSuite([unittest.FunctionTestCase(lambda: None)]),
+            ],
         ), patch("unittest.TextTestRunner.run") as run:
             self.assertEqual(gate(), 1)
             run.assert_not_called()
@@ -116,12 +120,12 @@ class StrictRegressionGateTests(unittest.TestCase):
             "unittest.defaultTestLoader.discover",
             side_effect=[
                 unittest.TestSuite([unittest.FunctionTestCase(lambda: None)])
-                for _ in range(2)
+                for _ in range(3)
             ],
         ), patch(
             "unittest.TextTestRunner.run",
             return_value=SimpleNamespace(
-                wasSuccessful=lambda: True, testsRun=2, skipped=[("arp00", "skip")]
+                wasSuccessful=lambda: True, testsRun=3, skipped=[("arp00", "skip")]
             ),
         ):
             self.assertEqual(gate(), 1)

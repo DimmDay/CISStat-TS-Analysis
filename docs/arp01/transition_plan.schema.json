@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cisstat:arp.personal_access/1:transition_plan",
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "arp.personal_access/1",
+      "default": "arp.personal_access/1",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "runtime_effect": {
+      "const": "none",
+      "default": "none",
+      "title": "Runtime Effect",
+      "type": "string"
+    },
+    "legacy_history_action": {
+      "const": "retain",
+      "default": "retain",
+      "title": "Legacy History Action",
+      "type": "string"
+    },
+    "account_id": {
+      "format": "uuid",
+      "title": "Account Id",
+      "type": "string"
+    },
+    "account_type": {
+      "enum": [
+        "mono",
+        "multi"
+      ],
+      "title": "Account Type",
+      "type": "string"
+    },
+    "profile_version": {
+      "maximum": 9223372036854775807,
+      "minimum": 1,
+      "title": "Profile Version",
+      "type": "integer"
+    },
+    "replaces_period_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Replaces Period Id"
+    },
+    "starts_at": {
+      "format": "date-time",
+      "title": "Starts At",
+      "type": "string"
+    },
+    "ends_at": {
+      "format": "date-time",
+      "title": "Ends At",
+      "type": "string"
+    },
+    "api_periods": {
+      "items": {
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
+        "type": "string"
+      },
+      "title": "Api Periods",
+      "type": "array"
+    },
+    "remaining_analyses": {
+      "maximum": 1000000000,
+      "minimum": 0,
+      "title": "Remaining Analyses",
+      "type": "integer"
+    },
+    "current_month_api_available": {
+      "maximum": 1000000000,
+      "minimum": 0,
+      "title": "Current Month Api Available",
+      "type": "integer"
+    },
+    "concurrency_available": {
+      "maximum": 32,
+      "minimum": 1,
+      "title": "Concurrency Available",
+      "type": "integer"
+    },
+    "funding_scope_id": {
+      "format": "uuid",
+      "title": "Funding Scope Id",
+      "type": "string"
+    },
+    "funding_is_shared": {
+      "const": true,
+      "default": true,
+      "title": "Funding Is Shared",
+      "type": "boolean"
+    },
+    "wallet_available_after_credit_micro_cu": {
+      "maximum": 9223372036854775807,
+      "minimum": 0,
+      "title": "Wallet Available After Credit Micro Cu",
+      "type": "integer"
+    },
+    "issue_promotional_micro_cu": {
+      "maximum": 1000000000000,
+      "minimum": 0,
+      "title": "Issue Promotional Micro Cu",
+      "type": "integer"
+    },
+    "credit_expires_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Credit Expires At"
+    }
+  },
+  "required": [
+    "account_id",
+    "account_type",
+    "profile_version",
+    "replaces_period_id",
+    "starts_at",
+    "ends_at",
+    "api_periods",
+    "remaining_analyses",
+    "current_month_api_available",
+    "concurrency_available",
+    "funding_scope_id",
+    "wallet_available_after_credit_micro_cu",
+    "issue_promotional_micro_cu",
+    "credit_expires_at"
+  ],
+  "title": "TransitionPlan",
+  "type": "object"
+}

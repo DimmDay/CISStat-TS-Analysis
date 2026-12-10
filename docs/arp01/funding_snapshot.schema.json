@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cisstat:arp.personal_access/1:funding_snapshot",
+  "$defs": {
+    "FundingBudget": {
+      "additionalProperties": false,
+      "properties": {
+        "metric": {
+          "enum": [
+            "cu",
+            "analysis",
+            "api",
+            "concurrency"
+          ],
+          "title": "Metric",
+          "type": "string"
+        },
+        "period": {
+          "pattern": "^(lifetime|[0-9]{4}-(0[1-9]|1[0-2]))$",
+          "title": "Period",
+          "type": "string"
+        },
+        "version": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "limit_units": {
+          "anyOf": [
+            {
+              "maximum": 9223372036854775807,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Limit Units"
+        },
+        "spent": {
+          "maximum": 9223372036854775807,
+          "minimum": 0,
+          "title": "Spent",
+          "type": "integer"
+        },
+        "reserved": {
+          "maximum": 9223372036854775807,
+          "minimum": 0,
+          "title": "Reserved",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "metric",
+        "period",
+        "version",
+        "limit_units",
+        "spent",
+        "reserved"
+      ],
+      "title": "FundingBudget",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Explicitly approved root sponsor with its live projection versions.",
+  "properties": {
+    "scope_id": {
+      "format": "uuid",
+      "title": "Scope Id",
+      "type": "string"
+    },
+    "kind": {
+      "const": "sponsor",
+      "title": "Kind",
+      "type": "string"
+    },
+    "parent_id": {
+      "title": "Parent Id",
+      "type": "null"
+    },
+    "version": {
+      "maximum": 9223372036854775807,
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "approved_for_admin": {
+      "title": "Approved For Admin",
+      "type": "boolean"
+    },
+    "status": {
+      "enum": [
+        "active",
+        "paused",
+        "closed"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "starts_at": {
+      "format": "date-time",
+      "title": "Starts At",
+      "type": "string"
+    },
+    "ends_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Ends At"
+    },
+    "budgets": {
+      "items": {
+        "$ref": "#/$defs/FundingBudget"
+      },
+      "maxItems": 16,
+      "minItems": 3,
+      "title": "Budgets",
+      "type": "array"
+    }
+  },
+  "required": [
+    "scope_id",
+    "kind",
+    "parent_id",
+    "version",
+    "approved_for_admin",
+    "status",
+    "starts_at",
+    "ends_at",
+    "budgets"
+  ],
+  "title": "FundingSnapshot",
+  "type": "object"
+}

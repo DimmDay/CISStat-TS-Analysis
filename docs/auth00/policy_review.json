@@ -10287,6 +10287,20 @@
     "scripts/arp00/inspect_account.py",
     "docs/arp00_account_diagnostics.md",
     "tests/unit/test_arp00_diagnostics.py",
-    "tests/integration/test_arp00_diagnostics.py"
+    "tests/integration/test_arp00_diagnostics.py",
+    "apps/api/accounts/personal_access_contract.py",
+    "docs/arp01/account_snapshot.schema.json",
+    "docs/arp01/adr_individual_access.md",
+    "docs/arp01/commands.schema.json",
+    "docs/arp01/examples/edit_policy.json",
+    "docs/arp01/examples/issue_access.json",
+    "docs/arp01/examples/transition_plan.json",
+    "docs/arp01/funding_snapshot.schema.json",
+    "docs/arp01/prepared_profile.schema.json",
+    "docs/arp01/transition_plan.schema.json",
+    "scripts/arp01/check_contract.py",
+    "tests/fixtures/arp01/expired_trial.json",
+    "tests/integration/test_arp01_schema_constraints.py",
+    "tests/unit/test_arp01_contract.py"
   ]
 }

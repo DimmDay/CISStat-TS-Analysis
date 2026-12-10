@@ -3,9 +3,9 @@
 Дата: 10.12.2026, Москва. Исследованная ревизия:
 `d4de4ceca2d8d5488cca706b67bee2b8a8a074bb`.
 Статус исходного исследования: план без реализации. Обновление 10.12.2026:
-операторский reader ARP-00 реализован (см. docs/arp00_account_diagnostics.md);
-production-разбор конкретного email ожидает запуска на VM. ARP-01…08,
-изменение доступа/квот и миграции этой поставкой не реализуются.
+ARP-00 реализован и проверен на VM, причина установлена (§11).
+ARP-01 реализован как ADR/строгий контракт/чистый planner (§12);
+ARP-02…08, runtime изменение доступа/квот и миграции ещё не реализованы.
 
 ## 1. Вывод
 
@@ -203,7 +203,7 @@ ARP-08. Проектирование должно закончиться до р
 - [Lifecycle сейчас доступен trusted operator](https://github.com/DimmDay/CISStat-TS-Analysis/blob/d4de4ceca2d8d5488cca706b67bee2b8a8a074bb/apps/api/accounts/lifecycle.py)
 - [Действующий проект ADMIN-RESOURCES](https://github.com/DimmDay/CISStat-TS-Analysis/blob/d4de4ceca2d8d5488cca706b67bee2b8a8a074bb/docs/admin_resources.md)
 
-## 10. Границы выполненной работы
+## 10. Границы исходного исследования до ARP-00
 
 Изучены исходники, контракты, ограничения схемы и существующие тестовые
 сценарии. Получено пользовательское подтверждение текста о неактивном доступе.
@@ -226,6 +226,43 @@ HTTP, UI, запись, миграции, новый доступ и сняти�
 Существующие admin-resources unit/native gates расширены; детали безопасности,
 контракт отчёта, ограничения и команда VM — в
 [документации ARP-00](docs/arp00_account_diagnostics.md).
-Точная production-причина для email обращения пока не считается проверенной:
-необходимо выполнить read-only команду на VM и разобрать её результат.
-Это не подтверждение исправления доступа и не готовность ARP-01…08.
+Production-проверка получена от тимлида: снимок10.12.2026 12:25:49.529321 UTC,
+Account и grant истекли01.12.2026 13:54:58.647576 UTC, Identity/email/OWNER
+membership активны. Исследования10/10; wallet active, spendable0 CU,
+100 CU promotional просрочены и не свипнуты; target reservations/workers нет,
+sponsor действителен. ARP-00 завершён для конкретного Account: отказ login —
+account_expired, allocation — account_expired + scope_expired. Это не факт
+восстановления доступа. Персональные UUID/email в спецификацию не копируются.
+
+
+## 12. ARP-01 — контракт после подтверждённого expired trial
+
+Принято [ADR ARP-01](docs/arp01/adr_individual_access.md). Реализованы
+`apps/api/accounts/personal_access_contract.py`, versioned JSON schemas и
+examples. Команды `edit_policy` (prepared revision) и `issue_access` (явный
+новый период) разделены; чистый planner не пишет и не авторизует изменение.
+Планы starter/professional/enterprise, total analyses, UTC-month API,
+finite concurrency, nullable tariff inheritance; роли/feature overrides,
+backdating, resume/освобождение holds и скрытое расширение parent запрещены.
+
+Выбран новый kind=access_period с явным approved sponsor, immutable period
+и одним versioned active head. Старые account/grant unique indexes и trial
+bindings/history сохраняются. Новая funding path отделена от прежних
+Account-wide counters; accumulated spent/claims не сбрасываются. Новый lot
+только promotional по явной сумме и новому expiry; старые100 CU не оживают.
+Для VM-case total20 даёт ещё10; пример новой выдачи100 CU является тестовым
+проектом, а не изменением на VM. MULTI подтверждается account-bound ack.
+
+Первый срез issue требует quiescent target без открытых reservations/workers
+и ненулевых reserved; иначе отказ без снятия holds. Это учитывает реальные
+start/extend/worker readers, выбирающие текущую Account chain. Before-first-
+activation обязательны согласованные новые readers/writers/compatibility и
+безопасная rollback цель; fallback period→legacy запрещён. После активации
+старые contract-unaware образы для rollback не допускаются.
+
+Цепочка сверена до0039; следующий плановый номер0040_admin_personal_access,
+повторная сверка номера перед ARP-04 обязательна. SQL0040 не создан и не
+применён. Native tests фиксируют текущие immutable/unique guards. Gates/CI
+расширены; HTTP/registry/proxy/UI не изменены. Следующий этап — ARP-02;
+запись/периоды/ресурсный resolver реализуются в ARP-03/04/05, сквозная
+приёмка и rollout/rollback — ARP-07/08.

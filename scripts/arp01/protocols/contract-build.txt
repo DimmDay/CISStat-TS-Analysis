@@ -1,0 +1,3 @@
+ARP-01 schemas/examples: PASS (contract only; no runtime effect)
+py_compile: PASS (passive contract, generator, unit/native tests).
+No runtime/Docker/frontend build required; no runtime wiring or migrations.

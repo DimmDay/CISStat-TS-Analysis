@@ -1,0 +1,456 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cisstat:arp.personal_access/1:commands",
+  "$defs": {
+    "BudgetVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "metric": {
+          "enum": [
+            "cu",
+            "analysis",
+            "api",
+            "concurrency"
+          ],
+          "title": "Metric",
+          "type": "string"
+        },
+        "period": {
+          "pattern": "^(lifetime|[0-9]{4}-(0[1-9]|1[0-2]))$",
+          "title": "Period",
+          "type": "string"
+        },
+        "version": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "metric",
+        "period",
+        "version"
+      ],
+      "title": "BudgetVersion",
+      "type": "object"
+    },
+    "EditPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "const": "arp.personal_access/1",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "account_id": {
+          "format": "uuid",
+          "title": "Account Id",
+          "type": "string"
+        },
+        "subject_id": {
+          "format": "uuid",
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "expected_account_version": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "title": "Expected Account Version",
+          "type": "integer"
+        },
+        "expected_subject_version": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "title": "Expected Subject Version",
+          "type": "integer"
+        },
+        "expected_account_type": {
+          "enum": [
+            "mono",
+            "multi"
+          ],
+          "title": "Expected Account Type",
+          "type": "string"
+        },
+        "acknowledge_multi_account_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Acknowledge Multi Account Id"
+        },
+        "reason": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Reason",
+          "type": "string"
+        },
+        "idempotency_key": {
+          "maxLength": 128,
+          "minLength": 16,
+          "title": "Idempotency Key",
+          "type": "string"
+        },
+        "operation": {
+          "const": "edit_policy",
+          "title": "Operation",
+          "type": "string"
+        },
+        "expected_profile_version": {
+          "maximum": 9223372036854775807,
+          "minimum": 0,
+          "title": "Expected Profile Version",
+          "type": "integer"
+        },
+        "policy": {
+          "$ref": "#/$defs/PersonalPolicy"
+        }
+      },
+      "required": [
+        "contract_version",
+        "account_id",
+        "subject_id",
+        "expected_account_version",
+        "expected_subject_version",
+        "expected_account_type",
+        "acknowledge_multi_account_id",
+        "reason",
+        "idempotency_key",
+        "operation",
+        "expected_profile_version",
+        "policy"
+      ],
+      "title": "EditPolicy",
+      "type": "object"
+    },
+    "FundingExpectation": {
+      "additionalProperties": false,
+      "properties": {
+        "scope_id": {
+          "format": "uuid",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "expected_version": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "title": "Expected Version",
+          "type": "integer"
+        },
+        "budgets": {
+          "items": {
+            "$ref": "#/$defs/BudgetVersion"
+          },
+          "maxItems": 16,
+          "minItems": 3,
+          "title": "Budgets",
+          "type": "array"
+        }
+      },
+      "required": [
+        "scope_id",
+        "expected_version",
+        "budgets"
+      ],
+      "title": "FundingExpectation",
+      "type": "object"
+    },
+    "IssueAccess": {
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "const": "arp.personal_access/1",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "account_id": {
+          "format": "uuid",
+          "title": "Account Id",
+          "type": "string"
+        },
+        "subject_id": {
+          "format": "uuid",
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "expected_account_version": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "title": "Expected Account Version",
+          "type": "integer"
+        },
+        "expected_subject_version": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "title": "Expected Subject Version",
+          "type": "integer"
+        },
+        "expected_account_type": {
+          "enum": [
+            "mono",
+            "multi"
+          ],
+          "title": "Expected Account Type",
+          "type": "string"
+        },
+        "acknowledge_multi_account_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Acknowledge Multi Account Id"
+        },
+        "reason": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Reason",
+          "type": "string"
+        },
+        "idempotency_key": {
+          "maxLength": 128,
+          "minLength": 16,
+          "title": "Idempotency Key",
+          "type": "string"
+        },
+        "operation": {
+          "const": "issue_access",
+          "title": "Operation",
+          "type": "string"
+        },
+        "expected_profile_version": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "title": "Expected Profile Version",
+          "type": "integer"
+        },
+        "expected_access_version": {
+          "maximum": 9223372036854775807,
+          "minimum": 0,
+          "title": "Expected Access Version",
+          "type": "integer"
+        },
+        "expected_current_period_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Expected Current Period Id"
+        },
+        "start_mode": {
+          "const": "immediate",
+          "title": "Start Mode",
+          "type": "string"
+        },
+        "ends_at": {
+          "format": "date-time",
+          "title": "Ends At",
+          "type": "string"
+        },
+        "envelope": {
+          "$ref": "#/$defs/ResourceEnvelope"
+        },
+        "credit": {
+          "$ref": "#/$defs/PromotionalCredit"
+        },
+        "funding": {
+          "$ref": "#/$defs/FundingExpectation"
+        },
+        "acknowledge_shared_funding": {
+          "const": true,
+          "title": "Acknowledge Shared Funding",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "contract_version",
+        "account_id",
+        "subject_id",
+        "expected_account_version",
+        "expected_subject_version",
+        "expected_account_type",
+        "acknowledge_multi_account_id",
+        "reason",
+        "idempotency_key",
+        "operation",
+        "expected_profile_version",
+        "expected_access_version",
+        "expected_current_period_id",
+        "start_mode",
+        "ends_at",
+        "envelope",
+        "credit",
+        "funding",
+        "acknowledge_shared_funding"
+      ],
+      "title": "IssueAccess",
+      "type": "object"
+    },
+    "NumericLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "max_dataset_rows": {
+          "anyOf": [
+            {
+              "maximum": 1000000000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Dataset Rows"
+        },
+        "max_api_calls_per_month": {
+          "anyOf": [
+            {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Api Calls Per Month"
+        },
+        "max_analyses_total": {
+          "anyOf": [
+            {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Analyses Total"
+        }
+      },
+      "required": [
+        "max_dataset_rows",
+        "max_api_calls_per_month",
+        "max_analyses_total"
+      ],
+      "title": "NumericLimits",
+      "type": "object"
+    },
+    "PersonalPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "plan": {
+          "enum": [
+            "starter",
+            "professional",
+            "enterprise"
+          ],
+          "title": "Plan",
+          "type": "string"
+        },
+        "limits": {
+          "$ref": "#/$defs/NumericLimits"
+        },
+        "concurrency": {
+          "maximum": 32,
+          "minimum": 1,
+          "title": "Concurrency",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "plan",
+        "limits",
+        "concurrency"
+      ],
+      "title": "PersonalPolicy",
+      "type": "object"
+    },
+    "PromotionalCredit": {
+      "additionalProperties": false,
+      "properties": {
+        "micro_cu": {
+          "maximum": 1000000000000,
+          "minimum": 0,
+          "title": "Micro Cu",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "micro_cu"
+      ],
+      "title": "PromotionalCredit",
+      "type": "object"
+    },
+    "ResourceEnvelope": {
+      "additionalProperties": false,
+      "properties": {
+        "analyses": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Analyses",
+          "type": "integer"
+        },
+        "api_calls_per_month": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Api Calls Per Month",
+          "type": "integer"
+        },
+        "concurrency": {
+          "maximum": 32,
+          "minimum": 1,
+          "title": "Concurrency",
+          "type": "integer"
+        },
+        "cu_micro": {
+          "maximum": 1000000000000,
+          "minimum": 0,
+          "title": "Cu Micro",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "analyses",
+        "api_calls_per_month",
+        "concurrency",
+        "cu_micro"
+      ],
+      "title": "ResourceEnvelope",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "edit_policy": "#/$defs/EditPolicy",
+      "issue_access": "#/$defs/IssueAccess"
+    },
+    "propertyName": "operation"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/EditPolicy"
+    },
+    {
+      "$ref": "#/$defs/IssueAccess"
+    }
+  ]
+}

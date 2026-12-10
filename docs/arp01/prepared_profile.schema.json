@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cisstat:arp.personal_access/1:prepared_profile",
+  "$defs": {
+    "NumericLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "max_dataset_rows": {
+          "anyOf": [
+            {
+              "maximum": 1000000000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Dataset Rows"
+        },
+        "max_api_calls_per_month": {
+          "anyOf": [
+            {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Api Calls Per Month"
+        },
+        "max_analyses_total": {
+          "anyOf": [
+            {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Analyses Total"
+        }
+      },
+      "required": [
+        "max_dataset_rows",
+        "max_api_calls_per_month",
+        "max_analyses_total"
+      ],
+      "title": "NumericLimits",
+      "type": "object"
+    },
+    "PersonalPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "plan": {
+          "enum": [
+            "starter",
+            "professional",
+            "enterprise"
+          ],
+          "title": "Plan",
+          "type": "string"
+        },
+        "limits": {
+          "$ref": "#/$defs/NumericLimits"
+        },
+        "concurrency": {
+          "maximum": 32,
+          "minimum": 1,
+          "title": "Concurrency",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "plan",
+        "limits",
+        "concurrency"
+      ],
+      "title": "PersonalPolicy",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "account_id": {
+      "format": "uuid",
+      "title": "Account Id",
+      "type": "string"
+    },
+    "version": {
+      "maximum": 9223372036854775807,
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "policy": {
+      "$ref": "#/$defs/PersonalPolicy"
+    }
+  },
+  "required": [
+    "account_id",
+    "version",
+    "policy"
+  ],
+  "title": "PreparedProfile",
+  "type": "object"
+}

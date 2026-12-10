@@ -20,7 +20,11 @@ def main():
         unittest.defaultTestLoader.discover(
             str(ROOT / "tests/integration"), pattern=pattern
         )
-        for pattern in ("test_admin_resources.py", "test_arp00_diagnostics.py")
+        for pattern in (
+            "test_admin_resources.py",
+            "test_arp00_diagnostics.py",
+            "test_arp01_schema_constraints.py",
+        )
     ]
     if not all(suite.countTestCases() > 0 for suite in suites):
         print("Required native suite is empty; no PASS evidence.", file=sys.stderr)

@@ -1,0 +1,669 @@
+test_edit_policy_is_separate_from_issue_and_rejects_access_side_effect_claims (tests.unit.test_arp01_contract.CommandContractTests.test_edit_policy_is_separate_from_issue_and_rejects_access_side_effect_claims) ... ERROR
+test_missing_null_zero_and_unlimited_are_not_interchangeable (tests.unit.test_arp01_contract.CommandContractTests.test_missing_null_zero_and_unlimited_are_not_interchangeable) ... ERROR
+test_monetary_limits_and_source_versions_are_explicit_and_integer (tests.unit.test_arp01_contract.CommandContractTests.test_monetary_limits_and_source_versions_are_explicit_and_integer) ...
+  test_monetary_limits_and_source_versions_are_explicit_and_integer (tests.unit.test_arp01_contract.CommandContractTests.test_monetary_limits_and_source_versions_are_explicit_and_integer) (money=-1) ... FAIL
+  test_monetary_limits_and_source_versions_are_explicit_and_integer (tests.unit.test_arp01_contract.CommandContractTests.test_monetary_limits_and_source_versions_are_explicit_and_integer) (money=True) ... FAIL
+  test_monetary_limits_and_source_versions_are_explicit_and_integer (tests.unit.test_arp01_contract.CommandContractTests.test_monetary_limits_and_source_versions_are_explicit_and_integer) (money=0.5) ... FAIL
+  test_monetary_limits_and_source_versions_are_explicit_and_integer (tests.unit.test_arp01_contract.CommandContractTests.test_monetary_limits_and_source_versions_are_explicit_and_integer) (money='100000000') ... FAIL
+  test_monetary_limits_and_source_versions_are_explicit_and_integer (tests.unit.test_arp01_contract.CommandContractTests.test_monetary_limits_and_source_versions_are_explicit_and_integer) (money=1000000000001) ... FAIL
+test_monetary_limits_and_source_versions_are_explicit_and_integer (tests.unit.test_arp01_contract.CommandContractTests.test_monetary_limits_and_source_versions_are_explicit_and_integer) ... FAIL
+test_multi_acknowledgment_is_bound_to_account_and_shared_source_is_explicit (tests.unit.test_arp01_contract.CommandContractTests.test_multi_acknowledgment_is_bound_to_account_and_shared_source_is_explicit) ... FAIL
+test_no_service_plan_role_features_payment_or_backdating_in_personal_commands (tests.unit.test_arp01_contract.CommandContractTests.test_no_service_plan_role_features_payment_or_backdating_in_personal_commands) ... FAIL
+test_strict_safe_json_rejects_duplicates_nonfinite_and_bad_versions (tests.unit.test_arp01_contract.CommandContractTests.test_strict_safe_json_rejects_duplicates_nonfinite_and_bad_versions) ...
+  test_strict_safe_json_rejects_duplicates_nonfinite_and_bad_versions (tests.unit.test_arp01_contract.CommandContractTests.test_strict_safe_json_rejects_duplicates_nonfinite_and_bad_versions) (raw='{"contract_version": "arp.personal_access/1", "account_id": "00000000-0000-4000-8000-000000000201", "subject_id": "00000000-0000-4000-8000-000000000202", "expected_account_version": 3, "expected_subject_version": 1, "expected_account_type": "mono", "acknowledge_multi_account_id": null, "reason": "Example explicit administrative access after expired personal trial", "idempotency_key": "arp01-example-command-001", "operation": "issue_access", "expected_profile_version": 1, "expected_access_version": 0, "expected_current_period_id": null, "start_mode": "immediate", "ends_at": "2026-12-24T12:25:49.529321+00:00", "envelope": {"analyses": 10, "api_calls_per_month": 1000, "concurrency": 1, "cu_micro": 100000000}, "credit": {"micro_cu": 100000000}, "funding": {"scope_id": "00000000-0000-4000-8000-000000000203", "expected_version": 1, "budgets": [{"metric": "cu", "period": "lifetime", "version": 1}, {"metric": "analysis", "period": "lifetime", "version": 1}, {"metric": "concurrency", "period": "lifetime", "version": 1}, {"metric": "api", "period": "2026-12", "version": 1}]}, "acknowledge_shared_funding": true,"operation":"edit_policy"}') ... FAIL
+test_strict_safe_json_rejects_duplicates_nonfinite_and_bad_versions (tests.unit.test_arp01_contract.CommandContractTests.test_strict_safe_json_rejects_duplicates_nonfinite_and_bad_versions) ... ERROR
+test_utc_canonicalization_and_fingerprint_are_semantic_not_json_field_order (tests.unit.test_arp01_contract.CommandContractTests.test_utc_canonicalization_and_fingerprint_are_semantic_not_json_field_order) ... ERROR
+test_all_cas_and_target_bindings_are_checked (tests.unit.test_arp01_contract.TransitionContractTests.test_all_cas_and_target_bindings_are_checked) ...
+  test_all_cas_and_target_bindings_are_checked (tests.unit.test_arp01_contract.TransitionContractTests.test_all_cas_and_target_bindings_are_checked) (field='entitlement_version') ... ERROR
+  test_all_cas_and_target_bindings_are_checked (tests.unit.test_arp01_contract.TransitionContractTests.test_all_cas_and_target_bindings_are_checked) (field='subject_version') ... ERROR
+  test_all_cas_and_target_bindings_are_checked (tests.unit.test_arp01_contract.TransitionContractTests.test_all_cas_and_target_bindings_are_checked) (field='profile_version') ... ERROR
+  test_all_cas_and_target_bindings_are_checked (tests.unit.test_arp01_contract.TransitionContractTests.test_all_cas_and_target_bindings_are_checked) (field='access_version') ... ERROR
+  test_all_cas_and_target_bindings_are_checked (tests.unit.test_arp01_contract.TransitionContractTests.test_all_cas_and_target_bindings_are_checked) (where='snapshot', field='account_id') ... ERROR
+  test_all_cas_and_target_bindings_are_checked (tests.unit.test_arp01_contract.TransitionContractTests.test_all_cas_and_target_bindings_are_checked) (where='snapshot', field='subject_id') ... ERROR
+  test_all_cas_and_target_bindings_are_checked (tests.unit.test_arp01_contract.TransitionContractTests.test_all_cas_and_target_bindings_are_checked) (where='profile', field='account_id') ... ERROR
+  test_all_cas_and_target_bindings_are_checked (tests.unit.test_arp01_contract.TransitionContractTests.test_all_cas_and_target_bindings_are_checked) (where='funding_snapshot', field='scope_id') ... ERROR
+test_all_cas_and_target_bindings_are_checked (tests.unit.test_arp01_contract.TransitionContractTests.test_all_cas_and_target_bindings_are_checked) ... ERROR
+test_contract_objects_are_revalidated_even_after_model_construct (tests.unit.test_arp01_contract.TransitionContractTests.test_contract_objects_are_revalidated_even_after_model_construct) ... ERROR
+test_multi_affects_whole_account_and_cannot_bypass_ack_using_mono_claim (tests.unit.test_arp01_contract.TransitionContractTests.test_multi_affects_whole_account_and_cannot_bypass_ack_using_mono_claim) ... ERROR
+test_no_credit_cannot_reuse_expired_trial_and_purchased_balance_is_only_existing_money (tests.unit.test_arp01_contract.TransitionContractTests.test_no_credit_cannot_reuse_expired_trial_and_purchased_balance_is_only_existing_money) ... ERROR
+test_no_lifecycle_unblock_hidden_in_issue (tests.unit.test_arp01_contract.TransitionContractTests.test_no_lifecycle_unblock_hidden_in_issue) ...
+  test_no_lifecycle_unblock_hidden_in_issue (tests.unit.test_arp01_contract.TransitionContractTests.test_no_lifecycle_unblock_hidden_in_issue) (field='account_status', value='suspended') ... ERROR
+  test_no_lifecycle_unblock_hidden_in_issue (tests.unit.test_arp01_contract.TransitionContractTests.test_no_lifecycle_unblock_hidden_in_issue) (field='account_status', value='closed') ... ERROR
+  test_no_lifecycle_unblock_hidden_in_issue (tests.unit.test_arp01_contract.TransitionContractTests.test_no_lifecycle_unblock_hidden_in_issue) (field='subject_status', value='suspended') ... ERROR
+  test_no_lifecycle_unblock_hidden_in_issue (tests.unit.test_arp01_contract.TransitionContractTests.test_no_lifecycle_unblock_hidden_in_issue) (field='membership_status', value='revoked') ... ERROR
+  test_no_lifecycle_unblock_hidden_in_issue (tests.unit.test_arp01_contract.TransitionContractTests.test_no_lifecycle_unblock_hidden_in_issue) (field='membership_status', value='missing') ... ERROR
+  test_no_lifecycle_unblock_hidden_in_issue (tests.unit.test_arp01_contract.TransitionContractTests.test_no_lifecycle_unblock_hidden_in_issue) (field='wallet_status', value='locked') ... ERROR
+  test_no_lifecycle_unblock_hidden_in_issue (tests.unit.test_arp01_contract.TransitionContractTests.test_no_lifecycle_unblock_hidden_in_issue) (field='forum_managed', value=True) ... ERROR
+  test_no_lifecycle_unblock_hidden_in_issue (tests.unit.test_arp01_contract.TransitionContractTests.test_no_lifecycle_unblock_hidden_in_issue) (field='legacy_resource_restriction', value='paused') ... ERROR
+  test_no_lifecycle_unblock_hidden_in_issue (tests.unit.test_arp01_contract.TransitionContractTests.test_no_lifecycle_unblock_hidden_in_issue) (field='current_period_status', value='paused') ... ERROR
+  test_no_lifecycle_unblock_hidden_in_issue (tests.unit.test_arp01_contract.TransitionContractTests.test_no_lifecycle_unblock_hidden_in_issue) (field='plan', value='internal') ... ERROR
+test_period_boundaries_month_rollover_and_no_implicit_sponsor_extension (tests.unit.test_arp01_contract.TransitionContractTests.test_period_boundaries_month_rollover_and_no_implicit_sponsor_extension) ... ERROR
+test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period (tests.unit.test_arp01_contract.TransitionContractTests.test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period) ...
+  test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period (tests.unit.test_arp01_contract.TransitionContractTests.test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period) (field='approved_for_admin') ... ERROR
+  test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period (tests.unit.test_arp01_contract.TransitionContractTests.test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period) (field='status') ... ERROR
+  test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period (tests.unit.test_arp01_contract.TransitionContractTests.test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period) (field='ends_at') ... ERROR
+  test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period (tests.unit.test_arp01_contract.TransitionContractTests.test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period) (field='starts_at') ... ERROR
+  test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period (tests.unit.test_arp01_contract.TransitionContractTests.test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period) (metric='cu') ... ERROR
+  test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period (tests.unit.test_arp01_contract.TransitionContractTests.test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period) (metric='analysis') ... ERROR
+  test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period (tests.unit.test_arp01_contract.TransitionContractTests.test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period) (metric='api') ... ERROR
+  test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period (tests.unit.test_arp01_contract.TransitionContractTests.test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period) (metric='concurrency') ... ERROR
+test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period (tests.unit.test_arp01_contract.TransitionContractTests.test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period) ... ERROR
+test_usage_caps_and_quiescence_preserve_old_holds (tests.unit.test_arp01_contract.TransitionContractTests.test_usage_caps_and_quiescence_preserve_old_holds) ... ERROR
+test_vm_case_total_twenty_means_ten_more_and_old_cu_never_revive (tests.unit.test_arp01_contract.TransitionContractTests.test_vm_case_total_twenty_means_ten_more_and_old_cu_never_revive) ... ERROR
+
+======================================================================
+ERROR: test_edit_policy_is_separate_from_issue_and_rejects_access_side_effect_claims (tests.unit.test_arp01_contract.CommandContractTests.test_edit_policy_is_separate_from_issue_and_rejects_access_side_effect_claims)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 27, in test_edit_policy_is_separate_from_issue_and_rejects_access_side_effect_claims
+    self.assertEqual(result.operation, 'edit_policy')
+                     ^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'operation'
+
+======================================================================
+ERROR: test_missing_null_zero_and_unlimited_are_not_interchangeable (tests.unit.test_arp01_contract.CommandContractTests.test_missing_null_zero_and_unlimited_are_not_interchangeable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 38, in test_missing_null_zero_and_unlimited_are_not_interchangeable
+    self.assertIsNone(c.parse_command(json.dumps(inherit)).policy.limits.max_analyses_total)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'policy'
+
+======================================================================
+ERROR: test_strict_safe_json_rejects_duplicates_nonfinite_and_bad_versions (tests.unit.test_arp01_contract.CommandContractTests.test_strict_safe_json_rejects_duplicates_nonfinite_and_bad_versions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 73, in test_strict_safe_json_rejects_duplicates_nonfinite_and_bad_versions
+    self.assertEqual(str(failed.exception), 'invalid_access_contract')
+                         ^^^^^^^^^^^^^^^^
+AttributeError: '_AssertRaisesContext' object has no attribute 'exception'
+
+======================================================================
+ERROR: test_utc_canonicalization_and_fingerprint_are_semantic_not_json_field_order (tests.unit.test_arp01_contract.CommandContractTests.test_utc_canonicalization_and_fingerprint_are_semantic_not_json_field_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 81, in test_utc_canonicalization_and_fingerprint_are_semantic_not_json_field_order
+    self.assertEqual(c.command_digest(one),c.command_digest(two))
+                     ^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'command_digest'
+
+======================================================================
+ERROR: test_all_cas_and_target_bindings_are_checked (tests.unit.test_arp01_contract.TransitionContractTests.test_all_cas_and_target_bindings_are_checked) (field='entitlement_version')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 157, in test_all_cas_and_target_bindings_are_checked
+    with self.subTest(field=field): self.denial(b,'access_precondition_conflict')
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_all_cas_and_target_bindings_are_checked (tests.unit.test_arp01_contract.TransitionContractTests.test_all_cas_and_target_bindings_are_checked) (field='subject_version')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 157, in test_all_cas_and_target_bindings_are_checked
+    with self.subTest(field=field): self.denial(b,'access_precondition_conflict')
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_all_cas_and_target_bindings_are_checked (tests.unit.test_arp01_contract.TransitionContractTests.test_all_cas_and_target_bindings_are_checked) (field='profile_version')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 157, in test_all_cas_and_target_bindings_are_checked
+    with self.subTest(field=field): self.denial(b,'access_precondition_conflict')
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_all_cas_and_target_bindings_are_checked (tests.unit.test_arp01_contract.TransitionContractTests.test_all_cas_and_target_bindings_are_checked) (field='access_version')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 157, in test_all_cas_and_target_bindings_are_checked
+    with self.subTest(field=field): self.denial(b,'access_precondition_conflict')
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_all_cas_and_target_bindings_are_checked (tests.unit.test_arp01_contract.TransitionContractTests.test_all_cas_and_target_bindings_are_checked) (where='snapshot', field='account_id')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 160, in test_all_cas_and_target_bindings_are_checked
+    with self.subTest(where=where,field=field): self.denial(b,'access_target_mismatch')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_all_cas_and_target_bindings_are_checked (tests.unit.test_arp01_contract.TransitionContractTests.test_all_cas_and_target_bindings_are_checked) (where='snapshot', field='subject_id')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 160, in test_all_cas_and_target_bindings_are_checked
+    with self.subTest(where=where,field=field): self.denial(b,'access_target_mismatch')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_all_cas_and_target_bindings_are_checked (tests.unit.test_arp01_contract.TransitionContractTests.test_all_cas_and_target_bindings_are_checked) (where='profile', field='account_id')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 160, in test_all_cas_and_target_bindings_are_checked
+    with self.subTest(where=where,field=field): self.denial(b,'access_target_mismatch')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_all_cas_and_target_bindings_are_checked (tests.unit.test_arp01_contract.TransitionContractTests.test_all_cas_and_target_bindings_are_checked) (where='funding_snapshot', field='scope_id')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 160, in test_all_cas_and_target_bindings_are_checked
+    with self.subTest(where=where,field=field): self.denial(b,'access_target_mismatch')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_all_cas_and_target_bindings_are_checked (tests.unit.test_arp01_contract.TransitionContractTests.test_all_cas_and_target_bindings_are_checked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 162, in test_all_cas_and_target_bindings_are_checked
+    self.denial(b,'funding_precondition_conflict')
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_contract_objects_are_revalidated_even_after_model_construct (tests.unit.test_arp01_contract.TransitionContractTests.test_contract_objects_are_revalidated_even_after_model_construct)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 214, in test_contract_objects_are_revalidated_even_after_model_construct
+    invalid=cmd.model_copy(update={'credit':{'micro_cu':True}})
+            ^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'model_copy'
+
+======================================================================
+ERROR: test_multi_affects_whole_account_and_cannot_bypass_ack_using_mono_claim (tests.unit.test_arp01_contract.TransitionContractTests.test_multi_affects_whole_account_and_cannot_bypass_ack_using_mono_claim)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 207, in test_multi_affects_whole_account_and_cannot_bypass_ack_using_mono_claim
+    self.denial(b,'access_precondition_conflict')
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_no_credit_cannot_reuse_expired_trial_and_purchased_balance_is_only_existing_money (tests.unit.test_arp01_contract.TransitionContractTests.test_no_credit_cannot_reuse_expired_trial_and_purchased_balance_is_only_existing_money)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 137, in test_no_credit_cannot_reuse_expired_trial_and_purchased_balance_is_only_existing_money
+    self.denial(b,'wallet_funding_insufficient')
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_no_lifecycle_unblock_hidden_in_issue (tests.unit.test_arp01_contract.TransitionContractTests.test_no_lifecycle_unblock_hidden_in_issue) (field='account_status', value='suspended')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 152, in test_no_lifecycle_unblock_hidden_in_issue
+    with self.subTest(field=field,value=value): self.denial(b,code)
+                                                ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_no_lifecycle_unblock_hidden_in_issue (tests.unit.test_arp01_contract.TransitionContractTests.test_no_lifecycle_unblock_hidden_in_issue) (field='account_status', value='closed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 152, in test_no_lifecycle_unblock_hidden_in_issue
+    with self.subTest(field=field,value=value): self.denial(b,code)
+                                                ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_no_lifecycle_unblock_hidden_in_issue (tests.unit.test_arp01_contract.TransitionContractTests.test_no_lifecycle_unblock_hidden_in_issue) (field='subject_status', value='suspended')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 152, in test_no_lifecycle_unblock_hidden_in_issue
+    with self.subTest(field=field,value=value): self.denial(b,code)
+                                                ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_no_lifecycle_unblock_hidden_in_issue (tests.unit.test_arp01_contract.TransitionContractTests.test_no_lifecycle_unblock_hidden_in_issue) (field='membership_status', value='revoked')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 152, in test_no_lifecycle_unblock_hidden_in_issue
+    with self.subTest(field=field,value=value): self.denial(b,code)
+                                                ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_no_lifecycle_unblock_hidden_in_issue (tests.unit.test_arp01_contract.TransitionContractTests.test_no_lifecycle_unblock_hidden_in_issue) (field='membership_status', value='missing')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 152, in test_no_lifecycle_unblock_hidden_in_issue
+    with self.subTest(field=field,value=value): self.denial(b,code)
+                                                ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_no_lifecycle_unblock_hidden_in_issue (tests.unit.test_arp01_contract.TransitionContractTests.test_no_lifecycle_unblock_hidden_in_issue) (field='wallet_status', value='locked')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 152, in test_no_lifecycle_unblock_hidden_in_issue
+    with self.subTest(field=field,value=value): self.denial(b,code)
+                                                ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_no_lifecycle_unblock_hidden_in_issue (tests.unit.test_arp01_contract.TransitionContractTests.test_no_lifecycle_unblock_hidden_in_issue) (field='forum_managed', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 152, in test_no_lifecycle_unblock_hidden_in_issue
+    with self.subTest(field=field,value=value): self.denial(b,code)
+                                                ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_no_lifecycle_unblock_hidden_in_issue (tests.unit.test_arp01_contract.TransitionContractTests.test_no_lifecycle_unblock_hidden_in_issue) (field='legacy_resource_restriction', value='paused')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 152, in test_no_lifecycle_unblock_hidden_in_issue
+    with self.subTest(field=field,value=value): self.denial(b,code)
+                                                ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_no_lifecycle_unblock_hidden_in_issue (tests.unit.test_arp01_contract.TransitionContractTests.test_no_lifecycle_unblock_hidden_in_issue) (field='current_period_status', value='paused')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 152, in test_no_lifecycle_unblock_hidden_in_issue
+    with self.subTest(field=field,value=value): self.denial(b,code)
+                                                ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_no_lifecycle_unblock_hidden_in_issue (tests.unit.test_arp01_contract.TransitionContractTests.test_no_lifecycle_unblock_hidden_in_issue) (field='plan', value='internal')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 152, in test_no_lifecycle_unblock_hidden_in_issue
+    with self.subTest(field=field,value=value): self.denial(b,code)
+                                                ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_period_boundaries_month_rollover_and_no_implicit_sponsor_extension (tests.unit.test_arp01_contract.TransitionContractTests.test_period_boundaries_month_rollover_and_no_implicit_sponsor_extension)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 193, in test_period_boundaries_month_rollover_and_no_implicit_sponsor_extension
+    self.denial(b,'access_period_invalid')
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period (tests.unit.test_arp01_contract.TransitionContractTests.test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period) (field='approved_for_admin')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 172, in test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period
+    with self.subTest(field=field): self.denial(b,code)
+                                    ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period (tests.unit.test_arp01_contract.TransitionContractTests.test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period) (field='status')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 172, in test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period
+    with self.subTest(field=field): self.denial(b,code)
+                                    ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period (tests.unit.test_arp01_contract.TransitionContractTests.test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period) (field='ends_at')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 172, in test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period
+    with self.subTest(field=field): self.denial(b,code)
+                                    ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period (tests.unit.test_arp01_contract.TransitionContractTests.test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period) (field='starts_at')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 172, in test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period
+    with self.subTest(field=field): self.denial(b,code)
+                                    ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period (tests.unit.test_arp01_contract.TransitionContractTests.test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period) (metric='cu')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 176, in test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period
+    with self.subTest(metric=metric): self.denial(b,'funding_capacity_insufficient')
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period (tests.unit.test_arp01_contract.TransitionContractTests.test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period) (metric='analysis')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 176, in test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period
+    with self.subTest(metric=metric): self.denial(b,'funding_capacity_insufficient')
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period (tests.unit.test_arp01_contract.TransitionContractTests.test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period) (metric='api')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 176, in test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period
+    with self.subTest(metric=metric): self.denial(b,'funding_capacity_insufficient')
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period (tests.unit.test_arp01_contract.TransitionContractTests.test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period) (metric='concurrency')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 176, in test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period
+    with self.subTest(metric=metric): self.denial(b,'funding_capacity_insufficient')
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period (tests.unit.test_arp01_contract.TransitionContractTests.test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 178, in test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period
+    self.denial(b,'funding_capacity_not_finite')
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_usage_caps_and_quiescence_preserve_old_holds (tests.unit.test_arp01_contract.TransitionContractTests.test_usage_caps_and_quiescence_preserve_old_holds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 182, in test_usage_caps_and_quiescence_preserve_old_holds
+    self.denial(b,'profile_limit_below_usage')
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 120, in denial
+    with self.assertRaises(contract().ContractError) as failed: self.plan(data)
+                                                                ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+ERROR: test_vm_case_total_twenty_means_ten_more_and_old_cu_never_revive (tests.unit.test_arp01_contract.TransitionContractTests.test_vm_case_total_twenty_means_ten_more_and_old_cu_never_revive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 124, in test_vm_case_total_twenty_means_ten_more_and_old_cu_never_revive
+    data=case(); before=copy.deepcopy(data); result=self.plan(data)
+                                                    ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 114, in plan
+    c.PreparedProfile.model_validate_json(json.dumps(data['profile'])),
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.accounts.personal_access_contract' has no attribute 'PreparedProfile'
+
+======================================================================
+FAIL: test_monetary_limits_and_source_versions_are_explicit_and_integer (tests.unit.test_arp01_contract.CommandContractTests.test_monetary_limits_and_source_versions_are_explicit_and_integer) (money=-1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 102, in test_monetary_limits_and_source_versions_are_explicit_and_integer
+    with self.subTest(money=money),self.assertRaises(c.ContractError): c.parse_command(json.dumps(b))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ContractError not raised
+
+======================================================================
+FAIL: test_monetary_limits_and_source_versions_are_explicit_and_integer (tests.unit.test_arp01_contract.CommandContractTests.test_monetary_limits_and_source_versions_are_explicit_and_integer) (money=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 102, in test_monetary_limits_and_source_versions_are_explicit_and_integer
+    with self.subTest(money=money),self.assertRaises(c.ContractError): c.parse_command(json.dumps(b))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ContractError not raised
+
+======================================================================
+FAIL: test_monetary_limits_and_source_versions_are_explicit_and_integer (tests.unit.test_arp01_contract.CommandContractTests.test_monetary_limits_and_source_versions_are_explicit_and_integer) (money=0.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 102, in test_monetary_limits_and_source_versions_are_explicit_and_integer
+    with self.subTest(money=money),self.assertRaises(c.ContractError): c.parse_command(json.dumps(b))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ContractError not raised
+
+======================================================================
+FAIL: test_monetary_limits_and_source_versions_are_explicit_and_integer (tests.unit.test_arp01_contract.CommandContractTests.test_monetary_limits_and_source_versions_are_explicit_and_integer) (money='100000000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 102, in test_monetary_limits_and_source_versions_are_explicit_and_integer
+    with self.subTest(money=money),self.assertRaises(c.ContractError): c.parse_command(json.dumps(b))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ContractError not raised
+
+======================================================================
+FAIL: test_monetary_limits_and_source_versions_are_explicit_and_integer (tests.unit.test_arp01_contract.CommandContractTests.test_monetary_limits_and_source_versions_are_explicit_and_integer) (money=1000000000001)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 102, in test_monetary_limits_and_source_versions_are_explicit_and_integer
+    with self.subTest(money=money),self.assertRaises(c.ContractError): c.parse_command(json.dumps(b))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ContractError not raised
+
+======================================================================
+FAIL: test_monetary_limits_and_source_versions_are_explicit_and_integer (tests.unit.test_arp01_contract.CommandContractTests.test_monetary_limits_and_source_versions_are_explicit_and_integer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 104, in test_monetary_limits_and_source_versions_are_explicit_and_integer
+    with self.assertRaises(c.ContractError): c.parse_command(json.dumps(b))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ContractError not raised
+
+======================================================================
+FAIL: test_multi_acknowledgment_is_bound_to_account_and_shared_source_is_explicit (tests.unit.test_arp01_contract.CommandContractTests.test_multi_acknowledgment_is_bound_to_account_and_shared_source_is_explicit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 90, in test_multi_acknowledgment_is_bound_to_account_and_shared_source_is_explicit
+    with self.assertRaises(c.ContractError): c.parse_command(json.dumps(b))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ContractError not raised
+
+======================================================================
+FAIL: test_no_service_plan_role_features_payment_or_backdating_in_personal_commands (tests.unit.test_arp01_contract.CommandContractTests.test_no_service_plan_role_features_payment_or_backdating_in_personal_commands)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 59, in test_no_service_plan_role_features_payment_or_backdating_in_personal_commands
+    with self.assertRaises(c.ContractError): c.parse_command(json.dumps(body))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ContractError not raised
+
+======================================================================
+FAIL: test_strict_safe_json_rejects_duplicates_nonfinite_and_bad_versions (tests.unit.test_arp01_contract.CommandContractTests.test_strict_safe_json_rejects_duplicates_nonfinite_and_bad_versions) (raw='{"contract_version": "arp.personal_access/1", "account_id": "00000000-0000-4000-8000-000000000201", "subject_id": "00000000-0000-4000-8000-000000000202", "expected_account_version": 3, "expected_subject_version": 1, "expected_account_type": "mono", "acknowledge_multi_account_id": null, "reason": "Example explicit administrative access after expired personal trial", "idempotency_key": "arp01-example-command-001", "operation": "issue_access", "expected_profile_version": 1, "expected_access_version": 0, "expected_current_period_id": null, "start_mode": "immediate", "ends_at": "2026-12-24T12:25:49.529321+00:00", "envelope": {"analyses": 10, "api_calls_per_month": 1000, "concurrency": 1, "cu_micro": 100000000}, "credit": {"micro_cu": 100000000}, "funding": {"scope_id": "00000000-0000-4000-8000-000000000203", "expected_version": 1, "budgets": [{"metric": "cu", "period": "lifetime", "version": 1}, {"metric": "analysis", "period": "lifetime", "version": 1}, {"metric": "concurrency", "period": "lifetime", "version": 1}, {"metric": "api", "period": "2026-12", "version": 1}]}, "acknowledge_shared_funding": true,"operation":"edit_policy"}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp01_contract.py", line 71, in test_strict_safe_json_rejects_duplicates_nonfinite_and_bad_versions
+    with self.subTest(raw=value), self.assertRaises(c.ContractError) as failed:
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ContractError not raised
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.022s
+
+FAILED (failures=9, errors=38)

@@ -1,0 +1,22 @@
+{
+  "contract_version": "arp.personal_access/1",
+  "account_id": "00000000-0000-4000-8000-000000000201",
+  "subject_id": "00000000-0000-4000-8000-000000000202",
+  "expected_account_version": 3,
+  "expected_subject_version": 1,
+  "expected_account_type": "mono",
+  "acknowledge_multi_account_id": null,
+  "reason": "Example explicit administrative access after expired personal trial",
+  "idempotency_key": "arp01-example-command-001",
+  "operation": "edit_policy",
+  "expected_profile_version": 0,
+  "policy": {
+    "plan": "starter",
+    "limits": {
+      "max_dataset_rows": 50000,
+      "max_api_calls_per_month": 1000,
+      "max_analyses_total": 20
+    },
+    "concurrency": 1
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "note": "Sanitized VM facts from ARP-00. IDs replaced. Prepared profile version 1 and approved admin source are hypothetical, NOT existing VM records. Expired trial CU100 excluded from wallet available. No issued command.",
+  "now": "2026-12-10T12:25:49.529321+00:00",
+  "edit": {
+    "contract_version": "arp.personal_access/1",
+    "account_id": "00000000-0000-4000-8000-000000000201",
+    "subject_id": "00000000-0000-4000-8000-000000000202",
+    "expected_account_version": 3,
+    "expected_subject_version": 1,
+    "expected_account_type": "mono",
+    "acknowledge_multi_account_id": null,
+    "reason": "Example explicit administrative access after expired personal trial",
+    "idempotency_key": "arp01-example-command-001",
+    "operation": "edit_policy",
+    "expected_profile_version": 0,
+    "policy": {
+      "plan": "starter",
+      "limits": {
+        "max_dataset_rows": 50000,
+        "max_api_calls_per_month": 1000,
+        "max_analyses_total": 20
+      },
+      "concurrency": 1
+    }
+  },
+  "issue": {
+    "contract_version": "arp.personal_access/1",
+    "account_id": "00000000-0000-4000-8000-000000000201",
+    "subject_id": "00000000-0000-4000-8000-000000000202",
+    "expected_account_version": 3,
+    "expected_subject_version": 1,
+    "expected_account_type": "mono",
+    "acknowledge_multi_account_id": null,
+    "reason": "Example explicit administrative access after expired personal trial",
+    "idempotency_key": "arp01-example-command-001",
+    "operation": "issue_access",
+    "expected_profile_version": 1,
+    "expected_access_version": 0,
+    "expected_current_period_id": null,
+    "start_mode": "immediate",
+    "ends_at": "2026-12-24T12:25:49.529321+00:00",
+    "envelope": {
+      "analyses": 10,
+      "api_calls_per_month": 1000,
+      "concurrency": 1,
+      "cu_micro": 100000000
+    },
+    "credit": {
+      "micro_cu": 100000000
+    },
+    "funding": {
+      "scope_id": "00000000-0000-4000-8000-000000000203",
+      "expected_version": 1,
+      "budgets": [
+        {
+          "metric": "cu",
+          "period": "lifetime",
+          "version": 1
+        },
+        {
+          "metric": "analysis",
+          "period": "lifetime",
+          "version": 1
+        },
+        {
+          "metric": "concurrency",
+          "period": "lifetime",
+          "version": 1
+        },
+        {
+          "metric": "api",
+          "period": "2026-12",
+          "version": 1
+        }
+      ]
+    },
+    "acknowledge_shared_funding": true
+  },
+  "profile": {
+    "account_id": "00000000-0000-4000-8000-000000000201",
+    "version": 1,
+    "policy": {
+      "plan": "starter",
+      "limits": {
+        "max_dataset_rows": 50000,
+        "max_api_calls_per_month": 1000,
+        "max_analyses_total": 20
+      },
+      "concurrency": 1
+    }
+  },
+  "snapshot": {
+    "account_id": "00000000-0000-4000-8000-000000000201",
+    "subject_id": "00000000-0000-4000-8000-000000000202",
+    "subject_version": 1,
+    "account_type": "mono",
+    "account_status": "active",
+    "subject_status": "active",
+    "subject_kind": "person",
+    "membership_status": "active",
+    "plan": "starter",
+    "plan_expires_at": "2026-12-01T13:54:58.647576+00:00",
+    "entitlement_version": 3,
+    "profile_version": 1,
+    "access_version": 0,
+    "current_period_id": null,
+    "current_period_status": "none",
+    "legacy_resource_restriction": "none",
+    "forum_managed": false,
+    "analysis_spent": 10,
+    "analysis_reserved": 0,
+    "api_spent": 0,
+    "api_reserved": 0,
+    "api_period": "2026-12",
+    "concurrency_reserved": 0,
+    "wallet_status": "active",
+    "wallet_available_micro_cu": 0,
+    "wallet_reserved_micro_cu": 0,
+    "open_reservations": 0,
+    "open_workers": 0,
+    "counter_scope_state": "compatible"
+  },
+  "funding_snapshot": {
+    "scope_id": "00000000-0000-4000-8000-000000000203",
+    "version": 1,
+    "approved_for_admin": true,
+    "status": "active",
+    "starts_at": "2026-12-10T00:00:00+00:00",
+    "ends_at": "2026-12-30T11:50:37.165836+00:00",
+    "budgets": [
+      {
+        "metric": "cu",
+        "period": "lifetime",
+        "version": 1,
+        "limit_units": 10000000000,
+        "spent": 0,
+        "reserved": 0
+      },
+      {
+        "metric": "analysis",
+        "period": "lifetime",
+        "version": 1,
+        "limit_units": 1000,
+        "spent": 10,
+        "reserved": 0
+      },
+      {
+        "metric": "concurrency",
+        "period": "lifetime",
+        "version": 1,
+        "limit_units": 2,
+        "spent": 0,
+        "reserved": 0
+      },
+      {
+        "metric": "api",
+        "period": "2026-12",
+        "version": 1,
+        "limit_units": 100000,
+        "spent": 0,
+        "reserved": 0
+      }
+    ],
+    "kind": "sponsor",
+    "parent_id": null
+  }
+}

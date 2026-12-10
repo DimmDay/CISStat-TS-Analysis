@@ -1,0 +1,48 @@
+{
+  "task": "ARP-01",
+  "version": "arp.personal_access/1",
+  "date_moscow": "2026-12-10",
+  "base_revision": "fa06b784ebc55ef3e37a1e6cd7a7401473676a70",
+  "requires_arp00_package_sha256": "ad5fdd2c86152e139295e3eeca4e84f097b3b6c987bf9079efa8df384e7746af",
+  "production_case": "ARP-00 report supplied by user; expiry/10-of-10/expired-CU confirmed; no raw identifiers copied",
+  "scope": "ADR, strict commands, internal snapshot types, pure planning, JSON schemas/examples",
+  "runtime_effect": "none",
+  "writers_implemented": false,
+  "migrations_applied": false,
+  "migration_next_proposed": "0040_admin_personal_access; recheck current chain before ARP-04",
+  "api_routes_changed": false,
+  "actual_api": 289,
+  "registry_bindings": 293,
+  "inventory_entries": 682,
+  "checks": {
+    "TDD_RED": "protocols/red.txt",
+    "new_unit_cases": 19,
+    "admin-resources": {
+      "python_tests": 37,
+      "jest_tests": 11,
+      "passed": true
+    },
+    "auth00": {
+      "tests": 69,
+      "index_parity": true,
+      "passed": true
+    },
+    "native": {
+      "tests": 35,
+      "skips": 0,
+      "arp01_constraints_tests": 2,
+      "passed": true
+    },
+    "auth01_parity": true,
+    "schema_examples_parity": true,
+    "py_compile": true,
+    "diff_check": true
+  },
+  "vm": {
+    "rebuild_required": false,
+    "restart_required": false,
+    "migration_required": false
+  },
+  "commits_created": 0,
+  "push_performed": false
+}

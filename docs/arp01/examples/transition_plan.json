@@ -1,0 +1,22 @@
+{
+  "contract_version": "arp.personal_access/1",
+  "runtime_effect": "none",
+  "legacy_history_action": "retain",
+  "account_id": "00000000-0000-4000-8000-000000000201",
+  "account_type": "mono",
+  "profile_version": 1,
+  "replaces_period_id": null,
+  "starts_at": "2026-12-10T12:25:49.529321Z",
+  "ends_at": "2026-12-24T12:25:49.529321Z",
+  "api_periods": [
+    "2026-12"
+  ],
+  "remaining_analyses": 10,
+  "current_month_api_available": 1000,
+  "concurrency_available": 1,
+  "funding_scope_id": "00000000-0000-4000-8000-000000000203",
+  "funding_is_shared": true,
+  "wallet_available_after_credit_micro_cu": 100000000,
+  "issue_promotional_micro_cu": 100000000,
+  "credit_expires_at": "2026-12-24T12:25:49.529321Z"
+}

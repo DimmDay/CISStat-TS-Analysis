@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cisstat:arp.personal_access/1:account_snapshot",
+  "additionalProperties": false,
+  "description": "Internal transaction facts, not an accepted command or auth proof.",
+  "properties": {
+    "account_id": {
+      "format": "uuid",
+      "title": "Account Id",
+      "type": "string"
+    },
+    "subject_id": {
+      "format": "uuid",
+      "title": "Subject Id",
+      "type": "string"
+    },
+    "subject_version": {
+      "maximum": 9223372036854775807,
+      "minimum": 1,
+      "title": "Subject Version",
+      "type": "integer"
+    },
+    "account_type": {
+      "enum": [
+        "mono",
+        "multi"
+      ],
+      "title": "Account Type",
+      "type": "string"
+    },
+    "account_status": {
+      "enum": [
+        "active",
+        "suspended",
+        "closed"
+      ],
+      "title": "Account Status",
+      "type": "string"
+    },
+    "subject_status": {
+      "enum": [
+        "active",
+        "suspended"
+      ],
+      "title": "Subject Status",
+      "type": "string"
+    },
+    "subject_kind": {
+      "enum": [
+        "person",
+        "service"
+      ],
+      "title": "Subject Kind",
+      "type": "string"
+    },
+    "membership_status": {
+      "enum": [
+        "active",
+        "revoked",
+        "missing"
+      ],
+      "title": "Membership Status",
+      "type": "string"
+    },
+    "plan": {
+      "enum": [
+        "starter",
+        "professional",
+        "enterprise",
+        "internal",
+        "demo"
+      ],
+      "title": "Plan",
+      "type": "string"
+    },
+    "plan_expires_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Plan Expires At"
+    },
+    "entitlement_version": {
+      "maximum": 9223372036854775807,
+      "minimum": 1,
+      "title": "Entitlement Version",
+      "type": "integer"
+    },
+    "profile_version": {
+      "maximum": 9223372036854775807,
+      "minimum": 0,
+      "title": "Profile Version",
+      "type": "integer"
+    },
+    "access_version": {
+      "maximum": 9223372036854775807,
+      "minimum": 0,
+      "title": "Access Version",
+      "type": "integer"
+    },
+    "current_period_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Current Period Id"
+    },
+    "current_period_status": {
+      "enum": [
+        "none",
+        "active",
+        "paused",
+        "closed"
+      ],
+      "title": "Current Period Status",
+      "type": "string"
+    },
+    "legacy_resource_restriction": {
+      "enum": [
+        "none",
+        "not_started",
+        "paused",
+        "closed",
+        "inconsistent"
+      ],
+      "title": "Legacy Resource Restriction",
+      "type": "string"
+    },
+    "counter_scope_state": {
+      "enum": [
+        "absent",
+        "compatible",
+        "incompatible"
+      ],
+      "title": "Counter Scope State",
+      "type": "string"
+    },
+    "forum_managed": {
+      "title": "Forum Managed",
+      "type": "boolean"
+    },
+    "analysis_spent": {
+      "maximum": 9223372036854775807,
+      "minimum": 0,
+      "title": "Analysis Spent",
+      "type": "integer"
+    },
+    "analysis_reserved": {
+      "maximum": 9223372036854775807,
+      "minimum": 0,
+      "title": "Analysis Reserved",
+      "type": "integer"
+    },
+    "api_spent": {
+      "maximum": 9223372036854775807,
+      "minimum": 0,
+      "title": "Api Spent",
+      "type": "integer"
+    },
+    "api_reserved": {
+      "maximum": 9223372036854775807,
+      "minimum": 0,
+      "title": "Api Reserved",
+      "type": "integer"
+    },
+    "api_period": {
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
+      "title": "Api Period",
+      "type": "string"
+    },
+    "concurrency_reserved": {
+      "maximum": 9223372036854775807,
+      "minimum": 0,
+      "title": "Concurrency Reserved",
+      "type": "integer"
+    },
+    "wallet_status": {
+      "enum": [
+        "active",
+        "locked",
+        "not_configured"
+      ],
+      "title": "Wallet Status",
+      "type": "string"
+    },
+    "wallet_available_micro_cu": {
+      "maximum": 9223372036854775807,
+      "minimum": 0,
+      "title": "Wallet Available Micro Cu",
+      "type": "integer"
+    },
+    "wallet_reserved_micro_cu": {
+      "maximum": 9223372036854775807,
+      "minimum": 0,
+      "title": "Wallet Reserved Micro Cu",
+      "type": "integer"
+    },
+    "open_reservations": {
+      "maximum": 9223372036854775807,
+      "minimum": 0,
+      "title": "Open Reservations",
+      "type": "integer"
+    },
+    "open_workers": {
+      "maximum": 9223372036854775807,
+      "minimum": 0,
+      "title": "Open Workers",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "account_id",
+    "subject_id",
+    "subject_version",
+    "account_type",
+    "account_status",
+    "subject_status",
+    "subject_kind",
+    "membership_status",
+    "plan",
+    "plan_expires_at",
+    "entitlement_version",
+    "profile_version",
+    "access_version",
+    "current_period_id",
+    "current_period_status",
+    "legacy_resource_restriction",
+    "counter_scope_state",
+    "forum_managed",
+    "analysis_spent",
+    "analysis_reserved",
+    "api_spent",
+    "api_reserved",
+    "api_period",
+    "concurrency_reserved",
+    "wallet_status",
+    "wallet_available_micro_cu",
+    "wallet_reserved_micro_cu",
+    "open_reservations",
+    "open_workers"
+  ],
+  "title": "AccountSnapshot",
+  "type": "object"
+}

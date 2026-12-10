@@ -1,5 +1,29 @@
 # Локальные гейты перед передачей в GitHub
 
+## ARP-01: контракт персонального профиля и нового периода (10.12.2026)
+
+Поверх fa06b78 + ARP-00, с production-результатом ARP-00 из чата. В default
+`admin-resources` добавлены `tests.unit.test_arp01_contract` и
+`python scripts/arp01/check_contract.py --check` (strict DTO/parser, pure
+planning, schema/examples parity). `admin-resources-postgres` теперь требует
+три непустые suite: прежнюю admin resources, ARP-00 и
+`test_arp01_schema_constraints.py`. Отсутствие любой suite/DSN/skips — FAIL.
+Существующий CI admin_resources.yml подхватывает обе проверки; dependencies
+и gates не ослаблены. Номер0040 только запланирован, DDL не выполняется.
+
+Проверяются nullable inheritance против omission/0, total cap20/spent10,
+expired CU exclusion, integer micro-CU, явный finite funding с versions и
+полным покрытием окна/месяцев, MULTI ack, статусы/finance/quiescence/CAS,
+безопасные JSON/serializer errors, UTC/digest, границы period/year/month.
+Native proof сохраняет старые unique account/grant и immutable scope/trial/
+lot guards; новых периодов в БД не создаёт. Build: py_compile и
+`check_contract.py --check`. Новые HTTP маршруты/TS DTO не добавляются,
+AUTH00 fingerprints обновляются после review контракта/ADR/fixtures/tools.
+После staging: `python scripts/local_gates.py --only admin-resources,auth00 --skip-install`.
+Native: `python scripts/local_gates.py --only admin-resources-postgres --skip-install`
+только на disposable PG. ADR: docs/arp01/adr_individual_access.md.
+VM restart/build/migration для contract-only поставки не требуются.
+
 ## ARP-00: диагностика Account без записи (10.12.2026)
 
 База `fa06b78`. Существующий default `admin-resources` включает
