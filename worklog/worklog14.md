@@ -1616,3 +1616,69 @@ compose recreate не предлагается. Новых DDL/0040/ENV/secrets/
 VM-документе, первая build-команда после установленного release context —
 в чате. Standard ZIP содержит только текущие новые/изменённые файлы,
 полный worklog14 и протоколы; manifest scripts/arp02/files.txt.
+
+---
+
+## ARP-02 CI repair — PGV route delta и классификация таблицы (10.12.2026)
+
+По прямому указанию тимлида создан отдельный checkout на
+a6595f7b9ba6eab999456947f075bdda46164da9. Другие рабочие копии не изменялись,
+commit/push не выполнялись. Оба сообщённых сбоя воспроизведены на Linux:
+это пропуск интеграционных классификаций в предыдущей поставке ARP-02,
+а не следствие перехода тимлида на другой Windows-компьютер.
+
+Причина первого сбоя: scripts/pgv_png_overflow/check_routes.py сравнивает
+API/pages с исторической базой 98e8018. Фактическая AUTH00 карта была
+корректна, но точный список допустимых добавлений не содержал уже
+reviewed POST /v1/admin/resources/diagnostics. Добавлен только этот маршрут,
+сохранены исходная база, запрет удалений и все восемь проверок семантики
+прежних маршрутов. Сравнение выделено в validate_changes; отрицательные
+тесты проверяют unknown/missing additions, удаление и каждое изменение
+защищённых полей. Assertion теперь сообщает лишние/недостающие additions.
+
+Причина Jest: generic html-table scanner обнаружил новую таблицу
+AccountDiagnostics.tsx. Для административной диагностики добавлено точное
+имя файла в существующее ops_admin exclusion с причиной ARP-02. JSON-твин
+перегенерирован штатным scripts/pgv00/export_registry.ts. Научные 92 sites,
+12 групп исключений, family/unknown-site guards и denominator сохранены;
+неизвестные научные таблицы по-прежнему блокируют CERT. Отдельный тест
+фиксирует точную классификацию и отсутствие wildcard.
+
+Проект решения: исправить две точки интеграции, воспроизвести RED до
+исправления, проверить GREEN и усилить ранние профильные гейты. Риски:
+не разрешить произвольный route drift и не скрыть научные таблицы широким
+исключением. Новые негативные тесты и точные allowlist/targets ограничивают
+эти риски. Runtime, права, квоты, финансы и ограничения аккаунтов не меняются.
+
+В pgv-png-overflow добавлены route-delta unit и coverage oracle; в
+admin-resources также добавлен coverage oracle. Это закрывает пропуск при
+узком запуске административных тестов. CI workflows используют те же
+гейты; новых dependencies и настроек окружения нет. scripts/local_gates.md
+обновлён. Карта роутов в этой корректирующей поставке не меняет ни одного
+entry: обновлены только AUTH00 source fingerprints и reviewed test sources.
+Actual check_routes PASS: API 290, bindings 294, inventory 683, added/missing [].
+Относительно исторической базы PGV допустимы ровно recovery + diagnostics;
+прежние route semantics сохранены.
+
+TDD evidence сохранено в scripts/arp02_ci_fix/protocols: реальный RED
+check_routes, RED coverage (две исходные ошибки и новая regression),
+RED отсутствующего validate_changes, затем GREEN: 3 route-delta unit и
+17 coverage tests. Полные результаты профильных гейтов и сборки ниже.
+
+Финальный локальный прогон PASS: pgv-png-overflow — 12 Python + 25 Jest;
+admin-resources — 43 Python + 37 Jest; AUTH00 — 69 unit, inventory и INDEX
+parity; полный Jest — 318 passed suites, 1 прежняя skipped suite,
+3651 passed tests, 2 прежних skips, 0 failures. Coverage cases повторяются
+между targeted/full прогонами и не считаются отдельными новыми тестами.
+В составе jest gate успешно выполнены production build print-renderer и
+typecheck embedded/standalone. Python compile и git diff --check PASS.
+Это локальная проверка; новый GitHub CI тимлид запускает после применения
+пакета и собственного commit/push. Windows в этой сессии не запускался.
+
+ZIP содержит только файлы текущего исправления, полный worklog14, точный
+manifest scripts/arp02_ci_fix/files.txt и RED/GREEN протоколы. Перед
+AUTH00 локально требуется явный git add по этому manifest: gate проверяет
+INDEX. Переустановка окружения не требуется для указанных двух ошибок.
+Для этого CI repair отдельная пересборка/команда на VM не нужна; при
+доставке ещё не развёрнутого ARP-02 исправление войдёт в его штатный
+coherent release нового SHA. DDL/ENV/secrets не менялись.

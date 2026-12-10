@@ -1,0 +1,21 @@
+DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using python library for writing JSON byte strings
+test_pgv_overflow_route_delta (unittest.loader._FailedTest.test_pgv_overflow_route_delta) ... ERROR
+
+======================================================================
+ERROR: test_pgv_overflow_route_delta (unittest.loader._FailedTest.test_pgv_overflow_route_delta)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_pgv_overflow_route_delta
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-a6595f7/tests/unit/test_pgv_overflow_route_delta.py", line 5, in <module>
+    from scripts.pgv_png_overflow.check_routes import validate_changes
+ImportError: cannot import name 'validate_changes' from 'scripts.pgv_png_overflow.check_routes' (/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-a6595f7/scripts/pgv_png_overflow/check_routes.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

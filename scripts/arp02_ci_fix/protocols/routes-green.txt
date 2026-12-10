@@ -1,0 +1,4 @@
+DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using python library for writing JSON byte strings
+{"status": "ok", "actual_api": 290, "inventory_api": 290, "registry_bindings": 294, "inventory_entries": 683, "added": [], "missing": []}
+{"status": "ok", "added": ["api:POST:/v1/admin/resources/diagnostics", "api:POST:/v1/documentation/runs/{run_id}/passport-sources/recover"], "removed": [], "existing_route_semantics_preserved": true, "response_change": "optional latest_job metadata per print revision; existing GET"}

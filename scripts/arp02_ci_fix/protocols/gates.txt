@@ -1,0 +1,258 @@
+Локальные гейты (база a6595f7b, AUTH-00 target=INDEX): pgv-png-overflow, admin-resources, auth00, jest
+
+=== ГЕЙТ pgv-png-overflow (pgv_png_overflow.yml contracts) — Real frozen SVG geometry, bound terminal refusal and durable job navigation
+    $ /workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-a6595f7/../CISStat-TS-Analysis/.venv/bin/python -m unittest tests.unit.test_pgv_png_overflow tests.unit.test_pgv_png_overflow_recovery tests.unit.test_pgv_svis_transport tests.unit.test_pgv_overflow_route_delta -v
+DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using python library for writing JSON byte strings
+test_bound_ack_round_trips_the_real_child_error_protocol (tests.unit.test_pgv_png_overflow.RejectionProof.test_bound_ack_round_trips_the_real_child_error_protocol) ... ok
+test_only_owned_print_call_and_bound_completion_can_settle (tests.unit.test_pgv_png_overflow.RejectionProof.test_only_owned_print_call_and_bound_completion_can_settle) ... ok
+test_only_one_original_request_rejection_is_evidence (tests.unit.test_pgv_png_overflow_recovery.LegacyRefusalEvidence.test_only_one_original_request_rejection_is_evidence) ... ok
+test_empty_or_skipped_cases_are_not_a_pass (tests.unit.test_pgv_png_overflow_recovery.StrictNativeGate.test_empty_or_skipped_cases_are_not_a_pass) ... ok
+test_missing_runtime_is_not_a_pass (tests.unit.test_pgv_png_overflow_recovery.StrictNativeGate.test_missing_runtime_is_not_a_pass) ... Disposable CISSTAT_AUTH_TEST_DSN and real CISSTAT_TEST_CHROMIUM_PATH required; no tests ran.
+Disposable CISSTAT_AUTH_TEST_DSN and real CISSTAT_TEST_CHROMIUM_PATH required; no tests ran.
+Disposable CISSTAT_AUTH_TEST_DSN and real CISSTAT_TEST_CHROMIUM_PATH required; no tests ran.
+ok
+test_explicit_uds_and_legacy_tcp_still_use_normal_admission (tests.unit.test_pgv_svis_transport.PrintTransportAdmission.test_explicit_uds_and_legacy_tcp_still_use_normal_admission) ... ok
+test_foreign_account_is_denied_before_transport_disclosure (tests.unit.test_pgv_svis_transport.PrintTransportAdmission.test_foreign_account_is_denied_before_transport_disclosure) ... ok
+test_missing_or_blank_transport_refuses_before_admission (tests.unit.test_pgv_svis_transport.PrintTransportAdmission.test_missing_or_blank_transport_refuses_before_admission) ... ok
+test_python_document_render_does_not_require_container_transport (tests.unit.test_pgv_svis_transport.PrintTransportAdmission.test_python_document_render_does_not_require_container_transport) ... ok
+test_exact_two_reviewed_additions_are_accepted (tests.unit.test_pgv_overflow_route_delta.ReviewedRouteDelta.test_exact_two_reviewed_additions_are_accepted) ... ok
+test_removed_and_reclassified_baseline_route_are_rejected (tests.unit.test_pgv_overflow_route_delta.ReviewedRouteDelta.test_removed_and_reclassified_baseline_route_are_rejected) ... ok
+test_unknown_addition_and_missing_expected_addition_are_rejected (tests.unit.test_pgv_overflow_route_delta.ReviewedRouteDelta.test_unknown_addition_and_missing_expected_addition_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.015s
+
+OK
+    $ node node_modules/jest/bin/jest.js --runInBand --runTestsByPath scripts/pgv_png_overflow/layout.test.tsx scripts/pgv_png_overflow/navigation.test.tsx packages/ui/lib/visualExportRegistry.coverage.test.ts
+
+Test Suites: 3 passed, 3 total
+Tests:       25 passed, 25 total
+Snapshots:   0 total
+Time:        7.01 s
+Ran all test suites within paths "scripts/pgv_png_overflow/layout.test.tsx", "scripts/pgv_png_overflow/navigation.test.tsx", "packages/ui/lib/visualExportRegistry.coverage.test.ts".
+    $ /workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-a6595f7/../CISStat-TS-Analysis/.venv/bin/python scripts/pgv_png_overflow/check_routes.py
+DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using python library for writing JSON byte strings
+{"status": "ok", "actual_api": 290, "inventory_api": 290, "registry_bindings": 294, "inventory_entries": 683, "added": [], "missing": []}
+{"status": "ok", "added": ["api:POST:/v1/admin/resources/diagnostics", "api:POST:/v1/documentation/runs/{run_id}/passport-sources/recover"], "removed": [], "existing_route_semantics_preserved": true, "response_change": "optional latest_job metadata per print revision; existing GET"}
+--- pgv-png-overflow: PASS (18.9 c)
+
+=== ГЕЙТ admin-resources (admin_resources.yml contracts) — Named administrator self/email quotas, exact CU, idempotency and reviewed routes
+    $ /workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-a6595f7/../CISStat-TS-Analysis/.venv/bin/python -m unittest tests.unit.test_admin_resources tests.unit.test_admin_resources_gates tests.unit.test_admin_unlimited tests.unit.test_arp00_diagnostics tests.unit.test_arp01_contract tests.unit.test_arp02_diagnostics -v
+test_credit_expiry_requires_credit (tests.unit.test_admin_resources.ResourceContracts.test_credit_expiry_requires_credit) ... ok
+test_self_or_normalized_email_exclusive (tests.unit.test_admin_resources.ResourceContracts.test_self_or_normalized_email_exclusive) ... ok
+test_strict_numeric_limits_and_no_client_authority (tests.unit.test_admin_resources.ResourceContracts.test_strict_numeric_limits_and_no_client_authority) ... ok
+test_missing_dsn_fails (tests.unit.test_admin_resources_gates.StrictGate.test_missing_dsn_fails) ... Set CISSTAT_AUTH_TEST_DSN to a disposable PostgreSQL database; no tests ran.
+ok
+test_skips_and_empty_are_not_green (tests.unit.test_admin_resources_gates.StrictGate.test_skips_and_empty_are_not_green) ... Required native suite is empty; no PASS evidence.
+Required native suite is empty; no PASS evidence.
+ok
+test_explicit_null_contract_but_never_role_or_usage_assertions (tests.unit.test_admin_unlimited.NullableConcurrency.test_explicit_null_contract_but_never_role_or_usage_assertions) ... ok
+test_finite_restore_below_existing_holds_still_refused (tests.unit.test_admin_unlimited.NullableConcurrency.test_finite_restore_below_existing_holds_still_refused) ... ok
+test_new_hold_is_accounted_under_null_and_full_finite_is_rejected (tests.unit.test_admin_unlimited.NullableConcurrency.test_new_hold_is_accounted_under_null_and_full_finite_is_rejected) ... ok
+test_only_internal_root_not_role_or_shared_chain (tests.unit.test_admin_unlimited.NullableConcurrency.test_only_internal_root_not_role_or_shared_chain) ... ok
+test_null_is_not_a_commercial_cu_or_ordinary_account_bypass (tests.unit.test_admin_unlimited.TrustedNullablePolicy.test_null_is_not_a_commercial_cu_or_ordinary_account_bypass) ... ok
+test_null_never_rewrites_usage_and_finite_25_is_persisted (tests.unit.test_admin_unlimited.TrustedNullablePolicy.test_null_never_rewrites_usage_and_finite_25_is_persisted) ... ok
+test_expiry_is_half_open_and_instants_are_timezone_independent (tests.unit.test_arp00_diagnostics.LifetimeBoundaryTests.test_expiry_is_half_open_and_instants_are_timezone_independent) ... ok
+test_bad_arguments_never_echo_values (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_bad_arguments_never_echo_values) ... ok
+test_driver_error_and_invalid_dsn_do_not_escape (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_driver_error_and_invalid_dsn_do_not_escape) ... ok
+test_no_dsn_is_safe_failure (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_no_dsn_is_safe_failure) ... ok
+test_selection_needed_is_nonzero_but_keeps_safe_candidates (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_selection_needed_is_nonzero_but_keeps_safe_candidates) ... ok
+test_missing_arp00_suite_is_not_masked_by_existing_native_tests (tests.unit.test_arp00_diagnostics.StrictRegressionGateTests.test_missing_arp00_suite_is_not_masked_by_existing_native_tests) ... Required native suite is empty; no PASS evidence.
+ok
+test_skipped_arp00_evidence_is_not_a_pass (tests.unit.test_arp00_diagnostics.StrictRegressionGateTests.test_skipped_arp00_evidence_is_not_a_pass) ... ok
+test_edit_policy_is_separate_from_issue_and_rejects_access_side_effect_claims (tests.unit.test_arp01_contract.CommandContractTests.test_edit_policy_is_separate_from_issue_and_rejects_access_side_effect_claims) ... ok
+test_missing_null_zero_and_unlimited_are_not_interchangeable (tests.unit.test_arp01_contract.CommandContractTests.test_missing_null_zero_and_unlimited_are_not_interchangeable) ... ok
+test_monetary_limits_and_source_versions_are_explicit_and_integer (tests.unit.test_arp01_contract.CommandContractTests.test_monetary_limits_and_source_versions_are_explicit_and_integer) ... ok
+test_multi_acknowledgment_is_bound_to_account_and_shared_source_is_explicit (tests.unit.test_arp01_contract.CommandContractTests.test_multi_acknowledgment_is_bound_to_account_and_shared_source_is_explicit) ... ok
+test_no_service_plan_role_features_payment_or_backdating_in_personal_commands (tests.unit.test_arp01_contract.CommandContractTests.test_no_service_plan_role_features_payment_or_backdating_in_personal_commands) ... ok
+test_strict_safe_json_rejects_duplicates_nonfinite_and_bad_versions (tests.unit.test_arp01_contract.CommandContractTests.test_strict_safe_json_rejects_duplicates_nonfinite_and_bad_versions) ... ok
+test_utc_canonicalization_and_fingerprint_are_semantic_not_json_field_order (tests.unit.test_arp01_contract.CommandContractTests.test_utc_canonicalization_and_fingerprint_are_semantic_not_json_field_order) ... ok
+test_funding_source_cannot_assert_grant_or_nonroot_as_sponsor (tests.unit.test_arp01_contract.SerializationBoundaryTests.test_funding_source_cannot_assert_grant_or_nonroot_as_sponsor) ... ok
+test_invalid_construct_does_not_emit_serializer_payload_warning (tests.unit.test_arp01_contract.SerializationBoundaryTests.test_invalid_construct_does_not_emit_serializer_payload_warning) ... ok
+test_missing_arp01_suite_cannot_hide_behind_admin_resources_and_arp00 (tests.unit.test_arp01_contract.StrictNativeCoverageTests.test_missing_arp01_suite_cannot_hide_behind_admin_resources_and_arp00) ... Required native suite is empty; no PASS evidence.
+ok
+test_all_cas_and_target_bindings_are_checked (tests.unit.test_arp01_contract.TransitionContractTests.test_all_cas_and_target_bindings_are_checked) ... ok
+test_contract_objects_are_revalidated_even_after_model_construct (tests.unit.test_arp01_contract.TransitionContractTests.test_contract_objects_are_revalidated_even_after_model_construct) ... ok
+test_multi_affects_whole_account_and_cannot_bypass_ack_using_mono_claim (tests.unit.test_arp01_contract.TransitionContractTests.test_multi_affects_whole_account_and_cannot_bypass_ack_using_mono_claim) ... ok
+test_no_credit_cannot_reuse_expired_trial_and_purchased_balance_is_only_existing_money (tests.unit.test_arp01_contract.TransitionContractTests.test_no_credit_cannot_reuse_expired_trial_and_purchased_balance_is_only_existing_money) ... ok
+test_no_lifecycle_unblock_hidden_in_issue (tests.unit.test_arp01_contract.TransitionContractTests.test_no_lifecycle_unblock_hidden_in_issue) ... ok
+test_period_boundaries_month_rollover_and_no_implicit_sponsor_extension (tests.unit.test_arp01_contract.TransitionContractTests.test_period_boundaries_month_rollover_and_no_implicit_sponsor_extension) ... ok
+test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period (tests.unit.test_arp01_contract.TransitionContractTests.test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period) ... ok
+test_usage_caps_and_quiescence_preserve_old_holds (tests.unit.test_arp01_contract.TransitionContractTests.test_usage_caps_and_quiescence_preserve_old_holds) ... ok
+test_vm_case_total_twenty_means_ten_more_and_old_cu_never_revive (tests.unit.test_arp01_contract.TransitionContractTests.test_vm_case_total_twenty_means_ten_more_and_old_cu_never_revive) ... ok
+test_exact_expiry_and_offset_equivalence (tests.unit.test_arp02_diagnostics.DiagnosticContracts.test_exact_expiry_and_offset_equivalence) ... ok
+test_existing_identity_reads_keep_lock_by_default (tests.unit.test_arp02_diagnostics.DiagnosticContracts.test_existing_identity_reads_keep_lock_by_default) ... ok
+test_lookup_cannot_claim_actor_lifecycle_or_permission (tests.unit.test_arp02_diagnostics.DiagnosticContracts.test_lookup_cannot_claim_actor_lifecycle_or_permission) ... ok
+test_no_lock_mode_cannot_touch_sessions_or_authorize_mutation (tests.unit.test_arp02_diagnostics.DiagnosticContracts.test_no_lock_mode_cannot_touch_sessions_or_authorize_mutation) ... ok
+test_response_rejects_raw_reason_strings_and_payload (tests.unit.test_arp02_diagnostics.DiagnosticContracts.test_response_rejects_raw_reason_strings_and_payload) ... ok
+test_missing_arp02_native_suite_is_not_masked_by_three_existing_suites (tests.unit.test_arp02_diagnostics.StrictDiagnosticGate.test_missing_arp02_native_suite_is_not_masked_by_three_existing_suites) ... Required native suite is empty; no PASS evidence.
+ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 0.042s
+
+OK
+    $ node node_modules/jest/bin/jest.js --runInBand --runTestsByPath packages/ui/components/AdminResources.test.tsx packages/ui/components/AccountDiagnostics.test.tsx packages/ui/server/adminDiagnosticsProxy.test.ts packages/ui/lib/visualExportRegistry.coverage.test.ts
+
+Test Suites: 4 passed, 4 total
+Tests:       37 passed, 37 total
+Snapshots:   0 total
+Time:        4.349 s
+Ran all test suites within paths "packages/ui/components/AdminResources.test.tsx", "packages/ui/components/AccountDiagnostics.test.tsx", "packages/ui/server/adminDiagnosticsProxy.test.ts", "packages/ui/lib/visualExportRegistry.coverage.test.ts".
+    $ /workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-a6595f7/../CISStat-TS-Analysis/.venv/bin/python scripts/admin_resources/check_routes.py
+DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using python library for writing JSON byte strings
+{"status": "ok", "actual_api": 290, "inventory_api": 290, "registry_bindings": 294, "inventory_entries": 683, "added": [], "missing": []}
+{"status": "ok", "added": ["api:GET:/v1/admin/resources/accounts/{account_id}", "api:POST:/v1/admin/resources/accounts/{account_id}/allocations", "api:POST:/v1/admin/resources/diagnostics", "api:POST:/v1/admin/resources/lookup", "api:POST:/v1/documentation/runs/{run_id}/passport-sources/recover", "page:embedded:/admin/resources", "page:standalone:/admin/resources"], "existing_route_semantics_preserved": true}
+    $ /workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-a6595f7/../CISStat-TS-Analysis/.venv/bin/python scripts/arp01/check_contract.py --check
+ARP-01 schemas/examples: PASS (contract only; no runtime effect)
+--- admin-resources: PASS (13.5 c)
+
+=== ГЕЙТ auth00 (auth00.yml) — AUTH-00 inventory + Git snapshot parity (default INDEX)
+    AUTH-00 full log: /workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-a6595f7/logs/local_gates/auth00.log
+    $ /workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-a6595f7/../CISStat-TS-Analysis/.venv/bin/python scripts/auth00/check_committed.py --target index
+auth00 INDEX-parity: ok (610 discovery surfaces; full reviewed inventory/source parity)
+    $ /workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-a6595f7/../CISStat-TS-Analysis/.venv/bin/python -m unittest discover -s tests/unit -p test_auth00*.py -v
+test_auth02_requirements_declare_pgserver (test_auth00_ci_workflows.Auth02RestartDurabilityContractTests.test_auth02_requirements_declare_pgserver) ... ok
+test_auth02_restart_probe_is_a_self_managed_roundtrip_step (test_auth00_ci_workflows.Auth02RestartDurabilityContractTests.test_auth02_restart_probe_is_a_self_managed_roundtrip_step) ... ok
+test_auth02_workflow_never_restarts_the_service_container (test_auth00_ci_workflows.Auth02RestartDurabilityContractTests.test_auth02_workflow_never_restarts_the_service_container) ... ok
+test_job_level_env_uses_only_available_contexts (test_auth00_ci_workflows.CiWorkflowContextTests.test_job_level_env_uses_only_available_contexts) ... ok
+test_service_env_uses_only_available_contexts (test_auth00_ci_workflows.CiWorkflowContextTests.test_service_env_uses_only_available_contexts) ... ok
+test_workflow_inventory (test_auth00_ci_workflows.CiWorkflowContextTests.test_workflow_inventory) ... ok
+test_auth06_migration_manifest_contains_only_application_sources (test_auth00_inventory.InventoryTests.test_auth06_migration_manifest_contains_only_application_sources) ... ok
+test_binary_fingerprint_does_not_normalize_crlf (test_auth00_inventory.InventoryTests.test_binary_fingerprint_does_not_normalize_crlf) ... ok
+test_binding_threat_reference_must_exist (test_auth00_inventory.InventoryTests.test_binding_threat_reference_must_exist) ... ok
+test_changed_next_proxy_requires_review (test_auth00_inventory.InventoryTests.test_changed_next_proxy_requires_review) ... ok
+test_crlf_checkout_does_not_change_source_fingerprints (test_auth00_inventory.InventoryTests.test_crlf_checkout_does_not_change_source_fingerprints) ... ok
+test_disabled_docs_do_not_invent_framework_routes (test_auth00_inventory.InventoryTests.test_disabled_docs_do_not_invent_framework_routes) ... ok
+test_duplicate_method_path_fails (test_auth00_inventory.InventoryTests.test_duplicate_method_path_fails) ... ok
+test_dynamic_path_is_not_silently_ignored (test_auth00_inventory.InventoryTests.test_dynamic_path_is_not_silently_ignored) ... ok
+test_factory_expands_both_mounts_without_losing_key_gate (test_auth00_inventory.InventoryTests.test_factory_expands_both_mounts_without_losing_key_gate) ... ok
+test_foreign_asgi_root_requires_review (test_auth00_inventory.InventoryTests.test_foreign_asgi_root_requires_review) ... ok
+test_foreign_http_server_requires_review (test_auth00_inventory.InventoryTests.test_foreign_http_server_requires_review) ... ok
+test_functional_route_registration_is_not_silently_skipped (test_auth00_inventory.InventoryTests.test_functional_route_registration_is_not_silently_skipped) ... ok
+test_generic_model_jobs_are_classified_as_tuning (test_auth00_inventory.InventoryTests.test_generic_model_jobs_are_classified_as_tuning) ... ok
+test_guard_body_change_invalidates_snapshot (test_auth00_inventory.InventoryTests.test_guard_body_change_invalidates_snapshot) ... ok
+test_installed_typescript_does_not_change_repository_inventory (test_auth00_inventory.InventoryTests.test_installed_typescript_does_not_change_repository_inventory) ... ok
+test_invalid_methods_cannot_be_split_into_characters (test_auth00_inventory.InventoryTests.test_invalid_methods_cannot_be_split_into_characters) ... ok
+test_manual_extra_cannot_invent_an_http_route (test_auth00_inventory.InventoryTests.test_manual_extra_cannot_invent_an_http_route) ... ok
+test_method_path_prefix_and_dependencies (test_auth00_inventory.InventoryTests.test_method_path_prefix_and_dependencies) ... ok
+test_named_bypass_surfaces_are_present (test_auth00_inventory.InventoryTests.test_named_bypass_surfaces_are_present) ... ok
+test_nested_router_and_multiple_methods (test_auth00_inventory.InventoryTests.test_nested_router_and_multiple_methods) ... ok
+test_new_registration_form_requires_collector_review (test_auth00_inventory.InventoryTests.test_new_registration_form_requires_collector_review) ... ok
+test_new_route_cannot_inherit_a_generic_allow_classification (test_auth00_inventory.InventoryTests.test_new_route_cannot_inherit_a_generic_allow_classification) ... ok
+test_pgv09_pgv10_documentation_surfaces_are_honestly_classified (test_auth00_inventory.InventoryTests.test_pgv09_pgv10_documentation_surfaces_are_honestly_classified) ... ok
+test_pgv13_uds_watchdog_is_control_not_render_authority (test_auth00_inventory.InventoryTests.test_pgv13_uds_watchdog_is_control_not_render_authority) ... ok
+test_policy_drift_and_unclassified_entry_are_rejected (test_auth00_inventory.InventoryTests.test_policy_drift_and_unclassified_entry_are_rejected) ... ok
+test_policy_threat_reference_must_exist (test_auth00_inventory.InventoryTests.test_policy_threat_reference_must_exist) ... ok
+test_real_new_route_has_no_review_binding (test_auth00_inventory.InventoryTests.test_real_new_route_has_no_review_binding) ... ok
+test_repository_snapshot_and_all_entries_classified (test_auth00_inventory.InventoryTests.test_repository_snapshot_and_all_entries_classified) ... ok
+test_review_cannot_overwrite_a_discovered_path (test_auth00_inventory.InventoryTests.test_review_cannot_overwrite_a_discovered_path) ... ok
+test_reviewed_application_source_change_still_invalidates_snapshot (test_auth00_inventory.InventoryTests.test_reviewed_application_source_change_still_invalidates_snapshot) ... ok
+test_reviewed_cjs_crlf_is_portable_but_content_change_fails (test_auth00_inventory.InventoryTests.test_reviewed_cjs_crlf_is_portable_but_content_change_fails) ... ok
+test_reviewed_dependency_sources_require_catalogue_correction (test_auth00_inventory.InventoryTests.test_reviewed_dependency_sources_require_catalogue_correction) ... ok
+test_reviewed_dockerfile_crlf_is_portable_but_content_drift_fails (test_auth00_inventory.InventoryTests.test_reviewed_dockerfile_crlf_is_portable_but_content_drift_fails) ... ok
+test_reviewed_env_example_crlf_portable_content_change_fails (test_auth00_inventory.InventoryTests.test_reviewed_env_example_crlf_portable_content_change_fails) ... ok
+test_reviewed_password_blocklist_fingerprint_is_checkout_portable (test_auth00_inventory.InventoryTests.test_reviewed_password_blocklist_fingerprint_is_checkout_portable) ... ok
+test_reviewed_sql_fingerprint_is_checkout_portable (test_auth00_inventory.InventoryTests.test_reviewed_sql_fingerprint_is_checkout_portable) ... ok
+test_shared_next_proxy_discovery (test_auth00_inventory.InventoryTests.test_shared_next_proxy_discovery) ... ok
+test_trailing_slash_is_a_distinct_route (test_auth00_inventory.InventoryTests.test_trailing_slash_is_a_distinct_route) ... ok
+test_unmounted_router_fails (test_auth00_inventory.InventoryTests.test_unmounted_router_fails) ... ok
+test_utf8_bom_is_supported (test_auth00_inventory.InventoryTests.test_utf8_bom_is_supported) ... ok
+test_auth00_checks_prepared_snapshot_before_slow_unit_suite (test_auth00_local_output.LocalOutputTests.test_auth00_checks_prepared_snapshot_before_slow_unit_suite) ... ok
+test_failed_step_and_unicode_output_saved_without_losing_exit (test_auth00_local_output.LocalOutputTests.test_failed_step_and_unicode_output_saved_without_losing_exit) ... ok
+test_other_gate_keeps_original_execution_and_creates_no_auth00_log (test_auth00_local_output.LocalOutputTests.test_other_gate_keeps_original_execution_and_creates_no_auth00_log) ... ok
+test_passed_auth00_log_contains_all_steps (test_auth00_local_output.LocalOutputTests.test_passed_auth00_log_contains_all_steps) ... ok
+test_real_cp1252_console_supports_heading_child_output_and_failure_summary (test_auth00_local_output.LocalOutputTests.test_real_cp1252_console_supports_heading_child_output_and_failure_summary) ... ok
+test_summary_does_not_prescribe_staging_for_worktree_drift (test_auth00_local_output.LocalOutputTests.test_summary_does_not_prescribe_staging_for_worktree_drift) ... ok
+test_summary_repeats_snapshot_failure_and_manual_staging_hint (test_auth00_local_output.LocalOutputTests.test_summary_repeats_snapshot_failure_and_manual_staging_hint) ... ok
+test_cjs_line_endings_match_both_ways_without_staging_or_hiding_drift (test_auth00_precommit.PrecommitTests.test_cjs_line_endings_match_both_ways_without_staging_or_hiding_drift) ... ok
+test_crlf_index_dockerfile_matches_lf_worktree (test_auth00_precommit.PrecommitTests.test_crlf_index_dockerfile_matches_lf_worktree) ... ok
+test_crlf_index_env_example_matches_lf_worktree_without_staging (test_auth00_precommit.PrecommitTests.test_crlf_index_env_example_matches_lf_worktree_without_staging) ... ok
+test_crlf_worktree_matches_lf_index (test_auth00_precommit.PrecommitTests.test_crlf_worktree_matches_lf_index) ... ok
+test_empty_index_is_not_pass (test_auth00_precommit.PrecommitTests.test_empty_index_is_not_pass) ... ok
+test_format_only_drift_is_explicit_and_still_fails (test_auth00_precommit.PrecommitTests.test_format_only_drift_is_explicit_and_still_fails) ... ok
+test_head_does_not_silently_fall_back_to_index (test_auth00_precommit.PrecommitTests.test_head_does_not_silently_fall_back_to_index) ... ok
+test_ignored_page_still_blocks_pass (test_auth00_precommit.PrecommitTests.test_ignored_page_still_blocks_pass) ... ok
+test_index_drift_names_partial_staging_and_source (test_auth00_precommit.PrecommitTests.test_index_drift_names_partial_staging_and_source) ... ok
+test_invalid_inventory_drift_has_context_without_traceback (test_auth00_precommit.PrecommitTests.test_invalid_inventory_drift_has_context_without_traceback) ... ok
+test_local_gate_target_is_explicit_and_does_not_mutate_commands (test_auth00_precommit.PrecommitTests.test_local_gate_target_is_explicit_and_does_not_mutate_commands) ... ok
+test_partially_staged_source_with_old_inventory_fails (test_auth00_precommit.PrecommitTests.test_partially_staged_source_with_old_inventory_fails) ... ok
+test_staged_before_first_commit_passes_without_changing_index (test_auth00_precommit.PrecommitTests.test_staged_before_first_commit_passes_without_changing_index) ... ok
+test_unstaged_guard_change_with_same_routes_fails (test_auth00_precommit.PrecommitTests.test_unstaged_guard_change_with_same_routes_fails) ... ok
+test_untracked_reviewed_helper_cannot_be_left_out (test_auth00_precommit.PrecommitTests.test_untracked_reviewed_helper_cannot_be_left_out) ... ok
+test_worktree_drift_names_source_before_index_is_checked (test_auth00_precommit.PrecommitTests.test_worktree_drift_names_source_before_index_is_checked) ... ok
+
+----------------------------------------------------------------------
+Ran 69 tests in 41.678s
+
+OK
+    $ /workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-a6595f7/../CISStat-TS-Analysis/.venv/bin/python scripts/auth00/inventory.py --check
+{"status": "ok", "counts": {"api": 290, "framework": 8, "internal_operation": 44, "legacy_authority": 1, "legacy_widget": 250, "page": 43, "proxy": 2, "renderer": 4, "static_asset": 1, "storage": 20, "task_alias": 4, "transport": 3, "worker": 13}, "entries": 683}
+    $ /workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-a6595f7/../CISStat-TS-Analysis/.venv/bin/python scripts/auth00/check_committed.py --target index
+auth00 INDEX-parity: ok (610 discovery surfaces; full reviewed inventory/source parity)
+--- auth00: PASS (71.9 c)
+
+=== ГЕЙТ jest (jest.yml) — All Jest tests + renderer build + typecheck:all
+    (установка зависимостей пропущена: --skip-install)
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/npm run test:ci
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test:ci
+> jest --ci --maxWorkers=2 --json --outputFile=jest-results.json
+
+{"ts_level":"info","event":"render_cancelled","renderer_version":"print-renderer/1","request_id":"smoke-cyrillic"}
+{"ts_level":"info","event":"render_ok","renderer_version":"print-renderer/1","request_id":"pgv:djob-87b193f2712f485788c53ad7b05469ba","profile":"figure-landscape","width":2400,"height":1500,"bytes":11,"duration_ms":1,"sha256":"fixture","sanitizer_warnings":0}
+{"ts_level":"info","event":"render_ok","renderer_version":"print-renderer/1","request_id":"pgv:djob-87b193f2712f485788c53ad7b05469ba","profile":"figure-landscape","width":2400,"height":1500,"bytes":11,"duration_ms":1,"sha256":"fixture","sanitizer_warnings":0}
+{"ts_level":"info","event":"render_ok","renderer_version":"print-renderer/1","request_id":"pgv:djob-87b193f2712f485788c53ad7b05469ba","profile":"figure-landscape","width":2400,"height":1500,"bytes":11,"duration_ms":1,"sha256":"fixture","sanitizer_warnings":0}
+{"ts_level":"info","event":"render_ok","renderer_version":"print-renderer/1","request_id":"pgv:djob-87b193f2712f485788c53ad7b05469ba","profile":"figure-landscape","width":2400,"height":1500,"bytes":11,"duration_ms":1,"sha256":"fixture","sanitizer_warnings":0}
+
+Test Suites: 1 skipped, 318 passed, 318 of 319 total
+Tests:       2 skipped, 3651 passed, 3653 total
+Snapshots:   0 total
+Time:        130.417 s
+Ran all test suites.
+Test results written to: jest-results.json
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/npm run build --workspace=@cisstat/print-renderer
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @cisstat/print-renderer@0.1.0 build
+> tsc -p tsconfig.build.json
+
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/npm run typecheck:all
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> typecheck:all
+> npm run typecheck:clean && npm run typecheck --workspace=@cisstat/ts-analysis-embedded && npm run typecheck --workspace=@cisstat/ts-analysis-standalone
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> typecheck:clean
+> node -e "const f=require('fs');['apps/embedded/.next','apps/standalone/.next'].forEach(p=>f.rmSync(p,{recursive:true,force:true}))"
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @cisstat/ts-analysis-embedded@0.1.0 typecheck
+> tsc --noEmit
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @cisstat/ts-analysis-standalone@0.1.0 typecheck
+> tsc --noEmit
+
+--- jest: PASS (160.1 c)
+
+=== СВОДКА ===
+  PASS  pgv-png-overflow    18.9 c
+  PASS  admin-resources    13.5 c
+  PASS  auth00     71.9 c
+  PASS  jest      160.1 c
+
+ИТОГ: выбранные гейты зелёные

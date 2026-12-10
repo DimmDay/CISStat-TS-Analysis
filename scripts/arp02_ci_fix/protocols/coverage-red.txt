@@ -1,0 +1,62 @@
+FAIL packages/ui/lib/visualExportRegistry.coverage.test.ts
+  ● PGV-00: coverage-оракул — unknown scientific site blocks CERT › каждый файл с научным рендер-паттерном зарегистрирован или исключён с причиной
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "packages/ui/components/AccountDiagnostics.tsx [html-table]",
+    + ]
+
+      311 |       }
+      312 |     }
+    > 313 |     expect(unknown).toEqual([]);
+          |                     ^
+      314 |   });
+      315 |
+      316 |   it("ARP-02: таблица доступа — точное ops_admin исключение, научные сайты сохраняют denominator", () => {
+
+      at Object.<anonymous> (packages/ui/lib/visualExportRegistry.coverage.test.ts:313:21)
+
+  ● PGV-00: coverage-оракул — unknown scientific site blocks CERT › ARP-02: таблица доступа — точное ops_admin исключение, научные сайты сохраняют denominator
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "ops_admin"
+    Received: undefined
+
+      317 |     const file = "packages/ui/components/AccountDiagnostics.tsx";
+      318 |     const exclusion = VISUAL_RENDER_SITE_EXCLUSIONS.find((item) => item.targets.includes(file));
+    > 319 |     expect(exclusion?.reason_class).toBe("ops_admin");
+          |                                     ^
+      320 |     expect(exclusion?.reason).toMatch(/ARP-02/);
+      321 |     expect(excludedFiles.has(file)).toBe(true);
+      322 |     expect(covered.has(file)).toBe(false);
+
+      at Object.<anonymous> (packages/ui/lib/visualExportRegistry.coverage.test.ts:319:37)
+
+  ● PGV-00: coverage-оракул — unknown scientific site blocks CERT › все 58 эталонных pattern-совпадений разведены по реестру/исключениям (baseline PGV-00)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 65
+    Received: 64
+
+      342 |     expect(scanned.size).toBeGreaterThanOrEqual(58);
+      343 |     const classified = [...scanned.keys()].filter((f) => covered.has(f) || excludedFiles.has(f));
+    > 344 |     expect(classified.length).toBe(scanned.size);
+          |                               ^
+      345 |   });
+      346 |
+      347 |   it("исключения явны: у каждого файла-исключения есть причина и класс", () => {
+
+      at Object.<anonymous> (packages/ui/lib/visualExportRegistry.coverage.test.ts:344:31)
+
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 14 passed, 17 total
+Snapshots:   0 total
+Time:        2.945 s
+Ran all test suites within paths "packages/ui/lib/visualExportRegistry.coverage.test.ts".

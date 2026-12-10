@@ -313,6 +313,18 @@ describe("PGV-00: coverage-оракул — unknown scientific site blocks CERT"
     expect(unknown).toEqual([]);
   });
 
+  it("ARP-02: таблица доступа — точное ops_admin исключение, научные сайты сохраняют denominator", () => {
+    const file = "packages/ui/components/AccountDiagnostics.tsx";
+    const exclusion = VISUAL_RENDER_SITE_EXCLUSIONS.find((item) => item.targets.includes(file));
+    expect(exclusion?.reason_class).toBe("ops_admin");
+    expect(exclusion?.reason).toMatch(/ARP-02/);
+    expect(excludedFiles.has(file)).toBe(true);
+    expect(covered.has(file)).toBe(false);
+    expect(VISUAL_SITE_REGISTRY).toHaveLength(92);
+    // No directory-wide wildcard may hide a future scientific render-site.
+    expect(exclusion?.targets.every((target) => !target.includes("*"))).toBe(true);
+  });
+
   it("семейные правила: все файлы научных семейств покрыты (даже без pattern-совпадения)", () => {
     const uncovered: string[] = [];
     for (const file of allFiles) {

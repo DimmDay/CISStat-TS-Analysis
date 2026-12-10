@@ -7,6 +7,41 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from scripts.auth06.check_routes import main as actual
 
+# Each additive route is explicitly reviewed; unrelated future routes still fail.
+EXPECTED_ADDITIONS = frozenset(
+    {
+        "api:POST:/v1/documentation/runs/{run_id}/passport-sources/recover",
+        "api:POST:/v1/admin/resources/diagnostics",
+    }
+)
+SEMANTIC_FIELDS = (
+    "method",
+    "path",
+    "stage",
+    "stage_namespace",
+    "policy",
+    "effects",
+    "canonical_operation",
+    "admission",
+)
+
+
+def validate_changes(base, current):
+    by = lambda doc: {
+        e["id"]: e for e in doc["entries"] if e["kind"] in {"api", "page"}
+    }
+    a, b = by(base), by(current)
+    added = set(b) - set(a)
+    assert added == EXPECTED_ADDITIONS, {
+        "unexpected_added": sorted(added - EXPECTED_ADDITIONS),
+        "missing_added": sorted(EXPECTED_ADDITIONS - added),
+    }
+    assert not set(a) - set(b), {"removed": sorted(set(a) - set(b))}
+    for entry_id in a:
+        for field in SEMANTIC_FIELDS:
+            assert a[entry_id].get(field) == b[entry_id].get(field), (entry_id, field)
+    return sorted(added)
+
 
 def main():
     actual()
@@ -25,30 +60,12 @@ def main():
     current = json.loads(
         (ROOT / "docs/auth00/inventory.json").read_text(encoding="utf8")
     )
-    by = lambda doc: {
-        e["id"]: e for e in doc["entries"] if e["kind"] in {"api", "page"}
-    }
-    a, b = by(base), by(current)
-    added = {"api:POST:/v1/documentation/runs/{run_id}/passport-sources/recover"}
-    assert set(b) - set(a) == added
-    assert not set(a) - set(b)
-    for id in a:
-        for field in (
-            "method",
-            "path",
-            "stage",
-            "stage_namespace",
-            "policy",
-            "effects",
-            "canonical_operation",
-            "admission",
-        ):
-            assert a[id].get(field) == b[id].get(field), (id, field)
+    added = validate_changes(base, current)
     print(
         json.dumps(
             {
                 "status": "ok",
-                "added": sorted(added),
+                "added": added,
                 "removed": [],
                 "existing_route_semantics_preserved": True,
                 "response_change": "optional latest_job metadata per print revision; existing GET",

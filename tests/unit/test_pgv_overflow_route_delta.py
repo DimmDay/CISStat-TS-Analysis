@@ -1,0 +1,72 @@
+"""Exact reviewed additions must not turn into a permissive route-drift check."""
+
+import copy
+import unittest
+from scripts.pgv_png_overflow.check_routes import validate_changes
+
+
+def documents():
+    shared = dict(
+        id="api:GET:/shared",
+        kind="api",
+        method="GET",
+        path="/shared",
+        stage="platform",
+        stage_namespace="service",
+        policy="protected",
+        effects=["read"],
+        canonical_operation="shared.read",
+        admission="named authority",
+    )
+    additions = [
+        dict(id=x, kind="api", method="POST", path=x.split(":", 2)[-1])
+        for x in (
+            "api:POST:/v1/documentation/runs/{run_id}/passport-sources/recover",
+            "api:POST:/v1/admin/resources/diagnostics",
+        )
+    ]
+    return {"entries": [shared]}, {"entries": [copy.deepcopy(shared), *additions]}
+
+
+class ReviewedRouteDelta(unittest.TestCase):
+    def test_exact_two_reviewed_additions_are_accepted(self):
+        base, current = documents()
+        self.assertEqual(
+            validate_changes(base, current),
+            sorted(x["id"] for x in current["entries"][1:]),
+        )
+
+    def test_unknown_addition_and_missing_expected_addition_are_rejected(self):
+        base, current = documents()
+        for change in ("unknown", "missing"):
+            mutated = copy.deepcopy(current)
+            if change == "unknown":
+                mutated["entries"].append(dict(id="api:POST:/unreviewed", kind="api"))
+            else:
+                mutated["entries"].pop()
+            with self.subTest(change=change), self.assertRaises(
+                AssertionError
+            ) as failure:
+                validate_changes(base, mutated)
+            self.assertIn("added", str(failure.exception))
+
+    def test_removed_and_reclassified_baseline_route_are_rejected(self):
+        base, current = documents()
+        removed = copy.deepcopy(current)
+        removed["entries"].pop(0)
+        with self.assertRaises(AssertionError):
+            validate_changes(base, removed)
+        for field in (
+            "method",
+            "path",
+            "stage",
+            "stage_namespace",
+            "policy",
+            "effects",
+            "canonical_operation",
+            "admission",
+        ):
+            mutated = copy.deepcopy(current)
+            mutated["entries"][0][field] = "changed"
+            with self.subTest(field=field), self.assertRaises(AssertionError):
+                validate_changes(base, mutated)

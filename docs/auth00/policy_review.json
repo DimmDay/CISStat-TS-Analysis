@@ -10331,6 +10331,8 @@
     "packages/ui/components/AccountDiagnostics.test.tsx",
     "tests/unit/test_arp02_diagnostics.py",
     "tests/integration/test_arp02_diagnostics.py",
-    "packages/ui/server/adminDiagnosticsProxy.test.ts"
+    "packages/ui/server/adminDiagnosticsProxy.test.ts",
+    "tests/unit/test_pgv_overflow_route_delta.py",
+    "packages/ui/lib/visualExportRegistry.coverage.test.ts"
   ]
 }

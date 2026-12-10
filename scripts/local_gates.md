@@ -1,5 +1,35 @@
 # Локальные гейты перед передачей в GitHub
 
+## ARP-02 CI repair: PGV route delta и coverage (10.12.2026)
+
+База a6595f7. Два сбоя воспроизводятся на Linux без смены окружения:
+PGV PNG overflow сравнивал routes с98e8018, но explicit reviewed additions
+не содержали POST /v1/admin/resources/diagnostics; PGV00 html-table scan
+видел AccountDiagnostics.tsx, но ops_admin exclusion и JSON-твин не были
+обновлены. Это пропущенные интеграционные классификации ARP-02.
+
+check_routes сохраняет exact additions, запрет removals и все прежние
+semantic-field guards. Unknown/missing addition/removal/old-policy changes
+проверяются tests.unit.test_pgv_overflow_route_delta в pgv-png-overflow.
+AccountDiagnostics включён точным pathname в существующее ops_admin
+исключение с причиной ARP-02. Научные92 sites/12 exclusion groups прежние;
+сканер, denominator и CERT unknown-site refusal не ослаблены. TS/JSON parity
+перегенерирована scripts/pgv00/export_registry.ts.
+
+Coverage oracle дополнительно запускается в targeted pgv-png-overflow и
+admin-resources, чтобы новый admin table не проходил только узкие UI tests.
+Существующие CI workflows используют те же gates, полный jest также проверен.
+AUTH00 inventory fingerprints обновлены; новых/изменённых API routes в этой
+корректирующей поставке нет. Runtime/DDL/transport/financial behavior прежние.
+
+После review/staging файлов поставки:
+`python scripts/local_gates.py --only pgv-png-overflow,admin-resources,jest,auth00 --skip-install`.
+В native PowerShell quoted --only list также допустим. Перед AUTH00 нужен
+INDEX с этими файлами: `git add --pathspec-from-file=scripts/arp02_ci_fix/files.txt`.
+Специальные настройки/переустановка нового ПК для этих двух сбоев не нужны.
+Эта поставка не требует отдельной VM операции; ещё не развёрнутый ARP-02
+включает её в обычный новый committed coherent image release.
+
 ## ARP-02: администраторская диагностика и UX (10.12.2026)
 
 База6f12b51. Default `admin-resources`: новые unit test_arp02_diagnostics и

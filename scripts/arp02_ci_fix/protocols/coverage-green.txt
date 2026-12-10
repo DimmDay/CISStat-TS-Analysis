@@ -1,0 +1,5 @@
+Test Suites: 1 passed, 1 total
+Tests:       17 passed, 17 total
+Snapshots:   0 total
+Time:        2.923 s
+Ran all test suites within paths "packages/ui/lib/visualExportRegistry.coverage.test.ts".

@@ -179,8 +179,8 @@ GATES: list[tuple[str, str, str, list[list[str]]]] = [
         ["node", "node_modules/jest/bin/jest.js", "--runInBand", "--runTestsByPath", "packages/ui/lib/visualExports.svis09.test.ts", "packages/ui/components/svis09-export-wiring.test.tsx", "packages/ui/components/upload-panel-chart-refresh.test.tsx"],
     ]),
     ("pgv-png-overflow", "pgv_png_overflow.yml contracts", "Real frozen SVG geometry, bound terminal refusal and durable job navigation", [
-        [sys.executable,"-m","unittest","tests.unit.test_pgv_png_overflow","tests.unit.test_pgv_png_overflow_recovery","tests.unit.test_pgv_svis_transport","-v"],
-        ["node","node_modules/jest/bin/jest.js","--runInBand","--runTestsByPath","scripts/pgv_png_overflow/layout.test.tsx","scripts/pgv_png_overflow/navigation.test.tsx"],
+        [sys.executable,"-m","unittest","tests.unit.test_pgv_png_overflow","tests.unit.test_pgv_png_overflow_recovery","tests.unit.test_pgv_svis_transport","tests.unit.test_pgv_overflow_route_delta","-v"],
+        ["node","node_modules/jest/bin/jest.js","--runInBand","--runTestsByPath","scripts/pgv_png_overflow/layout.test.tsx","scripts/pgv_png_overflow/navigation.test.tsx", "packages/ui/lib/visualExportRegistry.coverage.test.ts"],
         [sys.executable,"scripts/pgv_png_overflow/check_routes.py"],
     ]),
     ("pgv-png-overflow-native", "pgv_png_overflow.yml native", "Real Chromium frame and native PG guarded child/rejection/recovery; explicit browser and DSN", [
@@ -191,7 +191,7 @@ GATES: list[tuple[str, str, str, list[list[str]]]] = [
     ]),
     ("admin-resources", "admin_resources.yml contracts", "Named administrator self/email quotas, exact CU, idempotency and reviewed routes", [
         [sys.executable, "-m", "unittest", "tests.unit.test_admin_resources", "tests.unit.test_admin_resources_gates", "tests.unit.test_admin_unlimited", "tests.unit.test_arp00_diagnostics", "tests.unit.test_arp01_contract", "tests.unit.test_arp02_diagnostics", "-v"],
-        ["node", "node_modules/jest/bin/jest.js", "--runInBand", "--runTestsByPath", "packages/ui/components/AdminResources.test.tsx", "packages/ui/components/AccountDiagnostics.test.tsx", "packages/ui/server/adminDiagnosticsProxy.test.ts"],
+        ["node", "node_modules/jest/bin/jest.js", "--runInBand", "--runTestsByPath", "packages/ui/components/AdminResources.test.tsx", "packages/ui/components/AccountDiagnostics.test.tsx", "packages/ui/server/adminDiagnosticsProxy.test.ts", "packages/ui/lib/visualExportRegistry.coverage.test.ts"],
         [sys.executable, "scripts/admin_resources/check_routes.py"],
         [sys.executable, "scripts/arp01/check_contract.py", "--check"],
     ]),

@@ -1,0 +1,10 @@
+DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using python library for writing JSON byte strings
+test_exact_two_reviewed_additions_are_accepted (tests.unit.test_pgv_overflow_route_delta.ReviewedRouteDelta.test_exact_two_reviewed_additions_are_accepted) ... ok
+test_removed_and_reclassified_baseline_route_are_rejected (tests.unit.test_pgv_overflow_route_delta.ReviewedRouteDelta.test_removed_and_reclassified_baseline_route_are_rejected) ... ok
+test_unknown_addition_and_missing_expected_addition_are_rejected (tests.unit.test_pgv_overflow_route_delta.ReviewedRouteDelta.test_unknown_addition_and_missing_expected_addition_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
