@@ -710,6 +710,17 @@
         "T12",
         "T15"
       ]
+    },
+    "account.diagnostics": {
+      "observed": "ARP-00 trusted OS/Docker operator reader: isolated PostgreSQL READ ONLY REPEATABLE READ snapshot; allowlisted Account/Identity/membership/trial/scope/budget/wallet facts; explicit selection on ambiguous email/Account. No HTTP, credentials, science payload, mutation, admission or audit writes.",
+      "target": "Preserve operator-only authority and safe output; future named ADMIN diagnostics require separately reviewed authenticated HTTP boundary.",
+      "follow_up": [
+        "AUTH-08"
+      ],
+      "threats": [
+        "T05",
+        "T14"
+      ]
     }
   },
   "entries": {
@@ -8578,6 +8589,17 @@
       ],
       "canonical_operation": "apps.api.routers.documentation:recover_passport_sources_route",
       "admission": "authorize_run_access(write) before durable read/index; no session/science/render admission"
+    },
+    "internal_operation:arp00.account_diagnosis": {
+      "policy": "account.diagnostics",
+      "stage": "platform",
+      "stage_namespace": "service",
+      "resource": "Explicit Account / Identity membership / trial and resource chain / wallet aggregates",
+      "effects": [
+        "read"
+      ],
+      "canonical_operation": "accounts.diagnosis.operator",
+      "admission": "trusted-local-OS-Docker-operator-only; independent-read-only-repeatable-read-connection; no-public-endpoint"
     }
   },
   "extra_surfaces": [
@@ -9623,6 +9645,20 @@
           "symbol": "main"
         }
       ]
+    },
+    {
+      "id": "internal_operation:arp00.account_diagnosis",
+      "kind": "internal_operation",
+      "method": "CLI",
+      "path": "python scripts/arp00/inspect_account.py --email EMAIL [--account-id UUID]; also stdin in existing API container",
+      "operation": "internal_operation:arp00.account_diagnosis",
+      "evidence": [
+        {
+          "source": "scripts/arp00/inspect_account.py",
+          "line": 1,
+          "symbol": "main/read_report"
+        }
+      ]
     }
   ],
   "reviewed_sources": [
@@ -10247,6 +10283,10 @@
     "tests/unit/test_svis11_science_sheet.py",
     "validation/engine.py",
     "tests/integration/test_pgv_passport_sources.py",
-    "docs/pgv_passport_sources.md"
+    "docs/pgv_passport_sources.md",
+    "scripts/arp00/inspect_account.py",
+    "docs/arp00_account_diagnostics.md",
+    "tests/unit/test_arp00_diagnostics.py",
+    "tests/integration/test_arp00_diagnostics.py"
   ]
 }

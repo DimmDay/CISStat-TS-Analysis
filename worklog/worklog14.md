@@ -1329,3 +1329,75 @@ PASS (289 API/681 entries); фактический ASGI check_routes PASS (289 A
 только docs/admin_personal_access_plan_2026-12-10.md и этот журнал; карта
 роутов и scripts/local_gates не требуют изменений. Образы VM для плана
 пересобирать не требуется.
+
+---
+
+## ARP-00 — read-only разбор Account (10.12.2026)
+
+По прямому указанию тимлида выполнена синхронизация до
+fa06b784ebc55ef3e37a1e6cd7a7401473676a70 в отдельном detached worktree;
+предыдущие рабочие изменения сохранены. Изучены AGENTS.md и
+spec_admin_personal_access_plan.md. Реализован только ARP-00:
+операторский reader scripts/arp00/inspect_account.py. ARP-01…08,
+редактирование доступа, новые HTTP/UI и административные writes не входят.
+
+Проект: отдельная PostgreSQL connection, READ ONLY REPEATABLE READ, UTC,
+connect/statement/lock timeouts; существующая schema checksum/trigger chain
+до0039. Ровно allowlist полей Account, Identity/membership, immutable trial
+receipt, bounded root→leaf scopes с starts_at/ends_at, budgets lifetime и
+текущего UTC-месяца, wallet aggregates по source/expiry, counts открытых
+reservations/workers включая uncertain. DSN берётся только внутри процесса
+из штатного ENV; параметра DSN/сырого вывода environment/credentials нет.
+Error boundary не печатает driver/validation inputs/traceback; ошибочные
+аргументы не отражаются в ответе. Свободный текст audit/locked_reason,
+external subjects/issuer, email_hash, session/MFA tokens и scientific payload
+не выбираются. Отдельно показывается только boolean auth entry lockdown.
+
+Email lookup читает также suspended/unverified/revoked/expired факты;
+не объединяет разные subject. Несколько Account требуют явного UUID,
+неоднозначный email не разрешается выбором первого. Можно исследовать
+известный Account напрямую по UUID. Отсутствие результата не создаёт строк.
+Показаны точные причины/уровни lifetime и target: Account отдельно от scope,
+email lookup отдельно от Account selection, wallet/budget наблюдения отдельно
+от runtime admission. Account active/grant expired не объявляется ошибкой
+login. Истёкшие несвипнутые CU не входят в available; новый trial не выдаётся,
+старые lots/receipts/holds/uncertain не меняются. Отчёт не доказывает успешный
+login или доступность произвольной операции: admission=not_evaluated.
+
+TDD: сохранён RED CLI с 8 поведенческими отказами scaffold. Первый native
+RED также сохранён; кроме отсутствующего reader он обнаружил ошибки
+фикстур исторического wallet clock, owner membership и account counters.
+Фикстуры исправлены с соблюдением доменных инвариантов (реальный enroll
+с тестовым clock, второй owner перед revoke, grant budget через policy).
+GREEN: 10 новых native сценариев; полное сравнение всех строк всех auth
+таблиц до/после двух снимков; реальный PG запрет UPDATE в reader;
+конкурентное изменение из другой connection не меняет текущий snapshot;
+stdin и file invocation на отдельной public disposable DB, checksum refusal
+с безопасным кодом. Unit: полуоткрытая граница UTC, безопасные CLI-отказы,
+неполная/skipped native suite не маскируется старыми тестами.
+
+Гейты расширены без ослабления: default admin-resources включает unit ARP-00;
+строгий admin-resources-postgres выполняет старую и новую native suites и
+требует обе непустыми, DSN, отсутствие skip. Существующий CI admin_resources.yml
+подхватывает изменения без нового workflow/dependency. Обновлены
+scripts/local_gates.py/.md, spec и docs/arp00_account_diagnostics.md.
+
+HTTP/page/proxy/API registry не изменены. В policy_review AUTH00 добавлена
+одна read-only operator internal_operation:arp00.account_diagnosis
+(отдельная policy account.diagnostics, T05/T14), обновлены inventory.json/.md
+и fingerprints. Фактический check_routes PASS: API289, bindings293,
+inventory682, added=[], missing=[]; internal_operation43→44.
+AUTH01 generated OpenAPI/TS parity PASS. Local gates admin-resources PASS
+(18 Python tests +11 Jest) и auth00 PASS (69 tests, inventory и INDEX parity).
+Строгий native PG gate PASS:33 tests,0 skips (23 прежних +10 ARP-00).
+CLI build check: py_compile и --help PASS; executable stdin/file smoke PASS.
+Полные runtime/Docker/frontend builds не выполнялись: приложение и Dockerfile
+не меняются. git diff --check PASS; commit/push не выполнялись.
+
+Для VM не нужны rebuild/restart, DDL, drain или новый release bundle.
+После доставки тимлидом и pull reviewed файл передаётся по stdin существующему
+API-контейнеру (команда в docs и чате); DSN остаётся внутри контейнера.
+Конкретные production-данные email обращения не получены: точная причина
+будет установлена по результату этой команды. Реализация reader не является
+утверждением о восстановлении доступа пользователя. Поставка — ZIP только
+новых/изменённых файлов этой задачи с полным worklog14 и протоколами.

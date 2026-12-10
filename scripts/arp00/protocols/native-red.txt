@@ -1,0 +1,93 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+Fugue tests will be initialized with options:
+rootdir: /workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78
+configfile: pytest.ini
+plugins: fugue-0.9.9, anyio-4.16.0, typeguard-4.7.0, platformdirs-4.14.10
+collected 8 items
+
+tests/integration/test_arp00_diagnostics.py FFFFFFFF                     [100%]
+
+=================================== FAILURES ===================================
+_ DiagnosticSQLTests.test_active_account_expired_grant_does_not_explain_login_denial _
+tests/integration/test_arp00_diagnostics.py:86: in test_active_account_expired_grant_does_not_explain_login_denial
+    self.trial()
+tests/integration/test_arp00_diagnostics.py:47: in trial
+    self.assertTrue(enroll(tx.connection, self.store, self.user.subject_id,
+apps/api/authentication/personal_demo.py:174: in enroll
+    issued = wallet.issue_promotional(
+apps/api/billing/wallet.py:709: in issue_promotional
+    expires_at=_validate_expires("promotional", expires_at, now)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/api/billing/wallet.py:127: in _validate_expires
+    raise ValueError("future expiry required")
+E   ValueError: future expiry required
+_ DiagnosticSQLTests.test_expired_trial_is_diagnosed_without_changing_any_row_or_leaking _
+tests/integration/test_arp00_diagnostics.py:60: in test_expired_trial_is_diagnosed_without_changing_any_row_or_leaking
+    self.trial()
+tests/integration/test_arp00_diagnostics.py:47: in trial
+    self.assertTrue(enroll(tx.connection, self.store, self.user.subject_id,
+apps/api/authentication/personal_demo.py:174: in enroll
+    issued = wallet.issue_promotional(
+apps/api/billing/wallet.py:709: in issue_promotional
+    expires_at=_validate_expires("promotional", expires_at, now)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/api/billing/wallet.py:127: in _validate_expires
+    raise ValueError("future expiry required")
+E   ValueError: future expiry required
+_ DiagnosticSQLTests.test_locked_wallet_exhausted_budget_and_scope_pause_are_distinct _
+tests/integration/test_arp00_diagnostics.py:153: in test_locked_wallet_exhausted_budget_and_scope_pause_are_distinct
+    BudgetPolicy(self.store).set_budget(self.account.account_id, 'analysis', limit_units=0, reason='test')
+apps/api/billing/policy.py:151: in set_budget
+    raise ValueError("Account counters derive only from current caps")
+E   ValueError: Account counters derive only from current caps
+_ DiagnosticSQLTests.test_multiple_accounts_include_inactive_and_require_explicit_selection _
+tests/integration/test_arp00_diagnostics.py:101: in test_multiple_accounts_include_inactive_and_require_explicit_selection
+    self.assertEqual(result['status'], 'account_selection_required')
+                     ^^^^^^^^^^^^^^^^
+E   KeyError: 'status'
+_ DiagnosticSQLTests.test_read_only_enforced_by_postgres_and_snapshot_does_not_change _
+tests/integration/test_arp00_diagnostics.py:185: in test_read_only_enforced_by_postgres_and_snapshot_does_not_change
+    self.assertEqual(report['account']['status'], 'active')
+                     ^^^^^^^^^^^^^^^^^
+E   KeyError: 'account'
+_ DiagnosticSQLTests.test_revoked_membership_suspended_identity_remain_visible _
+tests/integration/test_arp00_diagnostics.py:112: in test_revoked_membership_suspended_identity_remain_visible
+    with self.store.transaction() as tx:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py:144: in __exit__
+    next(self.gen)
+apps/api/authentication/storage.py:92: in transaction
+    with self._connection(readonly) as conn:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py:144: in __exit__
+    next(self.gen)
+apps/api/authentication/storage.py:77: in _connection
+    raise RepositoryConflict() from None
+E   apps.api.authentication.errors.RepositoryConflict: auth_storage_constraint_violation
+_ DiagnosticSQLTests.test_unknown_account_and_missing_schema_fail_without_repair _
+tests/integration/test_arp00_diagnostics.py:189: in test_unknown_account_and_missing_schema_fail_without_repair
+    self.assertEqual(result['status'], 'account_not_found')
+                     ^^^^^^^^^^^^^^^^
+E   KeyError: 'status'
+___ DiagnosticSQLTests.test_unverified_and_ambiguous_email_are_never_merged ____
+tests/integration/test_arp00_diagnostics.py:134: in test_unverified_and_ambiguous_email_are_never_merged
+    self.assertEqual(self.report()['status'], 'complete')  # duplicate same subject is fine
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'status'
+=============================== warnings summary ===============================
+../CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  /workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_arp00_diagnostics.py::DiagnosticSQLTests::test_active_account_expired_grant_does_not_explain_login_denial
+FAILED tests/integration/test_arp00_diagnostics.py::DiagnosticSQLTests::test_expired_trial_is_diagnosed_without_changing_any_row_or_leaking
+FAILED tests/integration/test_arp00_diagnostics.py::DiagnosticSQLTests::test_locked_wallet_exhausted_budget_and_scope_pause_are_distinct
+FAILED tests/integration/test_arp00_diagnostics.py::DiagnosticSQLTests::test_multiple_accounts_include_inactive_and_require_explicit_selection
+FAILED tests/integration/test_arp00_diagnostics.py::DiagnosticSQLTests::test_read_only_enforced_by_postgres_and_snapshot_does_not_change
+FAILED tests/integration/test_arp00_diagnostics.py::DiagnosticSQLTests::test_revoked_membership_suspended_identity_remain_visible
+FAILED tests/integration/test_arp00_diagnostics.py::DiagnosticSQLTests::test_unknown_account_and_missing_schema_fail_without_repair
+FAILED tests/integration/test_arp00_diagnostics.py::DiagnosticSQLTests::test_unverified_and_ambiguous_email_are_never_merged
+========================= 8 failed, 1 warning in 3.82s =========================

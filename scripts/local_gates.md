@@ -1,5 +1,27 @@
 # Локальные гейты перед передачей в GitHub
 
+## ARP-00: диагностика Account без записи (10.12.2026)
+
+База `fa06b78`. Существующий default `admin-resources` включает
+`tests.unit.test_arp00_diagnostics`; `admin-resources-postgres` включает
+`tests/integration/test_arp00_diagnostics.py` вместе с прежними ресурсными
+регрессиями. Native runner требует disposable `CISSTAT_AUTH_TEST_DSN`;
+пустая suite, skip или отсутствие БД не являются PASS. CI jobs остаются
+`admin_resources.yml` (unit Ubuntu/Windows, PG16/18). Новых зависимостей нет.
+
+Проверяются безопасные CLI-отказы, точные границы UTC/expiry, полный
+READ ONLY REPEATABLE READ снимок истёкшего trial без изменения любой строки,
+вход отдельно от grant/wallet, explicit Account selection, revoked/suspended,
+неоднозначный и unverified email, wallet/budget ограничения, отсутствие схемы,
+конкурентное изменение и запрет UPDATE в reader. Native stdin smoke в public
+schema проверяет запуск pulled-скрипта в существующем API-окружении.
+Сборочная проверка — py_compile и CLI --help; фронтенд/runtime не меняются.
+После staging: `python scripts/local_gates.py --only admin-resources,auth00 --skip-install`.
+Native: `python scripts/local_gates.py --only admin-resources-postgres --skip-install`
+только на disposable PG. VM: `docs/arp00_account_diagnostics.md` — read-only
+команда через stdin без rebuild/restart/DDL. Роуты/registry/proxy прежние;
+AUTH00 fingerprints обновляются после review операторского reader и гейтов.
+
 ## PGV-SVIS: response-bound экспорт ряда (08.12.2026)
 
 База `1479ca4`. В default `svis-freeze` добавлен

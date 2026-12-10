@@ -1,0 +1,12 @@
+usage: inspect_account.py [-h] [--email EMAIL] [--account-id ACCOUNT_ID]
+
+Read-only Account diagnostic. No writes, no DSN arguments.
+
+options:
+  -h, --help            show this help message and exit
+  --email EMAIL
+  --account-id ACCOUNT_ID
+
+py_compile: PASS (operator reader, native runner, unit/native tests).
+Executable stdin and file smoke: native gate on disposable public PostgreSQL.
+No application runtime/UI/Dockerfile changes; no Docker rebuild performed.

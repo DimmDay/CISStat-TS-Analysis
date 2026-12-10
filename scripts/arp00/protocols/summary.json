@@ -1,0 +1,45 @@
+{
+  "task": "ARP-00",
+  "base_revision": "fa06b784ebc55ef3e37a1e6cd7a7401473676a70",
+  "date_moscow": "2026-12-10",
+  "status": "implementation_verified_production_diagnosis_pending",
+  "read_only": true,
+  "writes_to_vm": false,
+  "production_account_data_read": false,
+  "api_routes_changed": false,
+  "actual_api": 289,
+  "registry_bindings": 293,
+  "inventory_entries": 682,
+  "new_internal_operation": "internal_operation:arp00.account_diagnosis",
+  "checks": {
+    "TDD_RED": "protocols/red.txt and protocols/native-red.txt",
+    "admin-resources": {
+      "passed": true,
+      "python_tests": 18,
+      "jest_tests": 11
+    },
+    "auth00": {
+      "passed": true,
+      "tests": 69,
+      "index_parity": true
+    },
+    "admin-resources-postgres": {
+      "passed": true,
+      "tests": 33,
+      "arp00_native_tests": 10,
+      "skips": 0
+    },
+    "auth01_generated_parity": true,
+    "py_compile": true,
+    "file_and_stdin_smoke": true,
+    "diff_check": true
+  },
+  "vm": {
+    "rebuild_required": false,
+    "restart_required": false,
+    "migration_required": false,
+    "instructions": "docs/arp00_account_diagnostics.md"
+  },
+  "commits_created": 0,
+  "push_performed": false
+}

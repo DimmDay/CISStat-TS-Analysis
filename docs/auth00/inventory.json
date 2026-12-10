@@ -5,7 +5,7 @@
   "counts": {
     "api": 289,
     "framework": 8,
-    "internal_operation": 43,
+    "internal_operation": 44,
     "legacy_authority": 1,
     "legacy_widget": 250,
     "page": 43,
@@ -726,6 +726,17 @@
         "T12",
         "T15"
       ]
+    },
+    "account.diagnostics": {
+      "observed": "ARP-00 trusted OS/Docker operator reader: isolated PostgreSQL READ ONLY REPEATABLE READ snapshot; allowlisted Account/Identity/membership/trial/scope/budget/wallet facts; explicit selection on ambiguous email/Account. No HTTP, credentials, science payload, mutation, admission or audit writes.",
+      "target": "Preserve operator-only authority and safe output; future named ADMIN diagnostics require separately reviewed authenticated HTTP boundary.",
+      "follow_up": [
+        "AUTH-08"
+      ],
+      "threats": [
+        "T05",
+        "T14"
+      ]
     }
   },
   "source_fingerprints": {
@@ -1133,6 +1144,7 @@
     "docs/admin_resources_vm.md": "f4e51ab4993df0c05d438639883615f54d7b9d7ab61ac23d6a1f51be0b50e9d6",
     "docs/admin_unlimited_design.md": "00c24318414a4791d906310412c366f3ab6880086ab69a3e6312f5144212cf86",
     "docs/admin_unlimited_vm.md": "3fd416cf23bdb8bff2271766c10ce25f4e047153a479155f15af54e18ece6b96",
+    "docs/arp00_account_diagnostics.md": "e6ffacf5053b6c972f8e4c9bef6adcbaebfb70446b1593212cb69dabdf705d18",
     "docs/auth00/operation_variants.md": "82743622e1cfac71938ede0c6e13178566fe9104678a10a7b2e42cd797d56632",
     "docs/auth00/threat_model.md": "e0a6c25975ee152e270d91263139cff0e5042495c24a120c251762e6c22bca13",
     "docs/auth01/design.md": "809f3ad18292bccdf806b17251753c3dbed48c2a581a47dc38570d25c02346dc",
@@ -1361,7 +1373,8 @@
     "packages/ui/server/firstPartyProxy.ts": "00351fcb7f929636884262c93e19d40d86f7243d7956a9929634750be80b1cb9",
     "packages/ui/server/proxy-routes.generated.json": "2779911a0a8b9df5a9b2a72c3b4516820e6023a45ddf7d2404a5cf04f0ce2b70",
     "scripts/admin_resources/check_routes.py": "6e7d25d5d5c1cc2dce159259cec3b62f5373914857ad0d29cca806d348381fb0",
-    "scripts/admin_resources/verify_postgres.py": "54bd75352dbb4825cb9741623fd4c5df0274dc41aaa147d059f00e99bfd79bb8",
+    "scripts/admin_resources/verify_postgres.py": "33c5d71cd910188d300587936c582dd8acaf5deb5e3070b7c100bba70601328a",
+    "scripts/arp00/inspect_account.py": "33caf9bb91a350fce8d9aba7a0d1f2b05f4d95d30d8bb45060ed2a01098b0988",
     "scripts/auth00/check_committed.py": "a3c0acb8c3e51d9c68459fc0e16bbd92b53658ea534e2655c11938ed4106f02e",
     "scripts/auth01/generate.py": "c159ffa353979956457b255795f1f8264aaa078d94771f2d5614e22d3b2658f0",
     "scripts/auth02/migrate.py": "4fd277ace4a0cb41af6274527a01bc89e80b250baa383ee7612e66d0765d3631",
@@ -1398,8 +1411,8 @@
     "scripts/distribution_triptych/run.py": "7a5d263a6fde9449e5a4b66dc8f608d0746301899fc20f26092f78e8b9965f5e",
     "scripts/distribution_triptych/source_fixture.py": "62cacc0215d2c3e78ea7cf7a16b622f251b1b804cc510c8ab2d8fb30e36ae022",
     "scripts/email_upload_fix/demo_files.js": "68f93512bb115a3b6d9f874128f324f1120c8ebe8b9a3e5e51e24dfd53be82f7",
-    "scripts/local_gates.md": "05fc8b6d96c0e98ef36b4a79ae239c6411d22f70cb10407499a67c89f0add61b",
-    "scripts/local_gates.py": "fcd34838f877f63a27f055abca6e431d386ae97c00d661fb5ded1c04e206928c",
+    "scripts/local_gates.md": "ef5c453c4283affeeafb55a5f1701854d2e3e3c611a23b5eff8b8324f68148da",
+    "scripts/local_gates.py": "284eb0006cb0628faa5d29545f968844f4ae1b7dc89302d2ba1c550dcd765e92",
     "scripts/personal_demo/manage.py": "959b0b0eff2709835c4790fc1960ef8c544d81555a1e8c13530428b6eabcddba",
     "scripts/personal_demo/migrate.py": "43dc907ac5cf03629891a9f28d99271181e30ae9c1e54fea67e40692a31544f2",
     "scripts/personal_demo/requirements.txt": "308192db4c425a3dd616a762632f3e01d4ca97efa7973b63b4fb99cb4e0a1d40",
@@ -1519,6 +1532,7 @@
     "tests/fixtures/pgv_png_ssr/upload.overview.tech_table.json": "3a61593190e4b4bfd9e28d701c5c23b7a78b327819dee68f02bf6bd562bea663",
     "tests/integration/authcert_harness.py": "228be1c17193b6d97b09e7ffeb1a87af191b4d7d98403c6f68f1f173923aad17",
     "tests/integration/test_admin_resources.py": "53768d2fb129c8a64e69df1b1999a321cabf940d10ad184193cf649943156e0a",
+    "tests/integration/test_arp00_diagnostics.py": "4005aa5cf467e6e047b1ca75a16c318dcf937b1970e36d5338f9763f7a51110c",
     "tests/integration/test_auth04_sessions.py": "ebf81b6983dee63400be673901b0eda62be7642d373ee0da100d8873271cb766",
     "tests/integration/test_auth12_ledger.py": "5bb663f6e1abffe6af47cf68c51c394bd457fd8633305649de96197bfe9a5699",
     "tests/integration/test_auth15_demo.py": "d6e9cd2fdd051a4ef80b2cc964e4e6f2798d49d799626e92a8e1aa96f455b1f4",
@@ -1538,6 +1552,7 @@
     "tests/unit/test_admin_resources.py": "3a8fad1275c0e4c1aa5102cd235c389ff2f5f6e865a330a5717e8434e4283eef",
     "tests/unit/test_admin_resources_gates.py": "227376957a4db449c5f923c2fad683e3496ac999bb286b7b5c231d861f7b83bd",
     "tests/unit/test_admin_unlimited.py": "60c019541f35e41cf6b3f26c8f5c36017ce047e532d47ca63a2852a3b3dc5527",
+    "tests/unit/test_arp00_diagnostics.py": "323485041679e3cfb52d38699700dc5eeea976cda1860075a08015cb109fec14",
     "tests/unit/test_auth00_inventory.py": "6bbf427a56886676f01bc89bd9bc84b104a8f8f321a2ee7c2a63beec1c1a2821",
     "tests/unit/test_auth00_local_output.py": "d1126bdb8c0f089f9b91b6e404209a5191b9586e8c8d4c37a44c31640a49d9cf",
     "tests/unit/test_auth00_precommit.py": "b80a8d2b9c145bf7dcfb1afb4b65170b29f8a1520b3546ca3b86671286cd76be",
@@ -13424,6 +13439,30 @@
       ],
       "canonical_operation": "account.resources.admin",
       "admission": "Explicit0039 operator migration; nullable concurrency only for INTERNAL root Account, plan-downgrade guard, finite CU and immutable usage retained; no request-time DDL"
+    },
+    {
+      "id": "internal_operation:arp00.account_diagnosis",
+      "kind": "internal_operation",
+      "method": "CLI",
+      "path": "python scripts/arp00/inspect_account.py --email EMAIL [--account-id UUID]; also stdin in existing API container",
+      "operation": "internal_operation:arp00.account_diagnosis",
+      "evidence": [
+        {
+          "source": "scripts/arp00/inspect_account.py",
+          "line": 1,
+          "symbol": "main/read_report"
+        }
+      ],
+      "discovery": "manual-reviewed",
+      "policy": "account.diagnostics",
+      "stage": "platform",
+      "stage_namespace": "service",
+      "resource": "Explicit Account / Identity membership / trial and resource chain / wallet aggregates",
+      "effects": [
+        "read"
+      ],
+      "canonical_operation": "accounts.diagnosis.operator",
+      "admission": "trusted-local-OS-Docker-operator-only; independent-read-only-repeatable-read-connection; no-public-endpoint"
     },
     {
       "id": "internal_operation:pgv13.coordinated_release",

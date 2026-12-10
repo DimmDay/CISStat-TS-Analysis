@@ -1,0 +1,78 @@
+test_bad_arguments_never_echo_values (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_bad_arguments_never_echo_values) ...
+  test_bad_arguments_never_echo_values (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_bad_arguments_never_echo_values) (args=[]) ... FAIL
+  test_bad_arguments_never_echo_values (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_bad_arguments_never_echo_values) (args=['--account-id', 'secret-marker']) ... FAIL
+  test_bad_arguments_never_echo_values (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_bad_arguments_never_echo_values) (args=['--dsn', 'secret-marker']) ... FAIL
+  test_bad_arguments_never_echo_values (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_bad_arguments_never_echo_values) (args=['--email', 'secret-marker']) ... FAIL
+  test_bad_arguments_never_echo_values (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_bad_arguments_never_echo_values) (args=['--email', 'a@b.test\nsecret-marker']) ... FAIL
+test_driver_error_and_invalid_dsn_do_not_escape (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_driver_error_and_invalid_dsn_do_not_escape) ... FAIL
+test_no_dsn_is_safe_failure (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_no_dsn_is_safe_failure) ... FAIL
+test_selection_needed_is_nonzero_but_keeps_safe_candidates (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_selection_needed_is_nonzero_but_keeps_safe_candidates) ... FAIL
+
+======================================================================
+FAIL: test_bad_arguments_never_echo_values (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_bad_arguments_never_echo_values) (args=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp00_diagnostics.py", line 25, in test_bad_arguments_never_echo_values
+    self.assertEqual(code, 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_bad_arguments_never_echo_values (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_bad_arguments_never_echo_values) (args=['--account-id', 'secret-marker'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp00_diagnostics.py", line 25, in test_bad_arguments_never_echo_values
+    self.assertEqual(code, 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_bad_arguments_never_echo_values (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_bad_arguments_never_echo_values) (args=['--dsn', 'secret-marker'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp00_diagnostics.py", line 25, in test_bad_arguments_never_echo_values
+    self.assertEqual(code, 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_bad_arguments_never_echo_values (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_bad_arguments_never_echo_values) (args=['--email', 'secret-marker'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp00_diagnostics.py", line 25, in test_bad_arguments_never_echo_values
+    self.assertEqual(code, 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_bad_arguments_never_echo_values (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_bad_arguments_never_echo_values) (args=['--email', 'a@b.test\nsecret-marker'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp00_diagnostics.py", line 25, in test_bad_arguments_never_echo_values
+    self.assertEqual(code, 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_driver_error_and_invalid_dsn_do_not_escape (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_driver_error_and_invalid_dsn_do_not_escape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp00_diagnostics.py", line 41, in test_driver_error_and_invalid_dsn_do_not_escape
+    self.assertEqual(code, 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_no_dsn_is_safe_failure (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_no_dsn_is_safe_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp00_diagnostics.py", line 32, in test_no_dsn_is_safe_failure
+    self.assertEqual(code, 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_selection_needed_is_nonzero_but_keeps_safe_candidates (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_selection_needed_is_nonzero_but_keeps_safe_candidates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-fa06b78/tests/unit/test_arp00_diagnostics.py", line 51, in test_selection_needed_is_nonzero_but_keeps_safe_candidates
+    self.assertEqual(code, 3)
+AssertionError: 0 != 3
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.003s
+
+FAILED (failures=8)

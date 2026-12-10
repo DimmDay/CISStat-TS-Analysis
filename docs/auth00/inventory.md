@@ -13,7 +13,7 @@
 |---|---:|
 | api | 289 |
 | framework | 8 |
-| internal_operation | 43 |
+| internal_operation | 44 |
 | legacy_authority | 1 |
 | legacy_widget | 250 |
 | page | 43 |
@@ -29,6 +29,7 @@
 
 | Policy | Observed | Target | Follow-up |
 |---|---|---|---|
+| account.diagnostics | ARP-00 trusted OS/Docker operator reader: isolated PostgreSQL READ ONLY REPEATABLE READ snapshot; allowlisted Account/Identity/membership/trial/scope/budget/wallet facts; explicit selection on ambiguous email/Account. No HTTP, credentials, science payload, mutation, admission or audit writes. | Preserve operator-only authority and safe output; future named ADMIN diagnostics require separately reviewed authenticated HTTP boundary. | AUTH-08 |
 | account.team | AUTH-17 personal opaque session/current membership; OWNER commands with CAS/idempotency/mandatory audit. Recipient target binding and atomic seat admission; Account switch rotates SID without extending lifetime. Seat confirmation is trusted operator only; no browser purchase flag. | One current Account/tenant, no admin bypass or demo team management; last OWNER/capacity/replay protected; provider saga AUTH-18. | AUTH-18, AUTH-CERT |
 | account.team.operator | AUTH-17 explicit migration and trusted interactive capacity confirmation; no HTTP approval endpoint, unique confirmed entitlement reference and mandatory audit; no CU credit or reset. | Only trusted operator/verified AUTH-18 provider handoff may apply a pending OWNER intent; never browser payment claims. | AUTH-18, AUTH-20 |
 | admin.key | AUTH-03 shared request context with AUTH-07 migration: named admin session (auth_session) requires platform_role=admin AND mfa_verified_at (403 admin_role_required/mfa_required otherwise); ADMIN API-key stays as programmatic channel until AUTH-10; missing/invalid credential 401, unavailable authority 503. | Named platform-admin permission + fresh MFA + scoped action + mandatory audit where sensitive. | AUTH-03, AUTH-05, AUTH-07, AUTH-20 |
@@ -426,6 +427,7 @@
 | execution:worker.service | execution:worker.service / service:platform | worker.authority / opaque worker service credential and allowed worker kind | apps/api/workers/services.py:23 |
 | internal_operation:admin.resources.allocate | internal_operation:admin.resources.allocate / service:platform | admin.resources / Account resource allocation | apps/api/billing/resource_admin.py:1 |
 | internal_operation:admin.resources.unlimited_migration | internal_operation:admin.resources.unlimited_migration / service:platform | admin.resources / Account resource allocation | apps/api/billing/unlimited_migrations.py:1 |
+| internal_operation:arp00.account_diagnosis | internal_operation:arp00.account_diagnosis / service:platform | account.diagnostics / Explicit Account / Identity membership / trial and resource chain / wallet aggregates | scripts/arp00/inspect_account.py:1 |
 | internal_operation:pgv13.coordinated_release | pgv13.release / service:platform | ops.renderer_release / api/web/renderer images and dedicated IPC volumes | scripts/pgv13release/release.py:415 |
 | internal_operation:pgv13.document_acceptance | pgv13.documents / service:platform | ops.document_acceptance / isolated document test database, dedicated renderer candidate and image/OCR evidence | scripts/pgv13accept/verify_vm.py:403 |
 | internal_operation:pgv_png_overflow.native | internal_operation:pgv_png_overflow.native / service:platform | ops.pgv_overflow_recovery / isolated native test fixture | scripts/pgv_png_overflow/host_renderer.cjs:1 |
