@@ -153,11 +153,13 @@ class SessionService:
             raise ValueError("aware auth clock required")
         return now.astimezone(timezone.utc)
 
-    def _identity(self, c, subject):
+    def _identity(self, c, subject, *, lock=True):
         # Same lock order for verify/issue/password/global revoke. Role/status
         # writers AUTH-02 also lock/update this row, fencing reactivation races.
+        # lock=False is used only by the independent read-only diagnostic snapshot.
         return c.execute(
-            "SELECT * FROM auth_identities WHERE subject_id=%s FOR UPDATE", (subject,)
+            "SELECT * FROM auth_identities WHERE subject_id=%s"
+            + (" FOR UPDATE" if lock else ""), (subject,)
         ).fetchone()
 
     def _epoch(self, c, subject):
@@ -486,15 +488,18 @@ class SessionService:
         )
         return IssuedSession(token, public_session(row))
 
-    def _load(self, c, digest, *, touch):
+    def _load(self, c, digest, *, touch, lock=True):
+        if touch and not lock:
+            raise ValueError("session touch requires a locked writer")
         hint = c.execute(
             "SELECT subject_id FROM auth_sessions WHERE token_hash=%s", (digest,)
         ).fetchone()
         if not hint:
             auth_error(401, "invalid_credential")
-        u = self._identity(c, hint["subject_id"])
+        u = self._identity(c, hint["subject_id"], lock=lock)
         row = c.execute(
-            "SELECT * FROM auth_sessions WHERE token_hash=%s FOR UPDATE", (digest,)
+            "SELECT * FROM auth_sessions WHERE token_hash=%s"
+            + (" FOR UPDATE" if lock else ""), (digest,)
         ).fetchone()
         now = self._now(c)
         if row["credential_id"] is None:

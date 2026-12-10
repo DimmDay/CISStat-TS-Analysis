@@ -585,6 +585,10 @@
   },
   {
     "method": "POST",
+    "path": "/v1/admin/resources/diagnostics"
+  },
+  {
+    "method": "POST",
     "path": "/v1/admin/resources/lookup"
   },
   {

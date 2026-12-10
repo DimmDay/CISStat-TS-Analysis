@@ -3,7 +3,7 @@
   "baseline": "b9af29bf9e359403db16b280fe8c1ab402597e85",
   "scope": "Repository-declared API methods, FastAPI default metadata, Next pages/proxies, renderer HTTP, legacy widgets/authority, real thread launches plus explicitly reviewed execution/storage boundaries. Not a production exposure scan or runtime authorization policy.",
   "counts": {
-    "api": 289,
+    "api": 290,
     "framework": 8,
     "internal_operation": 44,
     "legacy_authority": 1,
@@ -737,6 +737,18 @@
         "T05",
         "T14"
       ]
+    },
+    "admin.resources.diagnostics": {
+      "observed": "ARP-02 named personal ADMIN auth_session/MFA with Origin/CSRF. Bounded inactive Identity/membership/Account diagnostics in an independent READ ONLY REPEATABLE READ snapshot; only allowlisted status/lifetime/policy/wallet facts. No admission, trial, lifecycle or resource mutation.",
+      "target": "Preserve snapshot authorization/PII minimization and distinguish Account/login, resource lifetime and wallet/quota observations; later access issuance requires separately guarded commands.",
+      "follow_up": [
+        "AUTH-08"
+      ],
+      "threats": [
+        "T01",
+        "T05",
+        "T14"
+      ]
     }
   },
   "source_fingerprints": {
@@ -776,9 +788,11 @@
     "app/eda/structural_breaks.py": "95191f864c403591415147899c8f64c3a1632208f13006b124b04feda3798b51",
     "apps/api/Dockerfile": "852e3a53f2ed8d5e99af9f18cd9e51962927da23cb9dddf56ec3ce9258689c60",
     "apps/api/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "apps/api/access_registry.py": "85310db1dbce5734414f0550ab84dd9a7d9e647b4b25c2e6ea1fbed9c45d1cbe",
-    "apps/api/access_registry.v1.json": "01b86071e87545aa98af7fbd9db6bf338172a02e16ed927e050141c7d4c82b38",
+    "apps/api/access_registry.py": "6578eaefa12cf78254422ce1f56c6002f9897c81b997d42d4f0d9e430edc926b",
+    "apps/api/access_registry.v1.json": "b87a20ab4319f3ee2aaa25f29539d3e7dff23b60ce62e3aa2b9a4e5347135823",
     "apps/api/accounts/__init__.py": "b6cc72f82bac28e1914da2bee8638ab4f78fb09d80122c5060e9e82c6a0bc5d0",
+    "apps/api/accounts/admin_diagnostics.py": "ae986e764497ddf7116bd872973bad2bb4e0719f285870b063b75442d8a65330",
+    "apps/api/accounts/diagnostics_contract.py": "52e8fadac23024d615e3cd5047af0e327368c946f605dbf7b503faf518197bd9",
     "apps/api/accounts/entitlements.py": "b5bc54e97a358d043c065776a431d478a6aa31669c21fd6daa8524b588d7b35d",
     "apps/api/accounts/lifecycle.py": "de35177c8624bf329e08ef4eb458554cb122f572e85bd51c4fc7a6c9fbea6a18",
     "apps/api/accounts/models.py": "4a3dfb8fdd135bd2b8bff0259a0baff396a262c2485d655c3be310a354587b4a",
@@ -804,7 +818,7 @@
     "apps/api/authentication/context.py": "a1edf20799d28d18d24140bb1824da8b1bb390815cf7f334f7081e7e33d871e4",
     "apps/api/authentication/credentials.py": "775bf44bffe8e94a26a334d091387da318b67cf5b6366863420b6fc9e3a0ef03",
     "apps/api/authentication/csrf.py": "e8ccaceea75398b6ae9a36f485b8b4bcb2fe19fe0dbbac46caa4a3c011c47796",
-    "apps/api/authentication/demo.py": "81940dce85db5b2f12ba3d54b01e59de241f471b383586f8e19569e6f66f89e2",
+    "apps/api/authentication/demo.py": "35160f8e71ce210b55a70b0b8f5dfe7fba60b5841c95a5390eaa135c3df423a6",
     "apps/api/authentication/demo_admin_migrations.py": "1ef33b139126c6b21463ef3fe47aa7863ca57d88069b67fa85ec699ab2606b08",
     "apps/api/authentication/demo_admin_notifications.py": "1f3864193c93faca09f8b03cf6d12a37a785cd32fa32c635ec533c5aa7e74db3",
     "apps/api/authentication/demo_cleanup.py": "7957c0eeaf48fc747439c05d484e3ea98ab256c8ab3f2baa4be5fd0718085a4c",
@@ -835,8 +849,8 @@
     "apps/api/authentication/providers/oidc.py": "07b5428dff37a48bacfa9b4d6a44697bc44276e88018d0ea9f002f5756b18019",
     "apps/api/authentication/repository.py": "e886c2bc82c085d11473480bafcdcab0398493b972e99eb3ba2fc7517094fd0f",
     "apps/api/authentication/session_migrations.py": "dd0bcc74d5d0aa4a57f27a8b3426466549af31ffef79c87b20c72289d0c63735",
-    "apps/api/authentication/sessions.py": "4cd795479d434eb4e6e35277dca4d215bf3657bcd33ae01f94c1ccdda90834a5",
-    "apps/api/authentication/storage.py": "eab8c58d3de14f5ced71cd0f6bb9600d63c003e1e09335ee76cc1232f43787a3",
+    "apps/api/authentication/sessions.py": "46dd84a09b11790b55dec869ec3799a1fbbf5ec3472bcf567c4d15d2d44108aa",
+    "apps/api/authentication/storage.py": "420c4a3923e28636981f3bf2cc56a23af770b297899b585aa40baec567cd4dfe",
     "apps/api/backtesting.py": "68ba0434c09e8400389afe9c72db29d49d942565c3c5555932fb1bf5328b326e",
     "apps/api/billing/__init__.py": "a42825b06db3789c9d7e599fbb475994438ee4c543fc281fb7e704f469b137b0",
     "apps/api/billing/compute_benchmark.py": "2af1d78a8b546a0da8cc8edea9ec1b6e7ea0f318fa92ca4f924732e68209631b",
@@ -993,7 +1007,7 @@
     "apps/api/research_runs.py": "94b256328948172744496c675cd6a193f470e53bbcc3dad5124bf6c6b440276d",
     "apps/api/routers/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "apps/api/routers/accounts.py": "11c85c988cb41c7e7037f840993fce05fbbfa20104b63701760c561f7365b348",
-    "apps/api/routers/admin_resources.py": "3b21bbe7e08c85f11f834b274eb51bb5b9cf6057785407ddaff0af6e5f5c8abb",
+    "apps/api/routers/admin_resources.py": "88578e10854a5ea9cf499135cbfd304137c55901469a01bec3a2f87346320abd",
     "apps/api/routers/api_keys.py": "9e0c62f1fc970b43b4c5034a480e8814b2002b38b7795e142fa1485c575b4b47",
     "apps/api/routers/authentication.py": "ac08afb18aa83d280839999450952de8525727b55b06df5fcb2cd4eaf095ae05",
     "apps/api/routers/billing.py": "6d6d8b15b7f8854b4b525fa20a6971ef9719d5d677f1459e27a535f6b33adf29",
@@ -1155,10 +1169,12 @@
     "docs/arp01/funding_snapshot.schema.json": "da1855b4b82fb017751dcfd8ad8ca8a6127c2828f242b47a4a6412cf16514db1",
     "docs/arp01/prepared_profile.schema.json": "439dc7cbba46e069a9c29908a598a485ff6a701870a0efc9dfb293a0752d80cf",
     "docs/arp01/transition_plan.schema.json": "36d5a26737d094355cab79dbb4bea07b00ecf281f599a97976f8b8e7c7dc792c",
+    "docs/arp02_admin_diagnostics.md": "88a7e2d791af1ba009b83f8618be7345e9b172c1eec845e7d61b0684d2f4c53a",
+    "docs/arp02_admin_diagnostics_vm.md": "4c520e76e10c27b200481e54e44562870ff2b22ddb03ec82ef58df45afeeff5a",
     "docs/auth00/operation_variants.md": "82743622e1cfac71938ede0c6e13178566fe9104678a10a7b2e42cd797d56632",
     "docs/auth00/threat_model.md": "e0a6c25975ee152e270d91263139cff0e5042495c24a120c251762e6c22bca13",
     "docs/auth01/design.md": "809f3ad18292bccdf806b17251753c3dbed48c2a581a47dc38570d25c02346dc",
-    "docs/auth01/openapi.json": "029d57cb8df45c830af340c461a89478b0f9ceb18a85947de35c3894f50ce420",
+    "docs/auth01/openapi.json": "22e8e8884cf1f90ef48f9e770f8e8b7970f55fd3c6f3075a5bcf6a0b0cee30f9",
     "docs/auth02/design.md": "c4f334b1460912cc9b451f9a373897f90ae01e49c9c5e17282203bd7da3a1f31",
     "docs/auth03/design.md": "7cc43cf4afaa222a9fc83af18e67f5df1b1172f02620b7012e991cecc4eb0b52",
     "docs/auth04/design.md": "754ed0e552027cd15b6eb7c92d38ca9e5f39543de731d041acb90f7b06b027f8",
@@ -1225,9 +1241,11 @@
     "docs/svis11_design.md": "4a8c46aaad3fd9883085acac2f112a1273fbeefafcf0705391ccd376ef1e20e9",
     "docs/svis11_vm.md": "619c897875bf1dcedde7f9b229c9038e6523dc11f33c66d642ac5c13cca6a73f",
     "package-lock.json": "13684f7828b972e726d094b103f7a786637dc3c572027de76ccbbbbb0db483bc",
+    "packages/ui/components/AccountDiagnostics.test.tsx": "d4b1b5227748e3c3abc5d5dbf79cc5d57dec5e74c0b6ecfea83aa997145c8fdf",
+    "packages/ui/components/AccountDiagnostics.tsx": "fd2e95ad91d127db720e00d701daa9b9243fd7959a3d1e79dc1e6f368dd50ea1",
     "packages/ui/components/AccountScreen.tsx": "fb22d5d37f612fab3419c30775ea23a26003a1c5b842522b53a1861d45651144",
-    "packages/ui/components/AdminResources.test.tsx": "d7f07fb56bb04a602db72ce535517a391b0dc335fd7a242eb7e23fa3c1907b99",
-    "packages/ui/components/AdminResources.tsx": "98662d0dea038aeaee20c36d348e63d9eaa3e0ac7ebf5088b0f76b571c808947",
+    "packages/ui/components/AdminResources.test.tsx": "9ca86c8f2c86bd586332e9c3b20f71c259312cf5ad75bdecdd69fccf006ad6e4",
+    "packages/ui/components/AdminResources.tsx": "a5c3712afdc8f0b6218612fa2b65dd76027c27168aff8a0a06164c6792c30a68",
     "packages/ui/components/BacktestComparisonChart.tsx": "780a70be6c9027af2129d486fde977177a32c8564e653d62f68295bb5c037283",
     "packages/ui/components/BacktestOofChart.tsx": "e6287347944136ebaa848b526caa0218767e4d1e77d0e55fec4c14e7aaf31fd7",
     "packages/ui/components/BillingPanel.tsx": "61c9539ea06f76d20ad0f324fb9bc280f7519b184cd2e12dbfa5f943ef246adc",
@@ -1328,10 +1346,10 @@
     "packages/ui/dkt3-chart-vars.test.ts": "0b85b43845f833bb3864cdf3103f4cbab26c55a4e9399dd7b85a8f4a103b6e45",
     "packages/ui/hooks/useProgressMapDelivery.ts": "025ef4af18eb2b89e9373b24c6006f8147d7a2ac609bb51d1e2f906bc92d32e8",
     "packages/ui/hooks/useTargetColumn.ts": "3fb94ec36feb1cd649ff3f56528dcb2541c2bc4c821318d74297f1c624c79b66",
-    "packages/ui/lib/access-contract.generated.ts": "a97479a1eebf2916e54a77c2b4eb09be8e5f8f9314af76ae36c3dc884ce2170d",
+    "packages/ui/lib/access-contract.generated.ts": "024306babd845298b314820ef25c4637bff9ef4063ba6759c40c3c10eef6483e",
     "packages/ui/lib/admin.ts": "9c2e3421812ea6765eb3d82c8f139a8482a65ffd1a5b7a165d71d5651ba2ddd6",
     "packages/ui/lib/adminLogs.ts": "f3c0eec849064c87e4cb82d5813113de4e11d9abb69d9caf39fb57fb91c69c59",
-    "packages/ui/lib/adminResources.ts": "f46ef411abdcbaed98a50f30f23526996d13f52f93c1555ca41c81483acb9219",
+    "packages/ui/lib/adminResources.ts": "852ca1fbc89f068bc5ca175ac64bd966bcef0afc8d8fb3f66a71a995de49123a",
     "packages/ui/lib/apiClient.ts": "66d5def66d841c17846486834ba7af032f42543300277e8dc78efbe097f605f2",
     "packages/ui/lib/authClient.ts": "88892a783340c42bfce9f4e61e0c3c4f94b7174be07a4d51500a34262a444903",
     "packages/ui/lib/billing.ts": "2073ca5312f31f76c6c7310a7fbaf6b4c85f53a0d7248facd901d3d4057cbde3",
@@ -1379,11 +1397,12 @@
     "packages/ui/print/scienceSheet.tsx": "639f305c3692213dc50c108cebaceaa9f4fbdf39ad8467693686ede4e36a1017",
     "packages/ui/print/scientificPresentation.ts": "1de74b3d80cc9ede70f743c882468f6756beb718badf9c769fa207d0f684c820",
     "packages/ui/print/sharedPrintPresenter.tsx": "466270af0ce12d2066ea42255d82ff5b0bfc297a1831c84ed6cf968c7d0340ad",
+    "packages/ui/server/adminDiagnosticsProxy.test.ts": "832a05c0ecff8c00feba54ab824c35dee7518e3daa01e2264daa89d2f1418e78",
     "packages/ui/server/firstPartyProxy.test.ts": "dddb5b953a7acc243c4937b5db4ec189d19dcf85827e2cb2eb80685e46194cac",
     "packages/ui/server/firstPartyProxy.ts": "00351fcb7f929636884262c93e19d40d86f7243d7956a9929634750be80b1cb9",
-    "packages/ui/server/proxy-routes.generated.json": "2779911a0a8b9df5a9b2a72c3b4516820e6023a45ddf7d2404a5cf04f0ce2b70",
-    "scripts/admin_resources/check_routes.py": "6e7d25d5d5c1cc2dce159259cec3b62f5373914857ad0d29cca806d348381fb0",
-    "scripts/admin_resources/verify_postgres.py": "16c3ab018f55183ab1aa76e7e9dd6829a7fc8cad32d42ee96163056dd7b4cbfe",
+    "packages/ui/server/proxy-routes.generated.json": "05fc557935e3648ad53c4d7df3e6a870c9ec6e9abdc62cb66c679604bf85c27b",
+    "scripts/admin_resources/check_routes.py": "16a1c03c61e22204236e34fa12bc1469507215ec50dcc21f8d19f194b5ea2f17",
+    "scripts/admin_resources/verify_postgres.py": "466f6dadb7b145b66b3ce8841e725e205bd83e9078696e74ea4ba0c442d5c80f",
     "scripts/arp00/inspect_account.py": "33caf9bb91a350fce8d9aba7a0d1f2b05f4d95d30d8bb45060ed2a01098b0988",
     "scripts/arp01/check_contract.py": "5c61324c4a565a9cd7b1b79aa56ce7aed6fcc4941c64766d9786cc91db63bdd8",
     "scripts/auth00/check_committed.py": "a3c0acb8c3e51d9c68459fc0e16bbd92b53658ea534e2655c11938ed4106f02e",
@@ -1422,8 +1441,8 @@
     "scripts/distribution_triptych/run.py": "7a5d263a6fde9449e5a4b66dc8f608d0746301899fc20f26092f78e8b9965f5e",
     "scripts/distribution_triptych/source_fixture.py": "62cacc0215d2c3e78ea7cf7a16b622f251b1b804cc510c8ab2d8fb30e36ae022",
     "scripts/email_upload_fix/demo_files.js": "68f93512bb115a3b6d9f874128f324f1120c8ebe8b9a3e5e51e24dfd53be82f7",
-    "scripts/local_gates.md": "85d8f08d756af8f23e53ab658af6b545fadae3daf7445b93d500c0400b76547a",
-    "scripts/local_gates.py": "929256d56758fd0951779dc05029da835a99bb1fdc0c362cb26405a662ef82f2",
+    "scripts/local_gates.md": "b0a0d8d26cd54791b968fe6ba0f972a79f2e3047a93734949ecd295c562a72e4",
+    "scripts/local_gates.py": "6f63ffe491f8b250716d936c8f35353ea58fa57f4c19b7a779fa0cd05b2b8a02",
     "scripts/personal_demo/manage.py": "959b0b0eff2709835c4790fc1960ef8c544d81555a1e8c13530428b6eabcddba",
     "scripts/personal_demo/migrate.py": "43dc907ac5cf03629891a9f28d99271181e30ae9c1e54fea67e40692a31544f2",
     "scripts/personal_demo/requirements.txt": "308192db4c425a3dd616a762632f3e01d4ca97efa7973b63b4fb99cb4e0a1d40",
@@ -1546,6 +1565,7 @@
     "tests/integration/test_admin_resources.py": "53768d2fb129c8a64e69df1b1999a321cabf940d10ad184193cf649943156e0a",
     "tests/integration/test_arp00_diagnostics.py": "4005aa5cf467e6e047b1ca75a16c318dcf937b1970e36d5338f9763f7a51110c",
     "tests/integration/test_arp01_schema_constraints.py": "cb06b66ae2986296a0514bda2ed5bd4f80cae43747cec4a93a969cecd4831cdf",
+    "tests/integration/test_arp02_diagnostics.py": "1613291bea355d92bef0cbdb443306b02c15707eadac170a8761dd1249df6299",
     "tests/integration/test_auth04_sessions.py": "ebf81b6983dee63400be673901b0eda62be7642d373ee0da100d8873271cb766",
     "tests/integration/test_auth12_ledger.py": "5bb663f6e1abffe6af47cf68c51c394bd457fd8633305649de96197bfe9a5699",
     "tests/integration/test_auth15_demo.py": "d6e9cd2fdd051a4ef80b2cc964e4e6f2798d49d799626e92a8e1aa96f455b1f4",
@@ -1565,8 +1585,9 @@
     "tests/unit/test_admin_resources.py": "3a8fad1275c0e4c1aa5102cd235c389ff2f5f6e865a330a5717e8434e4283eef",
     "tests/unit/test_admin_resources_gates.py": "227376957a4db449c5f923c2fad683e3496ac999bb286b7b5c231d861f7b83bd",
     "tests/unit/test_admin_unlimited.py": "60c019541f35e41cf6b3f26c8f5c36017ce047e532d47ca63a2852a3b3dc5527",
-    "tests/unit/test_arp00_diagnostics.py": "60d29cc409dfc60ab6973be6e5c89b18eca36ddafe1cc4cb9736f540d43c1afd",
-    "tests/unit/test_arp01_contract.py": "3eadf25d764b9854aa9760f8e76d0055f43139efacc67c9aaa33fbaeffd65176",
+    "tests/unit/test_arp00_diagnostics.py": "3e98c137271f443a69269613b60dcbd755ec267d3e56129e2b69e022234da4c3",
+    "tests/unit/test_arp01_contract.py": "4e134aaf9ab0f053e10ada67b8bd83bc73357d8c448363f97068723d6da19550",
+    "tests/unit/test_arp02_diagnostics.py": "3369c7f7cc90e726cfa5c08eab8729157010d3c2484006bb76ff35a736a8684e",
     "tests/unit/test_auth00_inventory.py": "6bbf427a56886676f01bc89bd9bc84b104a8f8f321a2ee7c2a63beec1c1a2821",
     "tests/unit/test_auth00_local_output.py": "d1126bdb8c0f089f9b91b6e404209a5191b9586e8c8d4c37a44c31640a49d9cf",
     "tests/unit/test_auth00_precommit.py": "b80a8d2b9c145bf7dcfb1afb4b65170b29f8a1520b3546ca3b86671286cd76be",
@@ -1995,7 +2016,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/admin_resources.py",
-          "line": 48,
+          "line": 50,
           "symbol": "show"
         },
         {
@@ -7144,7 +7165,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/admin_resources.py",
-          "line": 53,
+          "line": 55,
           "symbol": "allocate"
         },
         {
@@ -7174,12 +7195,47 @@
     {
       "kind": "api",
       "method": "POST",
+      "path": "/v1/admin/resources/diagnostics",
+      "operation": "apps.api.routers.admin_resources:diagnostics",
+      "evidence": [
+        {
+          "source": "apps/api/routers/admin_resources.py",
+          "line": 62,
+          "symbol": "diagnostics"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 280,
+          "symbol": "include_router"
+        }
+      ],
+      "dependencies": [
+        "named_resource_admin"
+      ],
+      "direct_guard_mentions": [
+        "auth_cookie"
+      ],
+      "id": "api:POST:/v1/admin/resources/diagnostics",
+      "discovery": "automatic",
+      "policy": "admin.resources.diagnostics",
+      "stage": "platform",
+      "stage_namespace": "service",
+      "resource": "Selected Account/Identity/membership/trial/scope status and wallet aggregates",
+      "effects": [
+        "read"
+      ],
+      "canonical_operation": "api:POST:/v1/admin/resources/diagnostics",
+      "admission": "named personal ADMIN auth_session + MFA + Origin/CSRF; independent READ ONLY REPEATABLE READ; bounded allowlist projection; no lifecycle or allocation mutation"
+    },
+    {
+      "kind": "api",
+      "method": "POST",
       "path": "/v1/admin/resources/lookup",
       "operation": "apps.api.routers.admin_resources:lookup",
       "evidence": [
         {
           "source": "apps/api/routers/admin_resources.py",
-          "line": 41,
+          "line": 43,
           "symbol": "lookup"
         },
         {

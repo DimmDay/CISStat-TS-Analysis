@@ -43,7 +43,7 @@ class PostgresAccessStore:
         return cls(dsn)
 
     @contextmanager
-    def _connection(self, readonly=False):
+    def _connection(self, readonly=False, *, repeatable_read=False):
         import psycopg
         from psycopg import sql
         from psycopg.rows import dict_row
@@ -58,7 +58,11 @@ class PostgresAccessStore:
                 self._dsn, connect_timeout=3, row_factory=dict_row
             ) as conn:
                 conn.read_only = readonly
-                conn.isolation_level = psycopg.IsolationLevel.READ_COMMITTED
+                conn.isolation_level = (
+                    psycopg.IsolationLevel.REPEATABLE_READ
+                    if repeatable_read
+                    else psycopg.IsolationLevel.READ_COMMITTED
+                )
                 with conn.transaction():
                     conn.execute("SET LOCAL statement_timeout='5s'")
                     conn.execute("SET LOCAL lock_timeout='3s'")
@@ -85,11 +89,18 @@ class PostgresAccessStore:
     @contextmanager
     def transaction(self, *, readonly=False):
         from apps.api.workers.connection import access_connection
+
         shared = access_connection(self)
         if shared is not None:
             yield AccessTransaction(shared)
             return
         with self._connection(readonly) as conn:
+            yield AccessTransaction(conn)
+
+    @contextmanager
+    def read_snapshot(self):
+        """Independent read-only snapshot; never borrow a caller's writable UoW."""
+        with self._connection(readonly=True, repeatable_read=True) as conn:
             yield AccessTransaction(conn)
 
     def migrate(self):

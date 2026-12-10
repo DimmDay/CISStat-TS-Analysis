@@ -1,8 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { AccountDiagnostics } from "./AccountDiagnostics";
 import { commandKey } from "../lib/team";
 import {
   cu,
+  diagnosticTime,
+  type DiagnosticsResponseDTO,
   microCu,
   ResourceFailure,
   resourcesRequest,
@@ -57,6 +60,12 @@ export function AdminResources() {
   const [label, setLabel] = useState("");
   const [accounts, setAccounts] = useState<ResourceAccount[]>([]);
   const [view, setView] = useState<ResourceView | null>(null);
+  const [diagnosis, setDiagnosis] =
+    useState<DiagnosticsResponseDTO["report"]>(null);
+  const [selectedId, setSelectedId] = useState("");
+  const generation = useRef(0);
+  const target = useRef<{ self: true } | { email: string }>({ self: true });
+  const allocationRef = useRef<HTMLFieldSetElement>(null);
   const [form, setForm] = useState<Form | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -69,65 +78,104 @@ export function AdminResources() {
     );
     setErrorRelogin(e instanceof ResourceFailure && e.relogin);
   };
-  async function load(aid: string) {
-    const v = await resourcesRequest<ResourceView>(
-      "/accounts/" + encodeURIComponent(aid),
+  async function load(aid?: string, ticket = ++generation.current) {
+    const result = await resourcesRequest<DiagnosticsResponseDTO>(
+      "/diagnostics",
+      {
+        ...target.current,
+        ...(aid ? { account_id: aid } : {}),
+      },
     );
+    if (ticket !== generation.current) return null;
+    if (
+      result.schema_version !== "arp.diagnostics/1" ||
+      !Array.isArray(result.accounts) ||
+      (result.report &&
+        (typeof result.report.allocation_eligible !== "boolean" ||
+          typeof result.report.has_resource_view !== "boolean"))
+    ) {
+      throw new ResourceFailure(
+        "diagnostics_protocol",
+        "Не удалось прочитать диагностику. Обновите страницу или повторите запрос позже.",
+      );
+    }
+    setSelectedId(result.selected_account_id ?? "");
+    setLabel(result.label);
+    setAccounts(result.accounts);
+    setDiagnosis(result.report);
+    if (!result.accounts.length)
+      setError("У пользователя нет привязанных аккаунтов.");
+    if (result.truncated)
+      setError("Показаны первые 100 аккаунтов; список неполный.");
+    if (!result.selected_account_id || !result.report?.has_resource_view) {
+      setView(null);
+      setForm(null);
+      return null;
+    }
+    const v = await resourcesRequest<ResourceView>(
+      "/accounts/" + encodeURIComponent(result.selected_account_id),
+    );
+    if (ticket !== generation.current) return null;
+    if (v.account.account_id !== result.selected_account_id)
+      throw new ResourceFailure(
+        "diagnostics_protocol",
+        "Ответ относится к другому аккаунту. Обновите состояние.",
+      );
     setView(v);
     setForm(formFor(v));
     return v;
   }
   async function lookup(self: boolean) {
+    const ticket = ++generation.current;
     setBusy(true);
     setError("");
     setErrorRelogin(false);
     setSuccess("");
     setView(null);
     setForm(null);
+    setDiagnosis(null);
     setAccounts([]);
     setLabel("");
+    setSelectedId("");
     pending.current = null;
+    target.current = self ? { self: true } : { email };
     try {
-      const result = await resourcesRequest<{
-        label: string;
-        accounts: ResourceAccount[];
-      }>("/lookup", self ? { self: true } : { email });
-      setLabel(result.label);
-      setAccounts(result.accounts);
-      if (result.accounts.length === 1)
-        await load(result.accounts[0].account_id);
-      else if (!result.accounts.length) {
-        setErrorRelogin(false);
-        setError("У пользователя нет доступного аккаунта.");
-      }
+      await load(undefined, ticket);
     } catch (e) {
-      showError(e);
+      if (ticket === generation.current) showError(e);
     } finally {
-      setBusy(false);
+      if (ticket === generation.current) setBusy(false);
     }
   }
   useEffect(() => {
     void lookup(true);
   }, []);
   async function select(aid: string) {
+    const ticket = ++generation.current;
+    setSelectedId(aid);
     setView(null);
     setForm(null);
+    setDiagnosis(null);
     pending.current = null;
     setError("");
     setErrorRelogin(false);
     setSuccess("");
-    if (!aid) return;
+    if (!aid) {
+      setBusy(false);
+      return;
+    }
     setBusy(true);
     try {
-      await load(aid);
+      await load(aid, ticket);
     } catch (e) {
-      showError(e);
+      if (ticket === generation.current) showError(e);
     } finally {
-      setBusy(false);
+      if (ticket === generation.current) setBusy(false);
     }
   }
   async function apply() {
     if (!view || !form) return;
+    const ticket = ++generation.current;
     setError("");
     setErrorRelogin(false);
     setSuccess("");
@@ -155,8 +203,10 @@ export function AdminResources() {
           max_api_calls_per_month: integer(form.api, 0, 1000000000, true),
           max_analyses_total: integer(form.analysis, 0, 1000000000, true),
         },
-        concurrency: form.unlimitedConcurrency && view.can_unlimit
-          ? null : integer(form.concurrency, 1, 32),
+        concurrency:
+          form.unlimitedConcurrency && view.can_unlimit
+            ? null
+            : integer(form.concurrency, 1, 32),
         credit_micro_cu: microCu(form.credit),
         credit_expires_at: form.expiry
           ? new Date(form.expiry).toISOString()
@@ -176,8 +226,11 @@ export function AdminResources() {
       pending.current = null;
       setForm({ ...form, credit: "0", expiry: "" });
       try {
-        const fresh = await load(view.account.account_id);
-        if (fresh.account.entitlement_version < receipt.entitlement_version)
+        const fresh = await load(view.account.account_id, ticket);
+        if (
+          !fresh ||
+          fresh.account.entitlement_version < receipt.entitlement_version
+        )
           throw new Error("stale resource projection");
         setSuccess("Изменения сохранены.");
       } catch {
@@ -194,7 +247,13 @@ export function AdminResources() {
       setBusy(false);
     }
   }
-  const field = (key: keyof Form, title: string, min = 0, max = 1000000000, disabled = false) => (
+  const field = (
+    key: keyof Form,
+    title: string,
+    min = 0,
+    max = 1000000000,
+    disabled = false,
+  ) => (
     <label className="block" key={key}>
       {title}
       <input
@@ -212,15 +271,21 @@ export function AdminResources() {
       />
     </label>
   );
-  const feedback = <>
-    {error && <div role="alert">
-      {error}{" "}
-      {errorRelogin && (
-        <a href="/login?return_to=%2Fadmin%2Fresources">Подтвердить вход заново</a>
+  const feedback = (
+    <>
+      {error && (
+        <div role="alert">
+          {error}{" "}
+          {errorRelogin && (
+            <a href="/login?return_to=%2Fadmin%2Fresources">
+              Подтвердить вход заново
+            </a>
+          )}
+        </div>
       )}
-    </div>}
-    {success && <p role="status">{success}</p>}
-  </>;
+      {success && <p role="status">{success}</p>}
+    </>
+  );
   return (
     <section
       className="mx-auto max-w-5xl space-y-5 p-6"
@@ -259,7 +324,7 @@ export function AdminResources() {
           Аккаунт
           <select
             aria-label="Аккаунт"
-            value={view?.account.account_id ?? ""}
+            value={selectedId}
             disabled={busy}
             onChange={(e) => void select(e.target.value)}
           >
@@ -275,32 +340,47 @@ export function AdminResources() {
       {!(view && form) && feedback}
       {!!accounts.length && (
         <button
-          disabled={busy || (!view && accounts.length !== 1)}
-          onClick={() =>
-            void select(view?.account.account_id ?? accounts[0].account_id)
-          }
+          disabled={busy || !selectedId}
+          onClick={() => void select(selectedId)}
         >
           Обновить состояние
         </button>
       )}
+      {accounts
+        .filter((a) => a.account_id === selectedId)
+        .map((a) => (
+          <div key={a.account_id}>
+            <p>
+              Аккаунт {a.account_id} · {a.account_type.toUpperCase()} · {a.plan}{" "}
+              · {a.status}. Срок: {diagnosticTime(a.plan_expires_at)}.
+            </p>
+            {a.account_type === "multi" && (
+              <p>Ресурсы этого аккаунта общие для всех его участников.</p>
+            )}
+          </div>
+        ))}
+      {diagnosis && (
+        <AccountDiagnostics
+          report={diagnosis}
+          onAdjustQuotas={
+            view && form
+              ? () =>
+                  allocationRef.current
+                    ?.querySelector<HTMLInputElement>("input:not(:disabled)")
+                    ?.focus()
+              : undefined
+          }
+        />
+      )}
       {view && form && (
         <>
-          <p>
-            Аккаунт {view.account.account_id} ·{" "}
-            {view.account.account_type.toUpperCase()} · {view.account.plan} ·{" "}
-            {view.account.status}. Срок:{" "}
-            {view.account.plan_expires_at ?? "без срока"}.
-          </p>
-          {view.account.account_type === "multi" && (
-            <p>Ресурсы этого аккаунта общие для всех его участников.</p>
-          )}
-          {!view.can_allocate && (
-            <p role="alert">
-              Аккаунт или ресурсный доступ неактивен. Выдача ресурсов не
-              продлевает срок доступа.
-            </p>
-          )}
-          <fieldset disabled={busy || !view.can_allocate} className="space-y-3">
+          <fieldset
+            ref={allocationRef}
+            disabled={
+              busy || !view.can_allocate || !diagnosis?.allocation_eligible
+            }
+            className="space-y-3"
+          >
             <legend className="font-bold">Лимиты и начисления</legend>
             <p>
               Лимиты — итоговые значения, CU — дополнительное начисление. Пустое
@@ -317,27 +397,59 @@ export function AdminResources() {
             )}
             {view.can_unlimit && (
               <div className="space-y-2">
-                <button type="button" onClick={() => setForm({
-                  ...form, rows: "", api: "", analysis: "", concurrency: "",
-                  unlimitedConcurrency: true, credit: "0", expiry: "",
-                })}>Все ресурсы без ограничений</button>
-                <p>Внутренний аккаунт: без квот на строки, API, исследования и
-                  число операций. Резервы незавершённых задач сохраняются.
-                  Для сохранения укажите основание и примените ресурсы.</p>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setForm({
+                      ...form,
+                      rows: "",
+                      api: "",
+                      analysis: "",
+                      concurrency: "",
+                      unlimitedConcurrency: true,
+                      credit: "0",
+                      expiry: "",
+                    })
+                  }
+                >
+                  Все ресурсы без ограничений
+                </button>
+                <p>
+                  Внутренний аккаунт: без квот на строки, API, исследования и
+                  число операций. Резервы незавершённых задач сохраняются. Для
+                  сохранения укажите основание и примените ресурсы.
+                </p>
               </div>
             )}
             <div className="grid gap-3 md:grid-cols-2">
               {field("rows", "Строк в датасете", 1)}
               {field("api", "API-запросов в месяц")}
               {field("analysis", "Всего исследований")}
-              {field("concurrency", "Одновременных операций", 1, 32, form.unlimitedConcurrency)}
-              {view.can_unlimit && <label>
-                <input type="checkbox" checked={form.unlimitedConcurrency}
-                  onChange={e => setForm({ ...form,
-                    unlimitedConcurrency: e.target.checked,
-                    concurrency: e.target.checked ? "" : String(view.concurrency ?? 2),
-                  })} />{" "}Без ограничения числа операций
-              </label>}
+              {field(
+                "concurrency",
+                "Одновременных операций",
+                1,
+                32,
+                form.unlimitedConcurrency,
+              )}
+              {view.can_unlimit && (
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={form.unlimitedConcurrency}
+                    onChange={(e) =>
+                      setForm({
+                        ...form,
+                        unlimitedConcurrency: e.target.checked,
+                        concurrency: e.target.checked
+                          ? ""
+                          : String(view.concurrency ?? 2),
+                      })
+                    }
+                  />{" "}
+                  Без ограничения числа операций
+                </label>
+              )}
               <label>
                 Добавить CU
                 <input
@@ -345,26 +457,30 @@ export function AdminResources() {
                   inputMode="decimal"
                   value={form.credit}
                   onChange={(e) => setForm({ ...form, credit: e.target.value })}
-                  disabled={!view.wallet.enabled}
+                  disabled={
+                    !view.wallet.enabled ||
+                    diagnosis?.wallet.status === "locked"
+                  }
                   className="block w-full rounded border p-2"
                 />
               </label>
               <label>
-                Срок новых CU (необязательно)
+                Срок новых CU (необязательно; местное время браузера)
                 <input
                   aria-label="Срок новых CU"
                   type="datetime-local"
                   value={form.expiry}
                   onChange={(e) => setForm({ ...form, expiry: e.target.value })}
-                  disabled={!view.wallet.enabled}
+                  disabled={
+                    !view.wallet.enabled ||
+                    diagnosis?.wallet.status === "locked"
+                  }
                   className="block w-full rounded border p-2"
                 />
               </label>
             </div>
             {!view.wallet.enabled && (
-              <p>
-                Коммерческие CU этому аккаунту не требуются.
-              </p>
+              <p>Коммерческие CU этому аккаунту не требуются.</p>
             )}
             <label className="block">
               <input
@@ -438,7 +554,7 @@ export function AdminResources() {
           </div>
           {view.scopes.map((s) => (
             <p key={s.scope_id}>
-              {s.kind} · {s.status} · срок {s.ends_at ?? "без срока"}
+              {s.kind} · {s.status} · срок {diagnosticTime(s.ends_at)}
             </p>
           ))}
           {view.jobs.length > 0 && (

@@ -721,6 +721,18 @@
         "T05",
         "T14"
       ]
+    },
+    "admin.resources.diagnostics": {
+      "observed": "ARP-02 named personal ADMIN auth_session/MFA with Origin/CSRF. Bounded inactive Identity/membership/Account diagnostics in an independent READ ONLY REPEATABLE READ snapshot; only allowlisted status/lifetime/policy/wallet facts. No admission, trial, lifecycle or resource mutation.",
+      "target": "Preserve snapshot authorization/PII minimization and distinguish Account/login, resource lifetime and wallet/quota observations; later access issuance requires separately guarded commands.",
+      "follow_up": [
+        "AUTH-08"
+      ],
+      "threats": [
+        "T01",
+        "T05",
+        "T14"
+      ]
     }
   },
   "entries": {
@@ -8600,6 +8612,17 @@
       ],
       "canonical_operation": "accounts.diagnosis.operator",
       "admission": "trusted-local-OS-Docker-operator-only; independent-read-only-repeatable-read-connection; no-public-endpoint"
+    },
+    "api:POST:/v1/admin/resources/diagnostics": {
+      "policy": "admin.resources.diagnostics",
+      "stage": "platform",
+      "stage_namespace": "service",
+      "resource": "Selected Account/Identity/membership/trial/scope status and wallet aggregates",
+      "effects": [
+        "read"
+      ],
+      "canonical_operation": "api:POST:/v1/admin/resources/diagnostics",
+      "admission": "named personal ADMIN auth_session + MFA + Origin/CSRF; independent READ ONLY REPEATABLE READ; bounded allowlist projection; no lifecycle or allocation mutation"
     }
   },
   "extra_surfaces": [
@@ -10301,6 +10324,13 @@
     "scripts/arp01/check_contract.py",
     "tests/fixtures/arp01/expired_trial.json",
     "tests/integration/test_arp01_schema_constraints.py",
-    "tests/unit/test_arp01_contract.py"
+    "tests/unit/test_arp01_contract.py",
+    "docs/arp02_admin_diagnostics.md",
+    "docs/arp02_admin_diagnostics_vm.md",
+    "packages/ui/components/AccountDiagnostics.tsx",
+    "packages/ui/components/AccountDiagnostics.test.tsx",
+    "tests/unit/test_arp02_diagnostics.py",
+    "tests/integration/test_arp02_diagnostics.py",
+    "packages/ui/server/adminDiagnosticsProxy.test.ts"
   ]
 }

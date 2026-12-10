@@ -54,6 +54,123 @@
         "title": "AccessRegistry",
         "type": "object"
       },
+      "AccountDiagnosis": {
+        "additionalProperties": false,
+        "properties": {
+          "observed_at": {
+            "format": "date-time",
+            "title": "Observed At",
+            "type": "string"
+          },
+          "account_eligible": {
+            "title": "Account Eligible",
+            "type": "boolean"
+          },
+          "allocation_eligible": {
+            "title": "Allocation Eligible",
+            "type": "boolean"
+          },
+          "has_resource_view": {
+            "title": "Has Resource View",
+            "type": "boolean"
+          },
+          "admission_evaluated": {
+            "const": false,
+            "title": "Admission Evaluated",
+            "type": "boolean"
+          },
+          "snapshot_read_only": {
+            "title": "Snapshot Read Only",
+            "type": "boolean"
+          },
+          "snapshot_isolation": {
+            "const": "repeatable read",
+            "title": "Snapshot Isolation",
+            "type": "string"
+          },
+          "entry_lockdown": {
+            "title": "Entry Lockdown",
+            "type": "boolean"
+          },
+          "account_issues": {
+            "items": {
+              "$ref": "#/components/schemas/DiagnosticIssue"
+            },
+            "title": "Account Issues",
+            "type": "array"
+          },
+          "resource_issues": {
+            "items": {
+              "$ref": "#/components/schemas/DiagnosticIssue"
+            },
+            "title": "Resource Issues",
+            "type": "array"
+          },
+          "observations": {
+            "items": {
+              "$ref": "#/components/schemas/DiagnosticIssue"
+            },
+            "title": "Observations",
+            "type": "array"
+          },
+          "scopes": {
+            "items": {
+              "$ref": "#/components/schemas/DiagnosticScope"
+            },
+            "title": "Scopes",
+            "type": "array"
+          },
+          "scope_state": {
+            "enum": [
+              "complete",
+              "not_provisioned",
+              "inconsistent"
+            ],
+            "title": "Scope State",
+            "type": "string"
+          },
+          "wallet": {
+            "$ref": "#/components/schemas/DiagnosticWallet"
+          },
+          "trial": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DiagnosticTrial"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "configured_limits": {
+            "$ref": "#/components/schemas/ResourceLimits"
+          },
+          "policy_limits": {
+            "$ref": "#/components/schemas/ResourceLimits"
+          }
+        },
+        "required": [
+          "observed_at",
+          "account_eligible",
+          "allocation_eligible",
+          "has_resource_view",
+          "admission_evaluated",
+          "snapshot_read_only",
+          "snapshot_isolation",
+          "entry_lockdown",
+          "account_issues",
+          "resource_issues",
+          "observations",
+          "scopes",
+          "scope_state",
+          "wallet",
+          "trial",
+          "configured_limits",
+          "policy_limits"
+        ],
+        "title": "AccountDiagnosis",
+        "type": "object"
+      },
       "AuthMeResponse": {
         "additionalProperties": false,
         "properties": {
@@ -363,6 +480,467 @@
           "watermark_exports"
         ],
         "title": "Capabilities",
+        "type": "object"
+      },
+      "DiagnosticAccount": {
+        "additionalProperties": false,
+        "properties": {
+          "account_id": {
+            "format": "uuid",
+            "title": "Account Id",
+            "type": "string"
+          },
+          "account_type": {
+            "enum": [
+              "mono",
+              "multi"
+            ],
+            "title": "Account Type",
+            "type": "string"
+          },
+          "plan": {
+            "enum": [
+              "demo",
+              "starter",
+              "professional",
+              "enterprise",
+              "internal"
+            ],
+            "title": "Plan",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "suspended",
+              "closed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "entitlement_version": {
+            "title": "Entitlement Version",
+            "type": "integer"
+          },
+          "plan_expires_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plan Expires At"
+          },
+          "membership_status": {
+            "enum": [
+              "active",
+              "revoked"
+            ],
+            "title": "Membership Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "account_id",
+          "account_type",
+          "plan",
+          "status",
+          "entitlement_version",
+          "plan_expires_at",
+          "membership_status"
+        ],
+        "title": "DiagnosticAccount",
+        "type": "object"
+      },
+      "DiagnosticIdentity": {
+        "additionalProperties": false,
+        "properties": {
+          "subject_id": {
+            "format": "uuid",
+            "title": "Subject Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "person",
+              "service"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "suspended"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "email_verified": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email Verified"
+          }
+        },
+        "required": [
+          "subject_id",
+          "kind",
+          "status",
+          "email_verified"
+        ],
+        "title": "DiagnosticIdentity",
+        "type": "object"
+      },
+      "DiagnosticIssue": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "enum": [
+              "account_expired",
+              "account_suspended",
+              "account_closed",
+              "identity_suspended",
+              "identity_not_person",
+              "membership_revoked",
+              "email_unverified",
+              "scope_expired",
+              "scope_not_started",
+              "scope_paused",
+              "scope_closed",
+              "scope_chain_inconsistent",
+              "resource_account_not_found",
+              "resource_forum_managed",
+              "wallet_locked",
+              "wallet_not_configured",
+              "cu_insufficient_for_positive_quote",
+              "budget_exhausted"
+            ],
+            "title": "Code",
+            "type": "string"
+          },
+          "level": {
+            "enum": [
+              "account",
+              "identity",
+              "membership",
+              "sponsor",
+              "campaign",
+              "grant",
+              "wallet",
+              "resources"
+            ],
+            "title": "Level",
+            "type": "string"
+          },
+          "resource_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resource Id"
+          },
+          "at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "At"
+          },
+          "metric": {
+            "anyOf": [
+              {
+                "enum": [
+                  "cu",
+                  "api",
+                  "analysis",
+                  "concurrency"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Metric"
+          },
+          "period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Period"
+          }
+        },
+        "required": [
+          "code",
+          "level",
+          "resource_id",
+          "at"
+        ],
+        "title": "DiagnosticIssue",
+        "type": "object"
+      },
+      "DiagnosticLookup": {
+        "additionalProperties": false,
+        "properties": {
+          "self": {
+            "default": false,
+            "title": "Self",
+            "type": "boolean"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Email"
+          },
+          "account_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Account Id"
+          }
+        },
+        "title": "DiagnosticLookup",
+        "type": "object"
+      },
+      "DiagnosticScope": {
+        "additionalProperties": false,
+        "properties": {
+          "scope_id": {
+            "format": "uuid",
+            "title": "Scope Id",
+            "type": "string"
+          },
+          "parent_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Id"
+          },
+          "kind": {
+            "enum": [
+              "sponsor",
+              "campaign",
+              "account",
+              "grant"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "paused",
+              "closed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "active",
+              "paused",
+              "closed",
+              "not_started",
+              "expired"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "starts_at": {
+            "format": "date-time",
+            "title": "Starts At",
+            "type": "string"
+          },
+          "ends_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ends At"
+          }
+        },
+        "required": [
+          "scope_id",
+          "parent_id",
+          "kind",
+          "status",
+          "state",
+          "starts_at",
+          "ends_at"
+        ],
+        "title": "DiagnosticScope",
+        "type": "object"
+      },
+      "DiagnosticTrial": {
+        "additionalProperties": false,
+        "properties": {
+          "issued_at": {
+            "format": "date-time",
+            "title": "Issued At",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "issued_at",
+          "expires_at"
+        ],
+        "title": "DiagnosticTrial",
+        "type": "object"
+      },
+      "DiagnosticWallet": {
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "locked",
+              "not_configured"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "available_micro_cu": {
+            "title": "Available Micro Cu",
+            "type": "string"
+          },
+          "reserved_micro_cu": {
+            "title": "Reserved Micro Cu",
+            "type": "string"
+          },
+          "expired_available_micro_cu": {
+            "title": "Expired Available Micro Cu",
+            "type": "string"
+          }
+        },
+        "required": [
+          "enabled",
+          "status",
+          "available_micro_cu",
+          "reserved_micro_cu",
+          "expired_available_micro_cu"
+        ],
+        "title": "DiagnosticWallet",
+        "type": "object"
+      },
+      "DiagnosticsResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "arp.diagnostics/1",
+            "default": "arp.diagnostics/1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "identity": {
+            "$ref": "#/components/schemas/DiagnosticIdentity"
+          },
+          "accounts": {
+            "items": {
+              "$ref": "#/components/schemas/DiagnosticAccount"
+            },
+            "title": "Accounts",
+            "type": "array"
+          },
+          "selected_account_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selected Account Id"
+          },
+          "report": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AccountDiagnosis"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "truncated": {
+            "title": "Truncated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "label",
+          "identity",
+          "accounts",
+          "selected_account_id",
+          "report",
+          "truncated"
+        ],
+        "title": "DiagnosticsResponse",
         "type": "object"
       },
       "EntryBinding": {
@@ -702,6 +1280,55 @@
           "stage"
         ],
         "title": "OperationDefinition",
+        "type": "object"
+      },
+      "ResourceLimits": {
+        "additionalProperties": false,
+        "properties": {
+          "max_dataset_rows": {
+            "anyOf": [
+              {
+                "maximum": 1000000000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Dataset Rows"
+          },
+          "max_api_calls_per_month": {
+            "anyOf": [
+              {
+                "maximum": 1000000000,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Api Calls Per Month"
+          },
+          "max_analyses_total": {
+            "anyOf": [
+              {
+                "maximum": 1000000000,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Analyses Total"
+          }
+        },
+        "title": "ResourceLimits",
         "type": "object"
       },
       "Role": {
@@ -3942,6 +4569,10 @@
       },
       "api:POST:/v1/documentation/runs/{run_id}/passport-sources/recover": {
         "operation_id": "documentation.recover_passport_sources_route",
+        "programmatic_api": false
+      },
+      "api:POST:/v1/admin/resources/diagnostics": {
+        "operation_id": "account.resources.admin",
         "programmatic_api": false
       }
     }

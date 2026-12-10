@@ -1,5 +1,31 @@
 # Локальные гейты перед передачей в GitHub
 
+## ARP-02: администраторская диагностика и UX (10.12.2026)
+
+База6f12b51. Default `admin-resources`: новые unit test_arp02_diagnostics и
+Jest AccountDiagnostics.test.tsx плюс расширенный AdminResources.test.tsx.
+Native admin-resources-postgres требует четвёртую непустую suite
+`test_arp02_diagnostics.py`; отсутствие любой обязательной suite/DSN/skip
+не считается PASS. Прежние ARP-00/01/quota/wallet/uncertain проверки остаются.
+Новых dependencies/workflows не требуется: admin_resources.yml выполняет
+оба гейта. Дополнительно проверены native auth04 sessions и auth19 email/OIDC.
+
+Новый read-only POST /v1/admin/resources/diagnostics: named session/MFA,
+Origin/CSRF, target membership binding, independent RO/RR snapshot. Новый
+status/expiry UI сохраняет write guards/CAS/replay, трактует NULL/0/план и
+expired CU раздельно, показывает МСК/UTC, сохраняет inactive selection и
+отбрасывает запоздавшие StrictMode ответы. Mutation и session touch без
+locks явно запрещены; default writer locks прежние. Tests include VM-case
+10/10 через настоящие postings/claims без UPDATE spent, revoked/suspended,
+parent inactive, locked wallet, PG write refusal/concurrent snapshot и
+revoked MFA. Actual API/registry/proxy/OpenAPI parity обновлены (один route).
+
+После staging: `python scripts/local_gates.py --only admin-resources,auth00,auth01 --skip-install`.
+Native: `python scripts/local_gates.py --only admin-resources-postgres --skip-install`
+на disposable CISSTAT_AUTH_TEST_DSN. Build обеих оболочек: `npm run build:all`.
+VM: docs/arp02_admin_diagnostics_vm.md и полный штатный coherent release;
+DDL0040/новые secrets/ENV не нужны. Новая модель периода не активируется.
+
 ## ARP-01: контракт персонального профиля и нового периода (10.12.2026)
 
 Поверх fa06b78 + ARP-00, с production-результатом ARP-00 из чата. В default

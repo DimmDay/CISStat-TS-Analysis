@@ -1,0 +1,3 @@
+auth00 INDEX-parity: ok (610 discovery surfaces; full reviewed inventory/source parity)
+AUTH-01 generated OpenAPI/TS parity OK
+{"status": "ok", "api_routes": 290}

@@ -1,0 +1,69 @@
+{
+  "task": "ARP-02",
+  "date_moscow": "2026-12-10",
+  "base_revision": "6f12b514482cbd3eadff3b6e1885cc9bcd3f4f74",
+  "new_api_routes": [
+    "POST /v1/admin/resources/diagnostics"
+  ],
+  "removed_api_routes": [],
+  "actual_api": 290,
+  "registry_bindings": 294,
+  "inventory_entries": 683,
+  "diagnostics_contract": "arp.diagnostics/1",
+  "reads_only": true,
+  "new_access_issued": false,
+  "migrations_applied": false,
+  "checks": {
+    "TDD_RED": [
+      "ui-red.txt",
+      "native-red.txt",
+      "proxy-red.txt"
+    ],
+    "admin-resources": {
+      "python_tests": 43,
+      "jest_tests": 20,
+      "passed": true
+    },
+    "auth00": {
+      "unit_tests": 69,
+      "index_parity": true,
+      "passed": true
+    },
+    "auth01": "PASS",
+    "auth04_unit": {
+      "tests": 20,
+      "passed": true
+    },
+    "native_resource_gate": {
+      "tests": 44,
+      "skips": 0,
+      "arp02_tests": 9,
+      "passed": true
+    },
+    "native_arp02_and_auth04_sessions": {
+      "tests": 52,
+      "passed": true
+    },
+    "native_auth19_email_oidc": {
+      "tests": 52,
+      "passed": true
+    },
+    "builds": [
+      "embedded production Next.js",
+      "standalone production Next.js"
+    ],
+    "proxy_and_DTO_parity": true,
+    "py_compile": true,
+    "diff_check": true
+  },
+  "vm": {
+    "image_release_required": true,
+    "procedure": "regular_release/08_december_2026.md",
+    "extra_instructions": "docs/arp02_admin_diagnostics_vm.md",
+    "migration_required": false,
+    "new_secrets_required": false
+  },
+  "vm_actions_performed": false,
+  "commits_created": 0,
+  "push_performed": false
+}

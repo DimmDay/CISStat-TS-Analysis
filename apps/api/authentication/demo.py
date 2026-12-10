@@ -170,9 +170,11 @@ def restrict_capabilities(c, account, caps, now):
 
 
 class DemoService(SessionService):
-    def _admin(self, c, token, origin, *, mutation=False):
-        row = self._load(c, token_digest(token), touch=False)
-        identity = self._identity(c, row["subject_id"])
+    def _admin(self, c, token, origin, *, mutation=False, lock=True):
+        if mutation and not lock:
+            raise ValueError("admin mutation requires locked authority")
+        row = self._load(c, token_digest(token), touch=False, lock=lock)
+        identity = self._identity(c, row["subject_id"], lock=lock)
         from .mfa import session_mfa
 
         if identity["platform_role"] != "admin" or (

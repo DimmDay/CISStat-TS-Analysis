@@ -184,11 +184,13 @@ def contract_openapi() -> dict:
         IssueKeyBody, RotateKeyBody, VersionBody,
     )
 
+    from apps.api.accounts.diagnostics_contract import DiagnosticLookup, DiagnosticsResponse
+
     _, schema = models_json_schema(
         [(m, "serialization") for m in (
             Capabilities, AccessRegistry, ModelWorkload, FunctionalDecision,
             AuthMeResponse, KeyMetadata, KeyListResponse, IssuedKeyResponse,
-            IssueKeyBody, RotateKeyBody, VersionBody,
+            IssueKeyBody, RotateKeyBody, VersionBody, DiagnosticLookup, DiagnosticsResponse,
         )],
         ref_template="#/components/schemas/{model}",
     )

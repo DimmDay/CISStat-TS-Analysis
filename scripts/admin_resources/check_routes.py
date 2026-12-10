@@ -32,6 +32,7 @@ def main():
     old, new = by(base), by(current)
     expected = {
         "api:POST:/v1/admin/resources/lookup",
+        "api:POST:/v1/admin/resources/diagnostics",
         "api:GET:/v1/admin/resources/accounts/{account_id}",
         "api:POST:/v1/admin/resources/accounts/{account_id}/allocations",
         "page:standalone:/admin/resources",

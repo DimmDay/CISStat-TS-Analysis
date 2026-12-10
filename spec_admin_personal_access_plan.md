@@ -5,7 +5,8 @@
 Статус исходного исследования: план без реализации. Обновление 10.12.2026:
 ARP-00 реализован и проверен на VM, причина установлена (§11).
 ARP-01 реализован как ADR/строгий контракт/чистый planner (§12);
-ARP-02…08, runtime изменение доступа/квот и миграции ещё не реализованы.
+ARP-02 добавляет named ADMIN диагностику и UX (§13). Новый runtime
+допуск/периоды/миграции ARP-03…08 ещё не реализованы.
 
 ## 1. Вывод
 
@@ -266,3 +267,28 @@ activation обязательны согласованные новые readers/
 расширены; HTTP/registry/proxy/UI не изменены. Следующий этап — ARP-02;
 запись/периоды/ресурсный resolver реализуются в ARP-03/04/05, сквозная
 приёмка и rollout/rollback — ARP-07/08.
+
+
+## 13. ARP-02 — администраторская диагностика и UX
+
+База6f12b514482cbd3eadff3b6e1885cc9bcd3f4f74. Реализован read-only
+POST /v1/admin/resources/diagnostics и общий UI обеих оболочек.
+[Решение/контракт](docs/arp02_admin_diagnostics.md),
+[VM-приёмка](docs/arp02_admin_diagnostics_vm.md).
+
+Account/Identity/membership условия входа, scope lifetime/target условия
+числовой выдачи и wallet/budget наблюдения разделены. Точный блокирующий
+kind/UUID/status/start/end и МСК/UTC показаны без raw секретов/payload.
+Поиск видит suspended/unverified/revoked/expired факты; multiple Account
+выбирается явно, чужой UUID не принимается. Новые периоды, восстановление
+статусов и CU автоматически не создаются. При expiry объяснён следующий
+сценарий нового периода, который пока не подключён; closed не восстанавливается.
+
+NULL inheritance/0/безлимит различаются; старые таблицы расхода read-only,
+numeric форма/receipt/CAS/replay/fresh MFA сохраняются. Просроченный CU не
+прибавляется к доступному. Inactive selection можно обновлять без формы;
+StrictMode/запоздавший self/email ответ не подменяет выбранный Account.
+Чтение требует named ADMIN/MFA/Origin/CSRF и независимый RO/RR snapshot;
+writers по умолчанию сохраняют locking. DTO/registry/proxy/AUTH00/01 и
+local_gates обновлены. DDL и period activation отсутствуют; для VM нужен
+штатный новый coherent image release. Следующая задача — ARP-03.

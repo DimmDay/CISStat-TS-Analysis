@@ -66,6 +66,8 @@ export class ResourceFailure extends Error {
   }
 }
 const messages: Record<string, string> = {
+  csrf_invalid:
+    "Проверка безопасности запроса не пройдена. Обновите страницу и повторите действие.",
   resource_account_not_found:
     "Подтверждённый пользователь или доступный аккаунт не найден.",
   resource_email_ambiguous:
@@ -83,6 +85,8 @@ const messages: Record<string, string> = {
     "Безлимит доступен внутреннему аккаунту без вышестоящих бюджетов и грантов.",
   resource_schema_not_ready:
     "Миграции ресурсов ещё не применены на сервере. Управление квотами недоступно до применения миграций эксплуатации.",
+  budget_scope_inactive:
+    "Состояние или срок ресурсного уровня изменились. Обновите состояние аккаунта.",
   resource_forum_managed:
     "Общий форумный доступ управляется через демо-кампании.",
   mfa_required: "Подтвердите личный вход с MFA.",
@@ -133,7 +137,14 @@ export async function resourcesRequest<T>(
               ? "Проверьте числовые значения и срок начисления."
               : "Управление ресурсами временно недоступно."),
       response.status,
-      response.status === 401 || response.status === 403,
+      response.status === 401 ||
+        [
+          "mfa_required",
+          "recent_login_required",
+          "admin_role_required",
+          "authentication_required",
+          "invalid_credential",
+        ].includes(code),
     );
   }
   return response.json();
@@ -154,4 +165,26 @@ export function microCu(value: string): number {
 export function cu(value: string) {
   const n = BigInt(value);
   return `${n / BigInt(1000000)}.${(n % BigInt(1000000)).toString().padStart(6, "0")}`;
+}
+
+export type {
+  AccountDiagnosisDTO,
+  DiagnosticIssueDTO,
+  DiagnosticsResponseDTO,
+} from "./access-contract.generated";
+export function diagnosticTime(value: string | null): string {
+  if (value === null) return "без срока";
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) return "срок неизвестен";
+  const moscow = new Intl.DateTimeFormat("ru-RU", {
+    timeZone: "Europe/Moscow",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23",
+  }).format(date);
+  return `${moscow} МСК · ${date.toISOString()} (UTC)`;
 }

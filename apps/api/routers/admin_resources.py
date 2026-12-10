@@ -8,6 +8,8 @@ from apps.api.routers.authentication import SafeAuthRoute
 from apps.api.routers.demo import _origin
 from apps.api.billing.resource_contract import Lookup, Allocation
 from apps.api.billing.resource_admin import ResourceAdminService
+from apps.api.accounts.admin_diagnostics import AdminDiagnosticsService
+from apps.api.accounts.diagnostics_contract import DiagnosticLookup, DiagnosticsResponse
 
 
 def named_resource_admin(request: Request):
@@ -55,3 +57,11 @@ def allocate(request: Request, account_id: UUID, payload: Allocation):
     return service(request).allocate(
         auth_cookie(request), _origin(request, True), account_id, payload
     )
+
+
+@router.post("/diagnostics", response_model=DiagnosticsResponse)
+def diagnostics(request: Request, payload: DiagnosticLookup):
+    reader = AdminDiagnosticsService(
+        getattr(request.app.state, "auth_access_store", None)
+    )
+    return reader.diagnose(auth_cookie(request), _origin(request, True), payload)

@@ -11,7 +11,7 @@
 
 | Вид | Число |
 |---|---:|
-| api | 289 |
+| api | 290 |
 | framework | 8 |
 | internal_operation | 44 |
 | legacy_authority | 1 |
@@ -34,6 +34,7 @@
 | account.team.operator | AUTH-17 explicit migration and trusted interactive capacity confirmation; no HTTP approval endpoint, unique confirmed entitlement reference and mandatory audit; no CU credit or reset. | Only trusted operator/verified AUTH-18 provider handoff may apply a pending OWNER intent; never browser payment claims. | AUTH-18, AUTH-20 |
 | admin.key | AUTH-03 shared request context with AUTH-07 migration: named admin session (auth_session) requires platform_role=admin AND mfa_verified_at (403 admin_role_required/mfa_required otherwise); ADMIN API-key stays as programmatic channel until AUTH-10; missing/invalid credential 401, unavailable authority 503. | Named platform-admin permission + fresh MFA + scoped action + mandatory audit where sensitive. | AUTH-03, AUTH-05, AUTH-07, AUTH-20 |
 | admin.resources | ADMIN-RESOURCES: named durable ADMIN auth_session, current platform.resources.manage; MFA, mutation freshness <=5min, exact Origin/CSRF. Account CAS, finite commercial budgets, explicit unlimited concurrency only for INTERNAL root Account after0039, preserved spent/reserved, promotional-only credit, immutable idempotency receipt and mandatory named audit in one transaction. Verified email only, explicit MULTI Account selection; no API key/legacy admin/campaign bypass. | Named MFA administrator controls own or verified-email Account numeric ceilings and own grants; parent expansion explicit, no status/lifetime/feature/financial-lock bypass. | AUTH-CERT |
+| admin.resources.diagnostics | ARP-02 named personal ADMIN auth_session/MFA with Origin/CSRF. Bounded inactive Identity/membership/Account diagnostics in an independent READ ONLY REPEATABLE READ snapshot; only allowlisted status/lifetime/policy/wallet facts. No admission, trial, lifecycle or resource mutation. | Preserve snapshot authorization/PII minimization and distinguish Account/login, resource lifetime and wallet/quota observations; later access issuance requires separately guarded commands. | AUTH-08 |
 | api.key | AUTH-10 protected durable PostgreSQL verifier; current Identity/Account/membership and can_use_api; explicit programmatic operation/scope ceiling. ENV only dev compatibility, never csk_ fallback. Full scientific object admission and atomic budgets remain AUTH-11/12. AUTH-11 also enforces current operation workload and kernel inputs on all scientific alternatives. | Valid account-bound API credential + scopes + can_use_api + object/stage/atomic budgets. | AUTH-12 |
 | api.model_key | AUTH-11 operation-aware baseline/tune/custom admission over AUTH-10 durable key, scope and current Account; kernel fence checks actual inputs. Deprecated can_train_models adapter applies only to unbound dev compatibility. | Operation/model-aware split baseline/tune/custom, API/account scopes, atomic compute reservation. | AUTH-12, AUTH-13 |
 | auth.api_keys | AUTH-10 personal self/current Account only; named session + Origin/CSRF mutations; fresh authentication for issue/rotate; hash-only durable keys, immutable history, CAS rotation/revoke and mandatory outbox atomic. Keys cannot manage keys. Interactive trusted CLI for existing service membership. | Preserve stable subject/account across rotation and terminal revoke across lifecycle changes. No scope/admin delegation beyond reviewed programmatic operations. | AUTH-11, AUTH-12, AUTH-17, AUTH-20 |
@@ -90,7 +91,7 @@
 | api:GET:/v1/accounts/{account_id} | apps.api.routers.accounts:account / service:platform | account.team / current Account/membership/confirmed capacity | apps/api/routers/accounts.py:46 |
 | api:GET:/v1/admin/demo-campaigns | apps.api.routers.demo:campaigns / service:platform | demo.admin / campaign policy | apps/api/routers/demo.py:153 |
 | api:GET:/v1/admin/demo-campaigns/{campaign_id}/usage | apps.api.routers.demo:usage / service:platform | demo.admin / campaign policy | apps/api/routers/demo.py:242 |
-| api:GET:/v1/admin/resources/accounts/{account_id} | apps.api.routers.admin_resources:show / service:platform | admin.resources / Account resource policy/budgets/credit | apps/api/routers/admin_resources.py:48 |
+| api:GET:/v1/admin/resources/accounts/{account_id} | apps.api.routers.admin_resources:show / service:platform | admin.resources / Account resource policy/budgets/credit | apps/api/routers/admin_resources.py:50 |
 | api:GET:/v1/api-keys | apps.api.routers.api_keys:list_api_keys / service:platform | auth.api_keys / own API keys in current session Account | apps/api/routers/api_keys.py:33 |
 | api:GET:/v1/auth/csrf | apps.api.routers.authentication:csrf / service:platform | auth.entry / self authentication session | apps/api/routers/authentication.py:136 |
 | api:GET:/v1/auth/demo/limits | apps.api.routers.demo:limits / service:platform | demo.entry / private demo grant | apps/api/routers/demo.py:269 |
@@ -229,8 +230,9 @@
 | api:POST:/v1/admin/demo-campaigns/{campaign_id}/resume | apps.api.routers.demo:resume_campaign / service:platform | demo.admin / campaign policy | apps/api/routers/demo.py:206 |
 | api:POST:/v1/admin/demo-campaigns/{campaign_id}/revoke | apps.api.routers.demo:revoke / service:platform | demo.admin / campaign policy | apps/api/routers/demo.py:218 |
 | api:POST:/v1/admin/demo-campaigns/{campaign_id}/rotate-credential | apps.api.routers.demo:rotate / service:platform | demo.admin / campaign policy | apps/api/routers/demo.py:230 |
-| api:POST:/v1/admin/resources/accounts/{account_id}/allocations | apps.api.routers.admin_resources:allocate / service:platform | admin.resources / Account resource policy/budgets/credit | apps/api/routers/admin_resources.py:53 |
-| api:POST:/v1/admin/resources/lookup | apps.api.routers.admin_resources:lookup / service:platform | admin.resources / Account resource policy/budgets/credit | apps/api/routers/admin_resources.py:41 |
+| api:POST:/v1/admin/resources/accounts/{account_id}/allocations | apps.api.routers.admin_resources:allocate / service:platform | admin.resources / Account resource policy/budgets/credit | apps/api/routers/admin_resources.py:55 |
+| api:POST:/v1/admin/resources/diagnostics | apps.api.routers.admin_resources:diagnostics / service:platform | admin.resources.diagnostics / Selected Account/Identity/membership/trial/scope status and wallet aggregates | apps/api/routers/admin_resources.py:62 |
+| api:POST:/v1/admin/resources/lookup | apps.api.routers.admin_resources:lookup / service:platform | admin.resources / Account resource policy/budgets/credit | apps/api/routers/admin_resources.py:43 |
 | api:POST:/v1/api-keys | apps.api.routers.api_keys:issue_api_key / service:platform | auth.api_keys / own API keys in current session Account | apps/api/routers/api_keys.py:39 |
 | api:POST:/v1/api-keys/{key_id}/revoke | apps.api.routers.api_keys:revoke_api_key / service:platform | auth.api_keys / own API keys in current session Account | apps/api/routers/api_keys.py:53 |
 | api:POST:/v1/api-keys/{key_id}/rotate | apps.api.routers.api_keys:rotate_api_key / service:platform | auth.api_keys / own API keys in current session Account | apps/api/routers/api_keys.py:46 |

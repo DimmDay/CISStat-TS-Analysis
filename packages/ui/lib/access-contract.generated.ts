@@ -9,6 +9,26 @@ export type AccessRegistryDTO = {
   bindings: Record<string, EntryBindingDTO>;
 };
 
+export type AccountDiagnosisDTO = {
+  observed_at: string;
+  account_eligible: boolean;
+  allocation_eligible: boolean;
+  has_resource_view: boolean;
+  admission_evaluated: false;
+  snapshot_read_only: boolean;
+  snapshot_isolation: "repeatable read";
+  entry_lockdown: boolean;
+  account_issues: Array<DiagnosticIssueDTO>;
+  resource_issues: Array<DiagnosticIssueDTO>;
+  observations: Array<DiagnosticIssueDTO>;
+  scopes: Array<DiagnosticScopeDTO>;
+  scope_state: "complete" | "not_provisioned" | "inconsistent";
+  wallet: DiagnosticWalletDTO;
+  trial: DiagnosticTrialDTO | null;
+  configured_limits: ResourceLimitsDTO;
+  policy_limits: ResourceLimitsDTO;
+};
+
 export type AuthMeResponseDTO = {
   subject_id: string;
   account_id: string;
@@ -51,6 +71,71 @@ export type CapabilitiesDTO = {
   max_analyses_total: number | null;
   trial_days: number | null;
   watermark_exports: boolean;
+};
+
+export type DiagnosticAccountDTO = {
+  account_id: string;
+  account_type: "mono" | "multi";
+  plan: "demo" | "starter" | "professional" | "enterprise" | "internal";
+  status: "active" | "suspended" | "closed";
+  entitlement_version: number;
+  plan_expires_at: string | null;
+  membership_status: "active" | "revoked";
+};
+
+export type DiagnosticIdentityDTO = {
+  subject_id: string;
+  kind: "person" | "service";
+  status: "active" | "suspended";
+  email_verified: boolean | null;
+};
+
+export type DiagnosticIssueDTO = {
+  code: "account_expired" | "account_suspended" | "account_closed" | "identity_suspended" | "identity_not_person" | "membership_revoked" | "email_unverified" | "scope_expired" | "scope_not_started" | "scope_paused" | "scope_closed" | "scope_chain_inconsistent" | "resource_account_not_found" | "resource_forum_managed" | "wallet_locked" | "wallet_not_configured" | "cu_insufficient_for_positive_quote" | "budget_exhausted";
+  level: "account" | "identity" | "membership" | "sponsor" | "campaign" | "grant" | "wallet" | "resources";
+  resource_id: string | null;
+  at: string | null;
+  metric?: "cu" | "api" | "analysis" | "concurrency" | null;
+  period?: string | null;
+};
+
+export type DiagnosticLookupDTO = {
+  self?: boolean;
+  email?: string | null;
+  account_id?: string | null;
+};
+
+export type DiagnosticScopeDTO = {
+  scope_id: string;
+  parent_id: string | null;
+  kind: "sponsor" | "campaign" | "account" | "grant";
+  status: "active" | "paused" | "closed";
+  state: "active" | "paused" | "closed" | "not_started" | "expired";
+  starts_at: string;
+  ends_at: string | null;
+};
+
+export type DiagnosticTrialDTO = {
+  issued_at: string;
+  expires_at: string;
+};
+
+export type DiagnosticWalletDTO = {
+  enabled: boolean;
+  status: "active" | "locked" | "not_configured";
+  available_micro_cu: string;
+  reserved_micro_cu: string;
+  expired_available_micro_cu: string;
+};
+
+export type DiagnosticsResponseDTO = {
+  schema_version?: "arp.diagnostics/1";
+  label: string;
+  identity: DiagnosticIdentityDTO;
+  accounts: Array<DiagnosticAccountDTO>;
+  selected_account_id: string | null;
+  report: AccountDiagnosisDTO | null;
+  truncated: boolean;
 };
 
 export type EntryBindingDTO = {
@@ -111,6 +196,12 @@ export type OperationDefinitionDTO = {
   capability?: "can_run_baseline_models" | "can_tune_models" | "can_train_custom_models" | "can_use_api" | "can_upload_own_data" | "can_save_history" | null;
   selector?: "none" | "model" | "scientific_stage";
   authority?: "functional" | "external" | "unavailable";
+};
+
+export type ResourceLimitsDTO = {
+  max_dataset_rows?: number | null;
+  max_api_calls_per_month?: number | null;
+  max_analyses_total?: number | null;
 };
 
 export type RoleDTO = "admin" | "internal_analyst" | "external_user";
@@ -3441,6 +3532,10 @@ export const ACCESS_REGISTRY: AccessRegistryDTO = {
     },
     "api:POST:/v1/documentation/runs/{run_id}/passport-sources/recover": {
       "operation_id": "documentation.recover_passport_sources_route",
+      "programmatic_api": false
+    },
+    "api:POST:/v1/admin/resources/diagnostics": {
+      "operation_id": "account.resources.admin",
       "programmatic_api": false
     }
   }

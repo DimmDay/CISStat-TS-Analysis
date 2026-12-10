@@ -1499,3 +1499,120 @@ Runtime/Docker/frontend builds не выполнялись: изменены п�
 остаются ARP-03/04/05, UX — ARP-02, HTTP/native/rollout — ARP-07/08.
 Поставка — только ARP-01 delta + полный worklog14, файлы и протоколы по
 scripts/arp01/files.txt. Секреты VM не читались, commit/push не выполнялись.
+
+---
+
+## ARP-02 — администраторская диагностика и UX (10.12.2026)
+
+По прямому указанию тимлида выполнена синхронизация до
+6f12b514482cbd3eadff3b6e1885cc9bcd3f4f74 в отдельном detached worktree.
+Предыдущие ARP-00/01 изменения сохранены в прежнем worktree. AGENTS.md и
+актуальные spec/ADR/исходники изучены; CI базы принят по сообщению тимлида.
+Новые commit/push не выполнялись. Production VM и секреты не читались.
+
+Спроектирован и реализован один новый read-only маршрут
+POST /v1/admin/resources/diagnostics: named auth_session ADMIN/MFA,
+platform.resources.manage, Origin/CSRF. Запрос self XOR normalized email,
+опционально явный Account UUID с проверкой принадлежности subject membership.
+Поиск не скрывает inactive/suspended/unverified Identity, revoked membership,
+expired/suspended/closed Account; разные subjects одного email409, не merge.
+Multiple Account выбирается явно; список100+truncated, чужой UUID404.
+Unknown email не создаёт identity/account/trial/письмо.
+
+Результат arp.diagnostics/1 разделяет account_eligible/account_issues,
+allocation_eligible/resource_issues и wallet/budget/email observations.
+Показаны точные kind/UUID/status/start/end и derived scope state, safe trial
+issued/expires, validated nullable configured/policy limits и wallet
+spendable/reserved/expired-available micro-CU strings. Admission не запускается
+и не объявляется успешным; пароль/MFA пользователя и прошлый login не
+диагностируются этим снимком. DSN/env/SID/credentials/email_hash/external
+subject/issuer/raw reason/audit/scientific payload не выбираются для вывода.
+
+PostgresAccessStore.read_snapshot открывает независимую READ ONLY REPEATABLE
+READ connection с прежними timeouts/UTC, без writable bind_connection reuse.
+Для повторной проверки admin внутри snapshot добавлен закрытый lock=False
+режим SessionService._identity/_load и DemoService._admin. Defaults=True
+сохраняют прежние writer locks, session/revoke/MFA/Origin/account checks.
+Touch session без lock и admin mutation без lock явно запрещены. Нет lazy
+root/provision/enroll/wallet sweep/issue/lifecycle/admission/writes в reader.
+Schema0039 проверяется без применения DDL; safe boundary не печатает driver
+exceptions. Отдельно проверены actual PostgreSQL запрет UPDATE и целостный
+snapshot при конкурентном изменении target из другой connection.
+
+Общий AdminResources UI обеих оболочек сначала получает diagnosis, затем
+при прежнем допустимом resource target читает существующий GET resource view.
+Lookup/show/allocations и их write guards не изменены. Диагностический report
+и старая форма являются двумя чтениями; при записи server CAS/clock/month/
+fresh MFA и последующий receipt/reread остаются authoritative.
+
+Новый AccountDiagnostics показывает причины по уровням и действия без
+фиктивных renewal кнопок. Для expired Account/grant объяснён новый период,
+выдача которого ещё не подключена. Closed Account не предлагается оживить
+ресурсами; suspend/revoke/finance locks не снимаются. Active Account/expired
+grant и wallet/budget ограничения не выдаются за неправильный пароль.
+Переход к действующей numeric форме фокусирует её; forum-managed ведёт в
+существующие demo-campaigns. MULTI явно общий для всех участников.
+
+NULL показан как наследование плана,0 как явное значение, базовый NULL как
+безлимит. Отсутствующие бюджеты не равны нулю; zero/exhausted/reserved
+наблюдения различимы по фактам таблицы. Время — фиксированные МСК+UTC,
+не browser timezone. Поле datetime-local нового начисления отдельно подписано как местное время
+браузера, перед отправкой преобразуется в UTC по прежнему контракту.
+Пробные100 expired CU показаны отдельно от spendable0
+и не становятся доступными. Locked wallet выключает CU inputs, а не все
+numeric edits активного Account. Inactive selected Account сохраняется и
+обновляется даже без resource view/формы. Monotonic generation не позволяет
+запоздавшему StrictMode/self/email response подменить выбранный Account;
+resource view UUID проверяется. Domain403 не ведёт на бесполезный admin
+relogin; настоящие MFA/credential ошибки сохраняют login return link.
+
+TDD RED UI/native/proxy сохранён до соответствующих реализаций. Native
+VM-case создан с expired trial и10 историческими immutable reservations/
+claims/postings через настоящие trigger projections, не UPDATE spent.
+Проверены wallet100 expired/spendable0, grant10/spent10/available0, отсутствие
+изменения Accounts/memberships/scopes/budgets/lots/trials/commands/reservations/
+jobs после чтения. Дополнительно: Active Account/expired grant; inactive
+Identity/revoked membership; foreign UUID/multiple selection; unknown/
+ambiguous/unverified email; named MFA/Origin/CSRF/owner/API-key refusal;
+locked wallet/quota0/parent paused; PG RO/concurrent snapshot; revoked MFA;
+safe503 без private driver marker. Writer locking defaults и запреты
+mutation/touch без lock проверены unit; native sessions и email/OIDC
+регрессии прогнаны дополнительно к ресурсу.
+
+Маршруты затронуты: только новый POST diagnostics. AUTH00 entry/policy
+admin.resources.diagnostics (T01/T05/T14, read), inventory/evidence/
+fingerprints обновлены. AUTH01 binding на existing external operation
+account.resources.admin, programmatic_api=false; typed DTO в contract OpenAPI
+и generated TS. Proxy method/path allowlist генерируется AUTH06; отдельный
+тест подтверждает новый POST в обеих оболочках и405 GET без forwarding.
+Старые routes/pages/permissions/science semantics не меняются.
+Actual check_routes PASS: API290, bindings294, inventory683, added/missing[];
+относительно базы6f добавлен ровно1 API route, новых pages/internal ops нет.
+
+Default admin-resources дополнен unit/двумя UI component и proxy regression
+suites; strict native runner требует4 непустые обязательные suites и0 skips.
+Прежние ARP-00/01/quota/wallet/uncertain тесты не удалены/не ослаблены;
+unit coverage fixtures адаптированы к4 suites, новый тест ловит пустой ARP-02.
+Существующий CI admin_resources.yml подхватывает проверки без новых deps.
+Документация: docs/arp02_admin_diagnostics.md и
+arp02_admin_diagnostics_vm.md; spec и scripts/local_gates.md обновлены.
+
+Локальные результаты PASS: admin-resources43 Python +20 Jest, AUTH04 unit20,
+AUTH01 registry/DTO/windows-locale checks, AUTH0069 unit + inventory и INDEX
+parity. Strict native resource gate44 tests0 skips (прежние35+9 ARP-02).
+Отдельные прогоны: ARP-02+auth04 sessions52 tests; auth19 email/OIDC52 tests
+(не суммировать повторяющиеся imported regression cases как новые).
+Обе production Next.js сборки embedded/standalone PASS. После уточнения
+нулевого quota текста повторены UI/proxy и финальные map/DTO/INDEX проверки.
+Python compile, diff --check PASS. Это локальные проверки, не VM UI приёмка
+и не final-image PGV certification.
+
+На VM нужен штатный coherent image release после доставки/commit/push/CI
+тимлида и pull нового SHA: build3 images, capture, IPC, A/B, candidate/recreate,
+preflight/drain/apply/readiness/live UDS/HTTP/UI и stop candidate. Base-only
+compose recreate не предлагается. Новых DDL/0040/ENV/secrets/security/transport
+изменений нет, ARP-01 periods не активируются. Реальный доступ пользователя
+не продлён; следующий этап ARP-03. Полный порядок и read-only UI приёмка в
+VM-документе, первая build-команда после установленного release context —
+в чате. Standard ZIP содержит только текущие новые/изменённые файлы,
+полный worklog14 и протоколы; manifest scripts/arp02/files.txt.
