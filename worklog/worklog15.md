@@ -1,0 +1,151 @@
+# CISStat TS Analysis — Worklog
+
+---
+
+## ARP-05 — штатный релиз ca7d410 на VM и UI-приёмка чтения (11.12.2026)
+
+Основание записи — возвращённые оператором результаты Bash-команд и UI-наблюдения
+в этой сессии. Тимлид сообщил: commit/push и CI зелёные, VM на
+ca7d410efad6967d3564ccf43198aeef4dea9d8a. Агент не подключался к VM;
+команды выдавались по одному блоку с проверкой возвращённого результата.
+Секреты/DSN/env/config dump не получались. Новых миграций не требовалось.
+
+### Контекст и комплект образов
+
+Репозиторий VM: /opt/cisstat/CISStat-TS-Analysis.
+Revision: ca7d410efad6967d3564ccf43198aeef4dea9d8a.
+Source tree: 72945925f6ac957eec85b86e4f4507e56ad72f15.
+Bundle: /opt/cisstat/releases/arp05-ca7d410e-20261211T171658Z.
+Stack project: cisstat-stack; production renderer project: deployment.
+Candidate project: cisstat-pgv13-bf260ff19c9b-candidate.
+
+| Роль | Новый production image ID | Captured baseline ARP-04 |
+|---|---|---|
+| api | sha256:db908e3d781ca993c55552ab01ed6b16c2f0f76d06505f75d0c73b19ef5f7d70 | sha256:fd5223ee6e2f72c1cef369982ec3d1680c318e7db1c6fa00f469d7e2b0dff864 |
+| web | sha256:44e85eeeab613078f6b363eea1c39247d3e5dbdda2fbb4aa7e2bf6d4cc9a7c89 | sha256:801e40ddf59e38bdef6edfda637bf701e39caeb36eb4e56bbfee61cebadf5003 |
+| print-renderer | sha256:30b9afd027dd854d68f4aef28a1f5a4cfe6eab015c63b49e6c45e12a93d17c8f | sha256:8725a310ec1b6cc4363b01ea07c6ff58279581d7ef90e9f5ad29347097fc9bf9 |
+
+Build: built=true, revision/tree совпадают. Pins загружены и сверены с точными
+revision/tree, operator-context.env сохранён с mode0600; ответ
+RELEASE_CONTEXT_SAVED. Capture: captured=true, transport=uds, реальные baseline
+images из таблицы. Сохранены ordered Compose inputs и прежний aware runtime.
+Новые IPC volumes: cisstat_renderer_ipc_bf260ff19c9b и
+cisstat_renderer_ipc_bf260ff19c9b_candidate. Prepare: prepared=true.
+Старые release bundles/images/inputs/volumes не удалялись.
+
+### A/B, candidate и recreate
+
+A/B нового renderer завершился CHROOT_RULE_CANDIDATE. Builtin/reference:
+exit1/no usable sandbox, isolation_ok=true; namespaces: namespace_status0,
+контролируемый sys_chroot refusal, isolation_ok=true. Namespaces-chroot:
+exit0, namespace_status0, smoke_verdict=passed, isolation_ok=true.
+Отчёт: <bundle>/ab.json. Sandbox не отключали и не расширяли.
+
+Candidate поднят Healthy с точным новым image. candidate-first.json:
+passed=true, phase=complete, mode=candidate-api-image; совпадают новый API
+и renderer image IDs, общий candidate volume. Первый CID:
+dc1130d1ed78a569a1d5d3e3cd30308a9fed27b5bf4516d30628a9cf393a00d2;
+socket inode6332628. Hardening/TCP closed/lifetime_lock, API readiness/readonly,
+cancel/deadline/request_cap и три PNG профиля PASS.
+
+Далее только candidate получил SIGKILL; force-recreate --wait дал Healthy.
+Повторный candidate-recreated.json: passed=true, recreate_verified=true;
+новый CID9b66551464f9631fe77dc2a5572027c8a89947136ef591689a1b1466901e91e7,
+inode6332616. Image IDs и volume сохранены. Negative/PNG checks снова PASS.
+Новые API/renderer не проверялись подменой host-only клиента: оба candidate
+акта имеют mode=candidate-api-image и правильный api_image_id.
+
+### Preflight, drain и apply
+
+Общий check: passed=true, rollback=false, три точных новых image IDs.
+Перед остановкой production: active=[], blocked=false, uncertain_retained=8;
+open_documents — rendering/worker_state=uncertain/count8. Эти восемь не
+объявлялись завершёнными; команды reset/requeue/release/refund не выполнялись.
+
+Оператор остановил cisstat-stack-web-1 и cisstat-stack-api-1; оба имени
+подтверждены выводом docker stop --timeout30. Новых DDL/миграций/runtime activation/
+source approval команд в релизе ARP-05 не было. Прежняя0040 сохранена.
+Штатный apply --quiesced: action=apply, mutation_started=true, phase=started,
+точные новые images. Readiness_checked=false у этого промежуточного ответа
+сохранён честно; завершение подтверждалось отдельным live.
+
+### Live и внешний HTTP
+
+Live API→UDS→renderer: passed=true, phase=complete, mode=live-api.
+Production renderer CID:
+b2f95161ca1da5091d6ac4cd344ad0e9584150ec91368522cb9d2112f93e3d95.
+Volume cisstat_renderer_ipc_bf260ff19c9b, socket inode6294262 до/после тот же.
+Parent hardening/TCP closed/lifetime_lock=true; UID/GID10001,
+socket0660/directory0750; PIDs limit512/peak148, memory2GiB.
+PIDs max и memory max/OOM/OOM-kill events0. API readiness/readonly=true;
+client_source_sha256=ab78459f25b1e8052a888d0416b6044225fa1b560cb91cda71cc2f6ce6a6be4f.
+Cancel/deadline/request_cap PASS. Client uid0/groups0,10001 — штатный
+ограниченный API-клиент, renderer по-прежнему uid10001.
+
+PNG smoke figure-landscape/a4-landscape/a4-portrait: все signature/CRC/dimensions/
+pHYs300ppi/IDAT/IEND checks PASS; bytes244388/320733/205445. SHA256 каждого
+профиля совпадает между candidate-first, candidate-recreated и live.
+Live recreate_verified=false ожидаем: фактическое пересоздание доказано
+отдельным candidate report, на production SIGKILL не выполнялся.
+Внешние проверки: web HTTP200 и api HTTP200.
+
+### UI и границы приёмки
+
+Оператор открыл /admin/resources под личным ADMIN/MFA и подтвердил блок
+«Индивидуальный профиль». После нажатия «Загрузить индивидуальный профиль»
+прочитан серверный snapshot 2026-12-11T17:39:42.406Z
+(11.12.2026 20:39:42 МСК): prepared version0, действующая версия — нет
+административного периода; показаны starter, политика выбранного Account,
+nullable/zero пояснение и поля «Строк профиля», «API в месяц профиля».
+Это подтверждает загрузку формы/read context, не только статического заголовка.
+
+Дополнительно оператор подтвердил: под активным аккаунтом PNG скачивается.
+Job ID, HTTP receipt/GET и отдельная полная проверка всех научных экранов
+в чат не передавались; такие проверки выполненными не объявляются.
+Под истёкшим аккаунтом вход по-прежнему показывает «Доступ к аккаунту запрещён.
+Обратитесь к владельцу или администратору». Новый период ему не выдавался,
+чтение/подготовка профиля не продлевают доступ. Улучшение этого сообщения
+относится к ARP-06; приёмка выдачи после expiry этим отказом не подтверждается.
+
+После UI-проверки остановлен только candidate:
+cisstat-pgv13-bf260ff19c9b-candidate-print-renderer-1 — Stopped.
+Контейнер/volume сохранены. Production этим stop не останавливался.
+
+Финальный read-only срез из действующего API:
+
+```json
+{
+  "schema_ready": true,
+  "runtime_enabled": true,
+  "accounts_with_new_period": 0,
+  "approved_funding_sources": 0,
+  "uncertain_retained": 8
+}
+```
+
+Итог: технический coherent rollout ARP-05 завершён; UI-чтение профиля и PNG
+под активным аккаунтом подтверждены оператором. Финальное число uncertain8
+совпадает с drain; поимённый повторный снимок старых jobs/holds не снимался.
+Новых административных periods и approved sources на VM пока нет.
+Подготовка/сохранение policy, preview и issue конкретного production периода
+с finite funding/credit этой UI-приёмкой не заявляются. Следующая фактическая
+выдача требует явно согласованных ёмкостей/UTC окна источника и выбранного
+профиля; произвольные тестовые лимиты из fixtures в production не переносить.
+
+Дальнейшие релизы/откат — текущим release.py с captured ordered Compose inputs,
+UDS и aware baseline. Откат images не откатывает DB/history/holds. Сохранять
+этот bundle, контекст, baseline images/volumes и прежние ARP-04 references.
+pgv13_certified=false остаётся ожидаемым: technical smoke и UI-наблюдения не
+заменяют отдельный полный content/visual/OCR/job-download акт.
+
+Для записи прочитан полный worklog14 с точного GitHub refca7d410,
+исходный Git blob SHA07808dc39f55e4ebeabb65dc7bf32a52a5ec0c12 проверен.
+Предыдущая committed история сохранена побайтно; добавлена только эта секция.
+Код/роуты/SQL/local_gates не менялись, сборки для самой записи не нужны.
+Поставка — ZIP с одним worklog/worklog14.md и полным журналом; состав/CRC/
+byte parity проверены. Дополнительных VM-команд для записи не требуется.
+Commit/push агентом не выполнялись.
+
+Проверка документационной поставки: git diff --check PASS; actual ASGI/AUTH00
+parity PASS — API293/inventory293, bindings297, entries687, added/missing[].
+Runtime source fence и основной Git index неизменны.
