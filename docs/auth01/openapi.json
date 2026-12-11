@@ -7,6 +7,49 @@
   "paths": {},
   "components": {
     "schemas": {
+      "AccessPeriodProjection": {
+        "additionalProperties": false,
+        "properties": {
+          "period_id": {
+            "format": "uuid",
+            "title": "Period Id",
+            "type": "string"
+          },
+          "profile_version": {
+            "title": "Profile Version",
+            "type": "integer"
+          },
+          "access_version": {
+            "title": "Access Version",
+            "type": "integer"
+          },
+          "starts_at": {
+            "format": "date-time",
+            "title": "Starts At",
+            "type": "string"
+          },
+          "ends_at": {
+            "format": "date-time",
+            "title": "Ends At",
+            "type": "string"
+          },
+          "funding_scope_id": {
+            "format": "uuid",
+            "title": "Funding Scope Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "period_id",
+          "profile_version",
+          "access_version",
+          "starts_at",
+          "ends_at",
+          "funding_scope_id"
+        ],
+        "title": "AccessPeriodProjection",
+        "type": "object"
+      },
       "AccessRegistry": {
         "additionalProperties": false,
         "properties": {
@@ -119,6 +162,30 @@
             },
             "title": "Scopes",
             "type": "array"
+          },
+          "legacy_scopes": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/DiagnosticScope"
+            },
+            "title": "Legacy Scopes",
+            "type": "array"
+          },
+          "access_period": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AccessPeriodProjection"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "prepared_profile_version": {
+            "default": 0,
+            "title": "Prepared Profile Version",
+            "type": "integer"
           },
           "scope_state": {
             "enum": [
@@ -643,6 +710,8 @@
         "properties": {
           "code": {
             "enum": [
+              "personal_profile_managed",
+              "funding_not_approved",
               "account_expired",
               "account_suspended",
               "account_closed",
@@ -667,6 +736,7 @@
           },
           "level": {
             "enum": [
+              "access_period",
               "account",
               "identity",
               "membership",
@@ -805,7 +875,8 @@
               "sponsor",
               "campaign",
               "account",
-              "grant"
+              "grant",
+              "access_period"
             ],
             "title": "Kind",
             "type": "string"
@@ -818,6 +889,11 @@
             ],
             "title": "Status",
             "type": "string"
+          },
+          "counter_only": {
+            "default": false,
+            "title": "Counter Only",
+            "type": "boolean"
           },
           "state": {
             "enum": [
@@ -981,6 +1057,101 @@
         "title": "DiagnosticsResponse",
         "type": "object"
       },
+      "EditPolicyRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "contract_version": {
+            "const": "arp.personal_access/1",
+            "title": "Contract Version",
+            "type": "string"
+          },
+          "account_id": {
+            "format": "uuid",
+            "title": "Account Id",
+            "type": "string"
+          },
+          "subject_id": {
+            "format": "uuid",
+            "title": "Subject Id",
+            "type": "string"
+          },
+          "expected_account_version": {
+            "maximum": 9223372036854775807,
+            "minimum": 1,
+            "title": "Expected Account Version",
+            "type": "integer"
+          },
+          "expected_subject_version": {
+            "maximum": 9223372036854775807,
+            "minimum": 1,
+            "title": "Expected Subject Version",
+            "type": "integer"
+          },
+          "expected_account_type": {
+            "enum": [
+              "mono",
+              "multi"
+            ],
+            "title": "Expected Account Type",
+            "type": "string"
+          },
+          "acknowledge_multi_account_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acknowledge Multi Account Id"
+          },
+          "reason": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          },
+          "idempotency_key": {
+            "maxLength": 128,
+            "minLength": 16,
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "operation": {
+            "const": "edit_policy",
+            "title": "Operation",
+            "type": "string"
+          },
+          "expected_profile_version": {
+            "maximum": 9223372036854775807,
+            "minimum": 0,
+            "title": "Expected Profile Version",
+            "type": "integer"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/PersonalPolicy"
+          }
+        },
+        "required": [
+          "contract_version",
+          "account_id",
+          "subject_id",
+          "expected_account_version",
+          "expected_subject_version",
+          "expected_account_type",
+          "acknowledge_multi_account_id",
+          "reason",
+          "idempotency_key",
+          "operation",
+          "expected_profile_version",
+          "policy"
+        ],
+        "title": "EditPolicyRequest",
+        "type": "object"
+      },
       "EntryBinding": {
         "additionalProperties": false,
         "properties": {
@@ -1048,7 +1219,7 @@
             "items": {
               "$ref": "#/components/schemas/BudgetVersion"
             },
-            "maxItems": 16,
+            "maxItems": 17,
             "minItems": 3,
             "title": "Budgets",
             "type": "array"
@@ -1586,6 +1757,57 @@
         "title": "ModelWorkload",
         "type": "object"
       },
+      "NumericLimits": {
+        "additionalProperties": false,
+        "properties": {
+          "max_dataset_rows": {
+            "anyOf": [
+              {
+                "maximum": 1000000000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Dataset Rows"
+          },
+          "max_api_calls_per_month": {
+            "anyOf": [
+              {
+                "maximum": 1000000000,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Api Calls Per Month"
+          },
+          "max_analyses_total": {
+            "anyOf": [
+              {
+                "maximum": 1000000000,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Analyses Total"
+          }
+        },
+        "required": [
+          "max_dataset_rows",
+          "max_api_calls_per_month",
+          "max_analyses_total"
+        ],
+        "title": "NumericLimits",
+        "type": "object"
+      },
       "OperationDefinition": {
         "additionalProperties": false,
         "properties": {
@@ -1653,6 +1875,117 @@
           "stage"
         ],
         "title": "OperationDefinition",
+        "type": "object"
+      },
+      "PersonalAccessReceipt": {
+        "additionalProperties": false,
+        "properties": {
+          "command_id": {
+            "format": "uuid",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "account_id": {
+            "format": "uuid",
+            "title": "Account Id",
+            "type": "string"
+          },
+          "operation": {
+            "enum": [
+              "edit_policy",
+              "issue_access"
+            ],
+            "title": "Operation",
+            "type": "string"
+          },
+          "entitlement_version": {
+            "title": "Entitlement Version",
+            "type": "integer"
+          },
+          "profile_version": {
+            "title": "Profile Version",
+            "type": "integer"
+          },
+          "access_version": {
+            "title": "Access Version",
+            "type": "integer"
+          },
+          "period_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Period Id"
+          },
+          "ends_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Ends At"
+          },
+          "resource_period_issued": {
+            "title": "Resource Period Issued",
+            "type": "boolean"
+          },
+          "credited_micro_cu": {
+            "title": "Credited Micro Cu",
+            "type": "string"
+          }
+        },
+        "required": [
+          "command_id",
+          "account_id",
+          "operation",
+          "entitlement_version",
+          "profile_version",
+          "access_version",
+          "period_id",
+          "resource_period_issued",
+          "credited_micro_cu"
+        ],
+        "title": "PersonalAccessReceipt",
+        "type": "object"
+      },
+      "PersonalPolicy": {
+        "additionalProperties": false,
+        "properties": {
+          "plan": {
+            "enum": [
+              "starter",
+              "professional",
+              "enterprise"
+            ],
+            "title": "Plan",
+            "type": "string"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/NumericLimits"
+          },
+          "concurrency": {
+            "maximum": 32,
+            "minimum": 1,
+            "title": "Concurrency",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "plan",
+          "limits",
+          "concurrency"
+        ],
+        "title": "PersonalPolicy",
         "type": "object"
       },
       "PromotionalCredit": {
@@ -1826,6 +2159,149 @@
           "stage_id"
         ],
         "title": "StageDefinition",
+        "type": "object"
+      },
+      "TransitionPlan": {
+        "additionalProperties": false,
+        "properties": {
+          "contract_version": {
+            "const": "arp.personal_access/1",
+            "default": "arp.personal_access/1",
+            "title": "Contract Version",
+            "type": "string"
+          },
+          "runtime_effect": {
+            "const": "none",
+            "default": "none",
+            "title": "Runtime Effect",
+            "type": "string"
+          },
+          "legacy_history_action": {
+            "const": "retain",
+            "default": "retain",
+            "title": "Legacy History Action",
+            "type": "string"
+          },
+          "account_id": {
+            "format": "uuid",
+            "title": "Account Id",
+            "type": "string"
+          },
+          "account_type": {
+            "enum": [
+              "mono",
+              "multi"
+            ],
+            "title": "Account Type",
+            "type": "string"
+          },
+          "profile_version": {
+            "maximum": 9223372036854775807,
+            "minimum": 1,
+            "title": "Profile Version",
+            "type": "integer"
+          },
+          "replaces_period_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replaces Period Id"
+          },
+          "starts_at": {
+            "format": "date-time",
+            "title": "Starts At",
+            "type": "string"
+          },
+          "ends_at": {
+            "format": "date-time",
+            "title": "Ends At",
+            "type": "string"
+          },
+          "api_periods": {
+            "items": {
+              "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
+              "type": "string"
+            },
+            "title": "Api Periods",
+            "type": "array"
+          },
+          "remaining_analyses": {
+            "maximum": 1000000000,
+            "minimum": 0,
+            "title": "Remaining Analyses",
+            "type": "integer"
+          },
+          "current_month_api_available": {
+            "maximum": 1000000000,
+            "minimum": 0,
+            "title": "Current Month Api Available",
+            "type": "integer"
+          },
+          "concurrency_available": {
+            "maximum": 32,
+            "minimum": 1,
+            "title": "Concurrency Available",
+            "type": "integer"
+          },
+          "funding_scope_id": {
+            "format": "uuid",
+            "title": "Funding Scope Id",
+            "type": "string"
+          },
+          "funding_is_shared": {
+            "const": true,
+            "default": true,
+            "title": "Funding Is Shared",
+            "type": "boolean"
+          },
+          "wallet_available_after_credit_micro_cu": {
+            "maximum": 9223372036854775807,
+            "minimum": 0,
+            "title": "Wallet Available After Credit Micro Cu",
+            "type": "integer"
+          },
+          "issue_promotional_micro_cu": {
+            "maximum": 1000000000000,
+            "minimum": 0,
+            "title": "Issue Promotional Micro Cu",
+            "type": "integer"
+          },
+          "credit_expires_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credit Expires At"
+          }
+        },
+        "required": [
+          "account_id",
+          "account_type",
+          "profile_version",
+          "replaces_period_id",
+          "starts_at",
+          "ends_at",
+          "api_periods",
+          "remaining_analyses",
+          "current_month_api_available",
+          "concurrency_available",
+          "funding_scope_id",
+          "wallet_available_after_credit_micro_cu",
+          "issue_promotional_micro_cu",
+          "credit_expires_at"
+        ],
+        "title": "TransitionPlan",
         "type": "object"
       },
       "VersionBody": {
@@ -5002,6 +5478,10 @@
         "programmatic_api": false
       },
       "api:POST:/v1/admin/resources/lifecycle": {
+        "operation_id": "account.resources.admin",
+        "programmatic_api": false
+      },
+      "api:POST:/v1/admin/resources/access-preview": {
         "operation_id": "account.resources.admin",
         "programmatic_api": false
       }

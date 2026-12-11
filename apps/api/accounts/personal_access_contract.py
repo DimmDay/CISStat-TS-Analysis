@@ -146,7 +146,7 @@ class BudgetVersion(Record):
 class FundingExpectation(Record):
     scope_id: UUID
     expected_version: Version
-    budgets: tuple[BudgetVersion, ...] = Field(min_length=3, max_length=16)
+    budgets: tuple[BudgetVersion, ...] = Field(min_length=3, max_length=17)
 
     @model_validator(mode="after")
     def unique_budgets(self):
@@ -262,7 +262,7 @@ class FundingSnapshot(Record):
     status: Literal["active", "paused", "closed"]
     starts_at: UtcInstant
     ends_at: UtcInstant | None
-    budgets: tuple[FundingBudget, ...] = Field(min_length=3, max_length=16)
+    budgets: tuple[FundingBudget, ...] = Field(min_length=3, max_length=17)
 
     @model_validator(mode="after")
     def unique_budgets(self):

@@ -267,6 +267,43 @@ _MESSAGES = {
 }
 
 
+_MESSAGES.update(
+{'personal_profile_managed': 'Числовая legacy-форма не изменяет аккаунт с '
+                             'административным периодом; подготовьте новый профиль и '
+                             'период',
+ 'funding_not_approved': 'Источник не одобрен или приостановлен для административного '
+                         'доступа',
+ 'funding_inactive': 'Источник ресурсов неактивен',
+ 'funding_period_not_covered': 'Срок источника не покрывает весь новый период',
+ 'funding_budget_missing': 'У источника отсутствует обязательный конечный бюджет для '
+                           'периода или UTC-месяца',
+ 'funding_precondition_conflict': 'Версия бюджета или календарное окно источника '
+                                  'изменились; обновите предпросмотр',
+ 'funding_capacity_not_finite': 'Для выдачи требуется конечный бюджет источника',
+ 'funding_capacity_insufficient': 'Недостаточно свободной ёмкости источника после '
+                                  'расхода и резервов',
+ 'access_transition_busy': 'Есть незавершённые работы или удержания Account; период не '
+                           'переключён',
+ 'access_period_invalid': 'Нужен будущий срок до 366 дней от серверного времени',
+ 'access_period_changed': 'Изменился UTC-месяц; обновите предпросмотр и версии '
+                          'бюджетов',
+ 'profile_limit_below_usage': 'Итоговый лимит меньше накопленного расхода и резервов',
+ 'wallet_funding_insufficient': 'Доступных непросроченных CU и явного начисления '
+                                'недостаточно для envelope',
+ 'wallet_amount_overflow': 'Остаток CU превышает допустимую границу',
+ 'counter_scope_incompatible': 'Существующие счётчики или цепочка Account '
+                               'несовместимы; история не исправлялась',
+ 'resource_explicitly_inactive': 'Ресурсный уровень явно приостановлен, закрыт или ещё '
+                                 'не начался',
+ 'identity_suspended': 'Пользователь приостановлен',
+ 'identity_not_person': 'Нужна личная учётная запись',
+ 'membership_missing': 'Участие выбранного пользователя отсутствует',
+ 'forum_managed': 'Форумный доступ управляется через кампанию',
+ 'access_target_mismatch': 'Цель команды и профиль/источник не совпадают',
+ 'invalid_access_contract': 'Некорректный контракт индивидуального доступа'}
+)
+
+
 class AuthHTTPException(HTTPException):
     """Only locally constructed safe DTOs may cross the verifier boundary."""
 

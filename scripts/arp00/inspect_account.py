@@ -70,6 +70,15 @@ def scope_reasons(scopes, now):
 
 
 def _scopes(c, aid):
+    from apps.api.accounts.personal_access import chain
+
+    current = chain(c, aid)
+    if current is not None:
+        return current, "complete"
+    return _legacy_scopes(c, aid)
+
+
+def _legacy_scopes(c, aid):
     leaf = c.execute(
         "SELECT scope_id FROM auth_budget_scopes WHERE account_id=%s AND kind='grant'",
         (aid,),
@@ -256,10 +265,28 @@ def _snapshot(c, *, email, account_id):
         (account_id,),
     ).fetchall()
     # A missing trial chain is inconsistent, not a lazily provisioned ordinary root.
-    if trial and not any(s["kind"] == "grant" for s in scopes):
+    from apps.api.accounts.personal_access import (
+        binding,
+        public_binding,
+        budget_applies,
+    )
+
+    active = binding(c, account_id)
+    if active:
+        result["access_period"] = public_binding(active)
+        result["legacy_scopes"] = _legacy_scopes(c, account_id)[0]
+    if trial and not active and not any(s["kind"] == "grant" for s in scopes):
         state = "inconsistent"
     result.update(scopes=scopes, scope_state=state, trials=trial)
     allocation_reasons = ar + scope_reasons(scopes, now)
+    if active:
+        allocation_reasons.append(
+            reason("personal_profile_managed", "resources", account_id)
+        )
+        if active["approval"]["status"] != "active":
+            allocation_reasons.append(
+                reason("funding_not_approved", "sponsor", active["funding_scope_id"])
+            )
     if state == "inconsistent":
         allocation_reasons.append(
             reason("scope_chain_inconsistent", "resources", account_id)
@@ -330,6 +357,8 @@ def _snapshot(c, *, email, account_id):
             "ORDER BY metric,period",
             (scope["scope_id"], now.strftime("%Y-%m")),
         ).fetchall():
+            if not budget_applies(scope, b["metric"]):
+                continue
             available = (
                 None
                 if b["limit_units"] is None

@@ -759,7 +759,7 @@ DSN в step-level env КАЖДОГО run-шага соответствующег
 семантика прежнего job-level env сохранена точно — checkout/setup-python
 DSN не потребляют), индекс порта нормализован к документированной
 ports['5432']; step-выражения ${{ runner.temp }} и
-${{ job.services.postgres.id }} внутри run не тронуты (там job доступен).
+({ job.services.postgres.id }) внутри run не тронуты (там job доступен).
 Повторный прогон: 3/3 OK (protocols/green.txt), повторный скан: 0
 нарушений (protocols/scan-zero.txt), PyYAML-сверка: 51/51 workflow
 парсятся, job-контекстов в job-level env нет (protocols/
@@ -1802,3 +1802,178 @@ candidate. Uncertain/holds не сбрасываются. В этой задач
 Пакет только текущей задачи: scripts/arp03/files.txt, RED/GREEN протоколы,
 дизайн/VM-документ, обновлённые source/contracts/maps/gates и полный журнал.
 ZIP CRC/пофайловое соответствие исходникам проверены, commit/push отсутствуют.
+
+---
+
+## ARP-04: согласование периода с ресурсами (база241087c) 11.12.2026
+
+Синхронизация по явному поручению тимлида до
+241087c2111663d05cbcb093437afc2d45ab9262; отдельный detached worktree.
+AGENTS.md изучен и соблюдён. Коммитов/push нет, VM не изменялась. Предыдущий
+полный журнал дополнен уже принятой UI/VM записью release241087c выше.
+
+Проектирование: docs/arp04_resources.md + ADR ARP-01. ARP-00 VM факты учтены:
+активные Identity/membership, истёкшие Account/trial grant, analysis10/10,
+100 expired promotional CU, spendable0. Решение — новый immutable access_period,
+не продление старых trial/grant/lot. Сохраняются Account/tenant/история, root
+analysis/API/concurrency counters и spent/reserved. Funding path — отдельный
+finite period + explicitly approved root sponsor + spendable wallet/new credit;
+старый Account CU ceiling не ограничивает новую денежную ветвь. Общие parent
+сроки/бюджеты не расширяются. При недостатке funding — отказ до применения.
+
+Цепочка миграций сверена: свободный номер0040. Новая explicit additive миграция
+создаёт immutable prepared policy revisions, period/event/receipt, CAS heads,
+empty-by-default source approval/runtime certificate и SQL consistency guards.
+SQL0019…0039/checksum не менялись. Legacy unique grant/auth12 guards сохранены.
+Никакого request DDL, auto-approval, auto-trial, auto-credit, releases/reset holds.
+
+Named ADMIN fresh MFA/Origin/CSRF orchestration ARP-03 расширен: edit_policy
+только готовит revision; preview проверяет authoritative state без эффектов;
+issue_access в одной UoW создаёт конечное окно и бюджеты/explicit expiring promo
+credit, новую binding, зеркала Account/limits, invalidation, audit и receipt.
+Replay однократен; Account/Identity/profile/access/source CAS; MULTI bound ack.
+Closed/revoked/finance/busy не снимаются. Только quiescent target. Uncertain
+задания/удержания сохраняются. Новые API-key/session/worker consumers, diagnostics
+и ARP-00 CLI используют общий reader, без fallback с повреждённого нового head.
+Prepared policy не меняет active capabilities до нового периода. Старый numeric
+allocation endpoint отказывает period-managed Accounts. Полная форма профиля
+остаётся ARP-05; этот срез даёт контракт/API, а не объявляет готовой форму UI.
+
+Дополнение к bounds ARP-01: 366d могут пересечь14 UTC-месяцев, funding snapshot
+16→17 budget entries (3lifetime+14API). Само окно/денежные пределы не расширены.
+
+Роуты затронуты: +POST /v1/admin/resources/access-preview (READ preview),
+существующий lifecycle получил edit/issue. AUTH00 явно reviewed изменения его
+resource/admission. OpenAPI/TS, registry, proxy allowlist и inventory обновлены.
+Task-specific exact delta guard не разрешает посторонние изменения маршрутов;
+исторические admin/PGV allowlists расширены только точным новым путём.
+Trusted provisioning/migration/runtime activation также явно классифицированы
+как local OPERATOR surface, не HTTP. local_gates/CI admin native требует6 suites
+без skip/empty; тесты runner обновлены с сохранением строгости.
+
+TDD: unit RED до reader; native RED без0040 и HTTP422 на edit до writer.
+GREEN: expired trial→prepare→preview→issue/replay→fresh login→реальный upload,
+spent10→11 без изменения старых scopes/trial/postings/lots в issue; wallet credit
+только explicit, новый lot истекает с периодом. Реальный positive CU admission
+использует source+period и игнорирует legacy Account CU=0; PNG unpriced, проверен
+отдельно через real queued→claimed→uncertain и отказ перехода без снятия holds.
+Отрицательные native проверки: source capacity/NULL/approval, audit rollback,
+active-vs-prepared policy, renewalCAS/no-rewind, concurrent same-key once,
+stale issue, runtime readiness barrier и exact expiry boundary.
+
+Release design: contract marker в API image; apply/rollback preflight делает
+read-only one-shot DB heads probe через captured ordered Compose inputs даже
+после stop API. При heads>0 unaware API запрещён, probe error fail-closed.
+Runtime activation допускается только после подготовки current+captured rollback
+contract-aware images. Сначала coherent3images + explicit0040, затем compatible
+successor baseline, activation и отдельное согласованное funding approval.
+Порядок/безопасные команды: docs/arp04_resources_vm.md; штатный регламент дополнен.
+Новые секреты не нужны. Старые release bundles/images и8 uncertain на VM сохранять.
+
+Результаты финальных проверок и состав пакета приведены ниже после завершения
+проверок. Docker final-image/VM rollout и UI выдачи нового периода в production
+этой локальной поставкой не заявляются.
+
+Финальная проверка ARP-04:
+
+- Native контур admin/ARP00…04:66 PASS без skips. Дополнительный native
+  Accounts/AUTH12 ledger/AUTH13 workers/AUTH21 wallet/ARP04:114 PASS без skips
+  (наборы частично пересекаются). Одноразовый локальный TCP PostgreSQL,
+  production DB/секреты не использовались. Native CI16/18 ещё выполняет тимлид.
+- Full Jest:319 suites PASS,3657 tests PASS,1 suite/2 tests штатно skipped.
+  Renderer TypeScript build и typecheck обеих оболочек PASS. Production
+  build embedded+standalone PASS. Дефект PGV unknown scientific site не вернулся.
+- Финальные local_gates: pgv-png-overflow, admin-resources, auth08, auth01,
+  auth00 PASS. AUTH00 unit69 PASS, INDEX/worktree/source parity PASS;
+  actual API292=inventory292, registry296; inventory684→686, +1 API preview
+  и +1 trusted OPERATOR surface. Existing route delta только lifecycle
+  resource/admission, удалённых API/page нет. Proxy allowlist292 PASS.
+- AUTH03 compatibility41 PASS, AUTH08 unit10 PASS; отдельные ledger/worker/
+  wallet unit53 PASS. Новые ARP04 unit9 PASS; release+ARP04 controls25 PASS.
+- Промежуточный AUTH08 RED выявил неточный shared FakeAuthority: schema-version
+  query получал to_regclass-shaped row. Исправлен только fixture, отдельно
+  закреплён fail-closed частичной схемы. Production guard не ослаблялся.
+- Финальный review добавил повторный head/compatibility probe после stop
+  publishers, до recreate. Тест гонки last-moment issue/old rollback PASS.
+  Старый offline release switch-test теперь учитывает явный read-only probe
+  и по-прежнему проверяет частичный operation journal при отказе renderer.
+- Промежуточный AUTH00 честно отказал при изменении reviewed helper/test после
+  snapshot. После завершения review карта обновлена, весь manifest явно stage,
+  финальный AUTH00 прошёл. В пакете сохранены RED/промежуточные протоколы и
+  окончательные GREEN, они не выдаются за одну непрерывную зелёную попытку.
+- История worklog14 сохранена полностью. Поставка — только текущие новые/
+  изменённые файлы по scripts/arp04/files.txt; ZIP CRC и bytes каждого member
+  сверяются с worktree. git diff --check без замечаний; HEAD остаётся241087c,
+  commit/push не выполнялись.
+
+VM: coherent release трёх новых images + explicit0040, без новых секретов.
+Перед первой выдачей подготовить contract-aware captured rollback baseline,
+включить runtime и отдельно согласовать/одобрить finite funding source.
+Форма персонального профиля — ARP-05. Состояние production и8 uncertain эта
+поставка не меняла. Инструкция — docs/arp04_resources_vm.md, регламент
+regular_release/08_december_2026.md дополнен фактическими изменениями CLI.
+
+---
+
+## ARP-04 HOTFIX01: локальные Windows gates и AUTH07 fixture (11.12.2026)
+
+После распаковки основной поставки тимлид выполнил полный local_gates на
+Windows C:\Users\User\CISStat-TS-Analysis: все гейты PASS, кроме admin-resources
+(first unittest step) и auth07 (pytest test_auth07_admin_sessions.py). Сводка
+не содержала traceback. На сохранённом составе ZIP причины исследованы и
+воспроизведены без изменения окружения пользователя/VM.
+
+План: воспроизвести оба отказа, добавить переносимые пути/Windows locale оракул,
+исправить только тестовую authority и route-gate чтение, проверить настоящий
+preflight refusal/ADMIN/MFA/OWNER, обновить fingerprints и выдать overlay.
+AGENTS.md перечитан. Риск: нельзя обходить строгую schema check или rollback
+совместимость ради зелёного теста. Production reader/authority/DDL не менялись.
+
+RED AUTH07:7 failed/4 passed, named ADMIN и отрицательные роли получали503.
+Причина — локальный FakeStore всегда возвращал to_regclass-shaped непустой dict,
+даже для auth_schema_versions. Исправлен fixture: present=None для metadata,
+None (нет строки) для версии, AssertionError на неподдержанный запрос.
+
+RED admin-resources portability: Windows-style argv содержал
+C:\review\release\baseline-stack.json, а тест ожидал /release/baseline-stack.json.
+Ожидание теперь строится из того же bundle; проверяется полный аргумент и отказ
+реального preflight на contract-unaware API. В suite входят native temp path и
+PureWindowsPath. Дополнительно выявлено и воспроизведено UnicodeDecodeError на
+cp1251/cp1252: ARP04 route checker читал UTF-8 inventory без encoding. Исправлен
+явный UTF-8, добавлен regression полного неизменного JSON на обеих code pages.
+Новые тесты имитируют конкретные различия путей/locale на Linux, не заявляют
+полноценный Windows runner. Native CI остаётся следующим шагом тимлида.
+
+Первые GREEN: admin unit59 PASS, AUTH07 HTTP11 PASS, включая ADMIN без MFA,
+analyst/OWNER отказ, аноним, surrogate и прежний API-key путь. Gate topology
+не меняется: новые regressions уже входят в штатный admin-resources корпус.
+Подробности применения — docs/arp04_hotfix01.md. Hotfix не меняет роуты,
+авторизационную политику, исходники runtime, Docker inputs или SQL0040; AUTH00 карта обновлена
+только для точных source fingerprints/review fixture. Дополнительного VM release
+из-за этой поправки нет; основной порядок ARP-04 (3images+0040) сохранён.
+Финальные результаты гейтов и целостности overlay записываются ниже.
+
+
+HOTFIX01 — финальная проверка:
+
+- local_gates --only admin-resources,auth07,auth00 --skip-install: все3 PASS.
+  admin unit59 PASS, UI43 PASS; AUTH07 HTTP11 PASS и ещё11 PASS в штатном
+  windows_parity (блокировка resource). AUTH00 unit69 PASS, actual parity и
+  INDEX/source fingerprints PASS. Новый locale test входит в обычный gate.
+- Обе production сборки embedded/standalone повторены и PASS. Runtime/UI/SQL
+  исходники и Docker inputs побайтово совпадают с основной поставкой ARP-04;
+  новая runtime native DB сертификация для этой тестовой поправки не заявляется.
+- Дополнительная cp1251/cp1252 ошибка воспроизведена при прямом запуске checker
+  без UTF-8 mode. local_gates уже задаёт PYTHONUTF8=1, поэтому её не приписываем
+  исходному unittest FAIL из пользовательской сводки. Явный UTF-8 устраняет
+  зависимость standalone helper от локальных настроек.
+- Все entries inventory совпадают с основной поставкой; новых/удалённых роутов
+  и изменений их policy/admission/effects в HOTFIX01 нет. Перегенерированы
+  только source fingerprints после review изменённых tests/helper и добавления
+  fixture в reviewed_sources. Прежний exact-delta guard сохранён.
+- Overlay ZIP содержит только изменения к основному ZIP и полный worklog14;
+  объединённый scripts/arp04/files.txt сохранён, отдельный hotfix manifest —
+  scripts/arp04/hotfix01/files.txt. Тестовые временные файлы не входят в пакет.
+  CRC/byte parity и наложение поверх основной поставки проверяются перед выдачей.
+  Коммитов/push/действий на VM нет. Полный local_gates и Windows CI перед push
+  повторяет тимлид; остальные гейты его исходного полного прогона были PASS.

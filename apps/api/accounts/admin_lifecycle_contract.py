@@ -5,7 +5,7 @@ from datetime import datetime
 from typing import Literal, Annotated
 from uuid import UUID
 from pydantic import ConfigDict, TypeAdapter, BaseModel, BeforeValidator
-from .personal_access_contract import TargetCommand, IssueAccess
+from .personal_access_contract import TargetCommand, IssueAccess, EditPolicy
 
 
 class LifecycleError(ValueError):
@@ -31,7 +31,25 @@ class IssueAccessRequest(IssueAccess):
     model_config = LifecycleChange.model_config
 
 
-LifecycleRequest = LifecycleChange | IssueAccessRequest
+class EditPolicyRequest(EditPolicy):
+    model_config = LifecycleChange.model_config
+
+
+class PersonalAccessReceipt(BaseModel):
+    model_config = ConfigDict(extra="forbid", hide_input_in_errors=True)
+    command_id: UUID
+    account_id: UUID
+    operation: Literal["edit_policy", "issue_access"]
+    entitlement_version: int
+    profile_version: int
+    access_version: int
+    period_id: UUID | None
+    ends_at: datetime | None = None
+    resource_period_issued: bool
+    credited_micro_cu: str
+
+
+LifecycleRequest = LifecycleChange | IssueAccessRequest | EditPolicyRequest
 COMMAND = TypeAdapter(LifecycleRequest)
 
 
@@ -74,3 +92,6 @@ def http_command(value):
 
 
 LifecyclePayload = Annotated[LifecycleRequest, BeforeValidator(http_command)]
+
+
+IssueAccessPayload = Annotated[IssueAccessRequest, BeforeValidator(http_command)]

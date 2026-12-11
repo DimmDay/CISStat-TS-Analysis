@@ -1,0 +1,6 @@
+Worker execution stopped: worker_stop_unknown
+Worker credential bootstrap: error -- рендер документов/AUTH-13 workers будут отвечать 503 worker_service_unavailable; ремедиация: проверить доступность БД и применённость миграции 0026_auth13_workers
+----------------------------------------------------------------------
+Ran 53 tests in 1.370s
+
+OK

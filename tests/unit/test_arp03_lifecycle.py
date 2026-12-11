@@ -113,6 +113,7 @@ class StrictLifecycleGateTests(unittest.TestCase):
                 populated(),
                 populated(),
                 unittest.TestSuite(),
+                populated(),
             ],
         ), patch("unittest.TextTestRunner.run") as run:
             self.assertEqual(main(), 1)

@@ -45,7 +45,7 @@ def scope_projection(rows, now):
                     "ends_at",
                 )
             }
-            | {"state": state}
+            | {"state": state, "counter_only": s.get("counter_only", False)}
         )
     return result, reasons
 
@@ -53,6 +53,15 @@ def scope_projection(rows, now):
 class AdminDiagnosticsService(ResourceAdminService):
     @staticmethod
     def _chain_read(c, aid):
+        from .personal_access import chain
+
+        current = chain(c, aid)
+        if current is not None:
+            return current, "complete"
+        return AdminDiagnosticsService._legacy_chain_read(c, aid)
+
+    @staticmethod
+    def _legacy_chain_read(c, aid):
         leaf = c.execute(
             "SELECT scope_id FROM auth_budget_scopes WHERE account_id=%s AND kind='grant'",
             (aid,),
@@ -118,10 +127,19 @@ class AdminDiagnosticsService(ResourceAdminService):
             "SELECT issued_at,expires_at FROM auth_personal_trials WHERE account_id=%s",
             (a["account_id"],),
         ).fetchone()
-        if trial and not any(s["kind"] == "grant" for s in scopes):
+        from .personal_access import binding, public_binding, budget_applies, installed
+
+        active = binding(c, a["account_id"])
+        legacy_scopes = self._legacy_chain_read(c, a["account_id"])[0] if active else []
+        if trial and not active and not any(s["kind"] == "grant" for s in scopes):
             state = "inconsistent"
         if state == "inconsistent":
             sr.append(issue("scope_chain_inconsistent", "resources", a["account_id"]))
+        if active:
+            if active["approval"]["status"] != "active":
+                sr.append(
+                    issue("funding_not_approved", "sponsor", active["funding_scope_id"])
+                )
         target = bool(
             c.execute(
                 "SELECT 1 FROM auth_memberships m JOIN auth_identities i USING(subject_id) WHERE m.account_id=%s AND m.status='active' AND i.kind='person' AND i.status='active' LIMIT 1",
@@ -134,6 +152,10 @@ class AdminDiagnosticsService(ResourceAdminService):
             ).fetchone()
         )
         allocation_reasons = ar + sr
+        if active:
+            allocation_reasons.append(
+                issue("personal_profile_managed", "resources", a["account_id"])
+            )
         if not target:
             allocation_reasons.append(
                 issue("resource_account_not_found", "resources", a["account_id"])
@@ -183,6 +205,8 @@ class AdminDiagnosticsService(ResourceAdminService):
                 "SELECT metric,period FROM auth_resource_budgets WHERE scope_id=%s AND (period='lifetime' OR period=%s) AND limit_units IS NOT NULL AND spent+reserved>=limit_units ORDER BY metric,period",
                 (s["scope_id"], now.strftime("%Y-%m")),
             ).fetchall():
+                if not budget_applies(s, b["metric"]):
+                    continue
                 observations.append(
                     issue(
                         "budget_exhausted",
@@ -211,6 +235,19 @@ class AdminDiagnosticsService(ResourceAdminService):
             resource_issues=allocation_reasons,
             observations=observations,
             scopes=projection,
+            legacy_scopes=scope_projection(legacy_scopes, now)[0],
+            access_period=public_binding(active),
+            prepared_profile_version=(
+                (
+                    c.execute(
+                        "SELECT version FROM auth_personal_profile_heads WHERE account_id=%s",
+                        (a["account_id"],),
+                    ).fetchone()
+                    or {}
+                ).get("version", 0)
+                if installed(c)
+                else 0
+            ),
             scope_state=state,
             trial=trial,
             wallet=wallet,

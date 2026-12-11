@@ -735,7 +735,7 @@
       ]
     },
     "admin.account.lifecycle": {
-      "observed": "ARP-03 named person ADMIN session, fresh MFA <=5min, Origin/CSRF. Narrow suspend_account / restore_account commands with server-derived actor, target subject/member binding, Account and Identity CAS, account-bound MULTI acknowledgment, immutable operation-scoped idempotency receipts and mandatory transactional audit. AccountLifecycle transaction seam, no operator CLI mounted. Closed/Identity/membership/finance protections preserved; all old target sessions/challenges remain terminal. issue_access fails closed until ARP-04 period/funding writer and compatible consumers exist; no Account-only date renewal.",
+      "observed": "ARP-04 named person ADMIN session, fresh MFA <=5min, Origin/CSRF. Suspend/restore retain ARP-03 guards. edit_policy prepares an immutable revision without runtime effect. issue_access creates a new finite access_period linked to an explicitly approved root sponsor with finite budgets, immutable profile/funding snapshot and explicit expiring promotional CU. Locked Account/Identity/profile/access/source CAS, MULTI acknowledgment, transactional audit and idempotent receipt; target sessions/challenges invalidated. No legacy scope/trial/lot rewrite, hold release or parent expansion. Activation requires explicit schema0040 and compatible current/rollback API evidence.",
       "target": "Preserve Account/tenant/history and financial holds; prevent privilege escalation, silent recovery and unfunded access renewal.",
       "follow_up": [
         "AUTH-08"
@@ -8642,12 +8642,37 @@
       "policy": "admin.account.lifecycle",
       "stage": "platform",
       "stage_namespace": "service",
-      "resource": "Explicit personal Account status, target session/challenge invalidation, immutable receipt and mandatory named audit",
+      "resource": "Explicit Account status or prepared personal profile / finite funded access period, target credential invalidation, immutable receipt and mandatory named audit",
       "effects": [
         "write"
       ],
       "canonical_operation": "api:POST:/v1/admin/resources/lifecycle",
-      "admission": "named personal ADMIN auth_session + fresh MFA + Origin/CSRF; Account/Identity CAS and MULTI acknowledgment; closed/revoked/finance refusals; transactional audit/replay; no period or resource activation before ARP-04"
+      "admission": "named personal ADMIN auth_session + fresh MFA + Origin/CSRF; Account/Identity/profile/access/source CAS and MULTI acknowledgment; closed/revoked/finance/busy/capacity refusals; explicit approved funding and compatible runtime; transactional audit/replay"
+    },
+    "api:POST:/v1/admin/resources/access-preview": {
+      "policy": "admin.account.lifecycle",
+      "stage": "platform",
+      "stage_namespace": "service",
+      "resource": "Locked authoritative finite period transition preview; no profile, period, credit, receipt or audit mutation",
+      "effects": [
+        "read"
+      ],
+      "canonical_operation": "api:POST:/v1/admin/resources/access-preview",
+      "admission": "named personal ADMIN auth_session + fresh MFA + Origin/CSRF; same target/CAS/funding/capacity guards as issue_access; no runtime effect"
+    },
+    "arp.personal_access.operator": {
+      "policy": "auth.storage",
+      "stage": "platform",
+      "stage_namespace": "service",
+      "resource": "Explicit additive0040, standalone finite funding source provisioning/approval and compatible runtime activation",
+      "effects": [
+        "read",
+        "write",
+        "audit",
+        "ddl"
+      ],
+      "canonical_operation": "arp.personal_access.operator",
+      "admission": "trusted OS/Docker operator only; stopped-publishers migration in candidate API; source approval CAS; current and captured rollback immutable image contract markers; never mounted in HTTP or browser-declared approval"
     }
   },
   "extra_surfaces": [
@@ -9707,6 +9732,30 @@
           "symbol": "main/read_report"
         }
       ]
+    },
+    {
+      "id": "arp.personal_access.operator",
+      "kind": "internal_operation",
+      "method": "OPERATOR",
+      "path": "trusted local personal access provisioning",
+      "operation": "arp.personal_access.operator",
+      "evidence": [
+        {
+          "source": "apps/api/accounts/personal_access_ops.py",
+          "line": 1,
+          "symbol": "enable_runtime/create_source/source_status"
+        },
+        {
+          "source": "scripts/arp04/enable_runtime.py",
+          "line": 1,
+          "symbol": "enable"
+        },
+        {
+          "source": "scripts/arp04/migrate_vm.py",
+          "line": 1,
+          "symbol": "migrate"
+        }
+      ]
     }
   ],
   "reviewed_sources": [
@@ -10367,6 +10416,22 @@
     "tests/integration/test_arp03_lifecycle.py",
     "scripts/arp03/run_native.py",
     "docs/arp03_lifecycle.md",
-    "docs/arp03_lifecycle_vm.md"
+    "docs/arp03_lifecycle_vm.md",
+    "apps/api/access_runtime.json",
+    "apps/api/accounts/personal_access.py",
+    "apps/api/accounts/personal_access_admin.py",
+    "apps/api/accounts/personal_access_migrations.py",
+    "apps/api/accounts/personal_access_ops.py",
+    "apps/api/migrations/0040_admin_personal_access.sql",
+    "scripts/arp04/runtime_compat.py",
+    "scripts/arp04/enable_runtime.py",
+    "tests/unit/test_arp04_resources.py",
+    "tests/integration/test_arp04_resources.py",
+    "docs/arp04_resources.md",
+    "docs/arp04_resources_vm.md",
+    "scripts/arp04/migrate_vm.py",
+    "scripts/arp04/check_routes.py",
+    "tests/api/test_auth07_admin_sessions.py",
+    "docs/arp04_hotfix01.md"
   ]
 }

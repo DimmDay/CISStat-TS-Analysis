@@ -151,3 +151,44 @@ test("closed Account does not suggest a new period as a way to restore access", 
   ).toBeInTheDocument();
   expect(screen.queryByText(/Нужен новый период/)).not.toBeInTheDocument();
 });
+
+test("active period and prepared policy are distinct and legacy scope is history", () => {
+  render(
+    <AccountDiagnostics
+      report={{
+        ...report,
+        access_period: {
+          period_id: "period-1",
+          profile_version: 2,
+          access_version: 1,
+          funding_scope_id: "fund-1",
+          starts_at: "2026-12-11T00:00:00Z",
+          ends_at: "2026-12-20T00:00:00Z",
+        },
+        prepared_profile_version: 3,
+        legacy_scopes: [
+          {
+            scope_id: "old-grant",
+            kind: "grant",
+            parent_id: "old-account",
+            status: "active",
+            starts_at: "2026-11-17T00:00:00Z",
+            ends_at: "2026-12-01T00:00:00Z",
+            version: 1,
+          },
+        ],
+        resource_issues: [
+          {
+            code: "personal_profile_managed",
+            level: "resources",
+            resource_id: "a",
+          },
+        ],
+      }}
+    />,
+  );
+  expect(screen.getByText(/period-1/)).toBeInTheDocument();
+  expect(screen.getByText(/fund-1/)).toBeInTheDocument();
+  expect(screen.getByText(/Подготовлен/)).toHaveTextContent("3");
+  expect(screen.getByText(/old-grant/)).toBeInTheDocument();
+});

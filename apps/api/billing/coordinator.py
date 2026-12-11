@@ -21,7 +21,7 @@ NEW_RUN_OPERATIONS = frozenset(
 )
 # v1 counts accepted programmatic scientific requests; no current binding is polling/health.
 API_QUOTA_POLICY = "accepted-programmatic/1"
-RANK = {"sponsor": 0, "campaign": 1, "account": 2, "grant": 3}
+RANK = {"sponsor": 0, "campaign": 1, "account": 2, "grant": 3, "access_period": 3}
 
 
 class Receipt(BaseModel):
@@ -93,13 +93,13 @@ class ReservationCoordinator:
             or not ctx.account_id
         ):
             auth_error(401, "authentication_required")
-        u = c.execute(
-            "SELECT * FROM auth_identities WHERE subject_id=%s FOR UPDATE",
-            (UUID(ctx.subject_id),),
-        ).fetchone()
         row = c.execute(
             "SELECT * FROM auth_accounts WHERE account_id=%s FOR UPDATE",
             (UUID(ctx.account_id),),
+        ).fetchone()
+        u = c.execute(
+            "SELECT * FROM auth_identities WHERE subject_id=%s FOR UPDATE",
+            (UUID(ctx.subject_id),),
         ).fetchone()
         now = ReservationCoordinator._now(c)
         if (
@@ -172,6 +172,10 @@ class ReservationCoordinator:
 
     @staticmethod
     def _chain(c, account_id):
+        from apps.api.accounts.personal_access import chain
+        period_chain = chain(c, account_id, lock=True)
+        if period_chain is not None:
+            return period_chain
         leaf = c.execute(
             "SELECT scope_id FROM auth_budget_scopes WHERE account_id=%s AND kind='grant'",
             (account_id,),
@@ -339,7 +343,8 @@ class ReservationCoordinator:
             budgets = []
             for scope in chain:
                 for metric, n in sorted(amounts.items()):
-                    if not n:
+                    from apps.api.accounts.personal_access import budget_applies
+                    if not n or not budget_applies(scope, metric):
                         continue
                     period = utc_month(now) if metric == "api" else "lifetime"
                     row = c.execute(
@@ -356,6 +361,10 @@ class ReservationCoordinator:
                         if not internal_root_scope(a.plan, a.account_id, scope):
                             auth_error(503, "budget_not_configured")
                     budgets.append((row, n))
+            from apps.api.accounts.personal_access import binding
+            active = binding(c, a.account_id)
+            if active is not None:
+                safe = {**safe, "access_period_id": str(active["period_id"])}
             safe = {
                 **safe,
                 "subject_version": ctx.subject_version,

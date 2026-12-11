@@ -396,6 +396,7 @@ class StrictNativeCoverageTests(unittest.TestCase):
                 unittest.TestSuite(),
                 populated(),
                 populated(),
+                populated(),
             ],
         ), patch("unittest.TextTestRunner.run") as run:
             self.assertEqual(gate(), 1)

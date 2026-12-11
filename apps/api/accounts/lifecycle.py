@@ -165,7 +165,7 @@ class AccountLifecycle:
             )
 
     @staticmethod
-    def apply_locked(tx, before, change, *, now, audit):
+    def apply_locked(tx, before, change, *, now, audit, force_version=False):
         """Transaction seam, NOT an HTTP authority. Caller owns Account lock.
 
         Authenticated adapters must validate their narrower command and all
@@ -179,7 +179,9 @@ class AccountLifecycle:
         ).model_dump(exclude_unset=True)
         if before.status == "closed":
             raise RepositoryConflict()
-        if all(getattr(before, key) == value for key, value in patch.items()):
+        if not force_version and all(
+            getattr(before, key) == value for key, value in patch.items()
+        ):
             return before
         after = tx.accounts.update(
             before.account_id, expected_version=before.entitlement_version, **patch

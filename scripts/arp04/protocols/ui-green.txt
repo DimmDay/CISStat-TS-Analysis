@@ -1,0 +1,6 @@
+
+Test Suites: 5 passed, 5 total
+Tests:       43 passed, 43 total
+Snapshots:   0 total
+Time:        5.709 s
+Ran all test suites within paths "packages/ui/components/AdminResources.test.tsx", "packages/ui/components/AccountDiagnostics.test.tsx", "packages/ui/components/AccountLifecycleControls.test.tsx", "packages/ui/server/adminDiagnosticsProxy.test.ts", "packages/ui/lib/visualExportRegistry.coverage.test.ts".

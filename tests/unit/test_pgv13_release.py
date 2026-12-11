@@ -131,12 +131,15 @@ class ReleaseTests(unittest.TestCase):
             def execute(argv,**kw):
                 calls.append(argv)
                 if 'up' in argv:raise ValueError('controlled up failure')
+                if 'run' in argv:return '{"period_heads":0}'
                 return ''
             with patch.object(R,'bundle_load',return_value=(Path(d),m)),patch.object(R,'load_baseline',return_value=old),patch.object(R,'command',side_effect=execute):
                 with self.assertRaises(ValueError):R.switch(args)
             self.assertEqual(calls[0][-3:],['stop','web','api'])
-            self.assertEqual(calls[1][-1],'print-renderer')
-            self.assertIn('--no-build',calls[1]);self.assertIn('never',calls[1])
+            self.assertIn('run',calls[1]);self.assertIn('--no-deps',calls[1])
+            self.assertIn('readonly=True',calls[1][-1])
+            self.assertEqual(calls[2][-1],'print-renderer')
+            self.assertIn('--no-build',calls[2]);self.assertIn('never',calls[2])
             self.assertFalse(any('down' in c or 'rm' in c for c in calls))
             state=json.loads((Path(d)/'operation.json').read_text())
             self.assertTrue(state['mutation_started'] and state['failed'])

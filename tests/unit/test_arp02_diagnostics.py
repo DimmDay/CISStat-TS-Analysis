@@ -108,6 +108,7 @@ class StrictDiagnosticGate(unittest.TestCase):
                 populated(),
                 unittest.TestSuite(),
                 populated(),
+                populated(),
             ],
         ), patch("unittest.TextTestRunner.run") as run:
             self.assertEqual(main(), 1)

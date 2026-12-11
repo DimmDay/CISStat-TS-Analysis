@@ -110,6 +110,11 @@ class ResourceAdminService(DemoService):
 
     @staticmethod
     def _scopes(c, aid):
+        from apps.api.accounts.personal_access import chain
+
+        current = chain(c, aid)
+        if current is not None:
+            return current
         leaf = c.execute(
             "SELECT scope_id FROM auth_budget_scopes WHERE account_id=%s AND kind='grant'",
             (aid,),
@@ -136,6 +141,10 @@ class ResourceAdminService(DemoService):
                 "SELECT * FROM auth_resource_budgets WHERE scope_id=%s AND (period='lifetime' OR period>=%s) ORDER BY metric,period",
                 (scope["scope_id"], period),
             ).fetchall():
+                from apps.api.accounts.personal_access import budget_applies
+
+                if not budget_applies(scope, b["metric"]):
+                    continue
                 rows.append(
                     dict(
                         scope_id=str(scope["scope_id"]),
@@ -174,8 +183,7 @@ class ResourceAdminService(DemoService):
         own_slots = [
             None if b["limit_units"] is None else int(b["limit_units"])
             for b in budgets
-            if b["own"]
-            and b["metric"] == "concurrency"
+            if b["own"] and b["metric"] == "concurrency"
         ]
         finite_slots = [n for n in own_slots if n is not None]
         wallet = c.execute(
@@ -202,7 +210,8 @@ class ResourceAdminService(DemoService):
                     (a.account_id,),
                 ).fetchone()
             ),
-            can_allocate=account_is_active(a, now=now)
+            can_allocate=not any(s["kind"] == "access_period" for s in scopes)
+            and account_is_active(a, now=now)
             and all(
                 s["status"] == "active"
                 and s["starts_at"] <= now
@@ -210,8 +219,16 @@ class ResourceAdminService(DemoService):
                 for s in scopes
             ),
             concurrency=min(finite_slots) if finite_slots else None if own_slots else 1,
-            can_unlimit=(a.plan == "internal" and (not scopes or (
-                len(scopes) == 1 and internal_root_scope(a.plan, a.account_id, scopes[0])))),
+            can_unlimit=(
+                a.plan == "internal"
+                and (
+                    not scopes
+                    or (
+                        len(scopes) == 1
+                        and internal_root_scope(a.plan, a.account_id, scopes[0])
+                    )
+                )
+            ),
             budgets=budgets,
             scopes=[
                 dict(
@@ -362,6 +379,10 @@ class ResourceAdminService(DemoService):
             actor = self._admin(c, token, origin, mutation=True)
             row = self._target(c, aid, lock=True)
             a = Account(**row)
+            from apps.api.accounts.personal_access import binding
+
+            if binding(c, a.account_id) is not None:
+                auth_error(409, "personal_profile_managed")
             now = self._now(c)
             key = digest(body.idempotency_key)
             payload = digest(body.model_dump(mode="json"))
@@ -448,7 +469,11 @@ class ResourceAdminService(DemoService):
                             (sid,),
                         ).fetchone()
                         self._set_budget(
-                            c, policy, sid, "cu", "lifetime",
+                            c,
+                            policy,
+                            sid,
+                            "cu",
+                            "lifetime",
                             (cu["limit_units"] if cu else 0) + body.credit_micro_cu,
                             body.reason,
                         )

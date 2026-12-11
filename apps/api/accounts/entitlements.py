@@ -42,6 +42,11 @@ def resource_limits(connection, account_id):
     ).fetchone()
     if not version or version["checksum"] != CHECKSUM:
         raise AuthSchemaNotReady()
+    from .personal_access import binding
+
+    active = binding(connection, account_id)
+    if active is not None:
+        return ResourceLimits(**active["policy"].limits.model_dump())
     row = connection.execute(
         "SELECT limits FROM auth_account_resource_limits WHERE account_id=%s",
         (account_id,),
@@ -60,6 +65,16 @@ def account_capabilities(account, *, now=None, connection=None):
     # No shared mutable policy objects between requests or consumers.
     effective = caps.model_copy(deep=True)
     if connection is not None:
+        from .personal_access import binding
+
+        active = binding(connection, account.account_id)
+        if active is not None and (
+            account.plan != active["policy"].plan
+            or account.plan_expires_at != active["ends_at"]
+        ):
+            from apps.api.authentication.errors import AuthSchemaNotReady
+
+            raise AuthSchemaNotReady()
         for name, value in (
             resource_limits(connection, account.account_id)
             .model_dump(exclude_none=True)

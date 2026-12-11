@@ -1,0 +1,72 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+Fugue tests will be initialized with options:
+rootdir: /workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-arp04
+configfile: pytest.ini
+plugins: fugue-0.9.9, anyio-4.16.0, typeguard-4.7.0, platformdirs-4.14.10
+collected 11 items
+
+tests/api/test_auth07_admin_sessions.py FFFFFFF....                      [100%]
+
+=================================== FAILURES ===================================
+____________ test_named_admin_session_with_mfa_reads_progress_admin ____________
+tests/api/test_auth07_admin_sessions.py:197: in test_named_admin_session_with_mfa_reads_progress_admin
+    assert r.status_code == 200, r.text
+E   AssertionError: {"detail":{"code":"auth_authority_unavailable","message":"Сервис аутентификации недоступен","request_id":"req-1c7d92de5cfb"}}
+E   assert 503 == 200
+E    +  where 503 = <Response [503 Service Unavailable]>.status_code
+___________________ test_named_admin_session_reads_case_bank ___________________
+tests/api/test_auth07_admin_sessions.py:206: in test_named_admin_session_reads_case_bank
+    assert r.status_code == 200, r.text
+E   AssertionError: {"detail":{"code":"auth_authority_unavailable","message":"Сервис аутентификации недоступен","request_id":"req-7353ea31034a"}}
+E   assert 503 == 200
+E    +  where 503 = <Response [503 Service Unavailable]>.status_code
+___________ test_named_admin_session_reads_logs_access_and_telemetry ___________
+tests/api/test_auth07_admin_sessions.py:213: in test_named_admin_session_reads_logs_access_and_telemetry
+    assert access.status_code == 200, access.text
+E   AssertionError: {"detail":{"code":"auth_authority_unavailable","message":"Сервис аутентификации недоступен","request_id":"req-fc9e2faa2440"}}
+E   assert 503 == 200
+E    +  where 503 = <Response [503 Service Unavailable]>.status_code
+______________ test_admin_session_without_mfa_is_403_mfa_required ______________
+tests/api/test_auth07_admin_sessions.py:227: in test_admin_session_without_mfa_is_403_mfa_required
+    assert r.status_code == 403, r.text
+E   AssertionError: {"detail":{"code":"auth_authority_unavailable","message":"Сервис аутентификации недоступен","request_id":"req-e49b502db508"}}
+E   assert 503 == 403
+E    +  where 503 = <Response [503 Service Unavailable]>.status_code
+_____________ test_named_analyst_session_is_403_on_progress_admin ______________
+tests/api/test_auth07_admin_sessions.py:234: in test_named_analyst_session_is_403_on_progress_admin
+    assert r.status_code == 403, r.text
+E   AssertionError: {"detail":{"code":"auth_authority_unavailable","message":"Сервис аутентификации недоступен","request_id":"req-8cf9639f7c3c"}}
+E   assert 503 == 403
+E    +  where 503 = <Response [503 Service Unavailable]>.status_code
+_____________ test_named_analyst_session_is_denied_on_log_streams ______________
+tests/api/test_auth07_admin_sessions.py:241: in test_named_analyst_session_is_denied_on_log_streams
+    assert access.status_code == 200  # справка о собственном доступе
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   assert 503 == 200
+E    +  where 503 = <Response [503 Service Unavailable]>.status_code
+_________________ test_account_owner_without_admin_role_is_403 _________________
+tests/api/test_auth07_admin_sessions.py:251: in test_account_owner_without_admin_role_is_403
+    assert r.status_code == 403, r.text
+E   AssertionError: {"detail":{"code":"auth_authority_unavailable","message":"Сервис аутентификации недоступен","request_id":"req-bcbc3e7627e3"}}
+E   assert 503 == 403
+E    +  where 503 = <Response [503 Service Unavailable]>.status_code
+=============================== warnings summary ===============================
+../CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  /workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+../CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/starlette/testclient.py:45
+  /workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/api/test_auth07_admin_sessions.py::test_named_admin_session_with_mfa_reads_progress_admin
+FAILED tests/api/test_auth07_admin_sessions.py::test_named_admin_session_reads_case_bank
+FAILED tests/api/test_auth07_admin_sessions.py::test_named_admin_session_reads_logs_access_and_telemetry
+FAILED tests/api/test_auth07_admin_sessions.py::test_admin_session_without_mfa_is_403_mfa_required
+FAILED tests/api/test_auth07_admin_sessions.py::test_named_analyst_session_is_403_on_progress_admin
+FAILED tests/api/test_auth07_admin_sessions.py::test_named_analyst_session_is_denied_on_log_streams
+FAILED tests/api/test_auth07_admin_sessions.py::test_account_owner_without_admin_role_is_403
+=================== 7 failed, 4 passed, 2 warnings in 3.30s ====================

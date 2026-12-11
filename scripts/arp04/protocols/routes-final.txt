@@ -1,0 +1,4 @@
+DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using python library for writing JSON byte strings
+{"status": "ok", "actual_api": 292, "inventory_api": 292, "registry_bindings": 296, "inventory_entries": 686, "added": [], "missing": []}
+{"added": ["api:POST:/v1/admin/resources/access-preview"], "removed": [], "reviewed_semantic_changes": [["api:POST:/v1/admin/resources/lifecycle", "admission"], ["api:POST:/v1/admin/resources/lifecycle", "resource"]]}

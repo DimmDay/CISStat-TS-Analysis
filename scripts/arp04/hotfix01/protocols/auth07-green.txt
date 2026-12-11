@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-arp04/../CISStat-TS-Analysis/.venv/bin/python
+cachedir: .pytest_cache
+Fugue tests will be initialized with options:
+rootdir: /workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-arp04
+configfile: pytest.ini
+plugins: fugue-0.9.9, anyio-4.16.0, typeguard-4.7.0, platformdirs-4.14.10
+collecting ... collected 11 items
+
+tests/api/test_auth07_admin_sessions.py::test_named_admin_session_with_mfa_reads_progress_admin PASSED [  9%]
+tests/api/test_auth07_admin_sessions.py::test_named_admin_session_reads_case_bank PASSED [ 18%]
+tests/api/test_auth07_admin_sessions.py::test_named_admin_session_reads_logs_access_and_telemetry PASSED [ 27%]
+tests/api/test_auth07_admin_sessions.py::test_admin_session_without_mfa_is_403_mfa_required PASSED [ 36%]
+tests/api/test_auth07_admin_sessions.py::test_named_analyst_session_is_403_on_progress_admin PASSED [ 45%]
+tests/api/test_auth07_admin_sessions.py::test_named_analyst_session_is_denied_on_log_streams PASSED [ 54%]
+tests/api/test_auth07_admin_sessions.py::test_account_owner_without_admin_role_is_403 PASSED [ 63%]
+tests/api/test_auth07_admin_sessions.py::test_research_cookie_surrogate_is_401_on_admin PASSED [ 72%]
+tests/api/test_auth07_admin_sessions.py::test_anonymous_admin_route_is_401 PASSED [ 81%]
+tests/api/test_auth07_admin_sessions.py::test_admin_api_key_path_unchanged PASSED [ 90%]
+tests/api/test_auth07_admin_sessions.py::test_ambiguous_key_plus_foreign_session_rejected PASSED [100%]
+
+=============================== warnings summary ===============================
+../CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  /workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+../CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/starlette/testclient.py:45
+  /workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 11 passed, 2 warnings in 2.53s ========================

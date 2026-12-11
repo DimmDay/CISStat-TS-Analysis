@@ -1,0 +1,19 @@
+test_arp04_resources (unittest.loader._FailedTest.test_arp04_resources) ... ERROR
+
+======================================================================
+ERROR: test_arp04_resources (unittest.loader._FailedTest.test_arp04_resources)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_arp04_resources
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-arp04/tests/unit/test_arp04_resources.py", line 3, in <module>
+    from apps.api.accounts.personal_access import RUNTIME_CONTRACT, budget_applies
+ModuleNotFoundError: No module named 'apps.api.accounts.personal_access'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

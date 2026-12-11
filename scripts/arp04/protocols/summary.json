@@ -1,0 +1,64 @@
+{
+  "task": "ARP-04",
+  "base_revision": "241087c2111663d05cbcb093437afc2d45ab9262",
+  "status": "implemented_locally_verified",
+  "native": {
+    "admin_arp00_04": 66,
+    "authority_regressions_including_arp04": 114,
+    "skipped": 0,
+    "overlapping_suites": true
+  },
+  "jest": {
+    "passed_suites": 319,
+    "passed_tests": 3657,
+    "skipped_suites": 1,
+    "skipped_tests": 2
+  },
+  "builds": [
+    "print-renderer",
+    "embedded",
+    "standalone"
+  ],
+  "typecheck": [
+    "embedded",
+    "standalone"
+  ],
+  "final_gates": [
+    "pgv-png-overflow",
+    "admin-resources",
+    "auth08",
+    "auth01",
+    "auth00"
+  ],
+  "routes": {
+    "base_api": 291,
+    "current_api": 292,
+    "actual_api": 292,
+    "inventory_api": 292,
+    "registry_bindings": 296,
+    "inventory_entries": 686,
+    "added": [
+      "POST /v1/admin/resources/access-preview"
+    ],
+    "removed": [],
+    "reviewed_existing": [
+      "POST /v1/admin/resources/lifecycle: resource/admission"
+    ]
+  },
+  "unit": {
+    "arp04": 9,
+    "release_plus_arp04": 25,
+    "ledger_worker_wallet": 53,
+    "auth00": 69,
+    "auth03": 41
+  },
+  "vm": {
+    "changed": false,
+    "coherent_images": 3,
+    "explicit_migration": "0040_admin_personal_access",
+    "new_secrets": false,
+    "compatible_rollback_before_activation": true
+  },
+  "committed": false,
+  "pushed": false
+}

@@ -13,6 +13,9 @@ from apps.api.accounts.admin_lifecycle import AdminLifecycleService
 from apps.api.accounts.admin_lifecycle_contract import (
     LifecyclePayload,
     LifecycleReceipt,
+    PersonalAccessReceipt,
+    IssueAccessRequest,
+    IssueAccessPayload,
     parse_lifecycle,
     LifecycleError,
 )
@@ -74,7 +77,7 @@ def diagnostics(request: Request, payload: DiagnosticLookup):
     return reader.diagnose(auth_cookie(request), _origin(request, True), payload)
 
 
-@router.post("/lifecycle", response_model=LifecycleReceipt)
+@router.post("/lifecycle", response_model=LifecycleReceipt | PersonalAccessReceipt)
 def lifecycle_command(request: Request, payload: LifecyclePayload):
     # Reparse original JSON to reject duplicates; FastAPI's decoded body alone
     # would already have collapsed them. SafeAuthRoute bounds/caches the body.
@@ -85,3 +88,17 @@ def lifecycle_command(request: Request, payload: LifecyclePayload):
     return AdminLifecycleService(
         getattr(request.app.state, "auth_access_store", None)
     ).execute(auth_cookie(request), _origin(request, True), command)
+
+
+from apps.api.accounts.personal_access_contract import TransitionPlan
+
+
+@router.post("/access-preview", response_model=TransitionPlan)
+def access_preview(request: Request, payload: IssueAccessPayload):
+    try:
+        command = parse_lifecycle(request._body.decode("utf8"))
+    except (LifecycleError, UnicodeError):
+        auth_error(422, "invalid_lifecycle_command")
+    return AdminLifecycleService(
+        getattr(request.app.state, "auth_access_store", None)
+    ).preview(auth_cookie(request), _origin(request, True), command)

@@ -8,6 +8,7 @@ import {
 
 const level: Record<string, string> = {
   account: "Аккаунт",
+  access_period: "Административный период",
   identity: "Пользователь",
   membership: "Участие",
   grant: "Персональный грант",
@@ -17,6 +18,9 @@ const level: Record<string, string> = {
   resources: "Ресурсная цепочка",
 };
 const messages: Record<DiagnosticIssueDTO["code"], string> = {
+  personal_profile_managed:
+    "Действует административный профиль. Прежняя числовая форма его не изменяет; нужен подготовленный профиль и новый период с ресурсным обеспечением.",
+  funding_not_approved: "Одобрение источника приостановлено или отозвано.",
   account_expired: "Срок доступа аккаунта истёк.",
   account_suspended: "Аккаунт приостановлен.",
   account_closed: "Аккаунт закрыт.",
@@ -137,7 +141,9 @@ export function AccountDiagnostics({
         )}
         {explicitBlock && (
           <p>
-            Проверьте причину приостановки или отзыва участия. Состояние Account изменяется отдельной явной командой; участие, Identity и ресурсные блокировки она не восстанавливает.
+            Проверьте причину приостановки или отзыва участия. Состояние Account
+            изменяется отдельной явной командой; участие, Identity и ресурсные
+            блокировки она не восстанавливает.
           </p>
         )}
         {r.resource_issues.some((i) => i.code === "resource_forum_managed") && (
@@ -149,6 +155,40 @@ export function AccountDiagnostics({
           </button>
         )}
       </div>
+      {r.access_period && (
+        <p>
+          Административный период {r.access_period.period_id}; профиль v
+          {r.access_period.profile_version}, версия доступа{" "}
+          {r.access_period.access_version}.{" "}
+          {diagnosticTime(r.access_period.starts_at)} —{" "}
+          {diagnosticTime(r.access_period.ends_at)}. Источник:{" "}
+          {r.access_period.funding_scope_id}.
+        </p>
+      )}
+      {(r.prepared_profile_version ?? 0) >
+        (r.access_period?.profile_version ?? 0) && (
+        <p>
+          Подготовлен профиль v{r.prepared_profile_version}. До выдачи нового
+          периода он не меняет действующие условия.
+        </p>
+      )}
+      {!!r.legacy_scopes?.length && (
+        <details>
+          <summary>История прежних ресурсных оснований</summary>
+          <ul>
+            {r.legacy_scopes.map((s) => (
+              <li key={s.scope_id}>
+                {level[s.kind]} · {s.scope_id}
+                {s.counter_only
+                  ? " · Общий счётчик Account; прежний parent не используется как финансирование"
+                  : ""}{" "}
+                · {s.state} · {diagnosticTime(s.ends_at)}. Исторический уровень,
+                не текущее финансирование.
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
       {r.trial && (
         <p>
           Личный пробный период: {diagnosticTime(r.trial.issued_at)} —{" "}
@@ -170,6 +210,9 @@ export function AccountDiagnostics({
               <tr key={s.scope_id}>
                 <td>
                   {level[s.kind]} · {s.scope_id}
+                  {s.counter_only
+                    ? " · Общий счётчик Account; прежний parent не используется как финансирование"
+                    : ""}
                 </td>
                 <td>
                   {

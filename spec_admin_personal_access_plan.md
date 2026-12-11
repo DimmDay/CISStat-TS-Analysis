@@ -1,3 +1,9 @@
+> ARP-04 (база241087c): реализованы explicit0040, funded access_period,
+> immutable profile/period/receipt, named preview/issue, authoritative readers и
+> compatibility fence. Автоматического допуска на VM нет; deployment/activation
+> описаны в docs/arp04_resources_vm.md. Полная форма профиля остаётся ARP-05.
+> Ниже сохранены исходный план и исторические статусы предыдущих поставок.
+
 # AUTH — индивидуальный доступ и квоты через администратора
 
 Дата: 10.12.2026, Москва. Исследованная ревизия:

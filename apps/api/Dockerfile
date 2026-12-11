@@ -312,6 +312,7 @@ RUN python -c "from apps.api.print_schema import load_print_schema, load_visual_
                assert {p['id'] for p in schema['profiles']} == {'figure-landscape', 'a4-landscape', 'a4-portrait'}; \
                assert all(profile_pixel_consistency(p) for p in schema['profiles']); \
                print('PGV print schema + visual registry runtime assets OK')"
+COPY apps/api/access_runtime.json /usr/local/share/cisstat/access-contracts.json
 ARG CISSTAT_SOURCE_REVISION=unverified
 ARG CISSTAT_SOURCE_TREE=unverified
 LABEL org.opencontainers.image.revision=$CISSTAT_SOURCE_REVISION \

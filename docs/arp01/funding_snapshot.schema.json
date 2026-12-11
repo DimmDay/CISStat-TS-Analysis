@@ -121,7 +121,7 @@
       "items": {
         "$ref": "#/$defs/FundingBudget"
       },
-      "maxItems": 16,
+      "maxItems": 17,
       "minItems": 3,
       "title": "Budgets",
       "type": "array"

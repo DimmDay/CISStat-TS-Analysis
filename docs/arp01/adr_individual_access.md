@@ -328,3 +328,11 @@ HTTP/native/rollback/release приёмки. Quiescence, новые CU и ист
 контракт не импортирован runtime. Проверяется Python compile/schema generation
 и существующие auth/resource gates. Пакет накладывается поверх ARP-00;
 полный worklog14 включён, неизменённые ARP-00 файлы повторно не поставляются.
+
+### ARP-04 реализация (база241087c)
+
+Выбранный additive номер подтверждён:0040_admin_personal_access. Writer и единый
+reader реализованы; activation отдельно требует current+captured rollback API с
+contract marker. Полная схема/ограничения: ../arp04_resources.md. Уточнение bounds:
+366 дней в полуоткрытом UTC окне могут пересечь14 месяцев, поэтому FundingSnapshot
+разрешает17 записей (3 lifetime+14 API), а не16. Окно доступа не расширено.

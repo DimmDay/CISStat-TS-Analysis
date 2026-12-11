@@ -29,7 +29,7 @@ class LegacySchemaDecisionTests(unittest.TestCase):
         ]
         self.assertEqual(
             max(numbers),
-            39,
+            40,
             "Re-review/reserve migration number when the chain changes",
         )
         with self.store.transaction(readonly=True) as tx:

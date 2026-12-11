@@ -13,6 +13,7 @@ EXPECTED_ADDITIONS = frozenset(
         "api:POST:/v1/documentation/runs/{run_id}/passport-sources/recover",
         "api:POST:/v1/admin/resources/diagnostics",
         "api:POST:/v1/admin/resources/lifecycle",
+        "api:POST:/v1/admin/resources/access-preview",
     }
 )
 SEMANTIC_FIELDS = (

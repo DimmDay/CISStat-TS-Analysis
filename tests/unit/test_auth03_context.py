@@ -80,8 +80,19 @@ class FakeAuthority:
         self.calls += 1
         if self.failure:
             raise self.failure
+        def execute(query, *args, **kwargs):
+            # This fixture represents an authority before optional schemas.
+            # A schema-version query has no row, not a to_regclass-shaped row.
+            if "to_regclass(" in query:
+                value = {"present": None}
+            elif "auth_schema_versions" in query:
+                value = None
+            else:
+                raise AssertionError("Unsupported FakeAuthority query")
+            return SimpleNamespace(fetchone=lambda: value)
+
         yield SimpleNamespace(
-            connection=SimpleNamespace(execute=lambda *a, **kw: SimpleNamespace(fetchone=lambda: {"present": None})),
+            connection=SimpleNamespace(execute=execute),
             identities=SimpleNamespace(get=lambda sid: self.identity),
             accounts=SimpleNamespace(
                 get=lambda aid: self.account_record,

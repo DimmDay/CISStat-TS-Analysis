@@ -35,6 +35,8 @@ class DiagnosticIdentity(DiagnosticRecord):
 
 class DiagnosticIssue(DiagnosticRecord):
     code: Literal[
+        "personal_profile_managed",
+        "funding_not_approved",
         "account_expired",
         "account_suspended",
         "account_closed",
@@ -55,6 +57,7 @@ class DiagnosticIssue(DiagnosticRecord):
         "budget_exhausted",
     ]
     level: Literal[
+        "access_period",
         "account",
         "identity",
         "membership",
@@ -73,8 +76,9 @@ class DiagnosticIssue(DiagnosticRecord):
 class DiagnosticScope(DiagnosticRecord):
     scope_id: UUID
     parent_id: UUID | None
-    kind: Literal["sponsor", "campaign", "account", "grant"]
+    kind: Literal["sponsor", "campaign", "account", "grant", "access_period"]
     status: Literal["active", "paused", "closed"]
+    counter_only: bool = False
     state: Literal["active", "paused", "closed", "not_started", "expired"]
     starts_at: AwareDatetime
     ends_at: AwareDatetime | None
@@ -93,6 +97,15 @@ class DiagnosticTrial(DiagnosticRecord):
     expires_at: AwareDatetime
 
 
+class AccessPeriodProjection(DiagnosticRecord):
+    period_id: UUID
+    profile_version: int
+    access_version: int
+    starts_at: AwareDatetime
+    ends_at: AwareDatetime
+    funding_scope_id: UUID
+
+
 class AccountDiagnosis(DiagnosticRecord):
     observed_at: AwareDatetime
     account_eligible: bool
@@ -106,6 +119,9 @@ class AccountDiagnosis(DiagnosticRecord):
     resource_issues: list[DiagnosticIssue]
     observations: list[DiagnosticIssue]
     scopes: list[DiagnosticScope]
+    legacy_scopes: list[DiagnosticScope] = []
+    access_period: AccessPeriodProjection | None = None
+    prepared_profile_version: int = 0
     scope_state: Literal["complete", "not_provisioned", "inconsistent"]
     wallet: DiagnosticWallet
     trial: DiagnosticTrial | None

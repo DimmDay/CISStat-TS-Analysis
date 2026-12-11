@@ -27,6 +27,8 @@ SOCKET='/run/cisstat-renderer/render.sock'
 ROLES=('api','web','print-renderer')
 IPC_KEYS=('CISSTAT_PNG_RENDERER_IPC','CISSTAT_PNG_RENDERER_URL',
           'CISSTAT_PNG_RENDERER_ENABLED','CISSTAT_PNG_RENDERER_TIMEOUT_S')
+sys.path.insert(0,str(ROOT))
+
 DOCKERFILES={'api':'apps/api/Dockerfile','web':'apps/standalone/Dockerfile',
              'print-renderer':'apps/print-renderer/build/Dockerfile'}
 IMAGE_META='{"id":{{json .Id}},"revision":{{json (index .Config.Labels "org.opencontainers.image.revision")}},"tree":{{json (index .Config.Labels "io.cisstat.source-tree")}}}'
@@ -353,6 +355,13 @@ def preflight(args,rollback=False):
     journal=read(b/'operation.json') if (b/'operation.json').exists() else {}
     missing_allowed=rollback and journal.get('mutation_started') is True and journal.get('action') in ['apply','rollback']
     ids,_,_=current_state(sc,rc,missing_allowed);validate_current(m,old['images'],ids,rollback,missing_allowed)
+    # Read-only one-shot works both before and after the publishers stop.
+    # Never inspect/print container Env or relax the check on a DB/probe error.
+    from scripts.arp04.runtime_compat import head_count,image_supported,require_compatible
+    probe=compose(old['stack_project'],old['stack_files']+[str(b/'baseline-stack.json')])
+    heads=head_count(probe,command)
+    selected=old['images']['api'] if rollback else m['images']['api']
+    require_compatible(heads,image_supported(selected) if heads else False)
     if rollback:
         for image in old['images'].values():require(command(['docker','image','inspect','--format','{{.Id}}',image])==image,'Rollback image missing')
     else:
@@ -398,6 +407,13 @@ def switch(args,rollback=False):
     write(b/'operation.json',journal)
     try:
         command(sc+['stop','web','api'])
+        # Fence again after publishers stop: a named issue may have committed
+        # between the earlier read-only preflight and this stop operation.
+        from scripts.arp04.runtime_compat import head_count,image_supported,require_compatible
+        probe=compose(old['stack_project'],old['stack_files']+[str(b/'baseline-stack.json')])
+        heads=head_count(probe,command)
+        selected=old['images']['api'] if rollback else m['images']['api']
+        require_compatible(heads,image_supported(selected) if heads else False)
         journal['phase']='renderer';write(b/'operation.json',journal)
         command(rc+['up','-d','--no-deps','--no-build','--pull','never','--force-recreate','print-renderer'])
         journal['phase']='api_web';write(b/'operation.json',journal)

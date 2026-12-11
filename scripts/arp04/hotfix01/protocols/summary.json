@@ -1,0 +1,46 @@
+{
+  "task": "ARP-04 HOTFIX01",
+  "base_revision": "241087c2111663d05cbcb093437afc2d45ab9262",
+  "overlay_on": "cisstat-arp04-241087c.zip",
+  "status": "verified",
+  "fixes": [
+    "portable full bundle argument expectation",
+    "AUTH07 absent optional schema fixture",
+    "explicit UTF-8 route inventory reader"
+  ],
+  "checks": {
+    "admin_units": 59,
+    "admin_ui": 43,
+    "auth07": 11,
+    "auth07_resource_blocked_parity": 11,
+    "auth00_units": 69,
+    "final_gates": [
+      "admin-resources",
+      "auth07",
+      "auth00"
+    ],
+    "builds": [
+      "embedded",
+      "standalone"
+    ],
+    "native_windows_kernel": false,
+    "path_models": [
+      "native Path",
+      "PureWindowsPath"
+    ],
+    "default_code_pages": [
+      "cp1251",
+      "cp1252"
+    ]
+  },
+  "route_delta": {
+    "added": [],
+    "removed": [],
+    "changed_entries": []
+  },
+  "runtime_sources_changed": false,
+  "migrations_changed": false,
+  "vm_changed": false,
+  "committed": false,
+  "pushed": false
+}

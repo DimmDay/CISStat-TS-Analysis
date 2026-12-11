@@ -102,6 +102,9 @@ class WorkerAuthority:
             if not raw or not account_is_active(Account(**raw), now=self.now(c)):
                 auth_error(403, "account_expired")
             account = Account(**raw)
+            from apps.api.accounts.personal_access import binding
+            if binding(c,account.account_id) is not None:
+                self.billing._scope_lifetime(self.billing._chain(c,account.account_id),self.now(c))
             from apps.api.authentication.demo import grant_for_account
 
             grant_for_account(c, account.account_id, self.now(c))

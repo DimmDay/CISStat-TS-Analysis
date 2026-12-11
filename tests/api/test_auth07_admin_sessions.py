@@ -78,13 +78,24 @@ def _evidence(subject_id: str, *, mfa: bool, scopes=()) -> VerifiedCredential:
 class _Tx:
     def __init__(self, roles):
         self._roles = roles
-        # AUTH-15 resolver checks for optional demo authority in the same tx.
-        self.connection = SimpleNamespace(execute=lambda *a, **kw: SimpleNamespace(fetchone=lambda: {"present": None}))
+        # This fixture has no optional demo/resource/period schema. Metadata
+        # existence and schema-version queries have different result shapes.
+        self.connection = SimpleNamespace(execute=self._execute)
         self.identities = SimpleNamespace(get=self._identity)
         self.accounts = SimpleNamespace(
             get=self._account,
             memberships=self._memberships,
         )
+
+    @staticmethod
+    def _execute(query, *args, **kwargs):
+        if "to_regclass(" in query:
+            value = {"present": None}
+        elif "auth_schema_versions" in query:
+            value = None
+        else:
+            raise AssertionError("Unsupported AUTH07 fixture query")
+        return SimpleNamespace(fetchone=lambda: value)
 
     def _identity(self, subject_id):
         role = self._roles.get(str(subject_id), ("admin", "member"))[0]

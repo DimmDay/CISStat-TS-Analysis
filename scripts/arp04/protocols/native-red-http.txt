@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+Fugue tests will be initialized with options:
+rootdir: /workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-arp04
+configfile: pytest.ini
+plugins: fugue-0.9.9, anyio-4.16.0, typeguard-4.7.0, platformdirs-4.14.10
+collected 11 items
+
+tests/integration/test_arp04_resources.py .........F
+
+=================================== FAILURES ===================================
+_ PersonalPeriodTests.test_expired_trial_gets_new_finite_period_and_real_upload_without_rewriting_history _
+tests/integration/test_arp04_resources.py:58: in test_expired_trial_gets_new_finite_period_and_real_upload_without_rewriting_history
+    self.assertEqual(prepared.status_code,200,prepared.text)
+E   AssertionError: 422 != 200 : {"detail":{"code":"invalid_request","message":"Некорректные параметры запроса","request_id":"req-b2125e255532"}}
+=============================== warnings summary ===============================
+../CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  /workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+tests/integration/test_arp04_resources.py::AdminDiagnosticsTests::test_active_account_expired_grant_and_locked_wallet_are_separate_from_login
+  /workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_arp04_resources.py::PersonalPeriodTests::test_expired_trial_gets_new_finite_period_and_real_upload_without_rewriting_history
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+=================== 1 failed, 9 passed, 2 warnings in 20.35s ===================

@@ -1,3 +1,40 @@
+# ARP-04 HOTFIX01 (11.12.2026)
+
+admin-resources: preflight fixture проверяет native/Windows пути без hardcoded
+Unix argv; route-delta reader явно UTF-8 с cp1251/cp1252 regression. AUTH07:
+FakeStore различает absent optional schema table и absent schema version row;
+production fail-closed checks сохранены. Gate selection/команды не меняются.
+После overlay ZIP: stage scripts/arp04/hotfix01/files.txt; затем
+`python scripts/local_gates.py --only "admin-resources,auth07,auth00" --skip-install`.
+Полный прогон перед commit/push остаётся обязательным. Детали:
+docs/arp04_hotfix01.md. Новых HTTP routes/DDL/VM действий в этой поправке нет.
+
+---
+
+# ARP-04, база241087c
+
+`admin-resources` дополнен test_arp04_resources и exact route-delta check;
+strict native runner теперь требует все6 suites, включая ARP-04, без skips.
+Реальный PostgreSQL проверяет expired trial→new period→login→upload, положительный
+CU admission, source capacity/approval, immutable history, audit rollback,
+renewal/CAS/replay/concurrency и uncertain holds. CI PostgreSQL16/18 вызывает тот
+же strict runner. Native требует disposable DSN и не считается выполненным
+одним default gate. Локальный TCP-only fixture runner опционален (pgserver),
+production DSN в нём не используется.
+
+Роуты: +POST /v1/admin/resources/access-preview (READ preview); existing lifecycle
+получил edit/issue, изменения resource/admission явно reviewed. Historical PGV
+allowlists расширены только точным новым путём, unknown/missing/removal guards
+сохранены. Полная паритетная карта: AUTH00; OpenAPI/TS: AUTH01; proxy: AUTH06.
+
+После распаковки: `git add --pathspec-from-file=scripts/arp04/files.txt`, затем
+`python scripts/local_gates.py --skip-install`; с disposable PG — отдельно
+`python scripts/local_gates.py --only admin-resources-postgres --skip-install`.
+Две оболочки: `npm run build:all`. VM: docs/arp04_resources_vm.md, explicit0040,
+coherent3image release, совместимый rollback перед activation, без новых секретов.
+
+---
+
 # Локальные гейты перед передачей в GitHub
 
 ## ARP-03 lifecycle (11.12.2026)

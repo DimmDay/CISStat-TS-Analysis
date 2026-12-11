@@ -1,0 +1,71 @@
+test_allowed_366_day_window_can_require_fourteen_api_months (tests.unit.test_arp04_resources.CalendarWindowTests.test_allowed_366_day_window_can_require_fourteen_api_months) ... ok
+test_release_rollback_calls_head_probe_and_refuses_unaware_api (tests.unit.test_arp04_resources.DeploymentFenceTests.test_release_rollback_calls_head_probe_and_refuses_unaware_api) ...
+  test_release_rollback_calls_head_probe_and_refuses_unaware_api (tests.unit.test_arp04_resources.DeploymentFenceTests.test_release_rollback_calls_head_probe_and_refuses_unaware_api) (bundle='C:\\review\\release') ... FAIL
+test_runtime_activation_refuses_old_baseline_before_production_exec (tests.unit.test_arp04_resources.DeploymentFenceTests.test_runtime_activation_refuses_old_baseline_before_production_exec) ... ok
+test_only_fully_absent_schema_selects_legacy (tests.unit.test_arp04_resources.OptionalSchemaTests.test_only_fully_absent_schema_selects_legacy) ... ok
+test_counter_leg_never_reuses_legacy_cu (tests.unit.test_arp04_resources.PeriodBoundaryTests.test_counter_leg_never_reuses_legacy_cu) ... ok
+test_readonly_probe_does_not_depend_on_running_api_or_dump_env (tests.unit.test_arp04_resources.PeriodBoundaryTests.test_readonly_probe_does_not_depend_on_running_api_or_dump_env) ... ok
+test_rollbacks_and_markers_are_fail_closed (tests.unit.test_arp04_resources.PeriodBoundaryTests.test_rollbacks_and_markers_are_fail_closed) ... ok
+test_head_created_after_preflight_still_blocks_old_image_before_recreate (tests.unit.test_arp04_resources.StoppedPublisherFenceTests.test_head_created_after_preflight_still_blocks_old_image_before_recreate) ... ok
+test_missing_period_suite_cannot_pass_native_gate (tests.unit.test_arp04_resources.StrictPeriodGateTests.test_missing_period_suite_cannot_pass_native_gate) ... Required native suite is empty; no PASS evidence.
+ok
+test_route_delta_uses_utf8_under_both_windows_locales (tests.unit.test_arp04_resources.WindowsLocaleRouteTests.test_route_delta_uses_utf8_under_both_windows_locales) ... DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using python library for writing JSON byte strings
+
+  test_route_delta_uses_utf8_under_both_windows_locales (tests.unit.test_arp04_resources.WindowsLocaleRouteTests.test_route_delta_uses_utf8_under_both_windows_locales) (locale='cp1251') ... ERROR
+  test_route_delta_uses_utf8_under_both_windows_locales (tests.unit.test_arp04_resources.WindowsLocaleRouteTests.test_route_delta_uses_utf8_under_both_windows_locales) (locale='cp1252') ... ERROR
+
+======================================================================
+ERROR: test_route_delta_uses_utf8_under_both_windows_locales (tests.unit.test_arp04_resources.WindowsLocaleRouteTests.test_route_delta_uses_utf8_under_both_windows_locales) (locale='cp1251')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-arp04/tests/unit/test_arp04_resources.py", line 271, in test_route_delta_uses_utf8_under_both_windows_locales
+    self.assertEqual(routes.main(),0)
+                     ^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-arp04/scripts/arp04/check_routes.py", line 50, in main
+    current = json.loads((ROOT / "docs/auth00/inventory.json").read_text())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-arp04/tests/unit/test_arp04_resources.py", line 268, in locale_read_text
+    return original(path, encoding=selected, errors=errors, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1028, in read_text
+    return f.read()
+           ^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/encodings/cp1251.py", line 23, in decode
+    return codecs.charmap_decode(input,self.errors,decoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x98 in position 532785: character maps to <undefined>
+
+======================================================================
+ERROR: test_route_delta_uses_utf8_under_both_windows_locales (tests.unit.test_arp04_resources.WindowsLocaleRouteTests.test_route_delta_uses_utf8_under_both_windows_locales) (locale='cp1252')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-arp04/tests/unit/test_arp04_resources.py", line 271, in test_route_delta_uses_utf8_under_both_windows_locales
+    self.assertEqual(routes.main(),0)
+                     ^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-arp04/scripts/arp04/check_routes.py", line 50, in main
+    current = json.loads((ROOT / "docs/auth00/inventory.json").read_text())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-arp04/tests/unit/test_arp04_resources.py", line 268, in locale_read_text
+    return original(path, encoding=selected, errors=errors, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1028, in read_text
+    return f.read()
+           ^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/encodings/cp1252.py", line 23, in decode
+    return codecs.charmap_decode(input,self.errors,decoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x8f in position 783: character maps to <undefined>
+
+======================================================================
+FAIL: test_release_rollback_calls_head_probe_and_refuses_unaware_api (tests.unit.test_arp04_resources.DeploymentFenceTests.test_release_rollback_calls_head_probe_and_refuses_unaware_api) (bundle='C:\\review\\release')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-arp04/tests/unit/test_arp04_resources.py", line 121, in test_release_rollback_calls_head_probe_and_refuses_unaware_api
+    self.assertIn("/release/baseline-stack.json", probe.call_args.args[0])
+AssertionError: '/release/baseline-stack.json' not found in ['docker', 'compose', '--project-directory', '/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-arp04/deployment/cisstat-stack', '-p', 'stack', '-f', 'base.yml', '-f', 'private.override.yml', '-f', 'C:\\review\\release\\baseline-stack.json']
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.008s
+
+FAILED (failures=1, errors=2)

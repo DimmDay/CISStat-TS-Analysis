@@ -1,8 +1,8 @@
 """Named ADMIN orchestration, not a mount of the trusted operator CLI.
 
-ARP-03 status commands are live. Issuing an administrative resource period
-fails closed until ARP-04 supplies the atomic period/funding writer AND all
-runtime readers. Never update only Account.plan_expires_at as a workaround.
+ARP-03 status commands and ARP-04 funded periods share named authority.
+Period activation requires explicit schema/runtime readiness. Never update
+only Account.plan_expires_at as a workaround.
 """
 
 import json
@@ -29,7 +29,7 @@ class AdminLifecycleService(ResourceAdminService):
         except VersionConflict:
             auth_error(409, "access_precondition_conflict")
 
-    def _execute(self, tx, token, origin, cmd):
+    def _execute(self, tx, token, origin, cmd, *, preview=False):
         c = tx.connection
         _check_schema(c)
         # Authenticate before acquiring any target locks. Then recheck fresh
@@ -71,6 +71,14 @@ class AdminLifecycleService(ResourceAdminService):
             "SELECT 1 FROM auth_demo_grants WHERE account_id=%s", (cmd.account_id,)
         ).fetchone():
             auth_error(403, "resource_forum_managed")
+        if cmd.operation in ("issue_access", "edit_policy"):
+            from .personal_access_admin import execute_locked
+
+            return execute_locked(
+                tx, actor, target, identity, member, cmd, preview=preview
+            )
+        if preview:
+            auth_error(422, "invalid_lifecycle_command")
         # Explicit operation namespace; no collisions with numeric allocation or
         # another lifecycle operation using the same raw key. Raw keys not stored.
         key = digest(["arp.lifecycle.command/1", cmd.operation, cmd.idempotency_key])
@@ -105,12 +113,6 @@ class AdminLifecycleService(ResourceAdminService):
             ).fetchone()
             if wallet and wallet["status"] != "active":
                 auth_error(403, "wallet_locked")
-        if cmd.operation == "issue_access":
-            if a.status != "active":
-                auth_error(403, "account_suspended")
-            # Required architecture barrier. No fake period, legacy fallback,
-            # successful receipt or Account deadline mutation before ARP-04.
-            auth_error(409, "access_resources_not_ready")
         if a.account_id == actor["account_id"]:
             auth_error(409, "lifecycle_self_target")
         status = "suspended" if cmd.operation == "suspend_account" else "active"
@@ -156,3 +158,14 @@ class AdminLifecycleService(ResourceAdminService):
             ),
         )
         return receipt
+
+    @boundary
+    def preview(self, token, origin, body):
+        command = parse_lifecycle(body.model_dump_json(warnings="none"))
+        if command.operation != "issue_access":
+            auth_error(422, "invalid_lifecycle_command")
+        try:
+            with self._tx() as tx:
+                return self._execute(tx, token, origin, command, preview=True)
+        except VersionConflict:
+            auth_error(409, "access_precondition_conflict")
