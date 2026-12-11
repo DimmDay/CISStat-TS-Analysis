@@ -1977,3 +1977,145 @@ HOTFIX01 — финальная проверка:
   CRC/byte parity и наложение поверх основной поставки проверяются перед выдачей.
   Коммитов/push/действий на VM нет. Полный local_gates и Windows CI перед push
   повторяет тимлид; остальные гейты его исходного полного прогона были PASS.
+
+## ARP-04 + HOTFIX01: штатный релиз на VM,0040 и совместимый baseline (11.12.2026)
+
+Основание записи — возвращённые оператором результаты Bash-команд в этой
+сессии. Тимлид сообщил: полный local_gates и CI зелёные, pull на VM завершён.
+Контекст VM: /opt/cisstat/CISStat-TS-Analysis, чистый checkout/HEAD=origin/main.
+Полная ревизия: f9c8f0e5470a0c324d6c863119a25d1c3eabe952.
+Source tree: acbf9b1cdedb3ec04de9fbcedd39e0557c241465.
+Stack project cisstat-stack; production renderer project deployment.
+Секреты, env/config dump и DSN не выводились. Команды выдавались по одной.
+
+### Применённый релиз
+
+Bundle: /opt/cisstat/releases/regular-f9c8f0e5-20261211T121201Z.
+Все три образа built=true, revision/tree совпадают с контекстом:
+
+| Роль | Действующий image ID |
+|---|---|
+| api | sha256:fd5223ee6e2f72c1cef369982ec3d1680c318e7db1c6fa00f469d7e2b0dff864 |
+| web | sha256:801e40ddf59e38bdef6edfda637bf701e39caeb36eb4e56bbfee61cebadf5003 |
+| print-renderer | sha256:8725a310ec1b6cc4363b01ea07c6ff58279581d7ef90e9f5ad29347097fc9bf9 |
+
+Перед сборкой: Python3.12.3, Docker Compose v5.7.0; свободно164GiB на root.
+Созданы отдельные IPC volumes cisstat_renderer_ipc_4aa36e8b1530 и
+cisstat_renderer_ipc_4aa36e8b1530_candidate. Pins загружены, non-secret
+operator-context.env сохранён с mode0600.
+
+Capture исходного baseline: captured=true, transport=uds. Сохранены прежние
+images релиза241087c:
+api sha256:18c3e52ebe04ab89aee0f37a2470055892e59e6f5f298e76cb69001fa0ccbfd9;
+web sha256:e0284c688397d6cab54fa88d915e7abe3b0d596e797ac4c991a71ae5799662c5;
+renderer sha256:dbe3c8ff67013fc1c551240137ddca586f5d0e0b950c3dc8df59875ca0091fa7.
+Ordered Compose inputs/baseline files сохранены, вручную не редактировались.
+
+A/B нового renderer: CHROOT_RULE_CANDIDATE. Namespaces-chroot PASS;
+builtin/reference — контролируемый no usable sandbox, namespaces — chroot
+refusal. Все isolation_ok=true; sandbox не ослаблялся.
+
+Candidate project cisstat-pgv13-4aa36e8b1530-candidate. Первый native:
+passed=true, mode=candidate-api-image; верные API/renderer images, общий
+candidate volume и UDS. Candidate SIGKILL выполнен один раз; force-recreate
+с --wait дал Healthy. Второй native passed=true, recreate_verified=true.
+Container ID изменился с
+b5862a9754bc124d0c8a5ea9e14148e77f8f97c21c12e7871cf5a5fb7934aee6
+на b170a61832fb4574cf128dc5347d463e9575e76d3d6e3e442b8bf1444dd99071;
+volume/image сохранены. Общий preflight passed=true, rollback=false,
+совпадают три новых image IDs.
+
+Drain: active=[], blocked=false, uncertain_retained=8; восемь связанных
+документов rendering/worker_state=uncertain. Массовых reset/requeue/release/
+refund не выполнялось. Оба publishers cisstat-stack-web-1 и
+cisstat-stack-api-1 остановлены.
+
+После stop и ДО apply выполнен scripts/arp04/migrate_vm.py --publishers-stopped
+через candidate API image и captured ordered Compose inputs.
+Результат: schema=0040_admin_personal_access, ready=true, changed=true.
+История trial/grant/lot/postings этой миграцией не продлевалась.
+
+Штатный apply --quiesced: action=apply, mutation_started=true, phase=started,
+ожидаемые три images. Readiness_checked=false у этого промежуточного ответа
+вручную не редактировался. Затем live API→UDS→renderer:
+passed=true, phase=complete, mode=live-api,
+production volume cisstat_renderer_ipc_4aa36e8b1530,
+renderer container
+3558436e4396cf505cbf799a5473d0fea557e70d522be1dd50d0a08f058a9a5d.
+Parent hardening/TCP closed/readonly/lifetime_lock/readiness=true.
+UID/GID10001, socket0660, directory0750, PID512, memory2GiB;
+PID max и memory OOM events=0. Cancel/deadline/request_cap negative checks PASS.
+Все signature/CRC/dimensions/300ppi/IDAT/IEND checks прошли для трёх PNG
+smoke profiles. Recreate_verified=false у live ожидаем: recreate доказан
+отдельным candidate report. Внешние web HTTP200 и api HTTP200.
+
+### UI-приёмка и граница функционала
+
+Оператор подтвердил: поиск и диагностика работают, новый PNG скачивается.
+Отдельно проверена старая форма «Лимиты и начисления»: попытка увеличения
+ресурсов дала resource_parent_budget_limited — штатный отказ при недостатке
+свободного parent budget без разрешения его расширять. Команда отклоняется
+целиком транзакционно. Общие sponsor/campaign бюджеты для приёмки не увеличивали.
+
+Эта форма использует прежний allocations endpoint. ARP-04 не подменяет её
+новой формой персонального профиля: полная форма остаётся ARP-05. Существование
+новых серверных edit/preview/issue команд не означает автоматическое продление
+trial или выдачу CU. Отказ старой формы не принимался за успешное увеличение квот.
+
+После подтверждения UI candidate остановлен:
+cisstat-pgv13-4aa36e8b1530-candidate-print-renderer-1 — Stopped.
+Контейнер/volume сохранены. Production этим stop не останавливался.
+
+### Подготовка совместимого отката и активация
+
+Ссылка на применённый первый bundle сохранена в ARP04_ROLLOUT_BUNDLE и его
+operator-context.env. Затем из ТОГО ЖЕ approved SHA/tree создан отдельный
+successor bundle:
+/opt/cisstat/releases/regular-f9c8f0e5-20261211T132224Z.
+
+Второй build завершён, его новые image IDs:
+
+| Роль | Образ второго bundle — собран, не применён |
+|---|---|
+| api | sha256:08702c1fa265e3d67365d0dcf147101a2f7aea6f4faa82ea8eb4df40ce7c1bb5 |
+| web | sha256:9af2f08cb762b4bb6901155c1762cc354e213fa0fa85c52fda3a59e73ba88a8d |
+| print-renderer | sha256:b52f28f5ac8b00e363656b9e5e716600972d6e4f924c8058c631a3a09c308370 |
+
+Pins/context второго bundle сохранены отдельно, включая ARP04_ROLLOUT_BUNDLE.
+Затем capture во ВТОРОЙ bundle сохранил реально работающие совместимые images
+ПЕРВОГО ARP-04 rollout (api fd5223…, web801e40…, renderer8725a3…), transport=uds.
+Второй bundle служит сохранённым reference с aware baseline, повторный apply
+второго набора образов не выполнялся. Действующие production image IDs остаются
+в первой таблице, а не в таблице второго build.
+
+scripts/arp04/enable_runtime.py --bundle <второй bundle> проверил contract markers
+текущего и captured rollback API и зафиксировал readiness/audit:
+contract=arp.personal_access/1, enabled=true, changed=true.
+Фактическое rollback-переключение не запускалось: подготовлен и проверен
+совместимый baseline по регламенту. Первый baseline241087c не понимает новые
+periods; после первого нового head откат на unaware API запрещается preflight.
+Старые/new bundles, ordered inputs, .env, pinned images и volumes сохранять.
+Будущие переключения выполнять текущим release.py по регламенту, без base-only up.
+Откат images не откатывает DB/периоды/ledger/удержания.
+
+Финальная read-only проверка из работающего API:
+schema_ready=true; runtime_enabled=true; accounts_with_new_period=0;
+approved_funding_sources=0; uncertain_retained=8.
+
+Итог: технический rollout ARP-04 принят,0040 применена, механизм активирован,
+aware rollback reference сохранён, восьмёрка uncertain удержана.
+На VM пока не создавались новые административные периоды/одобренные funding
+sources. Сквозная VM-приёмка issue_access для конкретного Account с finite
+funding/credit этой записью не заявляется. Следующая выдача требует явно
+согласованных ёмкостей/UTC окна источника и выбранного профиля; произвольные
+production лимиты из тестовых fixtures не переносить. UI профиля — ARP-05.
+
+Новые секреты не потребовались. pgv13_certified=false остаётся ожидаемым:
+release smoke/UI-приёмка не заменяют полный PNG/content/visual/OCR акт.
+
+Для этой записи считан полный worklog14 с точной GitHub-ревизии f9c8f0e,
+исходная история сохранена. Изменён только журнал; код и route inventory
+не изменялись. ZIP содержит worklog/worklog14.md с полной историей.
+Проверены исходный Git blob SHA, CRC ZIP и bytes каждого member.
+Коммитов/push из сессии нет; дополнительные VM-команды для записи не нужны.
+
