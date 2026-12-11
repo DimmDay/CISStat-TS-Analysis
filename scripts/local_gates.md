@@ -1,5 +1,24 @@
 # Локальные гейты перед передачей в GitHub
 
+## ARP-03 lifecycle (11.12.2026)
+
+База cd792e1. admin-resources дополнен tests.unit.test_arp03_lifecycle,
+AccountLifecycleControls UI и lifecycle proxy regression. Native runner требует
+пять непустых suites включая test_arp03_lifecycle.py, отсутствие/skip — FAIL.
+Проверяются named MFA/Origin/CSRF, target/Account/Identity CAS, MULTI, replay,
+конкурентные команды, audit rollback, terminal SID fencing, locked wallet,
+expiry preservation и отказ issue_access до ARP-04 без CU/deadline mutations.
+
+AUTH00/01 и proxy allowlist включают ровно POST /v1/admin/resources/lifecycle;
+PGV exact route additions обновлены без ослабления drift checks. Новый UI —
+не научный render-site; обязательный coverage oracle остаётся в обоих gates.
+Staging: `git add --pathspec-from-file=scripts/arp03/files.txt`. Затем
+`python scripts/local_gates.py --only "admin-resources,pgv-png-overflow,auth00,auth01,jest" --skip-install`.
+Native: `python scripts/local_gates.py --only admin-resources-postgres --skip-install`
+на disposable CISSTAT_AUTH_TEST_DSN. Build обеих оболочек: `npm run build:all`.
+VM — полный coherent release по docs/arp03_lifecycle_vm.md; SQL/ENV/secrets нет.
+
+
 ## ARP-02 CI repair: PGV route delta и coverage (10.12.2026)
 
 База a6595f7. Два сбоя воспроизводятся на Linux без смены окружения:

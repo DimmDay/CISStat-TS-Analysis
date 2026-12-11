@@ -185,12 +185,13 @@ def contract_openapi() -> dict:
     )
 
     from apps.api.accounts.diagnostics_contract import DiagnosticLookup, DiagnosticsResponse
+    from apps.api.accounts.admin_lifecycle_contract import LifecycleChange, IssueAccessRequest, LifecycleReceipt
 
     _, schema = models_json_schema(
         [(m, "serialization") for m in (
             Capabilities, AccessRegistry, ModelWorkload, FunctionalDecision,
             AuthMeResponse, KeyMetadata, KeyListResponse, IssuedKeyResponse,
-            IssueKeyBody, RotateKeyBody, VersionBody, DiagnosticLookup, DiagnosticsResponse,
+            IssueKeyBody, RotateKeyBody, VersionBody, DiagnosticLookup, DiagnosticsResponse, LifecycleChange, IssueAccessRequest, LifecycleReceipt,
         )],
         ref_template="#/components/schemas/{model}",
     )
@@ -205,7 +206,18 @@ def install_openapi_contract(app) -> None:
     def comparable(value):
         # FastAPI drops null defaults while serializing its OpenAPI DTOs.
         if isinstance(value, dict):
-            return {k:comparable(v) for k,v in value.items() if not (k == "default" and v is None)}
+            result = {k:comparable(v) for k,v in value.items() if not (k == "default" and v is None)}
+            # FastAPI's OpenAPI Schema.maximum is a float: PostgreSQL int8
+            # MAX loses one unit on this metadata roundtrip. Normalize only
+            # this known bound; strict request models still reject MAX+1.
+            # The exact Pydantic integer definition is installed below.
+            bound = value.get("maximum")
+            if value.get("type") == "integer" and (
+                type(bound) is int and bound == 9223372036854775807
+                or type(bound) is float and bound == float(9223372036854775807)
+            ):
+                result["maximum"] = "pg-int8-max"
+            return result
         if isinstance(value, list):
             return [comparable(v) for v in value]
         return value

@@ -589,6 +589,10 @@
   },
   {
     "method": "POST",
+    "path": "/v1/admin/resources/lifecycle"
+  },
+  {
+    "method": "POST",
     "path": "/v1/admin/resources/lookup"
   },
   {

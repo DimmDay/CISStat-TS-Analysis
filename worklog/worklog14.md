@@ -1682,3 +1682,123 @@ INDEX. Переустановка окружения не требуется д�
 Для этого CI repair отдельная пересборка/команда на VM не нужна; при
 доставке ещё не развёрнутого ARP-02 исправление войдёт в его штатный
 coherent release нового SHA. DDL/ENV/secrets не менялись.
+
+---
+
+## ARP-03 — безопасный named lifecycle (11.12.2026)
+
+По прямому указанию тимлида выполнена синхронизация до
+cd792e19e6bb75df7d176d91270624625300da87 в отдельный чистый worktree.
+Изучены AGENTS.md, spec_admin_personal_access_plan.md, ADR ARP-01,
+AccountLifecycle, named resources/MFA boundary, схема0039, HTTP/proxy,
+диагностика, resource/worker/wallet guards и существующие native тесты.
+Предыдущие рабочие копии не перезаписывались, commit/push не выполнялись.
+В полный журнал перенесена ранее выданная запись релиза ARP-02 на VM.
+
+Проект: узкая named ADMIN оркестрация, AccountLifecycle transaction seam,
+строгий контракт вместо публичного AccountChange, shared transaction для
+Account/invalidation/receipt/audit. Риски: stale/revoked actor, подмена target,
+отзыв последнего OWNER, MULTI последствия, resurrection SID/финансового
+состояния, unfunded renewal, частичный commit и повтор после потери ответа.
+Дизайн и границы: docs/arp03_lifecycle.md. Trusted change/membership CLI
+не монтируются в HTTP; их прежний operator audit и поведение сохранены.
+
+Новый POST /v1/admin/resources/lifecycle. Действующие операции:
+suspend_account (active→suspended) и restore_account (suspended→active),
+с Account и выбранным subject binding, Account/Identity CAS, свежей MFA≤5min,
+Origin/CSRF, reason и отдельным MULTI ack. Actor только из текущей person
+ADMIN session; OWNER, API/service keys не получают полномочий. На текущем
+Account администратора команда запрещена. Closed/отозванная membership/
+suspended или service Identity, forum/internal/demo план не восстанавливаются.
+Restore отвергает locked wallet; suspend не снимает finance lock.
+
+Restore не продлевает expiry и не создаёт ресурсов. Обе статусные команды
+терминально отзывают SID/challenges только target Account; соседний Account
+и его SID того же subject сохраняются. Роли, tenant, seats, memberships,
+пробные grants/receipts/lots, purchased/refund/dispute и старые holds не пишутся.
+IssueAccess из ARP-01 принимается строго, но 409 access_resources_not_ready
+явно блокирует новый период до ARP-04 writer/readers. Это обязательный барьер
+ADR, а не успешная выдача. Account-only renewal нарушил бы контракт: после
+входа вычисления продолжили бы попадать в истёкший legacy grant. Периоды,
+profile/head, funding и новые CU в этом срезе не активируются. Сквозной
+expired-trial кейс ещё требует ARP-04/05, затем ARP-06…08.
+
+Account locks сортированы, затем Identity locks; actor/MFA повторно проверяются
+в UoW, membership удерживается до commit. Версии и clock берутся после locks.
+Deadlock/serialization abort дают безопасный409. Receipt в существующей
+immutable0038 auth_resource_commands; digest namespace включает operation,
+actor/account binding — в unique key. Совпадающий replay возвращает receipt
+до CAS, но после текущей authority/visibility; другой body —409. Raw key не
+сохраняется. Mandatory auth_account_changed audit содержит текущий named
+subject, auth_session, reason, command UUID и before/after versions.
+Сбой audit/receipt/DB откатывает статус, invalidation и все эффекты команды.
+
+UI обеих оболочек: отдельный блок состояния у выбранного email Account,
+reason/explicit confirmation/MULTI ack, disabled во время команды,
+перечитывание authoritative snapshot после receipt, key retention при потере
+ответа, отбрасывание late response после ухода с target. Старые numeric формы
+и active-expiry объяснения сохранены. Диагностика дополнена subject_version.
+UI не отправляет unsafe JavaScript integer CAS-версии; bigint округление не
+может превратить stale snapshot в допустимую команду. Новый период подписан
+как недоступный до ARP-04. Domain refusals не чинятся повторным MFA.
+
+OpenAPI: FastAPI нормализует Schema.maximum в float и округляет int8 MAX.
+Сравнение учитывает только известную int8 MAX форму, затем устанавливает
+точный integer Pydantic schema; остальные collision guards сохранены.
+Regression проверяет MAX принимается, MAX+1 отвергается, опубликованный
+maximum остаётся точным int. Новые schemas/TS DTO, AUTH01 external binding
+account.resources.admin/programmatic_api=false и proxy allowlist обновлены.
+Маршруты затронуты: ровно один новый POST lifecycle; API291/bindings295/
+inventory684, actual added/missing[]. Старые entry semantics/pages не менялись.
+PGV и admin historical exact allowlists расширены ровно новым reviewed route;
+negative unknown/missing/removal/reclassification tests сохранены.
+
+TDD: unit и UI RED до новых модулей, дополнительно настоящий HTTP RED404
+на неизменённой базе cd792e1, затем GREEN. Native тестовый сервер использовал
+только loopback TCP: текущая локальная среда запрещает Unix socket creation.
+Это не изменение production UDS, sandbox или VM. Отдельный helper не печатает
+DSN; CI использует explicit disposable service DSN.
+
+Подтверждён общий native прогон80 tests,0 skips: прежние ARP-00…02 и resources,
+новые12 HTTP lifecycle и прежние24 AUTH-08. Проверены реальный uncertain render
+с reservation/postings и неизменностью holds/budgets/lots/claims; CAS/replay,
+две разные named MFA ADMIN транзакции; current/revoked SID, sibling Account;
+expiry/locked wallet/closed/revoked/Identity; Origin/CSRF/owner refusals,
+duplicate/oversized HTTP body и безопасный audit rollback. У второго admin
+только test provisioning initial enrollment_allowed; proof/login/MFA по
+настоящему HTTP, не подмена authority. Итоги прочих гейтов и сборок ниже.
+
+
+Финальный локальный прогон PASS: pgv-png-overflow12 Python +25 Jest;
+admin-resources49 Python +42 Jest; auth0810 unit; AUTH01 generation/registry/
+Windows-locale parity; AUTH0069 unit + inventory/INDEX parity. Полный Jest:
+319 passed suites,1 прежняя skipped suite;3656 passed tests,2 прежних skips,
+0 failures. Test cases между targeted/full прогонами не суммировать.
+Production Next.js builds embedded и standalone PASS; renderer build и
+обе typecheck PASS. Standalone Google Fonts первый запрос дал socket hang up,
+штатный retry прошёл; mocks/fonts/env/source ради сборки не подменялись.
+Native80 выполнены отдельно; предупреждение default auth08 gate «live PG
+не проверен» относится к самому default runner, а не к отдельному native акту.
+Python compile, diff --check и финальная actual route/INDEX parity PASS.
+
+В строгом native runner теперь5 обязательных непустых suites; прежние
+ARP-00/01/02 missing/skip regression fixtures расширены до5 без ослабления
+отрицательных assertions. Предварительные отказы из-за старых4-item mocks
+и test provisioning исправлены, финальный общий прогон зелёный. CI workloads
+admin_resources.yml/pgv_png_overflow.yml потребляют обновлённые local_gates,
+новых dependencies/workflows не добавлено. Новая Windows/CI/VM приёмка
+тимлидом ещё не выполнялась и локальными результатами не объявляется.
+
+На VM нужен штатный coherent release3 образов после доставки/commit/push/CI
+тимлида, pull нового SHA и установки нового release context. Миграции,
+0040, новые ENV/secrets/security/transport changes не нужны. Следовать
+regular_release/08_december_2026.md и docs/arp03_lifecycle_vm.md; build,
+capture/IPC/A-B/candidate/recreate/preflight/drain/apply/live/HTTP/UI/stop
+candidate. Uncertain/holds не сбрасываются. В этой задаче VM не изменялась,
+реальный доступ пользователя не продлевался. Rollback старых images пока
+допустим по штатному baseline, новых period heads нет. После ARP-04 это
+условие нужно пересмотреть до первой активации.
+
+Пакет только текущей задачи: scripts/arp03/files.txt, RED/GREEN протоколы,
+дизайн/VM-документ, обновлённые source/contracts/maps/gates и полный журнал.
+ZIP CRC/пофайловое соответствие исходникам проверены, commit/push отсутствуют.

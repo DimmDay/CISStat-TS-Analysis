@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { AccountLifecycleControls } from "./AccountLifecycleControls";
 import { AccountDiagnostics } from "./AccountDiagnostics";
 import { commandKey } from "../lib/team";
 import {
@@ -9,7 +10,6 @@ import {
   microCu,
   ResourceFailure,
   resourcesRequest,
-  type ResourceAccount,
   type ResourceView,
 } from "../lib/adminResources";
 type Form = {
@@ -58,10 +58,15 @@ function formFor(v: ResourceView): Form {
 export function AdminResources() {
   const [email, setEmail] = useState("");
   const [label, setLabel] = useState("");
-  const [accounts, setAccounts] = useState<ResourceAccount[]>([]);
+  const [accounts, setAccounts] = useState<DiagnosticsResponseDTO["accounts"]>(
+    [],
+  );
   const [view, setView] = useState<ResourceView | null>(null);
   const [diagnosis, setDiagnosis] =
     useState<DiagnosticsResponseDTO["report"]>(null);
+  const [diagnosticIdentity, setDiagnosticIdentity] = useState<
+    DiagnosticsResponseDTO["identity"] | null
+  >(null);
   const [selectedId, setSelectedId] = useState("");
   const generation = useRef(0);
   const target = useRef<{ self: true } | { email: string }>({ self: true });
@@ -102,6 +107,7 @@ export function AdminResources() {
     setSelectedId(result.selected_account_id ?? "");
     setLabel(result.label);
     setAccounts(result.accounts);
+    setDiagnosticIdentity(result.identity);
     setDiagnosis(result.report);
     if (!result.accounts.length)
       setError("У пользователя нет привязанных аккаунтов.");
@@ -134,6 +140,7 @@ export function AdminResources() {
     setView(null);
     setForm(null);
     setDiagnosis(null);
+    setDiagnosticIdentity(null);
     setAccounts([]);
     setLabel("");
     setSelectedId("");
@@ -156,6 +163,7 @@ export function AdminResources() {
     setView(null);
     setForm(null);
     setDiagnosis(null);
+    setDiagnosticIdentity(null);
     pending.current = null;
     setError("");
     setErrorRelogin(false);
@@ -359,6 +367,23 @@ export function AdminResources() {
             )}
           </div>
         ))}
+      {diagnosis &&
+        diagnosticIdentity &&
+        diagnosticIdentity.subject_version &&
+        "email" in target.current &&
+        accounts
+          .filter((a) => a.account_id === selectedId)
+          .map((a) => (
+            <AccountLifecycleControls
+              key={`${a.account_id}:${a.entitlement_version}:${diagnosticIdentity.subject_id}:${diagnosticIdentity.subject_version}`}
+              account={a}
+              identity={diagnosticIdentity}
+              disabled={busy}
+              walletLocked={diagnosis.wallet.status === "locked"}
+              onCommitted={() => select(a.account_id)}
+              onBusy={setBusy}
+            />
+          ))}
       {diagnosis && (
         <AccountDiagnostics
           report={diagnosis}

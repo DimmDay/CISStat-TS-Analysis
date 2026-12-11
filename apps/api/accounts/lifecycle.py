@@ -1,8 +1,8 @@
-"""AUTH-08 trusted operator commands, NOT a public Account policy API.
+"""AUTH-08 trusted operator commands and the ARP-03 transaction seam.
 
-Only a local operator entry point may call these writers. HTTP/session owner
-self-service, invitations, seat purchases and OWNER transfers are AUTH-17/18.
-All state, scoped invalidation and audit intent commit or roll back together.
+change/membership remain trusted local entry points, never HTTP adapters.
+Named HTTP orchestration independently authorizes its narrow command and
+uses apply_locked with mandatory transactional audit. No nested commits.
 """
 
 import json
@@ -39,7 +39,19 @@ class AccountChange(BaseModel):
         return self
 
 
-def enqueue_audit(connection, action, before, after, *, reason, member=None):
+def enqueue_audit(
+    connection,
+    action,
+    before,
+    after,
+    *,
+    reason,
+    member=None,
+    actor_subject="operator:local",
+    actor_via="operator_cli",
+    policy_basis="AUTH-08 trusted operator command",
+    command_id=None
+):
     """Existing catalogue/schema/outbox; no sink commit inside this transaction."""
     from apps.api.security_audit import build_audit_record
 
@@ -48,6 +60,8 @@ def enqueue_audit(connection, action, before, after, *, reason, member=None):
         "before_version": before.entitlement_version,
         "after_version": after.entitlement_version,
     }
+    if command_id is not None:
+        details["command_id"] = str(command_id)
     if member is not None:
         details["member_subject_id"] = str(member[0])
         details["membership_status"] = member[1]
@@ -64,13 +78,13 @@ def enqueue_audit(connection, action, before, after, *, reason, member=None):
     record = build_audit_record(
         action,
         "allowed",
-        actor_subject="operator:local",
-        actor_via="operator_cli",
+        actor_subject=actor_subject,
+        actor_via=actor_via,
         tenant_id=str(after.tenant_id),
         resource_kind="account_membership" if member else "account",
         resource_id=str(after.account_id),
         resource_version=str(after.entitlement_version),
-        policy_basis="AUTH-08 trusted operator command",
+        policy_basis=policy_basis,
         details=details,
     )
     connection.execute(
@@ -140,17 +154,42 @@ class AccountLifecycle:
             now = self._now(c)
             if all(getattr(before, key) == value for key, value in patch.items()):
                 return before
-            if before.status == "closed":
-                raise RepositoryConflict()
-            after = tx.accounts.update(
-                account_id, expected_version=expected_version, **patch
+            return self.apply_locked(
+                tx,
+                before,
+                change,
+                now=now,
+                audit=lambda old, new: enqueue_audit(
+                    c, "auth_account_changed", old, new, reason=reason
+                ),
             )
-            if not account_is_active(before, now=now) or not account_is_active(
-                after, now=now
-            ):
-                self._invalidate(c, account_id, now)
-            enqueue_audit(c, "auth_account_changed", before, after, reason=reason)
-            return after
+
+    @staticmethod
+    def apply_locked(tx, before, change, *, now, audit):
+        """Transaction seam, NOT an HTTP authority. Caller owns Account lock.
+
+        Authenticated adapters must validate their narrower command and all
+        preconditions. Audit is mandatory in the caller's UoW. No transaction
+        creation, operator assertion, scope/lot or membership writes here.
+        """
+        if not callable(audit) or not isinstance(change, AccountChange):
+            raise TypeError("validated change and transactional audit required")
+        patch = AccountChange.model_validate(
+            change.model_dump(exclude_unset=True)
+        ).model_dump(exclude_unset=True)
+        if before.status == "closed":
+            raise RepositoryConflict()
+        if all(getattr(before, key) == value for key, value in patch.items()):
+            return before
+        after = tx.accounts.update(
+            before.account_id, expected_version=before.entitlement_version, **patch
+        )
+        if not account_is_active(before, now=now) or not account_is_active(
+            after, now=now
+        ):
+            AccountLifecycle._invalidate(tx.connection, before.account_id, now)
+        audit(before, after)
+        return after
 
     def membership(self, account_id, subject_id, *, expected_version, status, reason):
         account_id = self._validate(account_id, expected_version, reason)

@@ -733,6 +733,20 @@
         "T05",
         "T14"
       ]
+    },
+    "admin.account.lifecycle": {
+      "observed": "ARP-03 named person ADMIN session, fresh MFA <=5min, Origin/CSRF. Narrow suspend_account / restore_account commands with server-derived actor, target subject/member binding, Account and Identity CAS, account-bound MULTI acknowledgment, immutable operation-scoped idempotency receipts and mandatory transactional audit. AccountLifecycle transaction seam, no operator CLI mounted. Closed/Identity/membership/finance protections preserved; all old target sessions/challenges remain terminal. issue_access fails closed until ARP-04 period/funding writer and compatible consumers exist; no Account-only date renewal.",
+      "target": "Preserve Account/tenant/history and financial holds; prevent privilege escalation, silent recovery and unfunded access renewal.",
+      "follow_up": [
+        "AUTH-08"
+      ],
+      "threats": [
+        "T01",
+        "T05",
+        "T08",
+        "T12",
+        "T14"
+      ]
     }
   },
   "entries": {
@@ -8623,6 +8637,17 @@
       ],
       "canonical_operation": "api:POST:/v1/admin/resources/diagnostics",
       "admission": "named personal ADMIN auth_session + MFA + Origin/CSRF; independent READ ONLY REPEATABLE READ; bounded allowlist projection; no lifecycle or allocation mutation"
+    },
+    "api:POST:/v1/admin/resources/lifecycle": {
+      "policy": "admin.account.lifecycle",
+      "stage": "platform",
+      "stage_namespace": "service",
+      "resource": "Explicit personal Account status, target session/challenge invalidation, immutable receipt and mandatory named audit",
+      "effects": [
+        "write"
+      ],
+      "canonical_operation": "api:POST:/v1/admin/resources/lifecycle",
+      "admission": "named personal ADMIN auth_session + fresh MFA + Origin/CSRF; Account/Identity CAS and MULTI acknowledgment; closed/revoked/finance refusals; transactional audit/replay; no period or resource activation before ARP-04"
     }
   },
   "extra_surfaces": [
@@ -10333,6 +10358,15 @@
     "tests/integration/test_arp02_diagnostics.py",
     "packages/ui/server/adminDiagnosticsProxy.test.ts",
     "tests/unit/test_pgv_overflow_route_delta.py",
-    "packages/ui/lib/visualExportRegistry.coverage.test.ts"
+    "packages/ui/lib/visualExportRegistry.coverage.test.ts",
+    "apps/api/accounts/admin_lifecycle.py",
+    "apps/api/accounts/admin_lifecycle_contract.py",
+    "packages/ui/components/AccountLifecycleControls.tsx",
+    "packages/ui/components/AccountLifecycleControls.test.tsx",
+    "tests/unit/test_arp03_lifecycle.py",
+    "tests/integration/test_arp03_lifecycle.py",
+    "scripts/arp03/run_native.py",
+    "docs/arp03_lifecycle.md",
+    "docs/arp03_lifecycle_vm.md"
   ]
 }

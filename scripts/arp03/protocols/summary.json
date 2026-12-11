@@ -1,0 +1,56 @@
+{
+  "base_revision": "cd792e19e6bb75df7d176d91270624625300da87",
+  "implemented_operations": [
+    "suspend_account",
+    "restore_account"
+  ],
+  "issue_access": "fails closed with access_resources_not_ready until ARP-04 period/funding writer AND consumers; no Account-only renewal",
+  "ddl_changes": false,
+  "vm_mutation_performed": false,
+  "committed": false,
+  "pushed": false,
+  "native": {
+    "passed": 80,
+    "skipped": 0,
+    "arp03_http": 12,
+    "legacy_auth08": 24,
+    "legacy_resource_arp00_01_02": 44,
+    "transport": "disposable localhost TCP; production UDS unchanged"
+  },
+  "gates": {
+    "pgv-png-overflow": "passed",
+    "admin-resources": "passed",
+    "auth08": "passed",
+    "auth01": "passed",
+    "auth00": "passed",
+    "jest": "passed"
+  },
+  "jest": {
+    "success": true,
+    "numPassedTestSuites": 319,
+    "numFailedTestSuites": 0,
+    "numPendingTestSuites": 1,
+    "numPassedTests": 3656,
+    "numFailedTests": 0,
+    "numPendingTests": 2,
+    "numTotalTests": 3658
+  },
+  "builds": {
+    "embedded": "passed",
+    "standalone": "passed",
+    "renderer": "passed",
+    "typecheck_embedded": "passed",
+    "typecheck_standalone": "passed"
+  },
+  "routes": {
+    "added": [
+      "api:POST:/v1/admin/resources/lifecycle"
+    ],
+    "removed": [],
+    "existing_semantic_changes": [],
+    "api": 291,
+    "bindings": 295,
+    "entries": 684
+  },
+  "limits": "Local Linux proof; new GitHub CI/Windows/VM UI rollout not executed. Default gates do not invoke native PG; native-final.txt is separate positive native evidence."
+}

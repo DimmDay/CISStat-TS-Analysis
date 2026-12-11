@@ -33,6 +33,7 @@ def main():
     expected = {
         "api:POST:/v1/admin/resources/lookup",
         "api:POST:/v1/admin/resources/diagnostics",
+        "api:POST:/v1/admin/resources/lifecycle",
         "api:GET:/v1/admin/resources/accounts/{account_id}",
         "api:POST:/v1/admin/resources/accounts/{account_id}/allocations",
         "page:standalone:/admin/resources",

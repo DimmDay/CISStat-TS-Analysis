@@ -9,6 +9,13 @@ from apps.api.routers.demo import _origin
 from apps.api.billing.resource_contract import Lookup, Allocation
 from apps.api.billing.resource_admin import ResourceAdminService
 from apps.api.accounts.admin_diagnostics import AdminDiagnosticsService
+from apps.api.accounts.admin_lifecycle import AdminLifecycleService
+from apps.api.accounts.admin_lifecycle_contract import (
+    LifecyclePayload,
+    LifecycleReceipt,
+    parse_lifecycle,
+    LifecycleError,
+)
 from apps.api.accounts.diagnostics_contract import DiagnosticLookup, DiagnosticsResponse
 
 
@@ -65,3 +72,16 @@ def diagnostics(request: Request, payload: DiagnosticLookup):
         getattr(request.app.state, "auth_access_store", None)
     )
     return reader.diagnose(auth_cookie(request), _origin(request, True), payload)
+
+
+@router.post("/lifecycle", response_model=LifecycleReceipt)
+def lifecycle_command(request: Request, payload: LifecyclePayload):
+    # Reparse original JSON to reject duplicates; FastAPI's decoded body alone
+    # would already have collapsed them. SafeAuthRoute bounds/caches the body.
+    try:
+        command = parse_lifecycle(request._body.decode("utf8"))
+    except (LifecycleError, UnicodeError):
+        auth_error(422, "invalid_lifecycle_command")
+    return AdminLifecycleService(
+        getattr(request.app.state, "auth_access_store", None)
+    ).execute(auth_cookie(request), _origin(request, True), command)

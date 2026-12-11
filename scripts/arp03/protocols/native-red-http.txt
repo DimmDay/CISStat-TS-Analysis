@@ -1,0 +1,137 @@
+DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using python library for writing JSON byte strings
+INFO:pgserver:Running commandline:
+['/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/pgserver/pginstall/bin/initdb', '-D', '/workspace/scratch/e0f0bcf233ed/arp03-pg-46zzt_yx', '--auth=trust', '--encoding=utf8', '-U', 'postgres']
+with kwargs: `{}`
+INFO:pgserver:Successful postgres command ['/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/pgserver/pginstall/bin/initdb', '-D', '/workspace/scratch/e0f0bcf233ed/arp03-pg-46zzt_yx', '--auth=trust', '--encoding=utf8', '-U', 'postgres'] with kwargs: `{}`
+stdout:
+The files belonging to this database system will be owned by user "agent".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C.UTF-8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+fixing permissions on existing directory /workspace/scratch/e0f0bcf233ed/arp03-pg-46zzt_yx ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... Europe/Moscow
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+Success. You can now start the database server using:
+
+    /workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/pgserver/pginstall/bin/pg_ctl -D /workspace/scratch/e0f0bcf233ed/arp03-pg-46zzt_yx -l logfile start
+
+
+---
+stderr:
+
+---
+
+INFO:pgserver:Running commandline:
+['/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/pgserver/pginstall/bin/pg_ctl', '-D', '/workspace/scratch/e0f0bcf233ed/arp03-pg-46zzt_yx', '-w', '-o', "-h 127.0.0.1 -p 45745 -c unix_socket_directories=''", '-l', '/workspace/scratch/e0f0bcf233ed/arp03-pg-46zzt_yx/server.log', 'start']
+with kwargs: `{}`
+INFO:pgserver:Successful postgres command ['/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/pgserver/pginstall/bin/pg_ctl', '-D', '/workspace/scratch/e0f0bcf233ed/arp03-pg-46zzt_yx', '-w', '-o', "-h 127.0.0.1 -p 45745 -c unix_socket_directories=''", '-l', '/workspace/scratch/e0f0bcf233ed/arp03-pg-46zzt_yx/server.log', 'start'] with kwargs: `{}`
+stdout:
+waiting for server to start.... done
+server started
+
+---
+stderr:
+
+---
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+Fugue tests will be initialized with options:
+rootdir: /workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-arp03
+configfile: pytest.ini
+plugins: fugue-0.9.9, anyio-4.16.0, typeguard-4.7.0, platformdirs-4.14.10
+collected 9 items / 8 deselected / 1 selected
+
+tests/integration/test_arp03_lifecycle.py FINFO:pgserver:Running commandline:
+['/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/pgserver/pginstall/bin/pg_ctl', '-D', '/workspace/scratch/e0f0bcf233ed/arp03-pg-46zzt_yx', '-w', '-m', 'fast', 'stop']
+with kwargs: `{}`
+INFO:pgserver:Successful postgres command ['/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/pgserver/pginstall/bin/pg_ctl', '-D', '/workspace/scratch/e0f0bcf233ed/arp03-pg-46zzt_yx', '-w', '-m', 'fast', 'stop'] with kwargs: `{}`
+stdout:
+waiting for server to shut down.... done
+server stopped
+
+---
+stderr:
+
+---
+
+
+
+=================================== FAILURES ===================================
+_ AdminLifecycleTests.test_suspend_restore_replay_cas_named_audit_and_unchanged_history _
+tests/integration/test_arp03_lifecycle.py:55: in test_suspend_restore_replay_cas_named_audit_and_unchanged_history
+    self.assertEqual(one.status_code, 200, one.text)
+E   AssertionError: 404 != 200 : {"detail":"Not Found"}
+----------------------------- Captured stderr call -----------------------------
+INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.artifact_store:ArtifactRegistry: Postgres backend selected
+INFO:apps.api.report_snapshot:SnapshotRegistry: Postgres backend selected
+INFO:apps.api.document_jobs:DocumentRegistry: Postgres backend selected
+INFO:apps.api.main:Startup: required-режим хранения -- фабрики проверены
+INFO:uvicorn.error:Storage warmup: primed (mode=required)
+INFO:apps.api.main:Startup: durable-слои прогреты (F-CERT-H1)
+INFO:apps.api.workers.bootstrap:Worker credential bootstrap: present
+INFO:apps.api.delivery_worker:Delivery worker: отключён CISSTAT_DELIVERY_WORKER_ENABLED
+INFO:apps.api.document_render_worker:Document render worker: отключён CISSTAT_DOCUMENT_RENDER_WORKER_ENABLED
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/login "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/enroll "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/verify "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/lifecycle "HTTP/1.1 404 Not Found"
+------------------------------ Captured log call -------------------------------
+INFO     apps.api.session_store:session_store.py:1796 SessionStore: PostgresSessionStore initialized (durable)
+INFO     apps.api.research_runs:research_runs.py:2676 ResearchRunStore: Postgres backend selected
+DEBUG    asyncio:selector_events.py:64 Using selector: EpollSelector
+INFO     apps.api.artifact_store:artifact_store.py:1015 ArtifactRegistry: Postgres backend selected
+INFO     apps.api.report_snapshot:report_snapshot.py:936 SnapshotRegistry: Postgres backend selected
+INFO     apps.api.document_jobs:document_jobs.py:1692 DocumentRegistry: Postgres backend selected
+INFO     apps.api.main:main.py:144 Startup: required-режим хранения -- фабрики проверены
+INFO     uvicorn.error:storage_warmup.py:262 Storage warmup: primed (mode=required)
+INFO     apps.api.main:main.py:160 Startup: durable-слои прогреты (F-CERT-H1)
+INFO     apps.api.workers.bootstrap:bootstrap.py:254 Worker credential bootstrap: present
+INFO     apps.api.delivery_worker:delivery_worker.py:241 Delivery worker: отключён CISSTAT_DELIVERY_WORKER_ENABLED
+INFO     apps.api.document_render_worker:document_render_worker.py:848 Document render worker: отключён CISSTAT_DOCUMENT_RENDER_WORKER_ENABLED
+INFO     httpx:_client.py:1025 HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST https://datasetup.ru/v1/auth/login "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST https://datasetup.ru/v1/auth/mfa/enroll "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST https://datasetup.ru/v1/auth/mfa/verify "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST https://datasetup.ru/v1/admin/resources/lifecycle "HTTP/1.1 404 Not Found"
+=============================== warnings summary ===============================
+../CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1507
+  /workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1507: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+../CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1507
+  /workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1507: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; typeguard
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+tests/integration/test_arp03_lifecycle.py::AdminLifecycleTests::test_suspend_restore_replay_cas_named_audit_and_unchanged_history
+  /workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_arp03_lifecycle.py::AdminLifecycleTests::test_suspend_restore_replay_cas_named_audit_and_unchanged_history
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+================= 1 failed, 8 deselected, 3 warnings in 2.75s ==================

@@ -23,13 +23,14 @@ def documents():
         for x in (
             "api:POST:/v1/documentation/runs/{run_id}/passport-sources/recover",
             "api:POST:/v1/admin/resources/diagnostics",
+            "api:POST:/v1/admin/resources/lifecycle",
         )
     ]
     return {"entries": [shared]}, {"entries": [copy.deepcopy(shared), *additions]}
 
 
 class ReviewedRouteDelta(unittest.TestCase):
-    def test_exact_two_reviewed_additions_are_accepted(self):
+    def test_exact_reviewed_additions_are_accepted(self):
         base, current = documents()
         self.assertEqual(
             validate_changes(base, current),

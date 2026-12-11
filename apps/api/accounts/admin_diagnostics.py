@@ -236,12 +236,12 @@ class AdminDiagnosticsService(ResourceAdminService):
                 subject = actor["subject_id"]
                 label = "Мой текущий аккаунт"
                 identity = c.execute(
-                    "SELECT subject_id,kind,status,NULL::boolean AS email_verified FROM auth_identities WHERE subject_id=%s",
+                    "SELECT subject_id,subject_version,kind,status,NULL::boolean AS email_verified FROM auth_identities WHERE subject_id=%s",
                     (subject,),
                 ).fetchone()
             else:
                 matches = c.execute(
-                    """SELECT i.subject_id,i.kind,i.status,bool_or(e.email_verified) AS email_verified
+                    """SELECT i.subject_id,i.subject_version,i.kind,i.status,bool_or(e.email_verified) AS email_verified
                     FROM auth_identities i JOIN auth_external_identities e USING(subject_id) WHERE lower(e.email)=%s
                     GROUP BY i.subject_id ORDER BY i.subject_id LIMIT 2""",
                     (body.email,),

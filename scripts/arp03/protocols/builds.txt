@@ -1,0 +1,117 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> build:all
+> npm run build --workspace=@cisstat/ts-analysis-embedded && npm run build --workspace=@cisstat/ts-analysis-standalone
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @cisstat/ts-analysis-embedded@0.1.0 build
+> next build
+
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+  ▲ Next.js 14.2.35
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/21) ...
+   Generating static pages (5/21)
+   Generating static pages (10/21)
+   Generating static pages (15/21)
+ ✓ Generating static pages (21/21)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                              Size     First Load JS
+┌ ○ /                                    146 B           622 kB
+├ ○ /_not-found                          876 B          88.4 kB
+├ ƒ /account                             10.3 kB         101 kB
+├ ƒ /admin                               2.18 kB        92.6 kB
+├ ƒ /admin/demo-campaigns                6.25 kB        96.7 kB
+├ ƒ /admin/logs                          145 B           622 kB
+├ ƒ /admin/progress                      145 B           622 kB
+├ ƒ /admin/resources                     11.1 kB         102 kB
+├ ○ /analytics/ts-analysis               139 B          87.6 kB
+├ ƒ /api/v1/[...path]                    0 B                0 B
+├ ƒ /demo                                5.16 kB        92.7 kB
+├ ○ /eda                                 146 B           622 kB
+├ ○ /forecasting                         146 B           622 kB
+├ ƒ /login                               6.79 kB        97.2 kB
+├ ○ /modeling                            146 B           622 kB
+├ ○ /navigator                           146 B           622 kB
+├ ○ /preprocessing                       146 B           622 kB
+├ ○ /tasks                               146 B           622 kB
+├ ○ /upload                              146 B           622 kB
+└ ○ /validation                          146 B           622 kB
++ First Load JS shared by all            87.5 kB
+  ├ chunks/1dd3208c-dba42b62f914e3d9.js  53.6 kB
+  ├ chunks/528-c06e500d7a8458ce.js       31.9 kB
+  └ other shared chunks (total)          2.01 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @cisstat/ts-analysis-standalone@0.1.0 build
+> next build
+
+  ▲ Next.js 14.2.35
+
+   Creating an optimized production build ...
+request to https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap failed, reason: socket hang up
+
+Retrying 1/3...
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/28) ...
+   Generating static pages (7/28)
+   Generating static pages (14/28)
+   Generating static pages (21/28)
+ ✓ Generating static pages (28/28)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                              Size     First Load JS
+┌ ○ /                                    146 B           622 kB
+├ ○ /_not-found                          876 B          88.4 kB
+├ ƒ /account                             10.3 kB         101 kB
+├ ƒ /admin                               2.17 kB        92.8 kB
+├ ƒ /admin/demo-campaigns                6.25 kB        96.8 kB
+├ ƒ /admin/logs                          146 B           622 kB
+├ ƒ /admin/progress                      146 B           622 kB
+├ ƒ /admin/resources                     11.1 kB         102 kB
+├ ƒ /api/v1/[...path]                    0 B                0 B
+├ ƒ /dashboard                           3.6 kB         94.2 kB
+├ ○ /dashboard/ts-analysis               139 B          87.6 kB
+├ ƒ /demo                                5.16 kB        92.7 kB
+├ ƒ /documentation                       1.14 kB         623 kB
+├ ○ /eda                                 146 B           622 kB
+├ ○ /education                           146 B           622 kB
+├ ○ /forecasting                         146 B           622 kB
+├ ƒ /login                               6.79 kB        97.4 kB
+├ ○ /modeling                            146 B           622 kB
+├ ○ /navigator                           146 B           622 kB
+├ ○ /preprocessing                       146 B           622 kB
+├ ○ /tasks                               146 B           622 kB
+├ ○ /tasks/causes                        146 B           622 kB
+├ ○ /tasks/decisions                     146 B           622 kB
+├ ○ /tasks/monitoring                    146 B           622 kB
+├ ○ /tasks/scenarios                     146 B           622 kB
+├ ○ /upload                              146 B           622 kB
+└ ○ /validation                          146 B           622 kB
++ First Load JS shared by all            87.5 kB
+  ├ chunks/1dd3208c-dba42b62f914e3d9.js  53.6 kB
+  ├ chunks/528-8d64bde195530c8a.js       31.9 kB
+  └ other shared chunks (total)          2.01 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand

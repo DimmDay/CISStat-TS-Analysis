@@ -1,0 +1,19 @@
+test_arp03_lifecycle (unittest.loader._FailedTest.test_arp03_lifecycle) ... ERROR
+
+======================================================================
+ERROR: test_arp03_lifecycle (unittest.loader._FailedTest.test_arp03_lifecycle)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_arp03_lifecycle
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0f0bcf233ed/CISStat-TS-Analysis-arp03/tests/unit/test_arp03_lifecycle.py", line 5, in <module>
+    from apps.api.accounts.admin_lifecycle_contract import parse_lifecycle, LifecycleError
+ModuleNotFoundError: No module named 'apps.api.accounts.admin_lifecycle_contract'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

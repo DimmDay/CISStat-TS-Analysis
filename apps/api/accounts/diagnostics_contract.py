@@ -27,6 +27,7 @@ class DiagnosticAccount(DiagnosticRecord):
 
 class DiagnosticIdentity(DiagnosticRecord):
     subject_id: UUID
+    subject_version: int
     kind: Literal["person", "service"]
     status: Literal["active", "suspended"]
     email_verified: bool | None

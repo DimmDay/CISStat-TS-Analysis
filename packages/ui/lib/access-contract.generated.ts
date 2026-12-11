@@ -54,6 +54,12 @@ export type BaselineLimitsDTO = {
   max_models: number;
 };
 
+export type BudgetVersionDTO = {
+  metric: "cu" | "analysis" | "api" | "concurrency";
+  period: string;
+  version: number;
+};
+
 export type CapabilitiesDTO = {
   registry_version: "authz-registry/1";
   capabilities_version: 2;
@@ -85,6 +91,7 @@ export type DiagnosticAccountDTO = {
 
 export type DiagnosticIdentityDTO = {
   subject_id: string;
+  subject_version: number;
   kind: "person" | "service";
   status: "active" | "suspended";
   email_verified: boolean | null;
@@ -150,6 +157,34 @@ export type FunctionalDecisionDTO = {
   operation_id: string;
 };
 
+export type FundingExpectationDTO = {
+  scope_id: string;
+  expected_version: number;
+  budgets: Array<BudgetVersionDTO>;
+};
+
+export type IssueAccessRequestDTO = {
+  contract_version: "arp.personal_access/1";
+  account_id: string;
+  subject_id: string;
+  expected_account_version: number;
+  expected_subject_version: number;
+  expected_account_type: "mono" | "multi";
+  acknowledge_multi_account_id: string | null;
+  reason: string;
+  idempotency_key: string;
+  operation: "issue_access";
+  expected_profile_version: number;
+  expected_access_version: number;
+  expected_current_period_id: string | null;
+  start_mode: "immediate";
+  ends_at: string;
+  envelope: ResourceEnvelopeDTO;
+  credit: PromotionalCreditDTO;
+  funding: FundingExpectationDTO;
+  acknowledge_shared_funding: true;
+};
+
 export type IssueKeyBodyDTO = {
   label: string;
   expires_in_days: number;
@@ -180,6 +215,31 @@ export type KeyMetadataDTO = {
   replaced_by: string | null;
 };
 
+export type LifecycleChangeDTO = {
+  contract_version: "arp.lifecycle/1";
+  account_id: string;
+  subject_id: string;
+  expected_account_version: number;
+  expected_subject_version: number;
+  expected_account_type: "mono" | "multi";
+  acknowledge_multi_account_id: string | null;
+  reason: string;
+  idempotency_key: string;
+  operation: "suspend_account" | "restore_account";
+};
+
+export type LifecycleReceiptDTO = {
+  command_id: string;
+  account_id: string;
+  operation: "suspend_account" | "restore_account";
+  entitlement_version: number;
+  status: "active" | "suspended";
+  plan_expires_at: string | null;
+  resource_period_issued?: false;
+  admission_evaluated?: false;
+  sessions_restored?: false;
+};
+
 export type ModelWorkloadDTO = {
   model_ids: Array<string>;
   rows: number;
@@ -196,6 +256,17 @@ export type OperationDefinitionDTO = {
   capability?: "can_run_baseline_models" | "can_tune_models" | "can_train_custom_models" | "can_use_api" | "can_upload_own_data" | "can_save_history" | null;
   selector?: "none" | "model" | "scientific_stage";
   authority?: "functional" | "external" | "unavailable";
+};
+
+export type PromotionalCreditDTO = {
+  micro_cu: number;
+};
+
+export type ResourceEnvelopeDTO = {
+  analyses: number;
+  api_calls_per_month: number;
+  concurrency: number;
+  cu_micro: number;
 };
 
 export type ResourceLimitsDTO = {
@@ -3535,6 +3606,10 @@ export const ACCESS_REGISTRY: AccessRegistryDTO = {
       "programmatic_api": false
     },
     "api:POST:/v1/admin/resources/diagnostics": {
+      "operation_id": "account.resources.admin",
+      "programmatic_api": false
+    },
+    "api:POST:/v1/admin/resources/lifecycle": {
       "operation_id": "account.resources.admin",
       "programmatic_api": false
     }

@@ -1,0 +1,13 @@
+FAIL packages/ui/components/AccountLifecycleControls.test.tsx
+  ● Test suite failed to run
+
+    [96mpackages/ui/components/AccountLifecycleControls.test.tsx[0m:[93m2[0m:[93m42[0m - [91merror[0m[90m TS2307: [0mCannot find module './AccountLifecycleControls' or its corresponding type declarations.
+
+    [7m2[0m import { AccountLifecycleControls } from './AccountLifecycleControls';
+    [7m [0m [91m                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        2.99 s
+Ran all test suites within paths "packages/ui/components/AccountLifecycleControls.test.tsx".

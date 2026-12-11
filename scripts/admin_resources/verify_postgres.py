@@ -25,6 +25,7 @@ def main():
             "test_arp00_diagnostics.py",
             "test_arp01_schema_constraints.py",
             "test_arp02_diagnostics.py",
+            "test_arp03_lifecycle.py",
         )
     ]
     if not all(suite.countTestCases() > 0 for suite in suites):

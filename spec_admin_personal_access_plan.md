@@ -6,7 +6,8 @@
 ARP-00 реализован и проверен на VM, причина установлена (§11).
 ARP-01 реализован как ADR/строгий контракт/чистый planner (§12);
 ARP-02 добавляет named ADMIN диагностику и UX (§13). Новый runtime
-допуск/периоды/миграции ARP-03…08 ещё не реализованы.
+допуск/периоды/миграции ARP-04…08 ещё не реализованы; ARP-03 добавляет
+узкие named lifecycle команды (§14), без unfunded продления срока.
 
 ## 1. Вывод
 
@@ -292,3 +293,21 @@ StrictMode/запоздавший self/email ответ не подменяет 
 writers по умолчанию сохраняют locking. DTO/registry/proxy/AUTH00/01 и
 local_gates обновлены. DDL и period activation отсутствуют; для VM нужен
 штатный новый coherent image release. Следующая задача — ARP-03.
+
+
+## 14. ARP-03 — named lifecycle orchestration (11.12.2026)
+
+База cd792e19e6bb75df7d176d91270624625300da87. Новый POST
+/v1/admin/resources/lifecycle: suspend_account/restore_account для выбранного
+Account и связанного person subject. Named ADMIN, fresh MFA, Origin/CSRF,
+Account/Identity CAS, MULTI ack, operation-scoped replay и mandatory named audit
+коммитятся с AccountLifecycle transaction seam и account-scoped invalidation.
+Trusted operator CLI не монтируется. Closed/revoked/Identity/finance ограничения
+сохранены; роли/tenant/membership/старые SID/ресурсы не восстанавливаются.
+
+Срок при restore прежний. issue_access принимает контракт ARP-01, но возвращает
+409 access_resources_not_ready до ARP-04 writer/readers. Это сознательный barrier
+принятого ADR: успешная Account-only выдача нового периода запрещена. Новый
+период, scope/head/credit и DDL0040 в этом срезе не активируются. Сквозной
+expired-trial сценарий ещё не завершён; следующий этап — ARP-04/05.
+[Дизайн и риски](docs/arp03_lifecycle.md), [VM-приёмка](docs/arp03_lifecycle_vm.md).

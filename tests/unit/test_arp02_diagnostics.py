@@ -102,7 +102,13 @@ class StrictDiagnosticGate(unittest.TestCase):
 
         with patch.dict(os.environ, {"CISSTAT_AUTH_TEST_DSN": "test-only"}), patch(
             "unittest.defaultTestLoader.discover",
-            side_effect=[populated(), populated(), populated(), unittest.TestSuite()],
+            side_effect=[
+                populated(),
+                populated(),
+                populated(),
+                unittest.TestSuite(),
+                populated(),
+            ],
         ), patch("unittest.TextTestRunner.run") as run:
             self.assertEqual(main(), 1)
             run.assert_not_called()
