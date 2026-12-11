@@ -1,0 +1,227 @@
+(node:10) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL packages/ui/components/PersonalProfileEditor.test.tsx
+  ● loads inactive access without issuing, shows nullable zero and tariff capabilities
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Загрузить индивидуальный профиль"
+
+    There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section>[39m
+          [0mARP-05 scaffold[0m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      10 | const receipt={command_id:'00000000-0000-4000-8000-000000000004',account_id:account.account_id,operation:'issue_access',entitlement_version:4,profile_version:1,access_version:1,period_id:'00000000-0000-4000-8000-000000000005',ends_at:preview.ends_at,resource_period_issued:true,credited_micro_cu:'100000000'};
+      11 | beforeEach(()=>{jest.clearAllMocks();request.mockReset();});
+    > 12 | async function open(c:any=ready){request.mockResolvedValueOnce(c);render(<PersonalProfileEditor {...props}/>);fireEvent.click(screen.getByRole('button',{name:'Загрузить индивидуальный профиль'}));await screen.findByLabelText('План профиля');}
+         |                                                                                                                                      ^
+      13 | async function fillPreview(){
+      14 |  for(const [label,value] of Object.entries({'Конец периода (UTC)':'2027-02-01T00:00','Исследований в новом периоде':'20','API в месяц нового периода':'1000','Параллельность периода':'1','CU бюджета периода':'100','Дополнительно начислить CU':'100','Основание профиля и периода':'Explicit support decision'})) fireEvent.change(screen.getByLabelText(label),{target:{value}});
+      15 |  fireEvent.change(screen.getByLabelText('Источник ресурсов'),{target:{value:context.source.scope_id}});
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at open (packages/ui/components/PersonalProfileEditor.test.tsx:12:134)
+      at Object.<anonymous> (packages/ui/components/PersonalProfileEditor.test.tsx:21:8)
+
+  ● dirty policy cannot issue; saving only calls edit_policy then re-reads
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Загрузить индивидуальный профиль"
+
+    There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section>[39m
+          [0mARP-05 scaffold[0m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      10 | const receipt={command_id:'00000000-0000-4000-8000-000000000004',account_id:account.account_id,operation:'issue_access',entitlement_version:4,profile_version:1,access_version:1,period_id:'00000000-0000-4000-8000-000000000005',ends_at:preview.ends_at,resource_period_issued:true,credited_micro_cu:'100000000'};
+      11 | beforeEach(()=>{jest.clearAllMocks();request.mockReset();});
+    > 12 | async function open(c:any=ready){request.mockResolvedValueOnce(c);render(<PersonalProfileEditor {...props}/>);fireEvent.click(screen.getByRole('button',{name:'Загрузить индивидуальный профиль'}));await screen.findByLabelText('План профиля');}
+         |                                                                                                                                      ^
+      13 | async function fillPreview(){
+      14 |  for(const [label,value] of Object.entries({'Конец периода (UTC)':'2027-02-01T00:00','Исследований в новом периоде':'20','API в месяц нового периода':'1000','Параллельность периода':'1','CU бюджета периода':'100','Дополнительно начислить CU':'100','Основание профиля и периода':'Explicit support decision'})) fireEvent.change(screen.getByLabelText(label),{target:{value}});
+      15 |  fireEvent.change(screen.getByLabelText('Источник ресурсов'),{target:{value:context.source.scope_id}});
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at open (packages/ui/components/PersonalProfileEditor.test.tsx:12:134)
+      at Object.<anonymous> (packages/ui/components/PersonalProfileEditor.test.tsx:24:8)
+
+  ● preview is bound to exact inputs; explicit issue retry retains full payload and key after lost response
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Загрузить индивидуальный профиль"
+
+    There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section>[39m
+          [0mARP-05 scaffold[0m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      10 | const receipt={command_id:'00000000-0000-4000-8000-000000000004',account_id:account.account_id,operation:'issue_access',entitlement_version:4,profile_version:1,access_version:1,period_id:'00000000-0000-4000-8000-000000000005',ends_at:preview.ends_at,resource_period_issued:true,credited_micro_cu:'100000000'};
+      11 | beforeEach(()=>{jest.clearAllMocks();request.mockReset();});
+    > 12 | async function open(c:any=ready){request.mockResolvedValueOnce(c);render(<PersonalProfileEditor {...props}/>);fireEvent.click(screen.getByRole('button',{name:'Загрузить индивидуальный профиль'}));await screen.findByLabelText('План профиля');}
+         |                                                                                                                                      ^
+      13 | async function fillPreview(){
+      14 |  for(const [label,value] of Object.entries({'Конец периода (UTC)':'2027-02-01T00:00','Исследований в новом периоде':'20','API в месяц нового периода':'1000','Параллельность периода':'1','CU бюджета периода':'100','Дополнительно начислить CU':'100','Основание профиля и периода':'Explicit support decision'})) fireEvent.change(screen.getByLabelText(label),{target:{value}});
+      15 |  fireEvent.change(screen.getByLabelText('Источник ресурсов'),{target:{value:context.source.scope_id}});
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at open (packages/ui/components/PersonalProfileEditor.test.tsx:12:134)
+      at Object.<anonymous> (packages/ui/components/PersonalProfileEditor.test.tsx:31:8)
+
+  ● changes invalidate preview; missing or changed bindings fail closed
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Загрузить индивидуальный профиль"
+
+    There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section>[39m
+          [0mARP-05 scaffold[0m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      10 | const receipt={command_id:'00000000-0000-4000-8000-000000000004',account_id:account.account_id,operation:'issue_access',entitlement_version:4,profile_version:1,access_version:1,period_id:'00000000-0000-4000-8000-000000000005',ends_at:preview.ends_at,resource_period_issued:true,credited_micro_cu:'100000000'};
+      11 | beforeEach(()=>{jest.clearAllMocks();request.mockReset();});
+    > 12 | async function open(c:any=ready){request.mockResolvedValueOnce(c);render(<PersonalProfileEditor {...props}/>);fireEvent.click(screen.getByRole('button',{name:'Загрузить индивидуальный профиль'}));await screen.findByLabelText('План профиля');}
+         |                                                                                                                                      ^
+      13 | async function fillPreview(){
+      14 |  for(const [label,value] of Object.entries({'Конец периода (UTC)':'2027-02-01T00:00','Исследований в новом периоде':'20','API в месяц нового периода':'1000','Параллельность периода':'1','CU бюджета периода':'100','Дополнительно начислить CU':'100','Основание профиля и периода':'Explicit support decision'})) fireEvent.change(screen.getByLabelText(label),{target:{value}});
+      15 |  fireEvent.change(screen.getByLabelText('Источник ресурсов'),{target:{value:context.source.scope_id}});
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at open (packages/ui/components/PersonalProfileEditor.test.tsx:12:134)
+      at Object.<anonymous> (packages/ui/components/PersonalProfileEditor.test.tsx:43:8)
+
+  ● no sources explains operator provisioning; runtime disabled permits preparing policy only
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Загрузить индивидуальный профиль"
+
+    There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section>[39m
+          [0mARP-05 scaffold[0m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      10 | const receipt={command_id:'00000000-0000-4000-8000-000000000004',account_id:account.account_id,operation:'issue_access',entitlement_version:4,profile_version:1,access_version:1,period_id:'00000000-0000-4000-8000-000000000005',ends_at:preview.ends_at,resource_period_issued:true,credited_micro_cu:'100000000'};
+      11 | beforeEach(()=>{jest.clearAllMocks();request.mockReset();});
+    > 12 | async function open(c:any=ready){request.mockResolvedValueOnce(c);render(<PersonalProfileEditor {...props}/>);fireEvent.click(screen.getByRole('button',{name:'Загрузить индивидуальный профиль'}));await screen.findByLabelText('План профиля');}
+         |                                                                                                                                      ^
+      13 | async function fillPreview(){
+      14 |  for(const [label,value] of Object.entries({'Конец периода (UTC)':'2027-02-01T00:00','Исследований в новом периоде':'20','API в месяц нового периода':'1000','Параллельность периода':'1','CU бюджета периода':'100','Дополнительно начислить CU':'100','Основание профиля и периода':'Explicit support decision'})) fireEvent.change(screen.getByLabelText(label),{target:{value}});
+      15 |  fireEvent.change(screen.getByLabelText('Источник ресурсов'),{target:{value:context.source.scope_id}});
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at open (packages/ui/components/PersonalProfileEditor.test.tsx:12:134)
+      at Object.<anonymous> (packages/ui/components/PersonalProfileEditor.test.tsx:47:8)
+
+  ● late context after leaving target never changes current UI
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Загрузить индивидуальный профиль"
+
+    There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section>[39m
+          [0mARP-05 scaffold[0m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      48 | });
+      49 | test('late context after leaving target never changes current UI',async()=>{
+    > 50 |  let resolve:(v:any)=>void=()=>{};request.mockReturnValueOnce(new Promise(r=>resolve=r));const {unmount}=render(<PersonalProfileEditor {...props}/>);fireEvent.click(screen.getByRole('button',{name:'Загрузить индивидуальный профиль'}));unmount();await act(async()=>resolve(ready));expect(props.onCommitted).not.toHaveBeenCalled();
+         |                                                                                                                                                                             ^
+      51 | });
+      52 |
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (packages/ui/components/PersonalProfileEditor.test.tsx:50:173)
+
+FAIL packages/ui/lib/personalProfile.test.ts
+  ● nullable full replacement keeps zero distinct, no feature or role override
+
+    ARP-05 scaffold
+
+    > 1 | export function policyFromInputs(_: any): any { throw new Error('ARP-05 scaffold'); }
+        |                                                       ^
+      2 | export function issueFromInputs(_: any, __: any, ___: string): any { throw new Error('ARP-05 scaffold'); }
+      3 | export function utcEnd(_: string): string { throw new Error('ARP-05 scaffold'); }
+      4 | export function profileSignature(_: any): string { throw new Error('ARP-05 scaffold'); }
+
+      at policyFromInputs (packages/ui/lib/personalProfile.ts:1:55)
+      at Object.<anonymous> (packages/ui/lib/personalProfile.test.ts:5:25)
+
+  ● funding versions cover exact half-open UTC months and decimal CU stays exact
+
+    ARP-05 scaffold
+
+      1 | export function policyFromInputs(_: any): any { throw new Error('ARP-05 scaffold'); }
+    > 2 | export function issueFromInputs(_: any, __: any, ___: string): any { throw new Error('ARP-05 scaffold'); }
+        |                                                                            ^
+      3 | export function utcEnd(_: string): string { throw new Error('ARP-05 scaffold'); }
+      4 | export function profileSignature(_: any): string { throw new Error('ARP-05 scaffold'); }
+      5 |
+
+      at issueFromInputs (packages/ui/lib/personalProfile.ts:2:76)
+      at Object.<anonymous> (packages/ui/lib/personalProfile.test.ts:10:28)
+
+  ● policy signatures use values and not object key order
+
+    ARP-05 scaffold
+
+      2 | export function issueFromInputs(_: any, __: any, ___: string): any { throw new Error('ARP-05 scaffold'); }
+      3 | export function utcEnd(_: string): string { throw new Error('ARP-05 scaffold'); }
+    > 4 | export function profileSignature(_: any): string { throw new Error('ARP-05 scaffold'); }
+        |                                                          ^
+      5 |
+
+      at profileSignature (packages/ui/lib/personalProfile.ts:4:58)
+      at Object.<anonymous> (packages/ui/lib/personalProfile.test.ts:26:25)
+
+Test Suites: 2 failed, 2 total
+Tests:       9 failed, 1 passed, 10 total
+Snapshots:   0 total
+Time:        3.457 s
+Ran all test suites within paths "packages/ui/lib/personalProfile.test.ts", "packages/ui/components/PersonalProfileEditor.test.tsx".

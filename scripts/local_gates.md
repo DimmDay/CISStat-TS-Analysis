@@ -1465,3 +1465,16 @@ CI pgv_png_fix.yml автоматически выполняет эти же к�
 AUTH00/01 и compiled first-party proxy allowlist обновлены; исторические
 route-delta validators admin_resources/pgv_png_overflow допускают ровно эту
 просмотренную добавку, все прежние semantic comparisons сохранены.
+
+## ARP-05 (11.12.2026)
+
+Default `admin-resources`: PersonalProfileEditor/client tests, strict native
+coverage unit и exact ARP-05 route delta. POST access-context read-only и оба
+fixed first-party proxies проверяются вместе с прежними диагностикой/lifecycle.
+Старые numeric/internal формы и scientific coverage oracle остаются в корпусе.
+`admin-resources-postgres` требует семь непустых suites: прежние ARP00…04 +
+ARP05 HTTP/PG. Missing DSN/empty suite/любые skips — отказ. CI admin_resources.yml
+использует тот же runner на PostgreSQL16/18; нового workflow/dependency нет.
+Native проверяет no-write RO/RR snapshot/concurrent read, approved source allowlist,
+binding/CSRF/owner refusals и expired trial→read→prepare→preview→issue→login→upload.
+Тестовые source capacities не являются production-настройками.

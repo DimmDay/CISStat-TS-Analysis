@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis/scripts/auth01/generate.py", line 120, in <module>
+    main()
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis/scripts/auth01/generate.py", line 115, in main
+    check()
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis/scripts/auth01/generate.py", line 97, in check
+    for path,text in generated_files().items():
+                     ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis/scripts/auth01/generate.py", line 67, in generated_files
+    document=contract_openapi()
+             ^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis/apps/api/access_registry.py", line 191, in contract_openapi
+    from apps.api.accounts.profile_context import ProfileContextRequest, ProfileContextResponse
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis/apps/api/accounts/profile_context.py", line 13, in <module>
+    from .personal_access_admin import prepared, require_schema
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis/apps/api/accounts/personal_access_admin.py", line 20, in <module>
+    from apps.api.billing.resource_admin import digest
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis/apps/api/billing/resource_admin.py", line 13, in <module>
+    from apps.api.authentication.demo import DemoService
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis/apps/api/authentication/demo.py", line 17, in <module>
+    from .credentials import normalize_login
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis/apps/api/authentication/credentials.py", line 7, in <module>
+    from argon2 import PasswordHasher, Type, extract_parameters
+ModuleNotFoundError: No module named 'argon2'

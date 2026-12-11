@@ -317,3 +317,19 @@ Trusted operator CLI не монтируется. Closed/revoked/Identity/financ
 период, scope/head/credit и DDL0040 в этом срезе не активируются. Сквозной
 expired-trial сценарий ещё не завершён; следующий этап — ARP-04/05.
 [Дизайн и риски](docs/arp03_lifecycle.md), [VM-приёмка](docs/arp03_lifecycle_vm.md).
+
+## 15. ARP-05 — индивидуальный профиль и интерфейс выдачи (11.12.2026)
+
+База62f0569. Общий UI обеих оболочек даёт полный workflow prepared policy →
+выбор явно одобренного funding → конечное UTC окно/finite envelope/explicit CU →
+authoritative preview → confirmation → existing atomic issue → receipt/reread.
+Новый read-only POST `/v1/admin/resources/access-context`: bound Account/subject,
+RO/RR, active/prepared policy, bounded approved sources и точные бюджетные versions.
+Возможности выбираются существующим тарифом starter/professional/enterprise;
+feature/role/internal overrides не добавляются. Запись/проверки/consumers ARP-04
+не дублируются в UI и не ослабляются. Старые numeric controls остаются для legacy,
+для period-managed Account видны отчёты и новая форма. Unknown outcome сохраняет
+точную команду/key для retry, changed inputs требуют нового preview. Дизайн/риски:
+`docs/arp05/individual_profile.md`; применение и приёмка: `docs/arp05/vm.md`.
+Локальные результаты/границы записаны в worklog14; VM rollout и согласованная
+выдача не выполняются автоматически. ARP-06 и итоговая приёмка остаются отдельно.

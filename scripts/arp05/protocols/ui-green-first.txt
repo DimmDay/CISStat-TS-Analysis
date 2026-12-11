@@ -1,0 +1,65 @@
+(node:6) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL packages/ui/components/PersonalProfileEditor.test.tsx (5.487 s)
+  ● dirty policy cannot issue; saving only calls edit_policy then re-reads
+
+    Unable to find an element with the text: /Подготовленный профиль сохранён/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Индивидуальный профиль"[39m
+          [33mclass[39m=[32m"space-y-3 rounded border p-4"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"font-bold"[39m
+          [36m>[39m
+            [0mИндивидуальный профиль[0m
+          [36m</h2>[39m
+          [36m<p>[39m
+            [0mТолько подготовка политики не меняет действующий доступ. Выдача нового периода выполняется отдельно, после предпросмотра; старый расход, trial и удержания сохраняются.[0m
+          [36m</p>[39m
+          [36m<button[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mЗагрузить индивидуальный профиль[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mdisabled[39m=[32m""[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mВыдать новый период[0m
+          [36m</button>[39m
+          [36m<p[39m
+            [33mrole[39m=[32m"status"[39m
+          [36m>[39m
+            [0mПрофиль сохранён по receipt, но состояние не обновилось. Перечитайте профиль.[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mrole[39m=[32m"alert"[39m
+          [36m>[39m
+            [0mОтвет относится к другому профилю или источнику. Обновите состояние.[0m
+          [36m</p>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      25 |  request.mockResolvedValueOnce({...receipt,operation:'edit_policy',profile_version:2,period_id:null,resource_period_issued:false,credited_micro_cu:'0'}).mockResolvedValueOnce({...ready,prepared_profile_version:2,prepared_policy:{...profile,limits:{...profile.limits,max_analyses_total:30}},initial_policy:{...profile,limits:{...profile.limits,max_analyses_total:30}}});
+      26 |  fireEvent.click(screen.getByRole('button',{name:'Сохранить подготовленный профиль'}));
+    > 27 |  await screen.findByText(/Подготовленный профиль сохранён/);
+         |               ^
+      28 |  expect(request.mock.calls[1][1]).toMatchObject({operation:'edit_policy',expected_profile_version:1,policy:{limits:{max_analyses_total:30}}});expect(request.mock.calls.map(c=>c[0])).not.toContain('/access-preview');expect(props.onCommitted).not.toHaveBeenCalled();
+      29 | });
+      30 | test('preview is bound to exact inputs; explicit issue retry retains full payload and key after lost response',async()=>{
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (packages/ui/components/PersonalProfileEditor.test.tsx:27:15)
+
+
+Test Suites: 1 failed, 2 passed, 3 total
+Tests:       1 failed, 13 passed, 14 total
+Snapshots:   0 total
+Time:        7.006 s
+Ran all test suites within paths "packages/ui/lib/personalProfile.test.ts", "packages/ui/components/PersonalProfileEditor.test.tsx", "packages/ui/server/adminDiagnosticsProxy.test.ts".

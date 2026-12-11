@@ -11,7 +11,7 @@
 
 | Вид | Число |
 |---|---:|
-| api | 292 |
+| api | 293 |
 | framework | 8 |
 | internal_operation | 45 |
 | legacy_authority | 1 |
@@ -231,6 +231,7 @@
 | api:POST:/v1/admin/demo-campaigns/{campaign_id}/resume | apps.api.routers.demo:resume_campaign / service:platform | demo.admin / campaign policy | apps/api/routers/demo.py:206 |
 | api:POST:/v1/admin/demo-campaigns/{campaign_id}/revoke | apps.api.routers.demo:revoke / service:platform | demo.admin / campaign policy | apps/api/routers/demo.py:218 |
 | api:POST:/v1/admin/demo-campaigns/{campaign_id}/rotate-credential | apps.api.routers.demo:rotate / service:platform | demo.admin / campaign policy | apps/api/routers/demo.py:230 |
+| api:POST:/v1/admin/resources/access-context | apps.api.routers.admin_resources:access_context / service:platform | admin.resources.diagnostics / Bounded prepared/active profile and explicitly approved root funding source projection | apps/api/routers/admin_resources.py:111 |
 | api:POST:/v1/admin/resources/access-preview | apps.api.routers.admin_resources:access_preview / service:platform | admin.account.lifecycle / Locked authoritative finite period transition preview; no profile, period, credit, receipt or audit mutation | apps/api/routers/admin_resources.py:96 |
 | api:POST:/v1/admin/resources/accounts/{account_id}/allocations | apps.api.routers.admin_resources:allocate / service:platform | admin.resources / Account resource policy/budgets/credit | apps/api/routers/admin_resources.py:65 |
 | api:POST:/v1/admin/resources/diagnostics | apps.api.routers.admin_resources:diagnostics / service:platform | admin.resources.diagnostics / Selected Account/Identity/membership/trial/scope status and wallet aggregates | apps/api/routers/admin_resources.py:72 |

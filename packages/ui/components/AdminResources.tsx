@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { PersonalProfileEditor } from "./PersonalProfileEditor";
 import { AccountLifecycleControls } from "./AccountLifecycleControls";
 import { AccountDiagnostics } from "./AccountDiagnostics";
 import { commandKey } from "../lib/team";
@@ -345,7 +346,7 @@ export function AdminResources() {
           </select>
         </label>
       )}
-      {!(view && form) && feedback}
+      {(!(view && form) || diagnosis?.access_period) && feedback}
       {!!accounts.length && (
         <button
           disabled={busy || !selectedId}
@@ -384,9 +385,39 @@ export function AdminResources() {
               onBusy={setBusy}
             />
           ))}
+      {diagnosis &&
+        diagnosticIdentity &&
+        "email" in target.current &&
+        accounts
+          .filter((a) => a.account_id === selectedId)
+          .map((a) => (
+            <PersonalProfileEditor
+              key={`profile:${generation.current}:${a.account_id}:${a.entitlement_version}:${diagnosticIdentity.subject_id}:${diagnosticIdentity.subject_version}`}
+              account={a}
+              identity={diagnosticIdentity}
+              disabled={busy}
+              onBusy={setBusy}
+              onCommitted={async () => {
+                await select(a.account_id);
+                setSuccess("Новый период выдан.");
+              }}
+            />
+          ))}
       {diagnosis && (
         <AccountDiagnostics
           report={diagnosis}
+          profileAvailable={
+            "email" in target.current &&
+            diagnosticIdentity?.kind === "person" &&
+            diagnosticIdentity.status === "active" &&
+            accounts.some(
+              (a) =>
+                a.account_id === selectedId &&
+                a.membership_status === "active" &&
+                a.status !== "closed" &&
+                ["starter", "professional", "enterprise"].includes(a.plan),
+            )
+          }
           onAdjustQuotas={
             view && form
               ? () =>
@@ -399,137 +430,145 @@ export function AdminResources() {
       )}
       {view && form && (
         <>
-          <fieldset
-            ref={allocationRef}
-            disabled={
-              busy || !view.can_allocate || !diagnosis?.allocation_eligible
-            }
-            className="space-y-3"
-          >
-            <legend className="font-bold">Лимиты и начисления</legend>
-            <p>
-              Лимиты — итоговые значения, CU — дополнительное начисление. Пустое
-              поле лимита возвращает тарифное значение; ограничения
-              персонального гранта сохраняются. Изменение не обнуляет расход и
-              резерв.
-            </p>
-            {!view.managed && (
+          {!diagnosis?.access_period && (
+            <fieldset
+              ref={allocationRef}
+              disabled={
+                busy || !view.can_allocate || !diagnosis?.allocation_eligible
+              }
+              className="space-y-3"
+            >
+              <legend className="font-bold">Лимиты и начисления</legend>
               <p>
-                Для обычного аккаунта учёт числа исследований начинается с
-                первой выдачи индивидуальных квот. Исторические исследования
-                задним числом не списываются.
+                Лимиты — итоговые значения, CU — дополнительное начисление.
+                Пустое поле лимита возвращает тарифное значение; ограничения
+                персонального гранта сохраняются. Изменение не обнуляет расход и
+                резерв.
               </p>
-            )}
-            {view.can_unlimit && (
-              <div className="space-y-2">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setForm({
-                      ...form,
-                      rows: "",
-                      api: "",
-                      analysis: "",
-                      concurrency: "",
-                      unlimitedConcurrency: true,
-                      credit: "0",
-                      expiry: "",
-                    })
-                  }
-                >
-                  Все ресурсы без ограничений
-                </button>
+              {!view.managed && (
                 <p>
-                  Внутренний аккаунт: без квот на строки, API, исследования и
-                  число операций. Резервы незавершённых задач сохраняются. Для
-                  сохранения укажите основание и примените ресурсы.
+                  Для обычного аккаунта учёт числа исследований начинается с
+                  первой выдачи индивидуальных квот. Исторические исследования
+                  задним числом не списываются.
                 </p>
-              </div>
-            )}
-            <div className="grid gap-3 md:grid-cols-2">
-              {field("rows", "Строк в датасете", 1)}
-              {field("api", "API-запросов в месяц")}
-              {field("analysis", "Всего исследований")}
-              {field(
-                "concurrency",
-                "Одновременных операций",
-                1,
-                32,
-                form.unlimitedConcurrency,
               )}
               {view.can_unlimit && (
-                <label>
-                  <input
-                    type="checkbox"
-                    checked={form.unlimitedConcurrency}
-                    onChange={(e) =>
+                <div className="space-y-2">
+                  <button
+                    type="button"
+                    onClick={() =>
                       setForm({
                         ...form,
-                        unlimitedConcurrency: e.target.checked,
-                        concurrency: e.target.checked
-                          ? ""
-                          : String(view.concurrency ?? 2),
+                        rows: "",
+                        api: "",
+                        analysis: "",
+                        concurrency: "",
+                        unlimitedConcurrency: true,
+                        credit: "0",
+                        expiry: "",
                       })
                     }
-                  />{" "}
-                  Без ограничения числа операций
-                </label>
+                  >
+                    Все ресурсы без ограничений
+                  </button>
+                  <p>
+                    Внутренний аккаунт: без квот на строки, API, исследования и
+                    число операций. Резервы незавершённых задач сохраняются. Для
+                    сохранения укажите основание и примените ресурсы.
+                  </p>
+                </div>
               )}
-              <label>
-                Добавить CU
+              <div className="grid gap-3 md:grid-cols-2">
+                {field("rows", "Строк в датасете", 1)}
+                {field("api", "API-запросов в месяц")}
+                {field("analysis", "Всего исследований")}
+                {field(
+                  "concurrency",
+                  "Одновременных операций",
+                  1,
+                  32,
+                  form.unlimitedConcurrency,
+                )}
+                {view.can_unlimit && (
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={form.unlimitedConcurrency}
+                      onChange={(e) =>
+                        setForm({
+                          ...form,
+                          unlimitedConcurrency: e.target.checked,
+                          concurrency: e.target.checked
+                            ? ""
+                            : String(view.concurrency ?? 2),
+                        })
+                      }
+                    />{" "}
+                    Без ограничения числа операций
+                  </label>
+                )}
+                <label>
+                  Добавить CU
+                  <input
+                    aria-label="Добавить CU"
+                    inputMode="decimal"
+                    value={form.credit}
+                    onChange={(e) =>
+                      setForm({ ...form, credit: e.target.value })
+                    }
+                    disabled={
+                      !view.wallet.enabled ||
+                      diagnosis?.wallet.status === "locked"
+                    }
+                    className="block w-full rounded border p-2"
+                  />
+                </label>
+                <label>
+                  Срок новых CU (необязательно; местное время браузера)
+                  <input
+                    aria-label="Срок новых CU"
+                    type="datetime-local"
+                    value={form.expiry}
+                    onChange={(e) =>
+                      setForm({ ...form, expiry: e.target.value })
+                    }
+                    disabled={
+                      !view.wallet.enabled ||
+                      diagnosis?.wallet.status === "locked"
+                    }
+                    className="block w-full rounded border p-2"
+                  />
+                </label>
+              </div>
+              {!view.wallet.enabled && (
+                <p>Коммерческие CU этому аккаунту не требуются.</p>
+              )}
+              <label className="block">
                 <input
-                  aria-label="Добавить CU"
-                  inputMode="decimal"
-                  value={form.credit}
-                  onChange={(e) => setForm({ ...form, credit: e.target.value })}
-                  disabled={
-                    !view.wallet.enabled ||
-                    diagnosis?.wallet.status === "locked"
+                  type="checkbox"
+                  checked={form.expand}
+                  onChange={(e) =>
+                    setForm({ ...form, expand: e.target.checked })
                   }
+                />{" "}
+                Разрешить минимально необходимое увеличение вышестоящих бюджетов
+              </label>
+              <label className="block">
+                Основание изменения
+                <input
+                  aria-label="Основание изменения"
+                  maxLength={256}
+                  value={form.reason}
+                  onChange={(e) => setForm({ ...form, reason: e.target.value })}
                   className="block w-full rounded border p-2"
                 />
               </label>
-              <label>
-                Срок новых CU (необязательно; местное время браузера)
-                <input
-                  aria-label="Срок новых CU"
-                  type="datetime-local"
-                  value={form.expiry}
-                  onChange={(e) => setForm({ ...form, expiry: e.target.value })}
-                  disabled={
-                    !view.wallet.enabled ||
-                    diagnosis?.wallet.status === "locked"
-                  }
-                  className="block w-full rounded border p-2"
-                />
-              </label>
-            </div>
-            {!view.wallet.enabled && (
-              <p>Коммерческие CU этому аккаунту не требуются.</p>
-            )}
-            <label className="block">
-              <input
-                type="checkbox"
-                checked={form.expand}
-                onChange={(e) => setForm({ ...form, expand: e.target.checked })}
-              />{" "}
-              Разрешить минимально необходимое увеличение вышестоящих бюджетов
-            </label>
-            <label className="block">
-              Основание изменения
-              <input
-                aria-label="Основание изменения"
-                maxLength={256}
-                value={form.reason}
-                onChange={(e) => setForm({ ...form, reason: e.target.value })}
-                className="block w-full rounded border p-2"
-              />
-            </label>
-            <button onClick={() => void apply()} aria-busy={busy}>
-              {busy ? "Применение ресурсов…" : "Применить ресурсы"}
-            </button>
-            {feedback}
-          </fieldset>
+              <button onClick={() => void apply()} aria-busy={busy}>
+                {busy ? "Применение ресурсов…" : "Применить ресурсы"}
+              </button>
+              {feedback}
+            </fieldset>
+          )}
           <p>
             Кошелёк: {view.wallet.status}; доступно{" "}
             {cu(view.wallet.available_micro_cu)} CU; в резерве{" "}

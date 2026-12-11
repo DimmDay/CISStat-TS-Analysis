@@ -192,3 +192,16 @@ test("active period and prepared policy are distinct and legacy scope is history
   expect(screen.getByText(/Подготовлен/)).toHaveTextContent("3");
   expect(screen.getByText(/old-grant/)).toBeInTheDocument();
 });
+
+test("connected profile editor replaces the obsolete not-connected renewal message", () => {
+  render(
+    <AccountDiagnostics report={report} {...{ profileAvailable: true }} />,
+  );
+  expect(
+    screen.queryByText(/Выдача нового периода пока не подключена/),
+  ).not.toBeInTheDocument();
+  expect(screen.getByText(/Индивидуальный профиль/)).toBeInTheDocument();
+  expect(
+    screen.getByText(/не восстанавливает просроченные CU/),
+  ).toBeInTheDocument();
+});

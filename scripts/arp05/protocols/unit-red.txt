@@ -1,0 +1,18 @@
+test_missing_profile_suite_is_not_pass (tests.unit.test_arp05_profile.StrictProfileGate.test_missing_profile_suite_is_not_pass) ... ERROR
+
+======================================================================
+ERROR: test_missing_profile_suite_is_not_pass (tests.unit.test_arp05_profile.StrictProfileGate.test_missing_profile_suite_is_not_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis/tests/unit/test_arp05_profile.py", line 10, in test_missing_profile_suite_is_not_pass
+    self.assertEqual(main(),1)
+                     ^^^^^^
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis/scripts/admin_resources/verify_postgres.py", line 39, in main
+    if result.wasSuccessful() and result.testsRun > 0 and not result.skipped
+                                  ^^^^^^^^^^^^^^^^^^^
+TypeError: '>' not supported between instances of 'MagicMock' and 'int'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (errors=1)

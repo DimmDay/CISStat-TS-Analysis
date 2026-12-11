@@ -1,7 +1,7 @@
 /** @jest-environment node */
 import { proxyRequest } from "./firstPartyProxy";
 
-test.each(["diagnostics", "lifecycle"])(
+test.each(["diagnostics", "lifecycle", "access-preview", "access-context"])(
   "ADMIN %s POST traverses both fixed first-party proxies with CSRF; GET is not allowed",
   async (operation) => {
     for (const origin of [

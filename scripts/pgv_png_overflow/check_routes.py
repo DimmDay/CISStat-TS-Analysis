@@ -14,6 +14,7 @@ EXPECTED_ADDITIONS = frozenset(
         "api:POST:/v1/admin/resources/diagnostics",
         "api:POST:/v1/admin/resources/lifecycle",
         "api:POST:/v1/admin/resources/access-preview",
+        "api:POST:/v1/admin/resources/access-context",
     }
 )
 SEMANTIC_FIELDS = (

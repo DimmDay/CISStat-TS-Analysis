@@ -72,6 +72,7 @@ class StrictPeriodGateTests(unittest.TestCase):
                 populated(),
                 populated(),
                 unittest.TestSuite(),
+                unittest.TestSuite([unittest.FunctionTestCase(lambda: None)]),
             ],
         ), patch("unittest.TextTestRunner.run") as run:
             self.assertEqual(main(), 1)

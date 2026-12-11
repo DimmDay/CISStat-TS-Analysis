@@ -110,6 +110,7 @@ class StrictRegressionGateTests(unittest.TestCase):
                 unittest.TestSuite([unittest.FunctionTestCase(lambda: None)]),
                 unittest.TestSuite([unittest.FunctionTestCase(lambda: None)]),
                 unittest.TestSuite([unittest.FunctionTestCase(lambda: None)]),
+                unittest.TestSuite([unittest.FunctionTestCase(lambda: None)]),
             ],
         ), patch("unittest.TextTestRunner.run") as run:
             self.assertEqual(gate(), 1)
@@ -123,7 +124,7 @@ class StrictRegressionGateTests(unittest.TestCase):
             "unittest.defaultTestLoader.discover",
             side_effect=[
                 unittest.TestSuite([unittest.FunctionTestCase(lambda: None)])
-                for _ in range(6)
+                for _ in range(7)
             ],
         ), patch(
             "unittest.TextTestRunner.run",

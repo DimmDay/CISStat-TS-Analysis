@@ -76,9 +76,11 @@ function IssueList({ items }: { items: DiagnosticIssueDTO[] }) {
 export function AccountDiagnostics({
   report: r,
   onAdjustQuotas,
+  profileAvailable = false,
 }: {
   report: AccountDiagnosisDTO;
   onAdjustQuotas?: () => void;
+  profileAvailable?: boolean;
 }) {
   const accountKeys = new Set(
     r.account_issues.map((i) => `${i.code}:${i.resource_id}`),
@@ -131,9 +133,12 @@ export function AccountDiagnostics({
             (i) => i.code === "resource_forum_managed",
           ) && (
             <p>
-              Нужен новый период доступа с ресурсным обеспечением. Выдача нового
-              периода пока не подключена на этой странице. Увеличение квот не
-              продлевает срок доступа и не восстанавливает просроченные CU.
+              Нужен новый период доступа с ресурсным обеспечением.{" "}
+              {profileAvailable
+                ? "Настройте его в блоке «Индивидуальный профиль» на этой странице."
+                : "Выдача нового периода пока не подключена на этой странице."}{" "}
+              Увеличение прежних квот не продлевает срок доступа и не
+              восстанавливает просроченные CU.
             </p>
           )}
         {r.account_issues.some((i) => i.code === "account_closed") && (

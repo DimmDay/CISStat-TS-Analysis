@@ -35,6 +35,7 @@ def main():
         "api:POST:/v1/admin/resources/diagnostics",
         "api:POST:/v1/admin/resources/lifecycle",
         "api:POST:/v1/admin/resources/access-preview",
+        "api:POST:/v1/admin/resources/access-context",
         "api:GET:/v1/admin/resources/accounts/{account_id}",
         "api:POST:/v1/admin/resources/accounts/{account_id}/allocations",
         "page:standalone:/admin/resources",

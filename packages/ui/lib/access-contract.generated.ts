@@ -185,10 +185,35 @@ export type FunctionalDecisionDTO = {
   operation_id: string;
 };
 
+export type FundingBudgetViewDTO = {
+  metric: "cu" | "analysis" | "api" | "concurrency";
+  period: string;
+  version: number;
+  limit_units: string | null;
+  spent: string;
+  reserved: string;
+  available: string | null;
+};
+
 export type FundingExpectationDTO = {
   scope_id: string;
   expected_version: number;
   budgets: Array<BudgetVersionDTO>;
+};
+
+export type FundingSourceChoiceDTO = {
+  scope_id: string;
+  version: number;
+  starts_at: string;
+  ends_at: string | null;
+};
+
+export type FundingSourceViewDTO = {
+  scope_id: string;
+  version: number;
+  starts_at: string;
+  ends_at: string | null;
+  budgets: Array<FundingBudgetViewDTO>;
 };
 
 export type IssueAccessRequestDTO = {
@@ -309,6 +334,28 @@ export type PersonalPolicyDTO = {
   plan: "starter" | "professional" | "enterprise";
   limits: NumericLimitsDTO;
   concurrency: number;
+};
+
+export type ProfileContextRequestDTO = {
+  account_id: string;
+  subject_id: string;
+  funding_scope_id?: string | null;
+};
+
+export type ProfileContextResponseDTO = {
+  schema_version?: "arp.profile-context/1";
+  observed_at: string;
+  account: DiagnosticAccountDTO;
+  identity: DiagnosticIdentityDTO;
+  prepared_profile_version: number;
+  prepared_policy: PersonalPolicyDTO | null;
+  initial_policy: PersonalPolicyDTO;
+  active_policy: PersonalPolicyDTO | null;
+  access_period: AccessPeriodProjectionDTO | null;
+  runtime_enabled: boolean;
+  sources: Array<FundingSourceChoiceDTO>;
+  sources_truncated: boolean;
+  source: FundingSourceViewDTO | null;
 };
 
 export type PromotionalCreditDTO = {
@@ -3688,6 +3735,10 @@ export const ACCESS_REGISTRY: AccessRegistryDTO = {
       "programmatic_api": false
     },
     "api:POST:/v1/admin/resources/access-preview": {
+      "operation_id": "account.resources.admin",
+      "programmatic_api": false
+    },
+    "api:POST:/v1/admin/resources/access-context": {
       "operation_id": "account.resources.admin",
       "programmatic_api": false
     }

@@ -188,12 +188,13 @@ def contract_openapi() -> dict:
     from apps.api.accounts.admin_lifecycle_contract import LifecycleChange, IssueAccessRequest, LifecycleReceipt, PersonalAccessReceipt, EditPolicyRequest
 
     from apps.api.accounts.personal_access_contract import TransitionPlan
+    from apps.api.accounts.profile_context_contract import ProfileContextRequest, ProfileContextResponse
 
     _, schema = models_json_schema(
         [(m, "serialization") for m in (
             Capabilities, AccessRegistry, ModelWorkload, FunctionalDecision,
             AuthMeResponse, KeyMetadata, KeyListResponse, IssuedKeyResponse,
-            IssueKeyBody, RotateKeyBody, VersionBody, DiagnosticLookup, DiagnosticsResponse, LifecycleChange, IssueAccessRequest, LifecycleReceipt, PersonalAccessReceipt, EditPolicyRequest, TransitionPlan,
+            IssueKeyBody, RotateKeyBody, VersionBody, DiagnosticLookup, DiagnosticsResponse, LifecycleChange, IssueAccessRequest, LifecycleReceipt, PersonalAccessReceipt, EditPolicyRequest, TransitionPlan, ProfileContextRequest, ProfileContextResponse,
         )],
         ref_template="#/components/schemas/{model}",
     )

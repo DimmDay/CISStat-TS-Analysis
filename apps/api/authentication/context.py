@@ -112,6 +112,7 @@ class RequestContext:
 
 
 _MESSAGES = {
+    "funding_context_too_large": "Источник содержит слишком много бюджетных периодов; требуется проверка эксплуатации",
     "invalid_lifecycle_command": "Некорректная команда жизненного цикла",
     "access_precondition_conflict": "Состояние аккаунта или пользователя изменилось; обновите данные",
     "account_closed": "Закрытый аккаунт не восстанавливается",

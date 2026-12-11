@@ -1,0 +1,13 @@
+{
+  "base_revision": "62f0569b909ec93c79733cd9f0c273aca1b74b14",
+  "actual_zip_overlay": true,
+  "inventory_check": true,
+  "asgi_actual_api": 293,
+  "registry_bindings": 297,
+  "inventory_entries": 687,
+  "added": [],
+  "missing": [],
+  "minimal_auth01_generated_parity": true,
+  "source_fence_byte_parity": true,
+  "final_delta_after_overlay": "documentation and packaging evidence only"
+}

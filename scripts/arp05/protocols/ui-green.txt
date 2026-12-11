@@ -1,0 +1,332 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL packages/ui/components/AdminResources.test.tsx
+  ● finite 25 shows pending and only confirms the fresh server state
+
+    expect(received).toBe(expected) // Object.is equality
+
+    - Expected  -   0
+    + Received  + 293
+
+    @@ -1,5 +1,196 @@
+    + <section
+    +   aria-label="Ресурсы исследований"
+    +   class="mx-auto max-w-5xl space-y-5 p-6"
+    + >
+    +   <h1
+    +     class="text-xl font-bold"
+    +   >
+    +     Ресурсы исследований
+    +   </h1>
+    +   <p>
+    +     Индивидуальные квоты аккаунта для собственных исследований и исследований пользователей. Для изменений требуется свежий личный вход администратора с MFA.
+    +   </p>
+    +   <div
+    +     class="flex flex-wrap items-end gap-3"
+    +   >
+    +     <button>
+    +       Мой аккаунт
+    +     </button>
+    +     <label>
+    +       Email пользователя
+    +       <input
+    +         aria-label="Email пользователя"
+    +         class="block rounded border p-2"
+    +         type="email"
+    +         value=""
+    +       />
+    +     </label>
+    +     <button
+    +       disabled=""
+    +     >
+    +       Найти пользователя
+    +     </button>
+    +   </div>
+    +   <p>
+    +     Мой аккаунт
+    +   </p>
+    +   <p
+    +     role="status"
+    +   >
+    +     Изменения сохранены.
+    +   </p>
+    +   <button>
+    +     Обновить состояние
+    +   </button>
+    +   <div>
+    +     <p>
+    +       Аккаунт 
+    +       account-1
+    +        · 
+    +       MONO
+    +        · 
+    +       starter
+    +        
+    +       · 
+    +       active
+    +       . Срок: 
+    +       без срока
+    +       .
+    +     </p>
+    +   </div>
+    +   <section
+    +     aria-label="Диагностика доступа"
+    +     class="space-y-4 rounded border p-4"
+    +   >
+    +     <h2
+    +       class="font-bold"
+    +     >
+    +       Диагностика доступа
+    +     </h2>
+    +     <p
+    +       class="text-sm"
+    +     >
+    +       Снимок: 
+    +       10.12.2026, 15:25:49 МСК · 2026-12-10T12:25:49.000Z (UTC)
+    +       . Время указано в МСК и UTC.
+    +     </p>
+    +     <div>
+    +       <h3
+    +         class="font-semibold"
+    +       >
+    +         Доступ выбранного пользователя
+    +       </h3>
+    +       <p>
+    +         Условия Account для входа соблюдены.
+    +       </p>
+    +       <p
+    +         class="text-sm"
+    +       >
+    +         Проверены пользователь, участие и срок аккаунта. Пароль и MFA проверяются при входе.
+    +       </p>
+    +     </div>
+    +     <div>
+    +       <h3
+    +         class="font-semibold"
+    +       >
+    +         Назначение квот
+    +       </h3>
+    +       <p>
+    +         Числовые квоты можно изменять с подтверждением администратора.
+    +       </p>
+    +       <ul
+    +         class="list-disc space-y-2 pl-5"
+    +       />
+    +       <button
+    +         type="button"
+    +       >
+    +         Перейти к настройке квот
+    +       </button>
+    +     </div>
+    +     <div
+    +       class="overflow-x-auto"
+    +     >
+    +       <table
+    +         class="w-full text-left text-sm"
+    +       >
+    +         <caption>
+    +           Статусы и сроки ресурсных уровней
+    +         </caption>
+    +         <thead>
+    +           <tr>
+    +             <th>
+    +               Уровень
+    +             </th>
+    +             <th>
+    +               Состояние
+    +             </th>
+    +             <th>
+    +               Начало
+    +             </th>
+    +             <th>
+    +               Окончание
+    +             </th>
+    +           </tr>
+    +         </thead>
+    +         <tbody />
+    +       </table>
+    +     </div>
+    +     <p>
+    +       Ресурсная цепочка ещё не создана. Отсутствующие бюджеты не означают нулевой остаток.
+    +     </p>
+    +     <dl>
+    +       <div>
+    +         <dt>
+    +           Строк в датасете
+    +         </dt>
+    +         <dd>
+    +           По плану: 50000
+    +         </dd>
+    +       </div>
+    +       <div>
+    +         <dt>
+    +           API за календарный UTC-месяц
+    +         </dt>
+    +         <dd>
+    +           По плану: 1000
+    +         </dd>
+    +       </div>
+    +       <div>
+    +         <dt>
+    +           Всего исследований за всё время
+    +         </dt>
+    +         <dd>
+    +           По плану: без ограничения
+    +         </dd>
+    +       </div>
+    +     </dl>
+    +     <p>
+    +       Числовая политика не заменяет ограничения гранта и общего источника. Ноль — нулевой лимит; пустое поле формы возвращает значение плана.
+    +     </p>
+    +     <p>
+    +       Доступный остаток: 
+    +       100.000000
+    +        CU; в резерве:
+    +        
+    +       0.000000
+    +        CU.
+    +     </p>
+    +     <p>
+    +       Просроченный остаток: 
+    +       0.000000
+    +        CU. Он исключён из доступных средств, даже если ещё не перенесён отдельной проводкой в списанные.
+    +     </p>
+    +     <ul
+    +       class="list-disc space-y-2 pl-5"
+    +     />
+    +     <p
+    +       class="text-sm"
+    +     >
+    +       Доступность конкретного вычисления здесь не проверяется. Стоимость, права на функции, лимиты и резервы проверяются при запуске операции.
+    +     </p>
+    +   </section>
+        <fieldset
+          class="space-y-3"
+        >
+          <legend
+            class="font-bold"
+    @@ -111,5 +302,107 @@
+            aria-busy="false"
+          >
+            Применить ресурсы
+          </button>
+        </fieldset>
+    +   <p>
+    +     Кошелёк: 
+    +     active
+    +     ; доступно
+    +      
+    +     100.000000
+    +      CU; в резерве
+    +      
+    +     0.000000
+    +      CU.
+    +   </p>
+    +   <div
+    +     class="overflow-x-auto"
+    +   >
+    +     <table
+    +       class="w-full text-left text-sm"
+    +     >
+    +       <caption>
+    +         Действующие бюджеты и расход
+    +       </caption>
+    +       <thead>
+    +         <tr>
+    +           <th>
+    +             Уровень
+    +           </th>
+    +           <th>
+    +             Ресурс
+    +           </th>
+    +           <th>
+    +             Период
+    +           </th>
+    +           <th>
+    +             Лимит
+    +           </th>
+    +           <th>
+    +             Использовано
+    +           </th>
+    +           <th>
+    +             Резерв
+    +           </th>
+    +           <th>
+    +             Доступно
+    +           </th>
+    +         </tr>
+    +       </thead>
+    +       <tbody>
+    +         <tr>
+    +           <td>
+    +             grant
+    +              · 
+    +             grant-1
+    +           </td>
+    +           <td>
+    +             analysis
+    +           </td>
+    +           <td>
+    +             lifetime
+    +           </td>
+    +           <td>
+    +             10
+    +           </td>
+    +           <td>
+    +             10
+    +           </td>
+    +           <td>
+    +             0
+    +           </td>
+    +           <td>
+    +             0
+    +           </td>
+    +         </tr>
+    +       </tbody>
+    +     </table>
+    +   </div>
+    +   <p>
+    +     account
+    +      · 
+    +     active
+    +      · срок 
+    +     без срока
+    +   </p>
+    +   <p>
+    +     grant
+    +      · 
+    +     active
+    +      · срок 
+    +     без срока
+    +   </p>
+    +   <div>
+    +     <h2>
+    +       Незавершённые операции
+    +     </h2>
+    +     <p>
+    +       render
+    +        · 
+    +       uncertain
+    +        · 
+    +       document-1
+    +       . Остановка исполнителя ещё не подтверждена; резерв сохраняется.
+    +     </p>
+    +   </div>
+    + </section>
+
+      319 |   await screen.findByText("Изменения сохранены.");
+      320 |   expect(screen.getByLabelText("Одновременных операций")).toHaveValue(25);
+    > 321 |   expect(screen.getByRole("status").parentElement).toBe(
+          |                                                    ^
+      322 |     screen.getByRole("button", { name: "Применить ресурсы" }).parentElement,
+      323 |   );
+      324 | });
+
+      at Object.<anonymous> (packages/ui/components/AdminResources.test.tsx:321:52)
+
+
+Test Suites: 1 failed, 5 passed, 6 total
+Tests:       1 failed, 37 passed, 38 total
+Snapshots:   0 total
+Time:        6.906 s
+Ran all test suites within paths "packages/ui/lib/personalProfile.test.ts", "packages/ui/components/PersonalProfileEditor.test.tsx", "packages/ui/server/adminDiagnosticsProxy.test.ts", "packages/ui/components/AdminResources.test.tsx", "packages/ui/components/AccountDiagnostics.test.tsx", "packages/ui/components/AccountLifecycleControls.test.tsx".

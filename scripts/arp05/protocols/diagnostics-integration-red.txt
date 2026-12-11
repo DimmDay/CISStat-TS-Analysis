@@ -1,0 +1,24 @@
+(node:6) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL packages/ui/components/AccountDiagnostics.test.tsx
+  ● connected profile editor replaces the obsolete not-connected renewal message
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <p>Нужен новый период доступа с ресурсным обеспечением. Выдача нового периода пока не подключена на этой странице. Увеличение квот не продлевает срок доступа и не восстанавливает просроченные CU.</p> instead
+
+      196 | test('connected profile editor replaces the obsolete not-connected renewal message', () => {
+      197 |   render(<AccountDiagnostics report={report} {...{profileAvailable:true}} />);
+    > 198 |   expect(screen.queryByText(/Выдача нового периода пока не подключена/)).not.toBeInTheDocument();
+          |                                                                              ^
+      199 |   expect(screen.getByText(/Индивидуальный профиль/)).toBeInTheDocument();
+      200 |   expect(screen.getByText(/не восстанавливает просроченные CU/)).toBeInTheDocument();
+      201 | });
+
+      at Object.<anonymous> (packages/ui/components/AccountDiagnostics.test.tsx:198:78)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 6 passed, 7 total
+Snapshots:   0 total
+Time:        3.8 s
+Ran all test suites within paths "packages/ui/components/AccountDiagnostics.test.tsx".

@@ -2119,3 +2119,137 @@ release smoke/UI-приёмка не заменяют полный PNG/content/v
 Проверены исходный Git blob SHA, CRC ZIP и bytes каждого member.
 Коммитов/push из сессии нет; дополнительные VM-команды для записи не нужны.
 
+---
+
+## ARP-05 — индивидуальный профиль, квоты и явная выдача периода (11.12.2026)
+
+База main@62f0569b909ec93c79733cd9f0c273aca1b74b14, чистый клон по прямому
+поручению тимлида. AGENTS.md и полный worklog14 изучены. Предыдущая история
+журнала сохранена побайтно. Проект/риски составлены до runtime изменений:
+docs/arp05/individual_profile.md. Commit/push и обращения к VM не выполнялись,
+секреты/DSN production не получались.
+
+Реализован общий PersonalProfileEditor в /admin/resources обеих оболочек:
+email→явный Account→prepared policy→source/UTC/envelope/explicit CU→preview→
+confirmation→existing atomic issue→receipt/authoritative reread. Политика
+starter/professional/enterprise, полный nullable numeric replacement,0 отдельно
+от наследования, total analyses без reset, finite concurrency. Возможности —
+прежние тарифные capabilities; новых role/feature/internal/stage overrides нет.
+Подготовленная revision отдельно от active policy и не меняет runtime сама.
+Форма доступна для подготовки и при expired trial; suspend/closed/revoked/finance/
+busy/uncertain guards не снимаются. Для period-managed Account старая numeric
+форма скрыта; отчётные бюджеты/история и отдельный lifecycle остаются. Диагностика
+при подключённой форме больше не утверждает «выдача пока не подключена».
+
+Новый POST /v1/admin/resources/access-context: named person ADMIN session/MFA,
+Origin/CSRF, явный Account/subject membership binding до чтения источников,
+независимый READ ONLY REPEATABLE READ snapshot. DTO — только account/identity
+версии/статусы, prepared/active policy и access head, runtime readiness, первые100
+active approved root sponsor (truncated) либо точный UUID, максимум128 бюджетов
+выбранного источника. Money/spent/reserved/availability — точные десятичные
+строки. Нет approval/provision/sweep/lifecycle/admission/DDL или raw actor/reason/
+email_hash/env/scientific payload. Остатки источника показываются после spent/
+reserved; неполный бюджетный список не выдаётся за полные CAS preconditions.
+
+Форма не назначает production значения по fixture. Исследования/API envelope
+вводятся явно; новые CU — отдельное десятичное значение до6 знаков, BigInt→micro,
+expiry=конец периода. UTC ввод не зависит от browser timezone, полуоткрытое окно
+с точным набором API месяцев. Серверный preview показывает remaining analyses,
+current-month API, concurrency, wallet after explicit credit и конец. Shared
+funding ack и account-bound MULTI ack раздельны. Изменение inputs/source/context
+сбрасывает preview/confirmation; availability повторно проверяется writer.
+Старые trial/grant/lot/postings, spent/reserved и8 uncertain не переписываются.
+
+Команды записи и authoritative consumers ARP-04 не менялись. CAS берётся из
+нового серверного snapshot, unsafe JavaScript versions/preview counts блокируются;
+проверены также следующие Account/access/profile versions до записи. Receipt
+проверяется на target/operation/version/period/credit/end; после него обязателен
+reread. При network/5xx/неверном receipt outcome неизвестен: inputs заморожены,
+retry повторяет **тот же полный body/key**, без новой выдачи/нового preview.
+Явные4xx позволяют исправить входные данные. Уход с target отбрасывает late UI
+responses. При отзыве выбранного source ошибочное чтение сбрасывает выбор, чтобы
+можно было заново прочитать профиль и выбрать другой одобренный источник.
+
+TDD: до реализации actual native HTTP404 и proxy405 на context; UI scaffold
+9 FAIL/1 PASS, RED missing native suite. После реализации добавлены отдельные
+негативные review cases: неизвестный/unsafe preview, нулевая/nullable политика,
+MULTI, точный CU и UTC boundary, pending retry, source revoke recovery, рост
+CAS за JS safe bound, подключение диагностики. Первые native fixtures ошибочно
+проверяли две одинаково названные SQL колонки и логинили expired owner — исправлены
+только fixtures. Native промежуточный проход выявил отсутствующую локальную
+переменную при сохранении прежней concurrency; исправлено явное чтение budget.
+Поздний boundary case >128 budget rows выявил отсутствие нового отказа в общем
+_MESSAGES: KeyError→generic503; добавлен funding_context_too_large, native требует
+точный409 и код. Guard не заменён общим503 и список не обрезается молча.
+
+AUTH01 isolation: первоначальный импорт DTO из runtime service втягивал argon2,
+которого нет в contract-only requirements. В чистом минимальном venv сохранён
+RED ModuleNotFoundError; DTO вынесены в profile_context_contract.py. Затем
+26 AUTH01 unit, generate/check и CP1251/CP1252 Windows locale проверки PASS,
+без расширения requirements и scientific/runtime зависимостей этого гейта.
+
+Роуты затронуты ровно одной добавкой read context: API292→293, registry296→297,
+inventory686→687; pages43 и прежние semantics сохранены. AUTH00 entry/policy/
+reviewed sources/fingerprints, AUTH01 registry/OpenAPI/TS и compiled proxy allowlist
+обновлены. Exact ARP05 delta guard запрещает unknown/missing/removal/reclassification;
+исторические admin/PGV/ARP04 allowlists расширены только этим reviewed путём.
+Новых transport/storage/operator surfaces нет. Новый HTML table не вводится;
+scientific coverage denominator и unknown-site guards не менялись.
+
+Default admin-resources включает новые UI/client/unit и exact route regressions;
+strict native runner требует7 непустых suites/0 skips, старые missing/skip mocks
+расширены с сохранением отрицательных assertions. Существующий CI admin_resources.yml
+гоняет тот же runner на PG16/18; новых workflow/dependencies нет.
+Обновлены scripts/local_gates.py/.md, spec, дизайн и docs/arp05/vm.md.
+
+Новые DDL/ENV/secrets/автофинансирование не нужны. Нужен **coherent release3 images**
+по regular_release/08_december_2026.md после review/gates/commit/push/CI тимлида.
+Сохранить UDS и aware ARP04 rollback reference; новую0040/activation повторно
+автоматически не запускать. На VM по последнему акту пока sources0/periods0;
+это не повторный live-срез этой сессии. Сквозная production issue приёмка требует
+явно согласованных source capacities/UTC окна/target policy/credit. Самостоятельно
+эти значения не назначались. PGV13/14 certification/VM UI приёмка не заявляются.
+Финальные результаты гейтов и целостности поставки дописываются ниже.
+
+ARP-05 — финальная локальная проверка и поставка:
+
+- Строгий scripts/admin_resources/verify_postgres.py:72 tests PASS,0 skips
+  (66 прежних +6 ARP05). Реальный PostgreSQL16.2, loopback TCP; production DB
+  не использовалась. No-write/RO/RR/concurrent snapshot, exact membership404,
+  named admin/owner/Origin/CSRF, expired trial→prepare→preview→issue→fresh login→
+  real upload,100-source truncation+exact UUID и129+ budgets→exact409 проверены.
+- Итоговые local_gates: pgv-png-overflow, admin-resources, auth01, auth06, rules
+  PASS. Admin-resources61 Python +62 Jest; старые suites/guards сохранены.
+- AUTH00 полный gate PASS92.4s:69 unit, inventory --check и pre/post INDEX
+  parity613 discovery surfaces. Использован отдельный GIT_INDEX_FILE; основной
+  Git index/HEAD/refs не менялись. Actual ASGI293 = inventory293, bindings297,
+  entries687, added/missing=[] относительно новой карты. Независимое сравнение
+  всех прежних inventory entries с базой: значения побайтно/по JSON неизменны,
+  единственная новая entry — access-context READ.
+- Полный итоговый Jest:321 passed suites,1 прежняя skipped suite;3676 passed
+  tests,2 прежних skipped,0 failures. Scoped прогоны пересекаются и не суммируются.
+- Node22.23.5: renderer build, обе typecheck и обе Next production builds PASS.
+  Последние обе web-сборки выполнены после окончательной UI-интеграции.
+- AUTH01 минимальное окружение:26 unit, generate/check и Windows CP1251/CP1252
+  locale controls PASS. Нативный Windows/CI16/18 прогон выполняет тимлид после
+  commit/push; локальный Linux не выдаётся за этот результат.
+- git diff --check, Python parse и bash -n всех блоков VM-инструкции PASS.
+  Code/source fence, точный manifest, ZIP members/CRC/byte parity проверяются
+  упаковщиком scripts/arp05/pack_zip.py. Промежуточные RED/неуспехи сохранены
+  отдельно; финальные native/gates/auth00/builds-delivery/jest-delivery — GREEN.
+
+Пакет: download/cisstat-arp05-62f0569.zip, task-only paths по
+scripts/arp05/files.txt, полный журнал без потери истории. Применение локально:
+распаковать в корень, явный git add --pathspec-from-file=scripts/arp05/files.txt,
+проверить gates, затем review/commit/push/CI тимлида. Коммитов/push из сессии нет.
+На VM ещё требуется штатный coherent rollout и согласованная UI-приёмка;
+инструкция docs/arp05/vm.md с командами build/apply/live и ссылкой на полный
+порядок capture/IPC/A-B/candidate/recreate/preflight/drain/stop. Старые release
+bundles/aware baseline/volumes/8 uncertain сохраняются. Операторские capacities
+и реальные административные периоды этой поставкой не создавались.
+
+Контроль применения: чистый git archive базы62f0569 + фактический ZIP →
+AUTH00 inventory --check, actual ASGI check_routes и минимальный AUTH01 generated
+parity PASS (293API/297bindings/687entries). Все code/source fence bytes совпали
+с поставкой. Последующая дельта финального пакета — только эта запись, metadata
+и packaging evidence; runtime-код и карта неизменны.

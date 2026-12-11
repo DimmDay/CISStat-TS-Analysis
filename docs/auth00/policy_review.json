@@ -8673,6 +8673,17 @@
       ],
       "canonical_operation": "arp.personal_access.operator",
       "admission": "trusted OS/Docker operator only; stopped-publishers migration in candidate API; source approval CAS; current and captured rollback immutable image contract markers; never mounted in HTTP or browser-declared approval"
+    },
+    "api:POST:/v1/admin/resources/access-context": {
+      "policy": "admin.resources.diagnostics",
+      "stage": "platform",
+      "stage_namespace": "service",
+      "resource": "Bounded prepared/active profile and explicitly approved root funding source projection",
+      "effects": [
+        "read"
+      ],
+      "canonical_operation": "api:POST:/v1/admin/resources/access-context",
+      "admission": "named personal ADMIN auth_session + MFA + Origin/CSRF; Account/subject membership binding; independent READ ONLY REPEATABLE READ; bounded allowlist; no approval/provisioning/admission or other mutation"
     }
   },
   "extra_surfaces": [
@@ -10432,6 +10443,16 @@
     "scripts/arp04/migrate_vm.py",
     "scripts/arp04/check_routes.py",
     "tests/api/test_auth07_admin_sessions.py",
-    "docs/arp04_hotfix01.md"
+    "docs/arp04_hotfix01.md",
+    "apps/api/accounts/profile_context.py",
+    "packages/ui/components/PersonalProfileEditor.tsx",
+    "packages/ui/lib/personalProfile.ts",
+    "tests/unit/test_arp05_profile.py",
+    "tests/integration/test_arp05_profile.py",
+    "packages/ui/components/PersonalProfileEditor.test.tsx",
+    "packages/ui/lib/personalProfile.test.ts",
+    "packages/ui/lib/personalProfile.fixture.ts",
+    "scripts/arp05/check_routes.py",
+    "apps/api/accounts/profile_context_contract.py"
   ]
 }

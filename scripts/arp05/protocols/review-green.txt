@@ -1,0 +1,497 @@
+(node:18) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL packages/ui/components/PersonalProfileEditor.test.tsx
+  ● paused selected source can be cleared after failure so another source can be selected
+
+    Found multiple elements with the text: /Источник .*: /
+
+    Here are the matching elements:
+
+    Ignored nodes: comments, script, style
+    [36m<p>[39m
+      [0mИсточник [0m
+      [0m00000000-0000-4000-8000-000000000003[0m
+      [0m:[0m
+      [0m [0m
+      [0m01.12.2026, 03:00:00 МСК · 2026-12-01T00:00:00.000Z (UTC)[0m
+      [0m —[0m
+      [0m [0m
+      [0m01.03.2027, 03:00:00 МСК · 2027-03-01T00:00:00.000Z (UTC)[0m
+      [0m.[0m
+    [36m</p>[39m
+
+    Ignored nodes: comments, script, style
+    [36m<label[39m
+      [33mclass[39m=[32m"block"[39m
+    [36m>[39m
+      [36m<input[39m
+        [33mtype[39m=[32m"checkbox"[39m
+      [36m/>[39m
+      [0mИсточник общий: подтверждаю расход его доступной ёмкости; предпросмотр не резервирует её.[0m
+    [36m</label>[39m
+
+    (If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Индивидуальный профиль"[39m
+          [33mclass[39m=[32m"space-y-3 rounded border p-4"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"font-bold"[39m
+          [36m>[39m
+            [0mИндивидуальный профиль[0m
+          [36m</h2>[39m
+          [36m<p>[39m
+            [0mТолько подготовка политики не меняет действующий доступ. Выдача нового периода выполняется отдельно, после предпросмотра; старый расход, trial и удержания сохраняются.[0m
+          [36m</p>[39m
+          [36m<button[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mЗагрузить индивидуальный профиль[0m
+          [36m</button>[39m
+          [36m<p>[39m
+            [0mСнимок: [0m
+            [0m11.12.2026, 15:00:00 МСК · 2026-12-11T12:00:00.000Z (UTC)[0m
+            [0m. Подготовленная версия: [0m
+            [0m1[0m
+            [0m; действующая:[0m
+            [0m [0m
+            [0mнет административного периода[0m
+            [0m.[0m
+          [36m</p>[39m
+          [36m<fieldset[39m
+            [33mclass[39m=[32m"space-y-3"[39m
+          [36m>[39m
+            [36m<legend>[39m
+              [0mПолитика выбранного аккаунта[0m
+            [36m</legend>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"block"[39m
+            [36m>[39m
+              [0mПлан профиля[0m
+              [36m<select[39m
+                [33maria-label[39m=[32m"План профиля"[39m
+              [36m>[39m
+                [36m<option>[39m
+                  [0mstarter[0m
+                [36m</option>[39m
+                [36m<option>[39m
+                  [0mprofessional[0m
+                [36m</option>[39m
+                [36m<option>[39m
+                  [0menterprise[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+            [36m<p>[39m
+              [0mПустые лимиты наследуют тариф; 0 — явный нулевой лимит. Число исследований — итог за всю историю аккаунта.[0m
+            [36m</p>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"block"[39m
+            [36m>[39m
+              [0mСтрок профиля[0m
+              [36m<input[39m
+                [33maria-label[39m=[32m"Строк профиля"[39m
+                [33mclass[39m=[32m"block w-full rounded border p-2"[39m
+                [33mmax[39m=[32m"1000000000"[39m
+                [33mmin[39m=[32m"1"[39m
+                [33mstep[39m=[32m"1"[39m
+                [33mtype[39m=[32m"number"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"block"[39m
+            [36m>[39m
+              [0mAPI в месяц профиля[0m
+              [36m<input[39m
+                [33maria-label[39m=[32m"API в месяц профиля"[39m
+                [33mclass[39m=[32m"block w-full rounded border p-2"[39m
+                [33mmax[39m=[32m"1000000000"[39m
+                [33mmin[39m=[32m"0"[39m
+                [33mstep[39m=[32m"1"[39m
+                [33mtype[39m=[32m"number"[39m
+                [33mvalue[39m=[32m"0"[39m
+              [36m/>[39m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"block"[39m
+            [36m>[39m
+              [0mВсего исследований профиля[0m
+              [36m<input[39m
+                [33maria-label[39m=[32m"Всего исследований профиля"[39m
+                [33mclass[39m=[32m"block w-full rounded border p-2"[39m
+                [33mmax[39m=[32m"1000000000"[39m
+                [33mmin[39m=[32m"0"[39m
+                [33mstep[39m=[32m"1"[39m
+                [33mtype[39m=[32m"number"[39m
+                [33mvalue[39m=[32m"20"[39m
+              [36m/>[39m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"block"[39m
+            [36m>[39m
+              [0mПараллельность профиля[0m
+              [36m<input[39m
+                [33maria-label[39m=[32m"Параллельность профиля"[39m
+                [33mclass[39m=[32m"block w-full rounded border p-2"[39m
+                [33mmax[39m=[32m"32"[39m
+                [33mmin[39m=[32m"1"[39m
+                [33mstep[39m=[32m"1"[39m
+                [33mtype[39m=[32m"number"[39m
+                [33mvalue[39m=[32m"1"[39m
+              [36m/>[39m
+            [36m</label>[39m
+            [36m<p>[39m
+              [0mВозможности выбранного тарифа: baseline[0m
+              [0m [0m
+              [0mда[0m
+              [0m; tuning[0m
+              [0m [0m
+              [0mнет[0m
+              [0m; custom-модели[0m
+              [0m [0m
+              [0mнет[0m
+              [0m; API[0m
+              [0m [0m
+              [0mда[0m
+              [0m. Права администратора этим не выдаются.[0m
+            [36m</p>[39m
+            [36m<p>[39m
+              [0mНаследуемые лимиты тарифа: строки[0m
+              [0m [0m
+              [0m50000[0m
+              [0m, API/UTC-месяц[0m
+              [0m [0m
+              [0m1000[0m
+              [0m, всего исследований [0m
+              [0mбез ограничения[0m
+              [0m. Конечный бюджет периода и остаток источника проверяются отдельно.[0m
+            [36m</p>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"block"[39m
+            [36m>[39m
+              [0mОснование профиля и периода[0m
+              [36m<input[39m
+                [33maria-label[39m=[32m"Основание профиля и периода"[39m
+                [33mclass[39m=[32m"block w-full rounded border p-2"[39m
+                [33mmaxlength[39m=[32m"256"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</label>[39m
+            [36m<button[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mСохранить подготовленный профиль[0m
+            [36m</button>[39m
+          [36m</fieldset>[39m
+          [36m<fieldset[39m
+            [33mclass[39m=[32m"space-y-3"[39m
+          [36m>[39m
+            [36m<legend>[39m
+              [0mНовый период и ресурсы[0m
+            [36m</legend>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"block"[39m
+            [36m>[39m
+              [0mИсточник ресурсов[0m
+              [36m<select[39m
+                [33maria-label[39m=[32m"Источник ресурсов"[39m
+              [36m>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m>[39m
+                  [0mВыберите одобренный источник[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"00000000-0000-4000-8000-000000000003"[39m
+                [36m>[39m
+                  [0m00000000-0000-4000-8000-000000000003[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"block"[39m
+            [36m>[39m
+              [0mТочный UUID источника[0m
+              [36m<input[39m
+                [33maria-label[39m=[32m"Точный UUID источника"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</label>[39m
+            [36m<button[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mПрочитать выбранный источник[0m
+            [36m</button>[39m
+            [36m<div>[39m
+              [36m<p>[39m
+                [0mИсточник [0m
+                [0m00000000-0000-4000-8000-000000000003[0m
+                [0m:[0m
+                [0m [0m
+                [0m01.12.2026, 03:00:00 МСК · 2026-12-01T00:00:00.000Z (UTC)[0m
+                [0m —[0m
+                [0m [0m
+                [0m01.03.2027, 03:00:00 МСК · 2027-03-01T00:00:00.000Z (UTC)[0m
+                [0m.[0m
+              [36m</p>[39m
+              [36m<dl>[39m
+                [36m<div>[39m
+                  [36m<dt>[39m
+                    [0mИсследования[0m
+                    [0m [0m
+                    [0m·[0m
+                    [0m [0m
+                    [0mза всё время[0m
+                  [36m</dt>[39m
+                  [36m<dd>[39m
+                    [0mЛимит[0m
+                    [0m [0m
+                    [0m1000000000[0m
+                    [0m; расход [0m
+                    [0m10[0m
+                    [0m; резерв[0m
+                    [0m [0m
+                    [0m2[0m
+                    [0m; доступно[0m
+                    [0m [0m
+                    [0m999999988[0m
+                    [0m.[0m
+                  [36m</dd>[39m
+                [36m</div>[39m
+                [36m<div>[39m
+                  [36m<dt>[39m
+                    [0mCU[0m
+                    [0m [0m
+                    [0m·[0m
+                    [0m [0m
+                    [0mза всё время[0m
+                  [36m</dt>[39m
+                  [36m<dd>[39m
+                    [0mЛимит[0m
+                    [0m [0m
+                    [0m1000.000000[0m
+                    [0m; расход [0m
+                    [0m0.000010[0m
+                    [0m; резерв[0m
+                    [0m [0m
+                    [0m0.000002[0m
+                    [0m; доступно[0m
+                    [0m [0m
+                    [0m999.999988[0m
+                    [0m CU[0m
+                    [0m.[0m
+                  [36m</dd>[39m
+                [36m</div>[39m
+                [36m<div>[39m
+                  [36m<dt>[39m
+                    [0mПараллельность[0m
+                    [0m [0m
+                    [0m·[0m
+                    [0m [0m
+                    [0mза всё время[0m
+                  [36m</dt>[39m
+                  [36m<dd>[39m
+                    [0mЛимит[0m
+                    [0m [0m
+                    [0m1000000000[0m
+                    [0m; расход [0m
+                    [0m10[0m
+                    [0m; резерв[0m
+                    [0m [0m
+                    [0m2[0m
+                    [0m; доступно[0m
+                    [0m [0m
+                    [0m999999988[0m
+                    [0m.[0m
+                  [36m</dd>[39m
+                [36m</div>[39m
+                [36m<div>[39m
+                  [36m<dt>[39m
+                    [0mAPI[0m
+                    [0m [0m
+                    [0m·[0m
+                    [0m [0m
+                    [0m2026-12[0m
+                  [36m</dt>[39m
+                  [36m<dd>[39m
+                    [0mЛимит[0m
+                    [0m [0m
+                    [0m10000[0m
+                    [0m; расход [0m
+                    [0m1[0m
+                    [0m; резерв[0m
+                    [0m [0m
+                    [0m0[0m
+                    [0m; доступно[0m
+                    [0m [0m
+                    [0m9999[0m
+                    [0m.[0m
+                  [36m</dd>[39m
+                [36m</div>[39m
+                [36m<div>[39m
+                  [36m<dt>[39m
+                    [0mAPI[0m
+                    [0m [0m
+                    [0m·[0m
+                    [0m [0m
+                    [0m2027-01[0m
+                  [36m</dt>[39m
+                  [36m<dd>[39m
+                    [0mЛимит[0m
+                    [0m [0m
+                    [0m10000[0m
+                    [0m; расход [0m
+                    [0m1[0m
+                    [0m; резерв[0m
+                    [0m [0m
+                    [0m0[0m
+                    [0m; доступно[0m
+                    [0m [0m
+                    [0m9999[0m
+                    [0m.[0m
+                  [36m</dd>[39m
+                [36m</div>[39m
+                [36m<div>[39m
+                  [36m<dt>[39m
+                    [0mAPI[0m
+                    [0m [0m
+                    [0m·[0m
+                    [0m [0m
+                    [0m2027-02[0m
+                  [36m</dt>[39m
+                  [36m<dd>[39m
+                    [0mЛимит[0m
+                    [0m [0m
+                    [0m10000[0m
+                    [0m; расход [0m
+                    [0m1[0m
+                    [0m; резерв[0m
+                    [0m [0m
+                    [0m0[0m
+                    [0m; доступно[0m
+                    [0m [0m
+                    [0m9999[0m
+                    [0m.[0m
+                  [36m</dd>[39m
+                [36m</div>[39m
+              [36m</dl>[39m
+            [36m</div>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"block"[39m
+            [36m>[39m
+              [0mКонец периода (UTC)[0m
+              [36m<input[39m
+                [33maria-label[39m=[32m"Конец периода (UTC)"[39m
+                [33mclass[39m=[32m"block w-full rounded border p-2"[39m
+                [33mtype[39m=[32m"datetime-local"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</label>[39m
+            [36m<p>[39m
+              [0mНачало — серверное время применения. Максимум 366 дней. Новое начисление CU истекает вместе с периодом.[0m
+            [36m</p>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"block"[39m
+            [36m>[39m
+              [0mИсследований в новом периоде[0m
+              [36m<input[39m
+                [33maria-label[39m=[32m"Исследований в новом периоде"[39m
+                [33mclass[39m=[32m"block w-full rounded border p-2"[39m
+                [33mtype[39m=[32m"number"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"block"[39m
+            [36m>[39m
+              [0mAPI в месяц нового периода[0m
+              [36m<input[39m
+                [33maria-label[39m=[32m"API в месяц нового периода"[39m
+                [33mclass[39m=[32m"block w-full rounded border p-2"[39m
+                [33mtype[39m=[32m"number"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"block"[39m
+            [36m>[39m
+              [0mПараллельность периода[0m
+              [36m<input[39m
+                [33maria-label[39m=[32m"Параллельность периода"[39m
+                [33mclass[39m=[32m"block w-full rounded border p-2"[39m
+                [33mtype[39m=[32m"number"[39m
+                [33mvalue[39m=[32m"1"[39m
+              [36m/>[39m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"block"[39m
+            [36m>[39m
+              [0mCU бюджета периода[0m
+              [36m<input[39m
+                [33maria-label[39m=[32m"CU бюджета периода"[39m
+                [33mclass[39m=[32m"block w-full rounded border p-2"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m"0"[39m
+              [36m/>[39m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"block"[39m
+            [36m>[39m
+              [0mДополнительно начислить CU[0m
+              [36m<input[39m
+                [33maria-label[39m=[32m"Дополнительно начислить CU"[39m
+                [33mclass[39m=[32m"block w-full rounded border p-2"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m"0"[39m
+              [36m/>[39m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"block"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mtype[39m=[32m"checkbox"[39m
+              [36m/>[39m
+              [0mИсточник общий: подтверждаю расход его доступной ёмкости; предпросмотр не резервирует её.[0m
+            [36m</label>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mПроверить новый период[0m
+            [36m</button>[39m
+          [36m</fieldset>[39m
+          [36m<button[39m
+            [33mdisabled[39m=[32m""[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mВыдать новый период[0m
+          [36m</button>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      328 |     target: { value: context.source.scope_id },
+      329 |   });
+    > 330 |   await screen.findByText(/Источник .*: /);
+          |                ^
+      331 |   request.mockRejectedValueOnce(
+      332 |     new ResourceFailure("funding_not_approved", "Источник приостановлен", 404),
+      333 |   );
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (packages/ui/components/PersonalProfileEditor.test.tsx:330:16)
+
+
+Test Suites: 1 failed, 2 passed, 3 total
+Tests:       1 failed, 29 passed, 30 total
+Snapshots:   0 total
+Time:        9.534 s
+Ran all test suites within paths "packages/ui/lib/personalProfile.test.ts", "packages/ui/components/PersonalProfileEditor.test.tsx", "packages/ui/components/AdminResources.test.tsx".

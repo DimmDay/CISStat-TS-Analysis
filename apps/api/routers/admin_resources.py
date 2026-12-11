@@ -102,3 +102,14 @@ def access_preview(request: Request, payload: IssueAccessPayload):
     return AdminLifecycleService(
         getattr(request.app.state, "auth_access_store", None)
     ).preview(auth_cookie(request), _origin(request, True), command)
+
+
+from apps.api.accounts.profile_context import ProfileContextService
+from apps.api.accounts.profile_context_contract import ProfileContextRequest, ProfileContextResponse
+
+
+@router.post('/access-context', response_model=ProfileContextResponse)
+def access_context(request: Request, payload: ProfileContextRequest):
+    return ProfileContextService(
+        getattr(request.app.state, 'auth_access_store', None)
+    ).read(auth_cookie(request), _origin(request, True), payload)

@@ -114,6 +114,7 @@ class StrictLifecycleGateTests(unittest.TestCase):
                 populated(),
                 unittest.TestSuite(),
                 populated(),
+                unittest.TestSuite([unittest.FunctionTestCase(lambda: None)]),
             ],
         ), patch("unittest.TextTestRunner.run") as run:
             self.assertEqual(main(), 1)

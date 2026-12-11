@@ -581,6 +581,10 @@
   },
   {
     "method": "POST",
+    "path": "/v1/admin/resources/access-context"
+  },
+  {
+    "method": "POST",
     "path": "/v1/admin/resources/access-preview"
   },
   {

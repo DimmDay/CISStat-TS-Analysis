@@ -1,0 +1,49 @@
+Disposable PostgreSQL16.2; TCP loopback; no production DB.
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+Fugue tests will be initialized with options:
+rootdir: /workspace/scratch/de44819e7379/CISStat-TS-Analysis
+configfile: pytest.ini
+plugins: fugue-0.9.9, anyio-4.16.0, typeguard-4.7.0, platformdirs-4.14.10
+collected 4 items
+
+tests/integration/test_arp05_profile.py FF..                             [100%]
+
+=================================== FAILURES ===================================
+_ ProfileFormTests.test_actual_snapshot_is_read_only_consistent_and_safe_on_failure _
+tests/integration/test_arp05_profile.py:114: in test_actual_snapshot_is_read_only_consistent_and_safe_on_failure
+    self.assertEqual(list(flags[0].values()),['on','repeatable read'])
+E   AssertionError: Lists differ: ['repeatable read'] != ['on', 'repeatable read']
+E   
+E   First differing element 0:
+E   'repeatable read'
+E   'on'
+E   
+E   Second list contains 1 additional elements.
+E   First extra element 1:
+E   'repeatable read'
+E   
+E   - ['repeatable read']
+E   + ['on', 'repeatable read']
+E   ?  ++++++
+_ ProfileFormTests.test_binding_and_security_refuse_before_funding_and_do_not_create_rows _
+tests/integration/test_arp05_profile.py:78: in test_binding_and_security_refuse_before_funding_and_do_not_create_rows
+    self.dep.login(owner,'target')
+tests/integration/authcert_harness.py:392: in login
+    assert response.status_code == 200, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"detail":{"code":"account_access_denied","message":"Доступ к аккаунту запрещён","request_id":"req-5fcd0b666eca"}}
+=============================== warnings summary ===============================
+../venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  /workspace/scratch/de44819e7379/venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+tests/integration/test_arp05_profile.py::ProfileFormTests::test_actual_snapshot_is_read_only_consistent_and_safe_on_failure
+  /workspace/scratch/de44819e7379/venv/lib/python3.12/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_arp05_profile.py::ProfileFormTests::test_actual_snapshot_is_read_only_consistent_and_safe_on_failure
+FAILED tests/integration/test_arp05_profile.py::ProfileFormTests::test_binding_and_security_refuse_before_funding_and_do_not_create_rows
+=================== 2 failed, 2 passed, 2 warnings in 15.24s ===================

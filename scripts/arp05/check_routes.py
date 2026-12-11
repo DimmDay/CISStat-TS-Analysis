@@ -1,0 +1,62 @@
+"""ARP-05 exact additive HTTP delta; no old route semantics may drift."""
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from scripts.auth06.check_routes import main as actual
+
+BASE = "62f0569b909ec93c79733cd9f0c273aca1b74b14"
+ADDED = "api:POST:/v1/admin/resources/access-context"
+FIELDS = (
+    "policy",
+    "stage",
+    "stage_namespace",
+    "resource",
+    "effects",
+    "canonical_operation",
+    "admission",
+    "method",
+    "path",
+)
+
+
+def validate(base, current):
+    by = lambda d: {e["id"]: e for e in d["entries"] if e["kind"] in ("api", "page")}
+    a, b = by(base), by(current)
+    assert set(b) - set(a) == {ADDED}
+    assert not set(a) - set(b)
+    assert all(a[k].get(f) == b[k].get(f) for k in a for f in FIELDS)
+    assert b[ADDED]["effects"] == ["read"]
+    assert b[ADDED]["policy"] == "admin.resources.diagnostics"
+    return dict(added=[ADDED], removed=[], existing_route_semantics_preserved=True)
+
+
+def main():
+    actual()
+    base = json.loads(
+        subprocess.check_output(
+            ["git", "show", BASE + ":docs/auth00/inventory.json"],
+            cwd=ROOT,
+            text=True,
+            encoding="utf8",
+        )
+    )
+    print(
+        json.dumps(
+            validate(
+                base,
+                json.loads(
+                    (ROOT / "docs/auth00/inventory.json").read_text(encoding="utf8")
+                ),
+            )
+        )
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

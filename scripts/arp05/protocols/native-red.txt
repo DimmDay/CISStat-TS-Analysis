@@ -1,0 +1,44 @@
+Disposable PostgreSQL16.2; TCP loopback; no production DB.
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+Fugue tests will be initialized with options:
+rootdir: /workspace/scratch/de44819e7379/CISStat-TS-Analysis
+configfile: pytest.ini
+plugins: fugue-0.9.9, anyio-4.16.0, typeguard-4.7.0, platformdirs-4.14.10
+collected 14 items
+
+tests/integration/test_arp05_profile.py ..........FFFF                   [100%]
+
+=================================== FAILURES ===================================
+_ ProfileFormTests.test_actual_snapshot_is_read_only_consistent_and_safe_on_failure _
+tests/integration/test_arp05_profile.py:99: in test_actual_snapshot_is_read_only_consistent_and_safe_on_failure
+    from apps.api.accounts.profile_context import ProfileContextService
+E   ModuleNotFoundError: No module named 'apps.api.accounts.profile_context'
+_ ProfileFormTests.test_binding_and_security_refuse_before_funding_and_do_not_create_rows _
+tests/integration/test_arp05_profile.py:65: in test_binding_and_security_refuse_before_funding_and_do_not_create_rows
+    self.assertEqual(anonymous.status_code, 401, anonymous.text)
+E   AssertionError: 404 != 401 : {"detail":"Not Found"}
+_ ProfileFormTests.test_expired_trial_form_reads_prepared_source_and_issues_exact_preview _
+tests/integration/test_arp05_profile.py:31: in test_expired_trial_form_reads_prepared_source_and_issues_exact_preview
+    self.assertEqual(r.status_code, 200, r.text)
+E   AssertionError: 404 != 200 : {"detail":"Not Found"}
+_ ProfileFormTests.test_only_approved_sources_no_auto_approval_and_projection_is_sanitized _
+tests/integration/test_arp05_profile.py:89: in test_only_approved_sources_no_auto_approval_and_projection_is_sanitized
+    self.assertEqual(r.status_code,200,r.text)
+E   AssertionError: 404 != 200 : {"detail":"Not Found"}
+=============================== warnings summary ===============================
+../venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  /workspace/scratch/de44819e7379/venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+tests/integration/test_arp05_profile.py::Fixture::test_active_profile_is_not_replaced_by_prepared_revision_and_renewal_is_cas
+  /workspace/scratch/de44819e7379/venv/lib/python3.12/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_arp05_profile.py::ProfileFormTests::test_actual_snapshot_is_read_only_consistent_and_safe_on_failure
+FAILED tests/integration/test_arp05_profile.py::ProfileFormTests::test_binding_and_security_refuse_before_funding_and_do_not_create_rows
+FAILED tests/integration/test_arp05_profile.py::ProfileFormTests::test_expired_trial_form_reads_prepared_source_and_issues_exact_preview
+FAILED tests/integration/test_arp05_profile.py::ProfileFormTests::test_only_approved_sources_no_auto_approval_and_projection_is_sanitized
+================== 4 failed, 10 passed, 2 warnings in 34.58s ===================

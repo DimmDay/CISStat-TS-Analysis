@@ -1,0 +1,66 @@
+Disposable PostgreSQL16.2; TCP loopback; no production DB.
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+Fugue tests will be initialized with options:
+rootdir: /workspace/scratch/de44819e7379/CISStat-TS-Analysis
+configfile: pytest.ini
+plugins: fugue-0.9.9, anyio-4.16.0, typeguard-4.7.0, platformdirs-4.14.10
+collected 72 items
+
+tests/integration/test_admin_resources.py .......................        [ 31%]
+tests/integration/test_arp00_diagnostics.py ..........                   [ 45%]
+tests/integration/test_arp01_schema_constraints.py ..                    [ 48%]
+tests/integration/test_arp02_diagnostics.py .........                    [ 61%]
+tests/integration/test_arp03_lifecycle.py ............                   [ 77%]
+tests/integration/test_arp04_resources.py ..........                     [ 91%]
+tests/integration/test_arp05_profile.py F.FFFF                           [100%]
+
+=================================== FAILURES ===================================
+_ ProfileFormTests.test_actual_snapshot_is_read_only_consistent_and_safe_on_failure _
+tests/integration/test_arp05_profile.py:184: in test_actual_snapshot_is_read_only_consistent_and_safe_on_failure
+    self.assertEqual(r.status_code, 200, r.text)
+E   AssertionError: 503 != 200 : {"detail":{"code":"auth_authority_unavailable","message":"Сервис аутентификации недоступен","request_id":"req-d8cdd7cc6508"}}
+------------------------------ Captured log call -------------------------------
+WARNING  apps.api.authentication.sessions:sessions.py:50 Auth operation failed operation=read category=NameError
+_ ProfileFormTests.test_expired_trial_form_reads_prepared_source_and_issues_exact_preview _
+tests/integration/test_arp05_profile.py:53: in test_expired_trial_form_reads_prepared_source_and_issues_exact_preview
+    self.assertEqual(r.status_code, 200, r.text)
+E   AssertionError: 503 != 200 : {"detail":{"code":"auth_authority_unavailable","message":"Сервис аутентификации недоступен","request_id":"req-3c9c1068d891"}}
+------------------------------ Captured log call -------------------------------
+WARNING  apps.api.authentication.sessions:sessions.py:50 Auth operation failed operation=read category=NameError
+_ ProfileFormTests.test_only_approved_sources_no_auto_approval_and_projection_is_sanitized _
+tests/integration/test_arp05_profile.py:148: in test_only_approved_sources_no_auto_approval_and_projection_is_sanitized
+    self.assertEqual(r.status_code, 200, r.text)
+E   AssertionError: 503 != 200 : {"detail":{"code":"auth_authority_unavailable","message":"Сервис аутентификации недоступен","request_id":"req-80cb205cf918"}}
+------------------------------ Captured log call -------------------------------
+WARNING  apps.api.authentication.sessions:sessions.py:50 Auth operation failed operation=read category=NameError
+_ ProfileFormTests.test_selected_budget_overflow_refuses_instead_of_truncating_versions _
+tests/integration/test_arp05_profile.py:241: in test_selected_budget_overflow_refuses_instead_of_truncating_versions
+    self.assertEqual(r.status_code, 409, r.text)
+E   AssertionError: 503 != 409 : {"detail":{"code":"auth_authority_unavailable","message":"Сервис аутентификации недоступен","request_id":"req-cf3b94367688"}}
+------------------------------ Captured log call -------------------------------
+WARNING  apps.api.authentication.sessions:sessions.py:50 Auth operation failed operation=read category=NameError
+_ ProfileFormTests.test_source_list_is_bounded_and_exact_uuid_can_select_outside_first_page _
+tests/integration/test_arp05_profile.py:212: in test_source_list_is_bounded_and_exact_uuid_can_select_outside_first_page
+    self.assertEqual(len(result["sources"]), 100)
+                         ^^^^^^^^^^^^^^^^^
+E   KeyError: 'sources'
+------------------------------ Captured log call -------------------------------
+WARNING  apps.api.authentication.sessions:sessions.py:50 Auth operation failed operation=read category=NameError
+=============================== warnings summary ===============================
+../venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  /workspace/scratch/de44819e7379/venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+tests/integration/test_admin_resources.py::AdminResourceTests::test_0039_checksum_and_disabled_guard_fail_closed
+  /workspace/scratch/de44819e7379/venv/lib/python3.12/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_arp05_profile.py::ProfileFormTests::test_actual_snapshot_is_read_only_consistent_and_safe_on_failure
+FAILED tests/integration/test_arp05_profile.py::ProfileFormTests::test_expired_trial_form_reads_prepared_source_and_issues_exact_preview
+FAILED tests/integration/test_arp05_profile.py::ProfileFormTests::test_only_approved_sources_no_auto_approval_and_projection_is_sanitized
+FAILED tests/integration/test_arp05_profile.py::ProfileFormTests::test_selected_budget_overflow_refuses_instead_of_truncating_versions
+FAILED tests/integration/test_arp05_profile.py::ProfileFormTests::test_source_list_is_bounded_and_exact_uuid_can_select_outside_first_page
+============= 5 failed, 67 passed, 2 warnings in 197.63s (0:03:17) =============

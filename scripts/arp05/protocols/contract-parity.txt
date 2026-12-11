@@ -1,0 +1,2 @@
+AUTH-01 generated OpenAPI/TS parity OK
+{"status": "ok", "api_routes": 293}

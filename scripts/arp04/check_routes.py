@@ -28,13 +28,13 @@ FIELDS = (
 def validate(base, current):
     by = lambda d: {e["id"]: e for e in d["entries"] if e["kind"] in ("api", "page")}
     a, b = by(base), by(current)
-    assert set(b) - set(a) == {ADDED}
+    assert set(b) - set(a) == {ADDED, "api:POST:/v1/admin/resources/access-context"}
     assert not set(a) - set(b)
     delta = {(k, f) for k in a for f in FIELDS if a[k].get(f) != b[k].get(f)}
     assert delta == {(CHANGED, "resource"), (CHANGED, "admission")}, sorted(delta)
     assert b[ADDED]["effects"] == ["read"]
     assert b[ADDED]["policy"] == "admin.account.lifecycle"
-    return dict(added=[ADDED], removed=[], reviewed_semantic_changes=sorted(delta))
+    return dict(added=sorted([ADDED, "api:POST:/v1/admin/resources/access-context"]), removed=[], reviewed_semantic_changes=sorted(delta))
 
 
 def main():
