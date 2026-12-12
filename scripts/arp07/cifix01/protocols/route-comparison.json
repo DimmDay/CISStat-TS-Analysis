@@ -1,0 +1,15 @@
+{
+  "base": "d1d01702eda67df6741628b4e8b1cb4e6b6e6af9",
+  "entries_identical": 687,
+  "policies_identical": true,
+  "added_routes": [],
+  "removed_routes": [],
+  "changed_reviewed_sources": [
+    "scripts/local_gates.md",
+    "tests/integration/test_arp07_regressions.py",
+    "tests/unit/test_arp07_gate.py"
+  ],
+  "added_reviewed_sources": [
+    "scripts/arp07/page_set_fixture.py"
+  ]
+}

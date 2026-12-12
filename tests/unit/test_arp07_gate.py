@@ -2,6 +2,10 @@
 
 import os
 import io
+import subprocess
+import sys
+import textwrap
+from pathlib import Path
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -10,6 +14,64 @@ from scripts.admin_resources.verify_postgres import main
 
 
 class NativeEvidenceTests(unittest.TestCase):
+    def test_v01_loopback_fixture_works_without_pytest_or_other_test_suites(self):
+        code = textwrap.dedent("""
+            import copy, importlib.abc, json, sys, urllib.request
+
+            class MissingOptionalTests(importlib.abc.MetaPathFinder):
+                def find_spec(self, fullname, path=None, target=None):
+                    if fullname.split('.')[0] in ('pytest', '_pytest') or fullname in (
+                        'scripts.pgv14.test_page_sets', 'scripts.pgv13cert.test_contracts'
+                    ):
+                        raise ModuleNotFoundError('CI dependency absent: '+fullname, name=fullname)
+
+            sys.meta_path.insert(0, MissingOptionalTests())
+            from tests.integration.test_arp07_regressions import protocol_renderer
+            from apps.api.print_page_sets import validate_page_set, PageSetInvalid
+            opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+            with protocol_renderer() as url:
+                for profile in ('figure-landscape', 'a4-landscape', 'a4-portrait'):
+                    payload = {
+                        'schema_version': 'pgv.render_payload/2',
+                        'request_id': 'arp07-ci-'+profile,
+                        'snapshot': {
+                            'schema_version': 'pgv.visual_print_snapshot/1',
+                            'print': {'profile_id': profile, 'layout_version': 'pgv.science_sheet/1'},
+                            'result': {'result_ref': 'arp07-fixture-result'}
+                        },
+                        'sections': [{'kind': 'html_table'}]
+                    }
+                    request = urllib.request.Request(url, data=json.dumps(payload).encode(),
+                        headers={'Content-Type': 'application/json'})
+                    with opener.open(request, timeout=15) as response:
+                        assert response.status == 200
+                        assert response.headers['Content-Type'] == 'application/zip'
+                        raw = response.read()
+                    validated = validate_page_set(raw, payload)
+                    assert validated.format == 'png'
+                    assert validated.content.startswith(b'\\x89PNG\\r\\n\\x1a\\n')
+                    assert json.loads(validated.metadata)['source_payload'] == payload
+                    foreign = copy.deepcopy(payload)
+                    foreign['snapshot']['result']['result_ref'] = 'foreign-result'
+                    try:
+                        validate_page_set(raw, foreign)
+                    except PageSetInvalid:
+                        pass
+                    else:
+                        raise AssertionError('foreign frozen input accepted')
+            print('No pytest imports; V01 HTTP/page-set/PNG/hash/input binding: PASS (3 profiles)')
+        """)
+        result = subprocess.run(
+            [sys.executable, "-c", code],
+            cwd=Path(__file__).resolve().parents[2],
+            capture_output=True,
+            text=True,
+            encoding="utf8",
+            timeout=45,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("PASS (3 profiles)", result.stdout)
+
     def run_gate(self, *, empty_arp07=False, count=1, skipped=(), success=True):
         patterns = []
 

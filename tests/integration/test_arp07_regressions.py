@@ -52,27 +52,12 @@ TABLES = (
 @contextmanager
 def protocol_renderer():
     """Real loopback HTTP; deterministic valid V01 page set, not SSR pixels."""
-    from scripts.pgv14.test_page_sets import package
+    from scripts.arp07.page_set_fixture import package_v01
 
     class Renderer(BaseHTTPRequestHandler):
         def do_POST(self):
             payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-            ref = payload["snapshot"]["result"]["result_ref"]
-
-            def bind(manifest, members):
-                manifest["pages"][0].update(
-                    role="V01", page_role="V01", source_refs=[ref]
-                )
-                manifest["dependencies"] = [ref]
-                metadata = json.loads(members["metadata.json"])
-                metadata["pages"] = copy.deepcopy(manifest["pages"])
-                members["metadata.json"] = json.dumps(metadata).encode()
-                manifest["metadata"].update(
-                    size_bytes=len(members["metadata.json"]),
-                    sha256=hashlib.sha256(members["metadata.json"]).hexdigest(),
-                )
-
-            content = package(payload, n=1, mutate=bind)
+            content = package_v01(payload)
             self.send_response(200)
             self.send_header("Content-Type", "application/zip")
             self.send_header("Content-Length", str(len(content)))

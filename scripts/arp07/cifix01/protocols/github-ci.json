@@ -1,0 +1,29 @@
+{
+  "base": "d1d01702eda67df6741628b4e8b1cb4e6b6e6af9",
+  "run_id": 48979232445,
+  "url": "https://github.com/DimmDay/CISStat-TS-Analysis/actions/runs/48979232445",
+  "jobs": [
+    {
+      "id": 150647775229,
+      "name": "postgres (16)",
+      "conclusion": "failure"
+    },
+    {
+      "id": 150647775416,
+      "name": "postgres (18)",
+      "conclusion": "failure"
+    },
+    {
+      "id": 150647775516,
+      "name": "contracts (windows-2025)",
+      "conclusion": "success"
+    },
+    {
+      "id": 150647775675,
+      "name": "contracts (ubuntu-24.04)",
+      "conclusion": "success"
+    }
+  ],
+  "traceback_source": "operator supplied traces; independently reproduced with pytest imports blocked",
+  "agent_triggered_rerun": false
+}

@@ -441,3 +441,75 @@ financial recovery и ARP-08 приёмка не выполняются авто
 сохранённый worklog prefix, отсутствие runtime diff и применение ZIP на чистую
 git archive базы1d62a147 с inventory/check_routes/AUTH01 parity. Git diff --check
 PASS. После сборки пакета runtime/test sources больше не меняются.
+
+---
+
+## ARP-07 CIFIX01 — скрытая pytest-зависимость native fixture (12.12.2026)
+
+Тимлид сообщил: локальные гейты зелёные, GitHub PostgreSQL16/18 jobs упали
+на ModuleNotFoundError: pytest в единственном сквозном ARP-07 тесте.
+GitHub connector подтвердил commit d1d01702eda67df6741628b4e8b1cb4e6b6e6af9
+и run48979232445: postgres16/18 failure, contracts Ubuntu/Windows success.
+https://github.com/DimmDay/CISStat-TS-Analysis/actions/runs/48979232445
+Все35 файлов опубликованной ARP-07 поставки сверены по Git blob SHA с GitHub;
+текущий журнал взят из точного committed ref, SHA4e656a1c79f5df8bb69300b24989a1e0e052f1b4.
+Его полный префикс сохранён побайтно. Основной Git checkout/index/refs не
+переключались; работа продолжена в отдельном существующем ARP-07 дереве.
+Commit/push, повторный запуск GitHub CI и VM действия агентом не выполнялись.
+
+Причина — protocol_renderer импортировал package из pytest-test module
+scripts/pgv14/test_page_sets.py, который на уровне модуля импортирует pytest
+и scripts/pgv13cert/test_contracts. CI native устанавливает apps/api requirements
+и scripts/authcert requirements (pgserver/psycopg), без pytest. Локальный dev
+venv уже содержал pytest и скрывал эту зависимость. Это пропуск предыдущей
+проверки соответствия CI dependencies, не поломка runtime допуска или renderer.
+Дизайн до исправления, риски и применение: docs/arp07/cifix01.md.
+
+TDD RED: fresh subprocess с запретом pytest/_pytest воспроизводит точно
+ModuleNotFoundError: pytest на исходном committed protocol_renderer.
+Новый unit также запрещает импорт прежних чужих fixture suites и на исходном
+коде падает. Оба отрицательных протокола сохранены, не выдаются за PASS.
+
+Исправление: scripts/arp07/page_set_fixture.py — одноцелевой V01 one-page
+protocol builder (stdlib + существующий API print schema). Native HTTP fixture
+импортирует его; прежняя привязка V01 refs/pages/metadata перенесена в helper.
+Старые pytest suites, CI dependencies/workflows и production validator/worker
+не менялись. Новый unit из существующей test_arp07_gate запускается в fresh
+Python subprocess без доступных pytest imports: loopback HTTP, три профиля,
+реальный page-set/PNG/hash/300ppi validator, frozen payload binding и foreign
+result_ref refusal. Пропуска PNG-шага и weakening asserts нет.
+
+GREEN проверки:
+- Полный strict native admin runner на PostgreSQL16.2 TCP loopback, с imports
+  pytest/_pytest и прежних fixture suites намеренно заблокированными:91 tests
+  OK,0 skips (233.921s). Установка pytest в dev venv не удалялась: это импортная
+  изоляция, не заявление о fresh pip environment или о повторном GitHub PASS.
+- Все19 native test names сохранены; unit evidence guards4→5, без удаления.
+  Пять targeted unit tests OK; admin contracts66 unit +62 UI, AUTH00 69 unit.
+- admin-resources и auth00 local gates PASS; INDEX parity613 surfaces, полный
+  reviewed inventory/source parity. Отдельный GIT_INDEX_FILE; основной index
+  побайтно прежний. Missing/empty/skip/failure native guards сохранены.
+- Actual ASGI check_routes: API293/inventory293, bindings297, entries687,
+  added/missing[]. Все687 entries и policy semantics совпадают с d1d01702.
+  AUTH01 generated OpenAPI/TS parity PASS. API/DTO/proxy routes не менялись.
+- Renderer build, обе shell typechecks и embedded/standalone production builds
+  PASS на Node22.23.5. Полный Jest/Windows/PG18 повторно здесь не запускались;
+  свежий GitHub PG16/18 будет проверяться после commit/push тимлида.
+
+AUTH00 reviewed_sources добавлен helper; обновлены fingerprints трёх изменённых
+проверочных источников: local_gates.md, native corpus и unit guard. Маршрутная
+Markdown-карта не меняется; JSON/review обновлены без изменения policy semantics.
+Local_gates.py уже вызывает unit module, дополнительная регистрация не нужна;
+local_gates.md описывает CI dependency guard и hotfix staging manifest.
+
+Runtime/научный код/Docker COPY inputs/SQL/ENV/credentials прежние. Новых
+миграций, funding/credit/access periods, recovery/refund/requeue и VM build/apply
+не требуется. PNG protocol bytes не объявляются SSR/pixel/sandbox сертификацией.
+
+Пакет CIFIX01 содержит только новые/изменённые в этой поправке файлы поверх
+опубликованного d1d01702; предыдущая полная35-file поставка повторно не выдаётся.
+Состав: scripts/arp07/cifix01/files.txt, metadata delivery.json, протоколы,
+обновлённые тесты/helper/карта и полный worklog15. Проверяются manifest/exact
+members/CRC/byte parity и применение ZIP на проверенную GitHub baseline;
+inventory/check_routes/AUTH01 и no-pytest unit повторяются на overlay.
+Git diff --check PASS; test/runtime sources после верификации не изменяются.

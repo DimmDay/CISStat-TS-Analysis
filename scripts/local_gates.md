@@ -1,3 +1,22 @@
+# ARP-07 CIFIX01 — V01 fixture без pytest (12.12.2026)
+
+Native unittest suite больше не импортирует pytest-набор PGV ради package
+helper. `scripts/arp07/page_set_fixture.py` содержит одноцелевой V01 protocol
+fixture без новых сторонних dependencies. Новый unit в существующем
+`test_arp07_gate` запускает fresh Python subprocess с запретом imports pytest,
+_pytest и прежних fixture suites; проверяет HTTP/PNG/page-set/frozen binding
+трёх профилей настоящим API validator. Он выполняется существующим
+`admin-resources` в CI contracts (включая Windows) без отдельной установки pytest.
+Сами91 native tests и обязательный PostgreSQL16/18 matrix сохраняются.
+
+После overlay stage `scripts/arp07/cifix01/files.txt`, затем
+`python scripts/local_gates.py --only admin-resources,auth00 --skip-install`.
+На disposable DB отдельно `admin-resources-postgres`; факт native не заменяется
+unit PASS. Детали — `docs/arp07/cifix01.md`. Роуты/runtime/DDL/CI dependencies
+не меняются, VM image rollout не нужен.
+
+---
+
 # ARP-07 — обязательный security/regression corpus (12.12.2026)
 
 База `1d62a1472feae806b03eff016a33b839f62297d6`. Default `admin-resources`

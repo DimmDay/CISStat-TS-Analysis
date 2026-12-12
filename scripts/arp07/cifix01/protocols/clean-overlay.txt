@@ -1,0 +1,23 @@
+$ python scripts/auth00/inventory.py --check
+{"status": "ok", "counts": {"api": 293, "framework": 8, "internal_operation": 45, "legacy_authority": 1, "legacy_widget": 250, "page": 43, "proxy": 2, "renderer": 4, "static_asset": 1, "storage": 20, "task_alias": 4, "transport": 3, "worker": 13}, "entries": 687}
+$ python scripts/auth06/check_routes.py
+DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using python library for writing JSON byte strings
+{"status": "ok", "actual_api": 293, "inventory_api": 293, "registry_bindings": 297, "inventory_entries": 687, "added": [], "missing": []}
+$ python scripts/auth01/generate.py --check
+AUTH-01 generated OpenAPI/TS parity OK
+$ python -m unittest tests.unit.test_arp07_gate -v
+test_arp07_suite_is_required_even_if_all_older_suites_pass (tests.unit.test_arp07_gate.NativeEvidenceTests.test_arp07_suite_is_required_even_if_all_older_suites_pass) ... Required native suite is empty: test_arp07_regressions.py; no PASS evidence.
+ok
+test_missing_dsn_does_not_discover_or_run (tests.unit.test_arp07_gate.NativeEvidenceTests.test_missing_dsn_does_not_discover_or_run) ... Set CISSTAT_AUTH_TEST_DSN to a disposable PostgreSQL database; no tests ran.
+ok
+test_negative_control_requires_one_specific_failure_not_a_fixture_error (tests.unit.test_arp07_gate.NativeEvidenceTests.test_negative_control_requires_one_specific_failure_not_a_fixture_error) ... /workspace/scratch/de44819e7379/venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+  from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+ok
+test_result_requires_success_nonzero_and_no_skips (tests.unit.test_arp07_gate.NativeEvidenceTests.test_result_requires_success_nonzero_and_no_skips) ... ok
+test_v01_loopback_fixture_works_without_pytest_or_other_test_suites (tests.unit.test_arp07_gate.NativeEvidenceTests.test_v01_loopback_fixture_works_without_pytest_or_other_test_suites) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.590s
+
+OK

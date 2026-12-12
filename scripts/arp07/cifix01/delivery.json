@@ -1,0 +1,79 @@
+{
+  "task": "ARP-07 CIFIX01",
+  "base": "d1d01702eda67df6741628b4e8b1cb4e6b6e6af9",
+  "status": "ready_for_teamlead_review",
+  "ci_failure_run": 48979232445,
+  "root_cause": "pytest-only shared test module imported by unittest native fixture",
+  "fix": "standalone V01 protocol fixture; no new dependencies",
+  "native": {
+    "tests": 91,
+    "skips": 0,
+    "postgres": "16.2",
+    "pytest_imports_blocked": true,
+    "fresh_pip_environment": false
+  },
+  "evidence_units": 5,
+  "admin_units": 66,
+  "admin_ui": 62,
+  "auth00_units": 69,
+  "routes": {
+    "api": 293,
+    "bindings": 297,
+    "entries": 687,
+    "all_entries_and_policies_identical": true
+  },
+  "builds": [
+    "renderer",
+    "embedded typecheck",
+    "standalone typecheck",
+    "embedded production",
+    "standalone production"
+  ],
+  "runtime_changed": false,
+  "workflow_or_dependency_changes": false,
+  "vm_image_rollout_required": false,
+  "main_index_unchanged": true,
+  "commit_push_performed": false,
+  "github_rerun_performed": false,
+  "local_limits": [
+    "Linux/PG16.2; PG18/Windows rerun belongs to CI",
+    "No fresh pip environment; pytest imports deliberately blocked",
+    "No PGV13/14 SSR/pixel/sandbox certification"
+  ],
+  "clean_overlay": {
+    "base": "d1d01702eda67df6741628b4e8b1cb4e6b6e6af9",
+    "base_all_35_blobs_verified_against_github": true,
+    "actual_zip_applied": true,
+    "checks": [
+      {
+        "argv": [
+          "scripts/auth00/inventory.py",
+          "--check"
+        ],
+        "exit": 0
+      },
+      {
+        "argv": [
+          "scripts/auth06/check_routes.py"
+        ],
+        "exit": 0
+      },
+      {
+        "argv": [
+          "scripts/auth01/generate.py",
+          "--check"
+        ],
+        "exit": 0
+      },
+      {
+        "argv": [
+          "-m",
+          "unittest",
+          "tests.unit.test_arp07_gate",
+          "-v"
+        ],
+        "exit": 0
+      }
+    ]
+  }
+}

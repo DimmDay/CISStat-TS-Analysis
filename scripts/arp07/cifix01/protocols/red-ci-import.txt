@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/workspace/scratch/de44819e7379/arp07-cifix01-baseline/tests/integration/test_arp07_regressions.py", line 55, in protocol_renderer
+    from scripts.pgv14.test_page_sets import package
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis-arp07/scripts/pgv14/test_page_sets.py", line 3, in <module>
+    import pytest
+  File "<stdin>", line 6, in find_spec
+ModuleNotFoundError: No module named 'pytest'
+Committed ARP07 fixture without pytest: EXPECTED CI RED

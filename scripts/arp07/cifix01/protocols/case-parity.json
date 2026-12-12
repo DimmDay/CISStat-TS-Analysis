@@ -1,0 +1,16 @@
+{
+  "tests/integration/test_arp07_regressions.py": {
+    "before": 19,
+    "after": 19,
+    "removed": [],
+    "added": []
+  },
+  "tests/unit/test_arp07_gate.py": {
+    "before": 4,
+    "after": 5,
+    "removed": [],
+    "added": [
+      "NativeEvidenceTests.test_v01_loopback_fixture_works_without_pytest_or_other_test_suites"
+    ]
+  }
+}

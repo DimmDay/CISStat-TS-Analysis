@@ -1,0 +1,23 @@
+test_v01_loopback_fixture_works_without_pytest_or_other_test_suites (tests.unit.test_arp07_gate.NativeEvidenceTests.test_v01_loopback_fixture_works_without_pytest_or_other_test_suites) ... FAIL
+
+======================================================================
+FAIL: test_v01_loopback_fixture_works_without_pytest_or_other_test_suites (tests.unit.test_arp07_gate.NativeEvidenceTests.test_v01_loopback_fixture_works_without_pytest_or_other_test_suites)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis-arp07/tests/unit/test_arp07_gate.py", line 68, in test_v01_loopback_fixture_works_without_pytest_or_other_test_suites
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<string>", line 15, in <module>
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis-arp07/tests/integration/test_arp07_regressions.py", line 55, in protocol_renderer
+    from scripts.pgv14.test_page_sets import package
+  File "<string>", line 9, in find_spec
+ModuleNotFoundError: CI dependency absent: scripts.pgv14.test_page_sets
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.665s
+
+FAILED (failures=1)
