@@ -16,23 +16,27 @@ def main():
             file=sys.stderr,
         )
         return 2
-    suites = [
-        unittest.defaultTestLoader.discover(
+    suites = []
+    for pattern in (
+        "test_admin_resources.py",
+        "test_arp00_diagnostics.py",
+        "test_arp01_schema_constraints.py",
+        "test_arp02_diagnostics.py",
+        "test_arp03_lifecycle.py",
+        "test_arp04_resources.py",
+        "test_arp05_profile.py",
+        "test_arp07_regressions.py",
+    ):
+        suite = unittest.defaultTestLoader.discover(
             str(ROOT / "tests/integration"), pattern=pattern
         )
-        for pattern in (
-            "test_admin_resources.py",
-            "test_arp00_diagnostics.py",
-            "test_arp01_schema_constraints.py",
-            "test_arp02_diagnostics.py",
-            "test_arp03_lifecycle.py",
-            "test_arp04_resources.py",
-            "test_arp05_profile.py",
-        )
-    ]
-    if not all(suite.countTestCases() > 0 for suite in suites):
-        print("Required native suite is empty; no PASS evidence.", file=sys.stderr)
-        return 1
+        if suite.countTestCases() == 0:
+            print(
+                f"Required native suite is empty: {pattern}; no PASS evidence.",
+                file=sys.stderr,
+            )
+            return 1
+        suites.append(suite)
     suite = unittest.TestSuite(suites)
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     return (

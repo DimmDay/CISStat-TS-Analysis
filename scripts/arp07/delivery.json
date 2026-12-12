@@ -1,0 +1,93 @@
+{
+  "task": "ARP-07",
+  "base": "1d62a1472feae806b03eff016a33b839f62297d6",
+  "date": "2026-12-12",
+  "status": "ready_for_teamlead_review",
+  "native_admin": {
+    "tests": 91,
+    "skips": 0,
+    "arp07_tests": 19,
+    "postgres": "16.2",
+    "transport": "TCP loopback"
+  },
+  "native_auth19": {
+    "tests": 62,
+    "skips": 0
+  },
+  "evidence_units": 4,
+  "admin_contract_units": 65,
+  "auth00_units": 69,
+  "jest": {
+    "success": true,
+    "numTotalTestSuites": 323,
+    "numPassedTestSuites": 322,
+    "numFailedTestSuites": 0,
+    "numPendingTestSuites": 1,
+    "numTotalTests": 3689,
+    "numPassedTests": 3687,
+    "numFailedTests": 0,
+    "numPendingTests": 2,
+    "numTodoTests": 0
+  },
+  "builds": [
+    "renderer",
+    "embedded typecheck",
+    "standalone typecheck",
+    "embedded production",
+    "standalone production"
+  ],
+  "routes": {
+    "actual_api": 293,
+    "bindings": 297,
+    "entries": 687,
+    "all_entries_identical_to_base": true
+  },
+  "runtime_changed": false,
+  "migrations_changed": false,
+  "vm_image_rollout_required": false,
+  "ci_workflow_changes": false,
+  "local_limits": [
+    "Linux PostgreSQL16.2; PG18/Windows/GitHub CI not run here",
+    "API HTTP uses real production ASGI app through TestClient, not external network",
+    "PNG bytes are a valid page-set protocol double, not SSR/Chromium certification",
+    "Jest retains one skipped suite and two pre-existing skipped tests"
+  ],
+  "commit_push_performed": false,
+  "main_index_unchanged": true,
+  "clean_overlay": {
+    "base": "1d62a1472feae806b03eff016a33b839f62297d6",
+    "actual_zip_applied": true,
+    "checks": [
+      {
+        "argv": [
+          "scripts/auth00/inventory.py",
+          "--check"
+        ],
+        "exit": 0
+      },
+      {
+        "argv": [
+          "scripts/auth06/check_routes.py"
+        ],
+        "exit": 0
+      },
+      {
+        "argv": [
+          "scripts/auth01/generate.py",
+          "--check"
+        ],
+        "exit": 0
+      },
+      {
+        "argv": [
+          "-m",
+          "unittest",
+          "tests.unit.test_arp07_gate",
+          "tests.unit.test_arp00_diagnostics",
+          "-v"
+        ],
+        "exit": 0
+      }
+    ]
+  }
+}

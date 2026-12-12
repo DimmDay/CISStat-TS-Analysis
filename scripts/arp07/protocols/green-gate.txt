@@ -1,0 +1,13 @@
+test_arp07_suite_is_required_even_if_all_older_suites_pass (tests.unit.test_arp07_gate.NativeEvidenceTests.test_arp07_suite_is_required_even_if_all_older_suites_pass) ... Required native suite is empty: test_arp07_regressions.py; no PASS evidence.
+ok
+test_missing_dsn_does_not_discover_or_run (tests.unit.test_arp07_gate.NativeEvidenceTests.test_missing_dsn_does_not_discover_or_run) ... Set CISSTAT_AUTH_TEST_DSN to a disposable PostgreSQL database; no tests ran.
+ok
+test_negative_control_requires_one_specific_failure_not_a_fixture_error (tests.unit.test_arp07_gate.NativeEvidenceTests.test_negative_control_requires_one_specific_failure_not_a_fixture_error) ... /workspace/scratch/de44819e7379/venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+  from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+ok
+test_result_requires_success_nonzero_and_no_skips (tests.unit.test_arp07_gate.NativeEvidenceTests.test_result_requires_success_nonzero_and_no_skips) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.391s
+
+OK

@@ -1,0 +1,19 @@
+{
+  "base": "1d62a1472feae806b03eff016a33b839f62297d6",
+  "all_entries_identical": 687,
+  "policies_identical": true,
+  "added_routes": [],
+  "removed_routes": [],
+  "changed_reviewed_sources": [
+    "scripts/admin_resources/verify_postgres.py",
+    "scripts/local_gates.md",
+    "scripts/local_gates.py",
+    "tests/integration/test_arp04_resources.py",
+    "tests/unit/test_arp00_diagnostics.py"
+  ],
+  "added_reviewed_sources": [
+    "scripts/arp07/run_local_postgres.py",
+    "tests/integration/test_arp07_regressions.py",
+    "tests/unit/test_arp07_gate.py"
+  ]
+}

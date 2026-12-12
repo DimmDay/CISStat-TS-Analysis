@@ -190,7 +190,7 @@ GATES: list[tuple[str, str, str, list[list[str]]]] = [
         [sys.executable,"scripts/pgv_png_overflow/verify_postgres.py"],
     ]),
     ("admin-resources", "admin_resources.yml contracts", "Named administrator self/email quotas, exact CU, idempotency and reviewed routes", [
-        [sys.executable, "-m", "unittest", "tests.unit.test_admin_resources", "tests.unit.test_admin_resources_gates", "tests.unit.test_admin_unlimited", "tests.unit.test_arp00_diagnostics", "tests.unit.test_arp01_contract", "tests.unit.test_arp02_diagnostics", "tests.unit.test_arp03_lifecycle", "tests.unit.test_arp04_resources", "tests.unit.test_arp05_profile", "-v"],
+        [sys.executable, "-m", "unittest", "tests.unit.test_admin_resources", "tests.unit.test_admin_resources_gates", "tests.unit.test_admin_unlimited", "tests.unit.test_arp00_diagnostics", "tests.unit.test_arp01_contract", "tests.unit.test_arp02_diagnostics", "tests.unit.test_arp03_lifecycle", "tests.unit.test_arp04_resources", "tests.unit.test_arp05_profile", "tests.unit.test_arp07_gate", "-v"],
         ["node", "node_modules/jest/bin/jest.js", "--runInBand", "--runTestsByPath", "packages/ui/components/AdminResources.test.tsx", "packages/ui/components/AccountDiagnostics.test.tsx", "packages/ui/components/AccountLifecycleControls.test.tsx", "packages/ui/components/PersonalProfileEditor.test.tsx", "packages/ui/lib/personalProfile.test.ts", "packages/ui/server/adminDiagnosticsProxy.test.ts", "packages/ui/lib/visualExportRegistry.coverage.test.ts"],
         [sys.executable, "scripts/admin_resources/check_routes.py"],
         [sys.executable, "scripts/arp01/check_contract.py", "--check"],

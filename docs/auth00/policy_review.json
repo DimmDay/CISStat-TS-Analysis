@@ -10458,6 +10458,9 @@
     "tests/integration/test_arp06_login.py",
     "tests/unit/test_auth04_arp06.py",
     "packages/ui/components/arp06-login.test.tsx",
-    "docs/arp06/login_refusals.md"
+    "docs/arp06/login_refusals.md",
+    "scripts/arp07/run_local_postgres.py",
+    "tests/integration/test_arp07_regressions.py",
+    "tests/unit/test_arp07_gate.py"
   ]
 }

@@ -1,0 +1,501 @@
+Локальные гейты (база 1d62a147, AUTH-00 target=INDEX): admin-resources, auth19, auth06, auth07, auth05, auth04, auth01, auth00, rules
+
+=== ГЕЙТ admin-resources (admin_resources.yml contracts) — Named administrator self/email quotas, exact CU, idempotency and reviewed routes
+    $ /workspace/scratch/de44819e7379/venv/bin/python -m unittest tests.unit.test_admin_resources tests.unit.test_admin_resources_gates tests.unit.test_admin_unlimited tests.unit.test_arp00_diagnostics tests.unit.test_arp01_contract tests.unit.test_arp02_diagnostics tests.unit.test_arp03_lifecycle tests.unit.test_arp04_resources tests.unit.test_arp05_profile tests.unit.test_arp07_gate -v
+test_credit_expiry_requires_credit (tests.unit.test_admin_resources.ResourceContracts.test_credit_expiry_requires_credit) ... ok
+test_self_or_normalized_email_exclusive (tests.unit.test_admin_resources.ResourceContracts.test_self_or_normalized_email_exclusive) ... ok
+test_strict_numeric_limits_and_no_client_authority (tests.unit.test_admin_resources.ResourceContracts.test_strict_numeric_limits_and_no_client_authority) ... ok
+test_missing_dsn_fails (tests.unit.test_admin_resources_gates.StrictGate.test_missing_dsn_fails) ... Set CISSTAT_AUTH_TEST_DSN to a disposable PostgreSQL database; no tests ran.
+ok
+test_skips_and_empty_are_not_green (tests.unit.test_admin_resources_gates.StrictGate.test_skips_and_empty_are_not_green) ... Required native suite is empty: test_admin_resources.py; no PASS evidence.
+Required native suite is empty: test_admin_resources.py; no PASS evidence.
+ok
+test_explicit_null_contract_but_never_role_or_usage_assertions (tests.unit.test_admin_unlimited.NullableConcurrency.test_explicit_null_contract_but_never_role_or_usage_assertions) ... ok
+test_finite_restore_below_existing_holds_still_refused (tests.unit.test_admin_unlimited.NullableConcurrency.test_finite_restore_below_existing_holds_still_refused) ... ok
+test_new_hold_is_accounted_under_null_and_full_finite_is_rejected (tests.unit.test_admin_unlimited.NullableConcurrency.test_new_hold_is_accounted_under_null_and_full_finite_is_rejected) ... ok
+test_only_internal_root_not_role_or_shared_chain (tests.unit.test_admin_unlimited.NullableConcurrency.test_only_internal_root_not_role_or_shared_chain) ... ok
+test_null_is_not_a_commercial_cu_or_ordinary_account_bypass (tests.unit.test_admin_unlimited.TrustedNullablePolicy.test_null_is_not_a_commercial_cu_or_ordinary_account_bypass) ... ok
+test_null_never_rewrites_usage_and_finite_25_is_persisted (tests.unit.test_admin_unlimited.TrustedNullablePolicy.test_null_never_rewrites_usage_and_finite_25_is_persisted) ... ok
+test_expiry_is_half_open_and_instants_are_timezone_independent (tests.unit.test_arp00_diagnostics.LifetimeBoundaryTests.test_expiry_is_half_open_and_instants_are_timezone_independent) ... ok
+test_bad_arguments_never_echo_values (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_bad_arguments_never_echo_values) ... ok
+test_driver_error_and_invalid_dsn_do_not_escape (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_driver_error_and_invalid_dsn_do_not_escape) ... ok
+test_no_dsn_is_safe_failure (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_no_dsn_is_safe_failure) ... ok
+test_selection_needed_is_nonzero_but_keeps_safe_candidates (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_selection_needed_is_nonzero_but_keeps_safe_candidates) ... ok
+test_missing_arp00_suite_is_not_masked_by_existing_native_tests (tests.unit.test_arp00_diagnostics.StrictRegressionGateTests.test_missing_arp00_suite_is_not_masked_by_existing_native_tests) ... Required native suite is empty: test_arp00_diagnostics.py; no PASS evidence.
+ok
+test_skipped_arp00_evidence_is_not_a_pass (tests.unit.test_arp00_diagnostics.StrictRegressionGateTests.test_skipped_arp00_evidence_is_not_a_pass) ... ok
+test_edit_policy_is_separate_from_issue_and_rejects_access_side_effect_claims (tests.unit.test_arp01_contract.CommandContractTests.test_edit_policy_is_separate_from_issue_and_rejects_access_side_effect_claims) ... ok
+test_missing_null_zero_and_unlimited_are_not_interchangeable (tests.unit.test_arp01_contract.CommandContractTests.test_missing_null_zero_and_unlimited_are_not_interchangeable) ... ok
+test_monetary_limits_and_source_versions_are_explicit_and_integer (tests.unit.test_arp01_contract.CommandContractTests.test_monetary_limits_and_source_versions_are_explicit_and_integer) ... ok
+test_multi_acknowledgment_is_bound_to_account_and_shared_source_is_explicit (tests.unit.test_arp01_contract.CommandContractTests.test_multi_acknowledgment_is_bound_to_account_and_shared_source_is_explicit) ... ok
+test_no_service_plan_role_features_payment_or_backdating_in_personal_commands (tests.unit.test_arp01_contract.CommandContractTests.test_no_service_plan_role_features_payment_or_backdating_in_personal_commands) ... ok
+test_strict_safe_json_rejects_duplicates_nonfinite_and_bad_versions (tests.unit.test_arp01_contract.CommandContractTests.test_strict_safe_json_rejects_duplicates_nonfinite_and_bad_versions) ... ok
+test_utc_canonicalization_and_fingerprint_are_semantic_not_json_field_order (tests.unit.test_arp01_contract.CommandContractTests.test_utc_canonicalization_and_fingerprint_are_semantic_not_json_field_order) ... ok
+test_funding_source_cannot_assert_grant_or_nonroot_as_sponsor (tests.unit.test_arp01_contract.SerializationBoundaryTests.test_funding_source_cannot_assert_grant_or_nonroot_as_sponsor) ... ok
+test_invalid_construct_does_not_emit_serializer_payload_warning (tests.unit.test_arp01_contract.SerializationBoundaryTests.test_invalid_construct_does_not_emit_serializer_payload_warning) ... ok
+test_missing_arp01_suite_cannot_hide_behind_admin_resources_and_arp00 (tests.unit.test_arp01_contract.StrictNativeCoverageTests.test_missing_arp01_suite_cannot_hide_behind_admin_resources_and_arp00) ... Required native suite is empty: test_arp01_schema_constraints.py; no PASS evidence.
+ok
+test_all_cas_and_target_bindings_are_checked (tests.unit.test_arp01_contract.TransitionContractTests.test_all_cas_and_target_bindings_are_checked) ... ok
+test_contract_objects_are_revalidated_even_after_model_construct (tests.unit.test_arp01_contract.TransitionContractTests.test_contract_objects_are_revalidated_even_after_model_construct) ... ok
+test_multi_affects_whole_account_and_cannot_bypass_ack_using_mono_claim (tests.unit.test_arp01_contract.TransitionContractTests.test_multi_affects_whole_account_and_cannot_bypass_ack_using_mono_claim) ... ok
+test_no_credit_cannot_reuse_expired_trial_and_purchased_balance_is_only_existing_money (tests.unit.test_arp01_contract.TransitionContractTests.test_no_credit_cannot_reuse_expired_trial_and_purchased_balance_is_only_existing_money) ... ok
+test_no_lifecycle_unblock_hidden_in_issue (tests.unit.test_arp01_contract.TransitionContractTests.test_no_lifecycle_unblock_hidden_in_issue) ... ok
+test_period_boundaries_month_rollover_and_no_implicit_sponsor_extension (tests.unit.test_arp01_contract.TransitionContractTests.test_period_boundaries_month_rollover_and_no_implicit_sponsor_extension) ... ok
+test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period (tests.unit.test_arp01_contract.TransitionContractTests.test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period) ... ok
+test_usage_caps_and_quiescence_preserve_old_holds (tests.unit.test_arp01_contract.TransitionContractTests.test_usage_caps_and_quiescence_preserve_old_holds) ... ok
+test_vm_case_total_twenty_means_ten_more_and_old_cu_never_revive (tests.unit.test_arp01_contract.TransitionContractTests.test_vm_case_total_twenty_means_ten_more_and_old_cu_never_revive) ... ok
+test_exact_expiry_and_offset_equivalence (tests.unit.test_arp02_diagnostics.DiagnosticContracts.test_exact_expiry_and_offset_equivalence) ... ok
+test_existing_identity_reads_keep_lock_by_default (tests.unit.test_arp02_diagnostics.DiagnosticContracts.test_existing_identity_reads_keep_lock_by_default) ... ok
+test_lookup_cannot_claim_actor_lifecycle_or_permission (tests.unit.test_arp02_diagnostics.DiagnosticContracts.test_lookup_cannot_claim_actor_lifecycle_or_permission) ... ok
+test_no_lock_mode_cannot_touch_sessions_or_authorize_mutation (tests.unit.test_arp02_diagnostics.DiagnosticContracts.test_no_lock_mode_cannot_touch_sessions_or_authorize_mutation) ... ok
+test_response_rejects_raw_reason_strings_and_payload (tests.unit.test_arp02_diagnostics.DiagnosticContracts.test_response_rejects_raw_reason_strings_and_payload) ... ok
+test_missing_arp02_native_suite_is_not_masked_by_three_existing_suites (tests.unit.test_arp02_diagnostics.StrictDiagnosticGate.test_missing_arp02_native_suite_is_not_masked_by_three_existing_suites) ... Required native suite is empty: test_arp02_diagnostics.py; no PASS evidence.
+ok
+test_duplicate_keys_nonfinite_and_body_limits_are_rejected_safely (tests.unit.test_arp03_lifecycle.LifecycleContractTests.test_duplicate_keys_nonfinite_and_body_limits_are_rejected_safely) ... ok
+test_multi_ack_is_account_bound (tests.unit.test_arp03_lifecycle.LifecycleContractTests.test_multi_ack_is_account_bound) ... ok
+test_pg_int8_version_bound_is_exact_despite_openapi_float_roundtrip (tests.unit.test_arp03_lifecycle.LifecycleContractTests.test_pg_int8_version_bound_is_exact_despite_openapi_float_roundtrip) ... ok
+test_strict_contract_forbids_general_operator_patch (tests.unit.test_arp03_lifecycle.LifecycleContractTests.test_strict_contract_forbids_general_operator_patch) ... ok
+test_absent_lifecycle_suite_cannot_pass_native_gate (tests.unit.test_arp03_lifecycle.StrictLifecycleGateTests.test_absent_lifecycle_suite_cannot_pass_native_gate) ... Required native suite is empty: test_arp03_lifecycle.py; no PASS evidence.
+ok
+test_programmatic_admin_and_owner_are_not_named_authority (tests.unit.test_arp03_lifecycle.StrictLifecycleGateTests.test_programmatic_admin_and_owner_are_not_named_authority) ... ok
+test_allowed_366_day_window_can_require_fourteen_api_months (tests.unit.test_arp04_resources.CalendarWindowTests.test_allowed_366_day_window_can_require_fourteen_api_months) ... ok
+test_release_rollback_calls_head_probe_and_refuses_unaware_api (tests.unit.test_arp04_resources.DeploymentFenceTests.test_release_rollback_calls_head_probe_and_refuses_unaware_api) ... ok
+test_runtime_activation_refuses_old_baseline_before_production_exec (tests.unit.test_arp04_resources.DeploymentFenceTests.test_runtime_activation_refuses_old_baseline_before_production_exec) ... ok
+test_only_fully_absent_schema_selects_legacy (tests.unit.test_arp04_resources.OptionalSchemaTests.test_only_fully_absent_schema_selects_legacy) ... ok
+test_counter_leg_never_reuses_legacy_cu (tests.unit.test_arp04_resources.PeriodBoundaryTests.test_counter_leg_never_reuses_legacy_cu) ... ok
+test_readonly_probe_does_not_depend_on_running_api_or_dump_env (tests.unit.test_arp04_resources.PeriodBoundaryTests.test_readonly_probe_does_not_depend_on_running_api_or_dump_env) ... ok
+test_rollbacks_and_markers_are_fail_closed (tests.unit.test_arp04_resources.PeriodBoundaryTests.test_rollbacks_and_markers_are_fail_closed) ... ok
+test_head_created_after_preflight_still_blocks_old_image_before_recreate (tests.unit.test_arp04_resources.StoppedPublisherFenceTests.test_head_created_after_preflight_still_blocks_old_image_before_recreate) ... ok
+test_missing_period_suite_cannot_pass_native_gate (tests.unit.test_arp04_resources.StrictPeriodGateTests.test_missing_period_suite_cannot_pass_native_gate) ... Required native suite is empty: test_arp04_resources.py; no PASS evidence.
+ok
+test_route_delta_uses_utf8_under_both_windows_locales (tests.unit.test_arp04_resources.WindowsLocaleRouteTests.test_route_delta_uses_utf8_under_both_windows_locales) ... DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using python library for writing JSON byte strings
+ok
+test_only_one_read_route_and_no_reclassification (tests.unit.test_arp05_profile.ExactRouteDelta.test_only_one_read_route_and_no_reclassification) ... ok
+test_missing_profile_suite_is_not_pass (tests.unit.test_arp05_profile.StrictProfileGate.test_missing_profile_suite_is_not_pass) ... Required native suite is empty: test_arp05_profile.py; no PASS evidence.
+ok
+test_arp07_suite_is_required_even_if_all_older_suites_pass (tests.unit.test_arp07_gate.NativeEvidenceTests.test_arp07_suite_is_required_even_if_all_older_suites_pass) ... Required native suite is empty: test_arp07_regressions.py; no PASS evidence.
+ok
+test_missing_dsn_does_not_discover_or_run (tests.unit.test_arp07_gate.NativeEvidenceTests.test_missing_dsn_does_not_discover_or_run) ... Set CISSTAT_AUTH_TEST_DSN to a disposable PostgreSQL database; no tests ran.
+ok
+test_negative_control_requires_one_specific_failure_not_a_fixture_error (tests.unit.test_arp07_gate.NativeEvidenceTests.test_negative_control_requires_one_specific_failure_not_a_fixture_error) ... ok
+test_result_requires_success_nonzero_and_no_skips (tests.unit.test_arp07_gate.NativeEvidenceTests.test_result_requires_success_nonzero_and_no_skips) ... ok
+
+----------------------------------------------------------------------
+Ran 65 tests in 2.864s
+
+OK
+{"status": "test-only"}
+{"status": "test-only"}
+    $ node node_modules/jest/bin/jest.js --runInBand --runTestsByPath packages/ui/components/AdminResources.test.tsx packages/ui/components/AccountDiagnostics.test.tsx packages/ui/components/AccountLifecycleControls.test.tsx packages/ui/components/PersonalProfileEditor.test.tsx packages/ui/lib/personalProfile.test.ts packages/ui/server/adminDiagnosticsProxy.test.ts packages/ui/lib/visualExportRegistry.coverage.test.ts
+(node:41) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Test Suites: 7 passed, 7 total
+Tests:       62 passed, 62 total
+Snapshots:   0 total
+Time:        8.433 s
+Ran all test suites within paths "packages/ui/components/AdminResources.test.tsx", "packages/ui/components/AccountDiagnostics.test.tsx", "packages/ui/components/AccountLifecycleControls.test.tsx", "packages/ui/components/PersonalProfileEditor.test.tsx", "packages/ui/lib/personalProfile.test.ts", "packages/ui/server/adminDiagnosticsProxy.test.ts", "packages/ui/lib/visualExportRegistry.coverage.test.ts".
+    $ /workspace/scratch/de44819e7379/venv/bin/python scripts/admin_resources/check_routes.py
+DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using python library for writing JSON byte strings
+{"status": "ok", "actual_api": 293, "inventory_api": 293, "registry_bindings": 297, "inventory_entries": 687, "added": [], "missing": []}
+{"status": "ok", "added": ["api:GET:/v1/admin/resources/accounts/{account_id}", "api:POST:/v1/admin/resources/access-context", "api:POST:/v1/admin/resources/access-preview", "api:POST:/v1/admin/resources/accounts/{account_id}/allocations", "api:POST:/v1/admin/resources/diagnostics", "api:POST:/v1/admin/resources/lifecycle", "api:POST:/v1/admin/resources/lookup", "api:POST:/v1/documentation/runs/{run_id}/passport-sources/recover", "page:embedded:/admin/resources", "page:standalone:/admin/resources"], "existing_route_semantics_preserved": true}
+    $ /workspace/scratch/de44819e7379/venv/bin/python scripts/arp01/check_contract.py --check
+ARP-01 schemas/examples: PASS (contract only; no runtime effect)
+    $ /workspace/scratch/de44819e7379/venv/bin/python scripts/arp04/check_routes.py
+DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using python library for writing JSON byte strings
+{"status": "ok", "actual_api": 293, "inventory_api": 293, "registry_bindings": 297, "inventory_entries": 687, "added": [], "missing": []}
+{"added": ["api:POST:/v1/admin/resources/access-context", "api:POST:/v1/admin/resources/access-preview"], "removed": [], "reviewed_semantic_changes": [["api:POST:/v1/admin/resources/lifecycle", "admission"], ["api:POST:/v1/admin/resources/lifecycle", "resource"]]}
+    $ /workspace/scratch/de44819e7379/venv/bin/python scripts/arp05/check_routes.py
+DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using python library for writing JSON byte strings
+{"status": "ok", "actual_api": 293, "inventory_api": 293, "registry_bindings": 297, "inventory_entries": 687, "added": [], "missing": []}
+{"added": ["api:POST:/v1/admin/resources/access-context"], "removed": [], "existing_route_semantics_preserved": true}
+--- admin-resources: PASS (46.8 c)
+
+=== ГЕЙТ auth19 (auth19.yml contracts) — AUTH-19 OIDC / personal email entry contracts
+    (установка зависимостей пропущена: --skip-install)
+    $ /workspace/scratch/de44819e7379/venv/bin/python -m unittest discover -s tests/unit -p test_auth19*.py -v
+test_disabled_without_env (test_auth19_challenges.ConfigTests.test_disabled_without_env) ... ok
+test_enabled_and_https_only (test_auth19_challenges.ConfigTests.test_enabled_and_https_only) ... ok
+test_disabled_without_host (test_auth19_challenges.DeliveryConfigTests.test_disabled_without_host) ... ok
+test_env_config (test_auth19_challenges.DeliveryConfigTests.test_env_config) ... ok
+test_send_failure_is_safe (test_auth19_challenges.DeliveryConfigTests.test_send_failure_is_safe) ... ok
+test_email_issuer_is_not_an_idp (test_auth19_challenges.EmailSecretTests.test_email_issuer_is_not_an_idp) ... ok
+test_keyed_digests_domain_separated (test_auth19_challenges.EmailSecretTests.test_keyed_digests_domain_separated) ... ok
+test_normalize_email (test_auth19_challenges.EmailSecretTests.test_normalize_email) ... ok
+test_otp_code_shape (test_auth19_challenges.EmailSecretTests.test_otp_code_shape) ... ok
+test_token_format_gate (test_auth19_challenges.EmailSecretTests.test_token_format_gate) ... ok
+test_pair_shape_and_s256_challenge (test_auth19_challenges.PkceTests.test_pair_shape_and_s256_challenge) ... ok
+test_authorization_url_exact_params (test_auth19_challenges.ProviderTests.test_authorization_url_exact_params) ... ok
+test_discovery_issuer_mismatch_and_https (test_auth19_challenges.ProviderTests.test_discovery_issuer_mismatch_and_https) ... ok
+test_exchange_bounded_and_basic_auth (test_auth19_challenges.ProviderTests.test_exchange_bounded_and_basic_auth) ... ok
+test_id_token_happy_path_and_nonce (test_auth19_challenges.ProviderTests.test_id_token_happy_path_and_nonce) ... ok
+test_id_token_rejects_forgery_and_contract_drift (test_auth19_challenges.ProviderTests.test_id_token_rejects_forgery_and_contract_drift) ... ok
+test_no_secret_in_repr (test_auth19_challenges.ProviderTests.test_no_secret_in_repr) ... ok
+test_csrf_flags_declared (test_auth19_routes.RouteTests.test_csrf_flags_declared) ... ok
+test_new_routes_present_and_post_only (test_auth19_routes.RouteTests.test_new_routes_present_and_post_only) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.221s
+
+OK
+--- auth19: PASS (0.8 c)
+
+=== ГЕЙТ auth06 (auth06.yml contracts) — AUTH-06 proxy / CSRF / login UI
+    (установка зависимостей пропущена: --skip-install)
+    (установка зависимостей пропущена: --skip-install)
+    $ node node_modules/jest/bin/jest.js --ci --runInBand packages/ui/server/firstPartyProxy.test.ts packages/ui/lib/browserTransport.test.ts packages/ui/lib/authClient.test.ts packages/ui/lib/auth06SourceBoundary.test.ts packages/ui/components/LoginScreen.test.tsx packages/ui/components/auth19-login.test.tsx packages/ui/components/arp06-login.test.tsx packages/ui/context/AuthContext.test.tsx
+(node:113) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Test Suites: 8 passed, 8 total
+Tests:       52 passed, 52 total
+Snapshots:   0 total
+Time:        6.993 s
+Ran all test suites matching packages/ui/server/firstPartyProxy.test.ts|packages/ui/lib/browserTransport.test.ts|packages/ui/lib/authClient.test.ts|packages/ui/lib/auth06SourceBoundary.test.ts|packages/ui/components/LoginScreen.test.tsx|packages/ui/components/auth19-login.test.tsx|packages/ui/components/arp06-login.test.tsx|packages/ui/context/AuthContext.test.tsx.
+    $ /workspace/scratch/de44819e7379/venv/bin/python -m unittest discover -s tests/unit -p test_auth06*.py -v
+test_cors_exact_allowlist (test_auth06_csrf.Auth06Contracts.test_cors_exact_allowlist) ... ok
+test_csrf_reuse_is_bound_to_sid (test_auth06_csrf.Auth06Contracts.test_csrf_reuse_is_bound_to_sid) ... ok
+test_me_contract_is_generated (test_auth06_csrf.Auth06Contracts.test_me_contract_is_generated) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.060s
+
+OK
+    $ /workspace/scratch/de44819e7379/venv/bin/python scripts/auth06/generate_proxy_routes.py --check
+{"status": "ok", "api_routes": 293}
+--- auth06: PASS (11.9 c)
+
+=== ГЕЙТ auth07 (auth07.yml contracts) — AUTH-07 admin named-session / MFA / logs + windows-паритет
+    (установка зависимостей пропущена: --skip-install)
+    $ /workspace/scratch/de44819e7379/venv/bin/python -m pytest tests/api/test_auth07_admin_sessions.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/scratch/de44819e7379/venv/bin/python
+cachedir: .pytest_cache
+Fugue tests will be initialized with options:
+rootdir: /workspace/scratch/de44819e7379/CISStat-TS-Analysis-arp07
+configfile: pytest.ini
+plugins: fugue-0.9.9, anyio-4.16.0, typeguard-4.7.0, platformdirs-4.14.10
+collecting ... collected 11 items
+
+tests/api/test_auth07_admin_sessions.py::test_named_admin_session_with_mfa_reads_progress_admin PASSED [  9%]
+tests/api/test_auth07_admin_sessions.py::test_named_admin_session_reads_case_bank PASSED [ 18%]
+tests/api/test_auth07_admin_sessions.py::test_named_admin_session_reads_logs_access_and_telemetry PASSED [ 27%]
+tests/api/test_auth07_admin_sessions.py::test_admin_session_without_mfa_is_403_mfa_required PASSED [ 36%]
+tests/api/test_auth07_admin_sessions.py::test_named_analyst_session_is_403_on_progress_admin PASSED [ 45%]
+tests/api/test_auth07_admin_sessions.py::test_named_analyst_session_is_denied_on_log_streams PASSED [ 54%]
+tests/api/test_auth07_admin_sessions.py::test_account_owner_without_admin_role_is_403 PASSED [ 63%]
+tests/api/test_auth07_admin_sessions.py::test_research_cookie_surrogate_is_401_on_admin PASSED [ 72%]
+tests/api/test_auth07_admin_sessions.py::test_anonymous_admin_route_is_401 PASSED [ 81%]
+tests/api/test_auth07_admin_sessions.py::test_admin_api_key_path_unchanged PASSED [ 90%]
+tests/api/test_auth07_admin_sessions.py::test_ambiguous_key_plus_foreign_session_rejected PASSED [100%]
+
+=============================== warnings summary ===============================
+../venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  /workspace/scratch/de44819e7379/venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+../venv/lib/python3.12/site-packages/starlette/testclient.py:45
+  /workspace/scratch/de44819e7379/venv/lib/python3.12/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 11 passed, 2 warnings in 3.37s ========================
+    $ /workspace/scratch/de44819e7379/venv/bin/python scripts/windows_parity.py tests/api/test_auth07_admin_sessions.py -v
+windows-parity: заблокированы модули (resource) -- import поднимает ImportError, как на windows-2025
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/scratch/de44819e7379/venv/bin/python
+cachedir: .pytest_cache
+Fugue tests will be initialized with options:
+rootdir: /workspace/scratch/de44819e7379/CISStat-TS-Analysis-arp07
+configfile: pytest.ini
+plugins: fugue-0.9.9, anyio-4.16.0, typeguard-4.7.0, platformdirs-4.14.10
+collecting ... collected 11 items
+
+tests/api/test_auth07_admin_sessions.py::test_named_admin_session_with_mfa_reads_progress_admin PASSED [  9%]
+tests/api/test_auth07_admin_sessions.py::test_named_admin_session_reads_case_bank PASSED [ 18%]
+tests/api/test_auth07_admin_sessions.py::test_named_admin_session_reads_logs_access_and_telemetry PASSED [ 27%]
+tests/api/test_auth07_admin_sessions.py::test_admin_session_without_mfa_is_403_mfa_required PASSED [ 36%]
+tests/api/test_auth07_admin_sessions.py::test_named_analyst_session_is_403_on_progress_admin PASSED [ 45%]
+tests/api/test_auth07_admin_sessions.py::test_named_analyst_session_is_denied_on_log_streams PASSED [ 54%]
+tests/api/test_auth07_admin_sessions.py::test_account_owner_without_admin_role_is_403 PASSED [ 63%]
+tests/api/test_auth07_admin_sessions.py::test_research_cookie_surrogate_is_401_on_admin PASSED [ 72%]
+tests/api/test_auth07_admin_sessions.py::test_anonymous_admin_route_is_401 PASSED [ 81%]
+tests/api/test_auth07_admin_sessions.py::test_admin_api_key_path_unchanged PASSED [ 90%]
+tests/api/test_auth07_admin_sessions.py::test_ambiguous_key_plus_foreign_session_rejected PASSED [100%]
+
+=============================== warnings summary ===============================
+../venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  /workspace/scratch/de44819e7379/venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+../venv/lib/python3.12/site-packages/starlette/testclient.py:45
+  /workspace/scratch/de44819e7379/venv/lib/python3.12/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 11 passed, 2 warnings in 3.05s ========================
+--- auth07: PASS (10.7 c)
+
+=== ГЕЙТ auth05 (auth05.yml contracts) — AUTH-05 MFA / bootstrap / recovery contracts
+    (установка зависимостей пропущена: --skip-install)
+    $ /workspace/scratch/de44819e7379/venv/bin/python -m unittest discover -s tests/unit -p test_auth05*.py -v
+test_cli_requires_operator_terminal_and_dsn_gate_never_skips (test_auth05_mfa.MfaPrimitiveTests.test_cli_requires_operator_terminal_and_dsn_gate_never_skips) ... ok
+test_encryption_authenticates_identity_factor_and_key (test_auth05_mfa.MfaPrimitiveTests.test_encryption_authenticates_identity_factor_and_key) ... ok
+test_opaque_types_are_disjoint (test_auth05_mfa.MfaPrimitiveTests.test_opaque_types_are_disjoint) ... ok
+test_rfc6238_sha1_vectors_and_replay (test_auth05_mfa.MfaPrimitiveTests.test_rfc6238_sha1_vectors_and_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.331s
+
+OK
+--- auth05: PASS (0.7 c)
+
+=== ГЕЙТ auth04 (auth04.yml contracts) — AUTH-04 password / CSRF / route contracts (no DB)
+    (установка зависимостей пропущена: --skip-install)
+    $ /workspace/scratch/de44819e7379/venv/bin/python -m unittest discover -s tests/unit -p test_auth04*.py -v
+test_both_native_suites_are_required (test_auth04_arp06.RefusalProjectionTests.test_both_native_suites_are_required) ... Required native entry suite is empty; no PASS evidence.
+Required native entry suite is empty; no PASS evidence.
+ok
+test_uniform_foreign_and_bounded_consensus (test_auth04_arp06.RefusalProjectionTests.test_uniform_foreign_and_bounded_consensus) ... ok
+test_argon2id_random_salt_and_verify (test_auth04_password_transport.PasswordTests.test_argon2id_random_salt_and_verify) ... ok
+test_invalid_unicode_is_policy_denial_not_server_error (test_auth04_password_transport.PasswordTests.test_invalid_unicode_is_policy_denial_not_server_error) ... ok
+test_long_password_not_truncated_or_stripped (test_auth04_password_transport.PasswordTests.test_long_password_not_truncated_or_stripped) ... ok
+test_malformed_hash_never_authenticates (test_auth04_password_transport.PasswordTests.test_malformed_hash_never_authenticates) ... ok
+test_no_dummy_password_is_a_real_account (test_auth04_password_transport.PasswordTests.test_no_dummy_password_is_a_real_account) ... ok
+test_policy_length_and_blocklist (test_auth04_password_transport.PasswordTests.test_policy_length_and_blocklist) ... ok
+test_duplicate_auth_cookie_is_invalid (test_auth04_password_transport.TransportTests.test_duplicate_auth_cookie_is_invalid) ... ok
+test_expired_csrf_and_future_issue_are_denied (test_auth04_password_transport.TransportTests.test_expired_csrf_and_future_issue_are_denied) ... ok
+test_invalid_opaque_tokens_rejected_before_db (test_auth04_password_transport.TransportTests.test_invalid_opaque_tokens_rejected_before_db) ... ok
+test_missing_cross_origin_and_cross_site_fail (test_auth04_password_transport.TransportTests.test_missing_cross_origin_and_cross_site_fail) ... ok
+test_no_default_key_or_wildcard_origin (test_auth04_password_transport.TransportTests.test_no_default_key_or_wildcard_origin) ... ok
+test_signature_cookie_header_and_session_binding (test_auth04_password_transport.TransportTests.test_signature_cookie_header_and_session_binding) ... ok
+test_valid_csrf_both_exact_origins (test_auth04_password_transport.TransportTests.test_valid_csrf_both_exact_origins) ... ok
+test_verifier_domain_separated_and_deterministic (test_auth04_password_transport.TransportTests.test_verifier_domain_separated_and_deterministic) ... ok
+test_actual_openapi_routes_equal_reviewed_inventory (test_auth04_routes.RouteTests.test_actual_openapi_routes_equal_reviewed_inventory) ... ok
+test_capabilities_cannot_authorize_any_auth_operation (test_auth04_routes.RouteTests.test_capabilities_cannot_authorize_any_auth_operation) ... ok
+test_no_header_identity_or_key_is_a_personal_session (test_auth04_routes.RouteTests.test_no_header_identity_or_key_is_a_personal_session) ... ok
+test_password_schema_is_write_only_and_has_no_default_secret (test_auth04_routes.RouteTests.test_password_schema_is_write_only_and_has_no_default_secret) ... ok
+test_safe_validation_and_origin_errors_on_actual_asgi (test_auth04_routes.RouteTests.test_safe_validation_and_origin_errors_on_actual_asgi) ... ok
+test_same_origin_browser_csrf_bootstrap_without_origin (test_auth04_routes.RouteTests.test_same_origin_browser_csrf_bootstrap_without_origin) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 2.386s
+
+OK
+--- auth04: PASS (3.0 c)
+
+=== ГЕЙТ auth01 (auth01.yml) — AUTH-01 registry / OpenAPI / generated TS parity
+    (установка зависимостей пропущена: --skip-install)
+    $ /workspace/scratch/de44819e7379/venv/bin/python -m unittest discover -s tests/unit -p test_auth01_registry.py -v
+test_aliases_share_canonical_decision (test_auth01_registry.RegistryTests.test_aliases_share_canonical_decision) ... ok
+test_all_six_scientific_stages_accessible_for_demo (test_auth01_registry.RegistryTests.test_all_six_scientific_stages_accessible_for_demo) ... ok
+test_analytical_caps_never_authorize_admin_or_scoped_service (test_auth01_registry.RegistryTests.test_analytical_caps_never_authorize_admin_or_scoped_service) ... ok
+test_application_aliases_and_monitoring_namespaces (test_auth01_registry.RegistryTests.test_application_aliases_and_monitoring_namespaces) ... ok
+test_baseline_model_allowlist_exact_and_case_sensitive (test_auth01_registry.RegistryTests.test_baseline_model_allowlist_exact_and_case_sensitive) ... ok
+test_bindings_cover_all_api_and_task_aliases_of_auth00 (test_auth01_registry.RegistryTests.test_bindings_cover_all_api_and_task_aliases_of_auth00) ... ok
+test_demo_starter_split_without_reinterpreting_legacy_flag (test_auth01_registry.RegistryTests.test_demo_starter_split_without_reinterpreting_legacy_flag) ... /workspace/scratch/de44819e7379/CISStat-TS-Analysis-arp07/tests/unit/test_auth01_registry.py:33: DeprecationWarning: deprecated
+  self.assertFalse(caps.can_train_models)
+ok
+test_effective_dataset_ceiling_is_intersected_with_baseline_ceiling (test_auth01_registry.RegistryTests.test_effective_dataset_ceiling_is_intersected_with_baseline_ceiling) ... ok
+test_finite_baseline_bounds_exact_boundary (test_auth01_registry.RegistryTests.test_finite_baseline_bounds_exact_boundary) ... ok
+test_generated_contract_drift_gate (test_auth01_registry.RegistryTests.test_generated_contract_drift_gate) ... ok
+test_generated_file_tampering_fails_read_only_check (test_auth01_registry.RegistryTests.test_generated_file_tampering_fails_read_only_check) ... /workspace/scratch/de44819e7379/venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+  from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+ok
+test_generic_jobs_are_tuning_and_legacy_aliases_cannot_bypass (test_auth01_registry.RegistryTests.test_generic_jobs_are_tuning_and_legacy_aliases_cannot_bypass) ... ok
+test_inventory_gate_rejects_new_or_removed_entry (test_auth01_registry.RegistryTests.test_inventory_gate_rejects_new_or_removed_entry) ... ok
+test_legacy_constructed_caps_fail_closed_for_new_flags (test_auth01_registry.RegistryTests.test_legacy_constructed_caps_fail_closed_for_new_flags) ... ok
+test_model_selector_is_mandatory_and_rejects_mixed_advanced_for_demo (test_auth01_registry.RegistryTests.test_model_selector_is_mandatory_and_rejects_mixed_advanced_for_demo) ... ok
+test_openapi_install_has_dtos_versions_and_route_binding_without_new_route (test_auth01_registry.RegistryTests.test_openapi_install_has_dtos_versions_and_route_binding_without_new_route) ... /workspace/scratch/de44819e7379/venv/lib/python3.12/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+  _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+ok
+test_principal_capabilities_are_copies_and_staff_compatibility_explicit (test_auth01_registry.RegistryTests.test_principal_capabilities_are_copies_and_staff_compatibility_explicit) ... ok
+test_raw_json_duplicate_keys_are_rejected (test_auth01_registry.RegistryTests.test_raw_json_duplicate_keys_are_rejected) ... ok
+test_registry_rejects_invalid_references_duplicates_and_unknown_capabilities (test_auth01_registry.RegistryTests.test_registry_rejects_invalid_references_duplicates_and_unknown_capabilities) ... ok
+test_saved_model_outputs_and_selection_need_same_fit_context (test_auth01_registry.RegistryTests.test_saved_model_outputs_and_selection_need_same_fit_context) ... ok
+test_serialized_restrictions_have_stable_order (test_auth01_registry.RegistryTests.test_serialized_restrictions_have_stable_order) ... ok
+test_stage_selector_cannot_introduce_unknown_or_application_stage (test_auth01_registry.RegistryTests.test_stage_selector_cannot_introduce_unknown_or_application_stage) ... ok
+test_tuning_custom_and_placeholder_do_not_use_baseline_flag (test_auth01_registry.RegistryTests.test_tuning_custom_and_placeholder_do_not_use_baseline_flag) ... ok
+test_unknown_operation_and_version_are_denied_for_every_plan (test_auth01_registry.RegistryTests.test_unknown_operation_and_version_are_denied_for_every_plan) ... ok
+test_unknown_stage_or_namespace_denied_even_with_empty_restrictions (test_auth01_registry.RegistryTests.test_unknown_stage_or_namespace_denied_even_with_empty_restrictions) ... ok
+test_untrusted_workload_types_and_empty_model_sets_rejected (test_auth01_registry.RegistryTests.test_untrusted_workload_types_and_empty_model_sets_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.744s
+
+OK
+    $ /workspace/scratch/de44819e7379/venv/bin/python scripts/auth01/windows_locale_check.py
+AUTH-01 Path.read_text default encoding=cp1251
+test_aliases_share_canonical_decision (test_auth01_registry.RegistryTests.test_aliases_share_canonical_decision) ... ok
+test_all_six_scientific_stages_accessible_for_demo (test_auth01_registry.RegistryTests.test_all_six_scientific_stages_accessible_for_demo) ... ok
+test_analytical_caps_never_authorize_admin_or_scoped_service (test_auth01_registry.RegistryTests.test_analytical_caps_never_authorize_admin_or_scoped_service) ... ok
+test_application_aliases_and_monitoring_namespaces (test_auth01_registry.RegistryTests.test_application_aliases_and_monitoring_namespaces) ... ok
+test_baseline_model_allowlist_exact_and_case_sensitive (test_auth01_registry.RegistryTests.test_baseline_model_allowlist_exact_and_case_sensitive) ... ok
+test_bindings_cover_all_api_and_task_aliases_of_auth00 (test_auth01_registry.RegistryTests.test_bindings_cover_all_api_and_task_aliases_of_auth00) ... ok
+test_demo_starter_split_without_reinterpreting_legacy_flag (test_auth01_registry.RegistryTests.test_demo_starter_split_without_reinterpreting_legacy_flag) ... ok
+test_effective_dataset_ceiling_is_intersected_with_baseline_ceiling (test_auth01_registry.RegistryTests.test_effective_dataset_ceiling_is_intersected_with_baseline_ceiling) ... ok
+test_finite_baseline_bounds_exact_boundary (test_auth01_registry.RegistryTests.test_finite_baseline_bounds_exact_boundary) ... ok
+test_generated_contract_drift_gate (test_auth01_registry.RegistryTests.test_generated_contract_drift_gate) ... ok
+test_generated_file_tampering_fails_read_only_check (test_auth01_registry.RegistryTests.test_generated_file_tampering_fails_read_only_check) ... ok
+test_generic_jobs_are_tuning_and_legacy_aliases_cannot_bypass (test_auth01_registry.RegistryTests.test_generic_jobs_are_tuning_and_legacy_aliases_cannot_bypass) ... ok
+test_inventory_gate_rejects_new_or_removed_entry (test_auth01_registry.RegistryTests.test_inventory_gate_rejects_new_or_removed_entry) ... ok
+test_legacy_constructed_caps_fail_closed_for_new_flags (test_auth01_registry.RegistryTests.test_legacy_constructed_caps_fail_closed_for_new_flags) ... ok
+test_model_selector_is_mandatory_and_rejects_mixed_advanced_for_demo (test_auth01_registry.RegistryTests.test_model_selector_is_mandatory_and_rejects_mixed_advanced_for_demo) ... ok
+test_openapi_install_has_dtos_versions_and_route_binding_without_new_route (test_auth01_registry.RegistryTests.test_openapi_install_has_dtos_versions_and_route_binding_without_new_route) ... ok
+test_principal_capabilities_are_copies_and_staff_compatibility_explicit (test_auth01_registry.RegistryTests.test_principal_capabilities_are_copies_and_staff_compatibility_explicit) ... ok
+test_raw_json_duplicate_keys_are_rejected (test_auth01_registry.RegistryTests.test_raw_json_duplicate_keys_are_rejected) ... ok
+test_registry_rejects_invalid_references_duplicates_and_unknown_capabilities (test_auth01_registry.RegistryTests.test_registry_rejects_invalid_references_duplicates_and_unknown_capabilities) ... ok
+test_saved_model_outputs_and_selection_need_same_fit_context (test_auth01_registry.RegistryTests.test_saved_model_outputs_and_selection_need_same_fit_context) ... ok
+test_serialized_restrictions_have_stable_order (test_auth01_registry.RegistryTests.test_serialized_restrictions_have_stable_order) ... ok
+test_stage_selector_cannot_introduce_unknown_or_application_stage (test_auth01_registry.RegistryTests.test_stage_selector_cannot_introduce_unknown_or_application_stage) ... ok
+test_tuning_custom_and_placeholder_do_not_use_baseline_flag (test_auth01_registry.RegistryTests.test_tuning_custom_and_placeholder_do_not_use_baseline_flag) ... ok
+test_unknown_operation_and_version_are_denied_for_every_plan (test_auth01_registry.RegistryTests.test_unknown_operation_and_version_are_denied_for_every_plan) ... ok
+test_unknown_stage_or_namespace_denied_even_with_empty_restrictions (test_auth01_registry.RegistryTests.test_unknown_stage_or_namespace_denied_even_with_empty_restrictions) ... ok
+test_untrusted_workload_types_and_empty_model_sets_rejected (test_auth01_registry.RegistryTests.test_untrusted_workload_types_and_empty_model_sets_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.863s
+
+OK
+AUTH-01 Path.read_text default encoding=cp1252
+test_aliases_share_canonical_decision (test_auth01_registry.RegistryTests.test_aliases_share_canonical_decision) ... ok
+test_all_six_scientific_stages_accessible_for_demo (test_auth01_registry.RegistryTests.test_all_six_scientific_stages_accessible_for_demo) ... ok
+test_analytical_caps_never_authorize_admin_or_scoped_service (test_auth01_registry.RegistryTests.test_analytical_caps_never_authorize_admin_or_scoped_service) ... ok
+test_application_aliases_and_monitoring_namespaces (test_auth01_registry.RegistryTests.test_application_aliases_and_monitoring_namespaces) ... ok
+test_baseline_model_allowlist_exact_and_case_sensitive (test_auth01_registry.RegistryTests.test_baseline_model_allowlist_exact_and_case_sensitive) ... ok
+test_bindings_cover_all_api_and_task_aliases_of_auth00 (test_auth01_registry.RegistryTests.test_bindings_cover_all_api_and_task_aliases_of_auth00) ... ok
+test_demo_starter_split_without_reinterpreting_legacy_flag (test_auth01_registry.RegistryTests.test_demo_starter_split_without_reinterpreting_legacy_flag) ... ok
+test_effective_dataset_ceiling_is_intersected_with_baseline_ceiling (test_auth01_registry.RegistryTests.test_effective_dataset_ceiling_is_intersected_with_baseline_ceiling) ... ok
+test_finite_baseline_bounds_exact_boundary (test_auth01_registry.RegistryTests.test_finite_baseline_bounds_exact_boundary) ... ok
+test_generated_contract_drift_gate (test_auth01_registry.RegistryTests.test_generated_contract_drift_gate) ... ok
+test_generated_file_tampering_fails_read_only_check (test_auth01_registry.RegistryTests.test_generated_file_tampering_fails_read_only_check) ... ok
+test_generic_jobs_are_tuning_and_legacy_aliases_cannot_bypass (test_auth01_registry.RegistryTests.test_generic_jobs_are_tuning_and_legacy_aliases_cannot_bypass) ... ok
+test_inventory_gate_rejects_new_or_removed_entry (test_auth01_registry.RegistryTests.test_inventory_gate_rejects_new_or_removed_entry) ... ok
+test_legacy_constructed_caps_fail_closed_for_new_flags (test_auth01_registry.RegistryTests.test_legacy_constructed_caps_fail_closed_for_new_flags) ... ok
+test_model_selector_is_mandatory_and_rejects_mixed_advanced_for_demo (test_auth01_registry.RegistryTests.test_model_selector_is_mandatory_and_rejects_mixed_advanced_for_demo) ... ok
+test_openapi_install_has_dtos_versions_and_route_binding_without_new_route (test_auth01_registry.RegistryTests.test_openapi_install_has_dtos_versions_and_route_binding_without_new_route) ... ok
+test_principal_capabilities_are_copies_and_staff_compatibility_explicit (test_auth01_registry.RegistryTests.test_principal_capabilities_are_copies_and_staff_compatibility_explicit) ... ok
+test_raw_json_duplicate_keys_are_rejected (test_auth01_registry.RegistryTests.test_raw_json_duplicate_keys_are_rejected) ... ok
+test_registry_rejects_invalid_references_duplicates_and_unknown_capabilities (test_auth01_registry.RegistryTests.test_registry_rejects_invalid_references_duplicates_and_unknown_capabilities) ... ok
+test_saved_model_outputs_and_selection_need_same_fit_context (test_auth01_registry.RegistryTests.test_saved_model_outputs_and_selection_need_same_fit_context) ... ok
+test_serialized_restrictions_have_stable_order (test_auth01_registry.RegistryTests.test_serialized_restrictions_have_stable_order) ... ok
+test_stage_selector_cannot_introduce_unknown_or_application_stage (test_auth01_registry.RegistryTests.test_stage_selector_cannot_introduce_unknown_or_application_stage) ... ok
+test_tuning_custom_and_placeholder_do_not_use_baseline_flag (test_auth01_registry.RegistryTests.test_tuning_custom_and_placeholder_do_not_use_baseline_flag) ... ok
+test_unknown_operation_and_version_are_denied_for_every_plan (test_auth01_registry.RegistryTests.test_unknown_operation_and_version_are_denied_for_every_plan) ... ok
+test_unknown_stage_or_namespace_denied_even_with_empty_restrictions (test_auth01_registry.RegistryTests.test_unknown_stage_or_namespace_denied_even_with_empty_restrictions) ... ok
+test_untrusted_workload_types_and_empty_model_sets_rejected (test_auth01_registry.RegistryTests.test_untrusted_workload_types_and_empty_model_sets_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.537s
+
+OK
+    $ /workspace/scratch/de44819e7379/venv/bin/python scripts/auth01/generate.py --check
+AUTH-01 generated OpenAPI/TS parity OK
+--- auth01: PASS (3.0 c)
+
+=== ГЕЙТ auth00 (auth00.yml) — AUTH-00 inventory + Git snapshot parity (default INDEX)
+    AUTH-00 full log: /workspace/scratch/de44819e7379/CISStat-TS-Analysis-arp07/logs/local_gates/auth00.log
+    $ /workspace/scratch/de44819e7379/venv/bin/python scripts/auth00/check_committed.py --target index
+auth00 INDEX-parity: ok (613 discovery surfaces; full reviewed inventory/source parity)
+    $ /workspace/scratch/de44819e7379/venv/bin/python -m unittest discover -s tests/unit -p test_auth00*.py -v
+test_auth02_requirements_declare_pgserver (test_auth00_ci_workflows.Auth02RestartDurabilityContractTests.test_auth02_requirements_declare_pgserver) ... ok
+test_auth02_restart_probe_is_a_self_managed_roundtrip_step (test_auth00_ci_workflows.Auth02RestartDurabilityContractTests.test_auth02_restart_probe_is_a_self_managed_roundtrip_step) ... ok
+test_auth02_workflow_never_restarts_the_service_container (test_auth00_ci_workflows.Auth02RestartDurabilityContractTests.test_auth02_workflow_never_restarts_the_service_container) ... ok
+test_job_level_env_uses_only_available_contexts (test_auth00_ci_workflows.CiWorkflowContextTests.test_job_level_env_uses_only_available_contexts) ... ok
+test_service_env_uses_only_available_contexts (test_auth00_ci_workflows.CiWorkflowContextTests.test_service_env_uses_only_available_contexts) ... ok
+test_workflow_inventory (test_auth00_ci_workflows.CiWorkflowContextTests.test_workflow_inventory) ... ok
+test_auth06_migration_manifest_contains_only_application_sources (test_auth00_inventory.InventoryTests.test_auth06_migration_manifest_contains_only_application_sources) ... ok
+test_binary_fingerprint_does_not_normalize_crlf (test_auth00_inventory.InventoryTests.test_binary_fingerprint_does_not_normalize_crlf) ... ok
+test_binding_threat_reference_must_exist (test_auth00_inventory.InventoryTests.test_binding_threat_reference_must_exist) ... ok
+test_changed_next_proxy_requires_review (test_auth00_inventory.InventoryTests.test_changed_next_proxy_requires_review) ... ok
+test_crlf_checkout_does_not_change_source_fingerprints (test_auth00_inventory.InventoryTests.test_crlf_checkout_does_not_change_source_fingerprints) ... ok
+test_disabled_docs_do_not_invent_framework_routes (test_auth00_inventory.InventoryTests.test_disabled_docs_do_not_invent_framework_routes) ... ok
+test_duplicate_method_path_fails (test_auth00_inventory.InventoryTests.test_duplicate_method_path_fails) ... ok
+test_dynamic_path_is_not_silently_ignored (test_auth00_inventory.InventoryTests.test_dynamic_path_is_not_silently_ignored) ... ok
+test_factory_expands_both_mounts_without_losing_key_gate (test_auth00_inventory.InventoryTests.test_factory_expands_both_mounts_without_losing_key_gate) ... ok
+test_foreign_asgi_root_requires_review (test_auth00_inventory.InventoryTests.test_foreign_asgi_root_requires_review) ... ok
+test_foreign_http_server_requires_review (test_auth00_inventory.InventoryTests.test_foreign_http_server_requires_review) ... ok
+test_functional_route_registration_is_not_silently_skipped (test_auth00_inventory.InventoryTests.test_functional_route_registration_is_not_silently_skipped) ... ok
+test_generic_model_jobs_are_classified_as_tuning (test_auth00_inventory.InventoryTests.test_generic_model_jobs_are_classified_as_tuning) ... ok
+test_guard_body_change_invalidates_snapshot (test_auth00_inventory.InventoryTests.test_guard_body_change_invalidates_snapshot) ... ok
+test_installed_typescript_does_not_change_repository_inventory (test_auth00_inventory.InventoryTests.test_installed_typescript_does_not_change_repository_inventory) ... ok
+test_invalid_methods_cannot_be_split_into_characters (test_auth00_inventory.InventoryTests.test_invalid_methods_cannot_be_split_into_characters) ... ok
+test_manual_extra_cannot_invent_an_http_route (test_auth00_inventory.InventoryTests.test_manual_extra_cannot_invent_an_http_route) ... ok
+test_method_path_prefix_and_dependencies (test_auth00_inventory.InventoryTests.test_method_path_prefix_and_dependencies) ... ok
+test_named_bypass_surfaces_are_present (test_auth00_inventory.InventoryTests.test_named_bypass_surfaces_are_present) ... ok
+test_nested_router_and_multiple_methods (test_auth00_inventory.InventoryTests.test_nested_router_and_multiple_methods) ... ok
+test_new_registration_form_requires_collector_review (test_auth00_inventory.InventoryTests.test_new_registration_form_requires_collector_review) ... ok
+test_new_route_cannot_inherit_a_generic_allow_classification (test_auth00_inventory.InventoryTests.test_new_route_cannot_inherit_a_generic_allow_classification) ... ok
+test_pgv09_pgv10_documentation_surfaces_are_honestly_classified (test_auth00_inventory.InventoryTests.test_pgv09_pgv10_documentation_surfaces_are_honestly_classified) ... ok
+test_pgv13_uds_watchdog_is_control_not_render_authority (test_auth00_inventory.InventoryTests.test_pgv13_uds_watchdog_is_control_not_render_authority) ... ok
+test_policy_drift_and_unclassified_entry_are_rejected (test_auth00_inventory.InventoryTests.test_policy_drift_and_unclassified_entry_are_rejected) ... ok
+test_policy_threat_reference_must_exist (test_auth00_inventory.InventoryTests.test_policy_threat_reference_must_exist) ... ok
+test_real_new_route_has_no_review_binding (test_auth00_inventory.InventoryTests.test_real_new_route_has_no_review_binding) ... ok
+test_repository_snapshot_and_all_entries_classified (test_auth00_inventory.InventoryTests.test_repository_snapshot_and_all_entries_classified) ... ok
+test_review_cannot_overwrite_a_discovered_path (test_auth00_inventory.InventoryTests.test_review_cannot_overwrite_a_discovered_path) ... ok
+test_reviewed_application_source_change_still_invalidates_snapshot (test_auth00_inventory.InventoryTests.test_reviewed_application_source_change_still_invalidates_snapshot) ... ok
+test_reviewed_cjs_crlf_is_portable_but_content_change_fails (test_auth00_inventory.InventoryTests.test_reviewed_cjs_crlf_is_portable_but_content_change_fails) ... ok
+test_reviewed_dependency_sources_require_catalogue_correction (test_auth00_inventory.InventoryTests.test_reviewed_dependency_sources_require_catalogue_correction) ... ok
+test_reviewed_dockerfile_crlf_is_portable_but_content_drift_fails (test_auth00_inventory.InventoryTests.test_reviewed_dockerfile_crlf_is_portable_but_content_drift_fails) ... ok
+test_reviewed_env_example_crlf_portable_content_change_fails (test_auth00_inventory.InventoryTests.test_reviewed_env_example_crlf_portable_content_change_fails) ... ok
+test_reviewed_password_blocklist_fingerprint_is_checkout_portable (test_auth00_inventory.InventoryTests.test_reviewed_password_blocklist_fingerprint_is_checkout_portable) ... ok
+test_reviewed_sql_fingerprint_is_checkout_portable (test_auth00_inventory.InventoryTests.test_reviewed_sql_fingerprint_is_checkout_portable) ... ok
+test_shared_next_proxy_discovery (test_auth00_inventory.InventoryTests.test_shared_next_proxy_discovery) ... ok
+test_trailing_slash_is_a_distinct_route (test_auth00_inventory.InventoryTests.test_trailing_slash_is_a_distinct_route) ... ok
+test_unmounted_router_fails (test_auth00_inventory.InventoryTests.test_unmounted_router_fails) ... ok
+test_utf8_bom_is_supported (test_auth00_inventory.InventoryTests.test_utf8_bom_is_supported) ... ok
+test_auth00_checks_prepared_snapshot_before_slow_unit_suite (test_auth00_local_output.LocalOutputTests.test_auth00_checks_prepared_snapshot_before_slow_unit_suite) ... ok
+test_failed_step_and_unicode_output_saved_without_losing_exit (test_auth00_local_output.LocalOutputTests.test_failed_step_and_unicode_output_saved_without_losing_exit) ... ok
+test_other_gate_keeps_original_execution_and_creates_no_auth00_log (test_auth00_local_output.LocalOutputTests.test_other_gate_keeps_original_execution_and_creates_no_auth00_log) ... ok
+test_passed_auth00_log_contains_all_steps (test_auth00_local_output.LocalOutputTests.test_passed_auth00_log_contains_all_steps) ... ok
+test_real_cp1252_console_supports_heading_child_output_and_failure_summary (test_auth00_local_output.LocalOutputTests.test_real_cp1252_console_supports_heading_child_output_and_failure_summary) ... ok
+test_summary_does_not_prescribe_staging_for_worktree_drift (test_auth00_local_output.LocalOutputTests.test_summary_does_not_prescribe_staging_for_worktree_drift) ... ok
+test_summary_repeats_snapshot_failure_and_manual_staging_hint (test_auth00_local_output.LocalOutputTests.test_summary_repeats_snapshot_failure_and_manual_staging_hint) ... ok
+test_cjs_line_endings_match_both_ways_without_staging_or_hiding_drift (test_auth00_precommit.PrecommitTests.test_cjs_line_endings_match_both_ways_without_staging_or_hiding_drift) ... ok
+test_crlf_index_dockerfile_matches_lf_worktree (test_auth00_precommit.PrecommitTests.test_crlf_index_dockerfile_matches_lf_worktree) ... ok
+test_crlf_index_env_example_matches_lf_worktree_without_staging (test_auth00_precommit.PrecommitTests.test_crlf_index_env_example_matches_lf_worktree_without_staging) ... ok
+test_crlf_worktree_matches_lf_index (test_auth00_precommit.PrecommitTests.test_crlf_worktree_matches_lf_index) ... ok
+test_empty_index_is_not_pass (test_auth00_precommit.PrecommitTests.test_empty_index_is_not_pass) ... ok
+test_format_only_drift_is_explicit_and_still_fails (test_auth00_precommit.PrecommitTests.test_format_only_drift_is_explicit_and_still_fails) ... ok
+test_head_does_not_silently_fall_back_to_index (test_auth00_precommit.PrecommitTests.test_head_does_not_silently_fall_back_to_index) ... ok
+test_ignored_page_still_blocks_pass (test_auth00_precommit.PrecommitTests.test_ignored_page_still_blocks_pass) ... ok
+test_index_drift_names_partial_staging_and_source (test_auth00_precommit.PrecommitTests.test_index_drift_names_partial_staging_and_source) ... ok
+test_invalid_inventory_drift_has_context_without_traceback (test_auth00_precommit.PrecommitTests.test_invalid_inventory_drift_has_context_without_traceback) ... ok
+test_local_gate_target_is_explicit_and_does_not_mutate_commands (test_auth00_precommit.PrecommitTests.test_local_gate_target_is_explicit_and_does_not_mutate_commands) ... ok
+test_partially_staged_source_with_old_inventory_fails (test_auth00_precommit.PrecommitTests.test_partially_staged_source_with_old_inventory_fails) ... ok
+test_staged_before_first_commit_passes_without_changing_index (test_auth00_precommit.PrecommitTests.test_staged_before_first_commit_passes_without_changing_index) ... ok
+test_unstaged_guard_change_with_same_routes_fails (test_auth00_precommit.PrecommitTests.test_unstaged_guard_change_with_same_routes_fails) ... ok
+test_untracked_reviewed_helper_cannot_be_left_out (test_auth00_precommit.PrecommitTests.test_untracked_reviewed_helper_cannot_be_left_out) ... ok
+test_worktree_drift_names_source_before_index_is_checked (test_auth00_precommit.PrecommitTests.test_worktree_drift_names_source_before_index_is_checked) ... ok
+
+----------------------------------------------------------------------
+Ran 69 tests in 49.099s
+
+OK
+    $ /workspace/scratch/de44819e7379/venv/bin/python scripts/auth00/inventory.py --check
+{"status": "ok", "counts": {"api": 293, "framework": 8, "internal_operation": 45, "legacy_authority": 1, "legacy_widget": 250, "page": 43, "proxy": 2, "renderer": 4, "static_asset": 1, "storage": 20, "task_alias": 4, "transport": 3, "worker": 13}, "entries": 687}
+    $ /workspace/scratch/de44819e7379/venv/bin/python scripts/auth00/check_committed.py --target index
+auth00 INDEX-parity: ok (613 discovery surfaces; full reviewed inventory/source parity)
+--- auth00: PASS (82.8 c)
+
+=== ГЕЙТ rules (test_rules.yml) — Validation rules sanity check
+    $ /workspace/scratch/de44819e7379/venv/bin/python -c from validation.engine import load_rules, validate_dataframe; import pandas as pd; df=pd.read_csv('tests/fixtures/sample_bad_data.csv'); res=validate_dataframe(df, load_rules()); print('is_valid =', res['is_valid']); assert not res['is_valid']
+is_valid = False
+--- rules: PASS (0.7 c)
+
+=== СВОДКА ===
+  PASS  admin-resources    46.8 c
+  PASS  auth19      0.8 c
+  PASS  auth06     11.9 c
+  PASS  auth07     10.7 c
+  PASS  auth05      0.7 c
+  PASS  auth04      3.0 c
+  PASS  auth01      3.0 c
+  PASS  auth00     82.8 c
+  PASS  rules       0.7 c
+
+ИТОГ: выбранные гейты зелёные; live PostgreSQL не проверен: auth04, auth05, auth06, auth19 (нужны соответствующие --with-authXX-postgres; native CI отдельно)

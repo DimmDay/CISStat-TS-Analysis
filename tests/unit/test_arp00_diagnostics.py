@@ -124,7 +124,7 @@ class StrictRegressionGateTests(unittest.TestCase):
             "unittest.defaultTestLoader.discover",
             side_effect=[
                 unittest.TestSuite([unittest.FunctionTestCase(lambda: None)])
-                for _ in range(7)
+                for _ in range(8)
             ],
         ), patch(
             "unittest.TextTestRunner.run",

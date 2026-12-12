@@ -241,3 +241,203 @@ parity и inventory --check PASS; git diff --check PASS.
 После этой проверки изменены только delivery evidence и эта запись журнала;
 проверенный runtime source не менялся. Финальный ZIP собирается helper-ом с
 каноническим manifest, проверкой CRC/exact members/source byte parity.
+
+---
+
+## ARP-06 — штатный релиз 1d62a147 на VM (12.12.2026)
+
+Источник — переданные оператором выводы в этом диалоге. Commit/push и зелёный
+CI сообщил тимлид; независимый просмотр GitHub CI в этой записи не заявляется.
+Агент не подключался к VM, команды выдавались по одному блоку с проверкой
+результата. Секреты не запрашивались. Новых миграций нет.
+
+Revision: 1d62a1472feae806b03eff016a33b839f62297d6.
+Tree: 9e4952a4394725d2a7c7aa928bd4a1120453a322.
+Bundle: /opt/cisstat/releases/arp06-1d62a147-20261212T104957Z.
+Stack project: cisstat-stack; production renderer project: deployment.
+Candidate project: cisstat-pgv13-8406614f3f9d-candidate.
+
+| Роль | Новый image ID | Captured baseline ARP-05 |
+| --- | --- | --- |
+| api | sha256:4b72f66acb26dd3d7df4e9f8820eacdefb3338ff6e825dda69bf595b57da8935 | sha256:db908e3d781ca993c55552ab01ed6b16c2f0f76d06505f75d0c73b19ef5f7d70 |
+| web | sha256:d691459c68e45927908648f01de0e435c07db5587e6c3c9bf05b7a8e5d3794d9 | sha256:44e85eeeab613078f6b363eea1c39247d3e5dbdda2fbb4aa7e2bf6d4cc9a7c89 |
+| print-renderer | sha256:7cbadb77b419e3c6479843d71ef1c6ba5139560225a224cc2369c950673a8448 | sha256:30b9afd027dd854d68f4aef28a1f5a4cfe6eab015c63b49e6c45e12a93d17c8f |
+
+Build built=true; revision/tree сверены после загрузки pins, получен
+RELEASE_CONTEXT_SAVED. Capture captured=true, transport=uds. Prepare prepared=true:
+production volume cisstat_renderer_ipc_8406614f3f9d и отдельный
+cisstat_renderer_ipc_8406614f3f9d_candidate.
+
+A/B: CHROOT_RULE_CANDIDATE. Во всех четырёх arms isolation_ok=true;
+namespaces-chroot exit=0, namespace_status=0, smoke_verdict=passed.
+Builtin/reference отказали no usable sandbox; namespaces — sys_chroot;
+это ожидаемые отрицательные arms. Sandbox не отключался.
+
+Candidate-first: passed=true, mode=candidate-api-image, точные новые API/renderer
+images; CID619cce5b71cfbf5f14580a113b1af696a15572673fdb9801dc9037df86a7c75d,
+inode6292616. SIGKILL затронул только candidate. После force-recreate Healthy,
+candidate-recreated: passed=true, recreate_verified=true; новый
+CID509eb6fec892d0a1818e0a5b960479e98e44e8baf4c39ca64b39422dbc474121,
+inode6292612, те же images/volume. Hardening, readiness/readonly, lifetime_lock,
+cancel/deadline/request_cap и три PNG профиля PASS в обеих проверках.
+
+Preflight: passed=true, rollback=false, три точных новых images.
+Drain: active=[], blocked=false, uncertain_retained=8; восемь open documents
+rendering связаны с worker_state=uncertain. Reset/requeue/refund не выполнялись.
+Оператор подтвердил остановку cisstat-stack-web-1 и cisstat-stack-api-1.
+Apply --quiesced: action=apply, mutation_started=true, phase=started,
+readiness_checked=false; исходный operation report не редактировался.
+
+Live: passed=true, phase=complete, mode=live-api, нужный renderer image.
+Production CID15d2916ea4eb83e790edcc600d71fd343826d0e909e8a45e4d717e70e5c6b1fe;
+volume cisstat_renderer_ipc_8406614f3f9d; socket inode6292631 до/после.
+UID/GID10001, socket0660/directory0750, PID limit512/peak278, memory2GiB;
+pids max и memory max/OOM/OOM-kill events0. Hardening/TCP closed/lifetime_lock,
+API readiness/readonly и cancel/deadline/request_cap PASS.
+Client source SHA256:
+ab78459f25b1e8052a888d0416b6044225fa1b560cb91cda71cc2f6ce6a6be4f.
+
+Три PNG figure-landscape/a4-landscape/a4-portrait прошли signature/CRC/dimensions/
+pHYs300ppi/IDAT/IEND; bytes244388/320733/205445, hashes совпадают между обеими
+candidate и live проверками. Live recreate_verified=false ожидаем:
+восстановление проверено отдельно на candidate, production не подвергался SIGKILL.
+Внешние ответы: web HTTP200, api HTTP200.
+
+### UI-приёмка и завершение
+
+После Ctrl+F5 оператор передал сообщение входа истёкшего Account:
+«Срок доступа аккаунта истёк. Для продления нужен новый период доступа.
+Обратитесь к владельцу или администратору. Повторный вход не продлевает срок.»
+Понятный текст ARP-06 подтверждён в production. Отдельная проверка отсутствия
+SID/cookie либо повторный DB-срез периодов в этой UI-приёмке не выполнялись.
+
+Оператор подтвердил, что в активном аккаунте рабочая область открывается.
+Новый V01 v1: «Лист A4 (альбомная)», создана по отображению UI
+12.12.2026, 15:29:52; готов PNG383,6КБ, hash prefix d9b70fe6db33…;
+rendition drend-c83079e4041c47c69747b65d69dc0fc0, путь
+/api/v1/documentation/renditions/drend-c83079e4041c47c69747b65d69dc0fc0/content.
+После просьбы скачать и открыть PNG оператор подтвердил «Файл ок».
+Полный hash, document job ID и отдельный HTTP GET receipt не передавались.
+После проверки загрузки индивидуального профиля в /admin/resources оператор
+ответил «Все работает. Отключаем кандидата»; отдельный snapshot профиля не снимался.
+
+Остановлен только candidate штатным compose stop --timeout30 print-renderer:
+cisstat-pgv13-8406614f3f9d-candidate-print-renderer-1 — Stopped.
+Контейнер/volume не удалялись, production этой командой не останавливался.
+Техническое переключение API/web/renderer, live, HTTP и перечисленные
+UI-проверки завершены. Другие production login-сценарии (SSO/selection,
+suspended/closed/revoked), все научные экраны и полный PGV-акт этими
+наблюдениями не сертифицируются.
+
+Финальный повторный срез uncertain после apply не запрашивался; число8
+подтверждено на drain. PGV13/14 certification не заявляется,
+pgv13_certified=false сохранён. Baseline/bundle/inputs/images/volumes
+сохраняются для штатного отката; миграции и финансовые действия не выполнялись.
+
+Для документальной поставки прочитан полный worklog15 точного ref1d62a147,
+Git blob ea41b8cc8c999d2d098ab5bb75976d7e8b1a9645. Исходная история сохранена
+побайтно, добавлена только эта запись. Код/роуты/SQL/local_gates не менялись;
+новые тесты, сборки и повторные runtime-гейты для записи не требуются.
+ZIP содержит только worklog/worklog15.md. Commit/push агентом не выполнялись.
+
+---
+
+## ARP-07 — TDD, security и регрессии (12.12.2026)
+
+По прямому заданию тимлида выполнен Git fetch точного
+1d62a1472feae806b03eff016a33b839f62297d6 и создан отдельный detached worktree
+CISStat-TS-Analysis-arp07. GitHub connector подтвердил commit ARP-06.
+Старые деревья/результаты сохранены. AGENTS.md и весь план изучены;
+проект, точки изменения, риски и порядок до реализации: docs/arp07/design.md.
+Commit/push агентом не выполнялись; main и основной Git index не менялись.
+Секреты/production DB не запрашивались. Эта запись продолжает полный worklog15
+с принятой в этом диалоге VM-приёмкой ARP-06, её история сохранена побайтно.
+
+Добавлены19 native tests в tests/integration/test_arp07_regressions.py и четыре
+unit evidence guards в tests/unit/test_arp07_gate.py. Матрица всех обязательных
+сценариев §8: docs/arp07/acceptance.md. Существующие ARP-00…06 не вырезаны.
+Strict admin runner требует восемь непустых suites, skips/zero/failure/missing
+DSN не PASS. При первой пустой suite завершает discovery; старые missing-suite
+проверки сохраняются. Один старый skipped-evidence mock обновлён7→8 suites.
+ARP-04 fixture принимает runtime_enabled=False только для RED-control;
+production writer/readers/schema/runtime authority не менялись.
+
+TDD: red-gate.txt фиксирует отсутствие обязательного ARP-07 в исходном runner.
+После включения suite четыре новых unit GREEN. Red-missing-access запускает
+тот же сквозной test на fresh PG без fixture activation: expected assertion
+failure на access_resources_not_ready. Setup/import errors, skips, unrelated
+failure и неожиданный PASS не принимаются runner-ом (отдельный unit guard).
+Это контролируемый RED отсутствующего допуска, не найденный production дефект.
+Первые построительные прогоны корпуса исправляли только подготовку fixtures:
+форму /auth/me, ownership deferred constraints, подтверждение date_column,
+имя content_sha256 и прямой Origin request. Их ошибки не выдаются за ошибки
+runtime и не подменяют финальное GREEN evidence.
+
+Сквозной GREEN: expired trial до/после edit-only отвечает account_expired,
+диагностика видит недопуск, preview не пишет; funded issue/replay даёт один
+результат. Новый login/upload/validate/stats проходит real ASGI app/lifespan
+с durable PostgreSQL. Перечитаны analysis claim и spent10→11 без сброса
+истории. V01 worker доводит job до ready; HTTP download проверяет exact
+content hash. После следующей period/login прежние документ/claim доступны.
+PNG loopback transport выдаёт protocol-double page set: admission, worker,
+validators, storage, publication и HTTP download настоящие, SSR/pixels/UDS/
+sandbox/PGV13/14 certification этим тестом не заявляются.
+
+Security: Origin/CSRF/MFA, anonymous/owner/API-key refusal; replay после потери
+ответа, changed-payload conflict, revoked ADMIN replay; два разных named ADMIN
+с реальным MFA и concurrent transactions получают200/409, period/credit/audit
+не дублируются. PostgreSQL faults на mandatory audit и последнем receipt INSERT
+дают503 без приватной ошибки и откат всех сравниваемых бизнес-строк/outbox;
+retry выдаёт один период. Проверены active Account/expired grant, funding
+capacity/pause/coverage, MULTI bound acknowledgment/выбор/sibling isolation,
+Identity/membership/Account/wallet blockers и полуоткрытый ends_at.
+
+Renewal: prepared policy не меняет caps; issue инвалидирует старый SID,
+сохраняет sibling SID; новая сессия и ранее выданный API key видят новый
+row limit и запрещают oversized upload. Worker claim и publication после
+funding pause запрещены, callback не вызван, holds/jobs/documents неизменны.
+Созданы восемь реальных admitted/claimed/uncertain render workers: reserved8,
+renewal409 access_transition_busy, весь снимок сохранён. Истёкший promotional,
+обычный purchased и два purchased lots с реальными refund/dispute wallet holds
+не изменяются при period без нового CU; pending25000000 сохранены. Полная
+provider refund/dispute saga этим корпусом не создавалась; её tables также
+перечитаны без изменений. Terminal closed/old quota/scope/receipt guards
+дополнительно выполняются в сохранённых существующих suites.
+
+Финальная проверка:
+- Strict admin PostgreSQL16.2 TCP loopback: 91 tests OK, 0 skips (72 прежних +19
+  ARP-07); последняя версия включает pending refund/dispute holds.
+- Strict auth19 PostgreSQL16.2: 62 tests OK, 0 skips, включая ARP-06 login.
+- Scoped local_gates: admin-resources, auth19, auth06, auth07, auth05, auth04,
+  auth01, auth00, rules — все PASS. Admin contracts65 unit +62 UI, AUTH00 69 unit;
+  INDEX parity613 discovery surfaces. Использовался отдельный GIT_INDEX_FILE;
+  основной index побайтно прежний. Scoped run без DSN честно пишет, что native
+  не проверен им; реальное evidence — два строгих native запуска выше.
+- Полный Jest: 322 passed suites, 3687 passed tests, 0 failures; прежние
+  1 skipped suite /2 skipped tests не считаются новым native PASS.
+- Node22.23.5: renderer build, обе shell typechecks и embedded/standalone
+  production builds PASS. Docker images и production переключение не выполнялись.
+- Actual ASGI check_routes: API293/inventory293, registry bindings297, entries687,
+  added/missing[]. Все687 entries и policy semantics совпадают с exact base.
+  AUTH01 generated OpenAPI/TS parity PASS; proxy/DTO/routes не менялись.
+
+AUTH00 reviewed_sources дополнен новым native corpus, unit guards и optional
+local runner; обновлены fingerprints пяти изменённых проверочных источников
+и трёх новых. Маршрутная Markdown-карта побайтно прежняя; JSON/review updated
+без ослабления drift checks. Scripts/local_gates.py/.md включают новый unit
+и описывают native. Существующий CI admin_resources.yml PG16/18 вызывает тот
+же strict runner, новый workflow не нужен. Сам GitHub CI/Windows/PG18 этим
+локальным запуском не заявляются — выполняются после commit/push тимлида.
+
+Новых runtime исходников/миграций/ENV/secrets нет. Docker COPY inputs приложений,
+научный код и sandbox/deadline/size limits прежние. Для этой tests/gates/docs
+поставки пересборка и coherent apply на VM не нужны; принятый ARP-06 bundle,
+baseline/images/IPC volumes сохраняются. Новые production periods/credit,
+financial recovery и ARP-08 приёмка не выполняются автоматически.
+
+Поставка: scripts/arp07/files.txt, pack_zip.py, delivery.json, docs/arp07,
+финальные протоколы, обновлённый план и полный worklog15. ZIP только changed/new
+пути текущей задачи. Проверяются manifest/exact members/CRC/source byte parity,
+сохранённый worklog prefix, отсутствие runtime diff и применение ZIP на чистую
+git archive базы1d62a147 с inventory/check_routes/AUTH01 parity. Git diff --check
+PASS. После сборки пакета runtime/test sources больше не меняются.

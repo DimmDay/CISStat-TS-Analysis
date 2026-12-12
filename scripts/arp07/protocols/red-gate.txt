@@ -1,0 +1,68 @@
+test_arp07_suite_is_required_even_if_all_older_suites_pass (tests.unit.test_arp07_gate.NativeEvidenceTests.test_arp07_suite_is_required_even_if_all_older_suites_pass) ... FAIL
+test_missing_dsn_does_not_discover_or_run (tests.unit.test_arp07_gate.NativeEvidenceTests.test_missing_dsn_does_not_discover_or_run) ... Set CISSTAT_AUTH_TEST_DSN to a disposable PostgreSQL database; no tests ran.
+ok
+test_result_requires_success_nonzero_and_no_skips (tests.unit.test_arp07_gate.NativeEvidenceTests.test_result_requires_success_nonzero_and_no_skips) ... 
+  test_result_requires_success_nonzero_and_no_skips (tests.unit.test_arp07_gate.NativeEvidenceTests.test_result_requires_success_nonzero_and_no_skips) (kwargs={'count': 0}) ... FAIL
+  test_result_requires_success_nonzero_and_no_skips (tests.unit.test_arp07_gate.NativeEvidenceTests.test_result_requires_success_nonzero_and_no_skips) (kwargs={'skipped': [('case', 'skip')]}) ... FAIL
+  test_result_requires_success_nonzero_and_no_skips (tests.unit.test_arp07_gate.NativeEvidenceTests.test_result_requires_success_nonzero_and_no_skips) (kwargs={'success': False}) ... FAIL
+test_result_requires_success_nonzero_and_no_skips (tests.unit.test_arp07_gate.NativeEvidenceTests.test_result_requires_success_nonzero_and_no_skips) ... FAIL
+
+======================================================================
+FAIL: test_arp07_suite_is_required_even_if_all_older_suites_pass (tests.unit.test_arp07_gate.NativeEvidenceTests.test_arp07_suite_is_required_even_if_all_older_suites_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis-arp07/tests/unit/test_arp07_gate.py", line 34, in test_arp07_suite_is_required_even_if_all_older_suites_pass
+    code, run = self.run_gate(empty_arp07=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis-arp07/tests/unit/test_arp07_gate.py", line 30, in run_gate
+    self.assertIn("test_arp07_regressions.py", patterns)
+AssertionError: 'test_arp07_regressions.py' not found in ['test_admin_resources.py', 'test_arp00_diagnostics.py', 'test_arp01_schema_constraints.py', 'test_arp02_diagnostics.py', 'test_arp03_lifecycle.py', 'test_arp04_resources.py', 'test_arp05_profile.py']
+
+======================================================================
+FAIL: test_result_requires_success_nonzero_and_no_skips (tests.unit.test_arp07_gate.NativeEvidenceTests.test_result_requires_success_nonzero_and_no_skips) (kwargs={'count': 0})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis-arp07/tests/unit/test_arp07_gate.py", line 41, in test_result_requires_success_nonzero_and_no_skips
+    self.assertEqual(self.run_gate(**kwargs)[0], 1)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis-arp07/tests/unit/test_arp07_gate.py", line 30, in run_gate
+    self.assertIn("test_arp07_regressions.py", patterns)
+AssertionError: 'test_arp07_regressions.py' not found in ['test_admin_resources.py', 'test_arp00_diagnostics.py', 'test_arp01_schema_constraints.py', 'test_arp02_diagnostics.py', 'test_arp03_lifecycle.py', 'test_arp04_resources.py', 'test_arp05_profile.py']
+
+======================================================================
+FAIL: test_result_requires_success_nonzero_and_no_skips (tests.unit.test_arp07_gate.NativeEvidenceTests.test_result_requires_success_nonzero_and_no_skips) (kwargs={'skipped': [('case', 'skip')]})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis-arp07/tests/unit/test_arp07_gate.py", line 41, in test_result_requires_success_nonzero_and_no_skips
+    self.assertEqual(self.run_gate(**kwargs)[0], 1)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis-arp07/tests/unit/test_arp07_gate.py", line 30, in run_gate
+    self.assertIn("test_arp07_regressions.py", patterns)
+AssertionError: 'test_arp07_regressions.py' not found in ['test_admin_resources.py', 'test_arp00_diagnostics.py', 'test_arp01_schema_constraints.py', 'test_arp02_diagnostics.py', 'test_arp03_lifecycle.py', 'test_arp04_resources.py', 'test_arp05_profile.py']
+
+======================================================================
+FAIL: test_result_requires_success_nonzero_and_no_skips (tests.unit.test_arp07_gate.NativeEvidenceTests.test_result_requires_success_nonzero_and_no_skips) (kwargs={'success': False})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis-arp07/tests/unit/test_arp07_gate.py", line 41, in test_result_requires_success_nonzero_and_no_skips
+    self.assertEqual(self.run_gate(**kwargs)[0], 1)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis-arp07/tests/unit/test_arp07_gate.py", line 30, in run_gate
+    self.assertIn("test_arp07_regressions.py", patterns)
+AssertionError: 'test_arp07_regressions.py' not found in ['test_admin_resources.py', 'test_arp00_diagnostics.py', 'test_arp01_schema_constraints.py', 'test_arp02_diagnostics.py', 'test_arp03_lifecycle.py', 'test_arp04_resources.py', 'test_arp05_profile.py']
+
+======================================================================
+FAIL: test_result_requires_success_nonzero_and_no_skips (tests.unit.test_arp07_gate.NativeEvidenceTests.test_result_requires_success_nonzero_and_no_skips)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis-arp07/tests/unit/test_arp07_gate.py", line 42, in test_result_requires_success_nonzero_and_no_skips
+    self.assertEqual(self.run_gate()[0], 0)
+                     ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis-arp07/tests/unit/test_arp07_gate.py", line 30, in run_gate
+    self.assertIn("test_arp07_regressions.py", patterns)
+AssertionError: 'test_arp07_regressions.py' not found in ['test_admin_resources.py', 'test_arp00_diagnostics.py', 'test_arp01_schema_constraints.py', 'test_arp02_diagnostics.py', 'test_arp03_lifecycle.py', 'test_arp04_resources.py', 'test_arp05_profile.py']
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.007s
+
+FAILED (failures=5)

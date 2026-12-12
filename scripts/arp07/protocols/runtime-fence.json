@@ -1,0 +1,16 @@
+{
+  "head": "1d62a1472feae806b03eff016a33b839f62297d6",
+  "all_687_entries_identical": true,
+  "all_policies_identical": true,
+  "runtime_scientific_dto_proxy_workflows_unchanged": true,
+  "reviewed_sources": {
+    "scripts/admin_resources/verify_postgres.py": "b4986806b96ac1b1374e847956cc0b4fe2c173151d9d540bcbeee0a903739864",
+    "scripts/arp07/run_local_postgres.py": "9613b5b83215658768bbf2b599f4d84e747cdd080dfb992a3a6c7cc17e1f6dda",
+    "scripts/local_gates.md": "d214beec3c51b39d71fbd062ff8f8392902cc1a128a2a8afc27e36d5fd2151ab",
+    "scripts/local_gates.py": "4c1bf5b1342088c6e803b0be6076e7e2141bcc1435cd7b6a74fbfd536362f1fb",
+    "tests/integration/test_arp04_resources.py": "b1ce411b252c016e4069fe3230290c6dd1193516cff92b520d7f82d9b4109afc",
+    "tests/integration/test_arp07_regressions.py": "85c76e5ab7622b7624dbed73fc21ae896efb4b0b882bec71d3cd4417e4dc57f0",
+    "tests/unit/test_arp00_diagnostics.py": "3c5f44d3215e3cb3eb27e9676d94d188ddd8904bfa80337b809e5f1efc063aa6",
+    "tests/unit/test_arp07_gate.py": "fc1ea58ca5a5962c40df9c726ac1c3b9e5e7b6e7985f627909847b79c8e35d1d"
+  }
+}

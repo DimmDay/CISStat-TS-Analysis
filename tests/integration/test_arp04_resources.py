@@ -39,7 +39,7 @@ class PersonalPeriodTests(unittest.TestCase):
                     0,
                 )
 
-    def initialize(self):
+    def initialize(self, *, runtime_enabled=True):
         from apps.api.accounts.personal_access_migrations import apply_migration
         from apps.api.billing.policy import BudgetPolicy
 
@@ -77,9 +77,10 @@ class PersonalPeriodTests(unittest.TestCase):
         # Trusted local fixture approvals, never browser claims. Production
         # runtime enable is issued only from verified image/baseline evidence.
         with self.dep.store.transaction() as tx:
-            tx.connection.execute(
-                "INSERT INTO auth_personal_access_runtime(slot,contract,compatible_images,actor,reason) VALUES(true,'arp.personal_access/1','[\"sha256:test-compatible\"]','fixture','test ready runtime')"
-            )
+            if runtime_enabled:
+                tx.connection.execute(
+                    "INSERT INTO auth_personal_access_runtime(slot,contract,compatible_images,actor,reason) VALUES(true,'arp.personal_access/1','[\"sha256:test-compatible\"]','fixture','test ready runtime')"
+                )
             tx.connection.execute(
                 "INSERT INTO auth_admin_access_funding_sources(scope_id,actor,reason) VALUES(%s,'fixture','explicit test source')",
                 (source["scope_id"],),

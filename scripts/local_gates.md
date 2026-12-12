@@ -1,3 +1,27 @@
+# ARP-07 — обязательный security/regression corpus (12.12.2026)
+
+База `1d62a1472feae806b03eff016a33b839f62297d6`. Default `admin-resources`
+включает `tests.unit.test_arp07_gate`: отсутствие нового native-корпуса,
+пустой/пропущенный/упавший результат либо отсутствие disposable DSN не PASS.
+`admin-resources-postgres` требует восемь непустых suites, включая
+`test_arp07_regressions.py`. Существующий CI `admin_resources.yml` выполняет
+тот же runner на PostgreSQL16/18; native evidence запускается отдельно от unit/UI.
+
+Новый корпус проверяет expired trial→diagnostics→edit→preview→issue→login→upload→
+EDA→PNG ready/download, immutable history/spent, Origin/CSRF/MFA/API-key boundary,
+replay/CAS, двух named ADMIN, audit/late receipt rollback, конечные ресурсы,
+MULTI, session/key policy refresh и worker publication fence. PNG transport —
+protocol double; SSR/pixels/sandbox и полная PGV13/14 certification не заявляются.
+
+После review: `git add --pathspec-from-file=scripts/arp07/files.txt`, затем
+`python scripts/local_gates.py --only admin-resources,auth00,auth01,auth04,auth05,auth06,auth07,auth19,rules --skip-install`.
+Native на disposable DB:
+`python scripts/local_gates.py --only admin-resources-postgres,auth19-postgres --skip-install`.
+Полный CI/local_gates по регламенту тимлида сохраняется. Роуты/DTO/proxy и runtime
+не меняются; для test/docs-only поставки отдельный VM image rollout не нужен.
+
+---
+
 # ARP-04 HOTFIX01 (11.12.2026)
 
 admin-resources: preflight fixture проверяет native/Windows пути без hardcoded

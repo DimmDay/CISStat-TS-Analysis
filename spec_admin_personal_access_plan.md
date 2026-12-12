@@ -349,3 +349,31 @@ inactive Identity/credential и неизвестный OIDC binding сохран
 docs/arp06/login_refusals.md. Проверки/поставка: worklog/worklog15.md;
 VM-команды и приёмка: docs/arp06/vm.md. Production rollout отдельный coherent
 release трёх образов без миграций; локальные проверки не объявляют VM приёмкой.
+
+## 17. ARP-07 — TDD, security и регрессии (12.12.2026)
+
+База `1d62a1472feae806b03eff016a33b839f62297d6`. Добавлены19 native PostgreSQL
+сценариев сквозного допуска и безопасности; strict admin-resources runner
+требует восемь непустых suites без skips. Четыре unit-теста защищают evidence
+от missing/empty/failed/skipped и ложного RED из-за setup error.
+Существующий CI запускает общий корпус на PostgreSQL16/18; результаты локальной
+проверки и её фактические границы фиксируются в worklog15, не подменяют CI.
+
+До issue истёкший trial остаётся закрытым даже после edit-policy. После funded
+issue проверяются HTTP login/upload/EDA, durable расход, worker completion,
+PNG ready/download и прежний документ после renewal. RED-control запускает
+тот же acceptance test без активации в новой disposable fixture; GREEN идёт
+с активацией. PNG transport — protocol double, не renderer/PGV certificate.
+
+Проверены named ADMIN/MFA/CSRF/Origin, API-key/owner boundary, CAS/replay,
+два администратора, audit/late receipt rollback, MULTI, lifetime boundary,
+session/key policy refresh, funding claim/publication guards, блокировки и
+сохранение восьми uncertain workers/holds. Полная матрица §8 и риски:
+`docs/arp07/design.md`, `docs/arp07/acceptance.md`.
+
+Runtime/роуты/SQL этой поставкой не меняются. AUTH00 fingerprints и обязательные
+local_gates обновлены; registry/DTO/proxy прежние. ZIP/проверки применения:
+`docs/arp07/delivery.md`, manifest `scripts/arp07/files.txt`. Дополнительный VM
+rollout не нужен. Выдача production периода требует отдельно согласованного
+Account/profile/funding/window; дальнейшая ARP-08 приёмка не объявляется
+выполненной этой тестовой поставкой.
