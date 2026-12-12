@@ -1,0 +1,7 @@
+{
+  "head": "75c9eb83700ed5a56d9d7870aaa2665e10949363",
+  "head_tree": "d45e28046575f038f29f9f9e73ca0a9562537c0d",
+  "real_index_matches_head": true,
+  "real_index_sha256": "d2d9aa764a047f47c92b9c118922164f2b90d341487b43846d56a95c59bb9e9d",
+  "staging_for_auth00": "Separate GIT_INDEX_FILE at /workspace/scratch/de44819e7379/arp06.index; no ref/commit update"
+}

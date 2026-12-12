@@ -324,7 +324,7 @@ GATES: list[tuple[str, str, str, list[list[str]]]] = [
         [sys.executable, "-m", "pip", "install", "-r", "scripts/auth19/requirements.txt"],
         [sys.executable, "-m", "unittest", "discover", "-s", "tests/unit", "-p", "test_auth19*.py", "-v"],
     ]),
-    ("auth19-postgres", "auth19.yml postgres", "AUTH-19 native trial/OIDC/selection/audit flows", [
+    ("auth19-postgres", "auth19.yml postgres", "AUTH-19 native trial/OIDC/selection/audit + required ARP-06 verified login refusals", [
         [sys.executable, "-m", "pip", "install", "-r", "scripts/auth19/requirements.txt", "-r", "apps/api/requirements.txt"],
         [sys.executable, "scripts/auth19/verify_postgres.py"],
     ]),
@@ -420,7 +420,7 @@ GATES: list[tuple[str, str, str, list[list[str]]]] = [
     ("auth06", "auth06.yml contracts", "AUTH-06 proxy / CSRF / login UI", [
         [sys.executable,"-m","pip","install","-r","scripts/auth06/requirements.txt"],
         ["npm","ci","--ignore-scripts","--no-audit","--no-fund"],
-        ["node","node_modules/jest/bin/jest.js","--ci","--runInBand","packages/ui/server/firstPartyProxy.test.ts","packages/ui/lib/browserTransport.test.ts","packages/ui/lib/authClient.test.ts","packages/ui/lib/auth06SourceBoundary.test.ts","packages/ui/components/LoginScreen.test.tsx","packages/ui/context/AuthContext.test.tsx"],
+        ["node","node_modules/jest/bin/jest.js","--ci","--runInBand","packages/ui/server/firstPartyProxy.test.ts","packages/ui/lib/browserTransport.test.ts","packages/ui/lib/authClient.test.ts","packages/ui/lib/auth06SourceBoundary.test.ts","packages/ui/components/LoginScreen.test.tsx","packages/ui/components/auth19-login.test.tsx","packages/ui/components/arp06-login.test.tsx","packages/ui/context/AuthContext.test.tsx"],
         [sys.executable,"-m","unittest","discover","-s","tests/unit","-p","test_auth06*.py","-v"],
         [sys.executable,"scripts/auth06/generate_proxy_routes.py","--check"],
     ]),

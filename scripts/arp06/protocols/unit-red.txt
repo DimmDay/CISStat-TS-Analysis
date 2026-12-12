@@ -1,0 +1,23 @@
+test_both_native_suites_are_required (tests.unit.test_auth04_arp06.RefusalProjectionTests.test_both_native_suites_are_required) ... FAIL
+test_uniform_foreign_and_bounded_consensus (tests.unit.test_auth04_arp06.RefusalProjectionTests.test_uniform_foreign_and_bounded_consensus) ... ERROR
+
+======================================================================
+ERROR: test_uniform_foreign_and_bounded_consensus (tests.unit.test_auth04_arp06.RefusalProjectionTests.test_uniform_foreign_and_bounded_consensus)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis-arp06/tests/unit/test_auth04_arp06.py", line 7, in test_uniform_foreign_and_bounded_consensus
+    from apps.api.authentication.entry_denial import login_denial_code
+ModuleNotFoundError: No module named 'apps.api.authentication.entry_denial'
+
+======================================================================
+FAIL: test_both_native_suites_are_required (tests.unit.test_auth04_arp06.RefusalProjectionTests.test_both_native_suites_are_required)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis-arp06/tests/unit/test_auth04_arp06.py", line 25, in test_both_native_suites_are_required
+    self.assertEqual(main(),1)
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.007s
+
+FAILED (failures=1, errors=1)

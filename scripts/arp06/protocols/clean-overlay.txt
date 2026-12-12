@@ -1,0 +1,8 @@
+COMMAND scripts/auth00/inventory.py --check
+{"status": "ok", "counts": {"api": 293, "framework": 8, "internal_operation": 45, "legacy_authority": 1, "legacy_widget": 250, "page": 43, "proxy": 2, "renderer": 4, "static_asset": 1, "storage": 20, "task_alias": 4, "transport": 3, "worker": 13}, "entries": 687}
+COMMAND scripts/auth06/check_routes.py
+DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using python library for writing JSON byte strings
+{"status": "ok", "actual_api": 293, "inventory_api": 293, "registry_bindings": 297, "inventory_entries": 687, "added": [], "missing": []}
+COMMAND scripts/auth01/generate.py --check
+AUTH-01 generated OpenAPI/TS parity OK

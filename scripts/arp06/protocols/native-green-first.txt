@@ -1,0 +1,22 @@
+Disposable PostgreSQL16.2; TCP loopback; no production DB.
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+Fugue tests will be initialized with options:
+rootdir: /workspace/scratch/de44819e7379/CISStat-TS-Analysis-arp06
+configfile: pytest.ini
+plugins: fugue-0.9.9, anyio-4.16.0, typeguard-4.7.0, platformdirs-4.14.10
+collected 9 items
+
+tests/integration/test_arp06_login.py .........                          [100%]
+
+=============================== warnings summary ===============================
+../venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  /workspace/scratch/de44819e7379/venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+../venv/lib/python3.12/site-packages/starlette/testclient.py:45
+  /workspace/scratch/de44819e7379/venv/lib/python3.12/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 9 passed, 2 warnings in 13.20s ========================

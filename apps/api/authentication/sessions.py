@@ -13,6 +13,7 @@ from uuid import UUID, uuid4
 
 from .context import VerifiedCredential, auth_error, AuthHTTPException
 from .storage import PostgresAccessStore
+from .entry_denial import login_denial_code
 
 # AUTH-26 revision of the AUTH-04 frozen contract (was absolute 8h / idle 15m):
 # person sessions slide 120 minutes of inactivity under a 12-hour absolute
@@ -379,7 +380,9 @@ class SessionService:
                     for m in members
                 )
             ):
-                auth_error(403, "account_access_denied")
+                auth_error(
+                    403, login_denial_code(c, u["subject_id"], self._now(c), account_id)
+                )
             from apps.api.accounts.entitlements import account_is_active
             if not account_is_active(a, now=self._now(c)):
                 auth_error(403, "account_expired")
@@ -755,7 +758,7 @@ class SessionService:
                     for m in members
                 )
             ):
-                auth_error(403, "account_access_denied")
+                auth_error(403, login_denial_code(c, u["subject_id"], now, account_id))
             from apps.api.accounts.entitlements import account_is_active
 
             if not account_is_active(a, now=now):

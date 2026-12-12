@@ -1,0 +1,10 @@
+{
+  "base": "75c9eb83700ed5a56d9d7870aaa2665e10949363",
+  "existing_entries": 687,
+  "all_entry_values_identical": true,
+  "actual_api": 293,
+  "registry_bindings": 297,
+  "added": [],
+  "missing": [],
+  "review": "auth.entry and auth.external observed descriptions clarified for post-proof refusal; source fingerprints refreshed"
+}

@@ -1,0 +1,9 @@
+test_both_native_suites_are_required (tests.unit.test_auth04_arp06.RefusalProjectionTests.test_both_native_suites_are_required) ... Required native entry suite is empty; no PASS evidence.
+Required native entry suite is empty; no PASS evidence.
+ok
+test_uniform_foreign_and_bounded_consensus (tests.unit.test_auth04_arp06.RefusalProjectionTests.test_uniform_foreign_and_bounded_consensus) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.009s
+
+OK

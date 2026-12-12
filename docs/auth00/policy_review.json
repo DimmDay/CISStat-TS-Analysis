@@ -305,7 +305,7 @@
       ]
     },
     "auth.entry": {
-      "observed": "AUTH-04 explicit HTTPS cookie entry: CSRF issuance or password proof + account membership. Signed host-only CSRF, rate/hash bounds, no password-only ADMIN session; safe 422/no-store. AUTH-05 named ADMIN password proof yields enrollment/login challenge only; no full session before MFA. AUTH-08 selects only active, unexpired Accounts and rechecks half-open Account expiry in session/MFA verification.",
+      "observed": "AUTH-04 explicit HTTPS cookie entry: CSRF issuance or password proof + account membership. Signed host-only CSRF, rate/hash bounds, no password-only ADMIN session; safe 422/no-store. AUTH-05 named ADMIN password proof yields enrollment/login challenge only; no full session before MFA. AUTH-08 selects only active, unexpired Accounts and rechecks half-open Account expiry in session/MFA verification. ARP-06: only after live password proof and active person Identity, existing denied entry gets bounded subject-membership lifecycle categories; foreign/missing explicit UUID remains uniform, no admission/choice/session/MFA relaxation.",
       "target": "Preserve entry/challenge distinction; MFA AUTH-05, full proxy/UI AUTH-06, OIDC AUTH-19. No caller-supplied identity authority.",
       "follow_up": [
         "AUTH-04",
@@ -534,7 +534,7 @@
       ]
     },
     "auth.external": {
-      "observed": "Новые OIDC/email entry endpoints (AUTH-19): OIDC Code+PKCE+state+nonce с binding по issuer+subject; email challenge с keyed-токеном и POST-consume. Ответы uniform, конфигурация выключена по умолчанию, при отсутствии настройки 503.",
+      "observed": "Новые OIDC/email entry endpoints (AUTH-19): OIDC Code+PKCE+state+nonce с binding по issuer+subject; email challenge с keyed-токеном и POST-consume. До proof ответы uniform, конфигурация выключена по умолчанию, при отсутствии настройки 503. ARP-06: after current verified email proof or validated OIDC issuer+subject binding, explain only own membership/Account denial categories; selection rechecks the subject-bound Account. No identity merge, trial renewal, scope/wallet disclosure or session on refusal.",
       "target": "Вход только через проверенную внешнюю identity: RS256 id_token/iss/aud/exp/nb/nonce, одноразовый state, mail scanner не consume (POST-only), email не auto-merge, trial создаёт личный MONO starter Account, ADMIN через OIDC требует локальный MFA-путь (403 mfa_required). Неизвестный binding -- отказ без регистрации.",
       "follow_up": [
         "AUTH-19",
@@ -10453,6 +10453,11 @@
     "packages/ui/lib/personalProfile.test.ts",
     "packages/ui/lib/personalProfile.fixture.ts",
     "scripts/arp05/check_routes.py",
-    "apps/api/accounts/profile_context_contract.py"
+    "apps/api/accounts/profile_context_contract.py",
+    "apps/api/authentication/entry_denial.py",
+    "tests/integration/test_arp06_login.py",
+    "tests/unit/test_auth04_arp06.py",
+    "packages/ui/components/arp06-login.test.tsx",
+    "docs/arp06/login_refusals.md"
   ]
 }

@@ -1478,3 +1478,19 @@ ARP05 HTTP/PG. Missing DSN/empty suite/любые skips — отказ. CI admin
 Native проверяет no-write RO/RR snapshot/concurrent read, approved source allowlist,
 binding/CSRF/owner refusals и expired trial→read→prepare→preview→issue→login→upload.
 Тестовые source capacities не являются production-настройками.
+
+## ARP-06 — понятный отказ после proof (12.12.2026)
+
+`auth04` автоматически включает tests/unit/test_auth04_arp06.py через прежний
+pattern test_auth04*.py: bounded/foreign/mixed refusal и строгий native coverage.
+`auth06` добавляет arp06-login.test.tsx и прежний auth19-login.test.tsx: password/
+email/OIDC/selection сообщения, отсутствие navigate/refresh на отказе, очистка
+старых account choices при смене логина/начале заново и удаление URL secrets.
+`auth19-postgres` и прямой CI scripts/auth19/verify_postgres.py требуют обе
+непустые suites: прежний test_auth19*.py и новый test_arp06_login.py. Missing DSN,
+пустая suite или любой skip — отказ. CI auth19 PG16/18 уже устанавливает полный
+apps/api stack, новые зависимости/workflows не нужны. Старые AUTH04/05/19
+проверки сохраняются; default unit гейт не является native доказательством.
+URL/методы/registry/proxy DTO неизменны. AUTH00 обновляет reviewed sources,
+post-proof observed policy и fingerprints; admission/эффекты прежних entries
+не меняются. ASGI parity и полный дифф entries проверяются отдельно.

@@ -16,9 +16,18 @@ def main():
             file=sys.stderr,
         )
         return 2
-    suite = unittest.defaultTestLoader.discover(
-        str(ROOT / "tests/integration"), pattern="test_auth19*.py"
-    )
+    suites = [
+        unittest.defaultTestLoader.discover(
+            str(ROOT / "tests/integration"), pattern=pattern
+        )
+        for pattern in ("test_auth19*.py", "test_arp06_login.py")
+    ]
+    if not all(s.countTestCases() > 0 for s in suites):
+        print(
+            "Required native entry suite is empty; no PASS evidence.", file=sys.stderr
+        )
+        return 1
+    suite = unittest.TestSuite(suites)
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     return (
         0

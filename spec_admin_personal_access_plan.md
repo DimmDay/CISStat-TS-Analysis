@@ -333,3 +333,19 @@ feature/role/internal overrides не добавляются. Запись/про
 `docs/arp05/individual_profile.md`; применение и приёмка: `docs/arp05/vm.md`.
 Локальные результаты/границы записаны в worklog14; VM rollout и согласованная
 выдача не выполняются автоматически. ARP-06 и итоговая приёмка остаются отдельно.
+
+## 16. ARP-06 — понятный отказ при входе (12.12.2026)
+
+База75c9eb8. Пустой eligible Account selection после проверенного password/email/
+OIDC proof теперь сохраняет причину: expiry, suspended/closed Account, revoked
+own membership, отсутствие привязки либо разные ограничения собственных Accounts.
+Явный foreign/missing UUID не различается; invalid/expired/replayed proof,
+inactive Identity/credential и неизвестный OIDC binding сохраняют общий отказ.
+Чтение причин привязано к проверенному subject и не является новым admission.
+Ресурсный grant/wallet/quota отдельно от login, новый trial/credit не выдаётся.
+Общий UI объясняет обращение к владельцу/администратору и необходимость нового
+периода при expiry, не обещает автоматическое продление. Старый выбор Account
+не остаётся при смене логина/начале заново. Дизайн/риски/матрица:
+docs/arp06/login_refusals.md. Проверки/поставка: worklog/worklog15.md;
+VM-команды и приёмка: docs/arp06/vm.md. Production rollout отдельный coherent
+release трёх образов без миграций; локальные проверки не объявляют VM приёмкой.

@@ -1,0 +1,83 @@
+{
+  "task": "ARP-06",
+  "base_revision": "75c9eb83700ed5a56d9d7870aaa2665e10949363",
+  "manifest": "scripts/arp06/files.txt",
+  "routes": {
+    "added": [],
+    "removed": [],
+    "existing_url_method_guards_unchanged": true,
+    "existing_denials": "Post-proof refusal codes clarified; no new admission"
+  },
+  "ddl": "none",
+  "runtime_writes": "No new lifecycle/resource/wallet writes; successful login retains original writes and denied login original rollback semantics",
+  "deployment": "Coherent API/web/renderer; docs/arp06/vm.md and regular_release/08_december_2026.md",
+  "production_changed": false,
+  "commit_or_push": false,
+  "pgv13_certified": false,
+  "verification": {
+    "native_auth19": {
+      "runner": "scripts/auth19/verify_postgres.py",
+      "postgres": "16.2 TCP loopback disposable",
+      "tests": 62,
+      "skips": 0,
+      "passed": true,
+      "evidence": "scripts/arp06/protocols/native-auth19-final.txt"
+    },
+    "native_admin_resources": {
+      "runner": "scripts/admin_resources/verify_postgres.py",
+      "tests": 72,
+      "skips": 0,
+      "passed": true,
+      "evidence": "scripts/arp06/protocols/native-arp-regression.txt"
+    },
+    "jest": {
+      "success": true,
+      "numPassedTestSuites": 322,
+      "numFailedTestSuites": 0,
+      "numPendingTestSuites": 1,
+      "numPassedTests": 3687,
+      "numFailedTests": 0,
+      "numPendingTests": 2
+    },
+    "gates": [
+      "auth04",
+      "auth05",
+      "auth19",
+      "auth06",
+      "auth01",
+      "admin-resources",
+      "pgv-png-overflow",
+      "rules",
+      "auth00"
+    ],
+    "builds": {
+      "node": "22.23.5",
+      "renderer": true,
+      "embedded": true,
+      "standalone": true,
+      "typecheck_both": true
+    },
+    "vm_rollout_or_ui_acceptance": false,
+    "evidence": "scripts/arp06/protocols/",
+    "auth00": {
+      "unit_tests": 69,
+      "index_parity_pre_and_post": true,
+      "separate_index": true,
+      "real_index_matches_head": true,
+      "discovery_surfaces": 613,
+      "actual_api": 293,
+      "registry_bindings": 297,
+      "inventory_entries": 687,
+      "all_existing_entry_values_identical": true
+    },
+    "clean_base_plus_actual_zip": {
+      "base_revision": "75c9eb83700ed5a56d9d7870aaa2665e10949363",
+      "git_archive_plus_actual_zip": true,
+      "exact_source_byte_parity": true,
+      "inventory_check": true,
+      "actual_asgi_routes_check": true,
+      "auth01_generated_parity": true,
+      "final_delta_allowed": "delivery evidence and worklog append only; no source changes"
+    }
+  }
+}

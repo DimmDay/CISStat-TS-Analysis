@@ -1,0 +1,76 @@
+Disposable PostgreSQL16.2; TCP loopback; no production DB.
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+Fugue tests will be initialized with options:
+rootdir: /workspace/scratch/de44819e7379/CISStat-TS-Analysis-arp06
+configfile: pytest.ini
+plugins: fugue-0.9.9, anyio-4.16.0, typeguard-4.7.0, platformdirs-4.14.10
+collected 9 items
+
+tests/integration/test_arp06_login.py F..FFFF.F                          [100%]
+
+=================================== FAILURES ===================================
+_ EntryRefusalHTTPTests.test_email_valid_token_and_otp_show_expiry_bad_proofs_do_not _
+tests/integration/test_arp06_login.py:261: in test_email_valid_token_and_otp_show_expiry_bad_proofs_do_not
+    self.deny(
+tests/integration/test_arp06_login.py:90: in deny
+    self.assertEqual(r.json()["detail"]["code"], code)
+E   AssertionError: 'account_access_denied' != 'account_expired'
+E   - account_access_denied
+E   + account_expired
+_ EntryRefusalHTTPTests.test_mixed_blockers_and_active_multiple_choices_are_distinct _
+tests/integration/test_arp06_login.py:230: in test_mixed_blockers_and_active_multiple_choices_are_distinct
+    self.deny(self.login_response(), "login_accounts_unavailable")
+tests/integration/test_arp06_login.py:90: in deny
+    self.assertEqual(r.json()["detail"]["code"], code)
+E   AssertionError: 'account_access_denied' != 'login_accounts_unavailable'
+E   - account_access_denied
+E   + login_accounts_unavailable
+_ EntryRefusalHTTPTests.test_no_membership_and_own_revoked_membership_are_explained _
+tests/integration/test_arp06_login.py:213: in test_no_membership_and_own_revoked_membership_are_explained
+    self.deny(
+tests/integration/test_arp06_login.py:90: in deny
+    self.assertEqual(r.json()["detail"]["code"], code)
+E   AssertionError: 'account_access_denied' != 'login_account_missing'
+E   - account_access_denied
+E   + login_account_missing
+_ EntryRefusalHTTPTests.test_oidc_signature_and_subject_binding_precede_account_reasons _
+tests/integration/test_arp06_login.py:287: in test_oidc_signature_and_subject_binding_precede_account_reasons
+    self.deny(r, "account_expired")
+tests/integration/test_arp06_login.py:90: in deny
+    self.assertEqual(r.json()["detail"]["code"], code)
+E   AssertionError: 'account_access_denied' != 'account_expired'
+E   - account_access_denied
+E   + account_expired
+_ EntryRefusalHTTPTests.test_password_implicit_and_explicit_expiry_suspension_closure _
+tests/integration/test_arp06_login.py:153: in test_password_implicit_and_explicit_expiry_suspension_closure
+    self.deny(
+tests/integration/test_arp06_login.py:90: in deny
+    self.assertEqual(r.json()["detail"]["code"], code)
+E   AssertionError: 'account_access_denied' != 'account_expired'
+E   - account_access_denied
+E   + account_expired
+_ TrialRefusalHTTPTests.test_repeated_verified_email_never_renews_expired_trial_or_credits _
+tests/integration/test_arp06_login.py:434: in test_repeated_verified_email_never_renews_expired_trial_or_credits
+    self.assertEqual(r.json()["detail"]["code"], "account_expired")
+E   AssertionError: 'account_access_denied' != 'account_expired'
+E   - account_access_denied
+E   + account_expired
+=============================== warnings summary ===============================
+../venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  /workspace/scratch/de44819e7379/venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+../venv/lib/python3.12/site-packages/starlette/testclient.py:45
+  /workspace/scratch/de44819e7379/venv/lib/python3.12/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_arp06_login.py::EntryRefusalHTTPTests::test_email_valid_token_and_otp_show_expiry_bad_proofs_do_not
+FAILED tests/integration/test_arp06_login.py::EntryRefusalHTTPTests::test_mixed_blockers_and_active_multiple_choices_are_distinct
+FAILED tests/integration/test_arp06_login.py::EntryRefusalHTTPTests::test_no_membership_and_own_revoked_membership_are_explained
+FAILED tests/integration/test_arp06_login.py::EntryRefusalHTTPTests::test_oidc_signature_and_subject_binding_precede_account_reasons
+FAILED tests/integration/test_arp06_login.py::EntryRefusalHTTPTests::test_password_implicit_and_explicit_expiry_suspension_closure
+FAILED tests/integration/test_arp06_login.py::TrialRefusalHTTPTests::test_repeated_verified_email_never_renews_expired_trial_or_credits
+=================== 6 failed, 3 passed, 2 warnings in 13.97s ===================

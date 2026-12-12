@@ -1,0 +1,201 @@
+(node:6) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  console.error
+    Warning: An update to LoginScreen inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+        at LoginScreen (/workspace/scratch/de44819e7379/CISStat-TS-Analysis-arp06/packages/ui/components/LoginScreen.tsx:14:3)
+        at AuthProvider (/workspace/scratch/de44819e7379/CISStat-TS-Analysis-arp06/packages/ui/context/AuthContext.tsx:24:3)
+
+      160 |     }
+      161 |     if (value.status === "account_required") {
+    > 162 |       setAccounts(value.accounts);
+          |       ^
+      163 |       setAccount(value.accounts[0]?.account_id ?? "");
+      164 |       return;
+      165 |     }
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at result (packages/ui/components/LoginScreen.tsx:162:7)
+      at packages/ui/components/LoginScreen.tsx:294:13
+      at action (packages/ui/components/LoginScreen.tsx:134:7)
+
+  console.error
+    Warning: An update to LoginScreen inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+        at LoginScreen (/workspace/scratch/de44819e7379/CISStat-TS-Analysis-arp06/packages/ui/components/LoginScreen.tsx:14:3)
+        at AuthProvider (/workspace/scratch/de44819e7379/CISStat-TS-Analysis-arp06/packages/ui/context/AuthContext.tsx:24:3)
+
+      161 |     if (value.status === "account_required") {
+      162 |       setAccounts(value.accounts);
+    > 163 |       setAccount(value.accounts[0]?.account_id ?? "");
+          |       ^
+      164 |       return;
+      165 |     }
+      166 |     setChallenge(null);
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at result (packages/ui/components/LoginScreen.tsx:163:7)
+      at packages/ui/components/LoginScreen.tsx:294:13
+      at action (packages/ui/components/LoginScreen.tsx:134:7)
+
+FAIL packages/ui/components/arp06-login.test.tsx
+  ● changing username discards account choices disclosed by the previous verified login
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <option value="previous-private-account">Previous verified account</option> instead
+
+      31 |  form();await password();await screen.findByText('Previous verified account');
+      32 |  fireEvent.change(screen.getByLabelText('Логин'),{target:{value:'another-person'}});
+    > 33 |  expect(screen.queryByText('Previous verified account')).not.toBeInTheDocument();
+         |                                                              ^
+      34 |  fireEvent.change(screen.getByLabelText('Пароль'),{target:{value:'second-password'}});fireEvent.click(screen.getByRole('button',{name:'Войти'}));await screen.findByRole('alert');
+      35 |  expect(command.mock.calls[1][1]).not.toHaveProperty('account_id');
+      36 | });
+
+      at Object.<anonymous> (packages/ui/components/arp06-login.test.tsx:33:62)
+
+  ● external account refusal can restart without retaining the previous proved identity choices
+
+    Unable to find an element with the text: Previous verified account. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-busy[39m=[32m"false"[39m
+          [33mclass[39m=[32m"mx-auto max-w-lg space-y-5 rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<h1[39m
+              [33mclass[39m=[32m"text-2xl font-semibold text-neutral-900"[39m
+            [36m>[39m
+              [0mВход в CISStat DataTime Lab[0m
+            [36m</h1>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"mt-2 text-sm text-neutral-600"[39m
+            [36m>[39m
+              [0mЛичная учётная запись для работы с платформой[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-sm text-red-700"[39m
+            [33mrole[39m=[32m"alert"[39m
+          [36m>[39m
+            [0mВход не подтверждён. Проверьте данные и повторите попытку.[0m
+          [36m</p>[39m
+          [36m<form[39m
+            [33mclass[39m=[32m"space-y-4"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"block space-y-2"[39m
+            [36m>[39m
+              [0mЛогин[0m
+              [36m<input[39m
+                [33mautocomplete[39m=[32m"username"[39m
+                [33mclass[39m=[32m"w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand"[39m
+                [33mmaxlength[39m=[32m"128"[39m
+                [33mname[39m=[32m"username"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"block space-y-2"[39m
+            [36m>[39m
+              [0mПароль[0m
+              [36m<input[39m
+                [33mautocomplete[39m=[32m"current-password"[39m
+                [33mclass[39m=[32m"w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand"[39m
+                [33mmaxlength[39m=[32m"1024"[39m
+                [33mname[39m=[32m"password"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mtype[39m=[32m"password"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</label>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"rounded-lg bg-brand px-4 py-2 text-white disabled:opacity-50"[39m
+            [36m>[39m
+              [0mВойти[0m
+            [36m</button>[39m
+          [36m</form>[39m
+          [36m<form[39m
+            [33mclass[39m=[32m"space-y-2"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"w-full rounded-lg border border-neutral-300 bg-white px-4 py-2 text-neutral-900 disabled:opacity-50"[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mВойти через корпоративный SSO[0m
+            [36m</button>[39m
+          [36m</form>[39m
+          [36m<form[39m
+            [33mclass[39m=[32m"space-y-2"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"block space-y-2 text-sm"[39m
+            [36m>[39m
+              [0mВход по email[0m
+              [36m<input[39m
+                [33mautocomplete[39m=[32m"email"[39m
+                [33mclass[39m=[32m"w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand"[39m
+                [33mmaxlength[39m=[32m"320"[39m
+                [33mname[39m=[32m"email"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mtype[39m=[32m"email"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</label>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"w-full rounded-lg border border-neutral-300 bg-white px-4 py-2 text-neutral-900 disabled:opacity-50"[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mОтправить письмо для входа[0m
+            [36m</button>[39m
+          [36m</form>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      39 |  window.history.replaceState(null,'','/login?code=PRIVATE-code&state=PRIVATE-state');
+      40 |  command.mockResolvedValueOnce({status:'account_required',accounts:[{account_id:'previous-private-account',label:'Previous verified account'}],selection_token:'k1_'+'A'.repeat(43)});
+    > 41 |  form();await screen.findByText('Previous verified account');
+         |                      ^
+      42 |  fireEvent.click(screen.getByRole('button',{name:'Начать заново'}));
+      43 |  expect(await screen.findByLabelText('Логин')).toBeInTheDocument();expect(screen.queryByText('Previous verified account')).not.toBeInTheDocument();
+      44 | });
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (packages/ui/components/arp06-login.test.tsx:41:22)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 9 passed, 11 total
+Snapshots:   0 total
+Time:        4.601 s
+Ran all test suites within paths "packages/ui/components/arp06-login.test.tsx".

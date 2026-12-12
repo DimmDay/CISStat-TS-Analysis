@@ -12,6 +12,7 @@ from datetime import timedelta
 from uuid import UUID, uuid4
 
 from .context import auth_error
+from .entry_denial import login_denial_code
 from .providers.oidc import OidcConfig, OidcProvider, ProviderMismatch, ProviderUnavailable
 from .sessions import (
     AccountChoices,
@@ -191,7 +192,7 @@ class OidcService(SessionService):
             now = self._now(c)
             kind, value = available_accounts(tx, u["subject_id"], now)
             if kind == "none" or (kind == "single" and value is None):
-                auth_error(403, "account_access_denied")
+                auth_error(403, login_denial_code(c, u["subject_id"], now))
             if kind == "multiple":
                 token = self._insert_select_state(
                     c, "oidc_select", origin, now, u["subject_id"]

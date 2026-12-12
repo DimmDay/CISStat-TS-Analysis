@@ -149,3 +149,95 @@ Commit/push агентом не выполнялись.
 Проверка документационной поставки: git diff --check PASS; actual ASGI/AUTH00
 parity PASS — API293/inventory293, bindings297, entries687, added/missing[].
 Runtime source fence и основной Git index неизменны.
+
+---
+
+## ARP-06 — понятный отказ при входе (12.12.2026)
+
+Синхронизация по прямому заданию тимлида: точный main ref
+75c9eb83700ed5a56d9d7870aaa2665e10949363. Создан отдельный detached worktree;
+старый checkout с результатами ARP05 сохранён. Commit/push агентом не выполнялись.
+В этой ревизии текущий журнал перенесён в worklog15; продолжена именно эта
+история, весь исходный префикс журнала сохранён побайтно. Прочитаны AGENTS.md,
+план, текущая auth/session/external-entry цепочка и регламент штатного релиза.
+Проект/точки изменения/риски составлены до кода в docs/arp06/login_refusals.md.
+
+Проблема: available_accounts правильно отсекает expired/suspended/closed Account,
+но пустой результат терял причину и выдавал общий account_access_denied.
+Общий private login_denial_code теперь на уже принятом решении об отказе
+читает только own subject→membership→Account: expiry, suspended/closed, revoked
+membership, отсутствие привязки либо mixed blockers. Явный чужой/несуществующий
+UUID одинаково запрещён. SQL параметризован, DISTINCT выдаёт только ограниченные
+CASE-категории; названия/UUID/ресурсные факты в ответ не добавляются.
+
+Чтение применяется после live password/Identity проверки либо корректного email
+proof/OIDC claims+binding, а также после origin/TTL/subject-bound selection.
+Неверный proof/неактивная Identity/неизвестный OIDC binding не раскрывает Account.
+MFA, CSRF, rate limits, valid-account selection, cookies/session issuance и
+ошибочные UoW rollback сохранены. Reader никогда не выдаёт admission. Ошибка
+failed email consume по-прежнему откатывает consume в транзакции; успешные
+consume/selection одноразовы. Повторный корректный expired email proof получает
+отказ и не создаёт trial/период/credit. Изменять consumption-on-refusal контракт
+вне этой задачи не стали.
+
+Общий authClient объясняет причины и для expiry — необходимость нового периода
+через владельца/администратора, без обещания автоматического продления.
+LoginScreen не выполняет navigate/refresh на refusal; смена логина сбрасывает
+предыдущие own account choices/UUID, внешний selection имеет «Начать заново».
+Raw server messages и секреты не отображаются. Обе оболочки используют этот UI.
+Активный Account с expired grant продолжает входить; научная операция отдельно
+проверяет scope. Не изменены CU/trial receipt/lots/postings/claims/reservations,
+старые uncertain/holds, квоты и выпуск административного периода.
+
+TDD и локальные результаты (протоколы scripts/arp06/protocols):
+- Исходные RED: UI 8 fail/1 pass; native PostgreSQL 6 fail/3 pass; unit выявил
+  отсутствие reader и недопустимое принятие пустого нового native-корпуса.
+  Дополнительные RED выявили stale Account choices и отсутствие restart.
+- Итоговый strict AUTH19 runner: 62 tests OK, 0 skips; из них 10 новых native
+  ARP06. Реальные PostgreSQL16.2 TCP loopback и ASGI; mail/IdP HTTP transport
+  controlled, RS256 signatures/issuer/audience/nonce validation реальные.
+  Проверены inclusive expiry boundary, password/email/OIDC/selection, foreign
+  vs random UUID, неправильный/expired/replayed proof, CSRF/Origin, inactive
+  Identity, несколько Accounts, отсутствие SID/renewal, repeated trial history.
+- Strict admin_resources native: 72 tests OK, 0 skips; ARP00–05 и named ADMIN/MFA
+  регрессии зелёные. Production DB/секреты/учётные данные не использовались.
+- Полный Jest: 322 passed suites / 3687 passed tests, 0 failures; прежние
+  1 skipped suite / 2 skipped tests не выдаются за новую native-проверку.
+- Scoped local_gates: auth04 (22 unit), auth05 (4), auth19 (19), auth06
+  (52 UI +3 unit), auth01 (26 unit × default/CP1251/CP1252 и generated parity),
+  admin-resources (61 unit+62 UI), pgv-png-overflow и rules PASS. Сам scoped
+  запуск без live DSN корректно пишет, что native не проверен; отдельные два
+  strict native запуска выше являются фактическим PostgreSQL evidence.
+- Node22.23.5: renderer build, typecheck обеих оболочек, embedded и standalone
+  production build PASS. Полный CI/Windows runners/PG18 здесь не запускались;
+  будущий зелёный GitHub CI и VM приёмка отдельно.
+
+Роуты проверены фактически: API293/inventory293, registry bindings297, entries687,
+added/missing[]. Все687 существующих entries равны базе; новые URL/method/DTO/
+proxy allowlist/guards не вводились. Изменён контракт объяснения существующего
+отказа после proof. AUTH00 observed review для auth.entry/auth.external уточнён,
+добавлены reviewed sources и обновлены inventory fingerprints/Markdown карта.
+AUTH01 generated registry/TS и proxy parity PASS. Local_gates включает новый
+UI-корпус; существующий CI AUTH19 PG16/18 вызывает обе обязательные непустые
+suites, skip или пустая suite не считаются PASS.
+
+Новых DDL/миграций/ENV/secrets нет. На VM нужны новые API/web и по регламенту
+полный coherent release API/web/renderer; команды и UI-приёмка docs/arp06/vm.md,
+полная последовательность regular_release/08_december_2026.md §§4–17. Base-only
+Compose recreate запрещён регламентом, baseline/IPC/исторические8 uncertain
+сохраняются. Задача не выдаёт новый период и не снимает финансовые блокировки.
+До commit/push тимлида и зелёного CI VM не изменялась. PGV13/14 certification
+не заявляется. Поставка — только текущие changed/new пути из scripts/arp06/files.txt,
+включая полный worklog15, дизайн, проверки, README VM, pack helper и delivery.json.
+
+Финальный AUTH00: 69 unit tests OK; pre/post INDEX parity OK (613 discovery
+surfaces). Для снимка использован отдельный временный GIT_INDEX_FILE; основной
+index совпадает с HEAD, refs не изменялись. Полная reviewed inventory/source
+parity и inventory --check PASS; git diff --check PASS.
+
+Проверка поставки: чистый git archive базы75c9eb8 + фактически созданный ZIP;
+все members/source bytes совпадают, inventory --check, actual ASGI check_routes
+(API293/bindings297/entries687, added/missing[]) и AUTH01 generated parity PASS.
+После этой проверки изменены только delivery evidence и эта запись журнала;
+проверенный runtime source не менялся. Финальный ZIP собирается helper-ом с
+каноническим manifest, проверкой CRC/exact members/source byte parity.

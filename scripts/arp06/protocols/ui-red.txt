@@ -1,0 +1,160 @@
+(node:8) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL packages/ui/components/arp06-login.test.tsx
+  ● password denial account_expired is clear without issuing or navigating
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      /новый период доступа/
+    Received:
+      Срок доступа аккаунта истёк. Обратитесь к владельцу или администратору.
+
+      13 |  ['account_expired',/новый период доступа/],['account_suspended',/приостановлен/],['account_closed',/закрыт/],['login_membership_revoked',/Участие.*отозвано/],['login_account_missing',/нет привязанного аккаунта/],['login_accounts_unavailable',/Нет доступного аккаунта/],
+      14 | ])('password denial %s is clear without issuing or navigating',async(code,text)=>{
+    > 15 |  command.mockRejectedValueOnce(new AuthFailure(403,code as string));const nav=form();await password();expect(await screen.findByRole('alert')).toHaveTextContent(text as RegExp);expect(nav).not.toHaveBeenCalled();expect(me).toHaveBeenCalledTimes(1);expect(screen.getByLabelText('Пароль')).toHaveValue('');
+         |                                                                                                                                                ^
+      16 | });
+      17 | test('email expiry is not a wrong-code message and cannot auto-start another trial',async()=>{
+      18 |  command.mockResolvedValueOnce({status:'email_sent'}).mockRejectedValueOnce(new AuthFailure(403,'account_expired'));
+
+      at packages/ui/components/arp06-login.test.tsx:15:144
+
+  ● password denial account_suspended is clear without issuing or navigating
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      /приостановлен/
+    Received:
+      Сервис входа временно недоступен. Повторите попытку.
+
+      13 |  ['account_expired',/новый период доступа/],['account_suspended',/приостановлен/],['account_closed',/закрыт/],['login_membership_revoked',/Участие.*отозвано/],['login_account_missing',/нет привязанного аккаунта/],['login_accounts_unavailable',/Нет доступного аккаунта/],
+      14 | ])('password denial %s is clear without issuing or navigating',async(code,text)=>{
+    > 15 |  command.mockRejectedValueOnce(new AuthFailure(403,code as string));const nav=form();await password();expect(await screen.findByRole('alert')).toHaveTextContent(text as RegExp);expect(nav).not.toHaveBeenCalled();expect(me).toHaveBeenCalledTimes(1);expect(screen.getByLabelText('Пароль')).toHaveValue('');
+         |                                                                                                                                                ^
+      16 | });
+      17 | test('email expiry is not a wrong-code message and cannot auto-start another trial',async()=>{
+      18 |  command.mockResolvedValueOnce({status:'email_sent'}).mockRejectedValueOnce(new AuthFailure(403,'account_expired'));
+
+      at packages/ui/components/arp06-login.test.tsx:15:144
+
+  ● password denial account_closed is clear without issuing or navigating
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      /закрыт/
+    Received:
+      Сервис входа временно недоступен. Повторите попытку.
+
+      13 |  ['account_expired',/новый период доступа/],['account_suspended',/приостановлен/],['account_closed',/закрыт/],['login_membership_revoked',/Участие.*отозвано/],['login_account_missing',/нет привязанного аккаунта/],['login_accounts_unavailable',/Нет доступного аккаунта/],
+      14 | ])('password denial %s is clear without issuing or navigating',async(code,text)=>{
+    > 15 |  command.mockRejectedValueOnce(new AuthFailure(403,code as string));const nav=form();await password();expect(await screen.findByRole('alert')).toHaveTextContent(text as RegExp);expect(nav).not.toHaveBeenCalled();expect(me).toHaveBeenCalledTimes(1);expect(screen.getByLabelText('Пароль')).toHaveValue('');
+         |                                                                                                                                                ^
+      16 | });
+      17 | test('email expiry is not a wrong-code message and cannot auto-start another trial',async()=>{
+      18 |  command.mockResolvedValueOnce({status:'email_sent'}).mockRejectedValueOnce(new AuthFailure(403,'account_expired'));
+
+      at packages/ui/components/arp06-login.test.tsx:15:144
+
+  ● password denial login_membership_revoked is clear without issuing or navigating
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      /Участие.*отозвано/
+    Received:
+      Сервис входа временно недоступен. Повторите попытку.
+
+      13 |  ['account_expired',/новый период доступа/],['account_suspended',/приостановлен/],['account_closed',/закрыт/],['login_membership_revoked',/Участие.*отозвано/],['login_account_missing',/нет привязанного аккаунта/],['login_accounts_unavailable',/Нет доступного аккаунта/],
+      14 | ])('password denial %s is clear without issuing or navigating',async(code,text)=>{
+    > 15 |  command.mockRejectedValueOnce(new AuthFailure(403,code as string));const nav=form();await password();expect(await screen.findByRole('alert')).toHaveTextContent(text as RegExp);expect(nav).not.toHaveBeenCalled();expect(me).toHaveBeenCalledTimes(1);expect(screen.getByLabelText('Пароль')).toHaveValue('');
+         |                                                                                                                                                ^
+      16 | });
+      17 | test('email expiry is not a wrong-code message and cannot auto-start another trial',async()=>{
+      18 |  command.mockResolvedValueOnce({status:'email_sent'}).mockRejectedValueOnce(new AuthFailure(403,'account_expired'));
+
+      at packages/ui/components/arp06-login.test.tsx:15:144
+
+  ● password denial login_account_missing is clear without issuing or navigating
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      /нет привязанного аккаунта/
+    Received:
+      Сервис входа временно недоступен. Повторите попытку.
+
+      13 |  ['account_expired',/новый период доступа/],['account_suspended',/приостановлен/],['account_closed',/закрыт/],['login_membership_revoked',/Участие.*отозвано/],['login_account_missing',/нет привязанного аккаунта/],['login_accounts_unavailable',/Нет доступного аккаунта/],
+      14 | ])('password denial %s is clear without issuing or navigating',async(code,text)=>{
+    > 15 |  command.mockRejectedValueOnce(new AuthFailure(403,code as string));const nav=form();await password();expect(await screen.findByRole('alert')).toHaveTextContent(text as RegExp);expect(nav).not.toHaveBeenCalled();expect(me).toHaveBeenCalledTimes(1);expect(screen.getByLabelText('Пароль')).toHaveValue('');
+         |                                                                                                                                                ^
+      16 | });
+      17 | test('email expiry is not a wrong-code message and cannot auto-start another trial',async()=>{
+      18 |  command.mockResolvedValueOnce({status:'email_sent'}).mockRejectedValueOnce(new AuthFailure(403,'account_expired'));
+
+      at packages/ui/components/arp06-login.test.tsx:15:144
+
+  ● password denial login_accounts_unavailable is clear without issuing or navigating
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      /Нет доступного аккаунта/
+    Received:
+      Сервис входа временно недоступен. Повторите попытку.
+
+      13 |  ['account_expired',/новый период доступа/],['account_suspended',/приостановлен/],['account_closed',/закрыт/],['login_membership_revoked',/Участие.*отозвано/],['login_account_missing',/нет привязанного аккаунта/],['login_accounts_unavailable',/Нет доступного аккаунта/],
+      14 | ])('password denial %s is clear without issuing or navigating',async(code,text)=>{
+    > 15 |  command.mockRejectedValueOnce(new AuthFailure(403,code as string));const nav=form();await password();expect(await screen.findByRole('alert')).toHaveTextContent(text as RegExp);expect(nav).not.toHaveBeenCalled();expect(me).toHaveBeenCalledTimes(1);expect(screen.getByLabelText('Пароль')).toHaveValue('');
+         |                                                                                                                                                ^
+      16 | });
+      17 | test('email expiry is not a wrong-code message and cannot auto-start another trial',async()=>{
+      18 |  command.mockResolvedValueOnce({status:'email_sent'}).mockRejectedValueOnce(new AuthFailure(403,'account_expired'));
+
+      at packages/ui/components/arp06-login.test.tsx:15:144
+
+  ● email expiry is not a wrong-code message and cannot auto-start another trial
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      /новый период доступа/
+    Received:
+      Срок доступа аккаунта истёк. Обратитесь к владельцу или администратору.
+
+      18 |  command.mockResolvedValueOnce({status:'email_sent'}).mockRejectedValueOnce(new AuthFailure(403,'account_expired'));
+      19 |  const nav=form();fireEvent.change(await screen.findByLabelText('Вход по email'),{target:{value:'proof@example.test'}});fireEvent.click(screen.getByRole('button',{name:'Отправить письмо для входа'}));fireEvent.change(await screen.findByLabelText('Код из письма'),{target:{value:'12345678'}});fireEvent.click(screen.getByRole('button',{name:'Подтвердить код'}));
+    > 20 |  expect(await screen.findByRole('alert')).toHaveTextContent(/новый период доступа/);expect(screen.queryByText(/Код неверен/)).not.toBeInTheDocument();expect(nav).not.toHaveBeenCalled();expect(command.mock.calls.map(c=>c[0])).toEqual(['email/start','email/consume']);expect(screen.getByLabelText('Код из письма')).toHaveValue('');
+         |                                           ^
+      21 | });
+      22 | test('OIDC verified refusal is rendered without redirecting as authenticated',async()=>{
+      23 |  window.history.replaceState(null,'','/login?code=PRIVATE-code&state=PRIVATE-state');command.mockRejectedValueOnce(new AuthFailure(403,'login_membership_revoked'));const nav=form();expect(await screen.findByRole('alert')).toHaveTextContent(/Участие.*отозвано/);expect(nav).not.toHaveBeenCalled();expect(window.location.search).not.toContain('PRIVATE');
+
+      at Object.<anonymous> (packages/ui/components/arp06-login.test.tsx:20:43)
+
+  ● OIDC verified refusal is rendered without redirecting as authenticated
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      /Участие.*отозвано/
+    Received:
+      Сервис входа временно недоступен. Повторите попытку.
+
+      21 | });
+      22 | test('OIDC verified refusal is rendered without redirecting as authenticated',async()=>{
+    > 23 |  window.history.replaceState(null,'','/login?code=PRIVATE-code&state=PRIVATE-state');command.mockRejectedValueOnce(new AuthFailure(403,'login_membership_revoked'));const nav=form();expect(await screen.findByRole('alert')).toHaveTextContent(/Участие.*отозвано/);expect(nav).not.toHaveBeenCalled();expect(window.location.search).not.toContain('PRIVATE');
+         |                                                                                                                                                                                                                               ^
+      24 | });
+      25 | test('unverified generic refusal does not claim expiration or show raw server text',async()=>{
+      26 |  command.mockRejectedValueOnce(new AuthFailure(401,'PRIVATE-server-detail'));form();await password();const alert=await screen.findByRole('alert');expect(alert).toHaveTextContent(/Вход не подтверждён/);expect(alert).not.toHaveTextContent(/истёк|PRIVATE|приостановлен/);
+
+      at Object.<anonymous> (packages/ui/components/arp06-login.test.tsx:23:223)
+
+Test Suites: 1 failed, 1 total
+Tests:       8 failed, 1 passed, 9 total
+Snapshots:   0 total
+Time:        4.099 s
+Ran all test suites within paths "packages/ui/components/arp06-login.test.tsx".

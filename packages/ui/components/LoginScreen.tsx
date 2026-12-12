@@ -320,6 +320,8 @@ export function LoginScreen({
     setSeed("");
     setCode("");
     setPassword("");
+    setAccounts([]);
+    setAccount("");
     setCodes([]);
     setRecovery(false);
     setError("");
@@ -539,6 +541,9 @@ export function LoginScreen({
           <button className={button} disabled={busy}>
             Продолжить
           </button>
+          <button type="button" className="block text-sm text-neutral-600 underline" disabled={busy} onClick={reset}>
+            Начать заново
+          </button>
         </form>
       ) : linkToken ? (
         <form onSubmit={confirmLink} className="space-y-4">
@@ -594,7 +599,12 @@ export function LoginScreen({
                 autoComplete="username"
                 className={input}
                 value={login}
-                onChange={(e) => setLogin(e.target.value)}
+                onChange={(e) => {
+                  setLogin(e.target.value);
+                  setAccounts([]);
+                  setAccount("");
+                  setError("");
+                }}
                 maxLength={128}
                 required
                 disabled={busy}

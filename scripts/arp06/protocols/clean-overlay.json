@@ -1,0 +1,9 @@
+{
+  "base_revision": "75c9eb83700ed5a56d9d7870aaa2665e10949363",
+  "git_archive_plus_actual_zip": true,
+  "exact_source_byte_parity": true,
+  "inventory_check": true,
+  "actual_asgi_routes_check": true,
+  "auth01_generated_parity": true,
+  "final_delta_allowed": "delivery evidence and worklog append only; no source changes"
+}

@@ -1,0 +1,8 @@
+(node:19) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Test Suites: 4 passed, 4 total
+Tests:       31 passed, 31 total
+Snapshots:   0 total
+Time:        4.914 s
+Ran all test suites within paths "packages/ui/components/arp06-login.test.tsx", "packages/ui/components/auth19-login.test.tsx", "packages/ui/components/LoginScreen.test.tsx", "packages/ui/lib/authClient.test.ts".
