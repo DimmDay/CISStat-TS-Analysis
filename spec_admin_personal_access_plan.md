@@ -6,6 +6,11 @@
 
 # AUTH — индивидуальный доступ и квоты через администратора
 
+> ARP-08 (база8dc27b8): добавлены обязательный сводный contract/SQL/delivery
+> verifier, reviewed wire baseline и программа фактической VM-приёмки.
+> Runtime/новые миграции не меняются. Техническая поставка и funded production
+> приёмка учитываются раздельно; новая выдача без согласованных параметров pending.
+
 Дата: 10.12.2026, Москва. Исследованная ревизия:
 `d4de4ceca2d8d5488cca706b67bee2b8a8a074bb`.
 Статус исходного исследования: план без реализации. Обновление 10.12.2026:
@@ -377,3 +382,29 @@ local_gates обновлены; registry/DTO/proxy прежние. ZIP/пров�
 rollout не нужен. Выдача production периода требует отдельно согласованного
 Account/profile/funding/window; дальнейшая ARP-08 приёмка не объявляется
 выполненной этой тестовой поставкой.
+
+## 18. ARP-08 — контракты, поставка и VM-приёмка (12.12.2026)
+
+База8dc27b8f080cdb3e00d9c6931c6e6a629e00f7f1. В existing admin-resources gate
+добавлен scripts/arp08/verify.py --check: actual ASGI/proxy/AUTH00,
+AUTH01 registry/DTOs, ARP01 schemas/examples, exact wire семи admin/resources
+маршрутов и32 referenced schemas; reviewed baseline всех40 SQL-файлов сохраняет
+старые checksum. --check baseline не перегенерирует. Новый workflow/dependency,
+HTTP endpoint и runtime migration не нужны. Unit guards проверяют nested
+contract drift, отсутствующие refs, SQL mutation/name drift, Windows newlines
+и canonical/case-safe/no-traversal/no-symlink manifest; ZIP packer использует
+тот же validator и проверяет CRC/exact members/byte parity.
+
+Поставка/gates/build/native evidence — worklog15 и scripts/arp08/protocols.
+GitHub base CI проверен отдельно:50 successful push runs, ключевые PG16/18/
+Windows jobs успешны; CI нового ARP08 commit остаётся отдельной проверкой.
+Дизайн/риски: docs/arp08/design.md. Manifest: scripts/arp08/files.txt.
+
+VM workflow: docs/arp08/vm.md и pending-шаблон акта. Последний принятый coherent
+runtime1d62a147 сохраняется; с тех пор tests/gates/docs не меняли source inputs
+образов. Rebuild/recreate ради ARP08 не нужен. Свежие schema/runtime snapshot,
+image IDs/live/HTTP и UI проверяет оператор. Funded acceptance требует отдельно
+согласованных target/profile/source/UTC/envelope/credit, реального issue receipt,
+readback и научной операции/PNG. Исторический smoke и локальный native не
+подменяют production выдачу. Старые history/uncertain/holds сохраняются;
+PGV certification отдельна. Статус funded VM-приёмки пока pending.

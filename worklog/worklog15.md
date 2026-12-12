@@ -513,3 +513,85 @@ Runtime/научный код/Docker COPY inputs/SQL/ENV/credentials прежн�
 members/CRC/byte parity и применение ZIP на проверенную GitHub baseline;
 inventory/check_routes/AUTH01 и no-pytest unit повторяются на overlay.
 Git diff --check PASS; test/runtime sources после верификации не изменяются.
+
+---
+
+## ARP-08 — контракты, поставка и программа VM-приёмки (12.12.2026)
+
+По прямому заданию тимлида выполнены fetch точного
+8dc27b8f080cdb3e00d9c6931c6e6a629e00f7f1 и отдельный detached worktree
+CISStat-TS-Analysis-arp08. Прежние dirty trees/поставки сохранены. Изучены
+AGENTS.md, полный план и ARP-04/05/06/07/CI/release контуры. Проектирование,
+точки изменения и риски до реализации: docs/arp08/design.md. Main/index не
+переключались; commit/push агентом не выполнялись. Полная предыдущая committed
+история worklog15 сохранена побайтно.
+
+GitHub connector проверил base8dc27b8:50 successful completed push workflows.
+Для admin-resources, AUTH19, AUTH06 отдельно прочитаны jobs PG16/18 и Ubuntu/
+Windows contracts; AUTH00/AUTH01/Jest OS jobs успешны. Сохранены IDs/результаты
+в protocols/github-base-ci.json. Это CI только исходной базы, не будущего
+ARP08 commit, который должен пройти свой CI после commit/push тимлида.
+
+Добавлен scripts/arp08/verify.py --check в обязательный admin-resources gate:
+actual ASGI/proxy/AUTH00; AUTH01 generated DTO/registry; ARP01 schemas/examples;
+reviewed wire snapshot7 admin/resources paths со всеми32 referenced schemas;
+SHA256 normal-LF всех40 существующих SQL. Baseline закреплён на exact8dc27b8,
+--check ничего не генерирует. Новый endpoint/DTO/guard и новая миграция не
+потребовались. Проверка не подключается к DB/Docker, не читает credentials.
+Её PASS явно содержит vm_accepted=false и не является production актом.
+
+TDD: четыре новых unit tests сначала RED (verifier отсутствует), затем отдельный
+RED unsafe/case-alias manifest paths, после реализации GREEN. Проверяются nested
+schema drift/transitive refs, unresolved references, изменение/добавление/
+удаление SQL, CRLF/LF parity, duplicate/drive/traversal/noncanonical/missing/
+symlink paths и case collisions для Windows. Реальный pack_zip.py вызывает тот
+же validator, затем проверяет exact members/CRC/source byte parity. Старые
+native/CI guards не удалены и не ослаблены; native denominator остаётся91.
+
+Проверки:
+- Admin native PostgreSQL16.2 TCP loopback91 OK/0 skips; auth19 native62 OK/0 skips.
+- local_gates admin-resources/auth06/auth01/auth00 PASS. Admin contracts70 unit
+  (66 прежних +4 ARP08),62 UI; AUTH00 69 unit; INDEX/source parity613 surfaces.
+  Использовался отдельный GIT_INDEX_FILE; основной index побайтно прежний.
+  Scoped run без DSN не выдаётся за native; фактическое native evidence отдельно.
+- Renderer build, обе shell typechecks и embedded/standalone production builds
+  PASS на Node22.23.5. Полный Jest/Windows/PG18 повторно локально не запускались;
+  их успешный base CI выше не подменяет проверку будущего commit.
+- Фактический ASGI API293/inventory293, registry bindings297, entries687.
+  Все687 entries и policy semantics совпадают с base8dc27b8; added/missing[].
+  AUTH01 schemas/DTO/TS и proxy allowlist не менялись. SQL файлы не менялись.
+
+AUTH00 reviewed_sources добавлены verifier, unit и wire/SQL baseline; обновлены
+fingerprints local_gates.py/.md. Markdown карта маршрутов прежняя, JSON/review
+обновлены без policy reclassification. CI admin_resources.yml уже вызывает этот
+gate на Ubuntu/Windows; новый workflow/dependency не нужен. Staging по manifest
+scripts/arp08/files.txt, команды проверки/поставки — docs/arp08/vm.md.
+
+VM-приёмка: подготовлен пошаговый read-only schema/runtime snapshot (RO/RR),
+сверка actual images, повторный live API→UDS→renderer на прежнем exact bundle,
+HTTP и UI обеих оболочек/тем. Отдельно описан funded workflow с согласованными
+Account/profile/source/UTC/envelope/explicit CU, issue receipt, authoritative
+reread, новый login/upload/операция/PNG и проверка прежней истории/holds.
+Шаблон акта — docs/arp08/vm-acceptance-template.json, статус awaiting_operator.
+
+Исторически в этом диалоге принят coherent runtime1d62a147 и stopped candidate.
+Read-only source comparison приложений/config/dependencies/deployment/shipped
+scripts с1d62a147 показывает отсутствие изменений с тех пор, включая ARP08.
+Поэтому для этой поставки VM image build/recreate/apply не требуются. Labels
+image revision1d62 при source checkout8dc/следующем docs-only SHA не ошибка.
+Новые production schema/runtime/live snapshots здесь не получены. Текущие
+heads/sources/uncertain нельзя выводить из исторических0/0/8. Actual VM probe
+и funded issuance не выполнены, новый credit/period/source не созданы.
+
+Для согласования объёма фактической VM выдачи задан отдельный вопрос тимлиду;
+без Account, источника и утверждённых лимитов/окна финансовые/доступные writes
+не делаются. Технический пакет завершён; технический VM акт и funded VM акт
+остаются pending до фактических выводов оператора. Это не объявление полного
+производственного завершения ARP-00…08. Прежние uncertain/holds/old trials/lots,
+0040 и aware rollback baseline сохраняются. PGV13/14 certification отдельна.
+
+Поставка — только текущие changed/new пути, полный worklog15, reviewed baseline,
+TDD/native/gates/build/CI protocols, VM runbook/template и manifest/pack helper.
+ZIP проверяется по exact members/CRC/source bytes и поверх clean git archive
+base8dc27b8 (inventory/actual ASGI/AUTH01/verifier/unit). Git diff --check PASS.
+Runtime/test sources после завершающей проверки не меняются.

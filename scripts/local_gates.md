@@ -1,3 +1,22 @@
+# ARP-08 — контракты и поставка (12.12.2026)
+
+Default admin-resources дополнен tests.unit.test_arp08_delivery и read-only
+`python scripts/arp08/verify.py --check`. Он проверяет фактический ASGI/proxy/
+AUTH00, AUTH01 DTO/registry, ARP01 schemas/examples, exact wire семи admin
+маршрутов со всеми32 referenced schemas и checksum40 старых SQL. Golden
+docs/arp08/contract-baseline.json закреплён на8dc27b8; --check его не меняет.
+Будущие осознанные HTTP/SQL изменения требуют отдельного review baseline.
+Source hashes в AUTH00 обновляются вместе с review, не обходятся staging-ом.
+
+После ZIP stage scripts/arp08/files.txt, затем
+`python scripts/local_gates.py --only admin-resources,auth00,auth01,auth06 --skip-install`.
+Strict native отдельно: `admin-resources-postgres,auth19-postgres` на disposable
+DB; CI PG16/18 и Windows сохранены. Пакет/VM-приёмка: docs/arp08/vm.md.
+PASS verifier не является production issue/readiness актом (vm_accepted=false).
+Runtime/SQL не меняются, образам VM этой поставки rebuild не требуется.
+
+---
+
 # ARP-07 CIFIX01 — V01 fixture без pytest (12.12.2026)
 
 Native unittest suite больше не импортирует pytest-набор PGV ради package

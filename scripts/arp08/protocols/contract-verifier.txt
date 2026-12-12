@@ -1,0 +1,5 @@
+DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using python library for writing JSON byte strings
+{"status": "ok", "actual_api": 293, "inventory_api": 293, "registry_bindings": 297, "inventory_entries": 687, "added": [], "missing": []}
+ARP-01 schemas/examples: PASS (contract only; no runtime effect)
+{"passed": true, "base": "8dc27b8f080cdb3e00d9c6931c6e6a629e00f7f1", "http_routes": 7, "schemas": 32, "sql_files": 40, "route_entries": 687, "vm_accepted": false}

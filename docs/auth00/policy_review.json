@@ -10462,6 +10462,9 @@
     "scripts/arp07/run_local_postgres.py",
     "tests/integration/test_arp07_regressions.py",
     "tests/unit/test_arp07_gate.py",
-    "scripts/arp07/page_set_fixture.py"
+    "scripts/arp07/page_set_fixture.py",
+    "scripts/arp08/verify.py",
+    "tests/unit/test_arp08_delivery.py",
+    "docs/arp08/contract-baseline.json"
   ]
 }

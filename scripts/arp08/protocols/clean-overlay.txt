@@ -1,0 +1,16 @@
+$ python scripts/arp08/verify.py --check
+DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using python library for writing JSON byte strings
+{"status": "ok", "actual_api": 293, "inventory_api": 293, "registry_bindings": 297, "inventory_entries": 687, "added": [], "missing": []}
+ARP-01 schemas/examples: PASS (contract only; no runtime effect)
+{"passed": true, "base": "8dc27b8f080cdb3e00d9c6931c6e6a629e00f7f1", "http_routes": 7, "schemas": 32, "sql_files": 40, "route_entries": 687, "vm_accepted": false}
+$ python -m unittest tests.unit.test_arp08_delivery -v
+test_manifest_rejects_unsafe_missing_duplicates_and_symlinks (tests.unit.test_arp08_delivery.ContractDeliveryTests.test_manifest_rejects_unsafe_missing_duplicates_and_symlinks) ... ok
+test_migration_bytes_names_and_windows_newlines (tests.unit.test_arp08_delivery.ContractDeliveryTests.test_migration_bytes_names_and_windows_newlines) ... ok
+test_missing_ref_is_not_an_empty_contract (tests.unit.test_arp08_delivery.ContractDeliveryTests.test_missing_ref_is_not_an_empty_contract) ... ok
+test_wire_includes_transitive_refs_and_rejects_mutation (tests.unit.test_arp08_delivery.ContractDeliveryTests.test_wire_includes_transitive_refs_and_rejects_mutation) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.008s
+
+OK

@@ -1,0 +1,52 @@
+{
+  "task": "ARP-08",
+  "base": "8dc27b8f080cdb3e00d9c6931c6e6a629e00f7f1",
+  "status": "technical_package_ready_for_review",
+  "native_admin": {
+    "tests": 91,
+    "skips": 0
+  },
+  "native_auth19": {
+    "tests": 62,
+    "skips": 0
+  },
+  "new_unit_tests": 4,
+  "admin_units": 70,
+  "admin_ui": 62,
+  "auth00_units": 69,
+  "wire_paths": 7,
+  "referenced_schemas": 32,
+  "unchanged_sql_files": 40,
+  "unchanged_inventory_entries": 687,
+  "base_push_workflows_success": 50,
+  "future_commit_ci_checked": false,
+  "main_index_unchanged": true,
+  "commit_push_performed": false,
+  "runtime_changes": false,
+  "vm_rebuild_required": false,
+  "technical_vm_acceptance": "awaiting_operator",
+  "funded_vm_acceptance": "awaiting_approved_parameters_and_operator_evidence",
+  "pgv13_certified": false,
+  "clean_overlay": {
+    "base": "8dc27b8f080cdb3e00d9c6931c6e6a629e00f7f1",
+    "actual_zip_applied": true,
+    "checks": [
+      {
+        "argv": [
+          "scripts/arp08/verify.py",
+          "--check"
+        ],
+        "exit": 0
+      },
+      {
+        "argv": [
+          "-m",
+          "unittest",
+          "tests.unit.test_arp08_delivery",
+          "-v"
+        ],
+        "exit": 0
+      }
+    ]
+  }
+}

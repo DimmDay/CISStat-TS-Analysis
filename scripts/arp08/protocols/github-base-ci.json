@@ -1,0 +1,416 @@
+{
+  "base": "8dc27b8f080cdb3e00d9c6931c6e6a629e00f7f1",
+  "runs": [
+    {
+      "id": 49010721250,
+      "name": "AUTH-10 API keys durable lifecycle",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721252,
+      "name": "AUTH-03 unified context",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721284,
+      "name": "Test Validation Rules",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721311,
+      "name": "SVIS-11 A4 scientific sheets",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721151,
+      "name": "AUTH-12 Atomic ledger and reservations",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721077,
+      "name": "AUTH-20 audit/operations and migration rollout",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721194,
+      "name": "AUTH-KABINET-DEMO Task1-7 certification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721304,
+      "name": "SVIS-04 common scientific screen primitives",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721282,
+      "name": "AUTH-06 first-party transport",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721361,
+      "name": "SVIS-09 Freeze exact accepted source and history compatibility",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721338,
+      "name": "SVIS-01 scientific presentation contract",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721264,
+      "name": "SVIS-02 dataset provenance and lifecycle metadata",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721425,
+      "name": "SVIS-10 Shared print presenter",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721355,
+      "name": "AUTH-04 opaque sessions",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721357,
+      "name": "SVIS-00 scientific scene inventory",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721455,
+      "name": "AUTH-07 admin named sessions",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721292,
+      "name": "Jest (Linux and Windows)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721402,
+      "name": "AUTH-02 durable storage",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721368,
+      "name": "AUTH-01 access contract",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721414,
+      "name": "AUTH-08 Account entitlements lifecycle",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721223,
+      "name": "AUTH-14 CU calibration and technical ceilings",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721309,
+      "name": "AUTH-05 MFA bootstrap recovery",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721316,
+      "name": "Personal demo registration and resources",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721302,
+      "name": "SVIS-06 validation/preprocessing sources",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721367,
+      "name": "PGV PNG overflow and definitive rejection",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721392,
+      "name": "AUTH-19 OIDC and personal email entry",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721380,
+      "name": "SVIS-05 upload reference source and demo marking",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721310,
+      "name": "PGV13 PGV14 final certification controls",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721451,
+      "name": "AUTH-22 quote/top-up checkout and credit",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721312,
+      "name": "SVIS-07 EDA/IH/tasks sources",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721341,
+      "name": "PGV14 page archives and every-page acceptance controls",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721298,
+      "name": "SVIS-03 temporal geometry, gaps and panel",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721369,
+      "name": "AUTH-09 Object ownership and legacy migration",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721393,
+      "name": "F-CERT-H1 storage warmup (AUTH-CERT-H1FIX)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721344,
+      "name": "PGV fresh-upload PNG regression",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721172,
+      "name": "AUTH-24 wallet permissions/UI и lifecycle",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721374,
+      "name": "AUTH-16 Demo expiry admission quotas cleanup",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721440,
+      "name": "AUTH-21 source-aware wallet / credit lots",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721389,
+      "name": "AUTH-13 Worker guard, fencing and reconciliation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721461,
+      "name": "SVIS-08 Modeling/forecasting sources",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721426,
+      "name": "AUTH-17 Invitations seats OWNER transfer",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721479,
+      "name": "AUTH-15 Campaign authority and isolated demo",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721337,
+      "name": "AUTH-23 refund/dispute/chargeback workflow",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721342,
+      "name": "PGV canonical backend SSR boundary",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721378,
+      "name": "AUTH-25 payment reconciliation/restore и launch runbook",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010721148,
+      "name": "Administrator self/email resource management",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010720938,
+      "name": "AUTH-18 YooKassa quote webhook saga",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010720967,
+      "name": "AUTH-00 inventory",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010720966,
+      "name": "AUTH-11 Scientific admission and execution guards",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49010720961,
+      "name": "authcert",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "job_details": [
+    {
+      "run_id": 49010721282,
+      "name": "AUTH-06 first-party transport",
+      "jobs": [
+        {
+          "name": "postgres (16)",
+          "conclusion": "success"
+        },
+        {
+          "name": "postgres (18)",
+          "conclusion": "success"
+        },
+        {
+          "name": "contracts (ubuntu-24.04)",
+          "conclusion": "success"
+        },
+        {
+          "name": "contracts (windows-2025)",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 49010721292,
+      "name": "Jest (Linux and Windows)",
+      "jobs": [
+        {
+          "name": "jest (windows-2025)",
+          "conclusion": "success"
+        },
+        {
+          "name": "jest (ubuntu-24.04)",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 49010721368,
+      "name": "AUTH-01 access contract",
+      "jobs": [
+        {
+          "name": "registry (windows-2025)",
+          "conclusion": "success"
+        },
+        {
+          "name": "registry (ubuntu-24.04)",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 49010721392,
+      "name": "AUTH-19 OIDC and personal email entry",
+      "jobs": [
+        {
+          "name": "contracts (windows-2025)",
+          "conclusion": "success"
+        },
+        {
+          "name": "postgres (18)",
+          "conclusion": "success"
+        },
+        {
+          "name": "contracts (ubuntu-24.04)",
+          "conclusion": "success"
+        },
+        {
+          "name": "postgres (16)",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 49010721148,
+      "name": "Administrator self/email resource management",
+      "jobs": [
+        {
+          "name": "contracts (ubuntu-24.04)",
+          "conclusion": "success"
+        },
+        {
+          "name": "contracts (windows-2025)",
+          "conclusion": "success"
+        },
+        {
+          "name": "postgres (16)",
+          "conclusion": "success"
+        },
+        {
+          "name": "postgres (18)",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 49010720967,
+      "name": "AUTH-00 inventory",
+      "jobs": [
+        {
+          "name": "inventory (windows-2025)",
+          "conclusion": "success"
+        },
+        {
+          "name": "inventory (ubuntu-24.04)",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "arp08_future_commit_ci_checked": false
+}

@@ -1,0 +1,29 @@
+test_manifest_rejects_unsafe_missing_duplicates_and_symlinks (tests.unit.test_arp08_delivery.ContractDeliveryTests.test_manifest_rejects_unsafe_missing_duplicates_and_symlinks) ... 
+  test_manifest_rejects_unsafe_missing_duplicates_and_symlinks (tests.unit.test_arp08_delivery.ContractDeliveryTests.test_manifest_rejects_unsafe_missing_duplicates_and_symlinks) (paths=['./ok.txt']) ... FAIL
+test_manifest_rejects_unsafe_missing_duplicates_and_symlinks (tests.unit.test_arp08_delivery.ContractDeliveryTests.test_manifest_rejects_unsafe_missing_duplicates_and_symlinks) ... FAIL
+test_migration_bytes_names_and_windows_newlines (tests.unit.test_arp08_delivery.ContractDeliveryTests.test_migration_bytes_names_and_windows_newlines) ... ok
+test_missing_ref_is_not_an_empty_contract (tests.unit.test_arp08_delivery.ContractDeliveryTests.test_missing_ref_is_not_an_empty_contract) ... ok
+test_wire_includes_transitive_refs_and_rejects_mutation (tests.unit.test_arp08_delivery.ContractDeliveryTests.test_wire_includes_transitive_refs_and_rejects_mutation) ... ok
+
+======================================================================
+FAIL: test_manifest_rejects_unsafe_missing_duplicates_and_symlinks (tests.unit.test_arp08_delivery.ContractDeliveryTests.test_manifest_rejects_unsafe_missing_duplicates_and_symlinks) (paths=['./ok.txt'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis-arp08/tests/unit/test_arp08_delivery.py", line 95, in test_manifest_rejects_unsafe_missing_duplicates_and_symlinks
+    with self.subTest(paths=paths), self.assertRaises(ValueError):
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_manifest_rejects_unsafe_missing_duplicates_and_symlinks (tests.unit.test_arp08_delivery.ContractDeliveryTests.test_manifest_rejects_unsafe_missing_duplicates_and_symlinks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis-arp08/tests/unit/test_arp08_delivery.py", line 98, in test_manifest_rejects_unsafe_missing_duplicates_and_symlinks
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.010s
+
+FAILED (failures=2)
