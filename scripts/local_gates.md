@@ -1479,6 +1479,26 @@ Ubuntu CI устанавливает pinned Playwright Chromium явно. A4 и 
 
 ### SVIS-11 — научный лист A4
 
+Исправление validation PNG source (14.12.2026, база 5984998): существующий
+`svis-sheet`/CI Ubuntu+Windows собирает также
+`ValidationPrintAcceptanceTests` из `tests.api.test_svis11_1_source_acceptance`.
+Реальный multipart CSV → `/dataset/validate` → экспорт всех девяти таблиц
+без подтверждения «Структуры» проверяет сохранённый date_column, shared_table
+и реальный worker payload builder. Дополнительно: lazy transfer, чтение
+frozen даты без SessionStore fallback, версия result_ref при смене только
+даты, immutable история, отсутствие выдуманной даты и stale CAS отказ.
+Новых default gates/CI dependencies/Jest-кейсов нет; точный PGV1314 каталог
+не меняется. Дизайн/поставка: `docs/validation-png-source/`.
+
+ARP-08 pin hotfix (14.12.2026): адресный список проверки также включает
+`admin-resources`. Его `scripts/arp08/verify.py --check` строго сравнивает
+hash ВСЕХ `inventory.entries`, включая номера строк evidence. После reviewed
+сдвига source lines в session.py на +6 (67 entries, семантика прежняя)
+обновлён только `inventory_entries_sha256` в `docs/arp08/contract-baseline.json`.
+wire/SQL baseline и сам verifier прежние; сравнение не ослабляется. Любой
+следующий drift по-прежнему требует отдельного review. Подробности и RED/GREEN:
+`docs/validation-png-source/arp08-pin-hotfix.md`.
+
 `svis-sheet` входит в default; CI `.github/workflows/svis_sheet.yml` повторяет
 его на Ubuntu/Windows. `svis-sheet-native` — отдельный обязательный Linux CI
 с реальным Chromium; локально `--with-svis-sheet-native` либо

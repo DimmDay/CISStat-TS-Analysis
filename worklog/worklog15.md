@@ -850,3 +850,154 @@ renderer_build exit=0; build:all exit=0. task_certification PGV-13/14
 не заявляется (по определению локальных проб). Повторный ZIP (22 файла
 ровно по files.txt) заменяет прежний; тимлиду — распаковать поверх,
 git add по files.txt и прогнать pgv1314cert.
+
+---
+
+## SVIS validation PNG source — date_column терялся до рендера (14.12.2026)
+
+По прямому заданию тимлида исследован повторный отказ «Зафиксированный
+результат недоступен — откройте представление заново и повторите» после
+SVIS print defects. Работа на exact main59849989f8926f083c520440ef9c07b54cfd241d,
+без новой синхронизации/commit/push. AGENTS.md выполнен; план/точки изменения/
+риски ДО runtime edit: docs/validation-png-source/design.md. Предыдущий полный
+префикс worklog15 сохранён побайтно. Production/секреты не читались и не менялись.
+
+Репродукция настоящим HTTP: multipart CSV → GET /session/dataset/validate200
+→ POST /documentation/runs/{run}/visuals (точный запрос текущих кнопок без
+явного date_column) →409 source_unavailable. VisualResult УЖЕ существует;
+message: «обязательный ref снапшота недоступен: date_column». Тот же запрос
+с date_column=date даёт202. Session.date_column=None после неперсистированной
+«Структуры», хотя существующий validation.profile_sufficiency уже разрешил
+дату. Это другой блокер перед renderer; прошлый фикс canonical rows работал,
+но тесты подготовленных срезов не ловили потерю refs на реальном пути.
+
+Исправление — три API source: routers/session.py захватывает session.date_column
+или дату УЖЕ рассчитанного current_sufficiency, только если это строка из
+канонического scope_df. Передаёт её в trusted params freeze. visual_producers
+переносит этот факт в новые validation payload.data.date_column; params уже
+включены в result_ref, поэтому смена только даты с прежним JSON ответа
+создаёт новую immutable identity. visual_exports берёт frozen дату до
+session fallback. Явная дата запроса и legacy fallback прежние. Никакого
+нового детектора/науки при export, скрытого POST/подтверждения структуры или
+выдуманного date ref; отсутствующая/несуществующая дата по-прежнему отказ.
+Public DTO/routes/SQL/guards/квоты/renderer/UI не менялись. История не
+переписывается; после deploy нужно выполнить валидацию заново.
+
+TDD: шесть новых unittest HTTP tests в существующем
+ValidationPrintAcceptanceTests (tests/api/test_svis11_1_source_acceptance.py).
+RED на исходном runtime:12 assertion failures (9 table subtests + lazy/
+frozen-date/ref-version), два защитных сценария уже проходили. После реализации
+6 tests OK. Проверены все9 html_table kinds через real upload/validate/export
+без явной даты и без подтверждения «Структуры», содержимое shared_table,
+настоящий worker payload builder; lazy transfer с точными response headers;
+дата frozen без _session_date_column; новый ref при одинаковом response JSON
+и иной date selection с неизменными старыми bytes/refs; отсутствие даты и
+ошибочное правило; stale context409 без новых print artifacts. Science
+functions/detector на export запрещены test doubles. Отдельный реальный
+finance CSV (demo_finance_ohlcv, выбран close) — все9 export202 с date=date,
+session.date_column осталасьNone. Это HTTP/renderer inputs, не скачанный PNG.
+
+Компилированный настоящий htmlWorker:9/9 новых HTTP payloads прошли реальный
+validateRenderPayload и детерминированный SSR (два вызова, полная таблица,
+без scripts). Python-модули предыдущего исправления78/78 OK. Семь адресных
+гейтов svis-sheet/svis-print/svis-freeze/svis-validation-preprocessing/
+svis-dataset-meta/svis-upload-source/pgv-png-ssr PASS на Node22.23.5.
+pgv-png-overflow PASS отдельно. Новые tests уже собираются default svis-sheet
+и CI Ubuntu/Windows; GATES/workflows/Jest cases не менялись.
+
+AUTH00 полный gate PASS (69 unit + inventory + temporary INDEX parity), основной
+Git index SHA256 до/после одинаков. Actual ASGI293/inventory293, bindings297,
+entries687; added/missing[]. Все entry semantics равны базе; сдвиги source
+line evidence после вставки кода отражены в inventory.json/Markdown карте.
+Обновлены fingerprints5 прежних reviewed источников + новый pack helper;
+policy_review только добавляет helper в reviewed_sources, политики прежние.
+
+Полный pgv1314cert PASS (314.1с): все10 checks,188 pytest/429 print Jest,
+18 typography, CP1252, routes/inventory, renderer build, typecheck и production
+build обеих оболочек. Node22.23.5; новый Jest-каталог не требовался.
+Первый запуск честно FAILED на missing pytest в новой среде; установлены
+штатные requirements-dev, затем запущен весь тот же gate (не пропуск шага).
+Chromium недоступен: /usr/bin/chromium — wrapper без binary; штатная загрузка
+pinned Playwright Chromium1200 завершилась400 GatewayExceptionResponse.
+Пиксельная/native PNG/UDS и PGV13/14 production certification не заявляются.
+
+Поставка: scripts/validation_png_source/files.txt, pack_zip.py, delivery.json,
+RED/GREEN/route/SSR/gate протоколы, design/delivery и полный worklog15.
+ZIP проходит exact members/CRC/source bytes и clean overlay на git archive
+5984998 с повторным inventory/actual ASGI и HTTP tests. Тестовые data/artifacts
+убираются перед поставкой с восстановлением исходных tracked fixtures.
+
+На VM требуется coherent API/web/renderer release по regular_release/
+08_december_2026.md после commit/зелёного CI тимлида; команды по одной от
+read-only статуса. Новых migrations/ENV/issue_access/credit нет. Старые
+uncertain/holds/bundles/images/IPC и aware rollback baseline сохранять.
+UI приёмка: новое выполнение validation, новый V01/PNG типов и остальных
+доступных таблиц, открыть файл, проверить реквизиты. Старые frozen документы
+ретроспективно не исправляются. Инструкция: docs/validation-png-source/delivery.md.
+
+Финальная проверка поставки: ZIP29 файлов применён к чистому git archive5984998;
+инвентарь/actual ASGI PASS,14 source HTTP tests OK (8 прежних+6 новых). После
+этого менялись только delivery.json, transcript overlay и эта запись журнала;
+проверенные runtime/tests/helper/inventory байты прежние. Исходный префикс
+журнала70814 байт сохранён; основной index чистый. Из checkout вынесены82
+тестовых untracked objects, tracked data/fixtures не изменены. Полный CI/VM
+rollout/UI download нового SHA выполняются тимлидом; здесь не заявляются.
+
+---
+
+## Validation PNG source — ARP-08 pin hotfix (14.12.2026)
+
+Тимлид выполнил полный local_gates поверх cisstat-validation-png-source-5984998:
+50 PASS, единственный FAIL admin-resources на последнем шаге
+scripts/arp08/verify.py --check. Пропуск предыдущей поставки: адресный список
+не включал этот gate, хотя вставка в session.py сдвинула source evidence.
+База59849989f8926f083c520440ef9c07b54cfd241d + ранее выданный PNG overlay;
+нового sync/commit/push не выполнялось. AGENTS.md соблюдён, проект/риски до
+изменения pin: docs/validation-png-source/arp08-pin-hotfix.md. Предыдущий
+полный worklog15 сохранён побайтно. VM/секреты не использовались.
+
+Полный настоящий verifier воспроизвёл RED: actual ASGI/proxy/AUTH01/ARP01,
+HTTP wire и SQL проверены успешно, затем ValueError: Reviewed route entries
+ drift; review required. Ожидаемый inventory_entries_sha256 0ef5f17a… остался
+от старой карты. Документированный review (protocols/review.json):687 тех же
+entries, порядок/ID/семантические поля неизменны; у67 записей изменился только
+line evidence в apps/api/routers/session.py, ровно +6. Source/symbol прежние.
+Hash HEAD5984998 inventory в точности совпадает со старым pin.
+
+Исправление данных — одна строка inventory_entries_sha256 в
+ docs/arp08/contract-baseline.json:0ef5f17a…→ec667cc7…. Весь wire/SQL baseline,
+его исходный base8dc27b8 и сам scripts/arp08/verify.py побайтно прежние.
+Полный hash с evidence продолжает проверяться строго; старый pin по-прежнему
+отклоняется. Код PNG/API/renderer/tests из предыдущего ZIP не менялся.
+В AUTH00 inventory.entries относительно выданного PNG ZIP вообще нет изменений;
+обновлены ровно2 fingerprints: baseline.json и scripts/local_gates.md.
+Endpoints/methods/policy/DTO/SQL не менялись:293 API/297 bindings/687 entries.
+
+Адресная инструкция теперь включает admin-resources; полный files.txt
+validation PNG source включает исправленный baseline и hotfix evidence.
+Новый delta manifest — scripts/validation_png_source/arp08_hotfix/files.txt,
+применять ПОВЕРХ первой поставки. Обновлены delivery metadata/инструкция,
+полный журнал. Новых mirrored-тестов для single-pin data change не писали:
+TDD проведён реальным существующим verifier (RED→GREEN) и полным gate.
+
+Standalone verifier GREEN:7 admin paths/32 schemas/40 SQL/687 entries,
+vm_accepted=false. Полный admin-resources PASS:70 unit/62 UI, actual route
+checks и тот же ARP08 verifier. AUTH00 PASS:69 unit,613 discovery surfaces, pre/post temporary INDEX parity;
+основной index SHA256 до/после одинаков. Admin62.7с, AUTH00106.0с.
+Node22.23.5. Native PostgreSQL/production VM этим локальным прогоном не
+заявляются. Новых runtime/build inputs нет: повторные production builds для
+этого hotfix не нужны, сборки и остальные50 gates основной поставки уже
+подтверждены текущим полным прогоном тимлида.
+
+Этот hotfix сам не требует VM build/apply/миграций/issue_access/CU. После
+commit/push и зелёного CI ОСНОВНОЙ runtime PNG patch всё ещё требуется выпустить
+штатным coherent API/web/renderer release, как описано ранее. Никаких reset/
+requeue/refund старых uncertain/holds; aware baseline/IPC/bundles сохраняются.
+
+Финальная поставка:15-file hotfix ZIP проверен поверх чистого git archive5984998
++ исходного29-file PNG ZIP. ARP08 verifier PASS,4 прежних delivery tests OK,
+обновлённый полный pack helper собирает38 файлов с exact members/CRC/byte parity.
+После overlay изменены только metadata hotfix, transcript и этот журнал;
+проверенные baseline/inventory/verifier/runtime/helper байты прежние. Основной
+index не изменён; новых untracked data/artifacts нет. Hotfix выдаётся отдельным
+ZIP поверх предыдущего, исходный ZIP с воспроизводимым отказом не подменяется.

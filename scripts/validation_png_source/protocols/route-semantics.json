@@ -1,0 +1,13 @@
+{
+  "entries": 687,
+  "entry_semantics_unchanged": true,
+  "evidence_source_lines_refreshed": true,
+  "fingerprints_changed": [
+    "apps/api/routers/session.py",
+    "apps/api/visual_exports.py",
+    "apps/api/visual_producers.py",
+    "scripts/local_gates.md",
+    "scripts/validation_png_source/pack_zip.py",
+    "tests/api/test_svis11_1_source_acceptance.py"
+  ]
+}

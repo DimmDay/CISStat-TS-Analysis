@@ -2998,6 +2998,13 @@ def build_visual_result_payload(
     site = resolve_producer_view(view_id)
     spec = adapter_spec(view_id)
     data = spec.extract(response)
+    # Validation tables need the time reference even before Structure has
+    # been confirmed. The producer captured it in params at calculation time;
+    # eager and lazy transfers use the same params/ref, without session reads.
+    if view_id.startswith("validation."):
+        captured_date = (params or {}).get("date_column")
+        if isinstance(captured_date, str) and captured_date.strip():
+            data["date_column"] = captured_date
     from apps.api.artifact_store import (
         SerializationError,
         artifact_content_sha256,

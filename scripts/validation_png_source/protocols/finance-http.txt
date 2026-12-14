@@ -1,0 +1,36 @@
+/workspace/scratch/93079fe40610/CISStat-TS-Analysis/validation/engine.py:153: FutureWarning: Importing pandas-specific classes and functions from the
+top-level pandera module will be **removed in a future version of pandera**.
+If you're using pandera to validate pandas objects, we highly recommend updating
+your import:
+
+```
+# old import
+import pandera as pa
+
+# new import
+import pandera.pandas as pa
+```
+
+If you're using pandera to validate objects from other compatible libraries
+like pyspark or polars, see the supported libraries section of the documentation
+for more information on how to import pandera:
+
+https://pandera.readthedocs.io/en/stable/supported_libraries.html
+
+To disable this warning, set the environment variable:
+
+```
+export DISABLE_PANDERA_IMPORT_WARNING=True
+```
+
+  return DataFrameSchema(columns, strict=False, coerce=True)
+validation.data_types.matrix 202 date_column=date target_column=close
+validation.ranges.overview 202 date_column=date target_column=close
+validation.consistency.overview 202 date_column=date target_column=close
+validation.uniqueness.overview 202 date_column=date target_column=close
+validation.inclusion.overview 202 date_column=date target_column=close
+validation.referential.overview 202 date_column=date target_column=close
+validation.text_quality.overview 202 date_column=date target_column=close
+validation.regularity.overview 202 date_column=date target_column=close
+validation.sufficiency.overview 202 date_column=date target_column=close
+finance CSV: 9/9 HTTP PNG exports PASS; no date-column confirmation

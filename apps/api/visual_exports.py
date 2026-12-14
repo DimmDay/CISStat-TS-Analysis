@@ -1424,6 +1424,13 @@ def _snapshot_refs(
         if value is None or str(value) == "":
             return {}, key
     resolved_date = date_column
+    if not resolved_date and str(site.get("view_id") or "").startswith("validation."):
+        # Use the date of the saved validation, including its automatic
+        # resolution before Structure confirmation. Historical results without
+        # this additive fact retain the existing session fallback below.
+        captured_date = ((result_payload.get("payload") or {}).get("data") or {}).get("date_column")
+        if isinstance(captured_date, str) and captured_date.strip():
+            resolved_date = captured_date
     if not resolved_date:
         resolved_date = _session_date_column(run)
     if not resolved_date:

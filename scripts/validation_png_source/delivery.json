@@ -1,0 +1,66 @@
+{
+  "task": "SVIS validation PNG source",
+  "base": "59849989f8926f083c520440ef9c07b54cfd241d",
+  "runtime_change": "API only",
+  "new_routes": false,
+  "new_migrations": false,
+  "access_or_credit_reissue": false,
+  "vm_release": "coherent API/web/renderer",
+  "regressions": {
+    "http_tests": 6,
+    "table_export_views": 9,
+    "compiled_worker_ssr": 9,
+    "finance_http_exports": 9,
+    "previous_print_units": 78
+  },
+  "native_png": "BLOCKED missing Chromium binary; pinned install returned 400",
+  "pgv1314cert": "PASS (full local procedure, 10/10 checks)",
+  "commit_push_by_agent": false,
+  "worklog": "worklog/worklog15.md",
+  "instructions": "docs/validation-png-source/delivery.md",
+  "manifest": "scripts/validation_png_source/files.txt",
+  "gates_passed": [
+    "svis-sheet",
+    "svis-print",
+    "svis-freeze",
+    "svis-validation-preprocessing",
+    "svis-dataset-meta",
+    "svis-upload-source",
+    "pgv-png-ssr",
+    "pgv-png-overflow",
+    "auth00",
+    "pgv1314cert"
+  ],
+  "builds": {
+    "node": "22.23.5",
+    "renderer": "PASS",
+    "typecheck_embedded_standalone": "PASS",
+    "embedded_production": "PASS",
+    "standalone_production": "PASS"
+  },
+  "test_artifact_cleanup": {
+    "untracked_objects_moved_out": 82,
+    "tracked_data_unchanged": true
+  },
+  "overlay": {
+    "base": "59849989f8926f083c520440ef9c07b54cfd241d",
+    "inventory": "PASS",
+    "actual_asgi_routes": "PASS",
+    "source_http_tests": 14,
+    "crc_and_source_bytes": "PASS"
+  },
+  "package_files": 38,
+  "original_package_files": 29,
+  "hotfixes": [
+    {
+      "id": "arp08-inventory-pin",
+      "detail": "scripts/validation_png_source/arp08_hotfix/delivery.json"
+    }
+  ],
+  "hotfix_validation": {
+    "id": "arp08-inventory-pin",
+    "admin_resources": "PASS",
+    "auth00": "PASS",
+    "other_gates": "original PNG delivery and operator full run before this data-only pin correction; not rerun here"
+  }
+}

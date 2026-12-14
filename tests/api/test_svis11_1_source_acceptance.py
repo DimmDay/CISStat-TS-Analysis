@@ -132,3 +132,149 @@ class SourceAcceptanceTests(_IsolationBase):
         r=self.client.post(f'/v1/progress/runs/{run_id}/restore')
         self.assertEqual(r.status_code,409,r.text)
         self.assertIn('источнике',r.json()['detail'])
+
+
+class ValidationPrintAcceptanceTests(_IsolationBase):
+    """Real upload/validation/export, including the unconfirmed Structure path."""
+
+    VIEWS = (
+        'validation.data_types.matrix', 'validation.ranges.overview',
+        'validation.consistency.overview', 'validation.uniqueness.overview',
+        'validation.inclusion.overview', 'validation.referential.overview',
+        'validation.text_quality.overview', 'validation.regularity.overview',
+        'validation.sufficiency.overview',
+    )
+
+    def setUp(self):
+        super().setUp()
+        self.client.cookies.set('cisstat_session_id', 'validation-png-source', domain='testserver.local')
+
+    def upload(self, content=None):
+        response = self.client.post('/v1/internal/upload', files={
+            'file': ('validation.csv', content if content is not None else
+                     (ROOT/'tests/fixtures/svis11_1'/NAME).read_bytes(), 'text/csv')})
+        self.assertEqual(response.status_code, 200, response.text)
+
+    def session(self):
+        from apps.api.session_store import get_session_store
+        return get_session_store().get(self.client.cookies['cisstat_session_id'])
+
+    def validate(self):
+        response = self.client.get('/v1/session/dataset/validate')
+        self.assertEqual(response.status_code, 200, response.text)
+        return response
+
+    def export(self, view, response=None):
+        body = {'view_id': view, 'profile_id': 'a4-portrait'}
+        if response is not None:
+            body.update(result_ref=response.headers['X-Visual-Result-Ref'],
+                        expected_context_id=response.headers['X-Visual-Context-Id'],
+                        expected_data_revision=int(response.headers['X-Visual-Data-Revision']))
+        return self.client.post(f'/v1/documentation/runs/{self.session().run_id}/visuals', json=body)
+
+    def payload(self, artifact_id):
+        from apps.api.artifact_store import get_artifact_object_store, get_artifact_registry
+        artifact = get_artifact_registry().get_artifact(artifact_id)
+        return json.loads(get_artifact_object_store().read_bytes(artifact.storage_key))
+
+    def test_all_nine_tables_export_after_real_validation_without_confirming_structure(self):
+        self.upload()
+        response = self.validate()
+        self.assertIsNone(self.session().date_column)
+        from apps.api.print_render_payload import build_print_render_payload_from_basis
+        # Export transfers facts; it must never run validation or date detection.
+        with patch('apps.api.routers.session.validate_dataframe', side_effect=AssertionError('science during export')), \
+             patch('app.data.detectors.score_all_columns_as_date', side_effect=AssertionError('date detection during export')):
+            for view in self.VIEWS:
+                with self.subTest(view=view):
+                    result = self.export(view)  # Exact legacy request sent by the current UI.
+                    self.assertEqual(result.status_code, 202, result.text)
+                    snapshot = self.payload(result.json()['snapshot_artifact_id'])
+                    self.assertEqual(snapshot['refs']['date_column'], 'date')
+                    self.assertEqual(snapshot['science_metadata']['subject']['date_column'], 'date')
+                    table = snapshot['display']['sections'][0]['shared_table']
+                    if view == self.VIEWS[0]:
+                        self.assertEqual([row['name'] for row in table['rows']],
+                                         [row['name'] for row in response.json()['type_profile']])
+                    else:
+                        check_id = view.split('.')[1]
+                        self.assertEqual(table['rows'], response.json()['checks'][check_id]['items'])
+                    basis = {'snapshot': snapshot, 'visual_result': self.payload(result.json()['result_artifact_id'])}
+                    # The worker's real payload builder must accept the frozen content.
+                    wire = build_print_render_payload_from_basis(basis, request_id='validation-png-source')
+                    self.assertEqual(wire['schema_version'], 'pgv.render_payload/2')
+                    self.assertEqual(wire['sections'][0]['shared_table'], table)
+        self.assertIsNone(self.session().date_column)  # No implicit confirmation/POST.
+
+    def test_lazy_response_bound_export_keeps_the_same_captured_date(self):
+        self.upload()
+        with patch('apps.api.visual_producers.freeze_visual_from_response', side_effect=RuntimeError('eager unavailable')):
+            response = self.validate()
+        result = self.export(self.VIEWS[0], response)
+        self.assertEqual(result.status_code, 202, result.text)
+        snapshot = self.payload(result.json()['snapshot_artifact_id'])
+        self.assertEqual(snapshot['refs']['date_column'], 'date')
+        self.assertEqual(snapshot['binding']['kind'], 'response_bound')
+
+    def test_export_uses_frozen_date_without_reading_mutable_session_date(self):
+        self.upload()
+        response = self.validate()
+        with patch('apps.api.visual_exports._session_date_column', side_effect=AssertionError('mutable date read')):
+            result = self.export(self.VIEWS[0], response)
+        self.assertEqual(result.status_code, 202, result.text)
+        self.assertEqual(self.payload(result.json()['snapshot_artifact_id'])['refs']['date_column'], 'date')
+
+    def test_date_only_change_versions_result_without_rewriting_history(self):
+        self.upload(b'date,other_date,value\n2024-01-01,2024-01-01,1\n2024-01-02,2024-01-02,2\n2024-01-03,2024-01-03,3\n')
+        from apps.api.session_store import get_session_store
+        from apps.api.visual_artifacts import list_visual_results
+        from apps.api.artifact_store import get_artifact_object_store
+        session = self.session()
+        session.validation_rule_overrides = {'regularity': {'date_column': 'date'}}
+        get_session_store().save(session)
+        before = self.validate()
+        old = list_visual_results(session.run_id, view_id=self.VIEWS[0])[-1]
+        old_bytes = get_artifact_object_store().read_bytes(old.storage_key)
+        old_refs = copy.deepcopy(old.refs)
+        session = self.session()
+        session.validation_rule_overrides = {'regularity': {'date_column': 'other_date'}}
+        get_session_store().save(session)
+        after = self.validate()
+        self.assertEqual(before.json(), after.json())
+        self.assertNotEqual(before.headers['X-Visual-Result-Ref'], after.headers['X-Visual-Result-Ref'])
+        self.assertEqual(get_artifact_object_store().read_bytes(old.storage_key), old_bytes)
+        self.assertEqual(old.refs, old_refs)
+        result = self.export(self.VIEWS[0], after)
+        self.assertEqual(result.status_code, 202, result.text)
+        self.assertEqual(self.payload(result.json()['snapshot_artifact_id'])['refs']['date_column'], 'other_date')
+
+    def test_absent_or_invalid_date_is_not_fabricated(self):
+        from apps.api.session_store import get_session_store
+        for content, overrides in [
+            (b'value\n1\n2\n3\n', {}),
+            (None, {'regularity': {'date_column': 'missing'}}),
+        ]:
+            with self.subTest(overrides=overrides):
+                self.upload(content)
+                session = self.session()
+                session.validation_rule_overrides = overrides
+                get_session_store().save(session)
+                response = self.validate()
+                result = self.export(self.VIEWS[0], response)
+                self.assertEqual(result.status_code, 409, result.text)
+                self.assertEqual(result.json()['code'], 'source_unavailable')
+                self.assertIn('date_column', result.json()['message'])
+
+    def test_stale_context_is_rejected_without_creating_print_artifacts(self):
+        self.upload()
+        response = self.validate()
+        from apps.api.artifact_store import get_artifact_registry
+        registry = get_artifact_registry()
+        # A real date selection changes calculation context without changing CSV bytes.
+        selected = self.client.post('/v1/session/date-column', json={'column': 'date', 'confirmed': True})
+        self.assertEqual(selected.status_code, 200, selected.text)
+        old = registry.list_artifacts(self.session().run_id)
+        result = self.export(self.VIEWS[0], response)
+        self.assertEqual(result.status_code, 409, result.text)
+        self.assertEqual(result.json()['code'], 'context_changed')
+        self.assertEqual(registry.list_artifacts(self.session().run_id), old)

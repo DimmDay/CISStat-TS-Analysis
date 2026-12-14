@@ -1,0 +1,420 @@
+{
+  "base": "59849989f8926f083c520440ef9c07b54cfd241d",
+  "entries": 687,
+  "semantics_unchanged": true,
+  "only_changed_evidence": "apps/api/routers/session.py line +6",
+  "changed_evidence": [
+    {
+      "entry": "api:GET:/v1/session/dataset/consistency-profile",
+      "source": "apps/api/routers/session.py",
+      "old_line": 4954,
+      "new_line": 4960
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/format-profile",
+      "source": "apps/api/routers/session.py",
+      "old_line": 2284,
+      "new_line": 2290
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/inclusion-profile",
+      "source": "apps/api/routers/session.py",
+      "old_line": 3527,
+      "new_line": 3533
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/missing-correlation",
+      "source": "apps/api/routers/session.py",
+      "old_line": 2591,
+      "new_line": 2597
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/missing-distribution",
+      "source": "apps/api/routers/session.py",
+      "old_line": 2611,
+      "new_line": 2617
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/missing-editor-rows",
+      "source": "apps/api/routers/session.py",
+      "old_line": 2731,
+      "new_line": 2737
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/missing-matrix",
+      "source": "apps/api/routers/session.py",
+      "old_line": 2568,
+      "new_line": 2574
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/missing-profile",
+      "source": "apps/api/routers/session.py",
+      "old_line": 2461,
+      "new_line": 2467
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/outlier-boxplot",
+      "source": "apps/api/routers/session.py",
+      "old_line": 3492,
+      "new_line": 3498
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/outlier-density",
+      "source": "apps/api/routers/session.py",
+      "old_line": 3472,
+      "new_line": 3478
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/outlier-editor-rows",
+      "source": "apps/api/routers/session.py",
+      "old_line": 2966,
+      "new_line": 2972
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/outlier-histogram",
+      "source": "apps/api/routers/session.py",
+      "old_line": 3438,
+      "new_line": 3444
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/outlier-line",
+      "source": "apps/api/routers/session.py",
+      "old_line": 3385,
+      "new_line": 3391
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/outlier-profile",
+      "source": "apps/api/routers/session.py",
+      "old_line": 3184,
+      "new_line": 3190
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/passport/compare",
+      "source": "apps/api/routers/session.py",
+      "old_line": 6092,
+      "new_line": 6098
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/passport/status",
+      "source": "apps/api/routers/session.py",
+      "old_line": 6048,
+      "new_line": 6054
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/preprocessing-check-modes",
+      "source": "apps/api/routers/session.py",
+      "old_line": 2515,
+      "new_line": 2521
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/preprocessing/decomposition-profile",
+      "source": "apps/api/routers/session.py",
+      "old_line": 4033,
+      "new_line": 4039
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/preprocessing/feature-generation-profile",
+      "source": "apps/api/routers/session.py",
+      "old_line": 4636,
+      "new_line": 4642
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/preprocessing/regularity-intervals",
+      "source": "apps/api/routers/session.py",
+      "old_line": 3929,
+      "new_line": 3935
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/preprocessing/regularity-profile",
+      "source": "apps/api/routers/session.py",
+      "old_line": 3887,
+      "new_line": 3893
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/preprocessing/regularity-timeline",
+      "source": "apps/api/routers/session.py",
+      "old_line": 3948,
+      "new_line": 3954
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/preprocessing/scaling-profile",
+      "source": "apps/api/routers/session.py",
+      "old_line": 4761,
+      "new_line": 4767
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/preprocessing/smoothing-profile",
+      "source": "apps/api/routers/session.py",
+      "old_line": 4276,
+      "new_line": 4282
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/preprocessing/spectral-profile",
+      "source": "apps/api/routers/session.py",
+      "old_line": 4534,
+      "new_line": 4540
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/preprocessing/stationarity-profile",
+      "source": "apps/api/routers/session.py",
+      "old_line": 4413,
+      "new_line": 4419
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/preprocessing/variance-profile",
+      "source": "apps/api/routers/session.py",
+      "old_line": 4157,
+      "new_line": 4163
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/range-profile",
+      "source": "apps/api/routers/session.py",
+      "old_line": 2374,
+      "new_line": 2380
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/referential-profile",
+      "source": "apps/api/routers/session.py",
+      "old_line": 3614,
+      "new_line": 3620
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/regularity-profile",
+      "source": "apps/api/routers/session.py",
+      "old_line": 3801,
+      "new_line": 3807
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/sufficiency-profile",
+      "source": "apps/api/routers/session.py",
+      "old_line": 4851,
+      "new_line": 4857
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/text-quality-profile",
+      "source": "apps/api/routers/session.py",
+      "old_line": 3708,
+      "new_line": 3714
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/uniqueness-profile",
+      "source": "apps/api/routers/session.py",
+      "old_line": 5045,
+      "new_line": 5051
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/validation-check-modes",
+      "source": "apps/api/routers/session.py",
+      "old_line": 2233,
+      "new_line": 2239
+    },
+    {
+      "entry": "api:GET:/v1/session/dataset/validation-rules",
+      "source": "apps/api/routers/session.py",
+      "old_line": 2222,
+      "new_line": 2228
+    },
+    {
+      "entry": "api:GET:/v1/session/date-column",
+      "source": "apps/api/routers/session.py",
+      "old_line": 5874,
+      "new_line": 5880
+    },
+    {
+      "entry": "api:GET:/v1/session/target-column",
+      "source": "apps/api/routers/session.py",
+      "old_line": 5721,
+      "new_line": 5727
+    },
+    {
+      "entry": "api:POST:/v1/session/dataset/consistency-corrections",
+      "source": "apps/api/routers/session.py",
+      "old_line": 4974,
+      "new_line": 4980
+    },
+    {
+      "entry": "api:POST:/v1/session/dataset/convert-types",
+      "source": "apps/api/routers/session.py",
+      "old_line": 5564,
+      "new_line": 5570
+    },
+    {
+      "entry": "api:POST:/v1/session/dataset/format-corrections",
+      "source": "apps/api/routers/session.py",
+      "old_line": 2303,
+      "new_line": 2309
+    },
+    {
+      "entry": "api:POST:/v1/session/dataset/inclusion-corrections",
+      "source": "apps/api/routers/session.py",
+      "old_line": 3543,
+      "new_line": 3549
+    },
+    {
+      "entry": "api:POST:/v1/session/dataset/missing-corrections",
+      "source": "apps/api/routers/session.py",
+      "old_line": 2632,
+      "new_line": 2638
+    },
+    {
+      "entry": "api:POST:/v1/session/dataset/missing-manual-corrections",
+      "source": "apps/api/routers/session.py",
+      "old_line": 2804,
+      "new_line": 2810
+    },
+    {
+      "entry": "api:POST:/v1/session/dataset/outlier-corrections",
+      "source": "apps/api/routers/session.py",
+      "old_line": 3254,
+      "new_line": 3260
+    },
+    {
+      "entry": "api:POST:/v1/session/dataset/outlier-manual-corrections",
+      "source": "apps/api/routers/session.py",
+      "old_line": 3044,
+      "new_line": 3050
+    },
+    {
+      "entry": "api:POST:/v1/session/dataset/passport/{stage}",
+      "source": "apps/api/routers/session.py",
+      "old_line": 6212,
+      "new_line": 6218
+    },
+    {
+      "entry": "api:POST:/v1/session/dataset/preprocessing/decomposition-outputs",
+      "source": "apps/api/routers/session.py",
+      "old_line": 4090,
+      "new_line": 4096
+    },
+    {
+      "entry": "api:POST:/v1/session/dataset/preprocessing/feature-generations",
+      "source": "apps/api/routers/session.py",
+      "old_line": 4682,
+      "new_line": 4688
+    },
+    {
+      "entry": "api:POST:/v1/session/dataset/preprocessing/regularity-corrections",
+      "source": "apps/api/routers/session.py",
+      "old_line": 3971,
+      "new_line": 3977
+    },
+    {
+      "entry": "api:POST:/v1/session/dataset/preprocessing/scaling-recipes",
+      "source": "apps/api/routers/session.py",
+      "old_line": 4813,
+      "new_line": 4819
+    },
+    {
+      "entry": "api:POST:/v1/session/dataset/preprocessing/smoothing-transformations",
+      "source": "apps/api/routers/session.py",
+      "old_line": 4339,
+      "new_line": 4345
+    },
+    {
+      "entry": "api:POST:/v1/session/dataset/preprocessing/spectral-selections",
+      "source": "apps/api/routers/session.py",
+      "old_line": 4598,
+      "new_line": 4604
+    },
+    {
+      "entry": "api:POST:/v1/session/dataset/preprocessing/stationarity-transformations",
+      "source": "apps/api/routers/session.py",
+      "old_line": 4468,
+      "new_line": 4474
+    },
+    {
+      "entry": "api:POST:/v1/session/dataset/preprocessing/variance-transformations",
+      "source": "apps/api/routers/session.py",
+      "old_line": 4217,
+      "new_line": 4223
+    },
+    {
+      "entry": "api:POST:/v1/session/dataset/range-corrections",
+      "source": "apps/api/routers/session.py",
+      "old_line": 2393,
+      "new_line": 2399
+    },
+    {
+      "entry": "api:POST:/v1/session/dataset/referential-corrections",
+      "source": "apps/api/routers/session.py",
+      "old_line": 3637,
+      "new_line": 3643
+    },
+    {
+      "entry": "api:POST:/v1/session/dataset/regularity-corrections",
+      "source": "apps/api/routers/session.py",
+      "old_line": 3827,
+      "new_line": 3833
+    },
+    {
+      "entry": "api:POST:/v1/session/dataset/sufficiency-plan",
+      "source": "apps/api/routers/session.py",
+      "old_line": 4881,
+      "new_line": 4887
+    },
+    {
+      "entry": "api:POST:/v1/session/dataset/text-quality-corrections",
+      "source": "apps/api/routers/session.py",
+      "old_line": 3730,
+      "new_line": 3736
+    },
+    {
+      "entry": "api:POST:/v1/session/dataset/uniqueness-corrections",
+      "source": "apps/api/routers/session.py",
+      "old_line": 5064,
+      "new_line": 5070
+    },
+    {
+      "entry": "api:POST:/v1/session/date-column",
+      "source": "apps/api/routers/session.py",
+      "old_line": 5882,
+      "new_line": 5888
+    },
+    {
+      "entry": "api:POST:/v1/session/stage/{stage}",
+      "source": "apps/api/routers/session.py",
+      "old_line": 6351,
+      "new_line": 6357
+    },
+    {
+      "entry": "api:POST:/v1/session/target-column",
+      "source": "apps/api/routers/session.py",
+      "old_line": 5755,
+      "new_line": 5761
+    },
+    {
+      "entry": "api:PUT:/v1/session/dataset/preprocessing-check-modes",
+      "source": "apps/api/routers/session.py",
+      "old_line": 2531,
+      "new_line": 2537
+    },
+    {
+      "entry": "api:PUT:/v1/session/dataset/type-schema",
+      "source": "apps/api/routers/session.py",
+      "old_line": 5535,
+      "new_line": 5541
+    },
+    {
+      "entry": "api:PUT:/v1/session/dataset/validation-check-modes",
+      "source": "apps/api/routers/session.py",
+      "old_line": 2248,
+      "new_line": 2254
+    },
+    {
+      "entry": "api:PUT:/v1/session/dataset/validation-rules",
+      "source": "apps/api/routers/session.py",
+      "old_line": 5132,
+      "new_line": 5138
+    }
+  ],
+  "old_sha256": "0ef5f17ae1cf1cb8a91821564fd822a24f16dd3bb2c3c9aa3a00b2fbcb75e59f",
+  "new_sha256": "ec667cc7096b1967605fd5a76a70937a1f9304755fd92aebdaba13de1c976305",
+  "sql_files_unchanged": 40,
+  "hotfix_inventory_entries_exactly_equal_original_png_zip": true,
+  "hotfix_fingerprints_changed": [
+    "docs/arp08/contract-baseline.json",
+    "scripts/local_gates.md"
+  ],
+  "previous_runtime_and_tests_unchanged": true,
+  "verifier_unchanged": true
+}

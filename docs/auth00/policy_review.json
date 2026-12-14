@@ -10466,6 +10466,7 @@
     "scripts/arp08/verify.py",
     "tests/unit/test_arp08_delivery.py",
     "docs/arp08/contract-baseline.json",
-    "scripts/pgv_context_fix/pack_zip.py"
+    "scripts/pgv_context_fix/pack_zip.py",
+    "scripts/validation_png_source/pack_zip.py"
   ]
 }

@@ -1,0 +1,335 @@
+test_absent_or_invalid_date_is_not_fabricated (tests.api.test_svis11_1_source_acceptance.ValidationPrintAcceptanceTests.test_absent_or_invalid_date_is_not_fabricated) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-3E45C4AA action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-3E45C4AA action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-3E45C4AA action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-3E45C4AA action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/workspace/scratch/93079fe40610/CISStat-TS-Analysis/validation/engine.py:153: FutureWarning: Importing pandas-specific classes and functions from the
+top-level pandera module will be **removed in a future version of pandera**.
+If you're using pandera to validate pandas objects, we highly recommend updating
+your import:
+
+```
+# old import
+import pandera as pa
+
+# new import
+import pandera.pandas as pa
+```
+
+If you're using pandera to validate objects from other compatible libraries
+like pyspark or polars, see the supported libraries section of the documentation
+for more information on how to import pandera:
+
+https://pandera.readthedocs.io/en/stable/supported_libraries.html
+
+To disable this warning, set the environment variable:
+
+```
+export DISABLE_PANDERA_IMPORT_WARNING=True
+```
+
+  return DataFrameSchema(columns, strict=False, coerce=True)
+INFO:apps.api.identity:Run access: ALLOW run=RUN-3E45C4AA action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-3E45C4AA action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-3E45C4AA action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-3E45C4AA action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-3E45C4AA action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-3E45C4AA action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-3E45C4AA action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-3E45C4AA action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-3E45C4AA action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-3E45C4AA action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-3E45C4AA action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/validate "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-3E45C4AA action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-3E45C4AA/visuals "HTTP/1.1 409 Conflict"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F2C9E52C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F2C9E52C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F2C9E52C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F2C9E52C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F2C9E52C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F2C9E52C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F2C9E52C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F2C9E52C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F2C9E52C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F2C9E52C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F2C9E52C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F2C9E52C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F2C9E52C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F2C9E52C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F2C9E52C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/validate "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F2C9E52C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F2C9E52C/visuals "HTTP/1.1 409 Conflict"
+ok
+test_all_nine_tables_export_after_real_validation_without_confirming_structure (tests.api.test_svis11_1_source_acceptance.ValidationPrintAcceptanceTests.test_all_nine_tables_export_after_real_validation_without_confirming_structure) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4A84F167 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4A84F167 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4A84F167 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4A84F167 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4A84F167 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4A84F167 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4A84F167 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4A84F167 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4A84F167 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4A84F167 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4A84F167 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4A84F167 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4A84F167 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4A84F167 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4A84F167 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/validate "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4A84F167 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-4A84F167/visuals "HTTP/1.1 409 Conflict"
+
+  test_all_nine_tables_export_after_real_validation_without_confirming_structure (tests.api.test_svis11_1_source_acceptance.ValidationPrintAcceptanceTests.test_all_nine_tables_export_after_real_validation_without_confirming_structure) (view='validation.data_types.matrix') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4A84F167 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-4A84F167/visuals "HTTP/1.1 409 Conflict"
+  test_all_nine_tables_export_after_real_validation_without_confirming_structure (tests.api.test_svis11_1_source_acceptance.ValidationPrintAcceptanceTests.test_all_nine_tables_export_after_real_validation_without_confirming_structure) (view='validation.ranges.overview') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4A84F167 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-4A84F167/visuals "HTTP/1.1 409 Conflict"
+  test_all_nine_tables_export_after_real_validation_without_confirming_structure (tests.api.test_svis11_1_source_acceptance.ValidationPrintAcceptanceTests.test_all_nine_tables_export_after_real_validation_without_confirming_structure) (view='validation.consistency.overview') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4A84F167 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-4A84F167/visuals "HTTP/1.1 409 Conflict"
+  test_all_nine_tables_export_after_real_validation_without_confirming_structure (tests.api.test_svis11_1_source_acceptance.ValidationPrintAcceptanceTests.test_all_nine_tables_export_after_real_validation_without_confirming_structure) (view='validation.uniqueness.overview') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4A84F167 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-4A84F167/visuals "HTTP/1.1 409 Conflict"
+  test_all_nine_tables_export_after_real_validation_without_confirming_structure (tests.api.test_svis11_1_source_acceptance.ValidationPrintAcceptanceTests.test_all_nine_tables_export_after_real_validation_without_confirming_structure) (view='validation.inclusion.overview') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4A84F167 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-4A84F167/visuals "HTTP/1.1 409 Conflict"
+  test_all_nine_tables_export_after_real_validation_without_confirming_structure (tests.api.test_svis11_1_source_acceptance.ValidationPrintAcceptanceTests.test_all_nine_tables_export_after_real_validation_without_confirming_structure) (view='validation.referential.overview') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4A84F167 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-4A84F167/visuals "HTTP/1.1 409 Conflict"
+  test_all_nine_tables_export_after_real_validation_without_confirming_structure (tests.api.test_svis11_1_source_acceptance.ValidationPrintAcceptanceTests.test_all_nine_tables_export_after_real_validation_without_confirming_structure) (view='validation.text_quality.overview') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4A84F167 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-4A84F167/visuals "HTTP/1.1 409 Conflict"
+  test_all_nine_tables_export_after_real_validation_without_confirming_structure (tests.api.test_svis11_1_source_acceptance.ValidationPrintAcceptanceTests.test_all_nine_tables_export_after_real_validation_without_confirming_structure) (view='validation.regularity.overview') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4A84F167 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-4A84F167/visuals "HTTP/1.1 409 Conflict"
+  test_all_nine_tables_export_after_real_validation_without_confirming_structure (tests.api.test_svis11_1_source_acceptance.ValidationPrintAcceptanceTests.test_all_nine_tables_export_after_real_validation_without_confirming_structure) (view='validation.sufficiency.overview') ... FAIL
+test_date_only_change_versions_result_without_rewriting_history (tests.api.test_svis11_1_source_acceptance.ValidationPrintAcceptanceTests.test_date_only_change_versions_result_without_rewriting_history) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2FCB712C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2FCB712C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2FCB712C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2FCB712C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2FCB712C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2FCB712C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2FCB712C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2FCB712C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2FCB712C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2FCB712C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2FCB712C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2FCB712C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2FCB712C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2FCB712C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2FCB712C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/validate "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2FCB712C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2FCB712C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2FCB712C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2FCB712C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2FCB712C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2FCB712C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2FCB712C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2FCB712C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2FCB712C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2FCB712C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2FCB712C action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/validate "HTTP/1.1 200 OK"
+FAIL
+test_export_uses_frozen_date_without_reading_mutable_session_date (tests.api.test_svis11_1_source_acceptance.ValidationPrintAcceptanceTests.test_export_uses_frozen_date_without_reading_mutable_session_date) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-14A78FA3 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-14A78FA3 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-14A78FA3 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-14A78FA3 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-14A78FA3 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-14A78FA3 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-14A78FA3 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-14A78FA3 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-14A78FA3 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-14A78FA3 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-14A78FA3 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-14A78FA3 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-14A78FA3 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-14A78FA3 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-14A78FA3 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/validate "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-14A78FA3 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-14A78FA3/visuals "HTTP/1.1 503 Service Unavailable"
+FAIL
+test_lazy_response_bound_export_keeps_the_same_captured_date (tests.api.test_svis11_1_source_acceptance.ValidationPrintAcceptanceTests.test_lazy_response_bound_export_keeps_the_same_captured_date) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B77DC73E action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B77DC73E action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B77DC73E action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B77DC73E action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B77DC73E action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-B77DC73E operation=freeze_visual:validation.data_types.matrix producer_key=pgv.visual_result:validation.data_types.matrix error=eager unavailable
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-B77DC73E operation=freeze_visual:validation.formats.chart producer_key=pgv.visual_result:validation.formats.chart error=eager unavailable
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-B77DC73E operation=freeze_visual:validation.ranges.overview producer_key=pgv.visual_result:validation.ranges.overview error=eager unavailable
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-B77DC73E operation=freeze_visual:validation.consistency.overview producer_key=pgv.visual_result:validation.consistency.overview error=eager unavailable
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-B77DC73E operation=freeze_visual:validation.uniqueness.overview producer_key=pgv.visual_result:validation.uniqueness.overview error=eager unavailable
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-B77DC73E operation=freeze_visual:validation.inclusion.overview producer_key=pgv.visual_result:validation.inclusion.overview error=eager unavailable
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-B77DC73E operation=freeze_visual:validation.referential.overview producer_key=pgv.visual_result:validation.referential.overview error=eager unavailable
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-B77DC73E operation=freeze_visual:validation.text_quality.overview producer_key=pgv.visual_result:validation.text_quality.overview error=eager unavailable
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-B77DC73E operation=freeze_visual:validation.regularity.overview producer_key=pgv.visual_result:validation.regularity.overview error=eager unavailable
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-B77DC73E operation=freeze_visual:validation.sufficiency.overview producer_key=pgv.visual_result:validation.sufficiency.overview error=eager unavailable
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/validate "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B77DC73E action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B77DC73E action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-B77DC73E/visuals "HTTP/1.1 409 Conflict"
+FAIL
+test_stale_context_is_rejected_without_creating_print_artifacts (tests.api.test_svis11_1_source_acceptance.ValidationPrintAcceptanceTests.test_stale_context_is_rejected_without_creating_print_artifacts) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A719BDA7 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A719BDA7 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A719BDA7 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A719BDA7 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A719BDA7 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A719BDA7 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A719BDA7 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A719BDA7 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A719BDA7 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A719BDA7 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A719BDA7 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A719BDA7 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A719BDA7 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A719BDA7 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A719BDA7 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/validate "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A719BDA7 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/date-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A719BDA7 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A719BDA7 action=write subject=subj-3369c2969aae3e43 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-A719BDA7/visuals "HTTP/1.1 409 Conflict"
+ok
+
+======================================================================
+FAIL: test_all_nine_tables_export_after_real_validation_without_confirming_structure (tests.api.test_svis11_1_source_acceptance.ValidationPrintAcceptanceTests.test_all_nine_tables_export_after_real_validation_without_confirming_structure) (view='validation.data_types.matrix')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis/tests/api/test_svis11_1_source_acceptance.py", line 191, in test_all_nine_tables_export_after_real_validation_without_confirming_structure
+    self.assertEqual(result.status_code, 202, result.text)
+AssertionError: 409 != 202 : {"code":"source_unavailable","message":"обязательный ref снапшота недоступен: date_column (честный отказ -- refs не фабрикуются)","request_id":"req-da57b1abc11c"}
+
+======================================================================
+FAIL: test_all_nine_tables_export_after_real_validation_without_confirming_structure (tests.api.test_svis11_1_source_acceptance.ValidationPrintAcceptanceTests.test_all_nine_tables_export_after_real_validation_without_confirming_structure) (view='validation.ranges.overview')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis/tests/api/test_svis11_1_source_acceptance.py", line 191, in test_all_nine_tables_export_after_real_validation_without_confirming_structure
+    self.assertEqual(result.status_code, 202, result.text)
+AssertionError: 409 != 202 : {"code":"source_unavailable","message":"обязательный ref снапшота недоступен: date_column (честный отказ -- refs не фабрикуются)","request_id":"req-2c4cd86f56ff"}
+
+======================================================================
+FAIL: test_all_nine_tables_export_after_real_validation_without_confirming_structure (tests.api.test_svis11_1_source_acceptance.ValidationPrintAcceptanceTests.test_all_nine_tables_export_after_real_validation_without_confirming_structure) (view='validation.consistency.overview')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis/tests/api/test_svis11_1_source_acceptance.py", line 191, in test_all_nine_tables_export_after_real_validation_without_confirming_structure
+    self.assertEqual(result.status_code, 202, result.text)
+AssertionError: 409 != 202 : {"code":"source_unavailable","message":"обязательный ref снапшота недоступен: date_column (честный отказ -- refs не фабрикуются)","request_id":"req-375b0e2d437b"}
+
+======================================================================
+FAIL: test_all_nine_tables_export_after_real_validation_without_confirming_structure (tests.api.test_svis11_1_source_acceptance.ValidationPrintAcceptanceTests.test_all_nine_tables_export_after_real_validation_without_confirming_structure) (view='validation.uniqueness.overview')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis/tests/api/test_svis11_1_source_acceptance.py", line 191, in test_all_nine_tables_export_after_real_validation_without_confirming_structure
+    self.assertEqual(result.status_code, 202, result.text)
+AssertionError: 409 != 202 : {"code":"source_unavailable","message":"обязательный ref снапшота недоступен: date_column (честный отказ -- refs не фабрикуются)","request_id":"req-5cb41a2d00bb"}
+
+======================================================================
+FAIL: test_all_nine_tables_export_after_real_validation_without_confirming_structure (tests.api.test_svis11_1_source_acceptance.ValidationPrintAcceptanceTests.test_all_nine_tables_export_after_real_validation_without_confirming_structure) (view='validation.inclusion.overview')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis/tests/api/test_svis11_1_source_acceptance.py", line 191, in test_all_nine_tables_export_after_real_validation_without_confirming_structure
+    self.assertEqual(result.status_code, 202, result.text)
+AssertionError: 409 != 202 : {"code":"source_unavailable","message":"обязательный ref снапшота недоступен: date_column (честный отказ -- refs не фабрикуются)","request_id":"req-1471dddbf01a"}
+
+======================================================================
+FAIL: test_all_nine_tables_export_after_real_validation_without_confirming_structure (tests.api.test_svis11_1_source_acceptance.ValidationPrintAcceptanceTests.test_all_nine_tables_export_after_real_validation_without_confirming_structure) (view='validation.referential.overview')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis/tests/api/test_svis11_1_source_acceptance.py", line 191, in test_all_nine_tables_export_after_real_validation_without_confirming_structure
+    self.assertEqual(result.status_code, 202, result.text)
+AssertionError: 409 != 202 : {"code":"source_unavailable","message":"обязательный ref снапшота недоступен: date_column (честный отказ -- refs не фабрикуются)","request_id":"req-fff6639fc239"}
+
+======================================================================
+FAIL: test_all_nine_tables_export_after_real_validation_without_confirming_structure (tests.api.test_svis11_1_source_acceptance.ValidationPrintAcceptanceTests.test_all_nine_tables_export_after_real_validation_without_confirming_structure) (view='validation.text_quality.overview')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis/tests/api/test_svis11_1_source_acceptance.py", line 191, in test_all_nine_tables_export_after_real_validation_without_confirming_structure
+    self.assertEqual(result.status_code, 202, result.text)
+AssertionError: 409 != 202 : {"code":"source_unavailable","message":"обязательный ref снапшота недоступен: date_column (честный отказ -- refs не фабрикуются)","request_id":"req-e959badd7033"}
+
+======================================================================
+FAIL: test_all_nine_tables_export_after_real_validation_without_confirming_structure (tests.api.test_svis11_1_source_acceptance.ValidationPrintAcceptanceTests.test_all_nine_tables_export_after_real_validation_without_confirming_structure) (view='validation.regularity.overview')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis/tests/api/test_svis11_1_source_acceptance.py", line 191, in test_all_nine_tables_export_after_real_validation_without_confirming_structure
+    self.assertEqual(result.status_code, 202, result.text)
+AssertionError: 409 != 202 : {"code":"source_unavailable","message":"обязательный ref снапшота недоступен: date_column (честный отказ -- refs не фабрикуются)","request_id":"req-0fa096d90e9b"}
+
+======================================================================
+FAIL: test_all_nine_tables_export_after_real_validation_without_confirming_structure (tests.api.test_svis11_1_source_acceptance.ValidationPrintAcceptanceTests.test_all_nine_tables_export_after_real_validation_without_confirming_structure) (view='validation.sufficiency.overview')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis/tests/api/test_svis11_1_source_acceptance.py", line 191, in test_all_nine_tables_export_after_real_validation_without_confirming_structure
+    self.assertEqual(result.status_code, 202, result.text)
+AssertionError: 409 != 202 : {"code":"source_unavailable","message":"обязательный ref снапшота недоступен: date_column (честный отказ -- refs не фабрикуются)","request_id":"req-a9ee8babae70"}
+
+======================================================================
+FAIL: test_date_only_change_versions_result_without_rewriting_history (tests.api.test_svis11_1_source_acceptance.ValidationPrintAcceptanceTests.test_date_only_change_versions_result_without_rewriting_history)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis/tests/api/test_svis11_1_source_acceptance.py", line 244, in test_date_only_change_versions_result_without_rewriting_history
+    self.assertNotEqual(before.headers['X-Visual-Result-Ref'], after.headers['X-Visual-Result-Ref'])
+AssertionError: 'vr-88c84abcffee0e7373e65e8f3daad35e' == 'vr-88c84abcffee0e7373e65e8f3daad35e'
+
+======================================================================
+FAIL: test_export_uses_frozen_date_without_reading_mutable_session_date (tests.api.test_svis11_1_source_acceptance.ValidationPrintAcceptanceTests.test_export_uses_frozen_date_without_reading_mutable_session_date)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis/tests/api/test_svis11_1_source_acceptance.py", line 224, in test_export_uses_frozen_date_without_reading_mutable_session_date
+    self.assertEqual(result.status_code, 202, result.text)
+AssertionError: 503 != 202 : {"code":"visual_export_unavailable","message":"Экспорт временно недоступен","request_id":"req-2e64ec700281"}
+
+======================================================================
+FAIL: test_lazy_response_bound_export_keeps_the_same_captured_date (tests.api.test_svis11_1_source_acceptance.ValidationPrintAcceptanceTests.test_lazy_response_bound_export_keeps_the_same_captured_date)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis/tests/api/test_svis11_1_source_acceptance.py", line 214, in test_lazy_response_bound_export_keeps_the_same_captured_date
+    self.assertEqual(result.status_code, 202, result.text)
+AssertionError: 409 != 202 : {"code":"source_unavailable","message":"обязательный ref снапшота недоступен: date_column (честный отказ -- refs не фабрикуются)","request_id":"req-ec5f3f9c9046"}
+
+----------------------------------------------------------------------
+Ran 6 tests in 4.280s
+
+FAILED (failures=12)

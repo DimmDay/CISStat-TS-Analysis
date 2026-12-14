@@ -1,0 +1,51 @@
+{
+  "task": "validation PNG source — ARP08 route inventory pin hotfix",
+  "apply_after": "cisstat-validation-png-source-5984998.zip",
+  "base": "59849989f8926f083c520440ef9c07b54cfd241d",
+  "runtime_changed_by_hotfix": false,
+  "verifier_changed": false,
+  "migration_changed": false,
+  "vm_rebuild_for_hotfix": false,
+  "prior_png_runtime_release_still_required": true,
+  "old_pin": "0ef5f17ae1cf1cb8a91821564fd822a24f16dd3bb2c3c9aa3a00b2fbcb75e59f",
+  "reviewed_pin": "ec667cc7096b1967605fd5a76a70937a1f9304755fd92aebdaba13de1c976305",
+  "review": "687 same entries, only 67 session.py evidence lines shifted by +6 in previous runtime patch",
+  "pin_change_fields": [
+    "inventory_entries_sha256"
+  ],
+  "delta_package_files": 15,
+  "full_package_manifest_files": 38,
+  "gates": "PASS",
+  "commit_push_by_agent": false,
+  "checks": {
+    "admin_resources": {
+      "passed": true,
+      "unit_tests": 70,
+      "ui_tests": 62,
+      "seconds": 62.7
+    },
+    "auth00": {
+      "passed": true,
+      "unit_tests": 69,
+      "index_surfaces": 613,
+      "seconds": 106.0,
+      "temporary_index": true,
+      "main_index_unchanged": true
+    },
+    "actual_api": 293,
+    "bindings": 297,
+    "inventory_entries": 687,
+    "admin_paths": 7,
+    "wire_schemas": 32,
+    "sql_files": 40,
+    "vm_accepted": false
+  },
+  "overlay": {
+    "passed": true,
+    "composition": "clean git archive5984998 + original PNG ZIP + this15-file delta",
+    "real_verifier": "PASS",
+    "existing_delivery_units": 4,
+    "full_pack_manifest_files": 38,
+    "full_pack_crc_bytes": "PASS"
+  }
+}

@@ -1,0 +1,238 @@
+test_adapter_without_shared_chart_on_noncanonical_points (tests.unit.test_svis05_upload_source.DecompositionPrintSharedChart.test_adapter_without_shared_chart_on_noncanonical_points) ... DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using python library for writing JSON byte strings
+ok
+test_frozen_slice_carries_scientific_shared_chart (tests.unit.test_svis05_upload_source.DecompositionPrintSharedChart.test_frozen_slice_carries_scientific_shared_chart) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-C8E5CAE0 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-C8E5CAE0 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-C8E5CAE0 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-C8E5CAE0 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-C8E5CAE0 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-C8E5CAE0 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-C8E5CAE0 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-C8E5CAE0 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C8E5CAE0 action=write subject=subj-1cb29a48b2bd412f via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/decomposition-series?column=price&date_column=date "HTTP/1.1 200 OK"
+ok
+test_constant_column_honest_reason (tests.unit.test_svis05_upload_source.KdeMetaProbe.test_constant_column_honest_reason) ... ok
+test_empty_series_honest_reason (tests.unit.test_svis05_upload_source.KdeMetaProbe.test_empty_series_honest_reason) ... ok
+test_few_observations_honest_reason (tests.unit.test_svis05_upload_source.KdeMetaProbe.test_few_observations_honest_reason) ... ok
+test_legacy_build_kde_signature_unchanged (tests.unit.test_svis05_upload_source.KdeMetaProbe.test_legacy_build_kde_signature_unchanged) ... ok
+test_meta_points_match_actual_curve (tests.unit.test_svis05_upload_source.KdeMetaProbe.test_meta_points_match_actual_curve) ... ok
+test_meta_reports_actual_method_and_bandwidth (tests.unit.test_svis05_upload_source.KdeMetaProbe.test_meta_reports_actual_method_and_bandwidth) ... ok
+test_other_upload_axes_unchanged (tests.unit.test_svis05_upload_source.ScatterAxisPosition.test_other_upload_axes_unchanged) ... ok
+test_scatter_print_axis_x_is_position_not_value (tests.unit.test_svis05_upload_source.ScatterAxisPosition.test_scatter_print_axis_x_is_position_not_value) ... ok
+test_demo_dataset_reports_demo_kind_on_restore (tests.unit.test_svis05_upload_source.SourceKindInUploadResponse.test_demo_dataset_reports_demo_kind_on_restore) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/demo "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F62E83A4 action=write subject=subj-11c0e4d3cbedaa0c via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F62E83A4 action=write subject=subj-11c0e4d3cbedaa0c via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F62E83A4 action=write subject=subj-11c0e4d3cbedaa0c via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset "HTTP/1.1 200 OK"
+ok
+test_file_upload_reports_source_kind (tests.unit.test_svis05_upload_source.SourceKindInUploadResponse.test_file_upload_reports_source_kind) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-EE8A6473 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-EE8A6473 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-EE8A6473 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-EE8A6473 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-EE8A6473 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-EE8A6473 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-EE8A6473 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-EE8A6473 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-EE8A6473 action=write subject=subj-2d9eeed3624051b0 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-EE8A6473 action=write subject=subj-2d9eeed3624051b0 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-EE8A6473 action=write subject=subj-2d9eeed3624051b0 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset "HTTP/1.1 200 OK"
+ok
+test_legacy_session_without_kind_is_honest_empty (tests.unit.test_svis05_upload_source.SourceKindInUploadResponse.test_legacy_session_without_kind_is_honest_empty) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/current "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset "HTTP/1.1 200 OK"
+ok
+test_decomposition_units_and_series_period (tests.unit.test_svis05_upload_source.UnitsInChartResponses.test_decomposition_units_and_series_period) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-75C89175 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-75C89175 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-75C89175 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-75C89175 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-75C89175 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-75C89175 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-75C89175 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-75C89175 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-75C89175 action=write subject=subj-5bc9d63d88297804 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/decomposition?column=price&date_column=date "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-75C89175 action=write subject=subj-5bc9d63d88297804 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/decomposition-series?column=price&date_column=date "HTTP/1.1 200 OK"
+ok
+test_distribution_constant_column_honest_kde_reason (tests.unit.test_svis05_upload_source.UnitsInChartResponses.test_distribution_constant_column_honest_kde_reason) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-8553FD3E action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-8553FD3E operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-8553FD3E action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-8553FD3E operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-8553FD3E action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-8553FD3E operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-8553FD3E action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-8553FD3E operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-8553FD3E action=write subject=subj-e5210adecaa7fb10 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-8553FD3E action=write subject=subj-e5210adecaa7fb10 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-8553FD3E action=write subject=subj-e5210adecaa7fb10 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-8553FD3E action=write subject=subj-e5210adecaa7fb10 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-8553FD3E action=write subject=subj-e5210adecaa7fb10 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-8553FD3E action=write subject=subj-e5210adecaa7fb10 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/distribution?column=flat "HTTP/1.1 200 OK"
+ok
+test_distribution_empty_column_honest_kde_reason (tests.unit.test_svis05_upload_source.UnitsInChartResponses.test_distribution_empty_column_honest_kde_reason) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-E6788A6B action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-E6788A6B operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-E6788A6B action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-E6788A6B operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-E6788A6B action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-E6788A6B operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-E6788A6B action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-E6788A6B operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-E6788A6B action=write subject=subj-8ec050e31b5aa5c2 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-E6788A6B action=write subject=subj-8ec050e31b5aa5c2 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-E6788A6B action=write subject=subj-8ec050e31b5aa5c2 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-E6788A6B action=write subject=subj-8ec050e31b5aa5c2 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-E6788A6B action=write subject=subj-8ec050e31b5aa5c2 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-E6788A6B action=write subject=subj-8ec050e31b5aa5c2 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/distribution?column=hollow "HTTP/1.1 200 OK"
+ok
+test_distribution_units_and_kde_meta (tests.unit.test_svis05_upload_source.UnitsInChartResponses.test_distribution_units_and_kde_meta) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-F786DA42 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-F786DA42 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-F786DA42 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-F786DA42 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-F786DA42 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-F786DA42 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-F786DA42 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-F786DA42 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F786DA42 action=write subject=subj-c88716e41e7a2cc4 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F786DA42 action=write subject=subj-c88716e41e7a2cc4 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F786DA42 action=write subject=subj-c88716e41e7a2cc4 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F786DA42 action=write subject=subj-c88716e41e7a2cc4 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F786DA42 action=write subject=subj-c88716e41e7a2cc4 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F786DA42 action=write subject=subj-c88716e41e7a2cc4 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/distribution?column=price "HTTP/1.1 200 OK"
+ok
+test_routes_unchanged_error_semantics (tests.unit.test_svis05_upload_source.UnitsInChartResponses.test_routes_unchanged_error_semantics) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-0EC82DB9 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-0EC82DB9 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-0EC82DB9 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-0EC82DB9 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-0EC82DB9 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-0EC82DB9 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-0EC82DB9 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-0EC82DB9 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/timeseries?column=nope&date_column=date "HTTP/1.1 404 Not Found"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/distribution?column=date "HTTP/1.1 422 Unprocessable Entity"
+ok
+test_timeseries_units_from_trusted_layer (tests.unit.test_svis05_upload_source.UnitsInChartResponses.test_timeseries_units_from_trusted_layer) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-DE9D57F6 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-DE9D57F6 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-DE9D57F6 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-DE9D57F6 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-DE9D57F6 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-DE9D57F6 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-DE9D57F6 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-DE9D57F6 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-DE9D57F6 action=write subject=subj-3f43951b4357aa3c via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/timeseries?column=price&date_column=date "HTTP/1.1 200 OK"
+ok
+test_timeseries_units_honest_unknown_by_default (tests.unit.test_svis05_upload_source.UnitsInChartResponses.test_timeseries_units_honest_unknown_by_default) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-F69D9B84 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-F69D9B84 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-F69D9B84 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-F69D9B84 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-F69D9B84 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-F69D9B84 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-F69D9B84 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-F69D9B84 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F69D9B84 action=write subject=subj-71a2821cea3f5378 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/timeseries?column=price&date_column=date "HTTP/1.1 200 OK"
+ok
+test_common_aliases_recognized (tests.unit.test_svis06_preprocessing_meta.FrequencyUnitsDeclaration.test_common_aliases_recognized) ... ok
+test_daily_frequency_recognized (tests.unit.test_svis06_preprocessing_meta.FrequencyUnitsDeclaration.test_daily_frequency_recognized) ... ok
+test_declarations_pass_svis01_validator (tests.unit.test_svis06_preprocessing_meta.FrequencyUnitsDeclaration.test_declarations_pass_svis01_validator) ... ok
+test_minute_month_disambiguation_is_case_sensitive (tests.unit.test_svis06_preprocessing_meta.FrequencyUnitsDeclaration.test_minute_month_disambiguation_is_case_sensitive) ... ok
+test_none_frequency_with_time_column_honest_unknown (tests.unit.test_svis06_preprocessing_meta.FrequencyUnitsDeclaration.test_none_frequency_with_time_column_honest_unknown) ... ok
+test_period_genitive_for_common_aliases (tests.unit.test_svis06_preprocessing_meta.FrequencyUnitsDeclaration.test_period_genitive_for_common_aliases) ... ok
+test_row_order_uses_observation_step (tests.unit.test_svis06_preprocessing_meta.FrequencyUnitsDeclaration.test_row_order_uses_observation_step) ... ok
+test_unknown_order_source_fail_closed (tests.unit.test_svis06_preprocessing_meta.FrequencyUnitsDeclaration.test_unknown_order_source_fail_closed) ... ok
+test_unrecognized_alias_honest_unknown (tests.unit.test_svis06_preprocessing_meta.FrequencyUnitsDeclaration.test_unrecognized_alias_honest_unknown) ... ok
+test_line_reports_missing_count (tests.unit.test_svis06_preprocessing_meta.PairedSampleFacts.test_line_reports_missing_count) ... ok
+test_line_reports_single_sample (tests.unit.test_svis06_preprocessing_meta.PairedSampleFacts.test_line_reports_single_sample) ... ok
+test_not_applicable_without_observations (tests.unit.test_svis06_preprocessing_meta.PairedSampleFacts.test_not_applicable_without_observations) ... ok
+test_producers_tolerate_legacy_envelope_without_units (tests.unit.test_svis06_preprocessing_meta.ProducersTransferUnits.test_producers_tolerate_legacy_envelope_without_units) ... ok
+test_smoothing_transfers_frequency_units (tests.unit.test_svis06_preprocessing_meta.ProducersTransferUnits.test_smoothing_transfers_frequency_units) ... ok
+test_spectral_transfers_frequency_units (tests.unit.test_svis06_preprocessing_meta.ProducersTransferUnits.test_spectral_transfers_frequency_units) ... ok
+test_variance_distribution_transfers_units (tests.unit.test_svis06_preprocessing_meta.ProducersTransferUnits.test_variance_distribution_transfers_units) ... ok
+test_variance_series_transfers_units (tests.unit.test_svis06_preprocessing_meta.ProducersTransferUnits.test_variance_series_transfers_units) ... ok
+test_known_window (tests.unit.test_svis06_preprocessing_meta.RollingWindowFact.test_known_window) ... ok
+test_missing_window_honest_absence (tests.unit.test_svis06_preprocessing_meta.RollingWindowFact.test_missing_window_honest_absence) ... ok
+test_declaration_passes_svis01_validator (tests.unit.test_svis06_preprocessing_meta.ScaledUnitsDeclaration.test_declaration_passes_svis01_validator) ... ok
+test_normalization_methods_are_dimensionless (tests.unit.test_svis06_preprocessing_meta.ScaledUnitsDeclaration.test_normalization_methods_are_dimensionless) ... ok
+test_unknown_method_fail_closed (tests.unit.test_svis06_preprocessing_meta.ScaledUnitsDeclaration.test_unknown_method_fail_closed) ... ok
+test_declaration_passes_svis01_validator (tests.unit.test_svis06_preprocessing_meta.TransformedUnitsDeclaration.test_declaration_passes_svis01_validator) ... ok
+test_no_transform_returns_none (tests.unit.test_svis06_preprocessing_meta.TransformedUnitsDeclaration.test_no_transform_returns_none) ... ok
+test_power_transforms_deny_original_units (tests.unit.test_svis06_preprocessing_meta.TransformedUnitsDeclaration.test_power_transforms_deny_original_units) ... ok
+test_unknown_method_fail_closed (tests.unit.test_svis06_preprocessing_meta.TransformedUnitsDeclaration.test_unknown_method_fail_closed) ... ok
+test_data_types_matrix_mirrors_shown_profile (tests.unit.test_svis06_preprocessing_meta.ValidationCheckPrintTables.test_data_types_matrix_mirrors_shown_profile) ... ok
+test_overview_table_comes_from_items (tests.unit.test_svis06_preprocessing_meta.ValidationCheckPrintTables.test_overview_table_comes_from_items) ... ok
+test_skipped_and_error_states_are_reported (tests.unit.test_svis06_preprocessing_meta.ValidationCheckPrintTables.test_skipped_and_error_states_are_reported) ... ok
+test_scaling_notes_state_dimensionless (tests.unit.test_svis06_preprocessing_meta.VarianceAndScalingScaleNotes.test_scaling_notes_state_dimensionless) ... ok
+test_unknown_variance_method_fail_closed (tests.unit.test_svis06_preprocessing_meta.VarianceAndScalingScaleNotes.test_unknown_variance_method_fail_closed) ... ok
+test_variance_note_none_method (tests.unit.test_svis06_preprocessing_meta.VarianceAndScalingScaleNotes.test_variance_note_none_method) ... ok
+test_variance_notes_name_method_and_denial_of_units (tests.unit.test_svis06_preprocessing_meta.VarianceAndScalingScaleNotes.test_variance_notes_name_method_and_denial_of_units) ... ok
+test_decomposition_scientific_chart_carries_axes_legend_units (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_decomposition_scientific_chart_carries_axes_legend_units)
+Дефект печати декомпозиции: shared kind=scientific получает ... ok
+test_explicit_version_and_notice_do_not_mutate_historical_input (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_explicit_version_and_notice_do_not_mutate_historical_input) ... ok
+test_frozen_signed_scale_is_not_replaced_by_observed_extrema (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_frozen_signed_scale_is_not_replaced_by_observed_extrema) ... ok
+test_header_on_new_passport_is_separate_from_scientific_sections (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_header_on_new_passport_is_separate_from_scientific_sections) ... ok
+test_legacy_pearson_only_fact_cannot_fake_selected_spearman (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_legacy_pearson_only_fact_cannot_fake_selected_spearman) ... ok
+test_legacy_wire_remains_v1_without_retroactive_notice (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_legacy_wire_remains_v1_without_retroactive_notice) ... ok
+test_new_shared_chart_carries_exact_producer_points_gaps_and_units (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_new_shared_chart_carries_exact_producer_points_gaps_and_units) ... ok
+test_one_column_and_explicit_units_precision_are_preserved (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_one_column_and_explicit_units_precision_are_preserved) ... ok
+test_real_column_ids_override_incompatible_static_headings (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_real_column_ids_override_incompatible_static_headings) ... ok
+test_selected_spearman_comes_from_the_same_frozen_response (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_selected_spearman_comes_from_the_same_frozen_response) ... ok
+test_square_matrix_table_preserves_row_labels_and_all_columns (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_square_matrix_table_preserves_row_labels_and_all_columns) ... ok
+test_table_refuses_ragged_rows_instead_of_mislabeling_values (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_table_refuses_ragged_rows_instead_of_mislabeling_values) ... ok
+test_validation_check_table_builds_shared_table_and_wire (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_validation_check_table_builds_shared_table_and_wire)
+Дефект «Не удалось создать PNG» на «Типах данных»: срез с ... ok
+test_vm_acceptance_distinguishes_legacy_and_complete_shared_wire (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_vm_acceptance_distinguishes_legacy_and_complete_shared_wire) ... ok
+test_wire_carries_exact_section_axes_legend_and_units (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_wire_carries_exact_section_axes_legend_and_units) ... ok
+test_bounds_and_selected_count_precede_display_sampling (tests.unit.test_svis11_science_sheet.ScienceSheetBoundsTests.test_bounds_and_selected_count_precede_display_sampling) ... ok
+test_old_passport_restore_does_not_invent_caption_facts (tests.unit.test_svis11_science_sheet.ScienceSheetBoundsTests.test_old_passport_restore_does_not_invent_caption_facts) ... ok
+test_science_layout_rejects_unknown_marker_missing_facts_and_bad_counts (tests.unit.test_svis11_science_sheet.ScienceSheetBoundsTests.test_science_layout_rejects_unknown_marker_missing_facts_and_bad_counts) ... ok
+test_caption_uses_exact_frozen_source_and_honest_unknowns (tests.unit.test_svis11_science_sheet.ScienceSheetTests.test_caption_uses_exact_frozen_source_and_honest_unknowns) ... ok
+test_displayed_range_does_not_fabricate_observed_range (tests.unit.test_svis11_science_sheet.ScienceSheetTests.test_displayed_range_does_not_fabricate_observed_range) ... ok
+test_frozen_caption_changes_print_identity (tests.unit.test_svis11_science_sheet.ScienceSheetTests.test_frozen_caption_changes_print_identity) ... ok
+test_new_defaults_are_portrait (tests.unit.test_svis11_science_sheet.ScienceSheetTests.test_new_defaults_are_portrait) ... ok
+test_passport_metadata_is_captured_not_read_from_future_dataset (tests.unit.test_svis11_science_sheet.ScienceSheetTests.test_passport_metadata_is_captured_not_read_from_future_dataset) ... ok
+test_scientific_chart_coverage_from_shown_series (tests.unit.test_svis11_science_sheet.ScienceSheetTests.test_scientific_chart_coverage_from_shown_series)
+Декомпозиция (kind=scientific): показанный диапазон/число ... ok
+test_validation_table_counts_shown_rows (tests.unit.test_svis11_science_sheet.ScienceSheetTests.test_validation_table_counts_shown_rows)
+Таблица «Типов данных»: displayed_rows -- число строк ... ok
+
+----------------------------------------------------------------------
+Ran 78 tests in 3.390s
+
+OK

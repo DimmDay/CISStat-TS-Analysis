@@ -2188,6 +2188,12 @@ def get_dataset_validate(request: Request, response: Response, column: str | Non
     # PGV-03: 10 видов остановки «Валидация» -- каждый check честно
     # морозится своим VisualResult (матрица/обзоры со знаменателями,
     # AC05); same best-effort контракт.
+    # Structure may be shown without persisting session.date_column. Capture
+    # the date already resolved by this validation, never infer it at export
+    # or silently confirm Structure. It also participates in result_ref.
+    print_date_column = session.date_column or current_sufficiency.get("date_column")
+    if not isinstance(print_date_column, str) or print_date_column not in scope_df.columns:
+        print_date_column = None
     _promotion.notify_visual_result(
         request, session,
         view_ids=(
@@ -2203,7 +2209,7 @@ def get_dataset_validate(request: Request, response: Response, column: str | Non
             "validation.sufficiency.overview",
         ),
         response=payload.model_dump(mode="json"),
-        params={"selected_column": column},
+        params={"selected_column": column, "date_column": print_date_column},
         http_response=response,
     )
 

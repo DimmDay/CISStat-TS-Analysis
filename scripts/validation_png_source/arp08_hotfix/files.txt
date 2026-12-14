@@ -1,0 +1,15 @@
+docs/arp08/contract-baseline.json
+docs/auth00/inventory.json
+docs/validation-png-source/arp08-pin-hotfix.md
+docs/validation-png-source/delivery.md
+scripts/local_gates.md
+scripts/validation_png_source/arp08_hotfix/delivery.json
+scripts/validation_png_source/arp08_hotfix/files.txt
+scripts/validation_png_source/arp08_hotfix/protocols/gates.txt
+scripts/validation_png_source/arp08_hotfix/protocols/green-verify.txt
+scripts/validation_png_source/arp08_hotfix/protocols/overlay.txt
+scripts/validation_png_source/arp08_hotfix/protocols/red-verify.txt
+scripts/validation_png_source/arp08_hotfix/protocols/review.json
+scripts/validation_png_source/delivery.json
+scripts/validation_png_source/files.txt
+worklog/worklog15.md
