@@ -1,0 +1,24 @@
+Зелёная ревалидация после hotfix2 (каталог jest-cases.json 428→429 + fingerprint inventory.json).
+Песочница: Linux, Python 3.12.16, Node 24.23.0 (пином 22 финальный прогон — за тимлидом;
+verify_ci_local требует Node22 и на песочнице не стартует, проверки исполнялись пошагово).
+
+print_jest    exit=0 — 429/429 passed (packages/ui/print, apps/print-renderer/src,
+              scripts/pgv07cert, scripts/pgv08cert, --runInBand --json)
+pytest        exit=0 — SELECTION pgv13/14 (11 файлов), validate_junit PASS (188 cases),
+              fixture-свойство backend=memory у test_contracts/test_local_acceptance
+evidence      validate_jest PASS: expected=429 total=429 passed=429 missing=0 unexpected=0
+typography    # tests 18 / # pass 18 / # fail 0 / # skipped 0 / # todo 0 / # cancelled 0
+windows_parity CP1252 filesystem parity: PASS
+routes        {"status":"ok","actual_api":293,"inventory_api":293,"registry_bindings":297,
+               "inventory_entries":687,"added":[],"missing":[]}
+inventory     {"status":"ok","entries":687} — с обновлённым sha256(LF)
+              scripts/pgv1314cert/jest-cases.json = 4d6743333cd4415c9031e01b99228e9141cd6db83b70620ba09f5d53b6aa4109
+typecheck     npm run typecheck:all exit=0
+builds        npm run build --workspace=@cisstat/print-renderer exit=0;
+              npm run build:all (embedded + standalone) exit=0
+dependencies typescript 6.0.3 / jest 30.4.2 / playwright-core 1.57.0 = package-lock (workspace probe)
+
+Каталог: прежние 428 входов — точное подмножество новых 429, добавлен ровно один
+отсортированный вход ["apps/print-renderer/src/sharedPresenter.test.tsx",
+"decomposition scientific chart renders full sheet width and page height fraction"].
+task_certification PGV-13/14 остаётся false по определению локальных проб (local.py).

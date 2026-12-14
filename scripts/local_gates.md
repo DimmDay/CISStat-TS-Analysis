@@ -1451,6 +1451,32 @@ Ubuntu CI устанавливает pinned Playwright Chromium явно. A4 и 
 данным hotfix не меняются.
 
 
+### SVIS print defects — декомпозиция и таблицы «Валидации»
+
+Дефекты UI-приёмки 14.12.2026 закрыты без новых роутов/DTO/миграций
+(docs/svis-print-defects/design.md). Покрытие распределено по существующим
+гейтам, состав шагов GATES не менялся:
+
+- `svis-print` — bridge-тесты shared kind=scientific (axes/legend_ordering/
+  units из presentation, wire {kind, presentation, series_data} на верхнем
+  уровне) и shared_table «Валидации» (column_specs/labels/notes в spec);
+  Jest SSR-оракул печатной геометрии ScientificChart (полная ширина между
+  полями, 37.5% высоты листа, легенда из реальных серий, deterministic SSR).
+- `svis-upload-source` — frozen срез декомпозиции несёт shared_chart
+  kind=scientific из показанных точек (units XOR, hex светлой карты,
+  role component); неканоничная точка — честный отказ от модели
+  (legacy-ветка печати сохраняется).
+- `svis-validation-preprocessing` — каноническая таблица срезов
+  «Валидации»: data_types из type_profile (экранная матрица), обзоры из
+  items, сводка проверки в notes; прежние ключи среза сохранены.
+- `svis-sheet` — science metadata для kind=scientific (показанные
+  диапазон/точки из series_data, observed не фабрикуется) и displayed_rows
+  таблиц проверок.
+- AUTH-00 — обновлены source_fingerprints изменённых reviewed-источников
+  (inventory.py --write); counts/entries/роут-карта без изменений
+  (API 293 / bindings 297 / entries 687, added/missing []).
+
+
 ### SVIS-11 — научный лист A4
 
 `svis-sheet` входит в default; CI `.github/workflows/svis_sheet.yml` повторяет

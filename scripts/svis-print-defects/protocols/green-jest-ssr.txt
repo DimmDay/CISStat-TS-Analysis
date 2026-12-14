@@ -1,0 +1,15 @@
+PASS apps/print-renderer/src/sharedPresenter.test.tsx
+  ✓ v2 metadata is used by SSR and the exact platform notice is printed once (12 ms)
+  ✓ v2 rejects a section spec substituted after freezing
+  ✓ historical v1 stays on the frozen SVG branch without a new notice (2 ms)
+  ✓ fixed-dimension shared source renders real Recharts paths, labels and HTML notes without browser measurement (51 ms)
+  ✓ shared table formats values by column IDs, preserving NA and precision (1 ms)
+  ✓ signed shared heatmap retains center, labels and distinct NA (2 ms)
+  ✓ malformed shared models are rejected before SSR, including gaps and ID collisions (1 ms)
+  ✓ decomposition scientific chart renders full sheet width and page height fraction (19 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       8 passed, 8 total
+Snapshots:   0 total
+Time:        2.352 s
+Ran all test suites within paths "apps/print-renderer/src/sharedPresenter.test.tsx".

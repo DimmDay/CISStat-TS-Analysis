@@ -33,6 +33,7 @@ config/scientific_scenes.json, VisualExportOutOfScope).
 from __future__ import annotations
 
 import io
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -260,6 +261,115 @@ class UnitsInChartResponses(_UploadHttpBase):
             "/v1/session/dataset/distribution", params={"column": "date"}
         )
         self.assertEqual(bad.status_code, 422)
+
+
+class DecompositionPrintSharedChart(_UploadHttpBase):
+    """Дефект печати декомпозиции (UI-приёмка 14.12.2026): график
+    компонент печатался legacy экранным SVG (~926 px) посреди листа.
+    Frozen срез обязан нести shared_chart kind=scientific (SVIS-10
+    общий presenter) -- печать идёт по ScientificChart на всю ширину
+    листа; legacy ключи среза сохранены; неканоничные точки -- честный
+    откат к legacy-ветке (shared_chart не строится, не фабрикуется)."""
+
+    def _decompose(self) -> dict:
+        rows = 40
+        df = pd.DataFrame(
+            {
+                "date": pd.date_range("2020-01-01", periods=rows, freq="D").astype(str),
+                "price": [float(i) + 3.0 * ((i % 7) == 3) for i in range(rows)],
+            }
+        )
+        self._upload_df(df)
+        self._declare_units("price", "шт.")
+        return self.client.get(
+            "/v1/session/dataset/decomposition-series",
+            params={"column": "price", "date_column": "date"},
+        ).json()
+
+    def _frozen_data(self) -> dict:
+        from apps.api.artifact_store import get_artifact_object_store
+        from apps.api.session_store import SESSION_COOKIE_NAME, get_session_store
+        from apps.api.visual_artifacts import list_visual_results
+
+        session_id = self.client.cookies[SESSION_COOKIE_NAME]
+        store = get_session_store()
+        run_id = store.get_or_create(session_id).run_id
+        artifacts = [
+            a
+            for a in list_visual_results(run_id)
+            if a.refs.get("view_id") == "upload.chart.decomposition_series"
+        ]
+        self.assertEqual(len(artifacts), 1, "срез декомпозиции не заморожен")
+        raw = get_artifact_object_store().read_bytes(artifacts[0].storage_key)
+        return json.loads(raw.decode("utf-8"))["payload"]["data"]
+
+    def test_frozen_slice_carries_scientific_shared_chart(self):
+        shown = self._decompose()
+        self.assertTrue(shown["applicable"])
+        data = self._frozen_data()
+        # прежние ключи среза сохранены (совместимость чтения истории)
+        self.assertEqual(data["method"], "STL")
+        self.assertEqual(len(data["series"]), len(shown["points"]))
+        chart = data.get("shared_chart")
+        self.assertIsInstance(chart, dict, "shared scientific chart отсутствует")
+        self.assertEqual(chart["kind"], "scientific")
+        presentation = chart["presentation"]
+        self.assertEqual(
+            [s["id"] for s in presentation["series"]],
+            ["trend", "seasonal", "cyclical", "resid"],
+        )
+        self.assertEqual(
+            [s["label"] for s in presentation["series"]],
+            ["Тренд", "Сезонность", "Цикличность", "Остаток"],
+        )
+        for series in presentation["series"]:
+            self.assertEqual(series["role"], "component")
+            self.assertEqual(series["units"], {"value": "шт.", "reason": None})
+        # явные hex из светлой карты (паритет экрана), детерминизм печати
+        self.assertEqual(presentation["series"][0]["color"], "#2563EB")
+        self.assertEqual(presentation["series"][1]["color"], "#16A34A")
+        self.assertEqual(presentation["series"][2]["color"], "#D97706")
+        self.assertEqual(presentation["series"][3]["color"], "#9CA3AF")
+        by_orientation = {a["orientation"]: a for a in presentation["axes"]}
+        self.assertEqual(by_orientation["x"]["scale"], "time")
+        self.assertEqual(by_orientation["y"]["scale"], "linear")
+        series_data = chart["series_data"]
+        self.assertEqual(
+            sorted(series_data), ["cyclical", "resid", "seasonal", "trend"]
+        )
+        frozen_trend = series_data["trend"]
+        shown_trend = shown["points"]
+        self.assertEqual(len(frozen_trend), len(shown_trend))
+        for point, frozen in zip(shown_trend, frozen_trend):
+            moment = pd.Timestamp(point["x"])
+            if moment.tzinfo is None:
+                moment = moment.tz_localize("utc")
+            self.assertEqual(frozen["t"], int(moment.timestamp() * 1000))
+            self.assertEqual(frozen["y"], point["trend"])
+
+    def test_adapter_without_shared_chart_on_noncanonical_points(self):
+        from apps.api.visual_producers import ADAPTER_SPECS
+
+        extract = ADAPTER_SPECS["upload.chart.decomposition_series"].extract
+        base = {
+            "applicable": True,
+            "reason": None,
+            "method": "STL",
+            "sampled": False,
+            "sampling_method": None,
+            "original_count": 2,
+            "period_used": 7,
+            "frequency_label": "день",
+            "units": {"value": "шт.", "reason": None},
+        }
+        bad_float = dict(base, points=[{"x": "2020-01-01T00:00:00", "trend": 1.0,
+                                        "seasonal": 0.0, "cyclical": 0.0,
+                                        "resid": float("inf")}])
+        self.assertNotIn("shared_chart", extract(bad_float))
+        bad_date = dict(base, points=[{"x": "не дата", "trend": 1.0,
+                                       "seasonal": 0.0, "cyclical": 0.0,
+                                       "resid": 0.0}])
+        self.assertNotIn("shared_chart", extract(bad_date))
 
 
 class SourceKindInUploadResponse(_UploadHttpBase):

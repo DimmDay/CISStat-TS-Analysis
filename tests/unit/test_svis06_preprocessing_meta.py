@@ -236,6 +236,141 @@ class FrequencyUnitsDeclaration(unittest.TestCase):
                     )
 
 
+class ValidationCheckPrintTables(unittest.TestCase):
+    """Дефект печати «Валидации» (UI-приёмка 14.12.2026): frozen срез
+    `{check_id, status, ..., items}` не нёс канонической табличной
+    формы -> `missing_section_content` -> «Не удалось создать PNG»
+    (все 9 html_table-видов вкладки). Срез обязан нести {columns, rows,
+    column_specs} из показанного результата: матрица типов -- из
+    type_profile (экранная матрица), обзоры -- из items; сводка
+    проверки -- notes; прежние ключи сохранены."""
+
+    @staticmethod
+    def _data_types_response() -> dict:
+        return {
+            "is_valid": True,
+            "rules_source": "system",
+            "validation_template_id": "system",
+            "column": None,
+            "total_rows": 9,
+            "total_columns": 2,
+            "type_validation_mode": "schema",
+            "type_profile": [
+                {"name": "value", "dtype": "float64", "type_icon": "numeric",
+                 "non_null": 9, "nulls": 0, "unique": 9,
+                 "expected_type": "numeric", "validation_status": "matched",
+                 "violations": 0},
+                {"name": "date", "dtype": "datetime64[ns]", "type_icon": "datetime",
+                 "non_null": 9, "nulls": 0, "unique": 9,
+                 "expected_type": "datetime", "validation_status": "matched",
+                 "violations": 0},
+                {"name": "note", "dtype": "object", "type_icon": "text",
+                 "non_null": 8, "nulls": 1, "unique": 8,
+                 "expected_type": None, "validation_status": "profile",
+                 "violations": None},
+            ],
+            "checks": {"data_types": {
+                "status": "done", "count": 0, "items": [], "scope": "dataset",
+                "rule_source": "default", "mode": "auto", "error": None,
+            }},
+        }
+
+    def test_data_types_matrix_mirrors_shown_profile(self):
+        from apps.api.visual_producers import (
+            ADAPTER_SPECS,
+            _validation_check_data,
+        )
+
+        data = _validation_check_data(self._data_types_response(), "data_types")
+        # прежние ключи среза сохранены
+        self.assertEqual(data["status"], "done")
+        self.assertEqual(data["mode"], "auto")
+        self.assertEqual(data["items"], [])
+        # каноническая табличная форма из показанной матрицы экрана
+        self.assertEqual(
+            data["columns"],
+            ["name", "dtype", "expected_type", "validation_status", "violations"],
+        )
+        self.assertEqual(
+            [spec["id"] for spec in data["column_specs"]], data["columns"]
+        )
+        labels = [spec["label"] for spec in data["column_specs"]]
+        self.assertEqual(
+            labels, ["Колонка", "dtype", "Ожидаемый тип", "Статус", "Нарушения"]
+        )
+        self.assertEqual(
+            data["rows"],
+            [
+                {"name": "value", "dtype": "float64", "expected_type": "numeric",
+                 "validation_status": "Соответствует", "violations": 0},
+                {"name": "date", "dtype": "datetime64[ns]",
+                 "expected_type": "datetime",
+                 "validation_status": "Соответствует", "violations": 0},
+                {"name": "note", "dtype": "object", "expected_type": None,
+                 "validation_status": "Профиль", "violations": None},
+            ],
+        )
+        self.assertEqual(data["row_count"], 3)
+        numeric = next(
+            spec for spec in data["column_specs"] if spec["id"] == "violations"
+        )
+        self.assertEqual(numeric["type"], "number")
+        self.assertEqual(numeric["units"], {"value": "dimensionless", "reason": None})
+        # сводка проверки печатается notes из фактического состояния
+        notes = "\n".join(data["notes"])
+        self.assertIn("Статус проверки: пройдена", notes)
+        self.assertIn("весь датасет", notes)
+        self.assertIn("авто", notes)
+        self.assertIn("системный вывод", notes)
+
+    def test_overview_table_comes_from_items(self):
+        from apps.api.visual_producers import _validation_check_data
+
+        response = {
+            "checks": {"ranges": {
+                "status": "warning", "count": 3,
+                "items": [{"label": "value", "count": 2},
+                          {"label": "price", "count": 1}],
+                "scope": "column", "rule_source": "session", "mode": "enabled",
+                "error": None,
+            }},
+        }
+        data = _validation_check_data(response, "ranges")
+        self.assertEqual(data["columns"], ["label", "count"])
+        self.assertEqual(
+            data["rows"],
+            [{"label": "value", "count": 2}, {"label": "price", "count": 1}],
+        )
+        self.assertEqual(data["row_count"], 2)
+        labels = [spec["label"] for spec in data["column_specs"]]
+        self.assertEqual(labels, ["Показатель", "Число нарушений"])
+        notes = "\n".join(data["notes"])
+        self.assertIn("есть нарушения", notes)
+        self.assertIn("Нарушений: 3", notes)
+        self.assertIn("выбранная колонка", notes)
+
+    def test_skipped_and_error_states_are_reported(self):
+        from apps.api.visual_producers import _validation_check_data
+
+        response = {"checks": {"referential": {
+            "status": "skipped", "count": None, "items": [], "scope": "dataset",
+            "rule_source": "not_applicable", "mode": "auto", "error": None,
+            "status_reason": "not_required",
+        }}}
+        data = _validation_check_data(response, "referential")
+        notes = "\n".join(data["notes"])
+        self.assertIn("пропущена", notes)
+        # нет выдуманного «Нарушений: None»
+        self.assertNotIn("Нарушений", notes)
+        error_response = {"checks": {"uniqueness": {
+            "status": "pending", "count": None, "items": [], "scope": "dataset",
+            "rule_source": "not_applicable", "mode": "enabled",
+            "error": "boom",
+        }}}
+        data = _validation_check_data(error_response, "uniqueness")
+        self.assertIn("boom", "\n".join(data["notes"]))
+
+
 class PairedSampleFacts(unittest.TestCase):
     """DoD «before/after не меняет выборку незаметно»: факт парной
     выборки стабилизации дисперсии/стационарности строится из

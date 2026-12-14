@@ -117,6 +117,83 @@ class SharedPrintBridgeTests(unittest.TestCase):
         value["snapshot"]["platform_notice"]["text"] = "подмена"
         self.assertFalse(supported_frozen_wire(value))
 
+    def test_decomposition_scientific_chart_carries_axes_legend_units(self):
+        """Дефект печати декомпозиции: shared kind=scientific получает
+        метаданные секции (axes/legend_ordering/units) из presentation --
+        паритет ветки timeseries; wire несёт shared_chart целиком."""
+        points = [
+            {"x": "2020-01-01T00:00:00", "trend": 1.0, "seasonal": 0.5,
+             "cyclical": 0.1, "resid": -0.2},
+            {"x": "2020-01-02T00:00:00", "trend": 1.5, "seasonal": -0.5,
+             "cyclical": 0.2, "resid": 0.1},
+        ]
+        from apps.api.visual_producers import ADAPTER_SPECS
+
+        data = ADAPTER_SPECS["upload.chart.decomposition_series"].extract(
+            {"points": points, "method": "STL", "sampled": False,
+             "sampling_method": None, "original_count": 2,
+             "period_used": 7, "frequency_label": "день",
+             "units": {"value": "шт.", "reason": None}}
+        )
+        new = prepare_shared_snapshot(snapshot(), data)
+        section = new["display"]["sections"][0]
+        chart = section["shared_chart"]
+        self.assertEqual(chart["kind"], "scientific")
+        self.assertEqual(
+            [axis["name"] for axis in section["axes"]],
+            ["Время (UTC)", "Значение"],
+        )
+        self.assertEqual(section["legend_ordering"],
+                         ["Тренд", "Сезонность", "Цикличность", "Остаток"])
+        self.assertEqual(section["units"], [{"value": "шт.", "reason": None}])
+        wired = wire(new, data)["sections"][0]
+        self.assertEqual(wired["shared_chart"]["kind"], "scientific")
+        self.assertEqual(
+            wired["shared_chart"]["series_data"]["trend"],
+            [{"t": 1577836800000, "y": 1.0}, {"t": 1577923200000, "y": 1.5}],
+        )
+
+    def test_validation_check_table_builds_shared_table_and_wire(self):
+        """Дефект «Не удалось создать PNG» на «Типах данных»: срез с
+        канонической формой строит shared_table и wire проходит без
+        missing_section_content; числовая колонка несёт units/precision."""
+        from apps.api.visual_producers import _validation_check_data
+
+        data = _validation_check_data(
+            {
+                "type_profile": [
+                    {"name": "value", "dtype": "float64", "type_icon": "numeric",
+                     "non_null": 9, "nulls": 0, "unique": 9,
+                     "expected_type": "numeric",
+                     "validation_status": "matched", "violations": 0},
+                    {"name": "note", "dtype": "object", "type_icon": "text",
+                     "non_null": 8, "nulls": 1, "unique": 8,
+                     "expected_type": None,
+                     "validation_status": "profile", "violations": None},
+                ],
+                "checks": {"data_types": {
+                    "status": "done", "count": 0, "items": [],
+                    "scope": "dataset", "rule_source": "default",
+                    "mode": "auto", "error": None,
+                }},
+            },
+            "data_types",
+        )
+        new = prepare_shared_snapshot(snapshot("html_table"), data)
+        table = new["display"]["sections"][0]["shared_table"]
+        self.assertEqual(
+            [column["label"] for column in table["columns"]],
+            ["Колонка", "dtype", "Ожидаемый тип", "Статус", "Нарушения"],
+        )
+        self.assertEqual(table["rows"][0]["validation_status"], "Соответствует")
+        self.assertIsNone(table["rows"][1]["violations"])
+        wired = wire(new, data)["sections"][0]
+        self.assertEqual(wired["shared_table"]["columns"], table["columns"])
+        self.assertEqual(
+            wired["spec"]["notes"],
+            new["display"]["sections"][0]["notes"],
+        )
+
     def test_header_on_new_passport_is_separate_from_scientific_sections(self):
         from apps.api.passport_documents import build_passport_print_snapshot
         record = {"snapshot_ref": "rs-source", "content_status": "present", "passport": {"basic_stats": {"n": 2}}, "stage": "start"}

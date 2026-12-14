@@ -1,0 +1,84 @@
+{
+  "task": "SVIS print defects — decomposition chart width and validation table PNG",
+  "base": "f8008f96b9ffa5709c997a3971a91fc17da69e77",
+  "runtime_change": true,
+  "changed_surface": "api-only (visual_producers/print_presenter/science_sheet)",
+  "vm_rebuild_required": true,
+  "release_mode": "coherent API/web/renderer per regular_release/08_december_2026.md",
+  "migrations": false,
+  "new_routes_or_dto": false,
+  "reissue_access_or_credit": false,
+  "tdd_red_failures": 8,
+  "targeted_gates": [
+    "svis-print",
+    "svis-sheet",
+    "svis-upload-source",
+    "svis-validation-preprocessing",
+    "pgv-png-overflow",
+    "auth00"
+  ],
+  "unit_modules_green": 78,
+  "pgv03_triptych_pytest": 78,
+  "jest_shared_presenter": 8,
+  "routes": {
+    "api": 293,
+    "bindings": 297,
+    "entries": 687,
+    "added": [],
+    "missing": [],
+    "counts_changed": false,
+    "inventory_source_fingerprints_changed": [
+      "apps/print-renderer/src/sharedPresenter.test.tsx",
+      "apps/api/science_sheet.py",
+      "tests/unit/test_svis11_science_sheet.py",
+      "apps/api/print_presenter.py",
+      "tests/unit/test_svis06_preprocessing_meta.py",
+      "tests/unit/test_svis10_print_bridge.py",
+      "apps/api/visual_producers.py",
+      "tests/unit/test_svis05_upload_source.py",
+      "scripts/pgv1314cert/jest-cases.json",
+      "docs/auth00/inventory.json"
+    ]
+  },
+  "hotfixes": [
+    {
+      "id": "hotfix2-pgv1314cert-jest-catalog",
+      "trigger": "тимлид, local_gates 14.12.2026 поверх первой поставки: FAIL pgv1314cert 144.9 c (остальные 50 гейтов PASS, включая все 10 проверок pgv1314cert)",
+      "root_cause": "новый Jest-кейс sharedPresenter.test.tsx «decomposition scientific chart renders full sheet width and page height fraction» (дефект 1, полнолистовая ширина графика) не был внесён в каталог scripts/pgv1314cert/jest-cases.json: все 10 проверок pgv1314cert прошли, но строгая evidence_validation/validate_jest поймала расхождение expected=428 total=429 passed=429 missing=0 unexpected=1; повтор инцидента SVIS-01/hotfix1 (worklog13)",
+      "fix": "каталог дополнен ровно одним отсортированным входом (428→429, прежний каталог — точное подмножество); sha256(LF) scripts/pgv1314cert/jest-cases.json в docs/auth00/inventory.json обновлён 16dee39f…→4d674333…; files.txt поставки дополнен (19→22)",
+      "revalidation": {
+        "print_jest": "exit=0, 429/429 passed",
+        "pytest_selection_pgv1314": "exit=0, validate_junit PASS (188 cases), backend=memory у contracts/local_acceptance",
+        "evidence_validation": "validate_jest PASS expected=429 total=429",
+        "typography": "18/18 (tests/pass/fail/skipped/todo/cancelled)",
+        "windows_parity": "CP1252 filesystem parity: PASS",
+        "routes": "status=ok, added=[], missing=[], 293/297/687",
+        "inventory_check": "status=ok, entries=687",
+        "typecheck_all": "exit=0",
+        "renderer_build": "exit=0",
+        "web_builds": "exit=0 (embedded + standalone)"
+      }
+    }
+  ],
+  "builds": {
+    "renderer_tsc": "pass_local",
+    "embedded_production": "pass_local",
+    "standalone_production": "pass_local"
+  },
+  "sandbox_boundaries": {
+    "database_url_file_artifact": "unset via env -u (worklog13 lesson)",
+    "preexisting_pgv10_11_failures_delta0": [
+      "test_export_job_renders_via_worker_with_fake_renderer",
+      "test_export_different_profile_creates_new_revision",
+      "test_post_visuals_202_for_every_scope_view"
+    ],
+    "chromium_native_png": "blocked_missing_browser_binary (svis-sheet-native stays CI/VM)",
+    "node_version": "24.23.0 sandbox (pinned 22 builds repeated by teamlead)"
+  },
+  "legacy_artifacts_untouched": true,
+  "worklog": "worklog/worklog15.md",
+  "manifest": "scripts/svis-print-defects/files.txt",
+  "zip": "cisstat-svis-print-defects.zip",
+  "main_index_unchanged_before_staging": true,
+  "commit_push_by_agent": false
+}

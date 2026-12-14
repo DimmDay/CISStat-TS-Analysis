@@ -413,6 +413,10 @@
   ],
   [
     "apps/print-renderer/src/sharedPresenter.test.tsx",
+    "decomposition scientific chart renders full sheet width and page height fraction"
+  ],
+  [
+    "apps/print-renderer/src/sharedPresenter.test.tsx",
     "fixed-dimension shared source renders real Recharts paths, labels and HTML notes without browser measurement"
   ],
   [

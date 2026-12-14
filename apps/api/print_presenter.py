@@ -135,4 +135,33 @@ def prepare_shared_snapshot(snapshot: dict[str, Any], data: dict[str, Any]) -> d
                 ]
                 section["legend_ordering"] = [source.get("display_name") or source["column"]]
                 section["units"] = [deepcopy(source["units"])]
+            # Дефект печати декомпозиции (UI-приёмка 14.12.2026):
+            # scientific-серии получают метаданные секции из presentation --
+            # паритет ветки timeseries (форма wire -- {kind, presentation,
+            # series_data} на верхнем уровне, читает rendererCore).
+            if chart.get("kind") == "scientific":
+                presentation = chart.get("presentation") or {}
+                series = presentation.get("series") or []
+                axes = presentation.get("axes") or []
+                by_orientation = {}
+                for axis in axes:
+                    if isinstance(axis, dict) and axis.get("orientation") in ("x", "y"):
+                        by_orientation[axis["orientation"]] = axis
+                x_axis = by_orientation.get("x") or {}
+                y_axis = by_orientation.get("y") or {}
+                section["axes"] = [
+                    {"name": x_axis.get("label") or "Время (UTC)", "scale": x_axis.get("scale") or "time",
+                     "limits": None, "units": deepcopy(x_axis.get("units") or {"value": None, "reason": "not_applicable"})},
+                    {"name": y_axis.get("label") or "Значение", "scale": y_axis.get("scale") or "linear",
+                     "limits": None, "units": deepcopy(y_axis.get("units") or {"value": None, "reason": "unknown"})},
+                ]
+                section["legend_ordering"] = [
+                    s.get("label") or s.get("id")
+                    for s in series if isinstance(s, dict) and (s.get("label") or s.get("id"))
+                ]
+                units: list = []
+                for s in series:
+                    if isinstance(s, dict) and isinstance(s.get("units"), dict) and s["units"] not in units:
+                        units.append(deepcopy(s["units"]))
+                section["units"] = units
     return out

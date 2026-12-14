@@ -62,6 +62,22 @@ def build_science_metadata(snapshot: dict[str, Any], data: dict[str, Any], refs:
         units = [{'value':None,'reason':'unknown'}]
     points = source.get('points') or []
     times = [p['t'] for p in points if isinstance(p,dict) and _time(p.get('t')) is not None]
+    # Дефект печати декомпозиции (UI-приёмка 14.12.2026): kind=scientific
+    # несёт ряды компонент в series_data -- показанный диапазон/число
+    # точек считаются из НЕГО (честные показанные факты); observed из
+    # ответа не фабрикуется.
+    scientific = chart.get('kind') == 'scientific'
+    if scientific:
+        shown = sorted({
+            p['t']
+            for series_points in (chart.get('series_data') or {}).values()
+            for p in (series_points or [])
+            if isinstance(p,dict) and _time(p.get('t')) is not None
+        })
+        times = shown
+        points_count = len(shown)
+    else:
+        points_count = len(points)
     counts = data.get('counts') or {}
     subject = {'name': source.get('column') or (snapshot.get('method') or {}).get('parameters',{}).get('selected_column') or dims.get('target_column') or snapshot.get('refs',{}).get('target_column'),
                'units': deepcopy(units), 'date_column': source.get('date_column') or dims.get('date_column') or snapshot.get('refs',{}).get('date_column'),
@@ -87,7 +103,7 @@ def build_science_metadata(snapshot: dict[str, Any], data: dict[str, Any], refs:
             'coverage':{'input_rows':_count(source.get('input_count',counts.get('input_rows'))),
                         'valid_pairs':_count(source.get('valid_count',counts.get('valid_pairs'))),
                         'selected_rows':_count(source.get('selected_count',counts.get('selected_rows'))),
-                        'displayed_points':len(points) if chart.get('kind')=='timeseries' else _count(counts.get('displayed_points')),
+                        'displayed_points':points_count if chart.get('kind') in ('timeseries','scientific') else _count(counts.get('displayed_points')),
                         'displayed_rows':len(data['rows']) if isinstance(data.get('rows'),list) else None,
                         'matrix_rows':len(data['row_headings']) if isinstance(data.get('row_headings'),list) else None,
                         'matrix_columns':len(data['column_headings']) if isinstance(data.get('column_headings'),list) else None,

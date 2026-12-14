@@ -563,6 +563,104 @@ def _full_sampling(
 # ── Экстракторы срезов ответа (payload.data -- честный срез) ─────────
 
 
+# Дефект печати декомпозиции (UI-приёмка 14.12.2026): срез без
+# shared_chart печатался legacy экранным SVG (~926 px) посреди листа.
+# Общий печатный presenter (SVIS-10, pgv.print_presenter/2) рендерит
+# kind=scientific на всю ширину листа и 37.5% высоты (plot-frame §5.3);
+# растяжение SVG запрещено планом (§5.2). Форма wire -- каноническая
+# contract-shaped: {kind, presentation, series_data} на верхнем уровне
+# (валидатор rendererCore fail-before-SSR читает source.presentation).
+# Палитра -- светлые hex из карты chartVars (паритет экрана:
+# --chart-blue/--status-success/--status-warning/--chart-neutral),
+# детерминизм печати без var().
+_DECOMPOSITION_COMPONENTS: tuple[tuple[str, str, str], ...] = (
+    ("trend", "Тренд", "#2563EB"),
+    ("seasonal", "Сезонность", "#16A34A"),
+    ("cyclical", "Цикличность", "#D97706"),
+    ("resid", "Остаток", "#9CA3AF"),
+)
+
+
+def _iso_to_epoch_ms(value: Any) -> Optional[int]:
+    """ISO-дата точки -> epoch-ms UTC (та же единица, что t
+    build_timeseries_points: наивные даты -- UTC, aware -- в UTC явно;
+    Date.getTime() в браузере). Неканоничное значение -- None: точка не
+    попадает в shared_chart, при любом браке модель не строится
+    (честный откат к legacy-ветке, не фабрикация)."""
+    if not isinstance(value, str) or not value:
+        return None
+    from datetime import datetime, timezone
+
+    try:
+        moment = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=timezone.utc)
+    return int(moment.timestamp() * 1000)
+
+
+def _decomposition_series_data(response: Mapping[str, Any]) -> dict[str, Any]:
+    """Срез графика декомпозиции + shared scientific chart из ПОКАЗАННЫХ
+    точек. Units -- доверенные units ответа (SVIS-05, XOR), fallback
+    {reason: unknown}. series_data -- {t, y} по всем компонентам;
+    non-finite/непарсируемое значение -- отказ от построения модели
+    целиком (не точка-в-точку: частичная модель молча теряла бы ряд)."""
+    points = response.get("points") or []
+    data: dict[str, Any] = {
+        "series": points,
+        "method": response.get("method"),
+        "sampled": response.get("sampled"),
+        "sampling_method": response.get("sampling_method"),
+        "original_count": response.get("original_count"),
+    }
+    original = response.get("original_count")
+    # Лестница полноты шапки листа (science metadata): STL выполнен на
+    # выровненном очищенном ряде original_count -- вход/валидные/выбранные
+    # равны ему; показанные точки считаются из series_data. Выдуманных
+    # чисел нет: absent -- честное отсутствие.
+    if isinstance(original, int) and not isinstance(original, bool):
+        data["input_count"] = original
+        data["valid_count"] = original
+        data["selected_count"] = original
+    if not isinstance(points, list) or not points:
+        return data
+    units = response.get("units")
+    if not isinstance(units, dict):
+        units = {"value": None, "reason": "unknown"}
+    series_data: dict[str, list[dict[str, Any]]] = {}
+    for component, _label, _color in _DECOMPOSITION_COMPONENTS:
+        column: list[dict[str, Any]] = []
+        for point in points:
+            if not isinstance(point, Mapping):
+                return data
+            t = _iso_to_epoch_ms(point.get("x"))
+            y = point.get(component)
+            if t is None or not isinstance(y, (int, float)) or isinstance(y, bool) or y != y or y in (float("inf"), float("-inf")):
+                return data
+            column.append({"t": t, "y": float(y)})
+        series_data[component] = column
+    presentation = {
+        "series": [
+            {"id": component, "label": label, "role": "component",
+             "color": color, "units": copy.deepcopy(units)}
+            for component, label, color in _DECOMPOSITION_COMPONENTS
+        ],
+        "axes": [
+            {"orientation": "x", "scale": "time", "label": "Время (UTC)",
+             "units": {"value": None, "reason": "not_applicable"}},
+            {"orientation": "y", "scale": "linear", "label": "Значение",
+             "units": copy.deepcopy(units)},
+        ],
+    }
+    data["shared_chart"] = {
+        "kind": "scientific",
+        "presentation": presentation,
+        "series_data": series_data,
+    }
+    return data
+
+
 def _validation_check_data(
     response: Mapping[str, Any], check_id: str
 ) -> dict[str, Any]:
@@ -570,7 +668,7 @@ def _validation_check_data(
     check = checks.get(check_id) if isinstance(checks, dict) else None
     if not isinstance(check, dict):
         check = {}
-    return {
+    data: dict[str, Any] = {
         "check_id": check_id,
         "status": check.get("status"),
         "count": check.get("count"),
@@ -580,6 +678,142 @@ def _validation_check_data(
         "error": check.get("error"),
         "items": check.get("items") or [],
     }
+    # Дефект печати «Валидации» (UI-приёмка 14.12.2026): срез без
+    # канонической табличной формы ронял render job
+    # (missing_section_content -> «Не удалось создать PNG», все 9
+    # html_table-видов вкладки). Печатная таблица = ПОКАЗАННЫЙ экран:
+    # матрица типов -- из type_profile (ValidationTypeMatrix), обзоры --
+    # из items; сводка проверки -- notes секции. Прежние ключи среза
+    # сохранены (чтение истории не меняется).
+    if check_id == "data_types":
+        profile = response.get("type_profile")
+        if isinstance(profile, list) and profile:
+            data.update(_type_profile_table(profile))
+        else:
+            data.update(_check_items_table(data["items"]))
+    else:
+        data.update(_check_items_table(data["items"]))
+    data["notes"] = _validation_check_notes(check)
+    return data
+
+
+_STATUS_LABELS = {
+    "done": "пройдена",
+    "warning": "есть нарушения",
+    "pending": "не выполнена",
+}
+_SCOPE_LABELS = {"dataset": "весь датасет", "column": "выбранная колонка"}
+_RULE_SOURCE_LABELS = {
+    "default": "системный вывод",
+    "session": "правила сессии",
+    "not_applicable": None,
+}
+_MODE_LABELS = {"auto": "авто", "enabled": "включена", "disabled": "отключена"}
+_VALIDATION_STATUS_LABELS = {
+    "matched": "Соответствует",
+    "mismatch": "Несоответствие",
+    "profile": "Профиль",
+}
+_NA_REASON = "значение отсутствует в сохранённом результате"
+
+
+def _table_spec(column_id: str, label: str, *, numeric: bool = False) -> dict[str, Any]:
+    return {
+        "id": column_id,
+        "label": label,
+        "type": "number" if numeric else "unknown",
+        "units": {"value": "dimensionless", "reason": None} if numeric
+        else {"value": None, "reason": "unknown"},
+        "precision": None,
+        "na_reason": _NA_REASON,
+    }
+
+
+def _type_profile_table(profile: list[Any]) -> dict[str, Any]:
+    """Показанная матрица типов экрана (ValidationTypeMatrix): колонка /
+    dtype / ожидаемый тип / статус / нарушения. Статус локализуется той
+    же картой, что и экран (детерминированно из frozen ответа)."""
+    rows: list[dict[str, Any]] = []
+    for item in profile:
+        if not isinstance(item, Mapping):
+            return {}
+        status = item.get("validation_status")
+        rows.append({
+            "name": item.get("name"),
+            "dtype": item.get("dtype"),
+            "expected_type": item.get("expected_type"),
+            "validation_status": _VALIDATION_STATUS_LABELS.get(status),
+            "violations": item.get("violations"),
+        })
+    columns = ["name", "dtype", "expected_type", "validation_status", "violations"]
+    specs = [
+        _table_spec("name", "Колонка"),
+        _table_spec("dtype", "dtype"),
+        _table_spec("expected_type", "Ожидаемый тип"),
+        _table_spec("validation_status", "Статус"),
+        _table_spec("violations", "Нарушения", numeric=True),
+    ]
+    return {"columns": columns, "column_specs": specs, "rows": rows,
+            "row_count": len(rows)}
+
+
+def _check_items_table(items: list[Any]) -> dict[str, Any]:
+    """Обзоры проверок: items [{label, count}] как показано на экране
+    (ValidationCheckChart), те же знаменатели."""
+    rows: list[dict[str, Any]] = []
+    for item in items:
+        if not isinstance(item, Mapping):
+            return {}
+        rows.append({"label": item.get("label"), "count": item.get("count")})
+    return {
+        "columns": ["label", "count"],
+        "column_specs": [
+            _table_spec("label", "Показатель"),
+            _table_spec("count", "Число нарушений", numeric=True),
+        ],
+        "rows": rows,
+        "row_count": len(rows),
+    }
+
+
+def _validation_check_notes(check: Mapping[str, Any]) -> list[str]:
+    """Сводка проверки -- печатается списком под таблицей (rendererCore
+    spec.notes) из фактического состояния check; пустые факты не
+    фабрикуются (count None -- без строки «Нарушений»)."""
+    status = check.get("status")
+    status_reason = check.get("status_reason")
+    if status == "skipped":
+        status_label = (
+            "отключена аналитиком" if status_reason == "disabled"
+            else "пропущена (не требуется в режиме «Авто»)"
+        )
+    else:
+        status_label = _STATUS_LABELS.get(status) if isinstance(status, str) else None
+    notes: list[str] = []
+    if status_label:
+        line = f"Статус проверки: {status_label}."
+        count = check.get("count")
+        if isinstance(count, int) and not isinstance(count, bool):
+            line += f" Нарушений: {count}."
+        notes.append(line)
+    parts = []
+    scope = check.get("scope")
+    if isinstance(scope, str) and _SCOPE_LABELS.get(scope):
+        parts.append(f"область: {_SCOPE_LABELS[scope]}")
+    rule_source = check.get("rule_source")
+    if isinstance(rule_source, str) and _RULE_SOURCE_LABELS.get(rule_source):
+        parts.append(f"правило: {_RULE_SOURCE_LABELS[rule_source]}")
+    elif isinstance(rule_source, str) and rule_source:
+        parts.append(f"правило: {rule_source}")
+    mode = check.get("mode")
+    if isinstance(mode, str) and _MODE_LABELS.get(mode):
+        parts.append(f"режим: {_MODE_LABELS[mode]}")
+    if parts:
+        notes.append("Область проверки: " + "; ".join(parts) + ".")
+    error = check.get("error")
+    if isinstance(error, str) and error:
+        notes.append(f"Ошибка проверки: {error}.")
+    return notes
 
 
 def _stats_table_data(response: Mapping[str, Any]) -> dict[str, Any]:
@@ -1849,7 +2083,7 @@ ADAPTER_SPECS: dict[str, VisualAdapterSpec] = {
     "upload.chart.decomposition_series": _spec(
         "upload.chart.decomposition_series", "recharts_svg",
         "decomposition_series",
-        lambda r: {"series": r.get("points") or [], "method": r.get("method")},
+        _decomposition_series_data,
         _units_unknown, lambda r, p: _series_sampling(
             r, sampled_key="sampled", count_of=_points_count, params=p
         ),

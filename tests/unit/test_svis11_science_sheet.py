@@ -49,6 +49,48 @@ class ScienceSheetTests(unittest.TestCase):
         s.dataset.name='Другое.csv'
         self.assertEqual(p.science_facts['dataset']['name'],'Исходный.csv')
 
+    def test_scientific_chart_coverage_from_shown_series(self):
+        """Декомпозиция (kind=scientific): показанный диапазон/число
+        точек -- из series_data; observed НЕ фабрикуется из показанного."""
+        presentation={'series':[
+            {'id':'trend','label':'Тренд','role':'component','units':{'value':'шт.','reason':None}},
+            {'id':'seasonal','label':'Сезонность','role':'component','units':{'value':'шт.','reason':None}},
+        ],'axes':[
+            {'orientation':'x','scale':'time','label':'Время (UTC)','units':{'value':None,'reason':'not_applicable'}},
+            {'orientation':'y','scale':'linear','label':'Значение','units':{'value':'шт.','reason':None}},
+        ]}
+        data={'shared_chart':{'kind':'scientific','presentation':presentation,'series_data':{
+            'trend':[{'t':100,'y':1.0},{'t':300,'y':2.0},{'t':200,'y':1.5}],
+            'seasonal':[{'t':100,'y':0.5},{'t':300,'y':-0.5},{'t':200,'y':0.0}],
+        }},
+        'input_count':40,'valid_count':40,'selected_count':40}
+        from apps.api.print_presenter import prepare_shared_snapshot
+        prepared=prepare_shared_snapshot(snapshot(),data)
+        facts=build_science_metadata(prepared,data,{})
+        self.assertEqual(facts['coverage']['displayed_start'],100)
+        self.assertEqual(facts['coverage']['displayed_end'],300)
+        self.assertEqual(facts['coverage']['displayed_points'],3)
+        self.assertIsNone(facts['coverage']['observed_start'])
+        self.assertIsNone(facts['coverage']['observed_end'])
+        self.assertEqual(facts['coverage']['input_rows'],40)
+        self.assertEqual(facts['coverage']['valid_pairs'],40)
+        self.assertEqual(facts['coverage']['selected_rows'],40)
+        # единицы серий presentation попадают в subject; лист дедуплицирует
+        # по форматированному тексту (scienceSheet.tsx)
+        formatted={u['value'] for u in facts['subject']['units'] if u.get('value')}
+        self.assertEqual(formatted,{'шт.'})
+
+    def test_validation_table_counts_shown_rows(self):
+        """Таблица «Типов данных»: displayed_rows -- число строк
+        показанной таблицы (шапка листа), notes остаются секционными."""
+        data={'rows':[{'name':'value'},{'name':'date'},{'name':'note'}],
+              'notes':['Статус проверки: пройдена.']}
+        facts=build_science_metadata(snapshot(),data,{})
+        self.assertEqual(facts['coverage']['displayed_rows'],3)
+        # секционные notes не попадают в science_metadata.notes --
+        # там только честные факты ряда (исключения/сортировка/разрывы)
+        self.assertEqual(facts['notes'],[])
+
 if __name__=='__main__':unittest.main()
 
 class ScienceSheetBoundsTests(unittest.TestCase):

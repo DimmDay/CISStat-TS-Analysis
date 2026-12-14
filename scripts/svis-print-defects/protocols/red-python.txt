@@ -1,0 +1,105 @@
+DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using orjson library for writing JSON byte strings
+.DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:100]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[102:114]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[116:124]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[128:769]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+WARNING:apps.api.identity:Run access: DENY run=RUN-E0D47C9A action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-E0D47C9A operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-E0D47C9A action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-E0D47C9A operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-E0D47C9A action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-E0D47C9A operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-E0D47C9A action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-E0D47C9A operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-E0D47C9A action=write subject=subj-bfd4473eb69a0a1e via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/decomposition-series?column=price&date_column=date "HTTP/1.1 200 OK"
+FEEEE...........E..........F.
+======================================================================
+ERROR: test_data_types_matrix_mirrors_shown_profile (tests.unit.test_svis06_preprocessing_meta.ValidationCheckPrintTables.test_data_types_matrix_mirrors_shown_profile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/red-base/tests/unit/test_svis06_preprocessing_meta.py", line 291, in test_data_types_matrix_mirrors_shown_profile
+    data["columns"],
+    ~~~~^^^^^^^^^^^
+KeyError: 'columns'
+
+======================================================================
+ERROR: test_overview_table_comes_from_items (tests.unit.test_svis06_preprocessing_meta.ValidationCheckPrintTables.test_overview_table_comes_from_items)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/red-base/tests/unit/test_svis06_preprocessing_meta.py", line 339, in test_overview_table_comes_from_items
+    self.assertEqual(data["columns"], ["label", "count"])
+                     ~~~~^^^^^^^^^^^
+KeyError: 'columns'
+
+======================================================================
+ERROR: test_skipped_and_error_states_are_reported (tests.unit.test_svis06_preprocessing_meta.ValidationCheckPrintTables.test_skipped_and_error_states_are_reported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/red-base/tests/unit/test_svis06_preprocessing_meta.py", line 361, in test_skipped_and_error_states_are_reported
+    notes = "\n".join(data["notes"])
+                      ~~~~^^^^^^^^^
+KeyError: 'notes'
+
+======================================================================
+ERROR: test_decomposition_scientific_chart_carries_axes_legend_units (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_decomposition_scientific_chart_carries_axes_legend_units)
+Дефект печати декомпозиции: shared kind=scientific получает
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/red-base/tests/unit/test_svis10_print_bridge.py", line 140, in test_decomposition_scientific_chart_carries_axes_legend_units
+    chart = section["shared_chart"]
+            ~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'shared_chart'
+
+======================================================================
+ERROR: test_validation_check_table_builds_shared_table_and_wire (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_validation_check_table_builds_shared_table_and_wire)
+Дефект «Не удалось создать PNG» на «Типах данных»: срез с
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/red-base/tests/unit/test_svis10_print_bridge.py", line 183, in test_validation_check_table_builds_shared_table_and_wire
+    table = new["display"]["sections"][0]["shared_table"]
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'shared_table'
+
+======================================================================
+FAIL: test_frozen_slice_carries_scientific_shared_chart (tests.unit.test_svis05_upload_source.DecompositionPrintSharedChart.test_frozen_slice_carries_scientific_shared_chart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/red-base/tests/unit/test_svis05_upload_source.py", line 314, in test_frozen_slice_carries_scientific_shared_chart
+    self.assertIsInstance(chart, dict, "shared scientific chart отсутствует")
+AssertionError: None is not an instance of <class 'dict'> : shared scientific chart отсутствует
+
+======================================================================
+FAIL: test_scientific_chart_coverage_from_shown_series (tests.unit.test_svis11_science_sheet.ScienceSheetTests.test_scientific_chart_coverage_from_shown_series)
+Декомпозиция (kind=scientific): показанный диапазон/число
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/red-base/tests/unit/test_svis11_science_sheet.py", line 70, in test_scientific_chart_coverage_from_shown_series
+    self.assertEqual(facts['coverage']['displayed_start'],100)
+AssertionError: None != 100
+
+----------------------------------------------------------------------
+Ran 30 tests in 4.454s
+
+FAILED (failures=2, errors=5)
+
+-- Примечание: RED воспроизведён на чистой родительской базе f8008f96 в
+отдельном git worktree (/tmp/red-base) с наложенными ТОЛЬКО новыми тестами:
+7 ошибок/2 отказа из 30 тестов (shared_chart отсутствует в frozen срезе;
+нет columns/rows/column_specs/notes; KeyError shared_chart/shared_table;
+KeyError presentation в science metadata). Jest-часть на базе ЗЕЛЁНАЯ по
+дизайну (renderer уже поддерживал kind=scientific на полную ширину/высоту
+листа) -- это гвард печатной геометрии, RED-свидетельство только Python.
+Финальный прогон на исправленном дереве -- green-gates.txt / green-pytest.txt
+/ green-jest-ssr.txt.

@@ -1,0 +1,21 @@
+Воспроизведение FAIL pgv1314cert у тимлида (Windows, Node22, база f8008f96 + ZIP svis-print-defects)
+local_gates: FAIL pgv1314cert 144.9 c (все остальные 50 гейтов PASS).
+
+Механизм: verify_ci_local.py -> local.py run_local -> 10 проверок PASS ->
+evidence_validation -> validate_jest сверяет observed print_jest с каталогом
+scripts/pgv1314cert/jest-cases.json. Новый кейс из delivery
+sharedPresenter.test.tsx «decomposition scientific chart renders full sheet
+width and page height fraction» не был внесён в каталог.
+
+Локальное воспроизведение (print_jest --runInBand --json, exit=0, 429/429 PASS;
+pytest SELECTION pgv13/14 exit=0):
+
+validate_jest: FAIL (RED reproduced)
+Jest case inventory mismatch: expected=428 total=429 passed=429 observed=429
+missing=0 unexpected=1; missing sample=[]; unexpected sample=[{"file":
+"apps/print-renderer/src/sharedPresenter.test.tsx", "case": "decomposition
+scientific chart renders full sheet width and page height fraction",
+"count": 1}]; review scripts/pgv1314cert/jest-cases.json
+
+Соответствует прецеденту SVIS-01/hotfix1 (worklog13): каталог jest-cases.json
+обязан пополняться новыми кейсами, strict evidence_validation ловит расхождение.

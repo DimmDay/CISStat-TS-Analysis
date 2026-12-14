@@ -595,3 +595,258 @@ TDD/native/gates/build/CI protocols, VM runbook/template и manifest/pack helper
 ZIP проверяется по exact members/CRC/source bytes и поверх clean git archive
 base8dc27b8 (inventory/actual ASGI/AUTH01/verifier/unit). Git diff --check PASS.
 Runtime/test sources после завершающей проверки не меняются.
+
+---
+
+## ARP-08: UI acceptance / PGV context identity fix (in progress) (14.12.2026)
+
+Фактическая VM выдача: root sponsor ee6963f3-5ce2-4202-a0ed-a88e050a6e0a
+создан и отдельно approved active (source version1, approval version1).
+Согласованные параметры account ab708e12-1975-4b5a-9165-2d889dc9191a:
+конец2027-12-14T00:00:00Z, analyses1000000, API999999/UTC-month,
+concurrency32, envelope9000CU, дополнительное начисление9000CU.
+Первоначальный preview API50000/concurrency1 соответствовал реально
+сохранённому prepared profile v4 (API null, concurrency1). После корректного
+сохранения и authoritative reload preview показал согласованные значения.
+Чтение до выдачи после MFA redirect: periods_issued0, credited0, head null.
+Повторный ввод в пределах5-minute MFA window завершился сообщением UI:
+«Новый период выдан, состояние перечитано». Это observed UI receipt;
+post-issue DB count/lot/source и сохранность прежних holds ещё не сверены.
+Повторная выдача/начисление не разрешались и для исправления PNG не нужны.
+После нового пользовательского входа workspace открыт без expired message.
+
+В пользовательском UI обнаружен отдельный gap: нет общей сводки текущего
+периода/analyses/API/concurrency; WalletPanel в AccountScreen ошибочно
+вложен в multi ветку, несмотря на комментарий про mono. Исправление этого
+экрана в текущий PNG patch не входит. Полное «сохранить исследование» также
+не следует обещать: сейчас journal/checkpoint, raw restore не применяет
+промежуточные data snapshots. Контрольная точка «UI-приёмка: загрузка
+завершена» сохранена пользователем, snapshot context ctx-1a9544d871e6513d,
+ledger position40, revision0. Run RUN-0D92378267BB468BA8650B818B0AA752.
+PNG «График» и «Паспорт» скачаны; distribution после refresh повторно409.
+Ответ req-12f397db840a: expected screen context differs from frozen result.
+
+Локальная HTTP репродукция: реальный multipart CSV → distribution → выбор
+целевого/date столбцов → тот же численный distribution → POST visuals с
+точными headers свежего ответа. Ref не менялся при изменённом context_id;
+неизменяемый artifact старого контекста переиспользовался. Получен ровно
+тот же409/message. Защита корректна; дефект в response identity.
+
+Новый isolated detached worktree CISStat-TS-Analysis-png-context на последней
+явно согласованной базе8dc27b8. Для итоговой поставки запрошен текущий VM SHA;
+не синхронизировали main без нового явного указания, не commit/push.
+Design docs/pgv-context-fix/design.md. Три meaningful HTTP TDD tests RED
+(3 assertion failures) до runtime edit; после GREEN. Shared source facts
+svis.source/3 включают захваченный context_id/data_revision. Один снимок
+используется и в ref, и в cache, затем eager/lazy freeze. Старые v2/legacy
+артефакты не переписываются; stale UI по-прежнему409 без новых artifacts;
+повтор того же fresh export даёт тот же snapshot/job.
+
+Проверки текущей базы: svis-sheet PASS (38 Python,181 Jest/13 suites);
+svis-freeze и svis-dataset-meta PASS. Отдельная HTTP suite26 PASS.
+AUTH00 inventory check PASS,687 entries и policy/evidence побайтно равны
+base entries; обновлены4 source fingerprints (runtime, existing test,
+existing native fixture, local_gates.md). Markdown карта маршрутов без
+изменений; endpoints/methods/auth/SQL/public schemas не менялись.
+Существующий svis-sheet собирает расширенную test class на Linux/Windows;
+workflow/local_gates.py менять не требуется. Native source fixture теперь
+включает тот же context-only transition и exact response-bound expectations.
+Renderer build и embedded/standalone production builds PASS.
+
+Дополнительная legacy pytest PGV03/10/11/12/auth09 suite:188 PASS,5 FAIL.
+Тот же набор5 FAIL/188 PASS воспроизведён на неизменённом runtime8dc27b8;
+это существующие fake renderer/profile assumptions, не новый regression.
+Не выдаём эту дополнительную suite за зелёную и не меняем её в PNG fix.
+Native HTTP fixture генерирует demo/constant/retail payloads после context
+transition (202). Реальный Chromium PNG здесь пока BLOCKED: /usr/bin/chromium
+есть лишь wrapper, /usr/lib/chromium/chromium отсутствует. Попытка штатного
+Playwright install получила403 от download host. No bypass/skip/certificate;
+native acceptance требует доступного Chromium в CI/локально или на VM.
+
+Итоговый ZIP, merge актуального worklog/inventory и VM команды пока pending
+текущего SHA. Только API runtime изменён; требуется штатный coherent release
+API/web/renderer, новых миграций/новой выдачи периода/CU нет. После deployment
+повторить PNG distribution в том же run, открыть файл и проверить повторный
+экспорт; затем завершить DB и UI acceptance. На VM patch ещё не применён.
+
+
+PGV context fix — финальная база поставки: оператор подтвердил VM checkout
+1d62a147. Read-only GitHub main показал9b3872238d27f4603b0b786e324d43aa6dad8986
+(ARP-08, parent8dc27b8). Получен exact commit в отдельный detached worktree;
+ветка main/старые dirty worktrees не менялись. Source comparison подтверждает
+полное совпадение исходных runtime/test/native файлов на1d62/8dc/9b387223.
+ZIP строится на9b387223: сохранены ARP08 review/verifier/baseline и committed
+worklog prefix (в исходной поставке отличалась одна пустая строка).
+Проверены50 completed/success push workflows9b387223; будущий fix CI pending.
+Pack helper использует уже покрытый ARP08 validate_manifest; AUTH00 review
+добавляет только этот delivery script, не новую authority/route surface.
+Текущая инструкция поставки — docs/pgv-context-fix/delivery.md; не применять
+старое «ARP08 rebuild не нужен» к этому новому runtime patch. На VM теперь
+нужен штатный coherent image release после нового commit/CI, без миграций
+и без повторного issue/credit. Native Chromium всё ещё BLOCKED текущей средой.
+
+Финальная проверка9b387223 overlay: AUTH00 полный gate PASS (69 unit,
+inventory/worktree/index parity; temporary GIT_INDEX_FILE), основной index
+SHA-256 до/после совпадает. ARP08 verifier PASS: actual ASGI293/inventory293,
+registry297, все687 entries прежние,7 admin paths/32 schemas/40 SQL без drift;
+4 ARP08 delivery units PASS. Основные gates/HTTP/build evidence перенесены
+из isolated8dc worktree после source parity review. Новых semantic runtime
+изменений после зелёных тестов нет (только уточнены docstrings v3).
+
+ZIP clean-overlay на exact git archive9b387223 PASS: members/CRC/source bytes,
+AUTH00 inventory, ARP08 wire/SQL,11 HTTP/unit tests и3 real HTTP source fixtures
+после context-only transition. В финальном архиве меняются затем только
+результаты проверки/журнал; код/guards/тесты совпадают с проверенным overlay.
+ZIP текущего исправления —34 files, manifest scripts/pgv_context_fix/files.txt,
+полный worklog15 включён. Production rollout и actual PNG UI acceptance pending.
+
+---
+
+## SVIS print defects — декомпозиция и таблицы «Валидации» (14.12.2026)
+
+По прямому заданию тимлида исправлены два дефекта печати SVIS-контура из
+UI-приёмки 14.12.2026. База f8008f96 (ARP-08/PGV context identity fix);
+отдельный worktree не создавался — работа в существующем checkout, main/index
+до финального staging не переключались. Commit/push агентом не выполнялись.
+AGENTS.md и план upgrade_science_visual.md изучены; проект/точки изменения/
+риски до реализации: docs/svis-print-defects/design.md. Секреты/production
+DB не использовались. Полный префикс журнала сохранён побайтно
+(/tmp/worklog15_prefix.md, md5 0a228a1b5f94473f8c6dd281653b9841).
+
+### Дефект 1 — «Загрузка» → «График» → декомпозиция → «Скачать PNG»
+
+Шаблон листа соблюдён, но график компонент занимал экранную ширину (~926 px)
+посреди печатной формы (скриншот оператора, A4-альбомная). Корень: frozen
+срез upload.chart.decomposition_series не нёс shared_chart — секция уходила
+в legacy-ветку rendererCore (frozenSvgViewport экранного SVG), science-рамка
+при этом полная. Растяжение SVG запрещено планом §5.2. Решение (паттерн
+SVIS-10, не растяжение): экстрактор строит shared_chart kind=scientific из
+ПОКАЗАННЫХ точек — 4 серии (Тренд/Сезонность/Цикличность/Остаток, role
+component, hex светлой карты #2563EB/#16A34A/#D97706/#9CA3AF — паритет
+экрана, units XOR из доверенного слоя, fallback unknown), axes x=time/y=
+linear, series_data {t: epoch-ms UTC (наивные даты — UTC, паритет
+build_timeseries_points), y}. Форма wire — каноническая contract-shaped
+{kind, presentation, series_data} на верхнем уровне (RED нашёл: валидатор
+rendererCore читает source.presentation, не .data). Любая неканоничная
+точка (non-finite/непарсируемая дата) — отказ от модели ЦЕЛИКОМ, честный
+откат к legacy-ветке; старые артефакты без shared_chart не переписываются.
+prepare_shared_snapshot получил ветку scientific (axes/legend_ordering/units
+из presentation — паритет timeseries); build_science_metadata —
+source/coverage из series_data: показанный диапазон/число точек честные,
+observed НЕ фабрикуется; input/valid/selected = original_count (очищенный
+выровненный ряд STL). Renderer/scienceSheet/UI не менялись: ScientificChart
+уже рендерит scientific на полную ширину и 37.5% высоты (layout.single,
+§5.3 plot-frame) — Jest SSR-оракул геометрии зелёный уже на базе (это
+гвард контракта, RED-свидетельство — только Python-канал).
+
+### Дефект 2 — «Валидация» → «Типы данных» → «Скачать PNG» → «Не удалось создать PNG»
+
+PNG навсегда в очереди; в «Документах» отказ. Корень: _validation_check_data
+морозила {check_id, status, ..., items} БЕЗ канонической табличной формы →
+prepare_shared_snapshot._table()=None (снапшот без shared_table) и
+_table_content()=None → PrintRenderPayloadIncomplete «missing_section_content
+… без frozen rows» → render job падает. Дефект затрагивает ВСЕ 9
+html_table-видов «Валидации» (data_types.matrix + 8 *.overview), один
+адаптер. Решение (response-bound freeze — печать = показанный экран):
+срез дополнен {columns, rows, row_count, column_specs} + notes сводки:
+data_types — из type_profile (экранная матрица ValidationTypeMatrix:
+Колонка/dtype/Ожидаемый тип/Статус/Нарушения; статус локализован той же
+картой: matched→Соответствует, mismatch→Несоответствие, profile→Профиль;
+violations — number/dimensionless), пустой profile — честный откат к
+items; обзоры — rows из items [{label,count}] (Показатель/Число нарушений);
+notes — статус (done/warning/skipped+status_reason/pending)/Нарушений N/
+область/правило/режим/ошибка — печатаются списком под таблицей
+(rendererCore spec.notes). Прежние ключи среза сохранены (чтение истории
+не меняется); TABLE_HEADINGS не тронуты (legacy-метаданные); старые
+снапшоты продолжают печататься прежним путём без ретро-починки.
+shared_table строится существующим _table() (column_specs: русские метки/
+типы/units/na_reason) и печатается ScientificTable на всю ширину листа.
+
+### TDD и проверки
+
+- RED до реализации (протоколы — вывод unittest в этой сессии):
+  DecompositionPrintSharedChart 2 (HTTP: frozen срез без shared_chart;
+  адаптер: неканоничные точки), ValidationCheckPrintTables 3 (нет
+  columns/rows/column_specs/notes), SharedPrintBridgeTests +2 (KeyError
+  shared_chart/shared_table), ScienceSheetTests +2 (KeyError presentation
+  в metadata scientific). Дополнительный RED-факт: первое предположение о
+  форме wire ({...} в .data) отклонено валидатором rendererCore — форма
+  канонизирована по контракту TS.
+- GREEN: 78 тестов модулей svis05/svis06/svis10_bridge/svis11_sheet OK;
+  pgv03 producer adapters + distribution triptych 78 passed; Jest
+  sharedPresenter 8/8 (включая новый SSR-оракул полной ширины/высоты).
+- Гейты: svis-print PASS (bridge/identity/binding + Jest + renderer tsc
+  build), svis-sheet PASS (unit+HTTP+13 Jest suites), svis-upload-source
+  PASS, svis-validation-preprocessing PASS, svis-dataset-meta PASS,
+  pgv-png-ssr PASS, pgv-png-overflow PASS (после inventory --write).
+  AUTH-00: дрейф только source_fingerprints ровно 8 изменённых
+  reviewed-источников (inventory.py --write); counts/entries не менялись:
+  API 293 / bindings 297 / entries 687, added/missing [] — РОУТЫ НЕ
+  ЗАТРОНУТЫ (новых URL/методов/DTO/guards нет; policy_review.json не
+  менялся).
+- Средовые границы песочницы (честно, дельта-0): DATABASE_URL file: —
+  артефакт песочницы, лечится env -u (урок worklog13); 3 предсуществующих
+  FAIL корпуса pgv10/11 (fake_renderer/new_revision/post_visuals_202)
+  байт-идентичны на чистой базе f8008f96 (git stash — те же FAILED-ID) —
+  не регрессии этой поставки; тестовый мусор data/artifacts восстанавливал
+  git checkout (tracked fixtures не тронуты, финальный статус — ровно
+  файлы поставки). Chromium/native PNG в песочнице недоступен —
+  svis-sheet-native остаётся за CI/VM, локально не заявляется. Node в
+  песочнице v24.23.0 (не pinned v22) — Jest/tsc прошли, production builds
+  оболочек повторить на Node22 у тимлида.
+- scripts/local_gates.md дополнен разделом «SVIS print defects» (покрытие
+  по существующим гейтам, состав шагов GATES не менялся); local_gates.py
+  не менялся.
+
+### Поставка и VM
+
+Поставка — scripts/svis-print-defects/files.txt (15 файлов: 3 runtime,
+1 renderer test, 4 test-модуля, inventory fingerprints, design, gates.md,
+delivery/pack/manifest, worklog15); ZIP собирается pack_zip.py с
+validate_manifest (exact members/CRC/source byte parity, canonical paths)
+и выкладывается в открытый контейнер сессии (download/). Commit/push и
+staging — тимлид; после распаковки:
+  git add --pathspec-from-file=scripts/svis-print-defects/files.txt
+  python scripts/local_gates.py --only svis-print,svis-sheet,svis-upload-source,svis-validation-preprocessing,pgv-png-overflow,auth00 --skip-install
+Полный CI — по регламенту тимлида.
+
+Изменён ТОЛЬКО API runtime (visual_producers/print_presenter/
+science_sheet) — новый код в API image; web/renderer inputs прежние, но
+штатный релиз coherent API/web/renderer по regular_release/
+08_december_2026.md обязателен регламентом (base-only up запрещён; bundle/
+baseline/IPC/8 uncertain/aware rollback сохраняются). Новых миграций/ENV/
+секретов/выдачи доступа/CU нет; выданный период ARP-08 сохраняется.
+VM-команды выдаются оператору по одному блоку после зелёного CI нового SHA
+— от read-only git status до live/HTTP/UI и повторной UI-приёмки обоих
+дефектов: PNG декомпозиции на всю ширину шаблона (plot-frame, легенда
+компонент) и PNG «Типы данных» создан/открывается (матрица колонок +
+сводка проверки), без повторной выдачи доступа/CU. PGV13/14 certification
+не заявляется; старые frozen-документы остаются как есть (история не
+переписывается).
+
+### 14.12.2026 — hotfix2 поставки svis-print-defects: каталог jest-cases.json
+
+Триггер: local_gates тимлида поверх первой поставки — FAIL pgv1314cert
+144.9 c, остальные 50 гейтов PASS. Все 10 проверок pgv1314cert прошли,
+упала строгая evidence_validation: новый Jest-кейс
+sharedPresenter.test.tsx «decomposition scientific chart renders full
+sheet width and page height fraction» (дефект 1) не был внесён в каталог
+scripts/pgv1314cert/jest-cases.json — validate_jest: expected=428,
+total=429, passed=429, missing=0, unexpected=1. Точный повтор инцидента
+SVIS-01/hotfix1 (worklog13: каталог обязан пополняться новыми кейсами);
+упущение возникло потому, что локальный зелёный протокол поставки
+(green-gates.txt) прогонял только подмножество гейтов без pgv1314cert.
+
+Исправление (RED→GREEN, протоколы red-/green-pgv1314cert.txt):
+каталог дополнен ровно одним отсортированным входом (428→429, прежний —
+точное подмножество, переименований нет); sha256(LF) jest-cases.json в
+docs/auth00/inventory.json обновлён 16dee39f…→4d674333…; files.txt
+поставки 19→21 строк. Ревалидация в песочнице (Node24, финальный Node22
+прогон — за тимлидом): print_jest 429/429; pytest SELECTION pgv13/14
+exit=0 (validate_junit 188 cases, backend=memory); validate_jest PASS
+429/429; typography 18/18; CP1252 parity PASS; routes ok 293/297/687
+added=[]/missing=[]; inventory --check ok; typecheck:all exit=0;
+renderer_build exit=0; build:all exit=0. task_certification PGV-13/14
+не заявляется (по определению локальных проб). Повторный ZIP (22 файла
+ровно по files.txt) заменяет прежний; тимлиду — распаковать поверх,
+git add по files.txt и прогнать pgv1314cert.
