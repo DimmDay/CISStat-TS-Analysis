@@ -1487,6 +1487,15 @@ Jest проверяет одну кнопку и три настоящих fixed
 останавливает opt-in gate с ошибкой. URL/HTTP methods/permissions без изменений;
 composition=distribution-triptych/1 — явно разрешённый вариант существующего view.
 
+PGV context identity fix (14.12.2026): тот же `svis-sheet` включает три
+регрессии `DistributionTriptychTests`: одинаковые значения после выбора
+признака/даты получают отдельный response-bound ref для нового контекста;
+eager/lazy freeze не смешивают контексты; старый svis.source/2 не изменяется.
+Повтор в том же контексте идемпотентен, устаревший экран по-прежнему получает
+409 без новых артефактов. В native source fixture тот же HTTP переход
+проверяется до реального Chromium PNG для demo/constant/retail. Новые роуты,
+миграции, зависимости и workflow не добавляются.
+
 PGV13/14 OCR v2 (04.12.2026): default `pgv14` и Linux/Windows matrix дополнены
 `tests.unit.test_pgv13_ocr_pipeline`. Тот же модуль включён в точный pytest
 inventory полного `pgv1314cert local`. Gap metadata controls находятся в

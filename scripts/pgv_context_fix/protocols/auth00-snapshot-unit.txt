@@ -1,0 +1,34 @@
+test_cjs_line_endings_match_both_ways_without_staging_or_hiding_drift (tests.unit.test_auth00_precommit.PrecommitTests.test_cjs_line_endings_match_both_ways_without_staging_or_hiding_drift) ... ok
+test_crlf_index_dockerfile_matches_lf_worktree (tests.unit.test_auth00_precommit.PrecommitTests.test_crlf_index_dockerfile_matches_lf_worktree) ... ok
+test_crlf_index_env_example_matches_lf_worktree_without_staging (tests.unit.test_auth00_precommit.PrecommitTests.test_crlf_index_env_example_matches_lf_worktree_without_staging) ... ok
+test_crlf_worktree_matches_lf_index (tests.unit.test_auth00_precommit.PrecommitTests.test_crlf_worktree_matches_lf_index) ... ok
+test_empty_index_is_not_pass (tests.unit.test_auth00_precommit.PrecommitTests.test_empty_index_is_not_pass) ... ok
+test_format_only_drift_is_explicit_and_still_fails (tests.unit.test_auth00_precommit.PrecommitTests.test_format_only_drift_is_explicit_and_still_fails) ... ok
+test_head_does_not_silently_fall_back_to_index (tests.unit.test_auth00_precommit.PrecommitTests.test_head_does_not_silently_fall_back_to_index) ... ok
+test_ignored_page_still_blocks_pass (tests.unit.test_auth00_precommit.PrecommitTests.test_ignored_page_still_blocks_pass) ... ok
+test_index_drift_names_partial_staging_and_source (tests.unit.test_auth00_precommit.PrecommitTests.test_index_drift_names_partial_staging_and_source) ... ok
+test_invalid_inventory_drift_has_context_without_traceback (tests.unit.test_auth00_precommit.PrecommitTests.test_invalid_inventory_drift_has_context_without_traceback) ... ok
+test_local_gate_target_is_explicit_and_does_not_mutate_commands (tests.unit.test_auth00_precommit.PrecommitTests.test_local_gate_target_is_explicit_and_does_not_mutate_commands) ... ok
+test_partially_staged_source_with_old_inventory_fails (tests.unit.test_auth00_precommit.PrecommitTests.test_partially_staged_source_with_old_inventory_fails) ... ok
+test_staged_before_first_commit_passes_without_changing_index (tests.unit.test_auth00_precommit.PrecommitTests.test_staged_before_first_commit_passes_without_changing_index) ... ok
+test_unstaged_guard_change_with_same_routes_fails (tests.unit.test_auth00_precommit.PrecommitTests.test_unstaged_guard_change_with_same_routes_fails) ... ok
+test_untracked_reviewed_helper_cannot_be_left_out (tests.unit.test_auth00_precommit.PrecommitTests.test_untracked_reviewed_helper_cannot_be_left_out) ... ok
+test_worktree_drift_names_source_before_index_is_checked (tests.unit.test_auth00_precommit.PrecommitTests.test_worktree_drift_names_source_before_index_is_checked) ... ok
+test_auth02_requirements_declare_pgserver (tests.unit.test_auth00_ci_workflows.Auth02RestartDurabilityContractTests.test_auth02_requirements_declare_pgserver) ... ok
+test_auth02_restart_probe_is_a_self_managed_roundtrip_step (tests.unit.test_auth00_ci_workflows.Auth02RestartDurabilityContractTests.test_auth02_restart_probe_is_a_self_managed_roundtrip_step) ... ok
+test_auth02_workflow_never_restarts_the_service_container (tests.unit.test_auth00_ci_workflows.Auth02RestartDurabilityContractTests.test_auth02_workflow_never_restarts_the_service_container) ... ok
+test_job_level_env_uses_only_available_contexts (tests.unit.test_auth00_ci_workflows.CiWorkflowContextTests.test_job_level_env_uses_only_available_contexts) ... ok
+test_service_env_uses_only_available_contexts (tests.unit.test_auth00_ci_workflows.CiWorkflowContextTests.test_service_env_uses_only_available_contexts) ... ok
+test_workflow_inventory (tests.unit.test_auth00_ci_workflows.CiWorkflowContextTests.test_workflow_inventory) ... ok
+test_auth00_checks_prepared_snapshot_before_slow_unit_suite (tests.unit.test_auth00_local_output.LocalOutputTests.test_auth00_checks_prepared_snapshot_before_slow_unit_suite) ... ok
+test_failed_step_and_unicode_output_saved_without_losing_exit (tests.unit.test_auth00_local_output.LocalOutputTests.test_failed_step_and_unicode_output_saved_without_losing_exit) ... ok
+test_other_gate_keeps_original_execution_and_creates_no_auth00_log (tests.unit.test_auth00_local_output.LocalOutputTests.test_other_gate_keeps_original_execution_and_creates_no_auth00_log) ... ok
+test_passed_auth00_log_contains_all_steps (tests.unit.test_auth00_local_output.LocalOutputTests.test_passed_auth00_log_contains_all_steps) ... ok
+test_real_cp1252_console_supports_heading_child_output_and_failure_summary (tests.unit.test_auth00_local_output.LocalOutputTests.test_real_cp1252_console_supports_heading_child_output_and_failure_summary) ... ok
+test_summary_does_not_prescribe_staging_for_worktree_drift (tests.unit.test_auth00_local_output.LocalOutputTests.test_summary_does_not_prescribe_staging_for_worktree_drift) ... ok
+test_summary_repeats_snapshot_failure_and_manual_staging_hint (tests.unit.test_auth00_local_output.LocalOutputTests.test_summary_repeats_snapshot_failure_and_manual_staging_hint) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 2.242s
+
+OK

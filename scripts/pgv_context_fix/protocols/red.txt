@@ -1,0 +1,115 @@
+test_refreshed_identical_distribution_after_structure_change_exports (tests.api.test_distribution_triptych.DistributionTriptychTests.test_refreshed_identical_distribution_after_structure_change_exports) ... /workspace/scratch/de44819e7379/venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+  from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+/workspace/scratch/de44819e7379/venv/lib/python3.12/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+  _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-497D4CEC action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-497D4CEC action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-497D4CEC action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-497D4CEC action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-497D4CEC action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-497D4CEC action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-497D4CEC action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-497D4CEC action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-497D4CEC action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-497D4CEC action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/distribution?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-497D4CEC action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/target-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-497D4CEC action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/date-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-497D4CEC action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-497D4CEC action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-497D4CEC action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-497D4CEC action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-497D4CEC action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-497D4CEC action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/distribution?column=value "HTTP/1.1 200 OK"
+FAIL
+test_lazy_refresh_keeps_both_response_contexts_and_checks_cas (tests.api.test_distribution_triptych.DistributionTriptychTests.test_lazy_refresh_keeps_both_response_contexts_and_checks_cas) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-6CEED7B0 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-6CEED7B0 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-6CEED7B0 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-6CEED7B0 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-6CEED7B0 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-6CEED7B0 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-6CEED7B0 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-6CEED7B0 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-6CEED7B0 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-6CEED7B0 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/distribution?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-6CEED7B0 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/target-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-6CEED7B0 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/date-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-6CEED7B0 operation=freeze_visual:upload.distribution.scatter producer_key=pgv.visual_result:upload.distribution.scatter error=eager unavailable
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-6CEED7B0 operation=freeze_visual:upload.distribution.histogram producer_key=pgv.visual_result:upload.distribution.histogram error=eager unavailable
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-6CEED7B0 operation=freeze_visual:upload.distribution.kde producer_key=pgv.visual_result:upload.distribution.kde error=eager unavailable
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-6CEED7B0 operation=freeze_visual:eda.descriptive.distribution.scatter producer_key=pgv.visual_result:eda.descriptive.distribution.scatter error=eager unavailable
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-6CEED7B0 operation=freeze_visual:eda.descriptive.distribution.histogram producer_key=pgv.visual_result:eda.descriptive.distribution.histogram error=eager unavailable
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-6CEED7B0 operation=freeze_visual:eda.descriptive.distribution.kde producer_key=pgv.visual_result:eda.descriptive.distribution.kde error=eager unavailable
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/distribution?column=value "HTTP/1.1 200 OK"
+FAIL
+test_upgrade_preserves_v2_artifact_and_gives_current_response_new_ref (tests.api.test_distribution_triptych.DistributionTriptychTests.test_upgrade_preserves_v2_artifact_and_gives_current_response_new_ref) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-675E3962 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-675E3962 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-675E3962 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-675E3962 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-675E3962 operation=freeze_visual:upload.distribution.scatter producer_key=pgv.visual_result:upload.distribution.scatter error=eager unavailable
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-675E3962 operation=freeze_visual:upload.distribution.histogram producer_key=pgv.visual_result:upload.distribution.histogram error=eager unavailable
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-675E3962 operation=freeze_visual:upload.distribution.kde producer_key=pgv.visual_result:upload.distribution.kde error=eager unavailable
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-675E3962 operation=freeze_visual:eda.descriptive.distribution.scatter producer_key=pgv.visual_result:eda.descriptive.distribution.scatter error=eager unavailable
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-675E3962 operation=freeze_visual:eda.descriptive.distribution.histogram producer_key=pgv.visual_result:eda.descriptive.distribution.histogram error=eager unavailable
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-675E3962 operation=freeze_visual:eda.descriptive.distribution.kde producer_key=pgv.visual_result:eda.descriptive.distribution.kde error=eager unavailable
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/distribution?column=value "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-675E3962 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-675E3962 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-675E3962 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-675E3962 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-675E3962 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-675E3962 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-675E3962 action=write subject=subj-4cde76d236b2599b via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/distribution?column=value "HTTP/1.1 200 OK"
+FAIL
+
+======================================================================
+FAIL: test_refreshed_identical_distribution_after_structure_change_exports (tests.api.test_distribution_triptych.DistributionTriptychTests.test_refreshed_identical_distribution_after_structure_change_exports)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis-png-context/tests/api/test_distribution_triptych.py", line 102, in test_refreshed_identical_distribution_after_structure_change_exports
+    self.assertNotEqual(fresh.headers['X-Visual-Result-Ref'], shown.headers['X-Visual-Result-Ref'])
+AssertionError: 'vr-23425d961ef702976e598ea6025a1d71' == 'vr-23425d961ef702976e598ea6025a1d71'
+
+======================================================================
+FAIL: test_lazy_refresh_keeps_both_response_contexts_and_checks_cas (tests.api.test_distribution_triptych.DistributionTriptychTests.test_lazy_refresh_keeps_both_response_contexts_and_checks_cas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis-png-context/tests/api/test_distribution_triptych.py", line 130, in test_lazy_refresh_keeps_both_response_contexts_and_checks_cas
+    self.assertNotEqual(new_ref, old_ref)
+AssertionError: 'vr-241c9e882064ded0ee458bc7402ecd06' == 'vr-241c9e882064ded0ee458bc7402ecd06'
+
+======================================================================
+FAIL: test_upgrade_preserves_v2_artifact_and_gives_current_response_new_ref (tests.api.test_distribution_triptych.DistributionTriptychTests.test_upgrade_preserves_v2_artifact_and_gives_current_response_new_ref)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/de44819e7379/CISStat-TS-Analysis-png-context/tests/api/test_distribution_triptych.py", line 158, in test_upgrade_preserves_v2_artifact_and_gives_current_response_new_ref
+    self.assertNotEqual(fresh.headers['X-Visual-Result-Ref'], legacy.refs['result_ref'])
+AssertionError: 'vr-a3e029f00394076311bf26a175e27447' == 'vr-a3e029f00394076311bf26a175e27447'
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.801s
+
+FAILED (failures=3)

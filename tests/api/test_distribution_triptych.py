@@ -73,6 +73,93 @@ class DistributionTriptychTests(source_acceptance.SourceAcceptanceTests):
         out=self.export(a.refs['result_ref'],selection={'selected_column':'value'})
         self.assertEqual(out.status_code,422,out.text)
 
+    def bound_export(self, response):
+        return self.export(
+            response.headers['X-Visual-Result-Ref'],
+            expected_context_id=response.headers['X-Visual-Context-Id'],
+            expected_data_revision=int(response.headers['X-Visual-Data-Revision']),
+        )
+
+    def select_structure(self):
+        for path, body in [
+            ('target-column', {'column': 'value'}),
+            ('date-column', {'column': 'date', 'confirmed': True}),
+        ]:
+            response = self.client.post('/v1/session/' + path, json=body)
+            self.assertEqual(response.status_code, 200, response.text)
+
+    def test_refreshed_identical_distribution_after_structure_change_exports(self):
+        from apps.api.artifact_store import get_artifact_object_store, get_artifact_registry
+        self.upload()
+        shown = self.distribution()
+        old_artifact, _ = self.source()
+        store = get_artifact_object_store()
+        old_bytes = store.read_bytes(old_artifact.storage_key)
+        self.select_structure()
+        fresh = self.distribution()
+        self.assertEqual(fresh.json(), shown.json(), 'the numbers did not change')
+        self.assertNotEqual(fresh.headers['X-Visual-Context-Id'], shown.headers['X-Visual-Context-Id'])
+        self.assertNotEqual(fresh.headers['X-Visual-Result-Ref'], shown.headers['X-Visual-Result-Ref'])
+        out = self.bound_export(fresh)
+        self.assertEqual(out.status_code, 202, out.text)
+        again = self.distribution()
+        self.assertEqual(again.headers['X-Visual-Result-Ref'], fresh.headers['X-Visual-Result-Ref'])
+        repeat = self.bound_export(again)
+        self.assertEqual(repeat.status_code, 202, repeat.text)
+        self.assertEqual(repeat.json()['snapshot_artifact_id'], out.json()['snapshot_artifact_id'])
+        self.assertEqual(repeat.json()['job']['job_id'], out.json()['job']['job_id'])
+        self.assertEqual(store.read_bytes(old_artifact.storage_key), old_bytes)
+        # A genuinely stale screen must still fail before creating any artifact.
+        registry = get_artifact_registry()
+        before = len(registry.list_artifacts(self.session().run_id))
+        stale = self.bound_export(shown)
+        self.assertEqual(stale.status_code, 409, stale.text)
+        self.assertEqual(stale.json()['code'], 'context_changed')
+        self.assertEqual(len(registry.list_artifacts(self.session().run_id)), before)
+
+    def test_lazy_refresh_keeps_both_response_contexts_and_checks_cas(self):
+        from apps.api import visual_producers as producers
+        self.upload()
+        shown = self.distribution()
+        old_ref = shown.headers['X-Visual-Result-Ref']
+        self.select_structure()
+        with patch.object(producers, 'freeze_visual_from_response', side_effect=RuntimeError('eager unavailable')):
+            fresh = self.distribution()
+        new_ref = fresh.headers['X-Visual-Result-Ref']
+        run_id = self.session().run_id
+        self.assertNotEqual(new_ref, old_ref)
+        self.assertEqual(producers.get_saved_visual_response(run_id, old_ref).context_id, shown.headers['X-Visual-Context-Id'])
+        self.assertEqual(producers.get_saved_visual_response(run_id, new_ref).context_id, fresh.headers['X-Visual-Context-Id'])
+        with patch('apps.api.chart_data.build_histogram', side_effect=AssertionError('no science on export')):
+            out = self.bound_export(fresh)
+        self.assertEqual(out.status_code, 202, out.text)
+
+    def test_upgrade_preserves_v2_artifact_and_gives_current_response_new_ref(self):
+        from apps.api import visual_producers as producers
+        from apps.api.artifact_store import get_artifact_object_store
+        from apps.api.identity import SubjectRef
+        self.upload()
+        with patch.object(producers, 'freeze_visual_from_response', side_effect=RuntimeError('eager unavailable')):
+            shown = self.distribution()
+        session = self.session()
+        saved = producers.get_saved_visual_response(session.run_id, shown.headers['X-Visual-Result-Ref'])
+        legacy_facts = copy.deepcopy(saved.source_facts)
+        legacy_facts.pop('context', None)
+        legacy_facts['version'] = 'svis.source/2'
+        legacy = producers.freeze_visual_from_response(
+            session.run_id, SubjectRef.from_session(session.session_id),
+            view_id=VIEW, response=saved.response, params=saved.params,
+            session_id=session.session_id, source_facts=legacy_facts,
+            expected_context_id=saved.context_id, expected_data_revision=saved.data_revision,
+        )
+        store = get_artifact_object_store()
+        old_bytes = store.read_bytes(legacy.storage_key)
+        fresh = self.distribution()
+        self.assertNotEqual(fresh.headers['X-Visual-Result-Ref'], legacy.refs['result_ref'])
+        out = self.bound_export(fresh)
+        self.assertEqual(out.status_code, 202, out.text)
+        self.assertEqual(store.read_bytes(legacy.storage_key), old_bytes)
+
 # Inherited source acceptance tests are intentionally not duplicated in this gate.
 for _name in list(source_acceptance.SourceAcceptanceTests.__dict__):
     if _name.startswith('test_'):setattr(DistributionTriptychTests,_name,None)

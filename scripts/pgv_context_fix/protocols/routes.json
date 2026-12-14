@@ -1,0 +1,12 @@
+{
+  "base": "9b3872238d27f4603b0b786e324d43aa6dad8986",
+  "entries": 687,
+  "entries_equal": true,
+  "changed_fingerprints": [
+    "apps/api/visual_producers.py",
+    "scripts/distribution_triptych/source_fixture.py",
+    "scripts/local_gates.md",
+    "scripts/pgv_context_fix/pack_zip.py",
+    "tests/api/test_distribution_triptych.py"
+  ]
+}

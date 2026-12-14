@@ -1,0 +1,9 @@
+{
+  "delivery_base": "9b3872238d27f4603b0b786e324d43aa6dad8986",
+  "observed_vm_checkout": "1d62a1472feae806b03eff016a33b839f62297d6",
+  "source_compatibility": {
+    "apps/api/visual_producers.py": true,
+    "tests/api/test_distribution_triptych.py": true,
+    "scripts/distribution_triptych/source_fixture.py": true
+  }
+}

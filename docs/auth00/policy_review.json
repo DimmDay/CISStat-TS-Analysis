@@ -10465,6 +10465,7 @@
     "scripts/arp07/page_set_fixture.py",
     "scripts/arp08/verify.py",
     "tests/unit/test_arp08_delivery.py",
-    "docs/arp08/contract-baseline.json"
+    "docs/arp08/contract-baseline.json",
+    "scripts/pgv_context_fix/pack_zip.py"
   ]
 }

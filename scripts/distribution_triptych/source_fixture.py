@@ -19,9 +19,26 @@ def make(content=None, *, retail=False):
         assert r.status_code==200,r.text
         response=case.client.get('/v1/session/dataset/distribution',params={'column':column})
         assert response.status_code==200,response.text
+        initial = response
+        # Acceptance regression: selecting structure changes calculation
+        # context while these distribution arrays remain byte-for-byte equal.
+        # A fresh response must export instead of aliasing the first artifact.
+        for path, body in [('target-column', {'column': column}),
+                           ('date-column', {'column': 'date', 'confirmed': True})]:
+            selected = case.client.post('/v1/session/' + path, json=body)
+            assert selected.status_code == 200, selected.text
+        response=case.client.get('/v1/session/dataset/distribution',params={'column':column})
+        assert response.status_code==200,response.text
+        assert response.json() == initial.json()
+        assert response.headers['X-Visual-Context-Id'] != initial.headers['X-Visual-Context-Id']
+        assert response.headers['X-Visual-Result-Ref'] != initial.headers['X-Visual-Result-Ref']
         a,result=case.source()
         assert response.headers['X-Visual-Result-Ref']==a.refs['result_ref']
-        exported=case.export(a.refs['result_ref'],selection={'selected_column':column,'composition':'distribution-triptych/1'});assert exported.status_code==202,exported.text
+        exported=case.export(a.refs['result_ref'],
+            expected_context_id=response.headers['X-Visual-Context-Id'],
+            expected_data_revision=int(response.headers['X-Visual-Data-Revision']),
+            selection={'selected_column':column,'composition':'distribution-triptych/1'})
+        assert exported.status_code==202,exported.text
         snap=case.snapshot(exported)
         wire=build_render_payload(snap,section_content_from_visual_result(snap,result),request_id='distribution-triptych-source')
         assert wire['sections'][0]['shared_chart']['data']==response.json()

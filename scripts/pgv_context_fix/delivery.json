@@ -1,0 +1,68 @@
+{
+  "task": "PGV context identity fix",
+  "base": "9b3872238d27f4603b0b786e324d43aa6dad8986",
+  "observed_vm_checkout": "1d62a1472feae806b03eff016a33b839f62297d6",
+  "runtime_change": true,
+  "vm_rebuild_required": true,
+  "migrations": false,
+  "reissue_access_or_credit": false,
+  "tdd_red_failures": 3,
+  "targeted_gates": [
+    "svis-sheet",
+    "svis-freeze",
+    "svis-dataset-meta",
+    "auth00"
+  ],
+  "svis_sheet": {
+    "python_tests": 38,
+    "jest_tests": 181,
+    "jest_suites": 13
+  },
+  "auth00_unit_tests": 69,
+  "routes": {
+    "base": "9b3872238d27f4603b0b786e324d43aa6dad8986",
+    "entries": 687,
+    "entries_equal": true,
+    "changed_fingerprints": [
+      "apps/api/visual_producers.py",
+      "scripts/distribution_triptych/source_fixture.py",
+      "scripts/local_gates.md",
+      "scripts/pgv_context_fix/pack_zip.py",
+      "tests/api/test_distribution_triptych.py"
+    ]
+  },
+  "builds": [
+    "renderer",
+    "embedded",
+    "standalone"
+  ],
+  "native_chromium": "blocked_missing_binary_download_403",
+  "legacy_extra_suite": {
+    "base_pass": 188,
+    "base_fail": 5,
+    "fix_pass": 188,
+    "fix_fail": 5,
+    "same_failing_tests": true
+  },
+  "base_push_workflows_success": 50,
+  "future_commit_ci_checked": false,
+  "vm_fix_applied": false,
+  "pgv13_certified": false,
+  "manifest": "scripts/pgv_context_fix/files.txt",
+  "auth00_full_gate_pass": true,
+  "main_index_unchanged": true,
+  "arp08_verifier_pass": true,
+  "arp08_unit_tests": 4,
+  "clean_overlay": {
+    "base": "9b3872238d27f4603b0b786e324d43aa6dad8986",
+    "actual_zip_applied": true,
+    "checks_passed": [
+      "zip_members_crc_bytes",
+      "AUTH00 inventory",
+      "ARP08 HTTP schemas SQL",
+      "11 unit/HTTP tests",
+      "3 HTTP native-input fixtures"
+    ],
+    "chromium_png": "blocked"
+  }
+}

@@ -2511,9 +2511,10 @@ def visual_result_ref(
     *, source_facts: Optional[Mapping[str, Any]] = None,
 ) -> str:
     """Legacy ref hashes (params,response) exactly as before. SVIS-11.1
-    source_facts adds a versioned identity/column-description snapshot, never
-    wall-clock. Same source facts/values/selection reuse a ref; metadata-only
-    changes create another immutable result instead of aliasing old history.
+    source_facts adds a versioned identity/column-description/context snapshot,
+    never wall-clock. Same source facts/values/selection reuse a ref; metadata
+    or calculation-context changes create another immutable result instead of
+    aliasing old history.
     """
     from apps.api.artifact_store import canonical_json_bytes
 
@@ -2539,6 +2540,8 @@ class SavedVisualResponse:
     SVIS-11.1: source_facts captures identity + column declarations together;
     presentation_generated_at is the producer's first preparation of this ref,
     distinct from execution.computed_at and export/capture clocks.
+    PGV context fix: svis.source/3 also hashes the captured calculation context
+    so a refreshed response cannot alias an immutable result from an old one.
 
     SVIS-02: dataset_identity -- канонический снимок идентичности
     датасета (dataset_id/name/source_kind/fingerprint/revision/digest)
@@ -2610,13 +2613,23 @@ def save_visual_response(
         response_snapshot = copy.deepcopy(dict(response))
         params_snapshot = copy.deepcopy(dict(params or {}))
         dataset_identity = _captured_dataset_identity(session)
-        # A real dataset identity enables v2. Legacy/test producers without
+        context_id = _session_context_id(session)
+        data_revision = _session_data_revision(session)
+        # A real dataset identity enables v3. Legacy/test producers without
         # identity keep their exact previous result_ref convention.
         source_facts = None
         if dataset_identity and dataset_identity.get('dataset_id'):
             from apps.api.scientific_dataset_meta import column_meta_block
-            source_facts = {'version':'svis.source/2', 'dataset':dataset_identity,
-                            'columns':column_meta_block(session)}
+            # Target/date can change context without changing distribution
+            # values or dataset metadata. A ref shared with the old context
+            # would reuse its immutable artifact and make even a fresh export
+            # fail CAS. Version new refs; never rewrite historical artifacts.
+            source_facts = {
+                'version': 'svis.source/3',
+                'dataset': dataset_identity,
+                'columns': column_meta_block(session),
+                'context': {'context_id': context_id, 'data_revision': data_revision},
+            }
         ref = visual_result_ref(params_snapshot, response_snapshot, source_facts=source_facts)
     except Exception:
         # Неканоничный ответ/неизолируемый снимок -- честный пропуск кэша
@@ -2637,8 +2650,8 @@ def save_visual_response(
         result_ref=ref,
         response=response_snapshot,
         params=params_snapshot,
-        context_id=_session_context_id(session),
-        data_revision=_session_data_revision(session),
+        context_id=context_id,
+        data_revision=data_revision,
         computed_at=entry_computed_at,
         view_ids=tuple(view_ids),
         dataset_identity=dataset_identity,
