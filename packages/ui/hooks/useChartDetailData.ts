@@ -1,5 +1,5 @@
 "use client";
-import {readPreprocessingResponse} from "../lib/preprocessingScenes";
+import {readVisualResponse} from "../lib/visualExports";
 
 
 // packages/ui/hooks/useChartDetailData.ts
@@ -168,7 +168,7 @@ export function useChartDetailData<T>(
     doFetch(buildDetailUrl(path, params), { credentials: "include", signal: controller.signal })
       .then(async (response) => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return path.includes("/preprocessing/") ? await readPreprocessingResponse<T>(response) : (await response.json()) as T;
+        return (path.includes("/preprocessing/") || path.includes("/dataset/eda-")) ? await readVisualResponse<T>(response) : (await response.json()) as T;
       })
       .then((payload) => {
         // FIFO-вытеснение: Map итерируется по порядку вставки

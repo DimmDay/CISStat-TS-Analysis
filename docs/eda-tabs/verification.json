@@ -1,0 +1,22 @@
+{
+  "version": "eda-tabs-delivery/1",
+  "base": "59a6baa63449ea3e1327280f481a821caba26a88",
+  "stops": 10,
+  "tabs": 43,
+  "sources": 11,
+  "research_view_ids": 16,
+  "native_png": false,
+  "vm_accepted": false,
+  "committed": false,
+  "pushed": false,
+  "complete_local_ci_parity": true,
+  "http_ssr": {
+    "version": "eda-tabs-certification/1",
+    "http_ssr_tabs": 43,
+    "negative_controls": 144,
+    "native_png": false
+  },
+  "ci_report": "scripts/eda_tabs/protocols/sealed-ci/summary.json",
+  "ci_all_hash_manifest_files_included": true,
+  "route_entries_exactly_unchanged": 687
+}

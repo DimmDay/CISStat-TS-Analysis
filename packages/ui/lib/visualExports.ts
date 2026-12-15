@@ -152,6 +152,14 @@ export function visualSourceIdentityFromHeaders(
   return { result_ref: resultRef, context_id: contextId, data_revision: dataRevision, digest: null };
 }
 
+export interface VisualResponseIdentity { visualIdentity?: VisualSourceIdentity | null }
+/** Commit scientific body and identity from the same HTTP response, including detail caches. */
+export async function readVisualResponse<T>(response:Response):Promise<T & VisualResponseIdentity>{
+  const body=await response.json();
+  const identity=visualSourceIdentityFromHeaders(response.headers);
+  return identity?{...body,visualIdentity:identity}:body;
+}
+
 export interface RequestVisualExportInput {
   runId: string;
   viewId: string;

@@ -1,0 +1,529 @@
+{
+  "version": "pgv.eda_scene/1",
+  "scenes": [
+    {
+      "stop": "descriptive",
+      "tab": "table",
+      "label": "Таблица",
+      "source": "stats",
+      "view_id": "eda.descriptive.stats",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "stop": "descriptive",
+      "tab": "histogram",
+      "label": "Гистограмма",
+      "source": "distribution",
+      "view_id": "eda.descriptive.distribution.histogram",
+      "kinds": [
+        "recharts_svg"
+      ],
+      "series_keys": [
+        "count"
+      ]
+    },
+    {
+      "stop": "descriptive",
+      "tab": "kde",
+      "label": "KDE",
+      "source": "distribution",
+      "view_id": "eda.descriptive.distribution.kde",
+      "kinds": [
+        "recharts_svg"
+      ],
+      "series_keys": [
+        "y"
+      ]
+    },
+    {
+      "stop": "descriptive",
+      "tab": "scatter",
+      "label": "Разброс",
+      "source": "distribution",
+      "view_id": "eda.descriptive.distribution.scatter",
+      "kinds": [
+        "recharts_svg"
+      ],
+      "series_keys": [
+        "y"
+      ]
+    },
+    {
+      "stop": "distribution",
+      "tab": "histogram",
+      "label": "Гистограмма",
+      "source": "eda-distribution",
+      "view_id": "eda.distribution.tests",
+      "kinds": [
+        "recharts_svg"
+      ],
+      "series_keys": [
+        "count",
+        "normal_expected_count"
+      ]
+    },
+    {
+      "stop": "distribution",
+      "tab": "density",
+      "label": "Плотность",
+      "source": "eda-distribution",
+      "view_id": "eda.distribution.tests",
+      "kinds": [
+        "recharts_svg"
+      ],
+      "series_keys": [
+        "empirical",
+        "normal"
+      ]
+    },
+    {
+      "stop": "distribution",
+      "tab": "qq",
+      "label": "Q–Q",
+      "source": "eda-distribution",
+      "view_id": "eda.distribution.tests",
+      "kinds": [
+        "recharts_svg"
+      ],
+      "series_keys": [
+        "observed",
+        "reference"
+      ]
+    },
+    {
+      "stop": "distribution",
+      "tab": "cdf",
+      "label": "F(x)",
+      "source": "eda-distribution",
+      "view_id": "eda.distribution.tests",
+      "kinds": [
+        "recharts_svg"
+      ],
+      "series_keys": [
+        "empirical",
+        "normal"
+      ]
+    },
+    {
+      "stop": "distribution",
+      "tab": "tests",
+      "label": "Тесты",
+      "source": "eda-distribution",
+      "view_id": "eda.distribution.tests",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "stop": "correlation",
+      "tab": "acf",
+      "label": "ACF",
+      "source": "eda-correlation",
+      "view_id": "eda.correlation.acf_pacf",
+      "kinds": [
+        "recharts_svg"
+      ],
+      "series_keys": [
+        "value",
+        "confidence_upper",
+        "confidence_lower"
+      ]
+    },
+    {
+      "stop": "correlation",
+      "tab": "pacf",
+      "label": "PACF",
+      "source": "eda-correlation",
+      "view_id": "eda.correlation.acf_pacf",
+      "kinds": [
+        "recharts_svg"
+      ],
+      "series_keys": [
+        "value",
+        "confidence_upper",
+        "confidence_lower"
+      ]
+    },
+    {
+      "stop": "correlation",
+      "tab": "table",
+      "label": "Таблица",
+      "source": "eda-correlation",
+      "view_id": "eda.correlation.acf_pacf",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "stop": "stationarity",
+      "tab": "series",
+      "label": "Ряд и μ",
+      "source": "eda-stationarity",
+      "view_id": "eda.stationarity.tests",
+      "kinds": [
+        "recharts_svg"
+      ],
+      "series_keys": [
+        "value",
+        "rolling_mean"
+      ]
+    },
+    {
+      "stop": "stationarity",
+      "tab": "rolling_std",
+      "label": "Скользящее σ",
+      "source": "eda-stationarity",
+      "view_id": "eda.stationarity.tests",
+      "kinds": [
+        "recharts_svg"
+      ],
+      "series_keys": [
+        "rolling_std"
+      ]
+    },
+    {
+      "stop": "stationarity",
+      "tab": "pvalues",
+      "label": "p-значения",
+      "source": "eda-stationarity",
+      "view_id": "eda.stationarity.tests",
+      "kinds": [
+        "recharts_svg"
+      ],
+      "series_keys": [
+        "p_value"
+      ]
+    },
+    {
+      "stop": "stationarity",
+      "tab": "tests",
+      "label": "Таблица",
+      "source": "eda-stationarity",
+      "view_id": "eda.stationarity.tests",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "stop": "seasonality",
+      "tab": "fft",
+      "label": "FFT",
+      "source": "eda-seasonality",
+      "view_id": "eda.seasonality.spectrum",
+      "kinds": [
+        "recharts_svg"
+      ],
+      "series_keys": [
+        "amplitude"
+      ]
+    },
+    {
+      "stop": "seasonality",
+      "tab": "periodogram",
+      "label": "Периодограмма",
+      "source": "eda-seasonality",
+      "view_id": "eda.seasonality.spectrum",
+      "kinds": [
+        "recharts_svg"
+      ],
+      "series_keys": [
+        "power"
+      ]
+    },
+    {
+      "stop": "seasonality",
+      "tab": "phase",
+      "label": "Фазовый профиль",
+      "source": "eda-seasonality",
+      "view_id": "eda.seasonality.spectrum",
+      "kinds": [
+        "recharts_svg"
+      ],
+      "series_keys": [
+        "mean",
+        "lower",
+        "upper"
+      ]
+    },
+    {
+      "stop": "seasonality",
+      "tab": "candidates",
+      "label": "Кандидаты",
+      "source": "eda-seasonality",
+      "view_id": "eda.seasonality.spectrum",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "stop": "structural",
+      "tab": "regimes",
+      "label": "Режимы",
+      "source": "eda-structural-breaks",
+      "view_id": "eda.structural.breakpoints",
+      "kinds": [
+        "recharts_svg"
+      ],
+      "series_keys": [
+        "value",
+        "fitted"
+      ]
+    },
+    {
+      "stop": "structural",
+      "tab": "cusum",
+      "label": "CUSUM",
+      "source": "eda-structural-breaks",
+      "view_id": "eda.structural.breakpoints",
+      "kinds": [
+        "recharts_svg"
+      ],
+      "series_keys": [
+        "value",
+        "upper",
+        "lower"
+      ]
+    },
+    {
+      "stop": "structural",
+      "tab": "sensitivity",
+      "label": "Чувствительность",
+      "source": "eda-structural-breaks",
+      "view_id": "eda.structural.breakpoints",
+      "kinds": [
+        "recharts_svg"
+      ],
+      "series_keys": [
+        "penalty_multiplier"
+      ]
+    },
+    {
+      "stop": "structural",
+      "tab": "segments",
+      "label": "Сегменты",
+      "source": "eda-structural-breaks",
+      "view_id": "eda.structural.breakpoints",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "stop": "structural",
+      "tab": "candidates",
+      "label": "Кандидаты",
+      "source": "eda-structural-breaks",
+      "view_id": "eda.structural.breakpoints",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "stop": "ih",
+      "tab": "ranking",
+      "label": "Рейтинг",
+      "source": "eda-ih",
+      "view_id": "eda.ih.results",
+      "kinds": [
+        "recharts_svg"
+      ],
+      "series_keys": [
+        "r",
+        "r_adjusted"
+      ]
+    },
+    {
+      "stop": "ih",
+      "tab": "metrics",
+      "label": "Карта метрик",
+      "source": "eda-ih",
+      "view_id": "eda.ih.metrics_table",
+      "kinds": [
+        "html_heatmap"
+      ]
+    },
+    {
+      "stop": "ih",
+      "tab": "synergy",
+      "label": "Синергия",
+      "source": "eda-ih",
+      "view_id": "eda.ih.results",
+      "kinds": [
+        "recharts_svg"
+      ],
+      "series_keys": [
+        "incremental_gain",
+        "interaction_delta"
+      ]
+    },
+    {
+      "stop": "ih",
+      "tab": "conditional",
+      "label": "Условная карта",
+      "source": "eda-ih",
+      "view_id": "eda.ih.conditional_map",
+      "kinds": [
+        "html_heatmap"
+      ]
+    },
+    {
+      "stop": "ih",
+      "tab": "table",
+      "label": "Таблица",
+      "source": "eda-ih",
+      "view_id": "eda.ih.results",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "stop": "feature_select",
+      "tab": "association",
+      "label": "Связь с Y",
+      "source": "eda-feature-selection",
+      "view_id": "eda.feature_select.scores",
+      "kinds": [
+        "recharts_svg"
+      ],
+      "series_keys": [
+        "pearson",
+        "spearman"
+      ]
+    },
+    {
+      "stop": "feature_select",
+      "tab": "matrix",
+      "label": "Матрица",
+      "source": "eda-feature-selection",
+      "view_id": "eda.feature_select.matrix",
+      "kinds": [
+        "html_heatmap"
+      ]
+    },
+    {
+      "stop": "feature_select",
+      "tab": "vif",
+      "label": "VIF",
+      "source": "eda-feature-selection",
+      "view_id": "eda.feature_select.scores",
+      "kinds": [
+        "recharts_svg"
+      ],
+      "series_keys": [
+        "display_vif"
+      ]
+    },
+    {
+      "stop": "feature_select",
+      "tab": "granger",
+      "label": "Granger",
+      "source": "eda-feature-selection",
+      "view_id": "eda.feature_select.scores",
+      "kinds": [
+        "recharts_svg"
+      ],
+      "series_keys": [
+        "evidence"
+      ]
+    },
+    {
+      "stop": "feature_select",
+      "tab": "decision",
+      "label": "Решение",
+      "source": "eda-feature-selection",
+      "view_id": "eda.feature_select.scores",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "stop": "validation_strategy",
+      "tab": "folds",
+      "label": "Схема folds",
+      "source": "eda-validation-strategy",
+      "view_id": "eda.validation_strategy.windows",
+      "kinds": [
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "validation_strategy",
+      "tab": "train",
+      "label": "Размер train",
+      "source": "eda-validation-strategy",
+      "view_id": "eda.validation_strategy.windows",
+      "kinds": [
+        "recharts_svg"
+      ],
+      "series_keys": [
+        "train_size"
+      ]
+    },
+    {
+      "stop": "validation_strategy",
+      "tab": "alternatives",
+      "label": "Альтернативы",
+      "source": "eda-validation-strategy",
+      "view_id": "eda.validation_strategy.windows",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "stop": "validation_strategy",
+      "tab": "table",
+      "label": "Таблица",
+      "source": "eda-validation-strategy",
+      "view_id": "eda.validation_strategy.windows",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "stop": "model_matrix",
+      "tab": "matrix",
+      "label": "Матрица",
+      "source": "eda-model-matrix",
+      "view_id": "eda.model_matrix.applicability",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "stop": "model_matrix",
+      "tab": "families",
+      "label": "Семейства",
+      "source": "eda-model-matrix",
+      "view_id": "eda.model_matrix.applicability",
+      "kinds": [
+        "recharts_svg"
+      ],
+      "series_keys": [
+        "candidates",
+        "conditional",
+        "blocked"
+      ]
+    },
+    {
+      "stop": "model_matrix",
+      "tab": "shortlist",
+      "label": "Shortlist",
+      "source": "eda-model-matrix",
+      "view_id": "eda.model_matrix.applicability",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "stop": "model_matrix",
+      "tab": "details",
+      "label": "Детали",
+      "source": "eda-model-matrix",
+      "view_id": "eda.model_matrix.applicability",
+      "kinds": [
+        "html_table"
+      ]
+    }
+  ]
+}

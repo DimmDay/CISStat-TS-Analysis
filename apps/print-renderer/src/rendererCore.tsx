@@ -1,3 +1,4 @@
+import edaCatalog from "../../../config/eda_print_scenes.json";
 import preprocessingCatalog from "../../../config/preprocessing_print_scenes.json";
 // apps/print-renderer/src/rendererCore.tsx
 //
@@ -164,8 +165,11 @@ export function validateRenderPayload(raw: unknown): {
   }
   const display=(snapshot as any).display;
   if(display?.presentation_version != null){
-    const scene=preprocessingCatalog.scenes.find(s=>s.view_id===(snapshot as any).view_id && s.tab===(snapshot as any).selection?.values?.preprocessing_tab);
-    if(display.presentation_version!==preprocessingCatalog.version || !scene || JSON.stringify(display.sections?.map((s:any)=>s.renderer_kind))!==JSON.stringify(scene.kinds)) out.push(violation("invalid_payload","snapshot.display","unknown preprocessing presentation or incomplete tab composition"));
+    const catalog=display.presentation_version===edaCatalog.version?edaCatalog:preprocessingCatalog;
+    const tabKey=display.presentation_version===edaCatalog.version?'eda_tab':'preprocessing_tab';
+    const scene=catalog.scenes.find(s=>s.view_id===(snapshot as any).view_id && s.tab===(snapshot as any).selection?.values?.[tabKey]);
+    if(display.presentation_version===edaCatalog.version && scene && 'series_keys' in scene && JSON.stringify(display.sections?.[0]?.shared_chart?.data?.series?.map((s:any)=>s.key))!==JSON.stringify(scene.series_keys)) out.push(violation('invalid_payload','snapshot.display.sections','incomplete EDA chart series'));
+    if(display.presentation_version!==catalog.version || !scene || JSON.stringify(display.sections?.map((s:any)=>s.renderer_kind))!==JSON.stringify(scene.kinds)) out.push(violation("invalid_payload","snapshot.display","unknown preprocessing presentation or incomplete tab composition"));
   }
   const scienceError= scienceSheetError(snapshot);
   if(scienceError)out.push(violation("invalid_payload","snapshot.print.layout_version",scienceError));
@@ -244,6 +248,7 @@ export function validateRenderPayload(raw: unknown): {
         for (const key of ["shared_chart", "shared_table", "shared_heatmap"]) {
           if (!sameFrozenValue(rec[key], meta?.[key])) out.push(violation("invalid_payload", path + "." + key, "content differs from frozen snapshot"));
         }
+        if ((['eda-cartesian/1','eda-intervals/1'].includes((rec.shared_chart as any)?.kind) || (rec.shared_heatmap as any)?.render_as==='eda-matrix/1') && (snapshot as any).display?.presentation_version!==edaCatalog.version) out.push(violation('invalid_payload',path,'EDA models require the versioned EDA presentation'));
         const error = validateSharedSection(rec);
         if (error) out.push(violation("invalid_payload", path, error));
         if (rec.shared_chart || rec.shared_table || rec.shared_heatmap) return;

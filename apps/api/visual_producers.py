@@ -3162,6 +3162,12 @@ def build_visual_result_payload(
         }
         if params.get("date_column"):
             data["date_column"] = params["date_column"]
+    if view_id.startswith("eda.") and (params or {}).get("eda_source_version") == "pgv.eda_source/1":
+        from copy import deepcopy
+        data['eda_source'] = {'version': 'pgv.eda_source/1', 'source_id': params['eda_source_id'],
+                              'response': deepcopy(dict(response)), 'params': deepcopy(dict(params))}
+        if params.get('eda_date_column'):
+            data['date_column'] = params['eda_date_column']
     # Validation tables need the time reference even before Structure has
     # been confirmed. The producer captured it in params at calculation time;
     # eager and lazy transfers use the same params/ref, without session reads.

@@ -27,8 +27,8 @@ import { useExpandableChartState } from "../hooks/useExpandableChart";
 // PGV-11 (spec_passport_graphics_visual.md §13 «Export EDA/IH/tasks»):
 // «Скачать PNG» смешанного сайта (график + таблица из одного
 // frozen ответа; геометрия -- СВОЙ chart-узел, не первый SVG).
-import { VisualExportButton } from "./VisualExportButton";
-import { serializeChartSvgSafe } from "../lib/serializeChartSvg";
+import {EdaTabExport} from "./EdaTabExport";
+import {readVisualResponse,type VisualResponseIdentity,type VisualSourceIdentity} from "../lib/visualExports";
 import { useChartDetailData } from "../hooks/useChartDetailData";
 // SVIS-07: строка метода из фактов ответа (PELT/Холм/CUSUM), ось —
 // порядковые номера наблюдений, единицы value-оси — доверенный слой SVIS-02.
@@ -41,7 +41,7 @@ export interface EdaStructuralBreakCandidate {
   slope_change: number; rss_gain: number; chow_statistic: number; p_value: number;
   adjusted_p_value: number | null; stability_support: number; supported: boolean;
 }
-export interface EdaStructuralBreaksResponse {
+export interface EdaStructuralBreaksResponse extends VisualResponseIdentity {
   column: string; applicable: boolean; reason: string | null; n_observations: number;
   missing_count: number; min_observations: number; alpha: number;
   requested_min_segment: number; min_segment: number;
@@ -65,7 +65,7 @@ export interface EdaStructuralBreaksResponse {
 }
 export interface EdaStructuralBreaksParameters { alpha: number; minSegment: number; penaltyMultiplier: number }
 
-interface Props {
+interface Props { sourceIdentity?:VisualSourceIdentity|null;
   profile: EdaStructuralBreaksResponse | null;
   loading: boolean;
   error: string | null;
@@ -140,7 +140,7 @@ export function EdaStructuralBreaksOverview(props: Props) {
   );
 }
 
-function EdaStructuralBreaksOverviewInner({ profile, loading, error, noDataset, parameters, onParametersChange, datasetKey }: Props) {
+function EdaStructuralBreaksOverviewInner({ sourceIdentity, profile, loading, error, noDataset, parameters, onParametersChange, datasetKey }: Props) {
   const [activeView, setActiveView] = useState<StructuralView>("regimes");
   // PGV-11: ref СВОЕЙ поверхности рендера (frozen геометрия
   // активного представления -- не первый SVG документа);
@@ -185,12 +185,7 @@ function EdaStructuralBreaksOverviewInner({ profile, loading, error, noDataset, 
   if (!profile) return <div role="status" className="flex h-[468px] items-center justify-center rounded-lg bg-neutral-50 px-8 text-center text-sm text-neutral-600">Выберите числовой исследуемый признак.</div>;
   if (!profile.applicable) return <div role="status" className="flex h-[468px] items-center justify-center rounded-lg bg-amber-50 px-8 text-center text-sm text-amber-800">{profile.reason ?? "Диагностика структурных сдвигов неприменима."}</div>;
   return <section ref={exportSectionRef} className={`relative flex h-[468px] min-h-0 flex-col rounded-lg border border-neutral-200 bg-white feed-scroll ${expandedChartId ? "overflow-hidden" : "overflow-y-auto"}`}><div className="shrink-0 border-b border-neutral-100 p-4"><div className="flex items-start justify-between gap-4"><div><div className="flex flex-wrap items-center gap-2"><h4 className="text-sm font-semibold text-neutral-800">Структурные сдвиги «{profile.column}»</h4><span className={`rounded px-2 py-0.5 text-[10px] font-medium ${profile.status === "stable" ? "bg-green-50 text-green-700" : profile.status === "breaks_detected" ? "bg-red-50 text-red-700" : "bg-amber-50 text-amber-700"}`}>{STATUS_LABELS[profile.status]}</span></div><p className="mt-1 text-xs text-neutral-500">n={profile.n_observations} · CUSUM p={number(profile.cusum.p_value)} · кандидатов {profile.break_count} · поддержано {profile.supported_count}</p>{methodLine && <p data-testid="eda-structural-method-line" className="mt-0.5 text-xs text-neutral-500">{methodLine}</p>}</div><div className="flex shrink-0 gap-2"><ParameterSelect label="Уровень значимости α" value={parameters.alpha} options={[0.01, 0.05, 0.1]} onChange={(value) => onParametersChange({ alpha: value })}/><ParameterSelect label="Минимальная длина сегмента" value={parameters.minSegment} options={[10, 20, 30, 50]} onChange={(value) => onParametersChange({ minSegment: value })}/><ParameterSelect label="Штраф PELT" value={parameters.penaltyMultiplier} options={[0.75, 1, 2, 3, 5]} onChange={(value) => onParametersChange({ penaltyMultiplier: value })}/></div></div>{profile.recommendation && <p className="mt-3 rounded bg-brand-light px-3 py-2 text-xs text-neutral-700">{profile.recommendation}</p>}{profile.warnings.length > 0 && <p className="mt-2 rounded bg-amber-50 px-3 py-2 text-xs text-amber-800">{profile.warnings.join(" ")}</p>}{/* Task w/n-4: переключатели представлений — бейдж-паттерн «Обзора» «Предобработки» (эталон «Генерации признаков»): tablist внутри шапки, контейнер mt-3 flex flex-wrap gap-2, бейджи rounded-full px-3 py-1. */}<div className="mt-3 flex flex-wrap items-center gap-2">
-          <VisualExportButton
-            viewId="eda.structural.breakpoints"
-            label="Скачать PNG: структурные сдвиги"
-            compact
-            getScreenSvg={() => serializeChartSvgSafe(() => exportSectionRef.current)}
-          />
+          <EdaTabExport stop="structural" tab={activeView} sourceIdentity={activeView === "regimes" && regimesDetail.data ? regimesDetail.data.visualIdentity : activeView === "cusum" && cusumDetail.data ? cusumDetail.data.visualIdentity : sourceIdentity} />
         </div>
         <div role="tablist" aria-label="Представления структурных сдвигов" className="mt-3 flex flex-wrap gap-2">{TABS.map((tab) => <button key={tab.id} role="tab" aria-selected={activeView === tab.id} onClick={() => setActiveView(tab.id)} className={`rounded-full border px-3 py-1 text-xs ${activeView === tab.id ? "border-neutral-300 bg-neutral-200 text-neutral-800" : "border-neutral-200 bg-neutral-50 text-neutral-500 hover:bg-neutral-100"}`}>{tab.label}</button>)}</div></div>{activeView === "regimes" && <ExpandableChartPanel chartId="structural-regimes" title="Режимы и структурные сдвиги">{regimesDetail.loading && <div aria-hidden="true" className="absolute left-0 right-0 top-0 z-30 h-0.5 animate-pulse bg-brand" />}<Regimes profile={regimesDetail.data ?? profile} unitsSuffix={unitsSuffix}/></ExpandableChartPanel>} {activeView === "cusum" && <ExpandableChartPanel chartId="structural-cusum" title="CUSUM-диагностика">{cusumDetail.loading && <div aria-hidden="true" className="absolute left-0 right-0 top-0 z-30 h-0.5 animate-pulse bg-brand" />}<Cusum profile={cusumDetail.data ?? profile}/></ExpandableChartPanel>} {activeView === "sensitivity" && <ExpandableChartPanel chartId="structural-sensitivity" title="Устойчивость точек PELT"><Sensitivity profile={profile}/></ExpandableChartPanel>} {activeView === "segments" && <Segments profile={profile}/>} {activeView === "candidates" && <Candidates profile={profile}/>}</section>;
 }

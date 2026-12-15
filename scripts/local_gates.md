@@ -1626,3 +1626,20 @@ apps/api stack, новые зависимости/workflows не нужны. С�
 URL/методы/registry/proxy DTO неизменны. AUTH00 обновляет reviewed sources,
 post-proof observed policy и fingerprints; admission/эффекты прежних entries
 не меняются. ASGI parity и полный дифф entries проверяются отдельно.
+
+### SVIS — EDA PNG активной вкладки (15.12.2026)
+
+Существующий `svis-eda` / Ubuntu+Windows workflow включает API/asset tests,
+UI всех43 вкладок10 остановок и compiled SSR `scripts/eda_tabs/verify.py --check`.
+В `config/eda_print_scenes.json` закреплены tab/source/view/section и полный
+состав рядов каждого графика; отсутствие companion series — отказ в обоих
+schema validators и renderer. Методы Pearson/Spearman и expanded identity
+проверяются явно. Старые preprocessing/upload/passport paths регрессируются.
+API/web Docker stages копируют новый JSON; API проверяет denominator43.
+
+Source/registry/scenes twins и mutation versions генерируются штатно; AUTH00
+обновляется после review. HTTP paths/methods/DTO/admission и SQL прежние.
+ARP08 entries pin менять только при фактическом reviewed entry delta;
+верификаторы не ослабляются. Полный протокол Node22 включает обе production
+сборки; он не выдаёт native PNG/VM/Windows-сертификат. Поставка/приёмка —
+`docs/eda-tabs/`, full worklog15, safe changed/new ZIP.

@@ -26,8 +26,8 @@ import { useExpandableChartState } from "../hooks/useExpandableChart";
 // PGV-11 (spec_passport_graphics_visual.md §13 «Export EDA/IH/tasks»):
 // «Скачать PNG» смешанного сайта (график + таблица из одного
 // frozen ответа; геометрия -- СВОЙ chart-узел, не первый SVG).
-import { VisualExportButton } from "./VisualExportButton";
-import { serializeChartSvgSafe } from "../lib/serializeChartSvg";
+import {EdaTabExport} from "./EdaTabExport";
+import {readVisualResponse,type VisualResponseIdentity,type VisualSourceIdentity} from "../lib/visualExports";
 // SVIS-07: value-единицы рядов/σ — доверенный слой SVIS-02; честный
 // формат p-экстремумов в таблице тестов.
 import { formatPValue } from "../lib/scientificEdaSource";
@@ -63,7 +63,7 @@ export interface EdaStationarityRollingPoint {
   rolling_std: number | null;
 }
 
-export interface EdaStationarityResponse {
+export interface EdaStationarityResponse extends VisualResponseIdentity {
   column: string;
   applicable: boolean;
   reason: string | null;
@@ -96,7 +96,7 @@ export interface EdaStationarityParameters {
   rollingWindow: number;
 }
 
-interface EdaStationarityOverviewProps {
+interface EdaStationarityOverviewProps { sourceIdentity?:VisualSourceIdentity|null;
   profile: EdaStationarityResponse | null;
   loading: boolean;
   error: string | null;
@@ -300,7 +300,7 @@ export function EdaStationarityOverview(props: EdaStationarityOverviewProps) {
   );
 }
 
-function EdaStationarityOverviewInner({
+function EdaStationarityOverviewInner({ sourceIdentity,
   profile,
   loading,
   error,
@@ -355,12 +355,7 @@ function EdaStationarityOverviewInner({
             «Предобработки» (эталон «Генерации признаков»): tablist внутри шапки,
             контейнер mt-3 flex flex-wrap gap-2, бейджи rounded-full px-3 py-1. */}
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <VisualExportButton
-            viewId="eda.stationarity.tests"
-            label="Скачать PNG: тесты стационарности"
-            compact
-            getScreenSvg={() => serializeChartSvgSafe(() => exportSectionRef.current)}
-          />
+          <EdaTabExport stop="stationarity" tab={activeView} sourceIdentity={sourceIdentity} />
         </div>
         <div role="tablist" aria-label="Представления стационарности" className="mt-3 flex flex-wrap gap-2">
           {TABS.map((tab) => (

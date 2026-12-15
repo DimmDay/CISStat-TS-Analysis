@@ -1,3 +1,4 @@
+import edaCatalog from "../../../config/eda_print_scenes.json";
 // packages/ui/lib/visualExportRegistry.pgv11coverage.test.ts
 //
 // PGV-11 coverage-гвард (spec_passport_graphics_visual.md §13, строка
@@ -58,6 +59,9 @@ function wiredViewIdsFromSources(): Map<string, string[]> {
       list.push(file);
       found.set(viewId, list);
     };
+    for(const match of src.matchAll(/<EdaTabExport stop="([a-z_]+)" tab=\{(?:view|activeView)\}/g)){
+      for(const scene of edaCatalog.scenes.filter(s=>s.stop===match[1]))push(scene.view_id);
+    }
     for (const match of src.matchAll(/viewId=\{?[`"]([a-z_.]+)[`"]/g)) {
       push(match[1]);
     }
@@ -115,6 +119,12 @@ describe("PGV-11: «Скачать PNG» на всех render sites EDA и за�
     const chartScope = scope.filter((site) => chartKinds.has(site.renderer_kind));
     expect(chartScope.length).toBeGreaterThan(0);
     for (const site of chartScope) {
+      if(site.view_id.startsWith('eda.')){
+        expect(edaCatalog.scenes.some(s=>s.view_id===site.view_id)).toBe(true);
+        const files=wired.get(site.view_id)??[];expect(files.length).toBeGreaterThan(0);
+        for(const file of files){const src=readFileSync(resolve(__dirname,'../components',file),'utf8');expect(src).toContain('sourceIdentity=');expect(src).not.toContain('<VisualExportButton');}
+        const common=readFileSync(resolve(__dirname,'../components/EdaTabExport.tsx'),'utf8');expect(common).toContain('selection={{eda_tab:tab,...selection}}');expect(common).not.toContain('getScreenSvg');continue;
+      }
       const files = wired.get(site.view_id) ?? [];
       const mounted = files.some((file) => {
         const src = readFileSync(resolve(__dirname, "../components", file), "utf-8");

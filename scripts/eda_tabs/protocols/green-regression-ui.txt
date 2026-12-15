@@ -1,0 +1,8 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Test Suites: 13 passed, 13 total
+Tests:       119 passed, 119 total
+Snapshots:   0 total
+Time:        19.72 s
+Ran all test suites within paths "packages/ui/components/EdaDescriptiveOverview.test.tsx", "packages/ui/components/EdaDistributionOverview.test.tsx", "packages/ui/components/EdaCorrelationOverview.test.tsx", "packages/ui/components/EdaStationarityOverview.test.tsx", "packages/ui/components/EdaSeasonalityOverview.test.tsx", "packages/ui/components/EdaStructuralBreaksOverview.test.tsx", "packages/ui/components/EdaIhOverview.test.tsx", "packages/ui/components/EdaFeatureSelectionOverview.test.tsx", "packages/ui/components/EdaModelMatrixOverview.test.tsx", "packages/ui/components/EdaValidationStrategyOverview.test.tsx", "packages/ui/components/TsAnalysisEDA.test.tsx", "packages/ui/hooks/useChartDetailData.test.tsx", "packages/ui/components/preprocessing-tabs.test.tsx".

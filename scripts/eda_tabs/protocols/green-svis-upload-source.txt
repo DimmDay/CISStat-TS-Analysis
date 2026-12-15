@@ -1,0 +1,188 @@
+=== ГЕЙТ svis-upload-source (svis_upload_source.yml upload source) — SVIS-05 reference upload source: trusted units (XOR value/reason) on timeseries/distribution/decomposition responses with honest unknown, KDE method/bandwidth from the actual scipy computation with differentiated inapplicability, scatter X as position in the cleaned series (print axes fixed), decomposition method/frequency/period from the result, explicit head/tail middle skip with original column names, dataset/source caption on FigureFrame screen forms and demo Navigator previews marked with the same presenters
+    $ /workspace/scratch/93079fe40610/tooling/python/bin/python -m unittest tests.unit.test_svis05_upload_source -v
+test_adapter_without_shared_chart_on_noncanonical_points (tests.unit.test_svis05_upload_source.DecompositionPrintSharedChart.test_adapter_without_shared_chart_on_noncanonical_points) ... DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using python library for writing JSON byte strings
+ok
+test_frozen_slice_carries_scientific_shared_chart (tests.unit.test_svis05_upload_source.DecompositionPrintSharedChart.test_frozen_slice_carries_scientific_shared_chart) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-582312FC action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-582312FC operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-582312FC action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-582312FC operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-582312FC action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-582312FC operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-582312FC action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-582312FC operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-582312FC action=write subject=subj-9a34853262da6b6b via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/decomposition-series?column=price&date_column=date "HTTP/1.1 200 OK"
+ok
+test_constant_column_honest_reason (tests.unit.test_svis05_upload_source.KdeMetaProbe.test_constant_column_honest_reason) ... ok
+test_empty_series_honest_reason (tests.unit.test_svis05_upload_source.KdeMetaProbe.test_empty_series_honest_reason) ... ok
+test_few_observations_honest_reason (tests.unit.test_svis05_upload_source.KdeMetaProbe.test_few_observations_honest_reason) ... ok
+test_legacy_build_kde_signature_unchanged (tests.unit.test_svis05_upload_source.KdeMetaProbe.test_legacy_build_kde_signature_unchanged) ... ok
+test_meta_points_match_actual_curve (tests.unit.test_svis05_upload_source.KdeMetaProbe.test_meta_points_match_actual_curve) ... ok
+test_meta_reports_actual_method_and_bandwidth (tests.unit.test_svis05_upload_source.KdeMetaProbe.test_meta_reports_actual_method_and_bandwidth) ... ok
+test_other_upload_axes_unchanged (tests.unit.test_svis05_upload_source.ScatterAxisPosition.test_other_upload_axes_unchanged) ... ok
+test_scatter_print_axis_x_is_position_not_value (tests.unit.test_svis05_upload_source.ScatterAxisPosition.test_scatter_print_axis_x_is_position_not_value) ... ok
+test_demo_dataset_reports_demo_kind_on_restore (tests.unit.test_svis05_upload_source.SourceKindInUploadResponse.test_demo_dataset_reports_demo_kind_on_restore) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/demo "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-72D841CA action=write subject=subj-143d543746524abf via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-72D841CA action=write subject=subj-143d543746524abf via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-72D841CA action=write subject=subj-143d543746524abf via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset "HTTP/1.1 200 OK"
+ok
+test_file_upload_reports_source_kind (tests.unit.test_svis05_upload_source.SourceKindInUploadResponse.test_file_upload_reports_source_kind) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-1A0B710F action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-1A0B710F operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-1A0B710F action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-1A0B710F operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-1A0B710F action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-1A0B710F operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-1A0B710F action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-1A0B710F operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-1A0B710F action=write subject=subj-998854d4e96a1bcc via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-1A0B710F action=write subject=subj-998854d4e96a1bcc via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-1A0B710F action=write subject=subj-998854d4e96a1bcc via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset "HTTP/1.1 200 OK"
+ok
+test_legacy_session_without_kind_is_honest_empty (tests.unit.test_svis05_upload_source.SourceKindInUploadResponse.test_legacy_session_without_kind_is_honest_empty) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/current "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset "HTTP/1.1 200 OK"
+ok
+test_decomposition_units_and_series_period (tests.unit.test_svis05_upload_source.UnitsInChartResponses.test_decomposition_units_and_series_period) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-63068EE1 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-63068EE1 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-63068EE1 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-63068EE1 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-63068EE1 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-63068EE1 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-63068EE1 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-63068EE1 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-63068EE1 action=write subject=subj-60de5803e53bb6e1 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/decomposition?column=price&date_column=date "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-63068EE1 action=write subject=subj-60de5803e53bb6e1 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/decomposition-series?column=price&date_column=date "HTTP/1.1 200 OK"
+ok
+test_distribution_constant_column_honest_kde_reason (tests.unit.test_svis05_upload_source.UnitsInChartResponses.test_distribution_constant_column_honest_kde_reason) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-02FE1012 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-02FE1012 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-02FE1012 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-02FE1012 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-02FE1012 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-02FE1012 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-02FE1012 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-02FE1012 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-02FE1012 action=write subject=subj-6bf56ee5cb40febe via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-02FE1012 action=write subject=subj-6bf56ee5cb40febe via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-02FE1012 action=write subject=subj-6bf56ee5cb40febe via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-02FE1012 action=write subject=subj-6bf56ee5cb40febe via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-02FE1012 action=write subject=subj-6bf56ee5cb40febe via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-02FE1012 action=write subject=subj-6bf56ee5cb40febe via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/distribution?column=flat "HTTP/1.1 200 OK"
+ok
+test_distribution_empty_column_honest_kde_reason (tests.unit.test_svis05_upload_source.UnitsInChartResponses.test_distribution_empty_column_honest_kde_reason) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-15C0F4CC action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-15C0F4CC operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-15C0F4CC action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-15C0F4CC operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-15C0F4CC action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-15C0F4CC operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-15C0F4CC action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-15C0F4CC operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-15C0F4CC action=write subject=subj-82360fb95a516683 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-15C0F4CC action=write subject=subj-82360fb95a516683 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-15C0F4CC action=write subject=subj-82360fb95a516683 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-15C0F4CC action=write subject=subj-82360fb95a516683 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-15C0F4CC action=write subject=subj-82360fb95a516683 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-15C0F4CC action=write subject=subj-82360fb95a516683 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/distribution?column=hollow "HTTP/1.1 200 OK"
+ok
+test_distribution_units_and_kde_meta (tests.unit.test_svis05_upload_source.UnitsInChartResponses.test_distribution_units_and_kde_meta) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-28F33708 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-28F33708 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-28F33708 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-28F33708 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-28F33708 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-28F33708 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-28F33708 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-28F33708 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-28F33708 action=write subject=subj-b3e3a73821aee54f via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-28F33708 action=write subject=subj-b3e3a73821aee54f via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-28F33708 action=write subject=subj-b3e3a73821aee54f via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-28F33708 action=write subject=subj-b3e3a73821aee54f via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-28F33708 action=write subject=subj-b3e3a73821aee54f via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-28F33708 action=write subject=subj-b3e3a73821aee54f via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/distribution?column=price "HTTP/1.1 200 OK"
+ok
+test_routes_unchanged_error_semantics (tests.unit.test_svis05_upload_source.UnitsInChartResponses.test_routes_unchanged_error_semantics) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-DB002C84 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-DB002C84 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-DB002C84 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-DB002C84 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-DB002C84 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-DB002C84 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-DB002C84 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-DB002C84 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/timeseries?column=nope&date_column=date "HTTP/1.1 404 Not Found"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/distribution?column=date "HTTP/1.1 422 Unprocessable Entity"
+ok
+test_timeseries_units_from_trusted_layer (tests.unit.test_svis05_upload_source.UnitsInChartResponses.test_timeseries_units_from_trusted_layer) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-AEA9C1E9 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-AEA9C1E9 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-AEA9C1E9 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-AEA9C1E9 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-AEA9C1E9 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-AEA9C1E9 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-AEA9C1E9 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-AEA9C1E9 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-AEA9C1E9 action=write subject=subj-64b3c8669ef27f0c via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/timeseries?column=price&date_column=date "HTTP/1.1 200 OK"
+ok
+test_timeseries_units_honest_unknown_by_default (tests.unit.test_svis05_upload_source.UnitsInChartResponses.test_timeseries_units_honest_unknown_by_default) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-F328C0AA action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-F328C0AA operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-F328C0AA action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-F328C0AA operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-F328C0AA action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-F328C0AA operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-F328C0AA action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-F328C0AA operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F328C0AA action=write subject=subj-7ffd4d289eff0684 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/timeseries?column=price&date_column=date "HTTP/1.1 200 OK"
+ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 2.974s
+
+OK
+    $ node node_modules/jest/bin/jest.js --runInBand --runTestsByPath packages/ui/lib/scientificUploadSource.test.ts packages/ui/lib/scientificUploadSource.fixtures.test.ts packages/ui/components/DistributionCharts.test.tsx packages/ui/components/DecompositionSeriesChart.test.tsx packages/ui/components/TimeSeriesLineChart.test.tsx packages/ui/components/scientific/FigureFrame.test.tsx packages/ui/components/TsAnalysisUpload.test.tsx packages/ui/components/NavigatorChartPreview.test.tsx packages/ui/components/NavigatorDistributionPreview.test.tsx packages/ui/components/TsAnalysisNavigator.test.tsx
+(node:91) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Test Suites: 10 passed, 10 total
+Tests:       289 passed, 289 total
+Snapshots:   0 total
+Time:        17.562 s
+Ran all test suites within paths "packages/ui/lib/scientificUploadSource.test.ts", "packages/ui/lib/scientificUploadSource.fixtures.test.ts", "packages/ui/components/DistributionCharts.test.tsx", "packages/ui/components/DecompositionSeriesChart.test.tsx", "packages/ui/components/TimeSeriesLineChart.test.tsx", "packages/ui/components/scientific/FigureFrame.test.tsx", "packages/ui/components/TsAnalysisUpload.test.tsx", "packages/ui/components/NavigatorChartPreview.test.tsx", "packages/ui/components/NavigatorDistributionPreview.test.tsx", "packages/ui/components/TsAnalysisNavigator.test.tsx".
+--- svis-upload-source: PASS (22.2 c)

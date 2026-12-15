@@ -24,8 +24,8 @@ import { useExpandableChartState } from "../hooks/useExpandableChart";
 // PGV-11 (spec_passport_graphics_visual.md §13 «Export EDA/IH/tasks»):
 // «Скачать PNG» смешанного сайта (график + таблица из одного
 // frozen ответа; геометрия -- СВОЙ chart-узел, не первый SVG).
-import { VisualExportButton } from "./VisualExportButton";
-import { serializeChartSvgSafe } from "../lib/serializeChartSvg";
+import {EdaTabExport} from "./EdaTabExport";
+import {readVisualResponse,type VisualResponseIdentity,type VisualSourceIdentity} from "../lib/visualExports";
 // SVIS-07: факт подстройки бинов, честный формат p-экстремумов,
 // value-единицы осей — доверенный слой SVIS-02.
 import { buildDistributionBinsLine, formatPValue } from "../lib/scientificEdaSource";
@@ -46,7 +46,7 @@ export interface EdaDistributionTest {
   note: string | null;
 }
 
-export interface EdaDistributionResponse {
+export interface EdaDistributionResponse extends VisualResponseIdentity {
   column: string;
   applicable: boolean;
   reason: string | null;
@@ -90,7 +90,7 @@ export interface EdaDistributionParameters {
   bins: number;
 }
 
-interface EdaDistributionOverviewProps {
+interface EdaDistributionOverviewProps { sourceIdentity?:VisualSourceIdentity|null;
   profile: EdaDistributionResponse | null;
   loading: boolean;
   error: string | null;
@@ -244,7 +244,7 @@ export function EdaDistributionOverview(props: EdaDistributionOverviewProps) {
   );
 }
 
-function EdaDistributionOverviewInner({ profile, loading, error, noDataset, parameters, onParametersChange }: EdaDistributionOverviewProps) {
+function EdaDistributionOverviewInner({ sourceIdentity, profile, loading, error, noDataset, parameters, onParametersChange }: EdaDistributionOverviewProps) {
   const [activeView, setActiveView] = useState<DistributionView>("histogram");
   // PGV-11: ref СВОЕЙ поверхности рендера (frozen геометрия
   // активного представления -- не первый SVG документа);
@@ -282,12 +282,7 @@ function EdaDistributionOverviewInner({ profile, loading, error, noDataset, para
             «Предобработки» (эталон «Генерации признаков»): tablist внутри шапки,
             контейнер mt-3 flex flex-wrap gap-2, бейджи rounded-full px-3 py-1. */}
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <VisualExportButton
-            viewId="eda.distribution.tests"
-            label="Скачать PNG: тесты нормальности"
-            compact
-            getScreenSvg={() => serializeChartSvgSafe(() => exportSectionRef.current)}
-          />
+          <EdaTabExport stop="distribution" tab={activeView} sourceIdentity={sourceIdentity} />
         </div>
         <div role="tablist" aria-label="Представления распределения" className="mt-3 flex flex-wrap gap-2">
           {TABS.map((tab) => <button key={tab.id} role="tab" aria-selected={activeView === tab.id} onClick={() => setActiveView(tab.id)} className={`rounded-full border px-3 py-1 text-xs ${activeView === tab.id ? "border-neutral-300 bg-neutral-200 text-neutral-800" : "border-neutral-200 bg-neutral-50 text-neutral-500 hover:bg-neutral-100"}`}>{tab.label}</button>)}

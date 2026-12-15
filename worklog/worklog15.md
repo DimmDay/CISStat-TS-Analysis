@@ -1204,3 +1204,139 @@ live/HTTP/UI46. DDL/миграций/новых ENV/секретов нет; awa
 Финальная выдача: `docs/preprocessing-tabs/verification.json`; metadata gates
 PGV16/SVIS-scenes/admin-resources/AUTH00 — PASS. Итоговый manifest и clean
 overlay/CRC/byte parity проверены перед публикацией ZIP.
+
+---
+
+## SVIS — PNG активной вкладки всех остановок Разведочного EDA (15.12.2026)
+
+Задание тимлида: exact sync59a6baa63449ea3e1327280f481a821caba26a88,
+аналогичный класс PNG-дефектов в EDA, все вкладки остановок, актуальные данные
+и метаданные. GitHub commit прочитан через подключение, fetch/main использован
+только для синхронизации, новый detached worktree. Прежние dirty worktrees
+сохранены. AGENTS.md изучен и соблюдён: дизайн/инвентарь до кода, TDD RED/GREEN,
+route/build gates, ZIP changed/new, VM регламент. Commit/push и VM-действия
+не выполнялись, секреты с VM не читались. Префикс этого журнала сохранён побайтно.
+
+### Инвентарь и воспроизведение
+
+10 аналитических остановок /43 вкладки /11 источников /16 research view IDs:
+описательная4, распределение5, корреляционная структура3, стационарность4,
+сезонность4, структурные сдвиги5, IH5, отбор признаков5, стратегия валидации4,
+матрица моделей4. Два EDA passport site остаются в прежнем паспортном контуре.
+Полная карта: docs/eda-tabs/scene-map.md, config/eda_print_scenes.json.
+
+На59a6baa кнопки большинства остановок экспортируют общий view и первый SVG,
+без идентификатора вкладки и response-bound identity. Строки/диагностика/
+таблицы не соответствуют активному представлению, IH table не имеет своей
+кнопки, queued сохраняется при переключении. Descriptive stats и distribution
+загружаются разными запросами; structural regimes/CUSUM имеют expanded cache;
+Pearson/Spearman — отдельный выбор. Срезы producer не сохраняют все готовые
+поля для отображения этих подвидов. RED:47 HTTP subtest/assertion failures
+(unknown eda_tab / неверная композиция) и2 UI failures (нет выбора/identity,
+нечестный enabled без показанного результата). Исходные протоколы приложены.
+Показанный в предыдущей задаче пустой EDA histogram теперь входит в этот контур.
+
+### Реализация
+
+* Каталог pgv.eda_scene/1 фиксирует tab/source/existing view/composition и
+  точные series_keys каждого графика. Новые URL/DTO/SQL/authority не вводятся.
+* Freeze pgv.eda_source/1 содержит полный ФАКТИЧЕСКИЙ ответ, параметры и
+  доверенные единицы, колонку/дату/N/охват. Версия/source участвуют в params/
+  result_ref до eager/lazy freeze, старые immutable artifacts не меняются.
+  Общий /distribution по-прежнему даёт один opaque response ref upload и EDA;
+  новая версия capture добавляет полный source только в EDA artifacts.
+  Upload payload/presenters сохранены; его отдельная регрессия пройдена.
+* readVisualResponse сохраняет body и identity тех же заголовков атомарно.
+  Одна EdaTabExport на активной вкладке; key включает tab/selection/полный
+  identity, поэтому queued сбрасывается при новом показе. Без результата
+  disabled с причиной; export не читает свежий latest и не запускает науку.
+  В descriptive разные identities stats/distribution, отмена late ответа
+  старого признака; structural expanded/collapse хранит свой identity в cache.
+  Matrix method передаётся явно. Научные параметры нельзя подменить через
+  display selection; stats column выбирается только из полного frozen ответа.
+* Чистый presenter проецирует готовые факты в fixed-size SVG, таблицы и карты.
+  Histogram+normal, KDE+normal, Q–Q+reference, ступенчатая ECDF+normal,
+  ACF/PACF+обе границы, μ/σ/p-values/tests, FFT/periodogram/phase/candidates,
+  regimes/CUSUM/sensitivity/segments/candidates, IH baseline/метрики/synergy/
+  conditional/table, Pearson/Spearman/VIF/Granger/decision, train-gap-test
+  folds, family counts/criteria/shortlist/details. Статистики и модели не
+  переоцениваются. Display-only преобразования повторяют экран (−log10 q,
+  VIF∞ display clamp, нормировка цвета IH); исходные числа сохраняются.
+* Null — gap/NA,0 —0; NA annotation не заменяется нормированным цветовым
+  значением. Условные NA-бины названы, N строк показан. Отрицательные
+  коэффициенты/синергия сохранены. Единицы осей и статистик не выдумываются;
+  entropy/MI — bit по фактическому Shannon base2; unknown сохранён явно.
+  Coverage строк/матриц/показанных точек, доступные даты и настройки — из
+  producer facts; для stats дополнительно captured per-column coverage/units.
+* Python/TS snapshot validators и renderer проверяют точный состав секций И
+  рядов: пропавшая нормальная кривая/CI companion — отказ, не тихая потеря.
+  Новые eda-cartesian/1, eda-intervals/1, eda-matrix/1 разрешены только внутри
+  версионированного EDA snapshot. Legacy/preprocessing/passport paths прежние.
+* API и обе web Docker stages копируют новый JSON, API build guard проверяет43;
+  renderer уже COPY config/. Контракт включён в3 asset tests.
+
+### Проверки
+
+Новый корпус:9 API tests (реальный multipart synthetic CSV150 с X и датой,
+все43 export/worker payload без SVG; точные histogram/normal/Q–Q/PACF/CUSUM
+значения; matrix method; repeat/idempotence; unknown source/version/tab,
+stale context, запрет подмены научных параметров, потеря companion series),
+3 image-asset tests,4 pure model tests,15 UI tests (все43 вкладки в10 компонентах, отдельный
+raw source/late response, method switch после queued, expanded/collapse,
+честный disabled), compiled SSR43 с отрицательными контролями каждой модели.
+Более ранний контроль пустой sensitivity ошибочно пытался повредить
+несуществующую точку; исправлен именно test-control: теперь он вносит реальную
+нечисловую точку и проверяет отказ. Пустое состояние по-прежнему валидно.
+
+Дополнительно зафиксированы метаданные edge cases: IH с категориальным Y
+считает валидные пары по непустым значениям, а не через numeric coercion;
+model matrix берёт N из фактического вложенного profile; выбранная колонка
+stats получает display_name из frozen column metadata. P-value underflow
+печатается существующим bound-форматтером, плотные raw matrices используют
+полосы колонок общего presenter с сохранением всех ячеек.
+
+Существующий svis-eda/Ubuntu+Windows расширен этим корпусом и renderer build /
+verify.py --check; native не подменяется SSR. Отдельно13 regression UI suites /
+119 tests включая TsAnalysisEDA/detail cache и preprocessing binding прошли.
+Upload и46 preprocessing-tab presenters также прошли свои гейты. SVIS sheet /
+print/contract/scenes/freeze, PGV16 и admin-resources — PASS. Итоговые точные
+счётчики и команды — scripts/eda_tabs/protocols/ и verification.json.
+
+AUTH00:293 API routes /297 bindings /687 entries, added/missing=[]; ВСЕ entries
+включая evidence точь-в-точь прежние. Обновлены reviewed source fingerprints.
+ARP08 entries pin, HTTP7/32 schema baseline,40 SQL и сам verifier не менялись.
+Registry/scientific-scenes twins и mutation versions пересозданы штатными
+генераторами,92 sites /93 scenes прежние. Новых print Jest cases нет, точный
+каталог PGV1314 не расширялся. INDEX-паритет проверяется в isolated worktree;
+staging только для review/доказательства комплектности, commit/ref не создаёт.
+
+Заключительный Node22 CI-parity: PASS, все10 checks exit0;188 pytest +81 subtests,
+429 print Jest/23 suites,18 typography checks, CP1252/parity, routes/inventory,
+обе typecheck и обе production-сборки. Полный sealed отчёт и ВСЕ hash-bound
+logs/XML/JSON приложены; source-fence совпал с точными исходниками поставки.
+Последний EDA-gate также проверяет p-value display bounds, NA и dense-matrix
+bands; условные карты имеют полные raw annotations. Native PNG=false.
+
+Нативный PNG/VM/реальная Windows здесь не сертифицированы. Системный chromium
+является wrapper без /usr/lib/chromium/chromium; native probe отказал. Границы
+compiled SSR и CP1252/parity указаны отдельно, task_certification PGV13/14 false.
+До приёмки нужны actual image build, native PNG/страницы/шапки/легенды/таблицы
+на VM, с сохранением новых job IDs и проверкой старых готовых документов.
+
+### Поставка и VM
+
+ZIP — только changed/new этой задачи, полный worklog15 и безопасный manifest
+scripts/eda_tabs/files.txt. CI protocol включает ВСЕ файлы hash manifest отчёта
+(в том числе .log, явно перечисленные и stage -f только по manifest); иначе
+summary без логов не был бы переносимым доказательством. Перед выдачей ZIP
+проверяется CRC/точные bytes, source/report hashes и clean59a6baa + ZIP overlay.
+Команды тимлида и список путей — docs/eda-tabs/delivery.md; VM — vm.md.
+
+Coherent API/web/renderer rebuild по regular_release/08_december_2026.md после
+нового commit тимлида и зелёного CI, по одному блоку. Новый bundle, сохранённый
+ordered baseline, IPC/A-B/candidate kill-recreate/check/drain/stop publishers/
+apply/live/HTTP/UI43. Без новых secret/ENV/DDL/access/CU/reset/requeue/refund;
+uncertain/финансовые holds и aware rollback сохраняются. VM не менялась.
+
+Пакет EDA: manifest/CRC/byte parity и clean overlay на59a6baa проверены;
+полный CI hash manifest переносим. Перечень файлов — scripts/eda_tabs/files.txt.

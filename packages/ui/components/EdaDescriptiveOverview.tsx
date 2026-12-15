@@ -22,8 +22,8 @@ import { useExpandableChartState } from "../hooks/useExpandableChart";
 // PGV-11 (spec_passport_graphics_visual.md §13 «Export EDA/IH/tasks»):
 // «Скачать PNG» представлений Обзора (таблица статистик + scatter/
 // histogram/kde — отдельные view со своей frozen геометрией; AC01).
-import { VisualExportButton } from "./VisualExportButton";
-import { serializeChartSvgSafe } from "../lib/serializeChartSvg";
+import {EdaTabExport} from "./EdaTabExport";
+import {readVisualResponse,type VisualResponseIdentity,type VisualSourceIdentity} from "../lib/visualExports";
 
 export interface DescriptiveStatsValues {
   mean: number;
@@ -43,14 +43,14 @@ export interface DescriptiveColumnStats {
   stats: DescriptiveStatsValues | null;
 }
 
-export interface DescriptiveStatsResponse {
+export interface DescriptiveStatsResponse extends VisualResponseIdentity {
   columns: DescriptiveColumnStats[];
   min_non_null_for_stats: number;
 }
 
 type DescriptiveView = "table" | "histogram" | "kde" | "scatter";
 
-interface EdaDescriptiveOverviewProps {
+interface EdaDescriptiveOverviewProps { sourceIdentity?:VisualSourceIdentity|null;
   profile: DescriptiveStatsResponse | null;
   activeFeature: string;
   loading: boolean;
@@ -90,7 +90,7 @@ export function EdaDescriptiveOverview(props: EdaDescriptiveOverviewProps) {
   );
 }
 
-function EdaDescriptiveOverviewInner({
+function EdaDescriptiveOverviewInner({ sourceIdentity,
   profile,
   activeFeature,
   loading,
@@ -104,7 +104,7 @@ function EdaDescriptiveOverviewInner({
   // возвратов (урок PGV-10: hooks после return запрещены).
   const exportSectionRef = useRef<HTMLElement>(null);
   const { expandedChartId } = useExpandableChartState();
-  const [distribution, setDistribution] = useState<DistributionChartData | null>(null);
+  const [distribution, setDistribution] = useState<(DistributionChartData & VisualResponseIdentity) | null>(null);
   const [distributionCacheKey, setDistributionCacheKey] = useState<string | null>(null);
   const [distributionLoading, setDistributionLoading] = useState(false);
   const [distributionError, setDistributionError] = useState<string | null>(null);
@@ -155,7 +155,7 @@ function EdaDescriptiveOverviewInner({
           { credentials: "include" },
         );
         if (!response.ok) throw new Error(await responseDetail(response));
-        const data: DistributionChartData = await response.json();
+        const data = await readVisualResponse<DistributionChartData>(response);
         if (active) {
           setDistribution(data);
           setDistributionCacheKey(requestKey);
@@ -226,24 +226,7 @@ function EdaDescriptiveOverviewInner({
             контейнер mt-3 flex flex-wrap gap-2, бейджи rounded-full px-3 py-1;
             aria-selected без aria-pressed (прецедент Task w/n-3). */}
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <VisualExportButton
-            viewId={
-              activeView === "table"
-                ? "eda.descriptive.stats"
-                : activeView === "histogram"
-                  ? "eda.descriptive.distribution.histogram"
-                  : activeView === "kde"
-                    ? "eda.descriptive.distribution.kde"
-                    : "eda.descriptive.distribution.scatter"
-            }
-            label="Скачать PNG: активное представление"
-            compact
-            getScreenSvg={
-              activeView === "table"
-                ? undefined
-                : () => serializeChartSvgSafe(() => exportSectionRef.current)
-            }
-          />
+          <EdaTabExport stop="descriptive" tab={activeView} sourceIdentity={activeView === "table" ? sourceIdentity : distributionReady && !distributionLoading && !distributionError ? distribution?.visualIdentity : null} selection={activeView === "table" ? {selected_column:activeFeature} : undefined} />
         </div>
         <div role="tablist" aria-label="Представления описательных статистик" className="mt-3 flex flex-wrap gap-2">
           {TABS.map((tab) => (

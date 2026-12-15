@@ -1,0 +1,728 @@
+test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-F9DFFF19 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-F9DFFF19 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-F9DFFF19 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-F9DFFF19 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/target-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/date-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/stats "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/distribution?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-distribution?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/app/eda/correlation.py:118: FutureWarning: acf currently returns a plain tuple whose length depends on the qstat and alpha arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an AcfResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  acf_values, acf_intervals = acf(
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-correlation?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:matplotlib:matplotlib data path: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/matplotlib/mpl-data
+DEBUG:matplotlib:CONFIGDIR=/home/agent/.config/matplotlib
+DEBUG:matplotlib:interactive is False
+DEBUG:matplotlib:platform is linux
+DEBUG:matplotlib:CACHEDIR=/home/agent/.cache/matplotlib
+DEBUG:matplotlib.font_manager:font search path [PosixPath('/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf'), PosixPath('/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/afm'), PosixPath('/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/pdfcorefonts')]
+INFO:matplotlib.font_manager:Failed to extract font properties from /usr/share/fonts/truetype/noto/NotoColorEmoji.ttf: Can not load face (unknown file format; error code 0x2)
+INFO:matplotlib.font_manager:generated new fontManager
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-stationarity?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-seasonality?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-structural-breaks?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-ih?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-feature-selection?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-validation-strategy?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-model-matrix?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='descriptive', tab='table') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='descriptive', tab='histogram') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='descriptive', tab='kde') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='descriptive', tab='scatter') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='distribution', tab='histogram') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='distribution', tab='density') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='distribution', tab='qq') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='distribution', tab='cdf') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='distribution', tab='tests') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='correlation', tab='acf') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='correlation', tab='pacf') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='correlation', tab='table') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='stationarity', tab='series') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='stationarity', tab='rolling_std') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='stationarity', tab='pvalues') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='stationarity', tab='tests') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='seasonality', tab='fft') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='seasonality', tab='periodogram') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='seasonality', tab='phase') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='seasonality', tab='candidates') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='structural', tab='regimes') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='structural', tab='cusum') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='structural', tab='sensitivity') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='structural', tab='segments') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='structural', tab='candidates') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='ih', tab='ranking') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='ih', tab='metrics') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='ih', tab='synergy') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='ih', tab='conditional') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='ih', tab='table') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='feature_select', tab='association') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='feature_select', tab='matrix') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='feature_select', tab='vif') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='feature_select', tab='granger') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='feature_select', tab='decision') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='validation_strategy', tab='folds') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='validation_strategy', tab='train') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='validation_strategy', tab='alternatives') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='validation_strategy', tab='table') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='model_matrix', tab='matrix') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='model_matrix', tab='families') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='model_matrix', tab='shortlist') ... FAIL
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F9DFFF19 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F9DFFF19/visuals "HTTP/1.1 422 Unprocessable Entity"
+  test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='model_matrix', tab='details') ... FAIL
+test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) ... FAIL
+test_idempotence_tab_isolation_and_matrix_method (tests.api.test_eda_tabs.EdaTabTests.test_idempotence_tab_isolation_and_matrix_method) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-F587F6D1 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-F587F6D1 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-F587F6D1 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-F587F6D1 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F587F6D1 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/target-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F587F6D1 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/date-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F587F6D1 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F587F6D1 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-feature-selection?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F587F6D1 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F587F6D1/visuals "HTTP/1.1 422 Unprocessable Entity"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F587F6D1 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F587F6D1/visuals "HTTP/1.1 422 Unprocessable Entity"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F587F6D1 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-F587F6D1/visuals "HTTP/1.1 422 Unprocessable Entity"
+FAIL
+test_plot_facts_are_not_lost_or_replaced_with_overview (tests.api.test_eda_tabs.EdaTabTests.test_plot_facts_are_not_lost_or_replaced_with_overview) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-EEC81156 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-EEC81156 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-EEC81156 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-EEC81156 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-EEC81156 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/target-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-EEC81156 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/date-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-EEC81156 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/eda-distribution?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-EEC81156 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-EEC81156/visuals "HTTP/1.1 422 Unprocessable Entity"
+FAIL
+test_unknown_tab_and_source_mismatch_refused_before_snapshot (tests.api.test_eda_tabs.EdaTabTests.test_unknown_tab_and_source_mismatch_refused_before_snapshot) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-8D570926 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-8D570926 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-8D570926 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-8D570926 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-8D570926 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/target-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-8D570926 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/date-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-8D570926 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/stats "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-8D570926 action=write subject=subj-48778660ae3154ab via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-8D570926/visuals "HTTP/1.1 422 Unprocessable Entity"
+FAIL
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='descriptive', tab='table')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.descriptive.stats' (проверка связи ДО создания артефакта)","request_id":"req-6039aea13bd2"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='descriptive', tab='histogram')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.descriptive.distribution.histogram' (проверка связи ДО создания артефакта)","request_id":"req-f78e3433737c"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='descriptive', tab='kde')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.descriptive.distribution.kde' (проверка связи ДО создания артефакта)","request_id":"req-d4cda62bf322"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='descriptive', tab='scatter')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.descriptive.distribution.scatter' (проверка связи ДО создания артефакта)","request_id":"req-c9122454dd36"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='distribution', tab='histogram')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.distribution.tests' (проверка связи ДО создания артефакта)","request_id":"req-748e2ade3d56"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='distribution', tab='density')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.distribution.tests' (проверка связи ДО создания артефакта)","request_id":"req-bedefa2e2796"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='distribution', tab='qq')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.distribution.tests' (проверка связи ДО создания артефакта)","request_id":"req-7cb56955abf0"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='distribution', tab='cdf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.distribution.tests' (проверка связи ДО создания артефакта)","request_id":"req-dce0b2dbee2c"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='distribution', tab='tests')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.distribution.tests' (проверка связи ДО создания артефакта)","request_id":"req-8fa769c6428b"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='correlation', tab='acf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.correlation.acf_pacf' (проверка связи ДО создания артефакта)","request_id":"req-99b57d0dbd81"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='correlation', tab='pacf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.correlation.acf_pacf' (проверка связи ДО создания артефакта)","request_id":"req-bf6f412dffcb"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='correlation', tab='table')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.correlation.acf_pacf' (проверка связи ДО создания артефакта)","request_id":"req-f4ac8217c40b"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='stationarity', tab='series')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.stationarity.tests' (проверка связи ДО создания артефакта)","request_id":"req-286f2028239f"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='stationarity', tab='rolling_std')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.stationarity.tests' (проверка связи ДО создания артефакта)","request_id":"req-c6e6b2252624"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='stationarity', tab='pvalues')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.stationarity.tests' (проверка связи ДО создания артефакта)","request_id":"req-71aed0296723"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='stationarity', tab='tests')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.stationarity.tests' (проверка связи ДО создания артефакта)","request_id":"req-89193a8078b3"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='seasonality', tab='fft')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.seasonality.spectrum' (проверка связи ДО создания артефакта)","request_id":"req-fb5369ba8bc0"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='seasonality', tab='periodogram')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.seasonality.spectrum' (проверка связи ДО создания артефакта)","request_id":"req-d17bfaf027bd"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='seasonality', tab='phase')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.seasonality.spectrum' (проверка связи ДО создания артефакта)","request_id":"req-f3efbca2ede6"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='seasonality', tab='candidates')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.seasonality.spectrum' (проверка связи ДО создания артефакта)","request_id":"req-9307ff0196b3"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='structural', tab='regimes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.structural.breakpoints' (проверка связи ДО создания артефакта)","request_id":"req-ebe8f04b0ed4"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='structural', tab='cusum')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.structural.breakpoints' (проверка связи ДО создания артефакта)","request_id":"req-d0bf6d205667"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='structural', tab='sensitivity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.structural.breakpoints' (проверка связи ДО создания артефакта)","request_id":"req-976c524c24ca"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='structural', tab='segments')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.structural.breakpoints' (проверка связи ДО создания артефакта)","request_id":"req-560926ce164c"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='structural', tab='candidates')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.structural.breakpoints' (проверка связи ДО создания артефакта)","request_id":"req-72a11a80caef"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='ih', tab='ranking')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.ih.results' (проверка связи ДО создания артефакта)","request_id":"req-9fc23ff1f7fa"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='ih', tab='metrics')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.ih.metrics_table' (проверка связи ДО создания артефакта)","request_id":"req-0b52a31594f4"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='ih', tab='synergy')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.ih.results' (проверка связи ДО создания артефакта)","request_id":"req-00cf7e229e6c"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='ih', tab='conditional')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.ih.conditional_map' (проверка связи ДО создания артефакта)","request_id":"req-d9f966722b89"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='ih', tab='table')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.ih.results' (проверка связи ДО создания артефакта)","request_id":"req-1b6c5139ca37"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='feature_select', tab='association')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.feature_select.scores' (проверка связи ДО создания артефакта)","request_id":"req-4d00f04bc639"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='feature_select', tab='matrix')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.feature_select.matrix' (проверка связи ДО создания артефакта)","request_id":"req-5ee74116c70a"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='feature_select', tab='vif')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.feature_select.scores' (проверка связи ДО создания артефакта)","request_id":"req-461f45f5ff5a"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='feature_select', tab='granger')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.feature_select.scores' (проверка связи ДО создания артефакта)","request_id":"req-4b27bf168416"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='feature_select', tab='decision')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.feature_select.scores' (проверка связи ДО создания артефакта)","request_id":"req-7965a9ab983a"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='validation_strategy', tab='folds')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.validation_strategy.windows' (проверка связи ДО создания артефакта)","request_id":"req-3eed9a8cec20"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='validation_strategy', tab='train')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.validation_strategy.windows' (проверка связи ДО создания артефакта)","request_id":"req-9832a159985e"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='validation_strategy', tab='alternatives')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.validation_strategy.windows' (проверка связи ДО создания артефакта)","request_id":"req-877a4d5160a7"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='validation_strategy', tab='table')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.validation_strategy.windows' (проверка связи ДО создания артефакта)","request_id":"req-48f290fa7405"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='model_matrix', tab='matrix')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.model_matrix.applicability' (проверка связи ДО создания артефакта)","request_id":"req-a5fee863d5d6"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='model_matrix', tab='families')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.model_matrix.applicability' (проверка связи ДО создания артефакта)","request_id":"req-f14d1c5e2c10"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='model_matrix', tab='shortlist')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.model_matrix.applicability' (проверка связи ДО создания артефакта)","request_id":"req-c1ebde4cdd7f"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg) (stop='model_matrix', tab='details')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 56, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    result=self.export(scene,sources[scene['source']]);self.assertEqual(result.status_code,202,result.text)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.model_matrix.applicability' (проверка связи ДО создания артефакта)","request_id":"req-754bc4b544fb"}
+
+======================================================================
+FAIL: test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg (tests.api.test_eda_tabs.EdaTabTests.test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 70, in test_all_43_tabs_export_exact_frozen_body_and_worker_models_without_svg
+    self.assertEqual(len(set(ids)),43)
+AssertionError: 0 != 43
+
+======================================================================
+FAIL: test_idempotence_tab_isolation_and_matrix_method (tests.api.test_eda_tabs.EdaTabTests.test_idempotence_tab_isolation_and_matrix_method)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 75, in test_idempotence_tab_isolation_and_matrix_method
+    for result in [a,b,again]:self.assertEqual(result.status_code,202,result.text)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.feature_select.matrix' (проверка связи ДО создания артефакта)","request_id":"req-a4a010e7f065"}
+
+======================================================================
+FAIL: test_plot_facts_are_not_lost_or_replaced_with_overview (tests.api.test_eda_tabs.EdaTabTests.test_plot_facts_are_not_lost_or_replaced_with_overview)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 92, in test_plot_facts_are_not_lost_or_replaced_with_overview
+    response=self.source(scene['source']);result=self.export(scene,response);self.assertEqual(result.status_code,202,result.text)
+                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.distribution.tests' (проверка связи ДО создания артефакта)","request_id":"req-5d58e1d38ad2"}
+
+======================================================================
+FAIL: test_unknown_tab_and_source_mismatch_refused_before_snapshot (tests.api.test_eda_tabs.EdaTabTests.test_unknown_tab_and_source_mismatch_refused_before_snapshot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/tests/api/test_eda_tabs.py", line 86, in test_unknown_tab_and_source_mismatch_refused_before_snapshot
+    wrong=self.export(scene,response);self.assertEqual(wrong.status_code,409,wrong.text)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 409 : {"code":"invalid_selection","message":"unknown_selection: ключ 'eda_tab' вне allowlist вида 'eda.descriptive.distribution.histogram' (проверка связи ДО создания артефакта)","request_id":"req-4f3c442d62fe"}
+
+----------------------------------------------------------------------
+Ran 4 tests in 7.426s
+
+FAILED (failures=47)

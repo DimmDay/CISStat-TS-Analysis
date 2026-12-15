@@ -24,8 +24,8 @@ import { useExpandableChartState } from "../hooks/useExpandableChart";
 // PGV-11 (spec_passport_graphics_visual.md §13 «Export EDA/IH/tasks»):
 // «Скачать PNG» смешанного сайта (график + таблица из одного
 // frozen ответа; геометрия -- СВОЙ chart-узел, не первый SVG).
-import { VisualExportButton } from "./VisualExportButton";
-import { serializeChartSvgSafe } from "../lib/serializeChartSvg";
+import {EdaTabExport} from "./EdaTabExport";
+import {readVisualResponse,type VisualResponseIdentity,type VisualSourceIdentity} from "../lib/visualExports";
 // SVIS-07: честная подпись фазовых границ из факта движка (±1,96·SE);
 // единицы value-осей -- доверенный слой SVIS-02 (подпись из слоя SVIS-04).
 import { buildPhaseBoundsLabel } from "../lib/scientificEdaSource";
@@ -79,7 +79,7 @@ export interface EdaSeasonalityPhasePoint {
   count: number;
 }
 
-export interface EdaSeasonalityResponse {
+export interface EdaSeasonalityResponse extends VisualResponseIdentity {
   column: string;
   applicable: boolean;
   reason: string | null;
@@ -114,7 +114,7 @@ export interface EdaSeasonalityParameters {
   maxCandidates: number;
 }
 
-interface EdaSeasonalityOverviewProps {
+interface EdaSeasonalityOverviewProps { sourceIdentity?:VisualSourceIdentity|null;
   profile: EdaSeasonalityResponse | null;
   loading: boolean;
   error: string | null;
@@ -291,7 +291,7 @@ export function EdaSeasonalityOverview(props: EdaSeasonalityOverviewProps) {
   );
 }
 
-function EdaSeasonalityOverviewInner({
+function EdaSeasonalityOverviewInner({ sourceIdentity,
   profile,
   loading,
   error,
@@ -337,12 +337,7 @@ function EdaSeasonalityOverviewInner({
             «Предобработки» (эталон «Генерации признаков»): tablist внутри шапки,
             контейнер mt-3 flex flex-wrap gap-2, бейджи rounded-full px-3 py-1. */}
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <VisualExportButton
-            viewId="eda.seasonality.spectrum"
-            label="Скачать PNG: спектр сезонности"
-            compact
-            getScreenSvg={() => serializeChartSvgSafe(() => exportSectionRef.current)}
-          />
+          <EdaTabExport stop="seasonality" tab={activeView} sourceIdentity={sourceIdentity} />
         </div>
         <div role="tablist" aria-label="Представления сезонности и периодичности" className="mt-3 flex flex-wrap gap-2">
           {TABS.map((tab) => (

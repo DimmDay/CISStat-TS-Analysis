@@ -26,8 +26,8 @@ import { ExpandableChartsProvider } from "./ExpandableChartsProvider";
 import { useExpandableChartState } from "../hooks/useExpandableChart";
 // PGV-11: «Скачать PNG» трёх IH-видов (results -- на chart-вкладках
 // со своей frozen геометрией; metrics/conditional -- таблицы без svg).
-import { VisualExportButton } from "./VisualExportButton";
-import { serializeChartSvgSafe } from "../lib/serializeChartSvg";
+import {EdaTabExport} from "./EdaTabExport";
+import {readVisualResponse,type VisualResponseIdentity,type VisualSourceIdentity} from "../lib/visualExports";
 // SVIS-07: строка оценщика из фактов ответа, NA-бины названы явно,
 // знаменатели строк условной карты (план §6 SVIS-07).
 import {
@@ -72,7 +72,7 @@ export interface EdaIhConditionalRow {
   values: number[];
 }
 
-export interface EdaIhResponse {
+export interface EdaIhResponse extends VisualResponseIdentity {
   column: string;
   applicable: boolean;
   reason: string | null;
@@ -112,7 +112,7 @@ export interface EdaIhParameters {
   maxLag: number;
 }
 
-interface EdaIhOverviewProps {
+interface EdaIhOverviewProps { sourceIdentity?:VisualSourceIdentity|null;
   profile: EdaIhResponse | null;
   loading: boolean;
   error: string | null;
@@ -316,7 +316,7 @@ export function EdaIhOverview(props: EdaIhOverviewProps) {
   );
 }
 
-function EdaIhOverviewInner({
+function EdaIhOverviewInner({ sourceIdentity,
   profile,
   loading,
   error,
@@ -367,20 +367,7 @@ function EdaIhOverviewInner({
             контейнер mt-3 flex flex-wrap gap-2, бейджи rounded-full px-3 py-1.
             Шапка IH — p-3 (не эталонная p-4) — сохранена как есть. */}
         <div role="tablist" aria-label="Представления IH-анализа" className="mt-3 flex flex-wrap items-center gap-2">
-          {(activeView === "ranking" || activeView === "synergy") && (
-            <VisualExportButton
-              viewId="eda.ih.results"
-              label="Скачать PNG: рейтинг/синергия IH"
-              compact
-              getScreenSvg={() => serializeChartSvgSafe(() => exportSectionRef.current)}
-            />
-          )}
-          {activeView === "metrics" && (
-            <VisualExportButton viewId="eda.ih.metrics_table" label="Скачать PNG: карту метрик" compact />
-          )}
-          {activeView === "conditional" && (
-            <VisualExportButton viewId="eda.ih.conditional_map" label="Скачать PNG: условное распределение" compact />
-          )}
+          <EdaTabExport stop="ih" tab={activeView} sourceIdentity={sourceIdentity} />
           {TABS.map((tab) => (
             <button
               key={tab.id}

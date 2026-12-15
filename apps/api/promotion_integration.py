@@ -649,6 +649,11 @@ def notify_visual_result(
         from apps.api.preprocessing_scenes import capture_params
         params = capture_params(session, view_ids[0], params)
 
+    from apps.api.eda_scenes import VIEW_IDS as _eda_views, capture_params as _capture_eda
+    eda_view = next((v for v in view_ids if v in _eda_views), None)
+    if eda_view:
+        params = _capture_eda(session, eda_view, params, response)
+
     ref = _visual_producers.save_visual_response(
         session,
         response=response,

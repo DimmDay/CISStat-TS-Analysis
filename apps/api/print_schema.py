@@ -605,9 +605,19 @@ def validate_print_snapshot(
     if display.get('presentation_version') is not None:
         from apps.api.preprocessing_scenes import VERSION, scene_for
         try:
+            tab_key = 'preprocessing_tab'
+            if display['presentation_version'] == 'pgv.eda_scene/1':
+                from apps.api.eda_scenes import VERSION, scene_for
+                tab_key = 'eda_tab'
             if display['presentation_version'] != VERSION:
-                raise ValueError('unknown preprocessing version')
-            expected_kinds = scene_for(snapshot.get('view_id'), (_rec(_rec(snapshot.get('selection')).get('values'))).get('preprocessing_tab'))['kinds']
+                raise ValueError('unknown scene version')
+            scene = scene_for(snapshot.get('view_id'), (_rec(_rec(snapshot.get('selection')).get('values'))).get(tab_key))
+            expected_kinds = scene['kinds']
+            if tab_key=='eda_tab' and scene.get('series_keys') is not None:
+                sections=display.get('sections') or []
+                model=_rec(_rec(_rec(sections[0]).get('shared_chart')).get('data')) if sections else {}
+                actual=[_rec(r).get('key') for r in model.get('series',[])]
+                if actual!=scene['series_keys']:out.append(_violation('section_kind_mismatch','display.sections','неполный состав научных рядов вкладки'))
         except ValueError:
             out.append(_violation('invalid_presentation', 'display.presentation_version', 'неизвестная версия или вкладка'))
     _validate_section_composition(display.get("sections"), site, out, expected_kinds)

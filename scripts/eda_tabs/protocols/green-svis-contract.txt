@@ -1,0 +1,45 @@
+=== ГЕЙТ svis-contract (svis_contract.yml contracts) — SVIS-01 scientific presentation contract: TS/Python/JSON-twin parity, malformed rejection with exact codes, verbatim platform notice and honest legacy v1 reading
+    $ /workspace/scratch/93079fe40610/tooling/python/bin/python -m unittest tests.unit.test_svis01_contract -v
+test_notice_text_matches_fixtures (tests.unit.test_svis01_contract.ContractParityTests.test_notice_text_matches_fixtures) ... ok
+test_notice_text_matches_twin_byte_for_byte (tests.unit.test_svis01_contract.ContractParityTests.test_notice_text_matches_twin_byte_for_byte) ... ok
+test_twin_exists_and_versioned (tests.unit.test_svis01_contract.ContractParityTests.test_twin_exists_and_versioned) ... ok
+test_violation_codes_match_twin_exactly (tests.unit.test_svis01_contract.ContractParityTests.test_violation_codes_match_twin_exactly) ... ok
+test_comparison_scope_requires_run_and_comparison (tests.unit.test_svis01_contract.IdentityScopeTests.test_comparison_scope_requires_run_and_comparison) ... ok
+test_demo_scope_requires_demo_dataset_id (tests.unit.test_svis01_contract.IdentityScopeTests.test_demo_scope_requires_demo_dataset_id) ... ok
+test_demo_scope_with_demo_dataset_passes (tests.unit.test_svis01_contract.IdentityScopeTests.test_demo_scope_with_demo_dataset_passes) ... ok
+test_research_scope_requires_context_and_revision (tests.unit.test_svis01_contract.IdentityScopeTests.test_research_scope_requires_context_and_revision) ... ok
+test_invalid_fixtures_rejected_with_exact_codes (tests.unit.test_svis01_contract.InvalidFixtureTests.test_invalid_fixtures_rejected_with_exact_codes) ... ok
+test_kind_section_absent (tests.unit.test_svis01_contract.InvalidFixtureTests.test_kind_section_absent) ... ok
+test_non_object_input_rejected (tests.unit.test_svis01_contract.InvalidFixtureTests.test_non_object_input_rejected) ... ok
+test_notice_block_absent (tests.unit.test_svis01_contract.InvalidFixtureTests.test_notice_block_absent) ... ok
+test_top_level_schema_version_missing (tests.unit.test_svis01_contract.InvalidFixtureTests.test_top_level_schema_version_missing) ... ok
+test_legacy_result_v1_does_not_invent_values (tests.unit.test_svis01_contract.LegacyReadTests.test_legacy_result_v1_does_not_invent_values) ... ok
+test_legacy_result_v1_read_is_explicit (tests.unit.test_svis01_contract.LegacyReadTests.test_legacy_result_v1_read_is_explicit) ... ok
+test_legacy_result_v1_rejects_unknown_schema (tests.unit.test_svis01_contract.LegacyReadTests.test_legacy_result_v1_rejects_unknown_schema) ... ok
+test_legacy_snapshot_v1_does_not_map_subtitle_as_dataset (tests.unit.test_svis01_contract.LegacyReadTests.test_legacy_snapshot_v1_does_not_map_subtitle_as_dataset) ... ok
+test_legacy_snapshot_v1_read_is_explicit (tests.unit.test_svis01_contract.LegacyReadTests.test_legacy_snapshot_v1_read_is_explicit) ... ok
+test_chart_kind_forbids_table_section (tests.unit.test_svis01_contract.MixedAndSectionRulesTests.test_chart_kind_forbids_table_section) ... ok
+test_heatmap_kind_forbids_series (tests.unit.test_svis01_contract.MixedAndSectionRulesTests.test_heatmap_kind_forbids_series) ... ok
+test_heatmap_requires_row_and_column_dimensions (tests.unit.test_svis01_contract.MixedAndSectionRulesTests.test_heatmap_requires_row_and_column_dimensions) ... ok
+test_counts_ladder_direct (tests.unit.test_svis01_contract.RuleUnitTests.test_counts_ladder_direct) ... ok
+test_legend_single_series_direct_label_allowed (tests.unit.test_svis01_contract.RuleUnitTests.test_legend_single_series_direct_label_allowed) ... ok
+test_legend_without_reason_rejected (tests.unit.test_svis01_contract.RuleUnitTests.test_legend_without_reason_rejected) ... ok
+test_monotone_interpolation_requires_note (tests.unit.test_svis01_contract.RuleUnitTests.test_monotone_interpolation_requires_note) ... ok
+test_unit_reason_closed_set (tests.unit.test_svis01_contract.RuleUnitTests.test_unit_reason_closed_set) ... ok
+test_unknown_counts_require_reason (tests.unit.test_svis01_contract.RuleUnitTests.test_unknown_counts_require_reason) ... ok
+test_manifest_covers_all_fixture_files (tests.unit.test_svis01_contract.ValidFixtureTests.test_manifest_covers_all_fixture_files) ... ok
+test_valid_fixtures_pass_without_violations (tests.unit.test_svis01_contract.ValidFixtureTests.test_valid_fixtures_pass_without_violations) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.008s
+
+OK
+    $ node node_modules/jest/bin/jest.js --runInBand --runTestsByPath packages/ui/print/scientificPresentation.test.ts
+(node:361) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Test Suites: 1 passed, 1 total
+Tests:       47 passed, 47 total
+Snapshots:   0 total
+Time:        2.43 s
+Ran all test suites within paths "packages/ui/print/scientificPresentation.test.ts".
+--- svis-contract: PASS (3.1 c)

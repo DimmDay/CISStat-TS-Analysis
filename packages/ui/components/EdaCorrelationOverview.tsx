@@ -25,8 +25,8 @@ import { useExpandableChartState } from "../hooks/useExpandableChart";
 // PGV-11 (spec_passport_graphics_visual.md §13 «Export EDA/IH/tasks»):
 // «Скачать PNG» смешанного сайта (график + таблица из одного
 // frozen ответа; геометрия -- СВОЙ chart-узел, не первый SVG).
-import { VisualExportButton } from "./VisualExportButton";
-import { serializeChartSvgSafe } from "../lib/serializeChartSvg";
+import {EdaTabExport} from "./EdaTabExport";
+import {readVisualResponse,type VisualResponseIdentity,type VisualSourceIdentity} from "../lib/visualExports";
 // SVIS-07: честный уровень ДИ из фактического alpha (захардкоженные
 // «95%» убраны), строка метода и единица лага -- факты движка
 // (upgrade_science_visual.md §6 SVIS-07).
@@ -45,7 +45,7 @@ export interface EdaCorrelationPoint {
   significant: boolean;
 }
 
-export interface EdaCorrelationResponse {
+export interface EdaCorrelationResponse extends VisualResponseIdentity {
   column: string;
   applicable: boolean;
   reason: string | null;
@@ -75,7 +75,7 @@ export interface EdaCorrelationResponse {
 
 type CorrelationView = "acf" | "pacf" | "table";
 
-interface EdaCorrelationOverviewProps {
+interface EdaCorrelationOverviewProps { sourceIdentity?:VisualSourceIdentity|null;
   profile: EdaCorrelationResponse | null;
   loading: boolean;
   error: string | null;
@@ -173,7 +173,7 @@ export function EdaCorrelationOverview(props: EdaCorrelationOverviewProps) {
   );
 }
 
-function EdaCorrelationOverviewInner({
+function EdaCorrelationOverviewInner({ sourceIdentity,
   profile,
   loading,
   error,
@@ -282,12 +282,7 @@ function EdaCorrelationOverviewInner({
             «Предобработки» (эталон «Генерации признаков»): tablist внутри шапки,
             контейнер mt-3 flex flex-wrap gap-2, бейджи rounded-full px-3 py-1. */}
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <VisualExportButton
-            viewId="eda.correlation.acf_pacf"
-            label="Скачать PNG: ACF/PACF"
-            compact
-            getScreenSvg={() => serializeChartSvgSafe(() => exportSectionRef.current)}
-          />
+          <EdaTabExport stop="correlation" tab={activeView} sourceIdentity={sourceIdentity} />
         </div>
         <div role="tablist" aria-label="Представления корреляционной структуры" className="mt-3 flex flex-wrap gap-2">
           {TABS.map((tab) => (

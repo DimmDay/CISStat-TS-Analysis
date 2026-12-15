@@ -1,4 +1,5 @@
 "use client";
+import {readVisualResponse} from "../lib/visualExports";
 import { apiFetch } from "../lib/browserTransport";
 
 // packages/ui/components/TsAnalysisEDA.tsx
@@ -348,7 +349,7 @@ export function TsAnalysisEDA() {
           return;
         }
         if (!response.ok) throw new Error(await responseDetail(response));
-        const data: DescriptiveStatsResponse = await response.json();
+        const data: DescriptiveStatsResponse = await readVisualResponse(response);
         if (active) {
           setDescriptiveProfile(data);
         }
@@ -423,7 +424,7 @@ export function TsAnalysisEDA() {
           return;
         }
         if (!response.ok) throw new Error(await correlationResponseDetail(response));
-        const data: EdaCorrelationResponse = await response.json();
+        const data: EdaCorrelationResponse = await readVisualResponse(response);
         if (active) setCorrelationProfile(data);
       } catch (caught) {
         if (active) {
@@ -506,7 +507,7 @@ export function TsAnalysisEDA() {
           return;
         }
         if (!response.ok) throw new Error(await ihResponseDetail(response));
-        const data: EdaIhResponse = await response.json();
+        const data: EdaIhResponse = await readVisualResponse(response);
         if (active) setIhProfile(data);
       } catch (caught) {
         if (active) {
@@ -582,7 +583,7 @@ export function TsAnalysisEDA() {
           return;
         }
         if (!response.ok) throw new Error(await seasonalityResponseDetail(response));
-        const data: EdaSeasonalityResponse = await response.json();
+        const data: EdaSeasonalityResponse = await readVisualResponse(response);
         if (active) setSeasonalityProfile(data);
       } catch (caught) {
         if (active) {
@@ -660,7 +661,7 @@ export function TsAnalysisEDA() {
           return;
         }
         if (!response.ok) throw new Error(await stationarityResponseDetail(response));
-        const data: EdaStationarityResponse = await response.json();
+        const data: EdaStationarityResponse = await readVisualResponse(response);
         if (active) setStationarityProfile(data);
       } catch (caught) {
         if (active) {
@@ -740,7 +741,7 @@ export function TsAnalysisEDA() {
           return;
         }
         if (!response.ok) throw new Error(await distributionResponseDetail(response));
-        const data: EdaDistributionResponse = await response.json();
+        const data: EdaDistributionResponse = await readVisualResponse(response);
         if (active) setDistributionProfile(data);
       } catch (caught) {
         if (active) {
@@ -812,7 +813,7 @@ export function TsAnalysisEDA() {
           throw new Error(detail);
         }
         if (!response.ok) throw new Error(await structuralResponseDetail(response));
-        const data: EdaStructuralBreaksResponse = await response.json();
+        const data: EdaStructuralBreaksResponse = await readVisualResponse(response);
         if (active) setStructuralProfile(data);
       } catch (caught) {
         if (active) setStructuralError(caught instanceof Error ? caught.message : "Не удалось исследовать структурные сдвиги");
@@ -843,7 +844,7 @@ export function TsAnalysisEDA() {
     if(!hasDataset){setFeatureSelectionNoDataset(true);setFeatureSelectionProfile(null);return;}
     if(!activeFeature){setFeatureSelectionProfile(null);return;}
     let active=true; setFeatureSelectionLoading(true); setFeatureSelectionError(null); setFeatureSelectionNoDataset(false);
-    void(async()=>{try{const p=featureSelectionParameters;const query=new URLSearchParams({column:activeFeature,alpha:String(p.alpha),max_lag:String(p.maxLag),correlation_threshold:String(p.correlationThreshold),vif_threshold:String(p.vifThreshold),difference_order:String(p.differenceOrder)});const response=await apiFetch(sessionApiUrl(`/dataset/eda-feature-selection?${query}`),{credentials:"include"});if(response.status===404){const detail=await featureSelectionResponseDetail(response);if(detail==="В сессии нет активного датасета"){if(active)setFeatureSelectionNoDataset(true);return;}throw new Error(detail);}if(!response.ok)throw new Error(await featureSelectionResponseDetail(response));const data:EdaFeatureSelectionResponse=await response.json();if(active)setFeatureSelectionProfile(data);}catch(e){if(active)setFeatureSelectionError(e instanceof Error?e.message:"Не удалось выполнить отбор признаков");}finally{if(active)setFeatureSelectionLoading(false);}})();
+    void(async()=>{try{const p=featureSelectionParameters;const query=new URLSearchParams({column:activeFeature,alpha:String(p.alpha),max_lag:String(p.maxLag),correlation_threshold:String(p.correlationThreshold),vif_threshold:String(p.vifThreshold),difference_order:String(p.differenceOrder)});const response=await apiFetch(sessionApiUrl(`/dataset/eda-feature-selection?${query}`),{credentials:"include"});if(response.status===404){const detail=await featureSelectionResponseDetail(response);if(detail==="В сессии нет активного датасета"){if(active)setFeatureSelectionNoDataset(true);return;}throw new Error(detail);}if(!response.ok)throw new Error(await featureSelectionResponseDetail(response));const data:EdaFeatureSelectionResponse=await readVisualResponse(response);if(active)setFeatureSelectionProfile(data);}catch(e){if(active)setFeatureSelectionError(e instanceof Error?e.message:"Не удалось выполнить отбор признаков");}finally{if(active)setFeatureSelectionLoading(false);}})();
     return()=>{active=false};
   },[activeCheckId,activeFeature,datasetKey,featureSelectionParameters,featureSelectionRefreshKey,hasDataset,targetLoading]);
   const featureSelectionBusy=featureSelectionLoading||(activeCheckId==="feature_select"&&targetLoading);
@@ -883,7 +884,7 @@ export function TsAnalysisEDA() {
           throw new Error(detail);
         }
         if (!response.ok) throw new Error(await validationStrategyResponseDetail(response));
-        const data: EdaValidationStrategyResponse = await response.json();
+        const data: EdaValidationStrategyResponse = await readVisualResponse(response);
         if (active) setValidationStrategyProfile(data);
       } catch (error) {
         if (active) setValidationStrategyError(error instanceof Error ? error.message : "Не удалось построить стратегию валидации");
@@ -936,7 +937,7 @@ export function TsAnalysisEDA() {
           throw new Error(detail);
         }
         if (!response.ok) throw new Error(await modelMatrixResponseDetail(response));
-        const data: EdaModelMatrixResponse = await response.json();
+        const data: EdaModelMatrixResponse = await readVisualResponse(response);
         if (active) setModelMatrixProfile(data);
       } catch (error) {
         if (active) setModelMatrixError(error instanceof Error ? error.message : "Не удалось построить матрицу моделей");
@@ -1605,7 +1606,7 @@ export function TsAnalysisEDA() {
 
           {activeCheckId === "descriptive" ? (
             <EdaDescriptiveOverview
-              profile={descriptiveProfile}
+              sourceIdentity={descriptiveProfile?.visualIdentity} profile={descriptiveProfile}
               activeFeature={activeFeature ?? ""}
               loading={descriptiveBusy}
               error={descriptiveRequestError}
@@ -1614,7 +1615,7 @@ export function TsAnalysisEDA() {
             />
           ) : activeCheckId === "correlation" ? (
             <EdaCorrelationOverview
-              profile={correlationProfile}
+              sourceIdentity={correlationProfile?.visualIdentity} profile={correlationProfile}
               loading={correlationBusy}
               error={correlationRequestError}
               noDataset={correlationNoDataset}
@@ -1623,7 +1624,7 @@ export function TsAnalysisEDA() {
             />
           ) : activeCheckId === "ih_analysis" ? (
             <EdaIhOverview
-              profile={ihProfile}
+              sourceIdentity={ihProfile?.visualIdentity} profile={ihProfile}
               loading={ihBusy}
               error={ihRequestError}
               noDataset={ihNoDataset}
@@ -1632,7 +1633,7 @@ export function TsAnalysisEDA() {
             />
           ) : activeCheckId === "seasonality" ? (
             <EdaSeasonalityOverview
-              profile={seasonalityProfile}
+              sourceIdentity={seasonalityProfile?.visualIdentity} profile={seasonalityProfile}
               loading={seasonalityBusy}
               error={seasonalityRequestError}
               noDataset={seasonalityNoDataset}
@@ -1641,7 +1642,7 @@ export function TsAnalysisEDA() {
             />
           ) : activeCheckId === "stationarity" ? (
             <EdaStationarityOverview
-              profile={stationarityProfile}
+              sourceIdentity={stationarityProfile?.visualIdentity} profile={stationarityProfile}
               loading={stationarityBusy}
               error={stationarityRequestError}
               noDataset={stationarityNoDataset}
@@ -1650,7 +1651,7 @@ export function TsAnalysisEDA() {
             />
           ) : activeCheckId === "distribution" ? (
             <EdaDistributionOverview
-              profile={distributionProfile}
+              sourceIdentity={distributionProfile?.visualIdentity} profile={distributionProfile}
               loading={distributionBusy}
               error={distributionRequestError}
               noDataset={distributionNoDataset}
@@ -1659,7 +1660,7 @@ export function TsAnalysisEDA() {
             />
           ) : activeCheckId === "structural" ? (
             <EdaStructuralBreaksOverview
-              profile={structuralProfile}
+              sourceIdentity={structuralProfile?.visualIdentity} profile={structuralProfile}
               loading={structuralBusy}
               error={structuralRequestError}
               noDataset={structuralNoDataset}
@@ -1668,10 +1669,10 @@ export function TsAnalysisEDA() {
               datasetKey={datasetKey}
             />
           ) : activeCheckId === "feature_select" ? (
-            <EdaFeatureSelectionOverview profile={featureSelectionProfile} loading={featureSelectionBusy} error={featureSelectionRequestError} noDataset={featureSelectionNoDataset} parameters={featureSelectionParameters} onParametersChange={(changes)=>setFeatureSelectionParameters(current=>({...current,...changes}))}/>
+            <EdaFeatureSelectionOverview sourceIdentity={featureSelectionProfile?.visualIdentity} profile={featureSelectionProfile} loading={featureSelectionBusy} error={featureSelectionRequestError} noDataset={featureSelectionNoDataset} parameters={featureSelectionParameters} onParametersChange={(changes)=>setFeatureSelectionParameters(current=>({...current,...changes}))}/>
           ) : activeCheckId === "validation_strategy" ? (
             <EdaValidationStrategyOverview
-              profile={validationStrategyProfile}
+              sourceIdentity={validationStrategyProfile?.visualIdentity} profile={validationStrategyProfile}
               loading={validationStrategyBusy}
               error={validationStrategyRequestError}
               noDataset={validationStrategyNoDataset}
@@ -1680,7 +1681,7 @@ export function TsAnalysisEDA() {
             />
           ) : activeCheckId === "model_matrix" ? (
             <EdaModelMatrixOverview
-              profile={modelMatrixProfile}
+              sourceIdentity={modelMatrixProfile?.visualIdentity} profile={modelMatrixProfile}
               loading={modelMatrixBusy}
               error={modelMatrixRequestError}
               noDataset={modelMatrixNoDataset}

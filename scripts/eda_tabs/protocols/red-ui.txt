@@ -1,0 +1,398 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  console.warn
+    The width(0) and height(0) of chart should be greater than 0,
+           please check the style of container, or the props width(100%) and height(100%),
+           or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+           height and width.
+
+       8 |  const requests:any[]=[];
+       9 |  global.fetch=jest.fn(async(input,init?:RequestInit)=>String(input).endsWith('/visuals')?(requests.push(JSON.parse(String(init?.body))),{ok:true,status:202,json:async()=>({job:{job_id:'queued'}})}):{ok:true,status:200,json:async()=>({run_id:'RUN-SHOWN',context_id:'ctx-newer'})}) as jest.Mock;
+    > 10 |  render(React.createElement(EdaDistributionOverview,{profile,loading:false,error:null,noDataset:false,parameters:{alpha:.05,bins:20},onParametersChange:()=>{},sourceIdentity:identity} as any));
+         |        ^
+      11 |  for(const [label,tab] of [['Гистограмма','histogram'],['Плотность','density'],['Q–Q','qq'],['F(x)','cdf'],['Тесты','tests']]){
+      12 |   fireEvent.click(screen.getByRole('tab',{name:label}));
+      13 |   const buttons=screen.getAllByRole('button',{name:/Скачать PNG/});expect(buttons).toHaveLength(1);expect(buttons[0]).toBeEnabled();fireEvent.click(buttons[0]);
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/eda-tabs.test.tsx:10:8)
+
+  console.warn
+    The width(0) and height(0) of chart should be greater than 0,
+           please check the style of container, or the props width(100%) and height(100%),
+           or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+           height and width.
+
+      19 | });
+      20 | test('the export is disabled until the actual displayed response identity is available',()=>{
+    > 21 |  render(React.createElement(EdaDistributionOverview,{profile,loading:false,error:null,noDataset:false,parameters:{alpha:.05,bins:20},onParametersChange:()=>{}} as any));
+         |        ^
+      22 |  expect(screen.getByRole('button',{name:/Скачать PNG/})).toBeDisabled();
+      23 |  expect(screen.getByText(/дождитесь.*представлен/i)).toBeInTheDocument();
+      24 | });
+
+      at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+      at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+      at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+      at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at act (node_modules/react/cjs/react.development.js:2582:11)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+      at Object.<anonymous> (packages/ui/components/eda-tabs.test.tsx:21:8)
+
+FAIL packages/ui/components/eda-tabs.test.tsx
+  ● all distribution tabs export their displayed response and reset queued on switch
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: {"eda_tab": "histogram"}
+    Received: undefined
+
+    Ignored nodes: comments, script, style
+    [36m<html>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<section[39m
+            [33mclass[39m=[32m"relative flex h-[468px] min-h-0 flex-col rounded-lg border border-neutral-200 bg-white feed-scroll overflow-y-auto"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"shrink-0 border-b border-neutral-100 p-4"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex items-start justify-between gap-4"[39m
+              [36m>[39m
+                [36m<div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"flex flex-wrap items-center gap-2"[39m
+                  [36m>[39m
+                    [36m<h4[39m
+                      [33mclass[39m=[32m"text-sm font-semibold text-neutral-800"[39m
+                    [36m>[39m
+                      [0mРаспределение «[0m
+                      [0mvalue[0m
+                      [0m»[0m
+                    [36m</h4>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"rounded px-2 py-0.5 text-[10px] font-medium bg-green-50 text-green-700"[39m
+                    [36m>[39m
+                      [0mСовместимо с нормальной формой[0m
+                    [36m</span>[39m
+                  [36m</div>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"mt-1 text-xs text-neutral-500"[39m
+                  [36m>[39m
+                    [0mФорма[0m
+                    [0m · n=[0m
+                    [0m100[0m
+                    [0m · уникальных значений [0m
+                    [0m100[0m
+                    [0m · асимметрия [0m
+                    [0m0[0m
+                    [0m · эксцесс [0m
+                    [0m0[0m
+                  [36m</p>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"mt-0.5 text-xs text-neutral-500"[39m
+                    [33mdata-testid[39m=[32m"eda-distribution-units"[39m
+                  [36m>[39m
+                    [0mЕдиницы значения: [0m
+                    [0mне переданы[0m
+                  [36m</p>[39m
+                [36m</div>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex shrink-0 gap-2"[39m
+                [36m>[39m
+                  [36m<label[39m
+                    [33mclass[39m=[32m"text-[10px] text-neutral-500"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"block"[39m
+                    [36m>[39m
+                      [0mУровень значимости α[0m
+                    [36m</span>[39m
+                    [36m<select[39m
+                      [33maria-label[39m=[32m"Уровень значимости α"[39m
+                      [33mclass[39m=[32m"mt-0.5 rounded border border-neutral-300 bg-white px-1.5 py-1 text-xs text-neutral-700"[39m
+                    [36m>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m"0.01"[39m
+                      [36m>[39m
+                        [0m0.01[0m
+                      [36m</option>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m"0.05"[39m
+                      [36m>[39m
+                        [0m0.05[0m
+                      [36m</option>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m"0.1"[39m
+                      [36m>[39m
+                        [0m0.1[0m
+                      [36m</option>[39m
+                    [36m</select>[39m
+                  [36m</label>[39m
+                  [36m<label[39m
+                    [33mclass[39m=[32m"text-[10px] text-neutral-500"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"block"[39m
+                    [36m>[39m
+                      [0mЧисло интервалов[0m
+                    [36m</span>[39m
+                    [36m<select[39m
+                      [33maria-label[39m=[32m"Число интервалов"[39m
+                      [33mclass[39m=[32m"mt-0.5 rounded border border-neutral-300 bg-white px-1.5 py-1 text-xs text-neutral-700"[39m
+                    [36m>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m"10"[39m
+                      [36m>[39m
+                        [0m10[0m
+                      [36m</option>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m"20"[39m
+                      [36m>[39m
+                        [0m20[0m
+                      [36m</option>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m"30"[39m
+                      [36m>[39m
+                        [0m30[0m
+                      [36m</option>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m"50"[39m
+                      [36m>[39m
+                        [0m50[0m
+                      [36m</option>[39m
+                    [36m</select>[39m
+                  [36m</label>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"mt-3 rounded bg-brand-light px-3 py-2 text-xs text-neutral-700"[39m
+              [36m>[39m
+                [0mПроверить[0m
+              [36m</p>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"mt-3 flex flex-wrap items-center gap-2"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"inline-flex flex-col items-start gap-1"[39m
+                [36m>[39m
+                  [36m<label[39m
+                    [33mclass[39m=[32m"inline-flex items-center gap-1 text-[11px] text-neutral-600 dark:text-neutral-300"[39m
+                  [36m>[39m
+                    [0mФормат печати[0m
+                    [36m<select[39m
+                      [33maria-label[39m=[32m"Формат печати"[39m
+                      [33mclass[39m=[32m"rounded border bg-white px-1 py-0.5 text-neutral-800 dark:bg-neutral-900 dark:text-neutral-100"[39m
+                    [36m>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m"figure-landscape"[39m
+                      [36m>[39m
+                        [0mРисунок (альбомная)[0m
+                      [36m</option>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m"a4-portrait"[39m
+                      [36m>[39m
+                        [0mЛист A4 (книжная)[0m
+                      [36m</option>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m"a4-landscape"[39m
+                      [36m>[39m
+                        [0mЛист A4 (альбомная)[0m
+                      [36m</option>[39m
+                    [36m</select>[39m
+                  [36m</label>[39m
+                  [36m<button[39m
+                    [33maria-label[39m=[32m"Скачать PNG: Скачать PNG: тесты нормальности"[39m
+                    [33mclass[39m=[32m"inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs transition-colors border-green-300 bg-green-50 text-green-800 text-[11px] px-2 py-0.5"[39m
+                    [33mdata-export-state[39m=[32m"queued"[39m
+                    [33mdata-testid[39m=[32m"visual-export-eda.distribution.tests"[39m
+                    [33mdisabled[39m=[32m""[39m
+                    [33mtitle[39m=[32m"Экспорт печатного PNG: Скачать PNG: тесты нормальности"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [0mPNG в очереди[0m
+                  [36m</button>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"text-[11px] text-neutral-500"[39m
+                    [33mdata-testid[39m=[32m"visual-export-status-eda.distribution.tests"[39m
+                    [33mrole[39m=[32m"status"[39m
+                  [36m>[39m
+                    [0mЗадание [0m
+                    [0mqueued[0m
+                    [0m: готовый PNG появится в «Документах исследования → Визуализации».[0m
+                  [36m</span>[39m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Представления распределения"[39m
+                [33mclass[39m=[32m"mt-3 flex flex-wrap gap-2"[39m
+                [33mrole[39m=[32m"tablist"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-selected[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"rounded-full border px-3 py-1 text-xs border-neutral-300 bg-neutral-200 text-neutral-800"[39m
+                  [33mrole[39m=[32m"tab"[39m
+                [36m>[39m
+                  [0mГистограмма[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33maria-selected[39m=[32m"false"[39m
+                  [33mclass[39m=[32m"rounded-full border px-3 py-1 text-xs border-neutral-200 bg-neutral-50 text-neutral-500 hover:bg-neutral-100"[39m
+                  [33mrole[39m=[32m"tab"[39m
+                [36m>[39m
+                  [0mПлотность[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33maria-selected[39m=[32m"false"[39m
+                  [33mclass[39m=[32m"rounded-full border px-3 py-1 text-xs border-neutral-200 bg-neutral-50 text-neutral-500 hover:bg-neutral-100"[39m
+                  [33mrole[39m=[32m"tab"[39m
+                [36m>[39m
+                  [0mQ–Q[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33maria-selected[39m=[32m"false"[39m
+                  [33mclass[39m=[32m"rounded-full border px-3 py-1 text-xs border-neutral-200 bg-neutral-50 text-neutral-500 hover:bg-neutral-100"[39m
+                  [33mrole[39m=[32m"tab"[39m
+                [36m>[39m
+                  [0mF(x)[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33maria-selected[39m=[32m"false"[39m
+                  [33mclass[39m=[32m"rounded-full border px-3 py-1 text-xs border-neutral-200 bg-neutral-50 text-neutral-500 hover:bg-neutral-100"[39m
+                  [33mrole[39m=[32m"tab"[39m
+                [36m>[39m
+                  [0mТесты[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"relative flex min-h-0 flex-1 flex-col "[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-label[39m=[32m"Развернуть график до размера окна Обзора"[39m
+                [33mclass[39m=[32m"absolute right-2 top-2 z-30 flex h-7 w-7 items-center justify-center rounded-full bg-neutral-100 text-neutral-600 hover:bg-neutral-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 transition-colors"[39m
+                [33mtitle[39m=[32m"Гистограмма распределения"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33mclass[39m=[32m"lucide lucide-maximize2"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<polyline[39m
+                    [33mpoints[39m=[32m"15 3 21 3 21 9"[39m
+                  [36m/>[39m
+                  [36m<polyline[39m
+                    [33mpoints[39m=[32m"9 21 3 21 3 15"[39m
+                  [36m/>[39m
+                  [36m<line[39m
+                    [33mx1[39m=[32m"21"[39m
+                    [33mx2[39m=[32m"14"[39m
+                    [33my1[39m=[32m"3"[39m
+                    [33my2[39m=[32m"10"[39m
+                  [36m/>[39m
+                  [36m<line[39m
+                    [33mx1[39m=[32m"3"[39m
+                    [33mx2[39m=[32m"10"[39m
+                    [33my1[39m=[32m"21"[39m
+                    [33my2[39m=[32m"14"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex min-h-0 flex-1 flex-col"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33maria-label[39m=[32m"Гистограмма распределения для value"[39m
+                  [33mclass[39m=[32m"min-h-0 flex-1 px-2 py-3"[39m
+                  [33mrole[39m=[32m"img"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"recharts-responsive-container"[39m
+                    [33mstyle[39m=[32m"width: 100%; height: 100%; min-width: 0;"[39m
+                  [36m/>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      12 |   fireEvent.click(screen.getByRole('tab',{name:label}));
+      13 |   const buttons=screen.getAllByRole('button',{name:/Скачать PNG/});expect(buttons).toHaveLength(1);expect(buttons[0]).toBeEnabled();fireEvent.click(buttons[0]);
+    > 14 |   await waitFor(()=>expect(requests.at(-1)?.selection).toEqual({eda_tab:tab}));
+         |                                                        ^
+      15 |   expect(requests.at(-1)).toMatchObject({result_ref:'vr-shown',expected_context_id:'ctx-shown',expected_data_revision:7});
+      16 |   expect(requests.at(-1).screen_svg).toBeUndefined();
+      17 |  }
+
+      at packages/ui/components/eda-tabs.test.tsx:14:56
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+  ● the export is disabled until the actual displayed response identity is available
+
+    expect(element).toBeDisabled()
+
+    Received element is not disabled:
+      <button aria-label="Скачать PNG: Скачать PNG: тесты нормальности" class="inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs transition-colors border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-100 text-[11px] px-2 py-0.5" data-export-state="idle" data-testid="visual-export-eda.distribution.tests" title="Экспорт печатного PNG: Скачать PNG: тесты нормальности" type="button" />
+
+      20 | test('the export is disabled until the actual displayed response identity is available',()=>{
+      21 |  render(React.createElement(EdaDistributionOverview,{profile,loading:false,error:null,noDataset:false,parameters:{alpha:.05,bins:20},onParametersChange:()=>{}} as any));
+    > 22 |  expect(screen.getByRole('button',{name:/Скачать PNG/})).toBeDisabled();
+         |                                                          ^
+      23 |  expect(screen.getByText(/дождитесь.*представлен/i)).toBeInTheDocument();
+      24 | });
+      25 |
+
+      at Object.<anonymous> (packages/ui/components/eda-tabs.test.tsx:22:58)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 2 total
+Snapshots:   0 total
+Time:        5.15 s
+Ran all test suites within paths "packages/ui/components/eda-tabs.test.tsx".

@@ -1,0 +1,78 @@
+=== ГЕЙТ pgv16 (pgv16.yml security/retention/ops/coverage) — PGV-16 honest mandatory delivery audit, SSRF preflight, print-rendition retention, print_renderer ops section and registry coverage gate
+    (установка зависимостей пропущена: --skip-install)
+    $ /workspace/scratch/93079fe40610/tooling/python/bin/python -m pytest tests/api/test_pgv16_security_retention_ops.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/scratch/93079fe40610/tooling/python/bin/python
+cachedir: .pytest_cache
+Fugue tests will be initialized with options:
+rootdir: /workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs
+configfile: pytest.ini
+plugins: fugue-0.9.9, syrupy-7.0.4, typeguard-4.7.0, xdist-3.9.0, cov-7.1.0, anyio-4.14.2
+collecting ... collected 22 items
+
+tests/api/test_pgv16_security_retention_ops.py::TestContentDeliveryAuditHonesty::test_owner_content_delivery_records_allowed_mandatory_triple PASSED [  4%]
+tests/api/test_pgv16_security_retention_ops.py::TestContentDeliveryAuditHonesty::test_foreign_content_uniform_404_without_allowed_record PASSED [  9%]
+tests/api/test_pgv16_security_retention_ops.py::TestContentDeliveryAuditHonesty::test_audit_sink_failure_blocks_delivery_fail_closed PASSED [ 13%]
+tests/api/test_pgv16_security_retention_ops.py::TestContentDeliveryAuditHonesty::test_purged_print_rendition_410_with_denied_request PASSED [ 18%]
+tests/api/test_pgv16_security_retention_ops.py::TestContentDeliveryAuditHonesty::test_integrity_mismatch_records_aborted PASSED [ 22%]
+tests/api/test_pgv16_security_retention_ops.py::TestContentDeliveryAuditHonesty::test_preview_foreign_records_denied_uniform_404 PASSED [ 27%]
+tests/api/test_pgv16_security_retention_ops.py::TestContentDeliveryAuditHonesty::test_preview_owner_viewed_recorded_allowed PASSED [ 31%]
+tests/api/test_pgv16_security_retention_ops.py::TestScreenSvgSsrfPreflight::test_external_http_image_href_rejected PASSED [ 36%]
+tests/api/test_pgv16_security_retention_ops.py::TestScreenSvgSsrfPreflight::test_https_and_file_and_blob_and_ftp_rejected PASSED [ 40%]
+tests/api/test_pgv16_security_retention_ops.py::TestScreenSvgSsrfPreflight::test_remote_src_attribute_rejected PASSED [ 45%]
+tests/api/test_pgv16_security_retention_ops.py::TestScreenSvgSsrfPreflight::test_internal_anchor_and_data_uri_are_legal PASSED [ 50%]
+tests/api/test_pgv16_security_retention_ops.py::TestScreenSvgSsrfPreflight::test_http_post_visuals_mutant_killer_422 PASSED [ 54%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRetentionSweep::test_expired_print_rendition_purged_with_report PASSED [ 59%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRetentionSweep::test_fresh_print_rendition_kept PASSED [ 63%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRetentionSweep::test_print_hold_protects_rendition PASSED [ 68%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRetentionSweep::test_basis_artifacts_and_pins_not_touched_by_sweep PASSED [ 72%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRetentionSweep::test_d_document_sweep_regression_unchanged PASSED [ 77%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRetentionSweep::test_list_print_renditions_memory_registry_scoped PASSED [ 81%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRendererOps::test_section_disabled_reports_honest_reason PASSED [ 86%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRendererOps::test_section_probe_ok_facts_only PASSED [ 90%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRendererOps::test_probe_failure_does_not_break_health PASSED [ 95%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRendererOps::test_readiness_tcp_parsing_real_socket PASSED [100%]
+
+=============================== warnings summary ===============================
+../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+tests/api/test_pgv16_security_retention_ops.py: 40 warnings
+  /workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/app/core/passport.py:281: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+    adf_res = adfuller(analysis_series.dropna(), autolag='AIC')
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 22 passed, 41 warnings in 5.08s ========================
+    $ /workspace/scratch/93079fe40610/tooling/python/bin/python -m unittest tests.unit.test_pgv16_coverage_gate -v
+test_main_exits_nonzero_on_violations (tests.unit.test_pgv16_coverage_gate.CoverageGateEntryTests.test_main_exits_nonzero_on_violations) ... ok
+test_main_exits_zero_on_pristine (tests.unit.test_pgv16_coverage_gate.CoverageGateEntryTests.test_main_exits_zero_on_pristine) ... ok
+test_pristine_repository_passes (tests.unit.test_pgv16_coverage_gate.CoverageGatePristineTests.test_pristine_repository_passes)
+Честный репозиторий: гейт зелёный (не «всегда красный» -- ... ok
+test_duplicate_view_id_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_duplicate_view_id_rejected) ... ok
+test_empty_module_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_empty_module_rejected) ... ok
+test_missing_exclusion_target_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_missing_exclusion_target_rejected) ... ok
+test_missing_registry_version_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_missing_registry_version_rejected) ... ok
+test_missing_site_file_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_missing_site_file_rejected) ... ok
+test_print_limits_parity_honest (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_print_limits_parity_honest)
+Лимиты §7 гейта совпадают со штатным print_limits(). ... ok
+test_print_schema_missing_basis_kind_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_print_schema_missing_basis_kind_rejected)
+Паритет print-схемы: каталог basis-kinds без P02 -- гейт ... ok
+test_registry_version_mismatch_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_registry_version_mismatch_rejected) ... ok
+test_total_sites_mismatch_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_total_sites_mismatch_rejected) ... ok
+test_unknown_export_status_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_unknown_export_status_rejected) ... ok
+test_unknown_reason_class_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_unknown_reason_class_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.158s
+
+OK
+PGV-16 coverage gate: FAIL (1 нарушений)
+  - total_sites: 97 != len(sites) 92
+PGV-16 coverage gate: PASS (/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/config/visual_registry.json)
+    $ /workspace/scratch/93079fe40610/tooling/python/bin/python scripts/pgv16/coverage_gate.py
+PGV-16 coverage gate: PASS (/workspace/scratch/93079fe40610/CISStat-TS-Analysis-eda-tabs/config/visual_registry.json)
+--- pgv16: PASS (7.3 c)

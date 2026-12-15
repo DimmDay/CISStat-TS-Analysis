@@ -1125,13 +1125,18 @@ def build_visual_print_snapshot(
         if key in view_params
     }
 
+    eda_scene = None
+    if 'eda_tab' in (selection_values or {}):
+        from apps.api.eda_scenes import scene_for, frozen_source
+        eda_scene = scene_for(site_view_id, selection_values['eda_tab'])
+        frozen_source(data, eda_scene)
     preprocessing_scene = None
     if "preprocessing_tab" in (selection_values or {}):
         from apps.api.preprocessing_scenes import scene_for, frozen_source
         preprocessing_scene = scene_for(site_view_id, selection_values['preprocessing_tab'])
         frozen_source(data, preprocessing_scene)
     sections: list[dict[str, Any]] = []
-    for section_spec in ([] if preprocessing_scene else mixed_sections_for(site_view_id, str(site["renderer_kind"]))):
+    for section_spec in ([] if preprocessing_scene or eda_scene else mixed_sections_for(site_view_id, str(site["renderer_kind"]))):
         section: dict[str, Any] = {
             "section_id": str(section_spec["section_id"]),
             "renderer_kind": str(section_spec["renderer_kind"]),
@@ -1375,6 +1380,9 @@ def build_visual_print_snapshot(
             from apps.api.science_sheet import SCIENCE_LAYOUT_VERSION, build_science_metadata
             snapshot['print']['layout_version'] = SCIENCE_LAYOUT_VERSION
             snapshot['science_metadata'] = build_science_metadata(snapshot, data, dict(artifact_refs))
+            if eda_scene:
+                from apps.api.eda_scenes import apply_snapshot
+                snapshot = apply_snapshot(snapshot, data, eda_scene, selection_values or {}, dict(artifact_refs))
             if preprocessing_scene:
                 from apps.api.preprocessing_scenes import apply_snapshot
                 snapshot = apply_snapshot(snapshot, data, preprocessing_scene)
@@ -1432,7 +1440,7 @@ def _snapshot_refs(
         if value is None or str(value) == "":
             return {}, key
     resolved_date = date_column
-    if not resolved_date and str(site.get("view_id") or "").startswith(("validation.", "preprocessing.")):
+    if not resolved_date and str(site.get("view_id") or "").startswith(("validation.", "preprocessing.", "eda.")):
         # Use the date of the saved validation, including its automatic
         # resolution before Structure confirmation. Historical results without
         # this additive fact retain the existing session fallback below.
@@ -1671,6 +1679,17 @@ def request_visual_export(
     # SVIS-09: resolved display selection проверяется на allowlist вида
     # ДО resolve/build (связь selection -- до создания артефакта).
     selection_values = validate_display_selection(view_id, selection)
+    if 'eda_tab' in selection_values:
+        from apps.api.eda_scenes import scene_for
+        try:
+            scene = scene_for(view_id, selection_values['eda_tab'])
+            extra_keys = {'method'} if scene['stop']=='feature_select' and scene['tab']=='matrix' else {'selected_column'} if scene['source']=='stats' else set()
+            if set(selection_values) - {'eda_tab'} - extra_keys:
+                raise ValueError('invalid_selection: параметры научного расчёта EDA берутся только из показанного ответа')
+        except ValueError as exc:
+            raise VisualExportError(str(exc)) from exc
+        if not result_ref:
+            raise VisualSourceUnavailable('source_unavailable: EDA требует ссылку показанного ответа')
     if "preprocessing_tab" in selection_values:
         from apps.api.preprocessing_scenes import scene_for
         try:
@@ -1699,6 +1718,12 @@ def request_visual_export(
         from apps.api.preprocessing_scenes import frozen_source, scene_for
         try:
             frozen_source((result_payload.get('payload') or {}).get('data') or {}, scene_for(view_id, selection_values['preprocessing_tab']))
+        except ValueError as exc:
+            raise VisualSourceUnavailable(str(exc)) from exc
+    if 'eda_tab' in selection_values:
+        from apps.api.eda_scenes import frozen_source, scene_for
+        try:
+            frozen_source((result_payload.get('payload') or {}).get('data') or {}, scene_for(view_id,selection_values['eda_tab']))
         except ValueError as exc:
             raise VisualSourceUnavailable(str(exc)) from exc
     # SVIS-09: ранняя сверка привязки (гонка старого UI): ожидания

@@ -1,3 +1,4 @@
+import {EdaPlot,EdaMatrix,validateEdaChart,validateEdaMatrix} from "./edaCharts";
 import {PreprocessingChart, PreprocessingMatrix, validatePreprocessingChart} from "./preprocessingCharts";
 /** SVIS-10: common source components/models; no fetch, fit or scientific math. */
 import React from "react";
@@ -27,7 +28,9 @@ function validateFrozenModel(section: any): string | null {
   if (section.shared_chart) {
     if (section.kind !== "recharts_svg") return "chart kind mismatch";
     const source = section.shared_chart;
-    if (source.kind === "cartesian/1") {
+    if (["eda-cartesian/1","eda-intervals/1"].includes(source.kind)) {
+      const error=validateEdaChart(source);if(error)return error;
+    } else if (source.kind === "cartesian/1") {
       const error=validatePreprocessingChart(source.data); if(error)return error;
     } else if (source.kind === "timeseries") {
       const d = source.data;
@@ -81,6 +84,7 @@ function validateFrozenModel(section: any): string | null {
     if (!Array.isArray(m.values) || m.values.length !== m.row_ids.length || m.values.some((row: any) => !Array.isArray(row) || row.length !== m.column_ids.length || row.some((v: any) => v !== null && !finite(v)))) return "invalid heatmap cells";
     if (d.palette === "diverging" && (!finite(d.center) || d.center <= d.domain?.[0] || d.center >= d.domain?.[1])) return "invalid heatmap center";
     if (!buildHeatmapViewModel(d, m).ok) return "invalid heatmap domain";
+    if(section.shared_heatmap.render_as==='eda-matrix/1'){const error=validateEdaMatrix(section.shared_heatmap);if(error)return error;}
   }
   return null;
 }
@@ -92,6 +96,8 @@ export function SharedPrintSection({section, width, layout}: {section: any; widt
   </section>;
 }
 function SharedPrintBody({section, width, layout}: {section: any; width: number; layout?:{pageHeight:number;single:boolean;profileId:string}}) {
+  if (["eda-cartesian/1","eda-intervals/1"].includes(section.shared_chart?.kind)) return <EdaPlot source={section.shared_chart} width={width} pageHeight={layout?.pageHeight||2400}/>;
+  if (section.shared_heatmap?.render_as === 'eda-matrix/1') return <EdaMatrix model={section.shared_heatmap} width={width} pageHeight={layout?.pageHeight||2400}/>;
   if (section.shared_chart?.kind === "cartesian/1") {
     const data=section.shared_chart.data;
     return <PreprocessingChart data={data} width={width} height={Math.round((layout?.pageHeight||2400)*.375/data.panel_count)-100}/>;

@@ -1,3 +1,4 @@
+import edaCatalog from "../../../config/eda_print_scenes.json";
 import preprocessingCatalog from "../../../config/preprocessing_print_scenes.json";
 // packages/ui/print/printSchema.ts
 //
@@ -879,9 +880,18 @@ export function validateVisualPrintSnapshot(
   }
   let expectedKinds: string[] | undefined;
   if (display.presentation_version != null) {
-    const scene=preprocessingCatalog.scenes.find(s=>s.view_id===value.view_id && s.tab===asRecord(asRecord(value.selection).values).preprocessing_tab);
-    if (display.presentation_version!==preprocessingCatalog.version || !scene) out.push(violation("invalid_presentation","display.presentation_version","неизвестная версия или вкладка"));
-    else expectedKinds=scene.kinds;
+    const catalog=display.presentation_version===edaCatalog.version?edaCatalog:preprocessingCatalog;
+    const tabKey=display.presentation_version===edaCatalog.version?'eda_tab':'preprocessing_tab';
+    const scene=catalog.scenes.find(s=>s.view_id===value.view_id && s.tab===asRecord(asRecord(value.selection).values)[tabKey]);
+    if (display.presentation_version!==catalog.version || !scene) out.push(violation("invalid_presentation","display.presentation_version","неизвестная версия или вкладка"));
+    else {
+      expectedKinds=scene.kinds;
+      if(display.presentation_version===edaCatalog.version && 'series_keys' in scene){
+        const sections=Array.isArray(display.sections)?display.sections:[];
+        const series=asRecord(asRecord(asRecord(sections[0]).shared_chart).data).series;
+        if(!Array.isArray(series)||JSON.stringify(series.map(s=>asRecord(s).key))!==JSON.stringify(scene.series_keys))out.push(violation('section_kind_mismatch','display.sections','неполный состав научных рядов вкладки'));
+      }
+    }
   }
   validateSectionComposition(display.sections, site, out, expectedKinds);
 

@@ -2,7 +2,7 @@
   "schema_version": "pgv.visual_registry/1",
   "generated_from": "packages/ui/lib/visualExportRegistry.ts",
   "pgv_task": "PGV-00",
-  "registry_version": "pgv16-d246f7e0f4383165",
+  "registry_version": "pgv16-dfa2d8920aaea2b1",
   "modules": {
     "navigator": 16,
     "upload": 12,
@@ -1562,6 +1562,7 @@
         "date_column"
       ],
       "view_params": [
+        "eda_tab",
         "selected_column",
         "comparison_stage"
       ],
@@ -1590,6 +1591,7 @@
         "date_column"
       ],
       "view_params": [
+        "eda_tab",
         "selected_column",
         "sampling"
       ],
@@ -1617,6 +1619,7 @@
         "date_column"
       ],
       "view_params": [
+        "eda_tab",
         "selected_column",
         "bins",
         "sampling"
@@ -1644,6 +1647,7 @@
         "date_column"
       ],
       "view_params": [
+        "eda_tab",
         "selected_column",
         "sampling"
       ],
@@ -1670,6 +1674,7 @@
         "date_column"
       ],
       "view_params": [
+        "eda_tab",
         "lags",
         "selected_column"
       ],
@@ -1698,6 +1703,7 @@
         "date_column"
       ],
       "view_params": [
+        "eda_tab",
         "factor_column",
         "bins"
       ],
@@ -1725,6 +1731,7 @@
         "date_column"
       ],
       "view_params": [
+        "eda_tab",
         "factor_column",
         "bins"
       ],
@@ -1751,6 +1758,7 @@
         "date_column"
       ],
       "view_params": [
+        "eda_tab",
         "factor_column"
       ],
       "applicability": "univariate",
@@ -1777,6 +1785,7 @@
         "date_column"
       ],
       "view_params": [
+        "eda_tab",
         "window",
         "selected_column"
       ],
@@ -1805,6 +1814,7 @@
         "date_column"
       ],
       "view_params": [
+        "eda_tab",
         "test",
         "selected_column"
       ],
@@ -1833,6 +1843,7 @@
         "date_column"
       ],
       "view_params": [
+        "eda_tab",
         "selected_column",
         "bins"
       ],
@@ -1861,6 +1872,7 @@
         "date_column"
       ],
       "view_params": [
+        "eda_tab",
         "method",
         "selected_column"
       ],
@@ -1889,6 +1901,7 @@
         "date_column"
       ],
       "view_params": [
+        "eda_tab",
         "method",
         "selected_column"
       ],
@@ -1916,6 +1929,7 @@
         "date_column"
       ],
       "view_params": [
+        "eda_tab",
         "method",
         "selected_column"
       ],
@@ -1943,6 +1957,7 @@
         "date_column"
       ],
       "view_params": [
+        "eda_tab",
         "strategy",
         "horizon",
         "gap"
@@ -1972,6 +1987,7 @@
         "date_column"
       ],
       "view_params": [
+        "eda_tab",
         "family_filter"
       ],
       "applicability": "univariate+panel",

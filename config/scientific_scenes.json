@@ -1,6 +1,6 @@
 {
   "schema_version": "pgv.scientific_scene_inventory/1",
-  "inventory_version": "sv00-28a1951fefc89b7e",
+  "inventory_version": "sv00-19ab6811e694cf72",
   "generated_from": "packages/ui/lib/scientificScenes.ts",
   "pgv_task": "SVIS-00",
   "acceptance_ladder": [
@@ -2951,6 +2951,7 @@
       "response_source": "pgv-03/eda_descriptive",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.descriptive.stats]",
       "view_params": [
+        "eda_tab",
         "selected_column",
         "comparison_stage"
       ],
@@ -3004,6 +3005,7 @@
       "response_source": "pgv-03/eda_descriptive",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.descriptive.distribution.scatter]",
       "view_params": [
+        "eda_tab",
         "selected_column",
         "sampling"
       ],
@@ -3058,6 +3060,7 @@
       "response_source": "pgv-03/eda_descriptive",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.descriptive.distribution.histogram]",
       "view_params": [
+        "eda_tab",
         "selected_column",
         "bins",
         "sampling"
@@ -3114,6 +3117,7 @@
       "response_source": "pgv-03/eda_descriptive",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.descriptive.distribution.kde]",
       "view_params": [
+        "eda_tab",
         "selected_column",
         "sampling"
       ],
@@ -3168,6 +3172,7 @@
       "response_source": "pgv-03/eda_correlation",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.correlation.acf_pacf]",
       "view_params": [
+        "eda_tab",
         "lags",
         "selected_column"
       ],
@@ -3271,6 +3276,7 @@
       "response_source": "pgv-03/eda_ih",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.ih.metrics_table]",
       "view_params": [
+        "eda_tab",
         "factor_column",
         "bins"
       ],
@@ -3323,6 +3329,7 @@
       "response_source": "pgv-03/eda_ih",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.ih.conditional_map]",
       "view_params": [
+        "eda_tab",
         "factor_column",
         "bins"
       ],
@@ -3374,6 +3381,7 @@
       "response_source": "pgv-03/eda_ih",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.ih.results]",
       "view_params": [
+        "eda_tab",
         "factor_column"
       ],
       "required_refs": [
@@ -3448,6 +3456,7 @@
       "response_source": "pgv-03/eda_seasonality",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.seasonality.spectrum]",
       "view_params": [
+        "eda_tab",
         "window",
         "selected_column"
       ],
@@ -3529,6 +3538,7 @@
       "response_source": "pgv-03/eda_stationarity",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.stationarity.tests]",
       "view_params": [
+        "eda_tab",
         "test",
         "selected_column"
       ],
@@ -3612,6 +3622,7 @@
       "response_source": "pgv-03/eda_distribution",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.distribution.tests]",
       "view_params": [
+        "eda_tab",
         "selected_column",
         "bins"
       ],
@@ -3700,6 +3711,7 @@
       "response_source": "pgv-03/eda_structural_breaks",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.structural.breakpoints]",
       "view_params": [
+        "eda_tab",
         "method",
         "selected_column"
       ],
@@ -3786,6 +3798,7 @@
       "response_source": "pgv-03/eda_feature_selection",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.feature_select.scores]",
       "view_params": [
+        "eda_tab",
         "method",
         "selected_column"
       ],
@@ -3838,6 +3851,7 @@
       "response_source": "pgv-03/eda_feature_selection",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.feature_select.matrix]",
       "view_params": [
+        "eda_tab",
         "method",
         "selected_column"
       ],
@@ -3889,6 +3903,7 @@
       "response_source": "pgv-03/eda_validation_strategy",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.validation_strategy.windows]",
       "view_params": [
+        "eda_tab",
         "strategy",
         "horizon",
         "gap"
@@ -3972,6 +3987,7 @@
       "response_source": "pgv-03/eda_model_matrix",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[eda.model_matrix.applicability]",
       "view_params": [
+        "eda_tab",
         "family_filter"
       ],
       "required_refs": [
