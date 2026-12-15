@@ -1,0 +1,9 @@
+GREEN: python3 -m unittest tests.unit.test_svis06_preprocessing_meta -v
+(15.12.2026, песочница, после правки двух продюсеров)
+
+test_missing_overview_table_mirrors_shown_screen ... ok
+test_outlier_overview_table_mirrors_shown_screen ... ok
+test_slices_satisfy_print_content_consumers ... ok
+test_empty_profiles_do_not_fabricate_canonical_table ... ok
+(весь модуль, включая прежние 33 теста)
+Ran 37 tests in 0.046s -- OK

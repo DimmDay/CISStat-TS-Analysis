@@ -1,0 +1,27 @@
+RED: python3 -m unittest tests.unit.test_svis06_preprocessing_meta.PreprocessingOverviewPrintTables -v
+База f5e575a1, до изменения продюсеров (15.12.2026, песочница).
+
+test_missing_overview_table_mirrors_shown_screen ... ERROR
+KeyError: 'column_profiles'
+
+test_outlier_overview_table_mirrors_shown_screen ... ERROR
+KeyError: 'column_profiles'
+
+test_slices_satisfy_print_content_consumers ... FAIL
+AssertionError: unexpectedly None   <- print_presenter._table(slice) is None:
+точное место падения render job (missing_section_content ->
+«Не удалось создать PNG» для preprocessing.missing.overview /
+preprocessing.outliers.overview)
+
+test_empty_profiles_do_not_fabricate_canonical_table ... ok
+(защитный тест: каноническая форма и прежде отсутствовала)
+
+Ran 4 tests ... FAILED (failures=1, errors=2)
+
+Сквозное воспроизведение дефекта (scripts/svis-preprocessing-png/
+repro_preprocessing_png.py, реальный ASGI + worker payload builder):
+оба view: 202 job -> PrintRenderPayloadIncomplete: missing_section_content:
+срез результата 'main' не содержит канонической формы контента для
+'html_table' (§3.6: неполнота не фабикуется); остальные 15 view
+Предобработки — payload OK + SSR ok (verify_ssr.js, скомпилированный
+htmlWorker).

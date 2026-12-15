@@ -567,5 +567,164 @@ class ProducersTransferUnits(unittest.TestCase):
         )
 
 
+class PreprocessingOverviewPrintTables(unittest.TestCase):
+    """Дефект печати «Предобработки» (UI-приёмка 15.12.2026): frozen срезы
+    `_missing_profile_table`/`_outlier_profile_table` несли `columns` как
+    список профилей-словарей без канонических `rows` ->
+    missing_section_content -> терминальный failed render job ->
+    «Не удалось создать PNG» (обзорные таблицы остановок «Пропуски» и
+    «Выбросы»; job уходил в очередь). Срез обязан нести
+    {columns, column_specs, rows, row_count, notes} из ПОКАЗАННОГО экрана
+    (PreprocessingMissingOverview / PreprocessingOutliersOverview): те же
+    колонки, статусы и локализация, что рисует экран; прежние ключи среза
+    сохранены (чтение истории не меняется), список профилей колонок
+    переименован в column_profiles."""
+
+    @staticmethod
+    def _missing_response() -> dict:
+        return {
+            "rule_source": "system", "mode": "auto", "status": "done",
+            "status_reason": None,
+            "total_rows": 150, "total_columns": 3, "total_missing": 4,
+            "missing_rate_pct": 0.8888888888888888,
+            "rows_with_missing": 3, "rows_with_missing_pct": 2.0,
+            "empty_rows": 0,
+            "columns": [
+                {"column": "value", "dtype": "float64", "semantic": "numeric",
+                 "total_count": 150, "missing_count": 3, "non_missing_count": 147,
+                 "missing_pct": 2.0, "recommended_strategy": "interpolate"},
+                {"column": "date", "dtype": "datetime64[ns]", "semantic": "datetime",
+                 "total_count": 150, "missing_count": 0, "non_missing_count": 150,
+                 "missing_pct": None, "recommended_strategy": "none"},
+                {"column": "note", "dtype": "object", "semantic": "text",
+                 "total_count": 150, "missing_count": 1, "non_missing_count": 149,
+                 "missing_pct": 0.6666666666666666,
+                 "recommended_strategy": "median_mode"},
+            ],
+            "row_histogram": [{"missing_in_row": 1, "row_count": 3}],
+        }
+
+    @staticmethod
+    def _outlier_response() -> dict:
+        return {
+            "rule_source": "system", "mode": "auto", "status": "done",
+            "status_reason": None, "method": "iqr",
+            "total_rows": 150, "total_numeric_columns": 2, "total_outliers": 5,
+            "outlier_rate_pct": 1.6666666666666667,
+            "affected_columns": ["value"],
+            "columns": [
+                {"column": "value", "sample_size": 150, "outlier_count": 5,
+                 "outlier_pct": 3.3333333333333335, "recommended_method": "iqr",
+                 "bounds": {"lower": -12.3456, "upper": 210.789},
+                 "outlier_examples": [3, 40, 99], "insufficient_sample": False},
+                {"column": "pressure", "sample_size": 40, "outlier_count": 0,
+                 "outlier_pct": None, "recommended_method": "mad",
+                 "bounds": None, "outlier_examples": [],
+                 "insufficient_sample": False},
+            ],
+        }
+
+    def test_missing_overview_table_mirrors_shown_screen(self):
+        from apps.api.visual_producers import _missing_profile_table
+
+        response = self._missing_response()
+        data = _missing_profile_table(response)
+        # прежние ключи среза сохранены (чтение истории не меняется)
+        self.assertEqual(data["summary"]["total_missing"], 4)
+        self.assertEqual(data["column_profiles"], response["columns"])
+        self.assertEqual(data["row_histogram"], [{"missing_in_row": 1, "row_count": 3}])
+        # каноническая табличная форма = показанный экран
+        self.assertEqual(
+            data["columns"],
+            ["column", "dtype", "missing_count", "status", "recommendation"],
+        )
+        labels = [spec["label"] for spec in data["column_specs"]]
+        self.assertEqual(labels, ["Колонка", "Тип", "Пропусков", "Статус", "Рекомендация"])
+        self.assertEqual(
+            data["rows"],
+            [
+                {"column": "value", "dtype": "float64", "missing_count": "3 (2.0%)",
+                 "status": "Найдены проблемы", "recommendation": "Линейная интерполяция"},
+                {"column": "date", "dtype": "datetime64[ns]", "missing_count": "0 (—)",
+                 "status": "Пройдено", "recommendation": "—"},
+                {"column": "note", "dtype": "object", "missing_count": "1 (0.7%)",
+                 "status": "Найдены проблемы", "recommendation": "Заполнить медианой/модой"},
+            ],
+        )
+        self.assertEqual(data["row_count"], 3)
+        notes = "\n".join(data["notes"])
+        self.assertIn("Колонок: 3 · Строк: 150", notes)
+        self.assertIn("Пропусков: 4 (0.9%)", notes)
+        self.assertIn("Строк с пропуском: 3 (2.0%)", notes)
+
+    def test_outlier_overview_table_mirrors_shown_screen(self):
+        from apps.api.visual_producers import _outlier_profile_table
+
+        response = self._outlier_response()
+        data = _outlier_profile_table(response)
+        self.assertEqual(data["summary"]["total_outliers"], 5)
+        self.assertEqual(data["column_profiles"], response["columns"])
+        self.assertEqual(
+            data["columns"],
+            ["column", "outlier_count", "bounds", "status", "recommended_method"],
+        )
+        labels = [spec["label"] for spec in data["column_specs"]]
+        self.assertEqual(
+            labels, ["Колонка", "Выбросов", "Границы метода", "Статус", "Рекомендованный метод"],
+        )
+        self.assertEqual(
+            data["rows"],
+            [
+                {"column": "value", "outlier_count": "5 (3.3%)",
+                 "bounds": "-12.35 … 210.79", "status": "Найдены проблемы",
+                 "recommended_method": "IQR (межквартильный размах)"},
+                {"column": "pressure", "outlier_count": "0 (—)", "bounds": "—",
+                 "status": "Пройдено", "recommended_method": "Modified Z-score (MAD)"},
+            ],
+        )
+        self.assertEqual(data["row_count"], 2)
+        notes = "\n".join(data["notes"])
+        self.assertIn("Метод: IQR (межквартильный размах)", notes)
+        self.assertIn("Числовых колонок: 2", notes)
+        self.assertIn("Всего выбросов: 5 (1.7%)", notes)
+        self.assertIn("Затронуто колонок: 1", notes)
+
+    def test_slices_satisfy_print_content_consumers(self):
+        """Прямая регрессия места падения render job: shared presenter
+        строит shared_table, секционный resolver находит каноническую
+        форму контента (раньше оба возвращали None ->
+        missing_section_content)."""
+        from apps.api.print_presenter import _table
+        from apps.api.print_render_payload import _table_content
+
+        from apps.api.visual_producers import (
+            _missing_profile_table,
+            _outlier_profile_table,
+        )
+
+        for data in (_missing_profile_table(self._missing_response()),
+                     _outlier_profile_table(self._outlier_response())):
+            self.assertIsNotNone(_table(data))
+            self.assertIsNotNone(_table_content(data))
+            shared = _table(data)
+            self.assertEqual(len(shared["rows"]), data["row_count"])
+            self.assertEqual(
+                [column["id"] for column in shared["columns"]],
+                [spec["id"] for spec in data["column_specs"]],
+            )
+
+    def test_empty_profiles_do_not_fabricate_canonical_table(self):
+        from apps.api.visual_producers import (
+            _missing_profile_table,
+            _outlier_profile_table,
+        )
+
+        missing = _missing_profile_table({**self._missing_response(), "columns": []})
+        outlier = _outlier_profile_table({**self._outlier_response(), "columns": []})
+        for data in (missing, outlier):
+            self.assertNotIn("rows", data)
+            self.assertNotIn("column_specs", data)
+
+
 if __name__ == "__main__":
     unittest.main()

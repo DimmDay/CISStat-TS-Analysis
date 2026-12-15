@@ -1,0 +1,19 @@
+=== СВОДКА ===
+  PASS  svis-sheet    19.7 c
+  PASS  svis-print    19.0 c
+  PASS  svis-validation-preprocessing    15.1 c
+  PASS  pgv-png-overflow    21.6 c
+  PASS  pgv-png-ssr    11.1 c
+
+ИТОГ: выбранные гейты зелёные
+
+Команда: env -u DATABASE_URL python3 scripts/local_gates.py --only
+svis-validation-preprocessing,svis-print,svis-sheet,pgv-png-overflow,pgv-png-ssr
+--skip-install (DATABASE_URL снят по уроку worklog13; установка deps ранее).
+
+Первая попытка того же списка (--only, с унаследованным
+DATABASE_URL=file:...) дала FAIL svis-print / svis-validation-preprocessing /
+pgv-png-overflow: psycopg.ProgrammingError missing "=" after
+"file:/home/z/my-project/db/custom.db" в тестах, читающих DSN окружения —
+чисто средовая утечка песочницы, к изменению отношения не имеет;
+после env -u DATABASE_URL — все PASS (выше).

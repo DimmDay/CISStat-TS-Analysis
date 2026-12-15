@@ -1,0 +1,26 @@
+Полный jest + сборки + pgv1314cert (15.12.2026, песочница; DATABASE_URL снят).
+
+jest (весь состав test:ci): node node_modules/jest/bin/jest.js
+  --ci --json (3690 тестов) -- 2 skipped, 3688 passed, 0 failed (131.8s).
+  Два прогона штатного test:ci (--maxWorkers=2) в песочнице падали
+  SIGKILL'ом СЛУЧАЙНОГО jest-воркера (OOM песочницы: первый раз
+  ExpandableChartsProvider, второй NavigatorWavesBackground; оба сьюта
+  проходят отдельно: 6/6 и 10/10). Один воркер -- зелёный полный прогон.
+  Новых/изменённых Jest-кейсов нет (изменение Python-only), каталог
+  scripts/pgv1314cert/jest-cases.json НЕ меняется (429).
+
+npm run build --workspace=@cisstat/print-renderer -- exit 0
+npm run typecheck:all -- exit 0
+
+pgv1314cert -- ПОЛНЫЙ официальный вход scripts/pgv1314cert/cifix/
+verify_ci_local.py на Node v22.13.0:
+{"node":"v22.13.0","local_evidence":"/home/z/pgv1314-local-oz2211ab/evidence",
+ "scope":"complete CI procedure, not controls only"}
+10 проверок PASS: workspace_dependencies, renderer_build, pytest
+(SELECTION pgv13/14), print_jest 429/429, typography 18/18,
+windows_parity, routes {"status":"ok","actual_api":293,"inventory_api":293,
+"registry_bindings":297,"inventory_entries":687,"added":[],"missing":[]},
+inventory {"status":"ok","entries":687}, typecheck, web_builds
+(embedded + standalone production).
+Итог: {"state":"PASS","passed":true,"task_certification":{"PGV-13":false,
+"PGV-14":false}} -- certification false по определению локальных проб.

@@ -925,8 +925,95 @@ def _decomposition_cards(response: Mapping[str, Any]) -> dict[str, Any]:
     }
 
 
+# Метки локализации печатных таблиц — те же строки, что рисует экран
+# (packages/ui/components/PreprocessingMissingOverview.tsx
+# STRATEGY_LABEL / PreprocessingOutliersOverview.tsx METHOD_LABEL;
+# детерминированный перенос frozen enum, без науки на export).
+_MISSING_STRATEGY_LABELS = {
+    "none": "—",
+    "drop_rows": "Удалить строки",
+    "median_mode": "Заполнить медианой/модой",
+    "mean_mode": "Заполнить средним/модой",
+    "constant": "Заполнить нулём/Unknown",
+    "interpolate": "Линейная интерполяция",
+    "flag": "Добавить флаг пропуска",
+}
+_OUTLIER_METHOD_LABELS = {
+    "iqr": "IQR (межквартильный размах)",
+    "zscore": "Z-score",
+    "mad": "Modified Z-score (MAD)",
+    "percentile": "Процентильный",
+}
+_FOUND_LABEL = "Найдены проблемы"
+_PASSED_LABEL = "Пройдено"
+
+
+def _share_label(count: Any, pct: Any) -> str:
+    """Ячейка «N (P%)» как pctLabel экрана; неизвестная доля — без
+    выдуманного процента («N (—)»)."""
+    if isinstance(pct, (int, float)) and not isinstance(pct, bool):
+        return f"{count} ({pct:.1f}%)"
+    return f"{count} (—)"
+
+
+def _pct_or_dash(pct: Any) -> str:
+    if isinstance(pct, (int, float)) and not isinstance(pct, bool):
+        return f"{pct:.1f}%"
+    return "—"
+
+
+def _status_label(count: Any) -> str:
+    return _FOUND_LABEL if isinstance(count, int) and count > 0 else _PASSED_LABEL
+
+
+def _missing_profile_print_table(profiles: list) -> dict[str, Any]:
+    """Дефект печати «Предобработки» (UI-приёмка 15.12.2026): срез обзора
+    «Пропуски» без канонической табличной формы ронял render job
+    (missing_section_content -> «Не удалось создать PNG»). Печатная
+    таблица = ПОКАЗАННЫЙ экран PreprocessingMissingOverview: Колонка /
+    Тип / Пропусков / Статус / Рекомендация; метки — карты экрана;
+    сводка остановки — notes секции."""
+    rows: list[dict[str, Any]] = []
+    for item in profiles:
+        if not isinstance(item, Mapping):
+            return {}
+        rows.append({
+            "column": item.get("column"),
+            "dtype": item.get("dtype"),
+            "missing_count": _share_label(item.get("missing_count"), item.get("missing_pct")),
+            "status": _status_label(item.get("missing_count")),
+            "recommendation": _MISSING_STRATEGY_LABELS.get(item.get("recommended_strategy")),
+        })
+    columns = ["column", "dtype", "missing_count", "status", "recommendation"]
+    specs = [
+        _table_spec("column", "Колонка"),
+        _table_spec("dtype", "Тип"),
+        _table_spec("missing_count", "Пропусков"),
+        _table_spec("status", "Статус"),
+        _table_spec("recommendation", "Рекомендация"),
+    ]
+    return {"columns": columns, "column_specs": specs, "rows": rows,
+            "row_count": len(rows)}
+
+
+def _missing_profile_notes(response: Mapping[str, Any]) -> list[str]:
+    """Показанные сводки остановки; неизвестная доля — без процента."""
+    notes = [
+        f"Колонок: {response.get('total_columns')} · Строк: {response.get('total_rows')}",
+        f"Пропусков: {response.get('total_missing')} ({_pct_or_dash(response.get('missing_rate_pct'))})",
+    ]
+    rows_with_missing = response.get("rows_with_missing")
+    if isinstance(rows_with_missing, int):
+        notes.append(
+            f"Строк с пропуском: {rows_with_missing} "
+            f"({_pct_or_dash(response.get('rows_with_missing_pct'))})"
+        )
+    return notes
+
+
 def _missing_profile_table(response: Mapping[str, Any]) -> dict[str, Any]:
-    return {
+    profiles = response.get("columns") or []
+    data: dict[str, Any] = {
         "summary": {
             "total_rows": response.get("total_rows"),
             "total_columns": response.get("total_columns"),
@@ -936,13 +1023,75 @@ def _missing_profile_table(response: Mapping[str, Any]) -> dict[str, Any]:
             "rows_with_missing_pct": response.get("rows_with_missing_pct"),
             "empty_rows": response.get("empty_rows"),
         },
-        "columns": response.get("columns") or [],
+        # прежний ключ 'columns' переименован (конфликт с канонической
+        # формой печати); runtime-потребителей прежнего ключа нет
+        "column_profiles": profiles,
         "row_histogram": response.get("row_histogram") or [],
     }
+    if profiles:
+        data.update(_missing_profile_print_table(profiles))
+    data["notes"] = _missing_profile_notes(response)
+    return data
+
+
+def _outlier_profile_print_table(profiles: list) -> dict[str, Any]:
+    """Печатная таблица остановки «Выбросы» = ПОКАЗАННЫЙ экран
+    PreprocessingOutliersOverview: Колонка / Выбросов / Границы метода /
+    Статус / Рекомендованный метод; границы — два знака, как на экране,
+    отсутствие bounds — честное «—»."""
+    rows: list[dict[str, Any]] = []
+    for item in profiles:
+        if not isinstance(item, Mapping):
+            return {}
+        bounds = item.get("bounds")
+        if isinstance(bounds, Mapping):
+            lower, upper = bounds.get("lower"), bounds.get("upper")
+            bounds_label = (
+                f"{lower:.2f} … {upper:.2f}"
+                if isinstance(lower, (int, float)) and isinstance(upper, (int, float))
+                and not isinstance(lower, bool) and not isinstance(upper, bool)
+                else "—"
+            )
+        else:
+            bounds_label = "—"
+        rows.append({
+            "column": item.get("column"),
+            "outlier_count": _share_label(item.get("outlier_count"), item.get("outlier_pct")),
+            "bounds": bounds_label,
+            "status": _status_label(item.get("outlier_count")),
+            "recommended_method": _OUTLIER_METHOD_LABELS.get(item.get("recommended_method")),
+        })
+    columns = ["column", "outlier_count", "bounds", "status", "recommended_method"]
+    specs = [
+        _table_spec("column", "Колонка"),
+        _table_spec("outlier_count", "Выбросов"),
+        _table_spec("bounds", "Границы метода"),
+        _table_spec("status", "Статус"),
+        _table_spec("recommended_method", "Рекомендованный метод"),
+    ]
+    return {"columns": columns, "column_specs": specs, "rows": rows,
+            "row_count": len(rows)}
+
+
+def _outlier_profile_notes(response: Mapping[str, Any]) -> list[str]:
+    method = _OUTLIER_METHOD_LABELS.get(response.get("method"))
+    notes = []
+    if method:
+        notes.append(f"Метод: {method}")
+    notes.append(f"Числовых колонок: {response.get('total_numeric_columns')}")
+    notes.append(
+        f"Всего выбросов: {response.get('total_outliers')} "
+        f"({_pct_or_dash(response.get('outlier_rate_pct'))})"
+    )
+    affected = response.get("affected_columns")
+    if isinstance(affected, list):
+        notes.append(f"Затронуто колонок: {len(affected)}")
+    return notes
 
 
 def _outlier_profile_table(response: Mapping[str, Any]) -> dict[str, Any]:
-    return {
+    profiles = response.get("columns") or []
+    data: dict[str, Any] = {
         "summary": {
             "total_rows": response.get("total_rows"),
             "total_numeric_columns": response.get("total_numeric_columns"),
@@ -950,8 +1099,14 @@ def _outlier_profile_table(response: Mapping[str, Any]) -> dict[str, Any]:
             "outlier_rate_pct": response.get("outlier_rate_pct"),
             "affected_columns": response.get("affected_columns"),
         },
-        "columns": response.get("columns") or [],
+        # прежний ключ 'columns' переименован (конфликт с канонической
+        # формой печати); runtime-потребителей прежнего ключа нет
+        "column_profiles": profiles,
     }
+    if profiles:
+        data.update(_outlier_profile_print_table(profiles))
+    data["notes"] = _outlier_profile_notes(response)
+    return data
 
 
 def _smoothing_profile(response: Mapping[str, Any]) -> dict[str, Any]:

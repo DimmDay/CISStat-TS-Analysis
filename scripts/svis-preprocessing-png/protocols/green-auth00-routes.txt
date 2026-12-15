@@ -1,0 +1,28 @@
+AUTH00 / AUTH-06 (15.12.2026, после фикса; DATABASE_URL снят):
+
+1) scripts/auth00/inventory.py --check
+   {"status":"ok","counts":{"api":293,...},"entries":687} -- exit 0
+   Обновлены ровно два source_fingerprints изменённых reviewed-источников:
+   apps/api/visual_producers.py
+     5595d8ea... -> c89ef0ca214b02f068c07e1eb64907bcf916c07838e0890eec8e84252f6b3ac3
+   tests/unit/test_svis06_preprocessing_meta.py
+     04b89d2c... -> 29e1abb59c837200df125e5b1dcad8dcce0033a3da189734f6dc0fa00ecd0b08
+   (LF-нормализация, sha256; routes/entries/binding семантика без изменений)
+
+2) unittest discover tests/unit -p "test_auth00*.py" -- Ran 69 tests -- OK
+
+3) scripts/auth06/check_routes.py (AUTH-00 gate)
+   {"status":"ok","actual_api":293,"inventory_api":293,"registry_bindings":297,
+    "inventory_entries":687,"added":[],"missing":[]} -- exit 0
+   РОУТЫ НЕ ЗАТРОНУТЫ: producer-only изменение, новой пары route/binding нет.
+
+4) scripts/auth00/check_committed.py --target index -- ok
+   (613 discovery surfaces; full reviewed inventory/source parity)
+   Порядок: git add изменённых/новых файлов задачи -> INDEX-parity ok ->
+   git reset. Дерево индекса до/после: 4a3fcb58... == HEAD^{tree} 4a3fcb58...
+   (байтовый хеш .git/index меняется stat-кэшем; содержательно дерево
+   восстановлено точно, untracked-файлы задачи не staged).
+
+Примечание: первый прогон check_routes/inventory до обновления fingerprints
+честно падал (Inventory drift: docs/auth00/inventory.json) -- ожидаемый
+drift-контроль, устранён обновлением двух хешей (п.1).

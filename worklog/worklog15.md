@@ -1001,3 +1001,82 @@ requeue/refund старых uncertain/holds; aware baseline/IPC/bundles сохр
 проверенные baseline/inventory/verifier/runtime/helper байты прежние. Основной
 index не изменён; новых untracked data/artifacts нет. Hotfix выдаётся отдельным
 ZIP поверх предыдущего, исходный ZIP с воспроизводимым отказом не подменяется.
+
+---
+
+## Предобработка: «Скачать PNG» — job в очереди падал (15.12.2026)
+
+По заданию тимлида (sync f5e575a) исследован отказ вкладки
+«Предобработка»: все остановки, сервис «Скачать PNG», любая печатная
+форма — PNG в очереди, в «Документах исследования/Визуализации» —
+«Не удалось создать PNG». База f5e575a1; план/точки/риски до кода —
+docs/svis-preprocessing-png/design.md; AGENTS.md соблюдён (TDD, без
+commit/push, без VM-секретов). Предыдущий полный префикс worklog15
+сохранён побайтно.
+
+Репродукция настоящим ASGI (изоляция store'ов, demo
+forecast_monitor_n150, eager freeze всех остановок, экспорт точными
+запросами кнопок: session date выбрана, screen_svg у графиков, identity
+из visual-sources): все 17 view -> 202, job в очереди; worker payload
+builder (код реального воркера) падает ровно на
+preprocessing.missing.overview и preprocessing.outliers.overview —
+missing_section_content -> терминальный failed -> «Не удалось создать
+PNG» (PrintDocumentsPanel: state=failed, код вне overflow/too_large).
+Остальные 15 view — payload OK + SSR ok (скомпилированный htmlWorker,
+verify_ssr.js). Причина: срезы _missing_profile_table/
+_outlier_profile_table несли `columns` как список профилей-словарей без
+канонических `rows` — тот же класс, что у девяти таблиц «Валидации»
+(59849989), но экранная таблица строится из профилей колонок. Сценарий
+без даты сессии даёт честный 409 source_unavailable (refs не
+фабрикуются) — отдельное поведение, в дефект не входит.
+
+Исправление — только apps/api/visual_producers.py, паритет
+валидационного фикса: прежние ключи среза сохранены (summary,
+row_histogram; чтение истории не меняется), список профилей переименован
+`columns` -> `column_profiles` (конфликт с канонической формой;
+runtime-потребителей прежнего ключа нет), добавлена каноническая
+печатная таблица, ЗЕРКАЛЯЩАЯ показанный экран (Колонка/Тип/Пропусков/
+Статус/Рекомендация и Колонка/Выбросов/Границы метода/Статус/
+Рекомендованный метод), метки — карты экрана (STRATEGY_LABEL/
+METHOD_LABEL), «N (P%)»/«N (—)» как pctLabel, границы «l … h»/«—»,
+статусы «Найдены проблемы»/«Пройдено», notes — показанные сводки,
+column_specs — форме _table_spec. Пустой профиль -> каноническая форма
+не добавляется (честный отказ). Никаких DTO/routes/SQL/renderer/UI;
+никакой науки на export; история не переписывается.
+
+TDD: четыре новых теста в существующем
+tests/unit/test_svis06_preprocessing_meta.py (класс
+PreprocessingOverviewPrintTables, входит в gate
+svis-validation-preprocessing и CI Ubuntu/Windows). RED на базе:
+KeyError column_profiles/notes + _table(slice) is None (точное место
+падения render job); после реализации 37/37 OK. Сквозной GREEN: 17/17
+экспорт 202, 17/17 payload OK (у обоих видов секция собрана
+shared_table), 17/17 SSR ok скомпилированным htmlWorker (Node22.13.0).
+
+Гейты: svis-validation-preprocessing/svis-print/svis-sheet/
+pgv-png-overflow/pgv-png-ssr PASS (env -u DATABASE_URL — без него
+psycopg ProgrammingError на file:-DSN, урок worklog13); AUTH00: 69 unit
+OK, inventory --check ok (687), check_routes ok 293/297/687
+added=[]/missing=[] — РОУТЫ НЕ ЗАТРОНУТЫ; check_committed --target
+index ok (613 discovery surfaces) с временным staging и восстановлением
+(дерево индекса 4a3fcb58 == HEAD^{tree}). Fingerprints обновлены ровно
+у двух изменённых reviewed-источников (visual_producers.py,
+test_svis06). Полный jest: 3688 passed/0 failed (два штатных прогона
+test:ci падали SIGKILL случайного воркера — OOM песочницы; оба сьюта
+проходят отдельно; зелёный полный прогон одним воркером). renderer
+build + typecheck:all exit 0. Полный pgv1314cert на Node v22.13.0 —
+PASS: все 10 проверок (print_jest 429/429 — каталог Jest-кейсов не
+менялся, Python-only изменение; pytest SELECTION; typography 18/18;
+CP1252; routes/inventory; typecheck; production builds обеих оболочек),
+task_certification PGV-13/14 false по определению локальных проб.
+
+Тестовые артефакты из checkout вынесены (untracked-объекты
+data/artifacts от локальных прогонов удалены; tracked fixtures прежние),
+репродукция и дампы wire — вне checkout (task-evidence), поставка —
+только файлы манифеста. На VM нужен
+coherent API/web/renderer release по regular_release/08_december_2026.md
+после commit/зелёного CI; команды по одной от read-only статуса; без
+миграций/ENV/issue_access/CU и reset/requeue/refund исторических
+uncertain. UI-приёмка: новая Предобработка -> PNG «Пропуски» и «Выбросы»
+открываются, реквизиты/легенда/notes на месте; старые frozen документы
+ретроспективно не исправляются.

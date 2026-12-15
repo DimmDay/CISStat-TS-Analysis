@@ -1,0 +1,64 @@
+{
+  "task": "SVIS preprocessing PNG — «Пропуски»/«Выбросы» обзорные таблицы роняли render job",
+  "base": "f5e575a12b30b4426ff1426196ad6de72663bc9c",
+  "runtime_change": true,
+  "changed_surface": "api-only (visual_producers.py, два producer-среза)",
+  "vm_rebuild_required": true,
+  "release_mode": "coherent API/web/renderer per regular_release/08_december_2026.md",
+  "migrations": false,
+  "new_routes_or_dto": false,
+  "reissue_access_or_credit": false,
+  "tdd_red_failures": 3,
+  "targeted_gates": [
+    "svis-validation-preprocessing",
+    "svis-print",
+    "svis-sheet",
+    "pgv-png-overflow",
+    "pgv-png-ssr",
+    "auth00",
+    "jest",
+    "pgv1314cert"
+  ],
+  "svis06_module": "37/37 OK (33 прежних + 4 новых PreprocessingOverviewPrintTables)",
+  "end_to_end": "17/17 view Предобработки: 202 -> payload OK -> SSR ok (компилированный htmlWorker, Node22.13.0); оба дефектных вида собирают shared_table",
+  "routes": {
+    "api": 293,
+    "bindings": 297,
+    "entries": 687,
+    "added": [],
+    "missing": [],
+    "counts_changed": false,
+    "affected": false,
+    "inventory_source_fingerprints_changed": [
+      "apps/api/visual_producers.py",
+      "tests/unit/test_svis06_preprocessing_meta.py"
+    ]
+  },
+  "builds": {
+    "renderer_tsc": "pass_local",
+    "embedded_production": "pass_local (pgv1314cert web_builds)",
+    "standalone_production": "pass_local (pgv1314cert web_builds)",
+    "typecheck_all": "pass_local"
+  },
+  "jest": {
+    "full_suite": "3688 passed / 0 failed / 2 skipped (один воркер; два штатных прогона maxWorkers=2 падали SIGKILL случайного воркера из-за OOM песочницы, оба сьюта зелёные отдельно)",
+    "jest_cases_catalog_changed": false
+  },
+  "pgv1314cert": {
+    "node": "v22.13.0",
+    "state": "PASS",
+    "checks": ["workspace_dependencies", "renderer_build", "pytest", "print_jest 429/429", "typography 18/18", "windows_parity", "routes", "inventory", "typecheck", "web_builds"],
+    "task_certification": false
+  },
+  "sandbox_boundaries": {
+    "database_url": "unset via env -u (worklog13 lesson; без него psycopg ProgrammingError на file:-DSN)",
+    "native_chromium_png": "blocked_missing_browser_binary (native gates остаются CI/VM)",
+    "teamlead_node22_rerun": "рекомендован для финального протокола"
+  },
+  "out_of_scope": "409 source_unavailable при не выбранной дате сессии — честный отказ по проекту (refs не фабрикуются), не входит в дефект",
+  "legacy_artifacts_untouched": true,
+  "worklog": "worklog/worklog15.md",
+  "manifest": "scripts/svis-preprocessing-png/files.txt",
+  "zip": "cisstat-preprocessing-png.zip",
+  "commit_push_by_agent": false
+}

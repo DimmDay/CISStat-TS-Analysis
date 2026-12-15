@@ -1,0 +1,19 @@
+Сквозная ревалидация после фикса (реальный ASGI, TestClient, изоляция
+_CISSTAT_DATA_DIR; session date выбрана как у пользователя; screen_svg для
+графиков; identity из visual-sources; quota-cleanup отменой job).
+
+Экспорт: 17/17 view -> 202, job в очереди.
+Worker payload builder (код реального воркера): 17/17 OK, у обоих бывших
+отказов секция main собрана shared_table:
+  preprocessing.missing.overview  [["main","html_table","shared_table"]]
+  preprocessing.outliers.overview [["main","html_table","shared_table"]]
+
+Компилированный htmlWorker (verify_ssr.js: validateRenderPayload +
+renderHtmlInWorker, apps/print-renderer/dist, Node22.13.0): 17/17 SSR ok,
+включая оба починенных вида:
+  preprocessing.missing.overview  ssr ok html_bytes=9342
+  preprocessing.outliers.overview ssr ok html_bytes=8869
+  (остальные 15 — как до фикса: mixed-сайты, heatmap, cards, svg_xml)
+
+Вывод: ни один view вкладки «Предобработка» больше не создаёт
+терминально-упавший PNG job; «Не удалось создать PNG» устранён.
