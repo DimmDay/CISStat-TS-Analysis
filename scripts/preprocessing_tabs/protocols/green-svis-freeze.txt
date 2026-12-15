@@ -1,0 +1,145 @@
+=== ГЕЙТ svis-freeze (svis_freeze.yml freeze/identity) — SVIS-09 exact accepted-source freeze and history compatibility: response-bound result_ref/context/data_revision captured at display time (no fresh proof at click) with resolved display selection validated against the view allowlist BEFORE artifact creation, early binding checks against the frozen result (stale UI race -> 409 context_changed with zero artifacts, unknown selection key -> 422), honest binding marker response_bound|latest, versioned print identity pgv.print_identity/2 covering profile/selection/full SVG sha256/presentation+builder+layout versions/pinned renderer env with repeat-identical no-duplicate and byte-identical legacy v1 keys, complete frozen snapshot (warnings/counts/legend/provenance from durable facts, computed_at unknown never replaced by export time), shared validator parity with honest legacy absence
+    $ /workspace/scratch/93079fe40610/tooling/python/bin/python -m unittest tests.unit.test_svis09_print_identity tests.api.test_svis09_export_binding_http -v
+test_legacy_key_format_unchanged (tests.unit.test_svis09_print_identity.LegacyProducerKeyCompat.test_legacy_key_format_unchanged) ... ok
+test_legacy_svg_key_format_unchanged (tests.unit.test_svis09_print_identity.LegacyProducerKeyCompat.test_legacy_svg_key_format_unchanged) ... ok
+test_v2_key_derives_from_identity_digest (tests.unit.test_svis09_print_identity.LegacyProducerKeyCompat.test_v2_key_derives_from_identity_digest) ... ok
+test_v2_key_stable_on_repeat (tests.unit.test_svis09_print_identity.LegacyProducerKeyCompat.test_v2_key_stable_on_repeat) ... ok
+test_deterministic_digest (tests.unit.test_svis09_print_identity.PrintIdentityContract.test_deterministic_digest) ... ok
+test_hidden_series_changes_identity (tests.unit.test_svis09_print_identity.PrintIdentityContract.test_hidden_series_changes_identity) ... ok
+test_identity_payload_fields (tests.unit.test_svis09_print_identity.PrintIdentityContract.test_identity_payload_fields) ... ok
+test_profile_change_changes_identity (tests.unit.test_svis09_print_identity.PrintIdentityContract.test_profile_change_changes_identity) ... ok
+test_renderer_env_change_changes_identity (tests.unit.test_svis09_print_identity.PrintIdentityContract.test_renderer_env_change_changes_identity) ... ok
+test_result_content_change_changes_identity (tests.unit.test_svis09_print_identity.PrintIdentityContract.test_result_content_change_changes_identity) ... ok
+test_selection_change_changes_identity (tests.unit.test_svis09_print_identity.PrintIdentityContract.test_selection_change_changes_identity) ... ok
+test_versions_pinned (tests.unit.test_svis09_print_identity.PrintIdentityContract.test_versions_pinned) ... ok
+test_allowlist_from_registry (tests.unit.test_svis09_print_identity.SelectionAllowlist.test_allowlist_from_registry) ... ok
+test_unknown_view_honest_empty (tests.unit.test_svis09_print_identity.SelectionAllowlist.test_unknown_view_honest_empty) ... ok
+test_validate_selection_accepts_registry_keys (tests.unit.test_svis09_print_identity.SelectionAllowlist.test_validate_selection_accepts_registry_keys) ... ok
+test_validate_selection_none_passes (tests.unit.test_svis09_print_identity.SelectionAllowlist.test_validate_selection_none_passes) ... ok
+test_validate_selection_rejects_unknown_key (tests.unit.test_svis09_print_identity.SelectionAllowlist.test_validate_selection_rejects_unknown_key) ... ok
+test_binding_marker_latest_honest (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_binding_marker_latest_honest) ... ok
+test_binding_marker_response_bound (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_binding_marker_response_bound) ... ok
+test_computed_at_unknown_not_replaced_by_export_time (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_computed_at_unknown_not_replaced_by_export_time) ... ok
+test_counts_legend_absent_honest_null (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_counts_legend_absent_honest_null) ... ok
+test_counts_legend_honest_lift (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_counts_legend_honest_lift) ... ok
+test_print_identity_embedded (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_print_identity_embedded) ... ok
+test_provenance_from_durable_facts (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_provenance_from_durable_facts) ... ok
+test_selection_values_merged_honestly (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_selection_values_merged_honestly) ... ok
+test_warnings_absent_honest_empty (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_warnings_absent_honest_empty) ... ok
+test_warnings_carried_from_frozen_fact (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_warnings_carried_from_frozen_fact) ... ok
+test_missing_result_ref_is_honest_409_not_latest (tests.api.test_svis09_export_binding_http.TestBindingBeforeArtifact.test_missing_result_ref_is_honest_409_not_latest) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/starlette/testclient.py:445: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  return super().request(
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 409 Conflict"
+ok
+test_stale_expected_revision_conflicts_without_artifact (tests.api.test_svis09_export_binding_http.TestBindingBeforeArtifact.test_stale_expected_revision_conflicts_without_artifact) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/starlette/testclient.py:445: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  return super().request(
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 409 Conflict"
+ok
+test_unknown_selection_key_rejected_before_artifact (tests.api.test_svis09_export_binding_http.TestBindingBeforeArtifact.test_unknown_selection_key_rejected_before_artifact) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 422 Unprocessable Entity"
+ok
+test_legacy_v1_snapshot_untouched_after_new_export (tests.api.test_svis09_export_binding_http.TestHistoricalCompatibility.test_legacy_v1_snapshot_untouched_after_new_export) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+ok
+test_profile_change_creates_new_snapshot (tests.api.test_svis09_export_binding_http.TestResponseBoundRepeat.test_profile_change_creates_new_snapshot) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+ok
+test_repeat_identical_request_reuses_snapshot (tests.api.test_svis09_export_binding_http.TestResponseBoundRepeat.test_repeat_identical_request_reuses_snapshot) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+ok
+test_selection_change_creates_new_snapshot (tests.api.test_svis09_export_binding_http.TestResponseBoundRepeat.test_selection_change_creates_new_snapshot) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+ok
+test_counts_legend_honest_lift (tests.api.test_svis09_export_binding_http.TestSnapshotHonesty.test_counts_legend_honest_lift) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+ok
+test_legacy_latest_marker_honest (tests.api.test_svis09_export_binding_http.TestSnapshotHonesty.test_legacy_latest_marker_honest) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+ok
+test_response_bound_marker_and_identity_embedded (tests.api.test_svis09_export_binding_http.TestSnapshotHonesty.test_response_bound_marker_and_identity_embedded) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+ok
+test_snapshot_completeness_frozen_facts (tests.api.test_svis09_export_binding_http.TestSnapshotHonesty.test_snapshot_completeness_frozen_facts) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 2.849s
+
+OK
+    $ node node_modules/jest/bin/jest.js --runInBand --runTestsByPath packages/ui/lib/visualExports.svis09.test.ts packages/ui/components/svis09-export-wiring.test.tsx packages/ui/components/upload-panel-chart-refresh.test.tsx
+(node:875) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Test Suites: 3 passed, 3 total
+Tests:       19 passed, 19 total
+Snapshots:   0 total
+Time:        6.477 s
+Ran all test suites within paths "packages/ui/lib/visualExports.svis09.test.ts", "packages/ui/components/svis09-export-wiring.test.tsx", "packages/ui/components/upload-panel-chart-refresh.test.tsx".
+--- svis-freeze: PASS (10.6 c)

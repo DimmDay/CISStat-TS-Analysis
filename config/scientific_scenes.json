@@ -1,6 +1,6 @@
 {
   "schema_version": "pgv.scientific_scene_inventory/1",
-  "inventory_version": "sv00-b6b2c5e73348b9fa",
+  "inventory_version": "sv00-28a1951fefc89b7e",
   "generated_from": "packages/ui/lib/scientificScenes.ts",
   "pgv_task": "SVIS-00",
   "acceptance_ladder": [
@@ -1793,6 +1793,7 @@
       "response_source": "pgv-03/preprocessing_profile",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.missing.overview]",
       "view_params": [
+        "preprocessing_tab",
         "selected_column",
         "denominators"
       ],
@@ -1846,6 +1847,7 @@
       "response_source": "pgv-03/preprocessing_profile",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.missing.coverage_matrix]",
       "view_params": [
+        "preprocessing_tab",
         "bins",
         "row_window"
       ],
@@ -1887,6 +1889,7 @@
       "response_source": "pgv-03/preprocessing_profile",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.missing.correlation]",
       "view_params": [
+        "preprocessing_tab",
         "selected_column",
         "indicator_column"
       ],
@@ -1926,6 +1929,7 @@
       "response_source": "pgv-03/preprocessing_profile",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.outliers.overview]",
       "view_params": [
+        "preprocessing_tab",
         "method",
         "strategy",
         "denominators"
@@ -1979,6 +1983,7 @@
       "response_source": "pgv-03/preprocessing_profile",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.outliers.series_profile]",
       "view_params": [
+        "preprocessing_tab",
         "method",
         "strategy",
         "selected_column"
@@ -2042,6 +2047,7 @@
       "response_source": "pgv-03/preprocessing_profile",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.regularity.overview]",
       "view_params": [
+        "preprocessing_tab",
         "per_entity"
       ],
       "required_refs": [
@@ -2082,6 +2088,7 @@
       "response_source": "pgv-03/preprocessing_profile",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.regularity.gap_map]",
       "view_params": [
+        "preprocessing_tab",
         "per_entity"
       ],
       "required_refs": [
@@ -2133,6 +2140,7 @@
       "response_source": "pgv-03/preprocessing_decomposition",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.decomposition.overview]",
       "view_params": [
+        "preprocessing_tab",
         "model",
         "period",
         "selected_column"
@@ -2187,6 +2195,7 @@
       "response_source": "pgv-03/preprocessing_variance",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.variance_stab.series]",
       "view_params": [
+        "preprocessing_tab",
         "selected_method",
         "lambda_value"
       ],
@@ -2240,6 +2249,7 @@
       "response_source": "pgv-03/preprocessing_variance",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.variance_stab.rolling]",
       "view_params": [
+        "preprocessing_tab",
         "selected_method",
         "window"
       ],
@@ -2292,6 +2302,7 @@
       "response_source": "pgv-03/preprocessing_variance",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.variance_stab.methods]",
       "view_params": [
+        "preprocessing_tab",
         "selected_method"
       ],
       "required_refs": [
@@ -2342,6 +2353,7 @@
       "response_source": "pgv-03/preprocessing_variance",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.variance_stab.distribution]",
       "view_params": [
+        "preprocessing_tab",
         "selected_method",
         "bins"
       ],
@@ -2394,6 +2406,7 @@
       "response_source": "pgv-03/preprocessing_variance",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.variance_stab.diagnostics]",
       "view_params": [
+        "preprocessing_tab",
         "selected_method"
       ],
       "required_refs": [
@@ -2444,6 +2457,7 @@
       "response_source": "pgv-03/preprocessing_smoothing",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.smoothing.overview]",
       "view_params": [
+        "preprocessing_tab",
         "method",
         "window",
         "selected_column"
@@ -2498,6 +2512,7 @@
       "response_source": "pgv-03/preprocessing_stationarity",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.stationarity.overview]",
       "view_params": [
+        "preprocessing_tab",
         "test",
         "selected_column"
       ],
@@ -2585,6 +2600,7 @@
       "response_source": "pgv-03/preprocessing_spectral",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.spectral.periodogram]",
       "view_params": [
+        "preprocessing_tab",
         "window",
         "selected_column"
       ],
@@ -2673,6 +2689,7 @@
       "response_source": "pgv-03/preprocessing_feature_eng",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.feature_eng.overview]",
       "view_params": [
+        "preprocessing_tab",
         "feature_family",
         "selected_column"
       ],
@@ -2759,6 +2776,7 @@
       "response_source": "pgv-03/preprocessing_scaling",
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[preprocessing.scaling.overview]",
       "view_params": [
+        "preprocessing_tab",
         "scaler",
         "selected_column"
       ],
@@ -2846,6 +2864,7 @@
       "response_source": "pgv-04/passport_checkpoint",
       "semantic_owner": "apps/api/passport_checkpoints.py::build_passport_checkpoint_payload",
       "view_params": [
+        "preprocessing_tab",
         "passport_stage"
       ],
       "required_refs": [
@@ -2888,6 +2907,7 @@
       "response_source": "pgv-13/p02_comparison",
       "semantic_owner": "apps/api/passport_comparison.py::compare_passports_via_engine",
       "view_params": [
+        "preprocessing_tab",
         "from_stage",
         "to_stage"
       ],

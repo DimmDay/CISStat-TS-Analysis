@@ -2632,7 +2632,15 @@ def get_dataset_missing_distribution(
         result = missing_distribution_comparison(session.dataframe, value_column, indicator_column)
     except ValueError as ex:
         raise HTTPException(status_code=422, detail=str(ex)) from ex
-    return DatasetMissingDistributionResponse(**result)
+    payload = DatasetMissingDistributionResponse(**result)
+
+    _promotion.notify_visual_result(
+        request, session, view_ids=("preprocessing.missing.overview",),
+        response=payload.model_dump(mode="json"),
+        params={**{"value_column": value_column, "column": value_column, "indicator_column": indicator_column, "units": _trusted_units_out(session, value_column).model_dump(mode="json")}, "preprocessing_source_id": "missing-distribution"},
+        http_response=response,
+    )
+    return payload
 
 
 @router.post("/dataset/missing-corrections", response_model=DatasetMissingCorrectionResponse)
@@ -3468,11 +3476,19 @@ def get_dataset_outlier_histogram(
     param = (param_low, param_high) if method == "percentile" and param_low is not None and param_high is not None else None
     bins = build_histogram(series.dropna())
     bounds = method_bounds(series, method, param)
-    return DatasetOutlierHistogramResponse(
+    payload = DatasetOutlierHistogramResponse(
         bins=[OutlierHistogramBinOut(**item) for item in bins],
         bounds=OutlierBoundsOut(**bounds) if bounds else None,
         units=_trusted_units_out(session, column),  # SVIS-06
     )
+
+    _promotion.notify_visual_result(
+        request, session, view_ids=("preprocessing.outliers.series_profile",),
+        response=payload.model_dump(mode="json"),
+        params={**{"column": column, "method": method, "param_low": param_low, "param_high": param_high}, "preprocessing_source_id": "outlier-histogram"},
+        http_response=response,
+    )
+    return payload
 
 
 @router.get("/dataset/outlier-density", response_model=DatasetOutlierDensityResponse)
@@ -3489,10 +3505,18 @@ def get_dataset_outlier_density(column: str, request: Request, response: Respons
     if not pd.api.types.is_numeric_dtype(session.dataframe[column]):
         raise HTTPException(status_code=422, detail=f"Колонка '{column}' не числовая")
     points = build_kde(session.dataframe[column].dropna())
-    return DatasetOutlierDensityResponse(
+    payload = DatasetOutlierDensityResponse(
         points=points,
         units=_trusted_units_out(session, column),  # SVIS-06
     )
+
+    _promotion.notify_visual_result(
+        request, session, view_ids=("preprocessing.outliers.series_profile",),
+        response=payload.model_dump(mode="json"),
+        params={**{"column": column}, "preprocessing_source_id": "outlier-density"},
+        http_response=response,
+    )
+    return payload
 
 
 @router.get("/dataset/outlier-boxplot", response_model=DatasetOutlierBoxplotResponse)
@@ -3522,12 +3546,20 @@ def get_dataset_outlier_boxplot(
     param = (param_low, param_high) if method == "percentile" and param_low is not None and param_high is not None else None
     mask = detect_outlier_mask(series, method, param)
     groups = outlier_boxplot_groups(series, mask)
-    return DatasetOutlierBoxplotResponse(
+    payload = DatasetOutlierBoxplotResponse(
         column=column,
         outliers=OutlierBoxplotGroupOut(**groups["outliers"]) if groups["outliers"] else None,
         normal=OutlierBoxplotGroupOut(**groups["normal"]) if groups["normal"] else None,
         units=_trusted_units_out(session, column),  # SVIS-06
     )
+
+    _promotion.notify_visual_result(
+        request, session, view_ids=("preprocessing.outliers.series_profile",),
+        response=payload.model_dump(mode="json"),
+        params={**{"column": column, "method": method, "param_low": param_low, "param_high": param_high}, "preprocessing_source_id": "outlier-boxplot"},
+        http_response=response,
+    )
+    return payload
 
 
 @router.get("/dataset/inclusion-profile", response_model=DatasetInclusionProfileResponse)
@@ -3948,7 +3980,15 @@ def get_dataset_preprocessing_regularity_intervals(
     if session.dataframe is None:
         raise HTTPException(status_code=404, detail="В сессии нет активного датасета")
     result = regularity_intervals(session.dataframe, rules=None, group=group)
-    return DatasetRegularityIntervalsResponse(**result)
+    payload = DatasetRegularityIntervalsResponse(**result)
+
+    _promotion.notify_visual_result(
+        request, session, view_ids=("preprocessing.regularity.gap_map",),
+        response=payload.model_dump(mode="json"),
+        params={**{"group": group}, "preprocessing_source_id": "regularity-intervals"},
+        http_response=response,
+    )
+    return payload
 
 
 @router.get(

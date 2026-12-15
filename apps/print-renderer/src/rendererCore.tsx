@@ -1,3 +1,4 @@
+import preprocessingCatalog from "../../../config/preprocessing_print_scenes.json";
 // apps/print-renderer/src/rendererCore.tsx
 //
 // PGV-08 — Sandboxed renderer container: ЧИСТОЕ ЯДРО рендерера
@@ -160,6 +161,11 @@ export function validateRenderPayload(raw: unknown): {
   if (typeof snapshot !== "object" || snapshot === null) {
     out.push(violation("missing_field", "snapshot", "frozen snapshot (PGV-01) обязателен"));
     return { violations: out, payload: null };
+  }
+  const display=(snapshot as any).display;
+  if(display?.presentation_version != null){
+    const scene=preprocessingCatalog.scenes.find(s=>s.view_id===(snapshot as any).view_id && s.tab===(snapshot as any).selection?.values?.preprocessing_tab);
+    if(display.presentation_version!==preprocessingCatalog.version || !scene || JSON.stringify(display.sections?.map((s:any)=>s.renderer_kind))!==JSON.stringify(scene.kinds)) out.push(violation("invalid_payload","snapshot.display","unknown preprocessing presentation or incomplete tab composition"));
   }
   const scienceError= scienceSheetError(snapshot);
   if(scienceError)out.push(violation("invalid_payload","snapshot.print.layout_version",scienceError));

@@ -1080,3 +1080,127 @@ coherent API/web/renderer release по regular_release/08_december_2026.md
 uncertain. UI-приёмка: новая Предобработка -> PNG «Пропуски» и «Выбросы»
 открываются, реквизиты/легенда/notes на месте; старые frozen документы
 ретроспективно не исправляются.
+
+---
+
+## SVIS — PNG активной вкладки всех остановок Предобработки (15.12.2026)
+
+Задание тимлида: синхронизироваться до exact main
+4ab1d304ebf3f15c57ea9f84265bc2fc37a5cec4; PNG выбранной вкладки одной
+остановки, со всеми её подграфиками и метаданными. Работа велась в отдельном
+worktree, прежний dirty checkout сохранён; предыдущий полный префикс журнала
+проверен побайтно (90618 bytes). AGENTS.md: план/точки/риски до кода,
+TDD RED→GREEN, route/build gates, ZIP changed/new, VM регламент. Commit/push
+и production/VM-действия не выполнялись; секреты не запрашивались.
+
+### Исследование и репродукция
+
+Инвентаризированы 10 остановок и46 вкладок: Пропуски4, Выбросы5,
+Регулярность3, Декомпозиция4, Стабилизация дисперсии5, Сглаживание5,
+Стационарность5, Спектральный анализ5, Генерация признаков5, Масштабирование5.
+Полный знаменатель/сопоставление endpoint/view_id —
+config/preprocessing_print_scenes.json и docs/preprocessing-tabs/scene-map.md.
+Показанный в задании документ — EDA histogram; отдельно исправление EDA
+этой задачей не заявляется.
+
+На4ab1d30 UI экспортировал overview view_id и первый SVG контейнера,
+не называл вкладку; у методов/диагностики графического SVG могло не быть,
+у составных вкладок захватывался лишь первый график. Состояние queued кнопки
+переживало переключение. Пять отдельных raw endpoints (missing-distribution,
+outlier histogram/density/boxplot, regularity-intervals) не freeze'ились;
+profile adapters теряли кандидатов, спектры, ACF и прочие поля подвидов.
+RED HTTP и UI зафиксированы в scripts/preprocessing_tabs/protocols/: сервер
+не принимает preprocessing_tab, raw response без frozen identity, клики вкладок
+не создают требуемый запрос и не имеют честного disabled состояния.
+Предыдущий фикс двух overview-таблиц не закрывал этот контур46 вкладок.
+
+### Решение
+
+* Версионированный каталог pgv.preprocessing_scene/1 использует существующие
+  view IDs/URL/DTO и scoped selection preprocessing_tab. Версия композиции
+  и точный состав секций валидируются Python, TS и compiled renderer.
+* В момент фактического response захватывается полный frozen
+  pgv.preprocessing_source/1: response, source_id, параметры, доверенные units,
+  date/counts/observed coverage. Версия/source входят в params/result_ref ДО
+  eager/lazy freeze: immutable старые артефакты не конфликтуют и не меняются.
+  Пропущенные notifications добавлены на прежние raw routes.
+* UI атомарно сохраняет identity из заголовков ТОГО ЖЕ ответа. Одна общая
+  кнопка отправляет активную вкладку и точные result_ref/context/revision;
+  загрузка/ошибка без актуального identity — disabled с причиной. Late raw
+  response не подменяет текущий tab. Expanded response хранится вместе с
+  identity в существующем detail cache; collapse возвращает compact binding.
+  Новый tab/response снова доступен после queued. Никакого GET науки на клик.
+* Чистый presenter проецирует сохранённые факты в fixed-size SVG, таблицы,
+  матрицы: линии/столбцы/scatter, готовые boxplot-квантили и N, CWT с
+  edge-affected opacity, правые шкалы для преобразований, p-value/ACF/interval
+  references. Нет повторного сглаживания/FFT/KDE/расчёта статистик. Печать
+  больше не использует маленький screen SVG. Остаток+ACF, FFT+periodogram,
+  Welch+полосы, stationarity series/rolling, distribution before/after —
+  обе панели. Null остаётся gap/NA, ноль остаётся нулём; отсутствующие
+  размерности мощности/плотности честно unknown. Метод/настройки, выбранный
+  признак, date/counts/ranges получаются из frozen фактов.
+* Старые snapshot/wire/presenter paths остаются прежними. Несовпадающий
+  source либо legacy без полного source →409 source_unavailable; неизвестный
+  tab →422. Запрос с повторными входами идемпотентен, разные tabs независимы.
+* API и web Dockerfile явно копируют каталог, API build guard проверяет46 сцен;
+  renderer уже COPY config/. Для этой границы отдельный RED (два отсутствующих
+  COPY) и GREEN (три asset теста). Без этого локальная сборка не доказывала бы
+  работоспособность образов на VM.
+
+### Проверки и reviewed metadata
+
+Существующий svis-validation-preprocessing/CI Ubuntu+Windows расширен:
+60 Python тестов (включая5 новых настоящих HTTP тестов и3 image-assets),
+60 Jest проверок в4 suites, build renderer, новый verify.py --check:
+actual HTTP upload →19 источников →46 export/snapshot → реальный worker
+payload builder → compiled renderer SSR. Проверены все46 вкладок и84
+negative controls (неизвестная версия, потерянная companion panel,
+нечисловой факт), empty states. Отдельно UI corpus15 suites/217 tests;
+последний binding corpus4 tests включает expanded/collapse и late raw response.
+Точные значения residual/ACF, rolling normalized fields, FFT frequency/power и
+coverage проверяются напрямую против показанного response. Все эти scoped
+проверки прошли; история/identity/CAS проходят существующие SVIS gates.
+
+AUTH00:293 API routes /297 registry bindings /687 entries, added/missing=[];
+policy/admission/resource/path/method/dependencies прежние. В route-review.json
+54 line-evidence shifts и один новый AST direct_guard_mentions:
+_trusted_units_out(session,value_column).model_dump — сериализация units DTO,
+не новая авторизация. После явного review обновлён ARP08 entries pin;
+wire7 маршрутов/32 схемы/40 SQL и сам verifier не менялись. Перегенерирован
+AUTH00 fingerprint ПОСЛЕ pin (иначе возникал Inventory drift). Предварительные
+красные metadata-gates устранены, протокол финального прогона приложен.
+Visual registry twin (включая вычисляемый PGV16 registry_version) пересоздан штатным
+export_registry.ts; Scientific scenes twin и24 mutation-version fixtures пересозданы штатными
+генераторами, denominator/ожидаемые negative codes прежние. PGV1314 Jest
+каталог не расширялся: новых tests в print selection нет.
+
+Заключительный Node22 CI-parity прогон — протокол scripts/preprocessing_tabs/protocols/sealed-ci/summary.json;
+итог PASS: все10 checks exit0,188 pytest +81 subtests,429 print Jest,18
+typography checks, CP1252/parity, routes/inventory/typecheck и обе production
+сборки. Полный набор команд и границы подтверждения внесены в delivery protocol. Первая production-сборка поймала неверный порядок use client в
+изменённом хуке; исправлено. Финальная сборка выполняется для обеих оболочек.
+AUTH00 Git snapshot проверяется на INDEX отдельного worktree; staging здесь
+только для проверки поставки, commit/ref/main не создавались и не менялись.
+
+Нативный PNG/Chromium здесь НЕ подтверждён: системный chromium — wrapper без
+исполняемого /usr/lib/chromium/chromium; pinned Chromium1200 download завершился
+HTTP400. SSR/геометрия/контроль моделей не выдаются за native PNG или VM/Windows
+сертификат. Нужна функциональная native-приёмка46 вкладок на VM; PGV13/14
+production task_certification остаётся false, исторические holds не изменены.
+
+### Поставка и VM
+
+ZIP только changed/new текущей задачи, полный журнал, scripts/preprocessing_tabs/
+files.txt и протоколы. До выдачи: manifest safety/CRC/byte parity и clean
+archive4ab1d30 + ZIP overlay. Пути всех файлов — files.txt.
+Дизайн/инвентарь/review/поставка/VM — docs/preprocessing-tabs/.
+Необходим coherent rebuild API/web/renderer по regular_release/08_december_2026.md
+после нового commit тимлида и полного зелёного CI. Команды/критерии по одному
+блоку — docs/preprocessing-tabs/vm.md. Новый bundle, сохранённый ordered baseline,
+IPC, A/B, candidate kill/recreate, preflight, drain, stop publishers, apply,
+live/HTTP/UI46. DDL/миграций/новых ENV/секретов нет; aware rollback, uncertain и
+финансовые holds сохраняются, reset/requeue/refund не выполнять.
+
+Финальная выдача: `docs/preprocessing-tabs/verification.json`; metadata gates
+PGV16/SVIS-scenes/admin-resources/AUTH00 — PASS. Итоговый manifest и clean
+overlay/CRC/byte parity проверены перед публикацией ZIP.

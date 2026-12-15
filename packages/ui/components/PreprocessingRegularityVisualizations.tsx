@@ -1,4 +1,5 @@
 "use client";
+import {usePreprocessingSource,type PreprocessingIdentityCallback} from "../hooks/usePreprocessingSource";
 import { apiFetch } from "../lib/browserTransport";
 
 // packages/ui/components/PreprocessingRegularityVisualizations.tsx
@@ -22,7 +23,7 @@ import { apiFetch } from "../lib/browserTransport";
 // FastAPI игнорирует -- бэкенд не меняется.
 
 import { useEffect, useRef, useState } from "react";
-import { VisualExportButton } from "./VisualExportButton";
+
 import { serializeChartSvgSafe } from "../lib/serializeChartSvg";
 import {
   Bar, BarChart, CartesianGrid, ReferenceLine, ResponsiveContainer,
@@ -62,32 +63,6 @@ async function responseDetail(response: Response): Promise<string> {
   return `Не удалось загрузить график (HTTP ${response.status})`;
 }
 
-function useRegularityChartFetch<T>(path: string): { data: T | null; loading: boolean; error: string | null } {
-  const [data, setData] = useState<T | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    let active = true;
-    setLoading(true);
-    setError(null);
-    void (async () => {
-      try {
-        const response = await apiFetch(sessionApiUrl(path), { credentials: "include" });
-        if (!response.ok) throw new Error(await responseDetail(response));
-        const json: T = await response.json();
-        if (active) setData(json);
-      } catch (caught) {
-        if (active) setError(caught instanceof Error ? caught.message : "Не удалось загрузить график");
-      } finally {
-        if (active) setLoading(false);
-      }
-    })();
-    return () => { active = false; };
-  }, [path]);
-
-  return { data, loading, error };
-}
 
 function ChartStatus({ loading, error }: { loading: boolean; error: string | null }) {
   if (loading) return <div className="flex min-h-0 flex-1 items-center justify-center text-sm text-neutral-400">Загрузка графика…</div>;
@@ -104,10 +79,9 @@ interface IntervalsResponse {
   threshold_seconds: number | null;
 }
 
-export function RegularityIntervalsChart({ refreshKey = 0 }: { refreshKey?: number }) {
-  const { data, loading, error } = useRegularityChartFetch<IntervalsResponse>(
-    `/dataset/preprocessing/regularity-intervals?revision=${refreshKey}`
-  );
+export function RegularityIntervalsChart({ onExportIdentity, refreshKey = 0 }: { onExportIdentity?:PreprocessingIdentityCallback; refreshKey?: number }) {
+  const { data, loading, error } = usePreprocessingSource<IntervalsResponse>(
+    `/dataset/preprocessing/regularity-intervals?revision=${refreshKey}`, onExportIdentity);
   if (loading || error) return <ChartStatus loading={loading} error={error} />;
   if (!data || data.bins.length === 0) return <div className="flex min-h-0 flex-1 items-center justify-center text-sm text-neutral-500">Недостаточно данных для гистограммы интервалов.</div>;
 
@@ -158,11 +132,10 @@ interface TimelineResponse {
   truncated: boolean;
 }
 
-export function RegularityTimelineChart({ refreshKey = 0 }: { refreshKey?: number }) {
+export function RegularityTimelineChart({ onExportIdentity, refreshKey = 0 }: { onExportIdentity?:PreprocessingIdentityCallback; refreshKey?: number }) {
   const exportSectionRef = useRef<HTMLDivElement>(null);
-  const { data, loading, error } = useRegularityChartFetch<TimelineResponse>(
-    `/dataset/preprocessing/regularity-timeline?revision=${refreshKey}`
-  );
+  const { data, loading, error } = usePreprocessingSource<TimelineResponse>(
+    `/dataset/preprocessing/regularity-timeline?revision=${refreshKey}`, onExportIdentity);
   if (loading || error) return <ChartStatus loading={loading} error={error} />;
   if (!data || data.events.length === 0) {
     return <div className="flex min-h-0 flex-1 items-center justify-center text-sm text-green-700">Нарушений не найдено — событий для таймлайна нет.</div>;
@@ -178,7 +151,7 @@ export function RegularityTimelineChart({ refreshKey = 0 }: { refreshKey?: numbe
 
   return (
     <div ref={exportSectionRef} data-testid="export-chart-container" className="flex min-h-0 flex-1 flex-col p-3">
-      <VisualExportButton viewId="preprocessing.regularity.gap_map" label="Скачать PNG: таймлайн событий" compact getScreenSvg={() => serializeChartSvgSafe(() => exportSectionRef.current)} />
+
       <p className="mb-2 shrink-0 text-xs text-neutral-500">
         Расположение нарушений во времени{data.entity_column ? " (все сущности на одной оси)" : ""}. Кластер в одном периоде — разовый сбой источника; разброс по всему ряду — системная проблема.
       </p>

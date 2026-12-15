@@ -14,7 +14,8 @@ import { ExpandableChartPanel } from "./ExpandableChartPanel";
 import { ExpandableChartsProvider } from "./ExpandableChartsProvider";
 import { useExpandableChartState } from "../hooks/useExpandableChart";
 
-import { VisualExportButton } from "./VisualExportButton";
+import {PreprocessingTabExport,usePreprocessingTabIdentity} from "./PreprocessingTabExport";
+import {readPreprocessingResponse,type PreprocessingResponseIdentity} from "../lib/preprocessingScenes";
 export interface OutlierBounds {
   lower: number;
   upper: number;
@@ -31,7 +32,7 @@ export interface OutlierProfileItem {
   insufficient_sample: boolean;
 }
 
-export interface OutlierProfileResponse {
+export interface OutlierProfileResponse extends PreprocessingResponseIdentity {
   rule_source: "system" | "not_applicable";
   mode: "auto" | "enabled" | "disabled";
   status: "done" | "warning" | "pending" | "skipped";
@@ -140,6 +141,7 @@ function PreprocessingOutliersOverviewInner({
   const [error, setError] = useState<string | null>(null);
   const [activeView, setActiveView] = useState<OutliersView>("table");
   const { expandedChartId } = useExpandableChartState();
+  const tabSource=usePreprocessingTabIdentity(`${activeView}:${refreshKey}:${column}:${method}`);
 
   useEffect(() => {
     let active = true;
@@ -152,7 +154,7 @@ function PreprocessingOutliersOverviewInner({
           { credentials: "include" }
         );
         if (!response.ok) throw new Error(await responseDetail(response));
-        const data: OutlierProfileResponse = await response.json();
+        const data: OutlierProfileResponse = await readPreprocessingResponse(response);
         if (active) setProfile(data);
       } catch (caught) {
         if (active) setError(caught instanceof Error ? caught.message : "Не удалось загрузить профиль выбросов");
@@ -191,7 +193,7 @@ function PreprocessingOutliersOverviewInner({
       <div className="shrink-0 border-b border-neutral-100 p-4">
         <div className="flex items-center justify-between gap-3">
           <h4 className="text-sm font-semibold text-neutral-800">Выбросы по числовым колонкам</h4>
-          <VisualExportButton viewId="preprocessing.outliers.overview" label="Скачать PNG: выбросы" compact />
+          <PreprocessingTabExport stop="outliers" tab={activeView} sourceIdentity={activeView === "table" ? profile?.visualIdentity : tabSource.sourceIdentity} />
           <span className="text-xs text-neutral-400">{profile.columns.length} числовых колонок · метод: {METHOD_LABEL[profile.method]}</span>
         </div>
         <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-neutral-600">
@@ -281,10 +283,10 @@ function PreprocessingOutliersOverviewInner({
           </table>
         </div>
       )}
-      {activeView === "line" && <ExpandableChartPanel chartId="outliers-line" title="Ряд с границами выбросов"><OutlierLineChart column={column} method={method} refreshKey={refreshKey} /></ExpandableChartPanel>}
-      {activeView === "histogram" && <ExpandableChartPanel chartId="outliers-histogram" title="Гистограмма с границами"><OutlierHistogramChart column={column} method={method} refreshKey={refreshKey} /></ExpandableChartPanel>}
-      {activeView === "density" && <ExpandableChartPanel chartId="outliers-density" title="Плотность с границами"><OutlierDensityChart column={column} refreshKey={refreshKey} /></ExpandableChartPanel>}
-      {activeView === "boxplot" && <ExpandableChartPanel chartId="outliers-boxplot" title="Boxplot выбросов"><OutlierBoxplotChart column={column} method={method} refreshKey={refreshKey} /></ExpandableChartPanel>}
+      {activeView === "line" && <ExpandableChartPanel chartId="outliers-line" title="Ряд с границами выбросов"><OutlierLineChart onExportIdentity={tabSource.onExportIdentity} column={column} method={method} refreshKey={refreshKey} /></ExpandableChartPanel>}
+      {activeView === "histogram" && <ExpandableChartPanel chartId="outliers-histogram" title="Гистограмма с границами"><OutlierHistogramChart onExportIdentity={tabSource.onExportIdentity} column={column} method={method} refreshKey={refreshKey} /></ExpandableChartPanel>}
+      {activeView === "density" && <ExpandableChartPanel chartId="outliers-density" title="Плотность с границами"><OutlierDensityChart onExportIdentity={tabSource.onExportIdentity} column={column} refreshKey={refreshKey} /></ExpandableChartPanel>}
+      {activeView === "boxplot" && <ExpandableChartPanel chartId="outliers-boxplot" title="Boxplot выбросов"><OutlierBoxplotChart onExportIdentity={tabSource.onExportIdentity} column={column} method={method} refreshKey={refreshKey} /></ExpandableChartPanel>}
     </section>
   );
 }

@@ -1,0 +1,43 @@
+=== ГЕЙТ svis-scenes (svis_scenes.yml scenes) — SVIS-00 scientific scene inventory: full registry denominator, mixed sections/state axes, honest SOURCE/FREEZE/PRINT statuses, §8 scenario catalog, acceptance corpus, passport §5.5 matrix and shared mutation corpus
+    $ /workspace/scratch/93079fe40610/tooling/python/bin/python -m unittest tests.unit.test_svis00_scenes -v
+test_corpus_unique_and_honest_sources (tests.unit.test_svis00_scenes.CorpusScenarioMatrixTests.test_corpus_unique_and_honest_sources) ... ok
+test_counters_match_arrays (tests.unit.test_svis00_scenes.CorpusScenarioMatrixTests.test_counters_match_arrays) ... ok
+test_criteria_refs_resolve (tests.unit.test_svis00_scenes.CorpusScenarioMatrixTests.test_criteria_refs_resolve) ... ok
+test_passport_matrix_required_rows (tests.unit.test_svis00_scenes.CorpusScenarioMatrixTests.test_passport_matrix_required_rows) ... ok
+test_scenario_catalog_exact_23_and_covered (tests.unit.test_svis00_scenes.CorpusScenarioMatrixTests.test_scenario_catalog_exact_23_and_covered) ... ok
+test_authentic_inventory_passes_without_violations (tests.unit.test_svis00_scenes.CoverageTests.test_authentic_inventory_passes_without_violations) ... ok
+test_component_files_exist (tests.unit.test_svis00_scenes.CoverageTests.test_component_files_exist) ... ok
+test_every_registry_site_covered_once (tests.unit.test_svis00_scenes.CoverageTests.test_every_registry_site_covered_once) ... ok
+test_subview_scenes_present (tests.unit.test_svis00_scenes.CoverageTests.test_subview_scenes_present) ... ok
+test_unknown_scene_rejected (tests.unit.test_svis00_scenes.CoverageTests.test_unknown_scene_rejected) ... ok
+test_all_mixed_sites_have_sections (tests.unit.test_svis00_scenes.MixedAndStatesTests.test_all_mixed_sites_have_sections) ... ok
+test_correlation_display_states_match_sections (tests.unit.test_svis00_scenes.MixedAndStatesTests.test_correlation_display_states_match_sections) ... ok
+test_expandable_panel_axes_count (tests.unit.test_svis00_scenes.MixedAndStatesTests.test_expandable_panel_axes_count) ... ok
+test_navigator_passport_groups_cards_sections (tests.unit.test_svis00_scenes.MixedAndStatesTests.test_navigator_passport_groups_cards_sections) ... ok
+test_print_section_overrides (tests.unit.test_svis00_scenes.MixedAndStatesTests.test_print_section_overrides) ... ok
+test_mutations_rejected_with_exact_codes (tests.unit.test_svis00_scenes.MutationCorpusTests.test_mutations_rejected_with_exact_codes) ... ok
+test_adapter_specs_cover_68_views (tests.unit.test_svis00_scenes.RuntimeCrossCheckTests.test_adapter_specs_cover_68_views) ... ok
+test_export_view_ids_match_ordinary_scenes (tests.unit.test_svis00_scenes.RuntimeCrossCheckTests.test_export_view_ids_match_ordinary_scenes) ... ok
+test_passport_sites_from_registry (tests.unit.test_svis00_scenes.RuntimeCrossCheckTests.test_passport_sites_from_registry) ... ok
+test_closure_denominator (tests.unit.test_svis00_scenes.StatusTests.test_closure_denominator) ... ok
+test_demo_scenes_not_applicable_with_reason (tests.unit.test_svis00_scenes.StatusTests.test_demo_scenes_not_applicable_with_reason) ... ok
+test_exportable_v01_all_pending (tests.unit.test_svis00_scenes.StatusTests.test_exportable_v01_all_pending) ... ok
+test_passport_sites_freeze_via_durable_layer (tests.unit.test_svis00_scenes.StatusTests.test_passport_sites_freeze_via_durable_layer) ... ok
+test_closed_sets_declared (tests.unit.test_svis00_scenes.TwinParityTests.test_closed_sets_declared) ... ok
+test_inventory_version_recomputes_from_core (tests.unit.test_svis00_scenes.TwinParityTests.test_inventory_version_recomputes_from_core) ... ok
+test_twin_exists_and_versioned (tests.unit.test_svis00_scenes.TwinParityTests.test_twin_exists_and_versioned) ... ok
+test_violation_codes_match_twin_exactly (tests.unit.test_svis00_scenes.TwinParityTests.test_violation_codes_match_twin_exactly) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.746s
+
+OK
+    $ node node_modules/jest/bin/jest.js --runInBand --runTestsByPath packages/ui/lib/scientificScenes.test.ts
+(node:359) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Test Suites: 1 passed, 1 total
+Tests:       25 passed, 25 total
+Snapshots:   0 total
+Time:        4.048 s
+Ran all test suites within paths "packages/ui/lib/scientificScenes.test.ts".
+--- svis-scenes: PASS (5.6 c)

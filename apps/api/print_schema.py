@@ -378,6 +378,7 @@ def _validate_section_composition(
     sections: Any,
     site: dict[str, Any] | None,
     out: list[PrintSchemaViolation],
+    expected_kinds: list[str] | None = None,
 ) -> None:
     if not isinstance(sections, list) or not sections:
         out.append(
@@ -386,6 +387,10 @@ def _validate_section_composition(
         return
     for index, section in enumerate(sections):
         _validate_section(section, f"display.sections[{index}]", out)
+    if expected_kinds is not None:
+        if [s.get('renderer_kind') for s in sections] != expected_kinds:
+            out.append(_violation('section_kind_mismatch', 'display.sections', 'состав вкладки отличается от каталога'))
+        return
     if site is None:
         return
     if site.get("renderer_kind") == "mixed":
@@ -596,7 +601,16 @@ def validate_print_snapshot(
     detail_level = _str(display.get("detail_level"))
     if detail_level is None or detail_level not in DETAIL_LEVELS:
         out.append(_violation("missing_field", "display.detail_level", "detail_level обязателен"))
-    _validate_section_composition(display.get("sections"), site, out)
+    expected_kinds = None
+    if display.get('presentation_version') is not None:
+        from apps.api.preprocessing_scenes import VERSION, scene_for
+        try:
+            if display['presentation_version'] != VERSION:
+                raise ValueError('unknown preprocessing version')
+            expected_kinds = scene_for(snapshot.get('view_id'), (_rec(_rec(snapshot.get('selection')).get('values'))).get('preprocessing_tab'))['kinds']
+        except ValueError:
+            out.append(_violation('invalid_presentation', 'display.presentation_version', 'неизвестная версия или вкладка'))
+    _validate_section_composition(display.get("sections"), site, out, expected_kinds)
 
     _validate_trusted_parameters(snapshot.get("method"), snapshot.get("selection"), site, out)
 

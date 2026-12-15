@@ -38,6 +38,7 @@ RUN npm ci
 # потребляются через transpilePackages; standalone shell целиком
 # (включая app/api/v1/[...path]/route.ts -- first-party proxy AUTH-06).
 COPY packages/ui ./packages/ui
+COPY config/preprocessing_print_scenes.json ./config/
 
 # shared/pipeline_nodes/*.json -- импортируются packages/ui относительно
 # КОРНЯ монорепо (eda_checks.json, upload_stops.json); без этого next build
@@ -77,6 +78,7 @@ COPY --from=build /repo/package.json ./package.json
 COPY --from=build /repo/apps/embedded/package.json ./apps/embedded/package.json
 COPY --from=build /repo/apps/print-renderer/package.json ./apps/print-renderer/package.json
 COPY --from=build /repo/packages/ui ./packages/ui
+COPY --from=build /repo/config/preprocessing_print_scenes.json ./config/
 COPY --from=build /repo/apps/standalone/package.json ./apps/standalone/package.json
 COPY --from=build /repo/apps/standalone/next.config.mjs ./apps/standalone/next.config.mjs
 COPY --from=build /repo/apps/standalone/public ./apps/standalone/public

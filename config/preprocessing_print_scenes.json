@@ -1,0 +1,472 @@
+{
+  "version": "pgv.preprocessing_scene/1",
+  "scenes": [
+    {
+      "stop": "missing",
+      "tab": "table",
+      "label": "Таблица",
+      "source": "missing-profile",
+      "view_id": "preprocessing.missing.overview",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "stop": "missing",
+      "tab": "matrix",
+      "label": "Матрица",
+      "source": "missing-matrix",
+      "view_id": "preprocessing.missing.coverage_matrix",
+      "kinds": [
+        "html_heatmap"
+      ]
+    },
+    {
+      "stop": "missing",
+      "tab": "correlation",
+      "label": "Корреляция",
+      "source": "missing-correlation",
+      "view_id": "preprocessing.missing.correlation",
+      "kinds": [
+        "html_heatmap"
+      ]
+    },
+    {
+      "stop": "missing",
+      "tab": "boxplot",
+      "label": "Boxplot",
+      "source": "missing-distribution",
+      "view_id": "preprocessing.missing.overview",
+      "kinds": [
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "outliers",
+      "tab": "table",
+      "label": "Таблица",
+      "source": "outlier-profile",
+      "view_id": "preprocessing.outliers.overview",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "stop": "outliers",
+      "tab": "line",
+      "label": "Линейный",
+      "source": "outlier-line",
+      "view_id": "preprocessing.outliers.series_profile",
+      "kinds": [
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "outliers",
+      "tab": "histogram",
+      "label": "Гистограмма",
+      "source": "outlier-histogram",
+      "view_id": "preprocessing.outliers.series_profile",
+      "kinds": [
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "outliers",
+      "tab": "density",
+      "label": "Плотность",
+      "source": "outlier-density",
+      "view_id": "preprocessing.outliers.series_profile",
+      "kinds": [
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "outliers",
+      "tab": "boxplot",
+      "label": "Boxplot",
+      "source": "outlier-boxplot",
+      "view_id": "preprocessing.outliers.series_profile",
+      "kinds": [
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "regularity",
+      "tab": "table",
+      "label": "Таблица",
+      "source": "regularity-profile",
+      "view_id": "preprocessing.regularity.overview",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "stop": "regularity",
+      "tab": "intervals",
+      "label": "Интервалы",
+      "source": "regularity-intervals",
+      "view_id": "preprocessing.regularity.gap_map",
+      "kinds": [
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "regularity",
+      "tab": "timeline",
+      "label": "Таймлайн",
+      "source": "regularity-timeline",
+      "view_id": "preprocessing.regularity.gap_map",
+      "kinds": [
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "decomposition",
+      "tab": "components",
+      "label": "Компоненты",
+      "source": "decomposition-profile",
+      "view_id": "preprocessing.decomposition.overview",
+      "kinds": [
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "decomposition",
+      "tab": "seasonal",
+      "label": "Сезонный профиль",
+      "source": "decomposition-profile",
+      "view_id": "preprocessing.decomposition.overview",
+      "kinds": [
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "decomposition",
+      "tab": "acf",
+      "label": "ACF остатка",
+      "source": "decomposition-profile",
+      "view_id": "preprocessing.decomposition.overview",
+      "kinds": [
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "decomposition",
+      "tab": "diagnostics",
+      "label": "Диагностика",
+      "source": "decomposition-profile",
+      "view_id": "preprocessing.decomposition.overview",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "stop": "variance_stab",
+      "tab": "series",
+      "label": "До / после",
+      "source": "variance-profile",
+      "view_id": "preprocessing.variance_stab.series",
+      "kinds": [
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "variance_stab",
+      "tab": "rolling",
+      "label": "Скользящая σ",
+      "source": "variance-profile",
+      "view_id": "preprocessing.variance_stab.rolling",
+      "kinds": [
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "variance_stab",
+      "tab": "methods",
+      "label": "Методы",
+      "source": "variance-profile",
+      "view_id": "preprocessing.variance_stab.methods",
+      "kinds": [
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "variance_stab",
+      "tab": "distribution",
+      "label": "Распределения",
+      "source": "variance-profile",
+      "view_id": "preprocessing.variance_stab.distribution",
+      "kinds": [
+        "recharts_svg",
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "variance_stab",
+      "tab": "diagnostics",
+      "label": "Диагностика",
+      "source": "variance-profile",
+      "view_id": "preprocessing.variance_stab.diagnostics",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "stop": "smoothing",
+      "tab": "series",
+      "label": "Ряд",
+      "source": "smoothing-profile",
+      "view_id": "preprocessing.smoothing.overview",
+      "kinds": [
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "smoothing",
+      "tab": "residual",
+      "label": "Остаток / ACF",
+      "source": "smoothing-profile",
+      "view_id": "preprocessing.smoothing.overview",
+      "kinds": [
+        "recharts_svg",
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "smoothing",
+      "tab": "methods",
+      "label": "Методы",
+      "source": "smoothing-profile",
+      "view_id": "preprocessing.smoothing.overview",
+      "kinds": [
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "smoothing",
+      "tab": "spectrum",
+      "label": "Спектр",
+      "source": "smoothing-profile",
+      "view_id": "preprocessing.smoothing.overview",
+      "kinds": [
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "smoothing",
+      "tab": "diagnostics",
+      "label": "Диагностика",
+      "source": "smoothing-profile",
+      "view_id": "preprocessing.smoothing.overview",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "stop": "stationarity",
+      "tab": "series",
+      "label": "Ряд",
+      "source": "stationarity-profile",
+      "view_id": "preprocessing.stationarity.overview",
+      "kinds": [
+        "recharts_svg",
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "stationarity",
+      "tab": "rolling",
+      "label": "Rolling μ/σ",
+      "source": "stationarity-profile",
+      "view_id": "preprocessing.stationarity.overview",
+      "kinds": [
+        "recharts_svg",
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "stationarity",
+      "tab": "tests",
+      "label": "Тесты",
+      "source": "stationarity-profile",
+      "view_id": "preprocessing.stationarity.overview",
+      "kinds": [
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "stationarity",
+      "tab": "acf",
+      "label": "ACF",
+      "source": "stationarity-profile",
+      "view_id": "preprocessing.stationarity.overview",
+      "kinds": [
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "stationarity",
+      "tab": "candidates",
+      "label": "Кандидаты",
+      "source": "stationarity-profile",
+      "view_id": "preprocessing.stationarity.overview",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "stop": "spectral",
+      "tab": "global",
+      "label": "FFT / Periodogram",
+      "source": "spectral-profile",
+      "view_id": "preprocessing.spectral.periodogram",
+      "kinds": [
+        "recharts_svg",
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "spectral",
+      "tab": "welch",
+      "label": "Welch PSD",
+      "source": "spectral-profile",
+      "view_id": "preprocessing.spectral.periodogram",
+      "kinds": [
+        "recharts_svg",
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "spectral",
+      "tab": "wavelet",
+      "label": "CWT",
+      "source": "spectral-profile",
+      "view_id": "preprocessing.spectral.periodogram",
+      "kinds": [
+        "html_heatmap"
+      ]
+    },
+    {
+      "stop": "spectral",
+      "tab": "phase",
+      "label": "Фазовый профиль",
+      "source": "spectral-profile",
+      "view_id": "preprocessing.spectral.periodogram",
+      "kinds": [
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "spectral",
+      "tab": "candidates",
+      "label": "Кандидаты",
+      "source": "spectral-profile",
+      "view_id": "preprocessing.spectral.periodogram",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "stop": "feature_eng",
+      "tab": "preview",
+      "label": "Превью",
+      "source": "feature-generation-profile",
+      "view_id": "preprocessing.feature_eng.overview",
+      "kinds": [
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "feature_eng",
+      "tab": "lags",
+      "label": "Лаг-корреляции",
+      "source": "feature-generation-profile",
+      "view_id": "preprocessing.feature_eng.overview",
+      "kinds": [
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "feature_eng",
+      "tab": "availability",
+      "label": "Доступность",
+      "source": "feature-generation-profile",
+      "view_id": "preprocessing.feature_eng.overview",
+      "kinds": [
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "feature_eng",
+      "tab": "cycles",
+      "label": "Циклы",
+      "source": "feature-generation-profile",
+      "view_id": "preprocessing.feature_eng.overview",
+      "kinds": [
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "feature_eng",
+      "tab": "catalog",
+      "label": "Каталог",
+      "source": "feature-generation-profile",
+      "view_id": "preprocessing.feature_eng.overview",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "stop": "scaling",
+      "tab": "preview",
+      "label": "До/после",
+      "source": "scaling-profile",
+      "view_id": "preprocessing.scaling.overview",
+      "kinds": [
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "scaling",
+      "tab": "ranges",
+      "label": "Масштабы",
+      "source": "scaling-profile",
+      "view_id": "preprocessing.scaling.overview",
+      "kinds": [
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "scaling",
+      "tab": "distribution",
+      "label": "Распределение",
+      "source": "scaling-profile",
+      "view_id": "preprocessing.scaling.overview",
+      "kinds": [
+        "recharts_svg",
+        "recharts_svg"
+      ]
+    },
+    {
+      "stop": "scaling",
+      "tab": "correlations",
+      "label": "Корреляции",
+      "source": "scaling-profile",
+      "view_id": "preprocessing.scaling.overview",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "stop": "scaling",
+      "tab": "methods",
+      "label": "Методы",
+      "source": "scaling-profile",
+      "view_id": "preprocessing.scaling.overview",
+      "kinds": [
+        "html_table"
+      ]
+    }
+  ]
+}

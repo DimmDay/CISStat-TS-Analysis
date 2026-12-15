@@ -2,7 +2,7 @@
   "schema_version": "pgv.visual_registry/1",
   "generated_from": "packages/ui/lib/visualExportRegistry.ts",
   "pgv_task": "PGV-00",
-  "registry_version": "pgv16-bacdaee0cf42f1ad",
+  "registry_version": "pgv16-d246f7e0f4383165",
   "modules": {
     "navigator": 16,
     "upload": 12,
@@ -1005,6 +1005,7 @@
         "date_column"
       ],
       "view_params": [
+        "preprocessing_tab",
         "selected_column",
         "denominators"
       ],
@@ -1031,6 +1032,7 @@
         "date_column"
       ],
       "view_params": [
+        "preprocessing_tab",
         "bins",
         "row_window"
       ],
@@ -1058,6 +1060,7 @@
         "date_column"
       ],
       "view_params": [
+        "preprocessing_tab",
         "selected_column",
         "indicator_column"
       ],
@@ -1085,6 +1088,7 @@
         "date_column"
       ],
       "view_params": [
+        "preprocessing_tab",
         "method",
         "strategy",
         "denominators"
@@ -1112,6 +1116,7 @@
         "date_column"
       ],
       "view_params": [
+        "preprocessing_tab",
         "method",
         "strategy",
         "selected_column"
@@ -1141,6 +1146,7 @@
         "date_column"
       ],
       "view_params": [
+        "preprocessing_tab",
         "per_entity"
       ],
       "applicability": "univariate+panel",
@@ -1166,6 +1172,7 @@
         "date_column"
       ],
       "view_params": [
+        "preprocessing_tab",
         "per_entity"
       ],
       "applicability": "univariate+panel",
@@ -1192,6 +1199,7 @@
         "date_column"
       ],
       "view_params": [
+        "preprocessing_tab",
         "model",
         "period",
         "selected_column"
@@ -1220,6 +1228,7 @@
         "date_column"
       ],
       "view_params": [
+        "preprocessing_tab",
         "selected_method",
         "lambda_value"
       ],
@@ -1247,6 +1256,7 @@
         "date_column"
       ],
       "view_params": [
+        "preprocessing_tab",
         "selected_method",
         "window"
       ],
@@ -1272,6 +1282,7 @@
         "date_column"
       ],
       "view_params": [
+        "preprocessing_tab",
         "selected_method"
       ],
       "applicability": "univariate",
@@ -1296,6 +1307,7 @@
         "date_column"
       ],
       "view_params": [
+        "preprocessing_tab",
         "selected_method",
         "bins"
       ],
@@ -1321,6 +1333,7 @@
         "date_column"
       ],
       "view_params": [
+        "preprocessing_tab",
         "selected_method"
       ],
       "applicability": "univariate",
@@ -1347,6 +1360,7 @@
         "date_column"
       ],
       "view_params": [
+        "preprocessing_tab",
         "method",
         "window",
         "selected_column"
@@ -1376,6 +1390,7 @@
         "date_column"
       ],
       "view_params": [
+        "preprocessing_tab",
         "test",
         "selected_column"
       ],
@@ -1404,6 +1419,7 @@
         "date_column"
       ],
       "view_params": [
+        "preprocessing_tab",
         "window",
         "selected_column"
       ],
@@ -1432,6 +1448,7 @@
         "date_column"
       ],
       "view_params": [
+        "preprocessing_tab",
         "feature_family",
         "selected_column"
       ],
@@ -1460,6 +1477,7 @@
         "date_column"
       ],
       "view_params": [
+        "preprocessing_tab",
         "scaler",
         "selected_column"
       ],
@@ -1488,6 +1506,7 @@
         "schema_version"
       ],
       "view_params": [
+        "preprocessing_tab",
         "passport_stage"
       ],
       "applicability": "univariate",
@@ -1514,6 +1533,7 @@
         "schema_version"
       ],
       "view_params": [
+        "preprocessing_tab",
         "from_stage",
         "to_stage"
       ],

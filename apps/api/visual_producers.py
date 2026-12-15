@@ -3153,6 +3153,15 @@ def build_visual_result_payload(
     site = resolve_producer_view(view_id)
     spec = adapter_spec(view_id)
     data = spec.extract(response)
+    if (params or {}).get("preprocessing_source_version") == "pgv.preprocessing_source/1":
+        from copy import deepcopy
+        data["preprocessing_source"] = {
+            "version": "pgv.preprocessing_source/1",
+            "source_id": params["preprocessing_source_id"],
+            "response": deepcopy(dict(response)), "params": deepcopy(dict(params)),
+        }
+        if params.get("date_column"):
+            data["date_column"] = params["date_column"]
     # Validation tables need the time reference even before Structure has
     # been confirmed. The producer captured it in params at calculation time;
     # eager and lazy transfers use the same params/ref, without session reads.

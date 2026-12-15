@@ -1,3 +1,4 @@
+import preprocessingCatalog from "../../../config/preprocessing_print_scenes.json";
 // packages/ui/print/printSchema.ts
 //
 // PGV-01 — print schema/metadata/profile (spec_passport_graphics_visual.md
@@ -686,12 +687,17 @@ function validateSectionComposition(
   sections: unknown,
   site: VisualSiteRecord | undefined,
   out: PrintSchemaViolation[],
+  expectedKinds?: string[],
 ): void {
   if (!Array.isArray(sections) || sections.length === 0) {
     out.push(violation("empty_sections", "display.sections", "снапшот обязан нести хотя бы одну секцию"));
     return;
   }
   sections.forEach((section, i) => validateSection(section, `display.sections[${i}]`, out));
+  if (expectedKinds) {
+    if (JSON.stringify(sections.map(s=>asRecord(s).renderer_kind)) !== JSON.stringify(expectedKinds)) out.push(violation("section_kind_mismatch","display.sections","состав вкладки отличается от каталога"));
+    return;
+  }
   if (!site) return;
   if (site.renderer_kind === "mixed") {
     if (sections.length < 2) {
@@ -871,7 +877,13 @@ export function validateVisualPrintSnapshot(
   if (detailLevel === null || !["compact", "expanded", "sampling"].includes(detailLevel)) {
     out.push(violation("missing_field", "display.detail_level", "detail_level обязателен"));
   }
-  validateSectionComposition(display.sections, site, out);
+  let expectedKinds: string[] | undefined;
+  if (display.presentation_version != null) {
+    const scene=preprocessingCatalog.scenes.find(s=>s.view_id===value.view_id && s.tab===asRecord(asRecord(value.selection).values).preprocessing_tab);
+    if (display.presentation_version!==preprocessingCatalog.version || !scene) out.push(violation("invalid_presentation","display.presentation_version","неизвестная версия или вкладка"));
+    else expectedKinds=scene.kinds;
+  }
+  validateSectionComposition(display.sections, site, out, expectedKinds);
 
   // Trusted-параметры + allowlist selection (критерий «параметры trusted»).
   validateTrustedParameters(value.method, value.selection, site, out);

@@ -1,4 +1,5 @@
 "use client";
+import {usePreprocessingSource,type PreprocessingIdentityCallback} from "../hooks/usePreprocessingSource";
 import { apiFetch } from "../lib/browserTransport";
 
 // packages/ui/components/PreprocessingOutliersVisualizations.tsx
@@ -23,7 +24,7 @@ import { apiFetch } from "../lib/browserTransport";
 // уже 0). Неизвестный query-параметр FastAPI игнорирует -- бэкенд не меняется.
 
 import { useEffect, useRef, useState } from "react";
-import { VisualExportButton } from "./VisualExportButton";
+
 import { serializeChartSvgSafe } from "../lib/serializeChartSvg";
 import {
   Area, AreaChart, Bar, BarChart, CartesianGrid, Line, LineChart,
@@ -59,33 +60,6 @@ async function responseDetail(response: Response): Promise<string> {
   return `Не удалось загрузить график (HTTP ${response.status})`;
 }
 
-function useOutlierChartFetch<T>(path: string | null): { data: T | null; loading: boolean; error: string | null } {
-  const [data, setData] = useState<T | null>(null);
-  const [loading, setLoading] = useState(Boolean(path));
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!path) { setData(null); setLoading(false); setError(null); return; }
-    let active = true;
-    setLoading(true);
-    setError(null);
-    void (async () => {
-      try {
-        const response = await apiFetch(sessionApiUrl(path), { credentials: "include" });
-        if (!response.ok) throw new Error(await responseDetail(response));
-        const json: T = await response.json();
-        if (active) setData(json);
-      } catch (caught) {
-        if (active) setError(caught instanceof Error ? caught.message : "Не удалось загрузить график");
-      } finally {
-        if (active) setLoading(false);
-      }
-    })();
-    return () => { active = false; };
-  }, [path]);
-
-  return { data, loading, error };
-}
 
 function ChartStatus({ loading, error }: { loading: boolean; error: string | null }) {
   if (loading) return <div className="flex min-h-0 flex-1 items-center justify-center text-sm text-neutral-400">Загрузка графика…</div>;
@@ -108,18 +82,17 @@ interface LineResponse {
   units?: SpUnitsLike | null;
 }
 
-export function OutlierLineChart({ column, method = "iqr", refreshKey = 0 }: { column: string | null; method?: string; refreshKey?: number }) {
+export function OutlierLineChart({ onExportIdentity, column, method = "iqr", refreshKey = 0 }: { onExportIdentity?:PreprocessingIdentityCallback; column: string | null; method?: string; refreshKey?: number }) {
   const exportSectionRef = useRef<HTMLDivElement>(null);
-  const { data, loading, error } = useOutlierChartFetch<LineResponse>(
-    column ? `/dataset/outlier-line?column=${encodeURIComponent(column)}&method=${method}&revision=${refreshKey}` : null
-  );
+  const { data, loading, error } = usePreprocessingSource<LineResponse>(
+    column ? `/dataset/outlier-line?column=${encodeURIComponent(column)}&method=${method}&revision=${refreshKey}` : null, onExportIdentity);
   if (!column) return <div className="flex min-h-0 flex-1 items-center justify-center text-sm text-neutral-500">Выберите числовой признак.</div>;
   if (loading || error) return <ChartStatus loading={loading} error={error} />;
   if (!data || data.points.length === 0) return <div className="flex min-h-0 flex-1 items-center justify-center text-sm text-neutral-500">Нет данных.</div>;
 
   return (
     <div ref={exportSectionRef} data-testid="export-chart-container" className="flex min-h-0 flex-1 flex-col">
-      <VisualExportButton viewId="preprocessing.outliers.series_profile" label="Скачать PNG: ряд с границами метода" compact getScreenSvg={() => serializeChartSvgSafe(() => exportSectionRef.current)} />
+
 
       <ChartFrame>
         <LineChart data={data.points} margin={{ top: 4, right: 8, bottom: 0, left: -20 }}>
@@ -162,10 +135,9 @@ interface HistogramResponse {
   units?: SpUnitsLike | null; // SVIS-06
 }
 
-export function OutlierHistogramChart({ column, method, refreshKey = 0 }: { column: string | null; method: string; refreshKey?: number }) {
-  const { data, loading, error } = useOutlierChartFetch<HistogramResponse>(
-    column ? `/dataset/outlier-histogram?column=${encodeURIComponent(column)}&method=${method}&revision=${refreshKey}` : null
-  );
+export function OutlierHistogramChart({ onExportIdentity, column, method, refreshKey = 0 }: { onExportIdentity?:PreprocessingIdentityCallback; column: string | null; method: string; refreshKey?: number }) {
+  const { data, loading, error } = usePreprocessingSource<HistogramResponse>(
+    column ? `/dataset/outlier-histogram?column=${encodeURIComponent(column)}&method=${method}&revision=${refreshKey}` : null, onExportIdentity);
   if (!column) return <div className="flex min-h-0 flex-1 items-center justify-center text-sm text-neutral-500">Выберите числовой признак.</div>;
   if (loading || error) return <ChartStatus loading={loading} error={error} />;
   if (!data || data.bins.length === 0) return <div className="flex min-h-0 flex-1 items-center justify-center text-sm text-neutral-500">Нет данных.</div>;
@@ -210,10 +182,9 @@ interface DensityResponse {
   points: { x: number; y: number }[] | null;
 }
 
-export function OutlierDensityChart({ column, refreshKey = 0 }: { column: string | null; refreshKey?: number }) {
-  const { data, loading, error } = useOutlierChartFetch<DensityResponse>(
-    column ? `/dataset/outlier-density?column=${encodeURIComponent(column)}&revision=${refreshKey}` : null
-  );
+export function OutlierDensityChart({ onExportIdentity, column, refreshKey = 0 }: { onExportIdentity?:PreprocessingIdentityCallback; column: string | null; refreshKey?: number }) {
+  const { data, loading, error } = usePreprocessingSource<DensityResponse>(
+    column ? `/dataset/outlier-density?column=${encodeURIComponent(column)}&revision=${refreshKey}` : null, onExportIdentity);
   if (!column) return <div className="flex min-h-0 flex-1 items-center justify-center text-sm text-neutral-500">Выберите числовой признак.</div>;
   if (loading || error) return <ChartStatus loading={loading} error={error} />;
   if (!data || !data.points) return <div className="flex min-h-0 flex-1 items-center justify-center text-sm text-neutral-500">Плотность не определена (константный столбец или мало данных).</div>;
@@ -268,10 +239,9 @@ function BoxAndWhiskers({ label, group, color, domainMin, domainMax }: {
   );
 }
 
-export function OutlierBoxplotChart({ column, method, refreshKey = 0 }: { column: string | null; method: string; refreshKey?: number }) {
-  const { data, loading, error } = useOutlierChartFetch<BoxplotResponse>(
-    column ? `/dataset/outlier-boxplot?column=${encodeURIComponent(column)}&method=${method}&revision=${refreshKey}` : null
-  );
+export function OutlierBoxplotChart({ onExportIdentity, column, method, refreshKey = 0 }: { onExportIdentity?:PreprocessingIdentityCallback; column: string | null; method: string; refreshKey?: number }) {
+  const { data, loading, error } = usePreprocessingSource<BoxplotResponse>(
+    column ? `/dataset/outlier-boxplot?column=${encodeURIComponent(column)}&method=${method}&revision=${refreshKey}` : null, onExportIdentity);
   if (!column) return <div className="flex min-h-0 flex-1 items-center justify-center text-sm text-neutral-500">Выберите числовой признак.</div>;
   if (loading || error) return <ChartStatus loading={loading} error={error} />;
   if (!data) return <div className="flex min-h-0 flex-1 items-center justify-center text-sm text-neutral-500">Нет данных.</div>;

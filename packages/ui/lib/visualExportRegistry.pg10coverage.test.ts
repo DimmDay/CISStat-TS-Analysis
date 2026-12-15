@@ -10,6 +10,7 @@
 // Сериализация -- СВОЙ chart-узел (serializeChartSvgSafe -- не первый
 // SVG документа; проверяется отдельным тестом serializeChartSvg.test.ts).
 
+import preprocessingCatalog from "../../../config/preprocessing_print_scenes.json";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -64,6 +65,11 @@ function wiredViewIdsFromSources(): Map<string, string[]> {
   ];
   for (const file of files) {
     const src = readFileSync(resolve(componentsDir, file), "utf-8");
+    for(const match of src.matchAll(/<PreprocessingTabExport stop="([a-z_]+)" tab=\{(?:view|activeView)\}/g)){
+      for(const scene of preprocessingCatalog.scenes.filter(s=>s.stop===match[1])){
+        const list=found.get(scene.view_id)??[];list.push(file);found.set(scene.view_id,list);
+      }
+    }
     for (const match of src.matchAll(/viewId=\{?[`"]([a-z_.]+)[`"]/g)) {
       const viewId = match[1];
       const list = found.get(viewId) ?? [];
@@ -131,6 +137,22 @@ describe("PGV-10: «Скачать PNG» на всех render sites трёх о�
     expect(chartScope.length).toBeGreaterThan(0);
     const varianceTemplatePrefix = "preprocessing.variance_stab.";
     for (const site of chartScope) {
+      if(site.view_id.startsWith('preprocessing.')){
+        const scenes=preprocessingCatalog.scenes.filter(s=>s.view_id===site.view_id);
+        expect(scenes.length).toBeGreaterThan(0);
+        const files=wired.get(site.view_id)??[];
+        expect(files.length).toBeGreaterThan(0);
+        for(const file of files){
+          const src=readFileSync(resolve(__dirname,'../components',file),'utf8');
+          expect(src).toContain('sourceIdentity=');
+          expect(src).not.toContain('<VisualExportButton');
+        }
+        const common=readFileSync(resolve(__dirname,'../components/PreprocessingTabExport.tsx'),'utf8');
+        expect(common).toContain('selection={{preprocessing_tab:tab}}');
+        expect(common).toContain('sourceIdentity={sourceIdentity}');
+        expect(common).not.toContain('getScreenSvg');
+        continue;
+      }
       if (groupedDistribution.has(site.view_id)) {
         const source = readFileSync(resolve(__dirname,"../components/TsAnalysisUpload.tsx"),"utf-8");
         expect(wired.get(exportControl(site.view_id))).toContain("TsAnalysisUpload.tsx");

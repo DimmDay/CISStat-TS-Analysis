@@ -800,7 +800,7 @@
     "app/data/db_guard.py": "25bf65a2a7144aa625e903753d558bd6cbe673f944a852a296adaa41ce115e55",
     "app/data/file_loader.py": "9745171a39c7b4382f2331cd42031ed86161ff0d94058ba24086928ae6270b2d",
     "app/eda/structural_breaks.py": "95191f864c403591415147899c8f64c3a1632208f13006b124b04feda3798b51",
-    "apps/api/Dockerfile": "c9f118723b0b303b176bb314bf2c032a1acdc916c4281e34db638a53a02c7236",
+    "apps/api/Dockerfile": "ab772d712498f6f34b45684d2ff101722fb7545fd6a52fd5258da32516e13dbe",
     "apps/api/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "apps/api/access_registry.py": "70931c15e542abff5bbce95434cd263a86bcd88e26226deba6458ae4dc990f08",
     "apps/api/access_registry.v1.json": "18c360338663963e3bb8e12765cd60fe08797aebf2d83aaec289b60c4a232210",
@@ -1012,6 +1012,7 @@
     "apps/api/preprocessing_decomposition.py": "1dfc0f30dc8c5949aa3dce7e64a14147b661fe3284ff9d68497479e6b3e43a37",
     "apps/api/preprocessing_feature_engineering.py": "f65918aa845b1e87b676cd5a9458dc9dc710a600aa4cb16dbf034c7efaee078b",
     "apps/api/preprocessing_scaling.py": "2f3051d505031e18a54fb2cc4a87ee390d14b6b3bb27604b48f8700a4d8887be",
+    "apps/api/preprocessing_scenes.py": "ddfa33061b23019f8653398a48290f2a53f28594540262a573afdd1308c8a5a9",
     "apps/api/preprocessing_smoothing.py": "a4f904ce6b474d45f08bfe124c98a81e339bf9aa2ef0f4315666567b0f4c55b3",
     "apps/api/preprocessing_spectral.py": "0dddef127076f67f97938122dae1678548fb309340e0ee4847afdfbbd01d830f",
     "apps/api/preprocessing_stationarity.py": "24c72dd6dc5661e087f3a909bf463224caa54972d3a5f9910057cfede572b9aa",
@@ -1020,10 +1021,10 @@
     "apps/api/print_presenter.py": "72175d90b39297e0f33340085c8312e93564133a96c1c515f205fe2de0ef0e64",
     "apps/api/print_render_payload.py": "f92860e3075769ff218a8dbd6a4af1b696f15b18ee51a7b3e6e56b865f1f9d85",
     "apps/api/print_renderer_ops.py": "69c220bd42259e294a794607adaa2012c9d904df4c3120670b131417ecdd97c6",
-    "apps/api/print_schema.py": "7027f91af09eabadd870566e2a84b2c098fa4dc2a008d4f7a54da055eca05b95",
+    "apps/api/print_schema.py": "fe03d908523aef00fdb55f54d0acf85c3c087cde396590c11589c8dc369766e9",
     "apps/api/progress_maps.py": "a9ef3cc4d5822f757650b1fe9f7ab2fc1bcc2e2977a0a6032935978c245c0a54",
     "apps/api/progress_projection.py": "fb167dbba8f6c13c9954c03404a3a8a84cd65440003b23caab8bfcd9b023a357",
-    "apps/api/promotion_integration.py": "86b9eb4cc705c0d91bbece5c03dcb484a4f9244482bb2311132ff4a481b49538",
+    "apps/api/promotion_integration.py": "4056ec424657912e37e0eba11ec1169bd838db93b54f1ceb921ad6d9a56273bd",
     "apps/api/range_correction.py": "3c0c31b85680ce86ec9c8248d8587c16a3c959b39a659fae5f553a618db8ad02",
     "apps/api/referential_correction.py": "9022b2e114a20faaa75ba4bc25743eb55cb2f89c81fcf5e9751d11155bee5a21",
     "apps/api/regularity_correction.py": "b2cd7323cbeecaeb58a5935248caf72a19316a90127e518f9da253cd7e058ce6",
@@ -1049,7 +1050,7 @@
     "apps/api/routers/monitoring.py": "c4c9d804d3c622e1ac72049dc0803d9d94e2e2b47fcd0c2cf9e3abd9c91afb79",
     "apps/api/routers/progress.py": "4a6c2731dcfedb3fc5887a81d24e1b8863b0b9f32053b62839d5af727d937b72",
     "apps/api/routers/public.py": "a8ac4b2cc2fbe6f2c7a4d950be429f5650220fb5fd969d7d2a66ea23d1980b9f",
-    "apps/api/routers/session.py": "ca644593202e52edc882277185de3762e8e8c812698003ceae57ff6e41578aca",
+    "apps/api/routers/session.py": "295515ad5667ec6b4db953c94b754f18d371a03cc2d38a0e610e7de86e55ee5f",
     "apps/api/routers/tasks_session.py": "e3c8e00fbb6612bf52a97ac30ab23fe0f1c5d6aa71a6fc1047d93daef5fc817e",
     "apps/api/routers/upload_db.py": "dd08308f37cd5ed31667c10f5348788cfaa96ec692321a479e78c5b21dfeecab",
     "apps/api/schemas.py": "dcf8a9023c35cff31004dc4146a2c3ef2b48017d15267924c62cfa4dce9d38a8",
@@ -1077,8 +1078,8 @@
     "apps/api/uniqueness_correction.py": "306cf1bb356f79819859cbc56ad453b16ad14c3999a439eb6df70179f2c85f21",
     "apps/api/upload_common.py": "dcea4b03d1950705191c07db8c2f0f2b6fdb97d8a89dc6bc10c97c88680d6b4d",
     "apps/api/visual_artifacts.py": "86210abe3599057ff7a6327d2f391a3726546db35dab79fe0efce9b3b39d1817",
-    "apps/api/visual_exports.py": "6aaef7c97fc99f4c1cb22ee299d26bdf7a46575a38c86bd98e3fe4d33464626a",
-    "apps/api/visual_producers.py": "c89ef0ca214b02f068c07e1eb64907bcf916c07838e0890eec8e84252f6b3ac3",
+    "apps/api/visual_exports.py": "c4dd53141cfa274cd7bae0fb993408cd9fc6d81a04626b876c5a41d874dec6ab",
+    "apps/api/visual_producers.py": "956857e5fa4b02ab2d90731d2fc1c1ed4dc6aab27e63476f233e3159d1b65ede",
     "apps/api/volatility_contract.py": "06b3797b819b2b23b1b81861134615477a530e3aa9c251a604133ecb8c2508e2",
     "apps/api/workers/__init__.py": "ee70622c30146a1d9ead84e0400e61f15458998a6380753fb89757052f273482",
     "apps/api/workers/authority.py": "9952ebca732006e3f4d9e8153e7a389643942f3e1f292d4703fa46d2b7f3ef35",
@@ -1135,13 +1136,13 @@
     "apps/print-renderer/src/renderCompletion.ts": "b8d93f35a68bb4d1f060468f0942c37913b30376bde2ad43ae60853d6837483e",
     "apps/print-renderer/src/renderWorker.ts": "ac7a6fb0527fc2c8507ff74509dffb0e40c2211442000b7e00bcd790a984bee2",
     "apps/print-renderer/src/rendererCore.test.ts": "6614a07d744b88cb9fdd6a2f02b037782df1b7753489178059d7bd1b132f40f1",
-    "apps/print-renderer/src/rendererCore.tsx": "16e04865cd5c373e24f14f05159b661472fb3767bd99622295beb6a3b1155ea3",
+    "apps/print-renderer/src/rendererCore.tsx": "82d35966b7ccf98eba7abc40f04b9b5c9e5db06560a6e167cde541ffc10b15e6",
     "apps/print-renderer/src/server.ts": "1cd6cd32d1df58fb976755d2c01331ed761812290ce266ec9baaa19caa1cf98b",
     "apps/print-renderer/src/sharedPresenter.test.tsx": "9c4dc3702a63d08991a341e76bc2974db2ac58632c97a91e050f6d61db8afbd2",
     "apps/print-renderer/src/socketTransport.test.ts": "f6b61a54b5f4d52fa3c34d86416a361a3f733e26589b01533e8857f93a1e46f3",
     "apps/print-renderer/src/socketTransport.ts": "51a524136021fb04ded0c1b5ecc30e86e88987bb32f60802e1e1f8ddfc20b34e",
     "apps/print-renderer/src/transportCancel.test.ts": "72c44937c66ad79aab118086b5468307e57880357792d9adc001a7be109cebae",
-    "apps/standalone/Dockerfile": "466553f39d98e77bdf9bf78da95f061cd33e087e8184aa5f1cea4558268baded",
+    "apps/standalone/Dockerfile": "9c32245e50be75aca85c7a370aaed56864a0b9fdecdd235c72047e5c8b51080d",
     "apps/standalone/app/account/page.tsx": "29f18a6f3f8097214cfb73a9dca933dad614e3eaa018004458eb64eb4db19df5",
     "apps/standalone/app/admin/demo-campaigns/page.tsx": "0e12399e1d1e2435922e79792a1d1a970cb2cadcc1a5a79080f86b351b7ae031",
     "apps/standalone/app/admin/logs/page.tsx": "f2fd61c5f02449ed54c606f56dce77f5fda5c5f22bf945fdcc4278802e98a0fc",
@@ -1172,10 +1173,11 @@
     "apps/standalone/components/dashboard-pivot.test.tsx": "589814ceacf41ac96966d1c099c4f7d500bfe38842cd93624cc156ae06cd87c4",
     "apps/standalone/next.config.mjs": "a65fff4276e7b930dcdca55769c7b4cabb520793afe487991c354550757ede47",
     "apps/standalone/public/logo_TS.png": "0037aa5212b95c116e078ff9ec20ffa5857787e8c9b84dc768c9a96be0e4dd49",
+    "config/preprocessing_print_scenes.json": "4e936af8a65107a6cc88878110e6f4ba57550ae11d22d62fbf837ab883777c3b",
     "config/print_schema.json": "114f8e7585a834d75ae10920a7537df5a6bb4a661fe6dd141e7c71dd1fb9f753",
     "config/scientific_presentation.json": "3425b2c7b7193a0395c45d2bf06a5cc407731f2b5b1037a51372527399c25770",
-    "config/scientific_scenes.json": "4a9ae44e03a3b8352455ebda88178804a0fd7b51c67358f392b0726d5d1c3529",
-    "config/visual_registry.json": "16a93226f1dab92c2fd88b9ebc670f0ed7907814d9daea15ebc1292f45ca542e",
+    "config/scientific_scenes.json": "8a0829683e6848f7e1191a3ab39baa4740e8611e41830f41cfb73a43a2b8810c",
+    "config/visual_registry.json": "19e16350cabb879650d4c39c6e11ce632fbe714e5b7c9a367466317dba9bbff3",
     "deployment/cisstat-stack/.env.example": "2531c0eac8e827b1ff2ab45a0a3df5ded20b96a008ec7ff2488c9968b4fb3aea",
     "deployment/cisstat-stack/docker-compose.renderer-uds.yml": "f8cedd2f4e8fade8a212f24fcacf984b64d57227761301ad607420b8b7f1b5ec",
     "deployment/cisstat-stack/docker-compose.yml": "6649c20ab87f7214c10b46cbf8edb5a7d7c2c5a1cf41f6e69384ca208f43da98",
@@ -1202,7 +1204,7 @@
     "docs/arp04_resources.md": "81517630d1cb96327350185fbe49cb24d8144238146186ebcb2c88b18cd86c51",
     "docs/arp04_resources_vm.md": "bf1b4157774766338690ee2976964c4a3ec252f51962263e1d133a5f4513f76d",
     "docs/arp06/login_refusals.md": "b230842a69cf671c2d104acc57da71f1ed0bb2ab30f10055f0a1611223214cb1",
-    "docs/arp08/contract-baseline.json": "8983d298695f3b337d9f6b68099858c283b371121a6d29271b6cf88911f46569",
+    "docs/arp08/contract-baseline.json": "986de67dae7c05f399dabb090e07bc3b1ee85d3a0cb2615aa956a102d8e0ae00",
     "docs/auth00/operation_variants.md": "82743622e1cfac71938ede0c6e13178566fe9104678a10a7b2e42cd797d56632",
     "docs/auth00/threat_model.md": "e0a6c25975ee152e270d91263139cff0e5042495c24a120c251762e6c22bca13",
     "docs/auth01/design.md": "809f3ad18292bccdf806b17251753c3dbed48c2a581a47dc38570d25c02346dc",
@@ -1306,20 +1308,21 @@
     "packages/ui/components/PreprocessingDecompositionPipeline.tsx": "5d257fd64d4b10ebaa04a087a4f0e11e1da5664f6d6106678c978b70915ba806",
     "packages/ui/components/PreprocessingFeatureEngineeringPipeline.tsx": "b06fe06c733e9c3360a0f0d761b69d2f91f227b999a16f52a67fb04cfc6fc251",
     "packages/ui/components/PreprocessingMissingManualEditor.tsx": "0b595d621902ddeddc2faf6ad7737ec4820902bf21bac914f395398cbfaa7ef3",
-    "packages/ui/components/PreprocessingMissingOverview.tsx": "11f48bfb7ab8bfca3c6f79b9bb1d78202bb106fdad80e3cf91f5bd47d4bfbc8c",
+    "packages/ui/components/PreprocessingMissingOverview.tsx": "d593e0f1e1365750206dbe894fa95f595579d8875d7ba93c2dcd03e927a94e1e",
     "packages/ui/components/PreprocessingMissingPipeline.tsx": "e0f8416fe0473ac067fdc16199699058b463b233dc90cfde4b4e6a7af20c6ce4",
-    "packages/ui/components/PreprocessingMissingVisualizations.tsx": "01a2a6a45178ff8e0a7f23c1f11df14a8aa15b91364176a9c4f55ae18cfcc0b4",
+    "packages/ui/components/PreprocessingMissingVisualizations.tsx": "bd9c9e2b8f57372f5e33b2fd12ec657450b144180f2ff133769a2550dadb1ba0",
     "packages/ui/components/PreprocessingOutliersManualEditor.tsx": "b91aa86a360a5e635f50461794ab329e614558e4021937729a3e5d51716f9523",
-    "packages/ui/components/PreprocessingOutliersOverview.tsx": "5edde6fe9bdb57d64007e1f941f9a4d9b1795796088b78c6b90e84dd06514d37",
+    "packages/ui/components/PreprocessingOutliersOverview.tsx": "bd3ba6a21b5668692a0e99ec9187aa96deb87e314ce922a032cab13b0520e917",
     "packages/ui/components/PreprocessingOutliersPipeline.tsx": "209723f6c7873f3ede3880fb6a27a2f1d4c10e4db708d522f61a6ab6724cfb01",
-    "packages/ui/components/PreprocessingOutliersVisualizations.tsx": "ef0399cb3954c33a178e3643778168ad40fa98420702a94c19c21442d38ac0cd",
-    "packages/ui/components/PreprocessingRegularityOverview.tsx": "077229b773ba03beaf40a5f9c0c77157bbf930d77609680bc0445c1616d3c793",
+    "packages/ui/components/PreprocessingOutliersVisualizations.tsx": "fac0debbce981d5020db055d2b542825cee52dac040aaa73a5a8b868eb9166df",
+    "packages/ui/components/PreprocessingRegularityOverview.tsx": "a3f20c1d0faa4da356a3e0a4be5d9e142f3a2aa9bfe8c254939037f144f48878",
     "packages/ui/components/PreprocessingRegularityPipeline.tsx": "cee96144abf55eb262d6b6bcef89b3796eeab4919b553ecac521385194b8343b",
-    "packages/ui/components/PreprocessingRegularityVisualizations.tsx": "5d51f00c3f14634e3a419abf66e1a102308123386d5fa3f16272e11e0459fc24",
+    "packages/ui/components/PreprocessingRegularityVisualizations.tsx": "f0d8bb0da805b0cb90d0e80521103986aa61b8980a30add2dbb690299926a71a",
     "packages/ui/components/PreprocessingScalingPipeline.tsx": "8b690bfdd5a837c028be622b333c089692ba134c3099ce7b96c999e6b8faad7c",
     "packages/ui/components/PreprocessingSmoothingPipeline.tsx": "c99423f5382485c0f0b9a27a4db3079fb43159fd36f44d973e26c231fd9cc52e",
     "packages/ui/components/PreprocessingSpectralPipeline.tsx": "957fc0a0e2c591c64122bbf8af7fd0670388f3dcb645ae11563c583ad4ad2013",
     "packages/ui/components/PreprocessingStationarityPipeline.tsx": "82f8c69abe1e7e06124be8efcf58537e950c98194df8e1c7dc8429f7e38f1ab0",
+    "packages/ui/components/PreprocessingTabExport.tsx": "493aff5083b154fed554bfef344666187e2716cbccf8e9b6d89383df26504cb5",
     "packages/ui/components/PreprocessingVariancePipeline.tsx": "986743b29beac9bd54b13c0566e33400f6d3f0c691027ebfabf6fe34f4f3db99",
     "packages/ui/components/PrintDocumentsPanel.tsx": "4012d34d81da9de7c0c01a8af1030eb0b91d06d1bba09016bd8945b7cdeafda0",
     "packages/ui/components/PrintProfileSelect.tsx": "75a9968154c49c2253e656a80ccd8b1392003473c4747d0255ff877f3ff51c25",
@@ -1332,7 +1335,7 @@
     "packages/ui/components/TsAnalysisEDA.tsx": "1b64a8e12c92aa5d7cc19d059f341ea70161b9f97fc30a46413e89149ce051fc",
     "packages/ui/components/TsAnalysisForecasting.tsx": "624383ee915094a36d54748e199a8b4262bad669e79e3bd8ff333aedad7e8aa3",
     "packages/ui/components/TsAnalysisModeling.tsx": "6c9ad634278b9444bfe54f7232c49cac4cd0afe9fa32c07e2383cb6302117768",
-    "packages/ui/components/TsAnalysisPreprocessing.tsx": "30a09f2bbc444766141ef80dfe22c8d2a9aa506df106dbc0e1e1d31587e88337",
+    "packages/ui/components/TsAnalysisPreprocessing.tsx": "bb3d96b45590813e2fe8e5fa1d64d6abeacac7019d4b339702495d2af5614d04",
     "packages/ui/components/TsAnalysisUpload.tsx": "8c155884415e6a182e79a2698160830f39cd0e891f413e13ef1e57f89dcf1d73",
     "packages/ui/components/TsAnalysisValidation.tsx": "45ba5febd3bc8be84f94eefa616792583ef0fae739c144b4f52838d7c7f6b919",
     "packages/ui/components/ValidationConsistencyOverview.tsx": "096e5d1806d2dbcf40e5a5bb53d2f25fdbd928d38e0692a63fc0b9972562d35f",
@@ -1361,6 +1364,7 @@
     "packages/ui/components/auth18-billing.test.tsx": "bcb23b0bfcfc63e4bd3f8bafd92b7210e3642dd5b0fd5b90ef2277612b92bd0c",
     "packages/ui/components/auth19-login.test.tsx": "d58d5a7c83b68e4e871317603a9cc227fba79025e3d0fc7034a165d9489bae25",
     "packages/ui/components/personal-demo.test.tsx": "be722bd32cba3f604817897f3188f3dae4aba489c880bc3508c914e2673b1bee",
+    "packages/ui/components/preprocessing-tabs.test.tsx": "36664dc6e2d17120aa05a7a38c13f154037affc6f982d92dbeed55048c05583d",
     "packages/ui/components/scientific/FigureFrame.test.tsx": "7307844e8706fc897d3a37f38f007ec31ce50a9a3998eaab8261560f8bc92742",
     "packages/ui/components/scientific/FigureFrame.tsx": "b350d47df9bd6e78f3a73828aa50404b0689adecd3f079382721b50cac3ff2cc",
     "packages/ui/components/scientific/ScientificCards.test.tsx": "3510c36dfa29d92a52af71c507020afdef1bdab769e8e9ad1610743184318bf0",
@@ -1381,6 +1385,7 @@
     "packages/ui/context/AppShellContext.tsx": "894aa5dc3394b2423dcc9de7a0e5efde4bec629a2b2038fa5f617ababed14dd8",
     "packages/ui/context/AuthContext.tsx": "05583a03ac8a4c20d335cfc028b0dd9a6e7b91f0a0cd11338934d329327c9af6",
     "packages/ui/dkt3-chart-vars.test.ts": "0b85b43845f833bb3864cdf3103f4cbab26c55a4e9399dd7b85a8f4a103b6e45",
+    "packages/ui/hooks/usePreprocessingSource.ts": "7714a46bbd8c0d2f6dc753a96a7eb2f10392d29cc467767b13d6bff0915c57d1",
     "packages/ui/hooks/useProgressMapDelivery.ts": "025ef4af18eb2b89e9373b24c6006f8147d7a2ac609bb51d1e2f906bc92d32e8",
     "packages/ui/hooks/useTargetColumn.ts": "3fb94ec36feb1cd649ff3f56528dcb2541c2bc4c821318d74297f1c624c79b66",
     "packages/ui/lib/access-contract.generated.ts": "3c365c349172cfdf605a08941fa737fab5de7100870b45f7994a0fad5944711a",
@@ -1405,6 +1410,7 @@
     "packages/ui/lib/personalProfile.test.ts": "38b35adb402a3b7fef3f95ff4c2f96a4b7ca8e0bb106b0233131b9ccd02655fb",
     "packages/ui/lib/personalProfile.ts": "04b57f26f8eb7ba8685ac2425fd09effaa5f9f3235b631ae8874b630fc594905",
     "packages/ui/lib/plans.ts": "b4f400ac01e99ae323c14f9292d513b41677fa3853d6c5dd05ebd3496b579587",
+    "packages/ui/lib/preprocessingScenes.ts": "1738c14b644b556bacbfad4bef0f86312593813f918faf04bd53a82e49567652",
     "packages/ui/lib/researchOwnership.ts": "7ce2623276a2cd8eac26372d7e2ff68a49a9af83a2d4765a6146bcba7eb8dd9b",
     "packages/ui/lib/scientificDatasetMeta.test.ts": "36bd8a14c861f90d0eb6bf7cffe5ba961b1a055253a4b4fe55f13f77786884f7",
     "packages/ui/lib/scientificEdaSource.test.ts": "def63dd326898a40b937d836d63b294ace6c8830d2a0f655410f4a32f2931a33",
@@ -1426,18 +1432,19 @@
     "packages/ui/lib/tasks.ts": "196c91e04bb94be69aaae355dee003cdbc742edf32d7d71ff9ed2ad5faf3cebc",
     "packages/ui/lib/team.ts": "5570ce9c10ee7b1635d785668f6bedac9f83b217fa1154e29106402534a20c11",
     "packages/ui/lib/visualExportRegistry.coverage.test.ts": "3aa6843a11419d57427fc75a33a975ee16071883b5491fb55dccf430fabe506d",
-    "packages/ui/lib/visualExportRegistry.pg10coverage.test.ts": "39c4293df5d9e413dbc539f3aba12ac511723831d25db7b2b32004b646b36e27",
+    "packages/ui/lib/visualExportRegistry.pg10coverage.test.ts": "d5fe38b1d193fff0e7cbee8744467cc5abf122cd043a854e676b433ef5701f7d",
     "packages/ui/lib/visualExports.errors.test.ts": "72eb7bf8230b9f8722fd7b8b2cf011858045f4043b397e5536d37b39a48e8669",
     "packages/ui/lib/visualExports.svis09.test.ts": "f4ed19c0018eab0c0047f3ecea26a549f71bbe29e1803c14b41421560226a472",
     "packages/ui/lib/visualExports.ts": "09f0064fdd213d92c5c18945471fe67d1f6e55e2165f6152dba2e0b0fb32b600",
+    "packages/ui/print/preprocessingCharts.tsx": "edf076ca629ee76ac45cba1b297087a82d9b73cdc7976b1be385e4141ea8ae5c",
     "packages/ui/print/printLayout.tsx": "37f1add1cb195b3baec305c0d83d3da0ff6c254902c2afe9e2880bd73c47c428",
     "packages/ui/print/printPassport.tsx": "fdb39801101925bc86d7049cd244d2256c1afd095f93f94dfffd9e78c3079689",
-    "packages/ui/print/printSchema.ts": "b639fad4b70e691828161439dba20c5ea07e47b227d60c5bcadc69159e555cc7",
+    "packages/ui/print/printSchema.ts": "3bf843173b992b99c138a2a3bbc567f7ca237dc04d689f9bfa26056048ca70c1",
     "packages/ui/print/printSections.tsx": "00116536a96171c1af88ded7a8f0c3f291acf52afd8f405629217d8dddf46eae",
     "packages/ui/print/scienceSheet.test.tsx": "733a528c798b014ec778512d9c2a528fb39a3d5044421a47e16c326fff39b1c6",
     "packages/ui/print/scienceSheet.tsx": "639f305c3692213dc50c108cebaceaa9f4fbdf39ad8467693686ede4e36a1017",
     "packages/ui/print/scientificPresentation.ts": "1de74b3d80cc9ede70f743c882468f6756beb718badf9c769fa207d0f684c820",
-    "packages/ui/print/sharedPrintPresenter.tsx": "466270af0ce12d2066ea42255d82ff5b0bfc297a1831c84ed6cf968c7d0340ad",
+    "packages/ui/print/sharedPrintPresenter.tsx": "e647443a24b50970d83f66d6fba7b7b383711355b2157c9980e15379f92f79e1",
     "packages/ui/server/adminDiagnosticsProxy.test.ts": "c384782715103760ae09e6bbf6b7a4e555a6501f5b6ac4adc0d7d838536985de",
     "packages/ui/server/firstPartyProxy.test.ts": "dddb5b953a7acc243c4937b5db4ec189d19dcf85827e2cb2eb80685e46194cac",
     "packages/ui/server/firstPartyProxy.ts": "00351fcb7f929636884262c93e19d40d86f7243d7956a9929634750be80b1cb9",
@@ -1491,8 +1498,8 @@
     "scripts/distribution_triptych/run.py": "7a5d263a6fde9449e5a4b66dc8f608d0746301899fc20f26092f78e8b9965f5e",
     "scripts/distribution_triptych/source_fixture.py": "7112631ca32e98ffbfd32aeea2db24b5652d7803ba79597698f8f069d85df96f",
     "scripts/email_upload_fix/demo_files.js": "68f93512bb115a3b6d9f874128f324f1120c8ebe8b9a3e5e51e24dfd53be82f7",
-    "scripts/local_gates.md": "41bc41e0fa235048a6d90f3e5dffc84d5c52af1f3e23fea583417660ade0e5e2",
-    "scripts/local_gates.py": "c20592dbb3ba592c363da71987da59b8fa03671d580b2b2c9cc669b6c06cb868",
+    "scripts/local_gates.md": "5b8c2eb5b803318ea04929a0538510eda2d1d3c0c8f36f34281238d766fca5b7",
+    "scripts/local_gates.py": "1edc5df25de074e4fc12f07adedf06beb61b4fb65281e2b3bba66f129bdce195",
     "scripts/personal_demo/manage.py": "959b0b0eff2709835c4790fc1960ef8c544d81555a1e8c13530428b6eabcddba",
     "scripts/personal_demo/migrate.py": "43dc907ac5cf03629891a9f28d99271181e30ae9c1e54fea67e40692a31544f2",
     "scripts/personal_demo/requirements.txt": "308192db4c425a3dd616a762632f3e01d4ca97efa7973b63b4fb99cb4e0a1d40",
@@ -1568,6 +1575,8 @@
     "scripts/pgv_png_ssr/verify_postgres.py": "338d4c5744236bb408d3e2e788846f2ed25b8342038dde99bb7634cc3be2f6c6",
     "scripts/pgv_png_ssr/verify_ssr.js": "c238c0cf568b5bcbec574eae49299afc08222e81eefe615ed7a4391c0cacbc41",
     "scripts/pgv_png_viewport/chromium.cjs": "74ac8e34eaaf8af7a609d7da0505164464c1c2ef7453d6f0eacc2396a8aae61d",
+    "scripts/preprocessing_tabs/verify.py": "1f3c17c3762a399e085d20ff86dc5af03602ed412108222ebd85ec3b1f5af5cf",
+    "scripts/preprocessing_tabs/verify_ssr.cjs": "8d891750d6e96de0fbf4a8a1640559009232efd656256fd7071f6890c6a246c1",
     "scripts/svis00/export_inventory.ts": "0513217871c3ade6531fb9ca5d7767fd7bdfdcb478edb93a09eb6d6fc0460551",
     "scripts/svis00/make_mutation_fixtures.py": "2feb2cdab29eacf20b61a7c1a5834b0f9911ab64a4c63a6d4b78939dfc600dc6",
     "scripts/svis01/export_contract.ts": "cb43b9beb9ab6184eb925687fff476729fa95da0994019f615ef601c1581f72b",
@@ -1604,6 +1613,7 @@
     "tests/api/test_pgv13_passport_documents.py": "84ecdbe4165bcf8f415c22b66cf30005963f226b0b33356446d3c32463441d2e",
     "tests/api/test_pgv15_print_documents_ui.py": "0afad9f503d572ed17cd6624236de854a31e0268605c8f74c0b874a34aa6b35f",
     "tests/api/test_pgv_png_fix.py": "f58c04b788bca00bab34f7c429c7d2c6af71ead454745ce65250d55d25665872",
+    "tests/api/test_preprocessing_tabs.py": "d756d5484f8eb15b96e209da1896daf3e2609d22c39fed21f9f5478f57785d5d",
     "tests/api/test_svis03_timeseries_api.py": "4d27f48e8c89ac327707a1e78db7c78487ea59d97a1f7f2645b3148e14394ec2",
     "tests/api/test_svis06_units_http.py": "bc1987dd36530b6484622d35be39f8e4d0b9df25992223b0138a6b3cc9c748d4",
     "tests/api/test_svis07_eda_http.py": "d48114d703d09ea1da07af3300c50e684c056b92f66bec6c58a1a419c400d485",
@@ -1687,6 +1697,7 @@
     "tests/unit/test_pgv_png_overflow_recovery.py": "cf156fbfbba650ce40a8a88356b9e6927fdc92220f4c084a6729168202cf675c",
     "tests/unit/test_pgv_png_ssr_gates.py": "7a2d3e0cc59599ebcec45cc0f30b5ba2dad1b247d4d3bcea69fde57c0f910dad",
     "tests/unit/test_pgv_svis_transport.py": "d1f5598cff91d8112c62fafcf7451ffa61521d5767e5537d6326d98edd66addc",
+    "tests/unit/test_preprocessing_scene_assets.py": "0b034f002f7eb76bc112467a0135c28bd85a737770457b6368f2df221393dead",
     "tests/unit/test_svis00_scenes.py": "345085254fee2f1e60cfba3fc496322f9395947158b47c25587d116401b9d5c9",
     "tests/unit/test_svis02_dataset_meta.py": "be0bdf5c0c50eea955582a680f04481cab0681d50e663f415b3cee224f746a24",
     "tests/unit/test_svis03_temporal_geometry.py": "2e2ebe1a42139afb1575128b6f2ce5d47a3ffd519af767abb162464ae0800c3d",
@@ -3879,7 +3890,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4960,
+          "line": 5000,
           "symbol": "get_dataset_consistency_profile"
         },
         {
@@ -4451,7 +4462,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3533,
+          "line": 3565,
           "symbol": "get_dataset_inclusion_profile"
         },
         {
@@ -4541,6 +4552,7 @@
         "scientific_guard"
       ],
       "direct_guard_mentions": [
+        "_trusted_units_out(session, value_column).model_dump",
         "get_or_create_session_id",
         "get_session_store",
         "get_session_store().get_or_create"
@@ -4566,7 +4578,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 2737,
+          "line": 2745,
           "symbol": "get_dataset_missing_editor_rows"
         },
         {
@@ -4681,7 +4693,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3498,
+          "line": 3522,
           "symbol": "get_dataset_outlier_boxplot"
         },
         {
@@ -4719,7 +4731,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3478,
+          "line": 3494,
           "symbol": "get_dataset_outlier_density"
         },
         {
@@ -4758,7 +4770,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 2972,
+          "line": 2980,
           "symbol": "get_dataset_outlier_editor_rows"
         },
         {
@@ -4796,7 +4808,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3444,
+          "line": 3452,
           "symbol": "get_dataset_outlier_histogram"
         },
         {
@@ -4834,7 +4846,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3391,
+          "line": 3399,
           "symbol": "get_dataset_outlier_line"
         },
         {
@@ -4872,7 +4884,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3190,
+          "line": 3198,
           "symbol": "get_dataset_outlier_profile"
         },
         {
@@ -4949,7 +4961,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 6098,
+          "line": 6138,
           "symbol": "compare_dataset_passports"
         },
         {
@@ -4990,7 +5002,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 6054,
+          "line": 6094,
           "symbol": "get_dataset_passport_status"
         },
         {
@@ -5066,7 +5078,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4039,
+          "line": 4079,
           "symbol": "get_dataset_preprocessing_decomposition_profile"
         },
         {
@@ -5104,7 +5116,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4642,
+          "line": 4682,
           "symbol": "get_dataset_preprocessing_feature_generation_profile"
         },
         {
@@ -5142,7 +5154,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3935,
+          "line": 3967,
           "symbol": "get_dataset_preprocessing_regularity_intervals"
         },
         {
@@ -5180,7 +5192,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3893,
+          "line": 3925,
           "symbol": "get_dataset_preprocessing_regularity_profile"
         },
         {
@@ -5219,7 +5231,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3954,
+          "line": 3994,
           "symbol": "get_dataset_preprocessing_regularity_timeline"
         },
         {
@@ -5257,7 +5269,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4767,
+          "line": 4807,
           "symbol": "get_dataset_preprocessing_scaling_profile"
         },
         {
@@ -5295,7 +5307,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4282,
+          "line": 4322,
           "symbol": "get_dataset_preprocessing_smoothing_profile"
         },
         {
@@ -5333,7 +5345,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4540,
+          "line": 4580,
           "symbol": "get_dataset_preprocessing_spectral_profile"
         },
         {
@@ -5371,7 +5383,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4419,
+          "line": 4459,
           "symbol": "get_dataset_preprocessing_stationarity_profile"
         },
         {
@@ -5409,7 +5421,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4163,
+          "line": 4203,
           "symbol": "get_dataset_preprocessing_variance_profile"
         },
         {
@@ -5486,7 +5498,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3620,
+          "line": 3652,
           "symbol": "get_dataset_referential_profile"
         },
         {
@@ -5525,7 +5537,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3807,
+          "line": 3839,
           "symbol": "get_dataset_regularity_profile"
         },
         {
@@ -5679,7 +5691,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4857,
+          "line": 4897,
           "symbol": "get_dataset_sufficiency_profile"
         },
         {
@@ -5718,7 +5730,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3714,
+          "line": 3746,
           "symbol": "get_dataset_text_quality_profile"
         },
         {
@@ -5795,7 +5807,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 5051,
+          "line": 5091,
           "symbol": "get_dataset_uniqueness_profile"
         },
         {
@@ -5954,7 +5966,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 5880,
+          "line": 5920,
           "symbol": "get_date_column"
         },
         {
@@ -6394,7 +6406,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 5727,
+          "line": 5767,
           "symbol": "get_target_column"
         },
         {
@@ -10258,7 +10270,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4980,
+          "line": 5020,
           "symbol": "correct_dataset_consistency"
         },
         {
@@ -10298,7 +10310,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 5570,
+          "line": 5610,
           "symbol": "convert_dataset_types"
         },
         {
@@ -10461,7 +10473,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3549,
+          "line": 3581,
           "symbol": "correct_dataset_inclusion"
         },
         {
@@ -10501,7 +10513,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 2638,
+          "line": 2646,
           "symbol": "correct_dataset_missing"
         },
         {
@@ -10541,7 +10553,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 2810,
+          "line": 2818,
           "symbol": "apply_dataset_missing_manual_corrections"
         },
         {
@@ -10581,7 +10593,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3260,
+          "line": 3268,
           "symbol": "correct_dataset_outliers"
         },
         {
@@ -10621,7 +10633,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3050,
+          "line": 3058,
           "symbol": "apply_dataset_outlier_manual_corrections"
         },
         {
@@ -10702,7 +10714,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 6218,
+          "line": 6258,
           "symbol": "capture_dataset_passport"
         },
         {
@@ -10743,7 +10755,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4096,
+          "line": 4136,
           "symbol": "create_dataset_preprocessing_decomposition_outputs"
         },
         {
@@ -10782,7 +10794,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4688,
+          "line": 4728,
           "symbol": "create_dataset_preprocessing_feature_generation"
         },
         {
@@ -10821,7 +10833,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3977,
+          "line": 4017,
           "symbol": "correct_dataset_preprocessing_regularity"
         },
         {
@@ -10860,7 +10872,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4819,
+          "line": 4859,
           "symbol": "create_dataset_preprocessing_scaling_recipe"
         },
         {
@@ -10898,7 +10910,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4345,
+          "line": 4385,
           "symbol": "create_dataset_preprocessing_smoothing_transformation"
         },
         {
@@ -10937,7 +10949,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4604,
+          "line": 4644,
           "symbol": "save_dataset_preprocessing_spectral_selection"
         },
         {
@@ -10975,7 +10987,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4474,
+          "line": 4514,
           "symbol": "create_dataset_preprocessing_stationarity_transformation"
         },
         {
@@ -11014,7 +11026,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4223,
+          "line": 4263,
           "symbol": "create_dataset_preprocessing_variance_transformation"
         },
         {
@@ -11093,7 +11105,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3643,
+          "line": 3675,
           "symbol": "correct_dataset_referential"
         },
         {
@@ -11133,7 +11145,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3833,
+          "line": 3865,
           "symbol": "correct_dataset_regularity"
         },
         {
@@ -11173,7 +11185,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 4887,
+          "line": 4927,
           "symbol": "save_dataset_sufficiency_plan"
         },
         {
@@ -11213,7 +11225,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 3736,
+          "line": 3768,
           "symbol": "correct_dataset_text_quality"
         },
         {
@@ -11253,7 +11265,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 5070,
+          "line": 5110,
           "symbol": "correct_dataset_uniqueness"
         },
         {
@@ -11293,7 +11305,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 5888,
+          "line": 5928,
           "symbol": "set_date_column"
         },
         {
@@ -12416,7 +12428,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 6357,
+          "line": 6397,
           "symbol": "set_stage"
         },
         {
@@ -12454,7 +12466,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 5761,
+          "line": 5801,
           "symbol": "set_target_column"
         },
         {
@@ -12530,7 +12542,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 5541,
+          "line": 5581,
           "symbol": "save_dataset_type_schema"
         },
         {
@@ -12606,7 +12618,7 @@
       "evidence": [
         {
           "source": "apps/api/routers/session.py",
-          "line": 5138,
+          "line": 5178,
           "symbol": "save_dataset_validation_rules"
         },
         {

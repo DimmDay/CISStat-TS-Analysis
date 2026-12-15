@@ -1,3 +1,18 @@
+# SVIS — PNG активной вкладки Предобработки (15.12.2026)
+
+Существующий `svis-validation-preprocessing` (Ubuntu/Windows workflow прежний)
+включает HTTP корпус `tests.api.test_preprocessing_tabs`, UI переключения и
+response binding, сборку renderer и `scripts/preprocessing_tabs/verify.py --check`.
+Декларативный знаменатель `config/preprocessing_print_scenes.json`: 10 остановок,
+46 вкладок. Verify создаёт источники реальным API на synthetic CSV, экспортирует
+все вкладки без screen SVG, проверяет compiled SSR, честный empty и отрицательные
+контроли числовых значений, неизвестной версии и потери companion panel.
+Это не native PNG / VM-сертификат. Документация: `docs/preprocessing-tabs/`.
+
+AUTH00 reviewed inputs дополнены новыми presenter/source/certification файлами.
+Карта routes/policies прежняя. ARP08 reviewed evidence hash обновляется после
+проверки лишь line-shift diff; HTTP/SQL baseline и verifier не ослабляются.
+
 # ARP-08 — контракты и поставка (12.12.2026)
 
 Default admin-resources дополнен tests.unit.test_arp08_delivery и read-only

@@ -1,0 +1,117 @@
+test_all_46_tabs_use_the_exact_response_and_worker_models_without_svg (tests.api.test_preprocessing_tabs.PreprocessingTabTests.test_all_46_tabs_use_the_exact_response_and_worker_models_without_svg) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-98ABD4ED action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-98ABD4ED action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-98ABD4ED action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-98ABD4ED action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-98ABD4ED action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/date-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-98ABD4ED action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/missing-profile "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-98ABD4ED action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/missing-matrix "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-98ABD4ED action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/missing-correlation "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/missing-distribution?value_column=value&indicator_column=value "HTTP/1.1 422 Unprocessable Entity"
+FAIL
+test_different_tabs_are_independent_but_repeat_is_idempotent (tests.api.test_preprocessing_tabs.PreprocessingTabTests.test_different_tabs_are_independent_but_repeat_is_idempotent) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2C404981 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2C404981 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2C404981 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2C404981 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2C404981 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/date-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2C404981 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/smoothing-profile?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2C404981 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-2C404981/visuals "HTTP/1.1 422 Unprocessable Entity"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2C404981 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-2C404981/visuals "HTTP/1.1 422 Unprocessable Entity"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2C404981 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-2C404981/visuals "HTTP/1.1 422 Unprocessable Entity"
+FAIL
+test_residual_and_fft_are_compositions_of_all_displayed_panels (tests.api.test_preprocessing_tabs.PreprocessingTabTests.test_residual_and_fft_are_compositions_of_all_displayed_panels) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-EDB6358F action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-EDB6358F action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-EDB6358F action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-EDB6358F action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-EDB6358F action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/date-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-EDB6358F action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/smoothing-profile?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-EDB6358F action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-EDB6358F/visuals "HTTP/1.1 422 Unprocessable Entity"
+FAIL
+test_unknown_tab_and_source_mismatch_cannot_create_print_artifacts (tests.api.test_preprocessing_tabs.PreprocessingTabTests.test_unknown_tab_and_source_mismatch_cannot_create_print_artifacts) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-7EACC6E6 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-7EACC6E6 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-7EACC6E6 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-7EACC6E6 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-7EACC6E6 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/date-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-7EACC6E6 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/missing-profile "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-7EACC6E6 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-7EACC6E6/visuals "HTTP/1.1 422 Unprocessable Entity"
+FAIL
+
+======================================================================
+FAIL: test_all_46_tabs_use_the_exact_response_and_worker_models_without_svg (tests.api.test_preprocessing_tabs.PreprocessingTabTests.test_all_46_tabs_use_the_exact_response_and_worker_models_without_svg)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-preprocessing-tabs/tests/api/test_preprocessing_tabs.py", line 55, in test_all_46_tabs_use_the_exact_response_and_worker_models_without_svg
+    sources={s:self.source(s) for s in dict.fromkeys(r['source'] for r in CATALOG['scenes'])}
+               ^^^^^^^^^^^^^^
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-preprocessing-tabs/tests/api/test_preprocessing_tabs.py", line 32, in source
+    self.assertEqual(r.status_code,200,r.text)
+AssertionError: 422 != 200 : {"detail":"Колонка сравнения и колонка-индикатор должны различаться"}
+
+======================================================================
+FAIL: test_different_tabs_are_independent_but_repeat_is_idempotent (tests.api.test_preprocessing_tabs.PreprocessingTabTests.test_different_tabs_are_independent_but_repeat_is_idempotent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-preprocessing-tabs/tests/api/test_preprocessing_tabs.py", line 77, in test_different_tabs_are_independent_but_repeat_is_idempotent
+    self.assertEqual(a.status_code,202,a.text);self.assertEqual(b.status_code,202,b.text)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'preprocessing_tab' вне allowlist вида 'preprocessing.smoothing.overview' (проверка связи ДО создания артефакта)","request_id":"req-e5d00926b15e"}
+
+======================================================================
+FAIL: test_residual_and_fft_are_compositions_of_all_displayed_panels (tests.api.test_preprocessing_tabs.PreprocessingTabTests.test_residual_and_fft_are_compositions_of_all_displayed_panels)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-preprocessing-tabs/tests/api/test_preprocessing_tabs.py", line 94, in test_residual_and_fft_are_compositions_of_all_displayed_panels
+    result=self.export(scene,self.source(source));self.assertEqual(result.status_code,202,result.text)
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 202 : {"code":"invalid_selection","message":"unknown_selection: ключ 'preprocessing_tab' вне allowlist вида 'preprocessing.smoothing.overview' (проверка связи ДО создания артефакта)","request_id":"req-1de23905c004"}
+
+======================================================================
+FAIL: test_unknown_tab_and_source_mismatch_cannot_create_print_artifacts (tests.api.test_preprocessing_tabs.PreprocessingTabTests.test_unknown_tab_and_source_mismatch_cannot_create_print_artifacts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-preprocessing-tabs/tests/api/test_preprocessing_tabs.py", line 86, in test_unknown_tab_and_source_mismatch_cannot_create_print_artifacts
+    self.assertEqual(result.status_code,409,result.text)
+AssertionError: 422 != 409 : {"code":"invalid_selection","message":"unknown_selection: ключ 'preprocessing_tab' вне allowlist вида 'preprocessing.missing.overview' (проверка связи ДО создания артефакта)","request_id":"req-b3119eae46a2"}
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.525s
+
+FAILED (failures=4)

@@ -1,0 +1,1482 @@
+{
+  "base": "4ab1d304ebf3f15c57ea9f84265bc2fc37a5cec4",
+  "route_and_policy_fields_unchanged": true,
+  "entries": 687,
+  "evidence_changes": [
+    {
+      "id": "api:GET:/v1/session/dataset/consistency-profile",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4960,
+          "symbol": "get_dataset_consistency_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 5000,
+          "symbol": "get_dataset_consistency_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/dataset/inclusion-profile",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3533,
+          "symbol": "get_dataset_inclusion_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3565,
+          "symbol": "get_dataset_inclusion_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/dataset/missing-editor-rows",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 2737,
+          "symbol": "get_dataset_missing_editor_rows"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 2745,
+          "symbol": "get_dataset_missing_editor_rows"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/dataset/outlier-boxplot",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3498,
+          "symbol": "get_dataset_outlier_boxplot"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3522,
+          "symbol": "get_dataset_outlier_boxplot"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/dataset/outlier-density",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3478,
+          "symbol": "get_dataset_outlier_density"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3494,
+          "symbol": "get_dataset_outlier_density"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/dataset/outlier-editor-rows",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 2972,
+          "symbol": "get_dataset_outlier_editor_rows"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 2980,
+          "symbol": "get_dataset_outlier_editor_rows"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/dataset/outlier-histogram",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3444,
+          "symbol": "get_dataset_outlier_histogram"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3452,
+          "symbol": "get_dataset_outlier_histogram"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/dataset/outlier-line",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3391,
+          "symbol": "get_dataset_outlier_line"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3399,
+          "symbol": "get_dataset_outlier_line"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/dataset/outlier-profile",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3190,
+          "symbol": "get_dataset_outlier_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3198,
+          "symbol": "get_dataset_outlier_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/dataset/passport/compare",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 6098,
+          "symbol": "compare_dataset_passports"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 6138,
+          "symbol": "compare_dataset_passports"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/dataset/passport/status",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 6054,
+          "symbol": "get_dataset_passport_status"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 6094,
+          "symbol": "get_dataset_passport_status"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/dataset/preprocessing/decomposition-profile",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4039,
+          "symbol": "get_dataset_preprocessing_decomposition_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4079,
+          "symbol": "get_dataset_preprocessing_decomposition_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/dataset/preprocessing/feature-generation-profile",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4642,
+          "symbol": "get_dataset_preprocessing_feature_generation_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4682,
+          "symbol": "get_dataset_preprocessing_feature_generation_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/dataset/preprocessing/regularity-intervals",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3935,
+          "symbol": "get_dataset_preprocessing_regularity_intervals"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3967,
+          "symbol": "get_dataset_preprocessing_regularity_intervals"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/dataset/preprocessing/regularity-profile",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3893,
+          "symbol": "get_dataset_preprocessing_regularity_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3925,
+          "symbol": "get_dataset_preprocessing_regularity_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/dataset/preprocessing/regularity-timeline",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3954,
+          "symbol": "get_dataset_preprocessing_regularity_timeline"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3994,
+          "symbol": "get_dataset_preprocessing_regularity_timeline"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/dataset/preprocessing/scaling-profile",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4767,
+          "symbol": "get_dataset_preprocessing_scaling_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4807,
+          "symbol": "get_dataset_preprocessing_scaling_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/dataset/preprocessing/smoothing-profile",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4282,
+          "symbol": "get_dataset_preprocessing_smoothing_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4322,
+          "symbol": "get_dataset_preprocessing_smoothing_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/dataset/preprocessing/spectral-profile",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4540,
+          "symbol": "get_dataset_preprocessing_spectral_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4580,
+          "symbol": "get_dataset_preprocessing_spectral_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/dataset/preprocessing/stationarity-profile",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4419,
+          "symbol": "get_dataset_preprocessing_stationarity_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4459,
+          "symbol": "get_dataset_preprocessing_stationarity_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/dataset/preprocessing/variance-profile",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4163,
+          "symbol": "get_dataset_preprocessing_variance_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4203,
+          "symbol": "get_dataset_preprocessing_variance_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/dataset/referential-profile",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3620,
+          "symbol": "get_dataset_referential_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3652,
+          "symbol": "get_dataset_referential_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/dataset/regularity-profile",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3807,
+          "symbol": "get_dataset_regularity_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3839,
+          "symbol": "get_dataset_regularity_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/dataset/sufficiency-profile",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4857,
+          "symbol": "get_dataset_sufficiency_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4897,
+          "symbol": "get_dataset_sufficiency_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/dataset/text-quality-profile",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3714,
+          "symbol": "get_dataset_text_quality_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3746,
+          "symbol": "get_dataset_text_quality_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/dataset/uniqueness-profile",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 5051,
+          "symbol": "get_dataset_uniqueness_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 5091,
+          "symbol": "get_dataset_uniqueness_profile"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/date-column",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 5880,
+          "symbol": "get_date_column"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 5920,
+          "symbol": "get_date_column"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/target-column",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 5727,
+          "symbol": "get_target_column"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 5767,
+          "symbol": "get_target_column"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/dataset/consistency-corrections",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4980,
+          "symbol": "correct_dataset_consistency"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 5020,
+          "symbol": "correct_dataset_consistency"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/dataset/convert-types",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 5570,
+          "symbol": "convert_dataset_types"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 5610,
+          "symbol": "convert_dataset_types"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/dataset/inclusion-corrections",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3549,
+          "symbol": "correct_dataset_inclusion"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3581,
+          "symbol": "correct_dataset_inclusion"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/dataset/missing-corrections",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 2638,
+          "symbol": "correct_dataset_missing"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 2646,
+          "symbol": "correct_dataset_missing"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/dataset/missing-manual-corrections",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 2810,
+          "symbol": "apply_dataset_missing_manual_corrections"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 2818,
+          "symbol": "apply_dataset_missing_manual_corrections"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/dataset/outlier-corrections",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3260,
+          "symbol": "correct_dataset_outliers"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3268,
+          "symbol": "correct_dataset_outliers"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/dataset/outlier-manual-corrections",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3050,
+          "symbol": "apply_dataset_outlier_manual_corrections"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3058,
+          "symbol": "apply_dataset_outlier_manual_corrections"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/dataset/passport/{stage}",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 6218,
+          "symbol": "capture_dataset_passport"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 6258,
+          "symbol": "capture_dataset_passport"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/dataset/preprocessing/decomposition-outputs",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4096,
+          "symbol": "create_dataset_preprocessing_decomposition_outputs"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4136,
+          "symbol": "create_dataset_preprocessing_decomposition_outputs"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/dataset/preprocessing/feature-generations",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4688,
+          "symbol": "create_dataset_preprocessing_feature_generation"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4728,
+          "symbol": "create_dataset_preprocessing_feature_generation"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/dataset/preprocessing/regularity-corrections",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3977,
+          "symbol": "correct_dataset_preprocessing_regularity"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4017,
+          "symbol": "correct_dataset_preprocessing_regularity"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/dataset/preprocessing/scaling-recipes",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4819,
+          "symbol": "create_dataset_preprocessing_scaling_recipe"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4859,
+          "symbol": "create_dataset_preprocessing_scaling_recipe"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/dataset/preprocessing/smoothing-transformations",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4345,
+          "symbol": "create_dataset_preprocessing_smoothing_transformation"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4385,
+          "symbol": "create_dataset_preprocessing_smoothing_transformation"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/dataset/preprocessing/spectral-selections",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4604,
+          "symbol": "save_dataset_preprocessing_spectral_selection"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4644,
+          "symbol": "save_dataset_preprocessing_spectral_selection"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/dataset/preprocessing/stationarity-transformations",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4474,
+          "symbol": "create_dataset_preprocessing_stationarity_transformation"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4514,
+          "symbol": "create_dataset_preprocessing_stationarity_transformation"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/dataset/preprocessing/variance-transformations",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4223,
+          "symbol": "create_dataset_preprocessing_variance_transformation"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4263,
+          "symbol": "create_dataset_preprocessing_variance_transformation"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/dataset/referential-corrections",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3643,
+          "symbol": "correct_dataset_referential"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3675,
+          "symbol": "correct_dataset_referential"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/dataset/regularity-corrections",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3833,
+          "symbol": "correct_dataset_regularity"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3865,
+          "symbol": "correct_dataset_regularity"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/dataset/sufficiency-plan",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4887,
+          "symbol": "save_dataset_sufficiency_plan"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 4927,
+          "symbol": "save_dataset_sufficiency_plan"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/dataset/text-quality-corrections",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3736,
+          "symbol": "correct_dataset_text_quality"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 3768,
+          "symbol": "correct_dataset_text_quality"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/dataset/uniqueness-corrections",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 5070,
+          "symbol": "correct_dataset_uniqueness"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 5110,
+          "symbol": "correct_dataset_uniqueness"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/date-column",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 5888,
+          "symbol": "set_date_column"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 5928,
+          "symbol": "set_date_column"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/stage/{stage}",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 6357,
+          "symbol": "set_stage"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 6397,
+          "symbol": "set_stage"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/target-column",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 5761,
+          "symbol": "set_target_column"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 5801,
+          "symbol": "set_target_column"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:PUT:/v1/session/dataset/type-schema",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 5541,
+          "symbol": "save_dataset_type_schema"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 5581,
+          "symbol": "save_dataset_type_schema"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:PUT:/v1/session/dataset/validation-rules",
+      "before": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 5138,
+          "symbol": "save_dataset_validation_rules"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/session.py",
+          "line": 5178,
+          "symbol": "save_dataset_validation_rules"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 243,
+          "symbol": "include_router"
+        }
+      ]
+    }
+  ],
+  "metadata_call_mentions": [
+    {
+      "id": "api:GET:/v1/session/dataset/missing-distribution",
+      "before": [
+        "get_or_create_session_id",
+        "get_session_store",
+        "get_session_store().get_or_create"
+      ],
+      "after": [
+        "_trusted_units_out(session, value_column).model_dump",
+        "get_or_create_session_id",
+        "get_session_store",
+        "get_session_store().get_or_create"
+      ],
+      "review": "AST guard-mention heuristic sees a nested trusted-unit DTO serialization call. This is metadata conversion only; dependencies, admission, authority, resource, path and method unchanged."
+    }
+  ]
+}

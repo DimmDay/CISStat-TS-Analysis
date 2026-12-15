@@ -644,6 +644,11 @@ def notify_visual_result(
     session_id = _session_cookie_id(request)
     from apps.api import visual_producers as _visual_producers
 
+    # Version/source participate in result_ref before either eager or lazy freeze.
+    if view_ids and all(v.startswith("preprocessing.") for v in view_ids):
+        from apps.api.preprocessing_scenes import capture_params
+        params = capture_params(session, view_ids[0], params)
+
     ref = _visual_producers.save_visual_response(
         session,
         response=response,

@@ -14,7 +14,8 @@ import { ExpandableChartPanel } from "./ExpandableChartPanel";
 import { ExpandableChartsProvider } from "./ExpandableChartsProvider";
 import { useExpandableChartState } from "../hooks/useExpandableChart";
 
-import { VisualExportButton } from "./VisualExportButton";
+import {PreprocessingTabExport,usePreprocessingTabIdentity} from "./PreprocessingTabExport";
+import {readPreprocessingResponse,type PreprocessingResponseIdentity} from "../lib/preprocessingScenes";
 export interface MissingProfileItem {
   column: string;
   dtype: string;
@@ -32,7 +33,7 @@ export interface MissingRowHistogramItem {
   row_count: number;
 }
 
-export interface MissingProfileResponse {
+export interface MissingProfileResponse extends PreprocessingResponseIdentity {
   rule_source: "system" | "not_applicable";
   // Режим остановки и производный статус (Task 47, применено к
   // «Предобработке»): mode -- что выбрал аналитик; status -- честный
@@ -101,6 +102,7 @@ function PreprocessingMissingOverviewInner({ refreshKey = 0 }: { refreshKey?: nu
   const [error, setError] = useState<string | null>(null);
   const [activeView, setActiveView] = useState<MissingView>("table");
   const { expandedChartId } = useExpandableChartState();
+  const tabSource=usePreprocessingTabIdentity(`${activeView}:${refreshKey}`);
 
   useEffect(() => {
     let active = true;
@@ -110,7 +112,7 @@ function PreprocessingMissingOverviewInner({ refreshKey = 0 }: { refreshKey?: nu
       try {
         const response = await apiFetch(sessionApiUrl("/dataset/missing-profile"), { credentials: "include" });
         if (!response.ok) throw new Error(await responseDetail(response));
-        const data: MissingProfileResponse = await response.json();
+        const data: MissingProfileResponse = await readPreprocessingResponse(response);
         if (active) setProfile(data);
       } catch (caught) {
         if (active) setError(caught instanceof Error ? caught.message : "Не удалось загрузить профиль пропусков");
@@ -156,7 +158,7 @@ function PreprocessingMissingOverviewInner({ refreshKey = 0 }: { refreshKey?: nu
       <div className="shrink-0 border-b border-neutral-100 p-4">
         <div className="flex items-center justify-between gap-3">
           <h4 className="text-sm font-semibold text-neutral-800">Полнота данных</h4>
-          <VisualExportButton viewId="preprocessing.missing.overview" label="Скачать PNG: пропуски" compact />
+          <PreprocessingTabExport stop="missing" tab={activeView} sourceIdentity={activeView === "table" ? profile?.visualIdentity : tabSource.sourceIdentity} />
           <span className="text-xs text-neutral-400">{profile.columns.length} колонок · {profile.total_rows} строк</span>
         </div>
         <div
@@ -230,9 +232,9 @@ function PreprocessingMissingOverviewInner({ refreshKey = 0 }: { refreshKey?: nu
           </table>
         </div>
       )}
-      {activeView === "matrix" && <ExpandableChartPanel chartId="missing-matrix" title="Матрица пропусков"><MissingMatrixChart refreshKey={refreshKey} /></ExpandableChartPanel>}
-      {activeView === "correlation" && <ExpandableChartPanel chartId="missing-correlation" title="Корреляция пропусков"><MissingCorrelationChart refreshKey={refreshKey} /></ExpandableChartPanel>}
-      {activeView === "boxplot" && <ExpandableChartPanel chartId="missing-boxplot" title="Boxplot пропусков"><MissingBoxplotChart columns={profile.columns} refreshKey={refreshKey} /></ExpandableChartPanel>}
+      {activeView === "matrix" && <ExpandableChartPanel chartId="missing-matrix" title="Матрица пропусков"><MissingMatrixChart onExportIdentity={tabSource.onExportIdentity} refreshKey={refreshKey} /></ExpandableChartPanel>}
+      {activeView === "correlation" && <ExpandableChartPanel chartId="missing-correlation" title="Корреляция пропусков"><MissingCorrelationChart onExportIdentity={tabSource.onExportIdentity} refreshKey={refreshKey} /></ExpandableChartPanel>}
+      {activeView === "boxplot" && <ExpandableChartPanel chartId="missing-boxplot" title="Boxplot пропусков"><MissingBoxplotChart onExportIdentity={tabSource.onExportIdentity} columns={profile.columns} refreshKey={refreshKey} /></ExpandableChartPanel>}
     </section>
   );
 }

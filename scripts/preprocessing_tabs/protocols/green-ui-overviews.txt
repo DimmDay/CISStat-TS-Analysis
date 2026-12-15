@@ -1,0 +1,8 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Test Suites: 15 passed, 15 total
+Tests:       217 passed, 217 total
+Snapshots:   0 total
+Time:        24.776 s
+Ran all test suites within paths "packages/ui/components/preprocessing-tabs.test.tsx", "packages/ui/components/PreprocessingSmoothingOverview.test.tsx", "packages/ui/components/PreprocessingDecompositionOverview.test.tsx", "packages/ui/components/PreprocessingVarianceOverview.test.tsx", "packages/ui/components/PreprocessingStationarityOverview.test.tsx", "packages/ui/components/PreprocessingSpectralOverview.test.tsx", "packages/ui/components/PreprocessingFeatureEngineeringOverview.test.tsx", "packages/ui/components/PreprocessingScalingOverview.test.tsx", "packages/ui/components/PreprocessingMissingOverview.test.tsx", "packages/ui/components/PreprocessingOutliersOverview.test.tsx", "packages/ui/components/PreprocessingRegularityOverview.test.tsx", "packages/ui/components/TsAnalysisPreprocessing.test.tsx", "packages/ui/hooks/useChartDetailData.test.tsx", "packages/ui/lib/visualExportRegistry.coverage.test.ts", "packages/ui/print/printSchema.test.ts".

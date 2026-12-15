@@ -1,0 +1,1245 @@
+=== ГЕЙТ svis-validation-preprocessing (svis_validation_preprocessing.yml validation/preprocessing) — SVIS-06 validation/preprocessing sources: trusted units (XOR value/reason) on preprocessing envelopes with honest unknown, transformed/scaled axis declarations from the actual method (original units not silently inherited), spectral frequency/period unit facts from the actual frequency alias or row order, paired before/after sample and rolling-window diagnostics facts, validation check threshold source and non-null denominator lines, examples capped and labeled as not the full list, missing-coverage matrix distinguishing NA from 0, producer adapters transferring unit facts into frozen slices
+    $ /workspace/scratch/93079fe40610/tooling/python/bin/python -m unittest tests.unit.test_svis06_preprocessing_meta tests.api.test_svis06_units_http tests.api.test_preprocessing_tabs tests.unit.test_preprocessing_scene_assets -v
+test_common_aliases_recognized (tests.unit.test_svis06_preprocessing_meta.FrequencyUnitsDeclaration.test_common_aliases_recognized) ... ok
+test_daily_frequency_recognized (tests.unit.test_svis06_preprocessing_meta.FrequencyUnitsDeclaration.test_daily_frequency_recognized) ... ok
+test_declarations_pass_svis01_validator (tests.unit.test_svis06_preprocessing_meta.FrequencyUnitsDeclaration.test_declarations_pass_svis01_validator) ... ok
+test_minute_month_disambiguation_is_case_sensitive (tests.unit.test_svis06_preprocessing_meta.FrequencyUnitsDeclaration.test_minute_month_disambiguation_is_case_sensitive) ... ok
+test_none_frequency_with_time_column_honest_unknown (tests.unit.test_svis06_preprocessing_meta.FrequencyUnitsDeclaration.test_none_frequency_with_time_column_honest_unknown) ... ok
+test_period_genitive_for_common_aliases (tests.unit.test_svis06_preprocessing_meta.FrequencyUnitsDeclaration.test_period_genitive_for_common_aliases) ... ok
+test_row_order_uses_observation_step (tests.unit.test_svis06_preprocessing_meta.FrequencyUnitsDeclaration.test_row_order_uses_observation_step) ... ok
+test_unknown_order_source_fail_closed (tests.unit.test_svis06_preprocessing_meta.FrequencyUnitsDeclaration.test_unknown_order_source_fail_closed) ... ok
+test_unrecognized_alias_honest_unknown (tests.unit.test_svis06_preprocessing_meta.FrequencyUnitsDeclaration.test_unrecognized_alias_honest_unknown) ... ok
+test_line_reports_missing_count (tests.unit.test_svis06_preprocessing_meta.PairedSampleFacts.test_line_reports_missing_count) ... ok
+test_line_reports_single_sample (tests.unit.test_svis06_preprocessing_meta.PairedSampleFacts.test_line_reports_single_sample) ... ok
+test_not_applicable_without_observations (tests.unit.test_svis06_preprocessing_meta.PairedSampleFacts.test_not_applicable_without_observations) ... ok
+test_empty_profiles_do_not_fabricate_canonical_table (tests.unit.test_svis06_preprocessing_meta.PreprocessingOverviewPrintTables.test_empty_profiles_do_not_fabricate_canonical_table) ... ok
+test_missing_overview_table_mirrors_shown_screen (tests.unit.test_svis06_preprocessing_meta.PreprocessingOverviewPrintTables.test_missing_overview_table_mirrors_shown_screen) ... ok
+test_outlier_overview_table_mirrors_shown_screen (tests.unit.test_svis06_preprocessing_meta.PreprocessingOverviewPrintTables.test_outlier_overview_table_mirrors_shown_screen) ... ok
+test_slices_satisfy_print_content_consumers (tests.unit.test_svis06_preprocessing_meta.PreprocessingOverviewPrintTables.test_slices_satisfy_print_content_consumers)
+Прямая регрессия места падения render job: shared presenter ... ok
+test_producers_tolerate_legacy_envelope_without_units (tests.unit.test_svis06_preprocessing_meta.ProducersTransferUnits.test_producers_tolerate_legacy_envelope_without_units) ... ok
+test_smoothing_transfers_frequency_units (tests.unit.test_svis06_preprocessing_meta.ProducersTransferUnits.test_smoothing_transfers_frequency_units) ... ok
+test_spectral_transfers_frequency_units (tests.unit.test_svis06_preprocessing_meta.ProducersTransferUnits.test_spectral_transfers_frequency_units) ... ok
+test_variance_distribution_transfers_units (tests.unit.test_svis06_preprocessing_meta.ProducersTransferUnits.test_variance_distribution_transfers_units) ... ok
+test_variance_series_transfers_units (tests.unit.test_svis06_preprocessing_meta.ProducersTransferUnits.test_variance_series_transfers_units) ... ok
+test_known_window (tests.unit.test_svis06_preprocessing_meta.RollingWindowFact.test_known_window) ... ok
+test_missing_window_honest_absence (tests.unit.test_svis06_preprocessing_meta.RollingWindowFact.test_missing_window_honest_absence) ... ok
+test_declaration_passes_svis01_validator (tests.unit.test_svis06_preprocessing_meta.ScaledUnitsDeclaration.test_declaration_passes_svis01_validator) ... ok
+test_normalization_methods_are_dimensionless (tests.unit.test_svis06_preprocessing_meta.ScaledUnitsDeclaration.test_normalization_methods_are_dimensionless) ... ok
+test_unknown_method_fail_closed (tests.unit.test_svis06_preprocessing_meta.ScaledUnitsDeclaration.test_unknown_method_fail_closed) ... ok
+test_declaration_passes_svis01_validator (tests.unit.test_svis06_preprocessing_meta.TransformedUnitsDeclaration.test_declaration_passes_svis01_validator) ... ok
+test_no_transform_returns_none (tests.unit.test_svis06_preprocessing_meta.TransformedUnitsDeclaration.test_no_transform_returns_none) ... ok
+test_power_transforms_deny_original_units (tests.unit.test_svis06_preprocessing_meta.TransformedUnitsDeclaration.test_power_transforms_deny_original_units) ... ok
+test_unknown_method_fail_closed (tests.unit.test_svis06_preprocessing_meta.TransformedUnitsDeclaration.test_unknown_method_fail_closed) ... ok
+test_data_types_matrix_mirrors_shown_profile (tests.unit.test_svis06_preprocessing_meta.ValidationCheckPrintTables.test_data_types_matrix_mirrors_shown_profile) ... ok
+test_overview_table_comes_from_items (tests.unit.test_svis06_preprocessing_meta.ValidationCheckPrintTables.test_overview_table_comes_from_items) ... ok
+test_skipped_and_error_states_are_reported (tests.unit.test_svis06_preprocessing_meta.ValidationCheckPrintTables.test_skipped_and_error_states_are_reported) ... ok
+test_scaling_notes_state_dimensionless (tests.unit.test_svis06_preprocessing_meta.VarianceAndScalingScaleNotes.test_scaling_notes_state_dimensionless) ... ok
+test_unknown_variance_method_fail_closed (tests.unit.test_svis06_preprocessing_meta.VarianceAndScalingScaleNotes.test_unknown_variance_method_fail_closed) ... ok
+test_variance_note_none_method (tests.unit.test_svis06_preprocessing_meta.VarianceAndScalingScaleNotes.test_variance_note_none_method) ... ok
+test_variance_notes_name_method_and_denial_of_units (tests.unit.test_svis06_preprocessing_meta.VarianceAndScalingScaleNotes.test_variance_notes_name_method_and_denial_of_units) ... ok
+test_units_from_trusted_layer (tests.api.test_svis06_units_http.DecompositionEnvelopeUnits.test_units_from_trusted_layer) ... DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using python library for writing JSON byte strings
+DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-9F5C4F15 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-9F5C4F15 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-9F5C4F15 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-9F5C4F15 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-9F5C4F15 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-9F5C4F15 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-9F5C4F15 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-9F5C4F15 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-9F5C4F15 action=write subject=subj-f22b9062180ee675 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/decomposition-profile?column=price "HTTP/1.1 200 OK"
+ok
+test_units_from_trusted_layer (tests.api.test_svis06_units_http.FeatureEngEnvelopeUnits.test_units_from_trusted_layer) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-9AE44604 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-9AE44604 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-9AE44604 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-9AE44604 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-9AE44604 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-9AE44604 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-9AE44604 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-9AE44604 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-9AE44604 action=write subject=subj-c1bdcae70f25812f via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/feature-generation-profile?column=price "HTTP/1.1 200 OK"
+ok
+test_variance_freeze_includes_units (tests.api.test_svis06_units_http.FreezeBridgeAcceptsEnvelopeUnits.test_variance_freeze_includes_units) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-0876F35D action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-0876F35D operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-0876F35D action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-0876F35D operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-0876F35D action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-0876F35D operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-0876F35D action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-0876F35D operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+INFO:apps.api.identity:Run access: ALLOW run=RUN-0876F35D action=write subject=subj-0d7ea1e2b0596cb6 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-0876F35D action=write subject=subj-0d7ea1e2b0596cb6 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-0876F35D action=write subject=subj-0d7ea1e2b0596cb6 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-0876F35D action=write subject=subj-0d7ea1e2b0596cb6 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-0876F35D action=write subject=subj-0d7ea1e2b0596cb6 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/variance-profile?column=price "HTTP/1.1 200 OK"
+ok
+test_line_histogram_density_boxplot_units (tests.api.test_svis06_units_http.OutlierChartUnits.test_line_histogram_density_boxplot_units) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-6689D2BF action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-6689D2BF operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-6689D2BF action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-6689D2BF operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-6689D2BF action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-6689D2BF operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-6689D2BF action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-6689D2BF operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-6689D2BF action=write subject=subj-2b7a6b497f5def2f via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/outlier-line?column=price "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-6689D2BF action=write subject=subj-2b7a6b497f5def2f via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/outlier-histogram?column=price "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-6689D2BF action=write subject=subj-2b7a6b497f5def2f via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/outlier-density?column=price "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-6689D2BF action=write subject=subj-2b7a6b497f5def2f via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/outlier-boxplot?column=price "HTTP/1.1 200 OK"
+ok
+test_line_units_honest_unknown_by_default (tests.api.test_svis06_units_http.OutlierChartUnits.test_line_units_honest_unknown_by_default) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-C8711B2C action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-C8711B2C operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-C8711B2C action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-C8711B2C operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-C8711B2C action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-C8711B2C operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-C8711B2C action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-C8711B2C operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C8711B2C action=write subject=subj-32794dba3c26347e via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/outlier-line?column=price "HTTP/1.1 200 OK"
+ok
+test_missing_dataset_404 (tests.api.test_svis06_units_http.RoutesUnaffected.test_missing_dataset_404) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/variance-profile?column=price "HTTP/1.1 404 Not Found"
+ok
+test_outlier_density_unknown_column_422 (tests.api.test_svis06_units_http.RoutesUnaffected.test_outlier_density_unknown_column_422) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-838C48D4 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-838C48D4 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-838C48D4 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-838C48D4 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-838C48D4 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-838C48D4 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-838C48D4 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-838C48D4 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/outlier-density?column=absent "HTTP/1.1 422 Unprocessable Entity"
+ok
+test_unknown_column_422 (tests.api.test_svis06_units_http.RoutesUnaffected.test_unknown_column_422) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-08323E18 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-08323E18 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-08323E18 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-08323E18 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-08323E18 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-08323E18 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-08323E18 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-08323E18 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/variance-profile?column=absent "HTTP/1.1 422 Unprocessable Entity"
+ok
+test_units_and_dimensionless_transform (tests.api.test_svis06_units_http.ScalingEnvelopeUnits.test_units_and_dimensionless_transform) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-0CE3078F action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-0CE3078F operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-0CE3078F action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-0CE3078F operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-0CE3078F action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-0CE3078F operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-0CE3078F action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-0CE3078F operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-0CE3078F action=write subject=subj-4e20044dcf85af61 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/scaling-profile?column=price "HTTP/1.1 200 OK"
+ok
+test_units_and_frequency_facts (tests.api.test_svis06_units_http.SmoothingEnvelopeUnits.test_units_and_frequency_facts) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-88B39F89 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-88B39F89 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-88B39F89 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-88B39F89 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-88B39F89 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-88B39F89 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-88B39F89 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-88B39F89 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-88B39F89 action=write subject=subj-e12ccad768c4fd2b via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/smoothing-profile?column=price "HTTP/1.1 200 OK"
+ok
+test_units_and_frequency_facts (tests.api.test_svis06_units_http.SpectralEnvelopeUnits.test_units_and_frequency_facts) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-B04F3609 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-B04F3609 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-B04F3609 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-B04F3609 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-B04F3609 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-B04F3609 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-B04F3609 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-B04F3609 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B04F3609 action=write subject=subj-163eb3903d39c26f via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/spectral-profile?column=price "HTTP/1.1 200 OK"
+ok
+test_units_from_trusted_layer (tests.api.test_svis06_units_http.StationarityEnvelopeUnits.test_units_from_trusted_layer) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-32A7D827 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-32A7D827 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-32A7D827 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-32A7D827 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-32A7D827 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-32A7D827 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-32A7D827 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-32A7D827 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:matplotlib:matplotlib data path: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/matplotlib/mpl-data
+DEBUG:matplotlib:CONFIGDIR=/home/agent/.config/matplotlib
+DEBUG:matplotlib:interactive is False
+DEBUG:matplotlib:platform is linux
+DEBUG:matplotlib:CACHEDIR=/home/agent/.cache/matplotlib
+DEBUG:matplotlib.font_manager:font search path [PosixPath('/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf'), PosixPath('/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/afm'), PosixPath('/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/pdfcorefonts')]
+INFO:matplotlib.font_manager:Failed to extract font properties from /usr/share/fonts/truetype/noto/NotoColorEmoji.ttf: Can not load face (unknown file format; error code 0x2)
+INFO:matplotlib.font_manager:generated new fontManager
+INFO:apps.api.identity:Run access: ALLOW run=RUN-32A7D827 action=write subject=subj-c554d1dc38c75f5f via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/stationarity-profile?column=price "HTTP/1.1 200 OK"
+ok
+test_units_honest_unknown_by_default (tests.api.test_svis06_units_http.StationarityEnvelopeUnits.test_units_honest_unknown_by_default) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-44157164 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-44157164 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-44157164 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-44157164 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-44157164 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-44157164 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-44157164 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-44157164 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-44157164 action=write subject=subj-598c9dd5e638e1af via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/stationarity-profile?column=price "HTTP/1.1 200 OK"
+ok
+test_units_from_trusted_layer_and_transform_denial (tests.api.test_svis06_units_http.VarianceEnvelopeUnits.test_units_from_trusted_layer_and_transform_denial) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-A02EC9B8 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-A02EC9B8 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-A02EC9B8 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-A02EC9B8 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-A02EC9B8 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-A02EC9B8 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-A02EC9B8 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-A02EC9B8 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A02EC9B8 action=write subject=subj-f834ce0d95cc68be via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A02EC9B8 action=write subject=subj-f834ce0d95cc68be via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A02EC9B8 action=write subject=subj-f834ce0d95cc68be via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A02EC9B8 action=write subject=subj-f834ce0d95cc68be via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-A02EC9B8 action=write subject=subj-f834ce0d95cc68be via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/variance-profile?column=price "HTTP/1.1 200 OK"
+ok
+test_units_honest_unknown_by_default (tests.api.test_svis06_units_http.VarianceEnvelopeUnits.test_units_honest_unknown_by_default) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-06AB5295 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-06AB5295 operation=promote_data_version:upload producer_key=data_version:upload error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-06AB5295 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-06AB5295 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-06AB5295 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-06AB5295 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=write denied: anonymous
+WARNING:apps.api.identity:Run access: DENY run=RUN-06AB5295 action=write subject=anonymous via=anonymous reason=anonymous
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-06AB5295 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=write denied: anonymous
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+INFO:apps.api.identity:Run access: ALLOW run=RUN-06AB5295 action=write subject=subj-7f6a412faecba637 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-06AB5295 action=write subject=subj-7f6a412faecba637 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-06AB5295 action=write subject=subj-7f6a412faecba637 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-06AB5295 action=write subject=subj-7f6a412faecba637 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-06AB5295 action=write subject=subj-7f6a412faecba637 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/variance-profile?column=price "HTTP/1.1 200 OK"
+ok
+test_all_46_tabs_use_the_exact_response_and_worker_models_without_svg (tests.api.test_preprocessing_tabs.PreprocessingTabTests.test_all_46_tabs_use_the_exact_response_and_worker_models_without_svg) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-C89452A9 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-C89452A9 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-C89452A9 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-C89452A9 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/target-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/date-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/missing-profile "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/missing-matrix "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/missing-correlation "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/missing-distribution?value_column=value&indicator_column=date "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/outlier-profile "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/outlier-line?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/outlier-histogram?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/outlier-density?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/outlier-boxplot?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/regularity-profile "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/regularity-intervals "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/regularity-timeline "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/decomposition-profile?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/variance-profile?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/smoothing-profile?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/stationarity-profile?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/spectral-profile?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/feature-generation-profile?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/scaling-profile?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-C89452A9 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-C89452A9/visuals "HTTP/1.1 202 Accepted"
+ok
+test_different_tabs_are_independent_but_repeat_is_idempotent (tests.api.test_preprocessing_tabs.PreprocessingTabTests.test_different_tabs_are_independent_but_repeat_is_idempotent) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-B32AECC0 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-B32AECC0 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-B32AECC0 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-B32AECC0 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B32AECC0 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/target-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B32AECC0 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/date-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B32AECC0 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/smoothing-profile?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B32AECC0 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B32AECC0 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B32AECC0 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B32AECC0 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-B32AECC0/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B32AECC0 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B32AECC0 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B32AECC0 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B32AECC0 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-B32AECC0/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B32AECC0 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B32AECC0 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B32AECC0 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-B32AECC0/visuals "HTTP/1.1 202 Accepted"
+ok
+test_residual_and_fft_are_compositions_of_all_displayed_panels (tests.api.test_preprocessing_tabs.PreprocessingTabTests.test_residual_and_fft_are_compositions_of_all_displayed_panels) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-48D03027 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-48D03027 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-48D03027 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-48D03027 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-48D03027 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/target-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-48D03027 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/date-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-48D03027 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/smoothing-profile?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-48D03027 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-48D03027 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-48D03027 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-48D03027 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-48D03027/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-48D03027 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/spectral-profile?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-48D03027 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-48D03027 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-48D03027 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-48D03027 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-48D03027/visuals "HTTP/1.1 202 Accepted"
+ok
+test_scientific_panel_values_axes_and_metadata_match_the_shown_facts (tests.api.test_preprocessing_tabs.PreprocessingTabTests.test_scientific_panel_values_axes_and_metadata_match_the_shown_facts) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-18673AFF operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-18673AFF operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-18673AFF operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-18673AFF operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-18673AFF action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/target-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-18673AFF action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/date-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-18673AFF action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/smoothing-profile?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-18673AFF action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-18673AFF action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-18673AFF action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-18673AFF action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-18673AFF/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-18673AFF action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/stationarity-profile?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-18673AFF action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-18673AFF action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-18673AFF action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-18673AFF action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-18673AFF/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-18673AFF action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/spectral-profile?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-18673AFF action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-18673AFF action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-18673AFF action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-18673AFF action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-18673AFF/visuals "HTTP/1.1 202 Accepted"
+ok
+test_unknown_tab_and_source_mismatch_cannot_create_print_artifacts (tests.api.test_preprocessing_tabs.PreprocessingTabTests.test_unknown_tab_and_source_mismatch_cannot_create_print_artifacts) ... DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-24E55304 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-24E55304 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-24E55304 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-24E55304 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-24E55304 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/target-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-24E55304 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/date-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-24E55304 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/missing-profile "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-24E55304 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-24E55304/visuals "HTTP/1.1 409 Conflict"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-24E55304 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-24E55304/visuals "HTTP/1.1 422 Unprocessable Entity"
+ok
+test_api_copies_and_validates_the_runtime_catalog (tests.unit.test_preprocessing_scene_assets.PreprocessingImageAssets.test_api_copies_and_validates_the_runtime_catalog) ... ok
+test_renderer_copies_config_before_compiling (tests.unit.test_preprocessing_scene_assets.PreprocessingImageAssets.test_renderer_copies_config_before_compiling) ... ok
+test_web_copies_catalog_in_build_and_runtime (tests.unit.test_preprocessing_scene_assets.PreprocessingImageAssets.test_web_copies_catalog_in_build_and_runtime) ... ok
+
+----------------------------------------------------------------------
+Ran 60 tests in 7.456s
+
+OK
+    $ node node_modules/jest/bin/jest.js --runInBand --runTestsByPath packages/ui/lib/scientificPreprocessingSource.test.ts packages/ui/lib/scientificValidationSource.test.ts packages/ui/components/svis06-source-wiring.test.tsx packages/ui/components/preprocessing-tabs.test.tsx
+(node:301) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Test Suites: 4 passed, 4 total
+Tests:       60 passed, 60 total
+Snapshots:   0 total
+Time:        2.72 s, estimated 5 s
+Ran all test suites within paths "packages/ui/lib/scientificPreprocessingSource.test.ts", "packages/ui/lib/scientificValidationSource.test.ts", "packages/ui/components/svis06-source-wiring.test.tsx", "packages/ui/components/preprocessing-tabs.test.tsx".
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/npm run build --workspace=@cisstat/print-renderer
+(node:314) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @cisstat/print-renderer@0.1.0 build
+> tsc -p tsconfig.build.json
+
+    $ /workspace/scratch/93079fe40610/tooling/python/bin/python scripts/preprocessing_tabs/verify.py --check
+DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-BA394B20 operation=promote_data_version:upload producer_key=data_version:upload error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-BA394B20 operation=freeze_visual:upload.overview.preview producer_key=pgv.visual_result:upload.overview.preview error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-BA394B20 operation=freeze_visual:upload.overview.tech_table producer_key=pgv.visual_result:upload.overview.tech_table error=Артефакт недоступен
+WARNING:apps.api.promotion_integration:Artifact promotion failed (durable receipt recorded): run=RUN-BA394B20 operation=freeze_visual:upload.quality.teaser producer_key=pgv.visual_result:upload.quality.teaser error=Артефакт недоступен
+INFO:httpx:HTTP Request: POST http://testserver/v1/internal/upload "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/target-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/session/date-column "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/missing-profile "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/missing-matrix "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/missing-correlation "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/missing-distribution?value_column=value&indicator_column=date "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/outlier-profile "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/outlier-line?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/outlier-histogram?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/outlier-density?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/outlier-boxplot?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/regularity-profile "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/regularity-intervals "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/regularity-timeline "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/decomposition-profile?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/statsmodels/stats/diagnostic.py:997: FutureWarning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+  return acorr_lm(
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/variance-profile?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/smoothing-profile?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+DEBUG:matplotlib:matplotlib data path: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/matplotlib/mpl-data
+DEBUG:matplotlib:CONFIGDIR=/home/agent/.config/matplotlib
+DEBUG:matplotlib:interactive is False
+DEBUG:matplotlib:platform is linux
+DEBUG:matplotlib:CACHEDIR=/home/agent/.cache/matplotlib
+DEBUG:matplotlib.font_manager:Using fontManager instance from /home/agent/.cache/matplotlib/fontlist-v390.json
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/stationarity-profile?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/spectral-profile?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/feature-generation-profile?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/session/dataset/preprocessing/scaling-profile?column=value "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-BA394B20 action=write subject=subj-059c52c680cb4b57 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-BA394B20/visuals "HTTP/1.1 202 Accepted"
+PASS missing/table sections=1 html_bytes=10407
+PASS missing/matrix sections=1 html_bytes=88710
+PASS missing/correlation sections=1 html_bytes=7727
+PASS missing/boxplot sections=1 html_bytes=9735
+PASS outliers/table sections=1 html_bytes=10122
+PASS outliers/line sections=1 html_bytes=12218
+PASS outliers/histogram sections=1 html_bytes=13065
+PASS outliers/density sections=1 html_bytes=12441
+PASS outliers/boxplot sections=1 html_bytes=10383
+PASS regularity/table sections=1 html_bytes=9959
+PASS regularity/intervals sections=1 html_bytes=10295
+PASS regularity/timeline sections=1 html_bytes=7229
+PASS decomposition/components sections=1 html_bytes=20405
+PASS decomposition/seasonal sections=1 html_bytes=10565
+PASS decomposition/acf sections=1 html_bytes=13003
+PASS decomposition/diagnostics sections=1 html_bytes=12929
+PASS variance_stab/series sections=1 html_bytes=15786
+PASS variance_stab/rolling sections=1 html_bytes=15110
+PASS variance_stab/methods sections=1 html_bytes=11143
+PASS variance_stab/distribution sections=2 html_bytes=18369
+PASS variance_stab/diagnostics sections=1 html_bytes=12251
+PASS smoothing/series sections=1 html_bytes=15285
+PASS smoothing/residual sections=2 html_bytes=18289
+PASS smoothing/methods sections=1 html_bytes=12057
+PASS smoothing/spectrum sections=1 html_bytes=13185
+PASS smoothing/diagnostics sections=1 html_bytes=10806
+PASS stationarity/series sections=2 html_bytes=18489
+PASS stationarity/rolling sections=2 html_bytes=23093
+PASS stationarity/tests sections=1 html_bytes=12735
+PASS stationarity/acf sections=1 html_bytes=20091
+PASS stationarity/candidates sections=1 html_bytes=19770
+PASS spectral/global sections=2 html_bytes=15600
+PASS spectral/welch sections=2 html_bytes=13292
+PASS spectral/wavelet sections=1 html_bytes=643468
+PASS spectral/phase sections=1 html_bytes=11457
+PASS spectral/candidates sections=1 html_bytes=16045
+PASS feature_eng/preview sections=1 html_bytes=18508
+PASS feature_eng/lags sections=1 html_bytes=12949
+PASS feature_eng/availability sections=1 html_bytes=11546
+PASS feature_eng/cycles sections=1 html_bytes=15211
+PASS feature_eng/catalog sections=1 html_bytes=15587
+PASS scaling/preview sections=1 html_bytes=15468
+PASS scaling/ranges sections=1 html_bytes=10129
+PASS scaling/distribution sections=2 html_bytes=13522
+PASS scaling/correlations sections=1 html_bytes=9092
+PASS scaling/methods sections=1 html_bytes=14480
+{"version":"preprocessing-tabs-certification/1","http_and_ssr":46,"negative_controls":84,"native_png":false}
+(node:489) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+--- svis-validation-preprocessing: PASS (21.1 c)

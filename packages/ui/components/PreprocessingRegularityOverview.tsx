@@ -14,7 +14,8 @@ import { ExpandableChartPanel } from "./ExpandableChartPanel";
 import { ExpandableChartsProvider } from "./ExpandableChartsProvider";
 import { useExpandableChartState } from "../hooks/useExpandableChart";
 
-import { VisualExportButton } from "./VisualExportButton";
+import {PreprocessingTabExport,usePreprocessingTabIdentity} from "./PreprocessingTabExport";
+import {readPreprocessingResponse,type PreprocessingResponseIdentity} from "../lib/preprocessingScenes";
 export interface RegularityGapExample {
   previous_date: string;
   current_date: string;
@@ -52,7 +53,7 @@ export interface RegularityProfile {
   supported_actions: string[];
 }
 
-export interface RegularityProfileResponse {
+export interface RegularityProfileResponse extends PreprocessingResponseIdentity {
   mode: "auto" | "enabled" | "disabled";
   status: "done" | "warning" | "pending" | "skipped";
   status_reason: "not_required" | "disabled" | null;
@@ -95,6 +96,7 @@ function PreprocessingRegularityOverviewInner({ refreshKey = 0 }: { refreshKey?:
   const [error, setError] = useState<string | null>(null);
   const [activeView, setActiveView] = useState<RegularityView>("table");
   const { expandedChartId } = useExpandableChartState();
+  const tabSource=usePreprocessingTabIdentity(`${activeView}:${refreshKey}`);
 
   useEffect(() => {
     let active = true;
@@ -104,7 +106,7 @@ function PreprocessingRegularityOverviewInner({ refreshKey = 0 }: { refreshKey?:
       try {
         const response = await apiFetch(sessionApiUrl("/dataset/preprocessing/regularity-profile"), { credentials: "include" });
         if (!response.ok) throw new Error(await responseDetail(response));
-        const json: RegularityProfileResponse = await response.json();
+        const json: RegularityProfileResponse = await readPreprocessingResponse(response);
         if (active) setData(json);
       } catch (caught) {
         if (active) setError(caught instanceof Error ? caught.message : "Не удалось загрузить профиль регулярности");
@@ -145,7 +147,7 @@ function PreprocessingRegularityOverviewInner({ refreshKey = 0 }: { refreshKey?:
       <div className="shrink-0 border-b border-neutral-100 p-4">
         <div className="flex items-center justify-between gap-3">
           <h4 className="text-sm font-semibold text-neutral-800">Временная ось: {profile.date_column}{profile.entity_column ? ` · сущность: ${profile.entity_column}` : ""}</h4>
-          <VisualExportButton viewId="preprocessing.regularity.overview" label="Скачать PNG: регулярность оси" compact />
+          <PreprocessingTabExport stop="regularity" tab={activeView} sourceIdentity={activeView === "table" ? data?.visualIdentity : tabSource.sourceIdentity} />
           <span className="text-xs text-neutral-400">
             Частота: {profile.target_frequency ?? "не определена"} {profile.detected_frequency && profile.detected_frequency !== profile.target_frequency ? `(обнаружена: ${profile.detected_frequency})` : ""}
           </span>
@@ -211,8 +213,8 @@ function PreprocessingRegularityOverviewInner({ refreshKey = 0 }: { refreshKey?:
           </table>
         </div>
       )}
-      {activeView === "intervals" && <ExpandableChartPanel chartId="regularity-intervals" title="Интервалы между наблюдениями"><RegularityIntervalsChart refreshKey={refreshKey} /></ExpandableChartPanel>}
-      {activeView === "timeline" && <ExpandableChartPanel chartId="regularity-timeline" title="Таймлайн наблюдений"><RegularityTimelineChart refreshKey={refreshKey} /></ExpandableChartPanel>}
+      {activeView === "intervals" && <ExpandableChartPanel chartId="regularity-intervals" title="Интервалы между наблюдениями"><RegularityIntervalsChart onExportIdentity={tabSource.onExportIdentity} refreshKey={refreshKey} /></ExpandableChartPanel>}
+      {activeView === "timeline" && <ExpandableChartPanel chartId="regularity-timeline" title="Таймлайн наблюдений"><RegularityTimelineChart onExportIdentity={tabSource.onExportIdentity} refreshKey={refreshKey} /></ExpandableChartPanel>}
     </section>
   );
 }

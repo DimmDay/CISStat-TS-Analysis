@@ -5,7 +5,9 @@ import {
   Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ReferenceLine,
   ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
-import { VisualExportButton } from "./VisualExportButton";
+import {PreprocessingTabExport} from "./PreprocessingTabExport";
+import type {VisualSourceIdentity} from "../lib/visualExports";
+import type {PreprocessingResponseIdentity} from "../lib/preprocessingScenes";
 import { serializeChartSvgSafe } from "../lib/serializeChartSvg";
 // Task 97.2 (Этап 2, spec_max_graf_fix.md §4.4): интеграция раскрытия графиков.
 // Корень Обзора: relative всегда (правка A), overflow переключается по
@@ -45,7 +47,7 @@ export interface PreprocessingDecompositionProfile {
   warnings: string[]; recommendation: string; methodology_note: string;
 }
 
-export interface PreprocessingDecompositionProfileResponse {
+export interface PreprocessingDecompositionProfileResponse extends PreprocessingResponseIdentity {
   /** SVIS-06: единицы признака из доверенного слоя SVIS-02 (STL аддитивен). */
   units?: { value: string | null; reason: string | null } | null;
   mode: "auto" | "enabled" | "disabled";
@@ -54,7 +56,7 @@ export interface PreprocessingDecompositionProfileResponse {
   profile: PreprocessingDecompositionProfile;
 }
 
-interface Props {
+interface Props { sourceIdentity?:VisualSourceIdentity|null;
   profile: PreprocessingDecompositionProfile | null;
   loading: boolean;
   error: string | null;
@@ -165,7 +167,7 @@ export function PreprocessingDecompositionOverview(props: Props) {
   );
 }
 
-function PreprocessingDecompositionOverviewInner({ profile, loading, error, noDataset, refreshKey = 0, units = null }: Props) {
+function PreprocessingDecompositionOverviewInner({ sourceIdentity, profile, loading, error, noDataset, refreshKey = 0, units = null }: Props) {
   const exportChartRef = useRef<HTMLDivElement>(null);
   const [view, setView] = useState<View>("components");
   const { expandedChartId } = useExpandableChartState();
@@ -200,7 +202,7 @@ function PreprocessingDecompositionOverviewInner({ profile, loading, error, noDa
     <div className="shrink-0 border-b border-neutral-100 p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div><h4 className="text-sm font-semibold text-neutral-800">{profile.column}: {profile.method} · период {profile.period}</h4><p className="mt-1 text-[10px] text-neutral-500" data-testid="decomposition-units-subtitle">{buildUnitsSubtitle(units)} · {profile.date_column} · частота {profile.frequency} · {profile.n_points} наблюдений · robust={profile.robust ? "да" : "нет"}</p></div>
-          <VisualExportButton viewId="preprocessing.decomposition.overview" label="Скачать PNG: декомпозиция STL" compact getScreenSvg={() => serializeChartSvgSafe(() => exportChartRef.current)} />
+          <PreprocessingTabExport stop="decomposition" tab={view} sourceIdentity={view === "components" && componentsDetail.data ? componentsDetail.data.visualIdentity : sourceIdentity} />
         <p className="text-[10px] text-neutral-500">Метод: <a className="text-brand underline" href="https://www.statsmodels.org/stable/generated/statsmodels.tsa.seasonal.STL.html" target="_blank" rel="noreferrer">statsmodels STL</a> · тест: <a className="text-brand underline" href="https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.acorr_ljungbox.html" target="_blank" rel="noreferrer">Ljung–Box</a></p>
       </div>
       <p className="mt-2 rounded bg-brand-light px-3 py-2 text-xs text-neutral-700">{profile.recommendation}</p>

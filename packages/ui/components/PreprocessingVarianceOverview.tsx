@@ -14,7 +14,9 @@ import {
 import { ExpandableChartPanel } from "./ExpandableChartPanel";
 import { ExpandableChartsProvider } from "./ExpandableChartsProvider";
 import { useExpandableChartState } from "../hooks/useExpandableChart";
-import { VisualExportButton } from "./VisualExportButton";
+import {PreprocessingTabExport} from "./PreprocessingTabExport";
+import type {VisualSourceIdentity} from "../lib/visualExports";
+import type {PreprocessingResponseIdentity} from "../lib/preprocessingScenes";
 import { serializeChartSvgSafe } from "../lib/serializeChartSvg";
 import { useRef } from "react";
 import {
@@ -49,7 +51,7 @@ export interface VarianceProfile {
   warnings: string[]; recommendation: string; methodology_note: string;
 }
 
-export interface VarianceProfileResponse {
+export interface VarianceProfileResponse extends PreprocessingResponseIdentity {
   mode: "auto" | "enabled" | "disabled";
   status: "done" | "warning" | "pending" | "skipped";
   status_reason: "not_required" | "disabled" | null;
@@ -60,7 +62,7 @@ export interface VarianceProfileResponse {
   profile: VarianceProfile;
 }
 
-interface Props { profile: VarianceProfile | null; loading: boolean; error: string | null; noDataset: boolean; units?: SpUnitsLike | null; transformedUnits?: SpUnitsLike | null }
+interface Props { sourceIdentity?:VisualSourceIdentity|null; profile: VarianceProfile | null; loading: boolean; error: string | null; noDataset: boolean; units?: SpUnitsLike | null; transformedUnits?: SpUnitsLike | null }
 type View = "series" | "rolling" | "methods" | "distribution" | "diagnostics";
 
 const TABS: Array<{ id: View; label: string }> = [
@@ -172,7 +174,7 @@ export function PreprocessingVarianceOverview(props: Props) {
   );
 }
 
-function PreprocessingVarianceOverviewInner({ profile, loading, error, noDataset, units = null, transformedUnits = null }: Props) {
+function PreprocessingVarianceOverviewInner({ sourceIdentity, profile, loading, error, noDataset, units = null, transformedUnits = null }: Props) {
   const [view, setView] = useState<View>("series");
   const { expandedChartId } = useExpandableChartState();
   const exportChartRef = useRef<HTMLDivElement>(null);
@@ -194,7 +196,7 @@ function PreprocessingVarianceOverviewInner({ profile, loading, error, noDataset
       <p className="mt-2 rounded bg-brand-light px-3 py-2 text-xs text-neutral-700">{profile.recommendation}</p>
       {profile.warnings.length > 0 && <p className="mt-2 rounded bg-amber-50 px-3 py-2 text-xs text-amber-800">{profile.warnings.join(" ")}</p>}
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <VisualExportButton viewId={`preprocessing.variance_stab.${view}`} label="Скачать PNG: стабилизация дисперсии" compact getScreenSvg={() => (view === "diagnostics" ? null : serializeChartSvgSafe(() => exportChartRef.current))} />
+        <PreprocessingTabExport stop="variance_stab" tab={view} sourceIdentity={sourceIdentity} />
       </div>
       {/* Task w/n-3: переключатели представлений — эталонный бейдж-паттерн
           «Генерации признаков» (серые pill-бейджи с рамкой, усиление фона при

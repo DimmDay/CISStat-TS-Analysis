@@ -1,0 +1,8 @@
+test_api_copies_and_validates_the_runtime_catalog (tests.unit.test_preprocessing_scene_assets.PreprocessingImageAssets.test_api_copies_and_validates_the_runtime_catalog) ... ok
+test_renderer_copies_config_before_compiling (tests.unit.test_preprocessing_scene_assets.PreprocessingImageAssets.test_renderer_copies_config_before_compiling) ... ok
+test_web_copies_catalog_in_build_and_runtime (tests.unit.test_preprocessing_scene_assets.PreprocessingImageAssets.test_web_copies_catalog_in_build_and_runtime) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

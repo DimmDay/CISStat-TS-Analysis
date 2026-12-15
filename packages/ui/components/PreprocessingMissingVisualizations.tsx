@@ -1,4 +1,5 @@
 "use client";
+import {usePreprocessingSource,type PreprocessingIdentityCallback} from "../hooks/usePreprocessingSource";
 import { sourceHeatmapColor } from "../lib/scientificHeatmapColors";
 import { apiFetch } from "../lib/browserTransport";
 
@@ -24,7 +25,7 @@ import type { MissingProfileItem } from "./PreprocessingMissingOverview";
 
 // ── Общее: загрузка + состояния ──
 
-import { VisualExportButton } from "./VisualExportButton";
+
 async function responseDetail(response: Response): Promise<string> {
   try {
     const body = await response.json();
@@ -35,33 +36,6 @@ async function responseDetail(response: Response): Promise<string> {
   return `Не удалось загрузить визуализацию (HTTP ${response.status})`;
 }
 
-function useJsonFetch<T>(path: string | null): { data: T | null; loading: boolean; error: string | null } {
-  const [data, setData] = useState<T | null>(null);
-  const [loading, setLoading] = useState(Boolean(path));
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!path) { setData(null); setLoading(false); setError(null); return; }
-    let active = true;
-    setLoading(true);
-    setError(null);
-    void (async () => {
-      try {
-        const response = await apiFetch(sessionApiUrl(path), { credentials: "include" });
-        if (!response.ok) throw new Error(await responseDetail(response));
-        const json: T = await response.json();
-        if (active) setData(json);
-      } catch (caught) {
-        if (active) setError(caught instanceof Error ? caught.message : "Не удалось загрузить визуализацию");
-      } finally {
-        if (active) setLoading(false);
-      }
-    })();
-    return () => { active = false; };
-  }, [path]);
-
-  return { data, loading, error };
-}
 
 function ChartStatus({ loading, error }: { loading: boolean; error: string | null }) {
   if (loading) return <div className="flex min-h-0 flex-1 items-center justify-center text-sm text-neutral-400">Загрузка графика…</div>;
@@ -100,8 +74,8 @@ function shareCell(share: number | undefined): { color: string | null; title: st
   return { color: shareColor(share), title: `пропуск ${(share * 100).toFixed(0)}%` };
 }
 
-export function MissingMatrixChart({ refreshKey = 0 }: { refreshKey?: number }) {
-  const { data, loading, error } = useJsonFetch<MatrixResponse>(`/dataset/missing-matrix?revision=${refreshKey}`);
+export function MissingMatrixChart({ onExportIdentity, refreshKey = 0 }: { onExportIdentity?:PreprocessingIdentityCallback; refreshKey?: number }) {
+  const { data, loading, error } = usePreprocessingSource<MatrixResponse>(`/dataset/missing-matrix?revision=${refreshKey}`, onExportIdentity);
   if (loading || error) return <ChartStatus loading={loading} error={error} />;
   if (!data || data.bins.length === 0) {
     return <div className="flex min-h-0 flex-1 items-center justify-center text-sm text-neutral-500">Нет данных для матрицы пропусков.</div>;
@@ -113,7 +87,7 @@ export function MissingMatrixChart({ refreshKey = 0 }: { refreshKey?: number }) 
       <p className="mb-2 text-xs text-neutral-500">
         Каждый столбец матрицы — блок из ~{data.rows_per_bin} строк ({data.total_rows} всего); цвет — доля пропусков в блоке (синий → нет пропусков, красный → пропуски).
       </p>
-      <VisualExportButton viewId="preprocessing.missing.coverage_matrix" label="Скачать PNG: тепловая карта покрытия" compact />
+
       <div className="overflow-x-auto">
         <div style={{ display: "grid", gridTemplateColumns: `repeat(${data.bins.length}, minmax(3px, 1fr))` }}>
           {data.columns.map((column) => (
@@ -163,8 +137,8 @@ function correlationColor(value: number | null): string {
   return `rgb(${g},${g},255)`;
 }
 
-export function MissingCorrelationChart({ refreshKey = 0 }: { refreshKey?: number }) {
-  const { data, loading, error } = useJsonFetch<CorrelationResponse>(`/dataset/missing-correlation?revision=${refreshKey}`);
+export function MissingCorrelationChart({ onExportIdentity, refreshKey = 0 }: { onExportIdentity?:PreprocessingIdentityCallback; refreshKey?: number }) {
+  const { data, loading, error } = usePreprocessingSource<CorrelationResponse>(`/dataset/missing-correlation?revision=${refreshKey}`, onExportIdentity);
   if (loading || error) return <ChartStatus loading={loading} error={error} />;
   if (!data || data.columns.length < 2) {
     return (
@@ -179,7 +153,7 @@ export function MissingCorrelationChart({ refreshKey = 0 }: { refreshKey?: numbe
       <p className="mb-2 text-xs text-neutral-500">
         Корреляция индикаторов пропуска между колонками. Значение близкое к +1 — пропуски в этих колонках почти всегда происходят одновременно (одно совместное событие, а не два независимых).
       </p>
-      <VisualExportButton viewId="preprocessing.missing.correlation" label="Скачать PNG: корреляция индикаторов" compact />
+
       <div className="overflow-x-auto">
         <table aria-label="Корреляция пропусков между колонками" className="border-collapse text-xs">
           <thead>
@@ -250,7 +224,7 @@ function BoxAndWhiskers({ label, group, color, domainMin, domainMax }: {
   );
 }
 
-export function MissingBoxplotChart({ columns, refreshKey = 0 }: { columns: MissingProfileItem[]; refreshKey?: number }) {
+export function MissingBoxplotChart({ onExportIdentity, columns, refreshKey = 0 }: { onExportIdentity?:PreprocessingIdentityCallback; columns: MissingProfileItem[]; refreshKey?: number }) {
   const numericColumns = columns.filter((c) => c.semantic === "numeric").map((c) => c.column);
   const [valueColumn, setValueColumn] = useState(numericColumns[0] ?? "");
   const [indicatorColumn, setIndicatorColumn] = useState(columns.find((c) => c.column !== numericColumns[0])?.column ?? "");
@@ -259,7 +233,7 @@ export function MissingBoxplotChart({ columns, refreshKey = 0 }: { columns: Miss
   const path = valueColumn && indicatorColumn
     ? `/dataset/missing-distribution?value_column=${encodeURIComponent(valueColumn)}&indicator_column=${encodeURIComponent(indicatorColumn)}&revision=${refreshKey}`
     : null;
-  const { data, loading, error } = useJsonFetch<DistributionResponse>(path);
+  const { data, loading, error } = usePreprocessingSource<DistributionResponse>(path, onExportIdentity);
 
   if (numericColumns.length === 0) {
     return <div className="flex min-h-0 flex-1 items-center justify-center px-8 text-center text-sm text-neutral-500">В датасете нет числовых колонок для сравнения распределений.</div>;

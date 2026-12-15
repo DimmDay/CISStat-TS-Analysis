@@ -1,3 +1,4 @@
+import {PreprocessingChart, PreprocessingMatrix, validatePreprocessingChart} from "./preprocessingCharts";
 /** SVIS-10: common source components/models; no fetch, fit or scientific math. */
 import React from "react";
 import { TimeSeriesLineChartBody, describeCounts } from "../components/TimeSeriesLineChart";
@@ -26,7 +27,9 @@ function validateFrozenModel(section: any): string | null {
   if (section.shared_chart) {
     if (section.kind !== "recharts_svg") return "chart kind mismatch";
     const source = section.shared_chart;
-    if (source.kind === "timeseries") {
+    if (source.kind === "cartesian/1") {
+      const error=validatePreprocessingChart(source.data); if(error)return error;
+    } else if (source.kind === "timeseries") {
       const d = source.data;
       if (!d || typeof d.column !== "string" || !d.column || !unit(d.units) || !Array.isArray(d.points) || !d.points.length || d.points.some((p: any) => !p || !finite(p.t) || !finite(p.y))) return "invalid frozen timeseries points/units";
       if ((d.display_name != null && (typeof d.display_name !== 'string' || !d.display_name)) || (d.time_axis_policy != null && d.time_axis_policy !== 'utc-calendar/1')) return "invalid frozen timeseries presentation policy";
@@ -89,6 +92,11 @@ export function SharedPrintSection({section, width, layout}: {section: any; widt
   </section>;
 }
 function SharedPrintBody({section, width, layout}: {section: any; width: number; layout?:{pageHeight:number;single:boolean;profileId:string}}) {
+  if (section.shared_chart?.kind === "cartesian/1") {
+    const data=section.shared_chart.data;
+    return <PreprocessingChart data={data} width={width} height={Math.round((layout?.pageHeight||2400)*.375/data.panel_count)-100}/>;
+  }
+  if (section.shared_heatmap?.render_as === "matrix/1") return <PreprocessingMatrix model={section.shared_heatmap} width={width} height={Math.round((layout?.pageHeight||2400)*.375)}/>;
   if (section.shared_chart?.kind === "distribution-triptych/1") {
     return <DistributionTriptych data={section.shared_chart.data} width={width} height={layout ? Math.round(layout.pageHeight*.375) : 900} fontSize={PRINT_TYPE_SCALE.small} id={`print-${section.section_id}`}/>;
   }

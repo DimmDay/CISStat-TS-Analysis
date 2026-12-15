@@ -305,6 +305,8 @@ RUN python -c "from apps.api.report_snapshot import ReportSnapshot; \
 # PGV-13-IMAGE-ASSETS: Python print readers load these JSON twins at runtime.
 # Validate data before the revision stamp; no request-time fallback is allowed.
 COPY config/print_schema.json config/visual_registry.json ./config/
+COPY config/preprocessing_print_scenes.json ./config/
+RUN python -c "from apps.api.preprocessing_scenes import CATALOG; assert len(CATALOG['scenes']) == 46; print('Preprocessing scene runtime catalog OK')"
 RUN python -c "from apps.api.print_schema import load_print_schema, load_visual_registry, profile_pixel_consistency; \
                schema = load_print_schema(); registry = load_visual_registry(); \
                assert schema['schema_version'] == 'pgv.print_schema/1'; \

@@ -1,0 +1,17 @@
+{
+  "version": "preprocessing-tabs-delivery/1",
+  "base": "4ab1d304ebf3f15c57ea9f84265bc2fc37a5cec4",
+  "stops": 10,
+  "tabs": 46,
+  "source_endpoints": 19,
+  "http_ssr_tabs": 46,
+  "ssr_negative_controls": 84,
+  "complete_ci_parity": true,
+  "native_png": false,
+  "vm_accepted": false,
+  "committed": false,
+  "pushed": false,
+  "full_ci_evidence": "scripts/preprocessing_tabs/protocols/sealed-ci/summary.json",
+  "route_review": "docs/preprocessing-tabs/route-review.json",
+  "native_limitation": "Chromium wrapper lacks its executable; pinned v1200 download HTTP400. Native PNG must be accepted on VM."
+}

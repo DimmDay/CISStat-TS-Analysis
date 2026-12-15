@@ -1,4 +1,5 @@
 "use client";
+import {readPreprocessingResponse} from "../lib/preprocessingScenes";
 import { apiFetch } from "../lib/browserTransport";
 
 // packages/ui/components/TsAnalysisPreprocessing.tsx
@@ -494,7 +495,7 @@ export function TsAnalysisPreprocessing() {
           const body = await response.json().catch(() => null);
           throw new Error(typeof body?.detail === "string" ? body.detail : `HTTP ${response.status}`);
         }
-        const data: PreprocessingDecompositionProfileResponse = await response.json();
+        const data: PreprocessingDecompositionProfileResponse = await readPreprocessingResponse(response);
         if (active) {
           setDecompositionProfile(data);
           setCheckModes((current) => ({ ...current, decomposition: data.mode }));
@@ -536,7 +537,7 @@ export function TsAnalysisPreprocessing() {
           const body = await response.json().catch(() => null);
           throw new Error(typeof body?.detail === "string" ? body.detail : `HTTP ${response.status}`);
         }
-        const data: VarianceProfileResponse = await response.json();
+        const data: VarianceProfileResponse = await readPreprocessingResponse(response);
         if (active) { setVarianceProfile(data); setCheckModes((current) => ({ ...current, variance_stab: data.mode })); }
       } catch (caught) {
         if (active) setVarianceError(caught instanceof Error ? caught.message : "Не удалось оценить стабильность дисперсии");
@@ -567,7 +568,7 @@ export function TsAnalysisPreprocessing() {
           const body = await response.json().catch(() => null);
           throw new Error(typeof body?.detail === "string" ? body.detail : `HTTP ${response.status}`);
         }
-        const data: SmoothingProfileResponse = await response.json();
+        const data: SmoothingProfileResponse = await readPreprocessingResponse(response);
         if (active) { setSmoothingProfile(data); setCheckModes((current) => ({ ...current, smoothing: data.mode })); }
       } catch (caught) {
         if (active) setSmoothingError(caught instanceof Error ? caught.message : "Не удалось оценить потребность в сглаживании");
@@ -599,7 +600,7 @@ export function TsAnalysisPreprocessing() {
           const body = await response.json().catch(() => null);
           throw new Error(typeof body?.detail === "string" ? body.detail : `HTTP ${response.status}`);
         }
-        const data: StationarityProfileResponse = await response.json();
+        const data: StationarityProfileResponse = await readPreprocessingResponse(response);
         if (active) { setStationarityProfile(data); setCheckModes((current) => ({ ...current, stationarity: data.mode })); }
       } catch (caught) {
         if (active) setStationarityError(caught instanceof Error ? caught.message : "Не удалось проверить стационарность");
@@ -640,7 +641,7 @@ export function TsAnalysisPreprocessing() {
           const body = await response.json().catch(() => null);
           throw new Error(typeof body?.detail === "string" ? body.detail : `HTTP ${response.status}`);
         }
-        const data: PreprocessingSpectralProfileResponse = await response.json();
+        const data: PreprocessingSpectralProfileResponse = await readPreprocessingResponse(response);
         if (active) { setSpectralProfile(data); setCheckModes((current) => ({ ...current, spectral: data.mode })); }
       } catch (caught) {
         if (active) setSpectralError(caught instanceof Error ? caught.message : "Не удалось выполнить спектральный анализ");
@@ -671,7 +672,7 @@ export function TsAnalysisPreprocessing() {
           const body = await response.json().catch(() => null);
           throw new Error(typeof body?.detail === "string" ? body.detail : `HTTP ${response.status}`);
         }
-        const data: FeatureGenerationProfileResponse = await response.json();
+        const data: FeatureGenerationProfileResponse = await readPreprocessingResponse(response);
         if (active) { setFeatureGenerationProfile(data); setCheckModes((current) => ({ ...current, feature_eng: data.mode })); }
       } catch (caught) {
         if (active) setFeatureGenerationError(caught instanceof Error ? caught.message : "Не удалось подготовить генерацию признаков");
@@ -702,7 +703,7 @@ export function TsAnalysisPreprocessing() {
           const body = await response.json().catch(() => null);
           throw new Error(typeof body?.detail === "string" ? body.detail : `HTTP ${response.status}`);
         }
-        const data: ScalingProfileResponse = await response.json();
+        const data: ScalingProfileResponse = await readPreprocessingResponse(response);
         if (active) { setScalingProfile(data); setCheckModes((current) => ({ ...current, scaling: data.mode })); }
       } catch (caught) {
         if (active) setScalingError(caught instanceof Error ? caught.message : "Не удалось подготовить масштабирование");
@@ -1382,7 +1383,7 @@ export function TsAnalysisPreprocessing() {
               />
             )
           ) : activeCheckId === "decomposition" ? (
-            <PreprocessingDecompositionOverview
+            <PreprocessingDecompositionOverview sourceIdentity={decompositionProfile?.visualIdentity}
               profile={decompositionProfile?.profile ?? null}
               loading={decompositionLoading}
               error={decompositionError}
@@ -1402,7 +1403,7 @@ export function TsAnalysisPreprocessing() {
               />
             )
           ) : activeCheckId === "variance_stab" ? (
-            <PreprocessingVarianceOverview
+            <PreprocessingVarianceOverview sourceIdentity={varianceProfile?.visualIdentity}
               profile={varianceProfile?.profile ?? null}
               loading={varianceLoading}
               error={varianceError}
@@ -1422,7 +1423,7 @@ export function TsAnalysisPreprocessing() {
               />
             )
           ) : activeCheckId === "smoothing" ? (
-            <PreprocessingSmoothingOverview
+            <PreprocessingSmoothingOverview sourceIdentity={smoothingProfile?.visualIdentity}
               profile={smoothingProfile?.profile ?? null}
               loading={smoothingLoading}
               error={smoothingError}
@@ -1444,7 +1445,7 @@ export function TsAnalysisPreprocessing() {
               />
             )
           ) : activeCheckId === "stationarity" ? (
-            <PreprocessingStationarityOverview
+            <PreprocessingStationarityOverview sourceIdentity={stationarityProfile?.visualIdentity}
               profile={stationarityProfile?.profile ?? null}
               loading={stationarityLoading}
               error={stationarityError}
@@ -1460,7 +1461,7 @@ export function TsAnalysisPreprocessing() {
               onApplied={handleApplied}
             />
           ) : activeCheckId === "spectral" ? (
-            <PreprocessingSpectralOverview
+            <PreprocessingSpectralOverview sourceIdentity={spectralProfile?.visualIdentity}
               profile={spectralProfile?.profile ?? null}
               loading={spectralLoading}
               error={spectralError}
@@ -1483,7 +1484,7 @@ export function TsAnalysisPreprocessing() {
               />
             )
           ) : activeCheckId === "feature_eng" ? (
-            <PreprocessingFeatureEngineeringOverview
+            <PreprocessingFeatureEngineeringOverview sourceIdentity={featureGenerationProfile?.visualIdentity}
               profile={featureGenerationProfile?.profile ?? null}
               loading={featureGenerationLoading}
               error={featureGenerationError}
@@ -1497,7 +1498,7 @@ export function TsAnalysisPreprocessing() {
               onApplied={handleApplied}
             />
           ) : activeCheckId === "scaling" ? (
-            <PreprocessingScalingOverview
+            <PreprocessingScalingOverview sourceIdentity={scalingProfile?.visualIdentity}
               profile={scalingProfile?.profile ?? null}
               loading={scalingLoading}
               error={scalingError}
