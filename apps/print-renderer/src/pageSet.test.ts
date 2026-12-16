@@ -23,6 +23,14 @@ describe('PGV14 page set: complete coverage, repeated labels, bounded output',()
     for(const p of plan.pages){expect(document.getElementById(p.surface_id)!.textContent).toContain('rs-test');expect(document.getElementById(p.surface_id)!.textContent).toContain('Группа');}
     expect(document.querySelectorAll('[id^="pgv-page-"]')).toHaveLength(3);
   });
+  test('report flow packs multiple tables with exact row coverage and bounded prefix measurements',()=>{
+    install(40);document.querySelector<HTMLElement>('article')!.dataset.reportFlow='true';
+    document.querySelector('tbody')!.insertAdjacentHTML('beforeend','<tr><td>Second section last record</td></tr>');
+    const plan=paginatePassportDocument({maxPages:20});
+    expect(plan.unit_count).toBe(41);expect(plan.pages.length).toBe(11);
+    expect(new Set(plan.pages.flatMap(p=>p.unit_ids)).size).toBe(41);
+    expect(plan.pages.flatMap(p=>p.unit_ids)).toEqual(Array.from({length:41},(_,i)=>`0:${i}`));
+  });
   test('page cap refuses whole set',()=>{install(10);expect(()=>paginatePassportDocument({maxPages:2})).toThrow(/export_too_large/);});
   test('a single indivisible row cannot be clipped into a page',()=>{install(1,25);expect(()=>paginatePassportDocument({maxPages:20})).toThrow(/render_content_overflow/);});
   test('comparison identity, table headings, numbered folios and confirmation repeat on every page',()=>{

@@ -1,0 +1,59 @@
+{
+  "base": "85dec67875f6badea62b65e53dbd929bb7827b4e",
+  "passed_non_native": true,
+  "native_executed": false,
+  "vm_applied": false,
+  "pgv13_certified": false,
+  "acceptance_protocols": {
+    "gates": "accepted-gates-current.txt",
+    "additional": "additional-gates.txt",
+    "compiled_report_corpus": "ssr-current.txt",
+    "full_ci": "full-ci.txt",
+    "sealed_ci": "pgv-ci-evidence.zip",
+    "jest": "jest-all-current.json",
+    "index": "index-parity.json"
+  },
+  "gates": {
+    "svis-sheet": "PASS",
+    "svis-print": "PASS",
+    "svis-contract": "PASS",
+    "svis-modeling": "PASS",
+    "svis-freeze": "PASS",
+    "pgv-png-overflow": "PASS",
+    "admin-resources": "PASS",
+    "pgv-png-ssr": "PASS",
+    "pgv-png": "PASS",
+    "pgv16": "PASS",
+    "pgv14": "PASS",
+    "pgv1314cert": "PASS"
+  },
+  "ci_checks": {
+    "workspace_dependencies": 0,
+    "renderer_build": 0,
+    "pytest": 0,
+    "print_jest": 0,
+    "typography": 0,
+    "windows_parity": 0,
+    "routes": 0,
+    "inventory": 0,
+    "typecheck": 0,
+    "web_builds": 0
+  },
+  "print_jest": 433,
+  "pytest": 188,
+  "jest": {
+    "passed": 3728,
+    "skipped_historical": 2,
+    "failed": 0,
+    "passed_suites": 328
+  },
+  "auth00_unit": 69,
+  "index": {
+    "temporary_index": true,
+    "real_index_unchanged": true,
+    "exit": 0
+  },
+  "route_review": "docs/modeling-reports/route-review.json",
+  "source_freeze": "Last table compacting changes are covered by final sealed CI + full Jest; no runtime source edits after this acceptance.",
+  "native_requirement": "Run native CI on the new timlead commit; base85 native workflows passed, which does not certify this patch."
+}

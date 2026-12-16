@@ -104,7 +104,7 @@ PRINT_IDENTITY_VERSION = "pgv.print_identity/2"
 
 #: Версия builder'а identity/снапшота (меняется вместе с механикой
 #: сборки -- иначе identity не отражала бы изменившийся печатный вход).
-PRINT_IDENTITY_BUILDER_VERSION = "visual_exports/6"
+PRINT_IDENTITY_BUILDER_VERSION = "visual_exports/7"
 
 
 def _renderer_env_digest_of(renderer_env: Mapping[str, Any]) -> str:
@@ -925,6 +925,7 @@ def resolve_frozen_result(
     *,
     result_ref: Optional[str] = None,
     subject: Any = None,
+    allow_lazy: bool = True,
 ) -> tuple[Any, dict[str, Any]]:
     """Frozen visual_result запуска: по явному result_ref либо последний
     зафиксированный для view (durable registry, БЕЗ SessionStore/науки).
@@ -937,7 +938,7 @@ def resolve_frozen_result(
             a for a in artifacts if a.refs.get("result_ref") == result_ref
         ]
         if not artifacts:
-            artifacts = _freeze_saved_fallback(run_id, view_id, result_ref, subject=subject)
+            artifacts = _freeze_saved_fallback(run_id, view_id, result_ref, subject=subject) if allow_lazy else []
             if not artifacts:
                 raise VisualSourceUnavailable(
                     "Frozen результат для экспорта недоступен (result_ref "
@@ -1380,7 +1381,7 @@ def build_visual_print_snapshot(
             from apps.api.science_sheet import SCIENCE_LAYOUT_VERSION, build_science_metadata
             snapshot['print']['layout_version'] = SCIENCE_LAYOUT_VERSION
             snapshot['science_metadata'] = build_science_metadata(snapshot, data, dict(artifact_refs))
-            if site_view_id.startswith('modeling.') and selection_values:
+            if site_view_id.startswith('modeling.') and (selection_values or site_view_id=='modeling.panel.metrics'):
                 from apps.api.modeling_print import apply_snapshot
                 snapshot = apply_snapshot(snapshot, data, site_view_id, selection_values)
             if eda_scene:
@@ -1638,6 +1639,7 @@ def request_visual_export(
     redaction_profile: str = "default",
     selection: Optional[Mapping[str, Any]] = None,
     render_requested_at: str,
+    output_format: str = "png",
 ) -> dict[str, Any]:
     """POST /visuals (§10.1/§11): «Скачать PNG» -> freeze ->
     VisualPrintSnapshot/1 -> V01 revision -> PNG job (PGV-09) -> 202.
@@ -1671,10 +1673,17 @@ def request_visual_export(
     # uniform отказ ДО чтения durable-содержимого.
     _promotion_gate = PromotionService.create_default()
     try:
-        _promotion_gate._authorized_run(run_id, subject, session_id, action="write")
+        authorized_run = _promotion_gate._authorized_run(run_id, subject, session_id, action="write")
     except (PromotionDenied, ArtifactAccessDenied) as exc:
         raise VisualExportAccessDenied("экспорт недоступен") from exc
 
+    if output_format not in ('png','data') or output_format=='data' and not view_id.startswith('modeling.'):
+        from apps.api.document_jobs import UnsupportedFormatError
+        raise UnsupportedFormatError('unsupported_format: формат экспорта недоступен для этого вида')
+    if output_format=='data' and view_id!='modeling.panel.metrics' and not selection:
+        raise VisualExportError('invalid_selection: выберите представление моделирования')
+    if output_format=='data' and not result_ref:
+        raise VisualSourceUnavailable('source_unavailable: полный экспорт требует показанный сохранённый ответ')
     if resolve_print_profile(profile_id) is None:
         raise VisualExportError(
             f"invalid_profile: профиль {profile_id!r} вне каталога PGV-01"
@@ -1721,7 +1730,7 @@ def request_visual_export(
         )
 
     result_artifact, result_payload = resolve_frozen_result(
-        run_id, view_id, result_ref=result_ref, subject=subject
+        run_id, view_id, result_ref=result_ref, subject=subject, allow_lazy=output_format != "data"
     )
     if "preprocessing_tab" in selection_values:
         from apps.api.preprocessing_scenes import frozen_source, scene_for
@@ -1768,6 +1777,26 @@ def request_visual_export(
             "совпадает с зафиксированным результатом -- обновите "
             "представление"
         )
+    if output_format=='data':
+        from apps.api.visual_artifacts import _check_context_cas
+        from apps.api.modeling_reports import build_data_bundle
+        _check_context_cas(authorized_run, expected_context_id=artifact_context_id,
+                           expected_data_revision=artifact_data_revision, source='modeling_data_export')
+        try:
+            archive=build_data_bundle(view_id,(result_payload.get('payload') or {}).get('data') or {},selection_values,
+                {'result_ref':result_ref,'artifact_id':result_artifact.artifact_id,
+                 'context_id':artifact_context_id,'data_revision':artifact_data_revision,
+                 'source_digest':(result_payload.get('payload') or {}).get('digest'),
+                 'captured_at':result_artifact.created_at,'refs':dict(result_artifact.refs or {}),
+                 'parameters':result_payload.get('parameters'),'units':result_payload.get('units')})
+        except ValueError as exc:raise VisualExportError(str(exc)) from exc
+        try:
+            latest_run=_promotion_gate._authorized_run(run_id, subject, session_id, action='write')
+        except (PromotionDenied,ArtifactAccessDenied) as exc:
+            raise VisualExportAccessDenied('экспорт недоступен') from exc
+        _check_context_cas(latest_run, expected_context_id=artifact_context_id,
+                           expected_data_revision=artifact_data_revision, source='modeling_data_export')
+        return {'data_archive':archive}
     payload_rec = result_payload.get("payload") or {}
     svg_digest = _screen_svg_digest(screen_svg)
 

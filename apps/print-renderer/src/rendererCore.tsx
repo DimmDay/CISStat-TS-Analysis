@@ -1,3 +1,4 @@
+import {modelingReportScene} from '../../../packages/ui/print/modelingReport';
 import modelingCatalog from '../../../config/modeling_print_scenes.json';
 import edaCatalog from "../../../config/eda_print_scenes.json";
 import preprocessingCatalog from "../../../config/preprocessing_print_scenes.json";
@@ -165,7 +166,12 @@ export function validateRenderPayload(raw: unknown): {
     return { violations: out, payload: null };
   }
   const display=(snapshot as any).display;
-  if(display?.presentation_version != null){
+  if(display?.presentation_version === modelingCatalog.report_version){
+    const scene=modelingReportScene((snapshot as any).view_id,(snapshot as any).selection?.values||{});
+    if(!scene || JSON.stringify(display.sections?.map((s:any)=>s.section_id))!==JSON.stringify(scene.section_ids) ||
+       JSON.stringify(display.sections?.map((s:any)=>s.renderer_kind))!==JSON.stringify(scene.kinds))
+      out.push(violation('invalid_payload','snapshot.display','incomplete modeling report composition'));
+  } else if(display?.presentation_version != null){
     const catalog=display.presentation_version===modelingCatalog.version?modelingCatalog:display.presentation_version===edaCatalog.version?edaCatalog:preprocessingCatalog;
     const tabKey=display.presentation_version===modelingCatalog.version ? (((snapshot as any).view_id)==='modeling.traceability.cards'?'node_filter':((snapshot as any).view_id)==='modeling.backtest.comparison'?'modeling_tab':'modeling_stage') : display.presentation_version===edaCatalog.version?'eda_tab':'preprocessing_tab';
     const scene=catalog.scenes.find(s=>s.view_id===(snapshot as any).view_id && s.tab===(snapshot as any).selection?.values?.[tabKey]);
@@ -662,7 +668,7 @@ function renderSectionElement(
   pageCount: number,
   shared = false,
   width = 1900,
-  layout?: {pageHeight:number;single:boolean;profileId:string},
+  layout?: {pageHeight:number;single:boolean;profileId:string;reportTables?:boolean},
 ): React.ReactElement {
   if (shared && (section.shared_chart || section.shared_table || section.shared_heatmap)) {
     return React.createElement(SharedPrintSection, {key: section.section_id, section, width, layout});
@@ -872,6 +878,8 @@ export function buildPrintHtml(
     payload.sections.every(
       (section) => section.kind === "passport_record" || section.kind === "passport_comparison",
     );
+  const reportFlow=(snapshot.display as any).presentation_version === "pgv.modeling_report/1";
+  const ReportContainer = (reportFlow ? "article" : React.Fragment) as React.ElementType;
   const body = renderToStaticMarkup(
     React.createElement(
       PrintPageFrame,
@@ -885,16 +893,21 @@ export function buildPrintHtml(
         platformNotice: shared ? (snapshot as any).platform_notice : undefined,
       },
       confirmation ? React.createElement(PrintPassportConfirmation, { checkpoint: confirmation }) : null,
-      payload.sections.map((section) => {
-        const layout = science ? {pageHeight:profile.height_px,single:payload.sections.length===1,profileId:profile.id} : undefined;
+      React.createElement(ReportContainer, reportFlow?{
+        "data-testid":"print-science-article","data-print-role":"V01","data-report-flow":"true",
+        "data-print-source-refs":JSON.stringify([snapshot.result.result_ref]),
+      }:null, payload.sections.map((section) => {
+        const layout = science ? {pageHeight:profile.height_px,single:payload.sections.length===1,profileId:profile.id,reportTables:(snapshot.display as any).presentation_version === "pgv.modeling_report/1"} : undefined;
         const content = React.createElement(React.Fragment, {key:section.section_id},
           renderSectionElement(section,pageIndex,pageCount,shared,science ? profile.width_px-2*PRINT_SPACING_PX.page_margin : profile.width_px-284,layout),
           shared && section.spec?.caption ? React.createElement("p",{style:{fontSize:PRINT_TYPE_SCALE.small}},section.spec.caption) : null,
           shared && section.spec?.notes?.length ? React.createElement("ul",{style:{fontSize:PRINT_TYPE_SCALE.small}},section.spec.notes.map((note:string,i:number)=>React.createElement("li",{key:i},note))) : null);
+        if(reportFlow)return React.createElement("section",{key:section.section_id,"data-report-section":section.section_id},
+          React.createElement("div",{"data-print-keep":section.kind==="recharts_svg"?"true":undefined},content));
         if (!science || documentSections) return content;
         return React.createElement("article",{key:section.section_id,"data-testid":"print-science-article","data-print-role":"V01","data-print-source-refs":JSON.stringify([snapshot.result.result_ref])},
           React.createElement("div",{"data-print-keep":section.kind==="recharts_svg"?"true":undefined},content));
-      }),
+      })),
     ),
   );
   const sanitizerWarnings: string[] = [];

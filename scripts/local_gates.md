@@ -1692,3 +1692,16 @@ reviewed-источников (TsAnalysisUpload.tsx и local_gates.md -- это�
 oracle запускается отдельно scripts/modeling_png/chromium.cjs с явным
 CISSTAT_TEST_CHROMIUM_PATH; автоматической установки браузера нет. Границы и
 полный аудит 11 остановок + panel: docs/modeling-png/design.md.
+
+
+## Modeling structured reports (85dec67)
+
+`svis-modeling` дополнен tests.unit.test_modeling_reports,
+tests.api.test_modeling_reports, reportTable/modeling-data-export Jest и
+scripts/modeling_reports/verify.py --check (real HTTP -> compiled SSR).
+`pgv-png-overflow-native` дополнен verify.py --native: две формы A4,
+полная multiset-проверка всех ячеек/продолжений, page budget negative control,
+физическое PNG 300 ppi, сетевых запросов нет. Native без реального Chromium
+не запускается и не считается пройденным. Пересборка API/web/renderer обязательна.
+POST /visuals: прежний PNG 202; format=data только Modeling, ZIP 200,
+тот же owner/selection/CAS контур, без создания job и lazy artifacts.

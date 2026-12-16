@@ -267,6 +267,10 @@ export function visualExportErrorText(status: number | null, code: string | null
     case "quota_exceeded":
       return status === 402 ? "Лимит ресурсов для экспорта исчерпан — обратитесь к администратору."
         : "Очередь печати переполнена — повторите позднее.";
+    case "export_too_large":
+      return "Экспорт превышает допустимый объём. Для печатного отчёта сузьте выборку или выберите CSV/JSON.";
+    case "render_content_overflow":
+      return "Таблица или график не помещается в печатное поле. Выберите A4, сузьте выборку или скачайте CSV/JSON.";
     case "retry_limit_exceeded":
       return "Исчерпаны попытки рендера — обратитесь в поддержку.";
     case "not_found":
@@ -276,4 +280,20 @@ export function visualExportErrorText(status: number | null, code: string | null
         ? "Экспорт временно недоступен — повторите позднее."
         : "Экспорт не выполнен — повторите попытку.";
   }
+}
+
+
+/** Full frozen Modeling tables and JSON; no PNG job, no SVG requirement. */
+export async function requestVisualData(input:RequestVisualExportInput):Promise<ApiResult<Blob>> {
+  try {
+    const response=await apiFetch(documentationApiUrl(`/runs/${encodeURIComponent(input.runId)}/visuals`),{
+      method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({view_id:input.viewId,format:'data',result_ref:input.resultRef,
+        expected_context_id:input.expectedContextId,expected_data_revision:input.expectedDataRevision,
+        selection:input.selection??{}}),
+    });
+    if(!response.ok)return {ok:false,status:response.status,error:parseExportErrorBody(await response.json())};
+    if(!response.headers.get('content-type')?.startsWith('application/zip'))return {ok:false,status:response.status,error:{code:'unsupported_format',message:null}};
+    return {ok:true,status:response.status,data:await response.blob()};
+  } catch {return {ok:false,status:null};}
 }

@@ -20,6 +20,7 @@ import {PrintProfileSelect} from "./PrintProfileSelect";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   requestVisualExport,
+  requestVisualData,
   resolveCurrentRunForExport,
   visualExportErrorText,
   type VisualSourceIdentity,
@@ -68,6 +69,7 @@ export interface VisualExportButtonProps {
 
 type Phase =
   | { kind: "idle" }
+  | { kind: "downloaded" }
   | { kind: "submitting" }
   | { kind: "queued"; jobId: string }
   | { kind: "error"; message: string };
@@ -85,6 +87,7 @@ export function VisualExportButton({
   disabledReason = null,
   compact = false,
 }: VisualExportButtonProps) {
+  const [format,setFormat]=useState<"png"|"data">("png");
   const [profileId, setProfileId] = useState<PrintProfileId>(DEFAULT_PRINT_PROFILE_ID);
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   // SVIS-09: identity, СОХРАНЁННАЯ в момент показа (не на клик).
@@ -125,6 +128,16 @@ export function VisualExportButton({
       });
       return;
     }
+    if(format==='data') {
+      const identity=sourceIdentity??identityRef.current;
+      const outcome=await requestVisualData({runId:run.data.run_id,viewId,
+        resultRef:identity?.result_ref,expectedContextId:identity?.context_id,
+        expectedDataRevision:identity?.data_revision,selection});
+      if(!outcome.ok||!outcome.data){setPhase({kind:'error',message:outcome.error?.code==='export_too_large'?'Полный набор превышает допустимый объём выгрузки. Выберите менее объёмный сохранённый результат.':visualExportErrorText(outcome.status,outcome.error?.code??null)});return;}
+      const url=URL.createObjectURL(outcome.data),link=document.createElement('a');
+      link.href=url;link.download='modeling-data.zip';document.body.appendChild(link);link.click();link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);setPhase({kind:'downloaded'});return;
+    }
     // 2) frozen геометрия СВОЕГО chart-узла (не первый SVG документа).
     const screenSvg = getScreenSvg ? getScreenSvg() : null;
     if (getScreenSvg && !screenSvg) {
@@ -159,12 +172,20 @@ export function VisualExportButton({
       return;
     }
     setPhase({ kind: "queued", jobId: outcome.data.job.job_id });
-  }, [phase.kind, getScreenSvg, viewId, dateColumn, blocked, selection, sourceIdentity, profileId]);
+  }, [phase.kind, getScreenSvg, viewId, dateColumn, blocked, selection, sourceIdentity, profileId,format]);
 
   const isQueued = phase.kind === "queued";
   return (
     <span className="inline-flex flex-col items-start gap-1">
-      <PrintProfileSelect value={profileId} disabled={blocked || phase.kind === "submitting"} onChange={value=>{setProfileId(value);setPhase({kind:"idle"});}} />
+      {viewId.startsWith('modeling.')&&<label className="text-[11px]">Содержимое экспорта
+        <select aria-label="Содержимое экспорта" value={format} disabled={blocked||phase.kind==='submitting'} onChange={e=>{setFormat(e.target.value as 'png'|'data');setPhase({kind:'idle'});}}>
+          <option value="png">Научный отчёт PNG / комплект страниц</option>
+          <option value="data">Полные данные CSV/JSON (ZIP)</option>
+        </select>
+      </label>}
+      {format==='png'&&viewId.startsWith('modeling.')&&<span className="text-[11px] text-neutral-500">Большой отчёт — комплект PNG. Полные данные доступны в CSV/JSON.</span>}
+      {format==='data'&&<span className="text-[11px] text-neutral-500">CSV: все строки выбранного представления; JSON: полный сохранённый ответ, включая другие модели в нём.</span>}
+      {format==='png'&&<PrintProfileSelect value={profileId} disabled={blocked || phase.kind === "submitting"} onChange={value=>{setProfileId(value);setPhase({kind:"idle"});}} />}
       <button
         type="button"
         onClick={onClick}
@@ -176,7 +197,7 @@ export function VisualExportButton({
             ? blockedReason
             : `Экспорт печатного PNG: ${label}`
         }
-        aria-label={`Скачать PNG: ${label}`}
+        aria-label={format==='data'?'Скачать CSV/JSON':`Скачать PNG: ${label}`}
         className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs transition-colors ${
           blocked
             ? "cursor-not-allowed border-neutral-200 bg-neutral-50 text-neutral-400"
@@ -185,8 +206,9 @@ export function VisualExportButton({
               : "border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-100"
         } ${compact ? "text-[11px] px-2 py-0.5" : ""}`}
       >
-        {isQueued ? "PNG в очереди" : phase.kind === "submitting" ? "Подготовка PNG…" : buttonText}
+        {isQueued ? "PNG в очереди" : phase.kind === "submitting" ? "Подготовка экспорта…" : format==='data'?"Скачать CSV/JSON":buttonText}
       </button>
+      {phase.kind==='downloaded'&&<span role="status">Файл CSV/JSON подготовлен, скачивание запущено.</span>}
       {phase.kind === "error" && (
         <span role="alert" data-testid={`visual-export-error-${viewId}`} className="text-[11px] text-red-700">
           {phase.message}

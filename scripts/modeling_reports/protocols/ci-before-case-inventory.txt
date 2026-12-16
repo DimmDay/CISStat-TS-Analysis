@@ -1,0 +1,18 @@
+{"node": "v22.23.5", "local_evidence": "/workspace/scratch/93079fe40610/pgv1314-local-8iw5c8i3/evidence", "scope": "complete CI procedure, not controls only"}
+PGV13/14 local: workspace_dependencies
+PGV13/14 local: renderer_build
+PGV13/14 local: pytest
+PGV13/14 local: print_jest
+PGV13/14 local: typography
+PGV13/14 local: windows_parity
+PGV13/14 local: routes
+PGV13/14 local: inventory
+PGV13/14 local: typecheck
+PGV13/14 local: web_builds
+PGV13/14 failed check: evidence_validation; log: /workspace/scratch/93079fe40610/pgv1314-local-8iw5c8i3/evidence/evidence_validation.log
+PGV13/14 diagnostic | {
+PGV13/14 diagnostic |   "check": "evidence_validation",
+PGV13/14 diagnostic |   "error_type": "ValueError",
+PGV13/14 diagnostic |   "detail": "Jest case inventory mismatch: expected=429 total=433 passed=433 observed=433 missing=0 unexpected=4; missing sample=[]; unexpected sample=[{\"file\": \"apps/print-renderer/src/pageSet.test.ts\", \"case\": \"PGV14 page set: complete coverage, repeated labels, bounded output report flow packs multiple tables with exact row coverage and bounded prefix measurements\", \"count\": 1}, {\"file\": \"packages/ui/print/reportTable.test.tsx\", \"case\": \"empty reports keep headings and honest empty state\", \"count\": 1}, {\"file\": \"packages/ui/print/reportTable.test.tsx\", \"case\": \"long identity never reappears as an unsplit repeated cell\", \"count\": 1}]; review scripts/pgv1314cert/jest-cases.json"
+PGV13/14 diagnostic | }
+{"state": "FAIL", "passed": false, "task_certification": {"PGV-13": false, "PGV-14": false}, "failed_check": "evidence_validation", "failed_log": "/workspace/scratch/93079fe40610/pgv1314-local-8iw5c8i3/evidence/evidence_validation.log", "detail": "Jest case inventory mismatch: expected=429 total=433 passed=433 observed=433 missing=0 unexpected=4; missing sample=[]; unexpected sample=[{\"file\": \"apps/print-renderer/src/pageSet.test.ts\", \"case\": \"PGV14 page set: complete coverage, repeated labels, bounded output report flow packs multiple tables with exact row coverage and bounded prefix measurements\", \"count\": 1}, {\"file\": \"packages/ui/print/reportTable.test.tsx\", \"case\": \"empty reports keep headings and honest empty state\", \"count\": 1}, {\"file\": \"packages/ui/print/reportTable.test.tsx\", \"case\": \"long identity never reappears as an unsplit repeated cell\", \"count\": 1}]; review scripts/pgv1314cert/jest-cases.json", "error_type": "ValueError"}

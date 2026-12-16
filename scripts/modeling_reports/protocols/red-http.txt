@@ -1,0 +1,51 @@
+test_data_download_needs_no_svg_or_renderer_and_creates_no_artifacts (tests.api.test_modeling_reports.ModelingReportHttp.test_data_download_needs_no_svg_or_renderer_and_creates_no_artifacts) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+ERROR
+test_data_stale_and_unbound_and_foreign_are_refused (tests.api.test_modeling_reports.ModelingReportHttp.test_data_stale_and_unbound_and_foreign_are_refused) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/starlette/testclient.py:445: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  return super().request(
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 409 Conflict"
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/starlette/testclient.py:445: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  return super().request(
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 409 Conflict"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/OTHER/visuals "HTTP/1.1 404 Not Found"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 409 Conflict"
+ok
+test_data_graph_does_not_require_svg (tests.api.test_modeling_reports.ModelingReportHttp.test_data_graph_does_not_require_svg) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 422 Unprocessable Entity"
+FAIL
+
+======================================================================
+ERROR: test_data_download_needs_no_svg_or_renderer_and_creates_no_artifacts (tests.api.test_modeling_reports.ModelingReportHttp.test_data_download_needs_no_svg_or_renderer_and_creates_no_artifacts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-modeling-pagination/tests/api/test_modeling_reports.py", line 10, in test_data_download_needs_no_svg_or_renderer_and_creates_no_artifacts
+    with patch('apps.api.document_jobs.DocumentDeliveryService.request_print_render',side_effect=AssertionError('no renderer job')):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1467, in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1437, in get_original
+    raise AttributeError(
+AttributeError: <class 'apps.api.document_jobs.DocumentDeliveryService'> does not have the attribute 'request_print_render'
+
+======================================================================
+FAIL: test_data_graph_does_not_require_svg (tests.api.test_modeling_reports.ModelingReportHttp.test_data_graph_does_not_require_svg)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-modeling-pagination/tests/api/test_modeling_reports.py", line 26, in test_data_graph_does_not_require_svg
+    self.assertEqual(result.status_code,200,result.text[:300])
+AssertionError: 422 != 200 : {"code":"screen_svg_required","message":"view 'modeling.backtest.oof': печатная секция графика требует frozen экранный SVG (сериализация узла конкретного view -- не первый SVG документа)","request_id":"req-ba95bb58d756"}
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.564s
+
+FAILED (failures=1, errors=1)

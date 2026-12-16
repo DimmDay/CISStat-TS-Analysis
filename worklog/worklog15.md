@@ -1674,3 +1674,52 @@ print Jest 19 suites / 309 tests PASS, AUTH00 69/69 PASS, ARP08 verify PASS.
 Временный INDEX parity PASS; реальный INDEX сохранён. Локальный native не
 запускался; требуется повторная CI-приёмка. Начальная дополнительная unit-команда
 содержала неверное имя модуля; исправленный полный набор прошёл 69/69.
+
+---
+
+## Modeling structured reports / CSV-JSON — 16.12.2026, база85dec67
+
+Согласованная фаза1: структурированные отчёты всех 11 остановок Modeling
+и panel metrics, полосы широких таблиц и lossless строки-продолжения,
+полная CSV/JSON выгрузка из того же frozen ответа. Новый marker
+pgv.modeling_report/1, builder visual_exports/7; исторические версии сохранены.
+Tuning не разворачивает promoted OOF; Model Card явно выносит массивы и
+технические подписи в полный data ZIP. Все trials/tests/metrics/matrix cells
+сохраняются. Прежний full-width SVG OOF не меняется.
+Одна кнопка, селектор PNG/CSV-JSON. Existing POST /visuals дополнен 200 ZIP
+для format=data, PNG остаётся 202. Authorization, selection, frozen binding,
+CAS до/после сборки, запрет lazy artifacts, no-store/nosniff и audit download.
+CSV UTF-8 BOM / formula escaping; JSON точный; source-values.csv с JSON Pointer
+и типами; manifest hashes. PNG лимиты20страниц/50MiB/60s не повышены.
+Data bundle имеет самостоятельный лимит50MiB без частичной выдачи.
+Routes293 / inventory687 прежние, только3сдвига evidence.line. ARP08 pin
+обновлён после сравнения admin wire и SQL. Runtime review и протоколы:
+docs/modeling-reports/. TDD unit/API/UI/table, real HTTP->compiled SSR корпус;
+native tests добавлены в CI, локальный Chromium недоступен. Другие браузеры
+не устанавливались. Рабочий INDEX сохраняется, никаких commit/push/VM.
+Поставка: scripts/modeling_reports/files.txt; full VM: docs/modeling-reports/vm.md.
+
+
+Финальная приёмка Modeling reports: связанные 11 local gates + полная
+pgv1314cert процедура PASS. Последняя sealed CI-процедура: renderer build,
+188 Python tests / 81 subtests, 433 print Jest, typography, CP1252 parity,
+routes, inventory, typecheck обеих оболочек и обе web production builds.
+Строгий Jest case inventory429->433: добавлены ровно4 новых имени, старые
+не удалены, verifier неизменен. Общий Jest повторно3728PASS,2исторических
+skipped,328suitesPASS. AUTH00unit69/69PASS, source/index parityPASS в отдельном
+временном INDEX, реальный INDEX сохранён. Протоколы приёмки — verification.json;
+sealed CI вложен как pgv-ci-evidence.zip без переименования/изменения его файлов.
+
+Финальное ревью таблиц: table-layout fixed распределяет ширину без суммы
+content-box widths+padding; НД заменяет повтор длинной null-причины в каждой
+ячейке с явной расшифровкой; номер записи добавляется только там, где нужно
+связывать продолжения. Полный source ref повторяется на страницах отчёта.
+Корреляция содержит n_points/неопределимые пары и активные фильтры; baseline
+и fold stability переданы скалярами, все9метрик сохранены. Формулы CSV
+экранируются и в значениях, и в заголовках. Последний код повторно проверен.
+
+Новый native oracle на крупных HTTP frozen fixtures передан CI. Локально
+нет настроенного Chromium и стандартного runtime; альтернативные установки
+не предпринимались. Native/VM/P01-P02 certification не заявляются. Требуется
+новый согласованный full SHA после commit/push тимлида, затем coherent
+API/web/renderer rollout по полному VM runbook. Agent commit/push/VM не делал.

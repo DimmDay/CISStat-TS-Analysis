@@ -67,5 +67,157 @@
         "html_table"
       ]
     }
+  ],
+  "report_version": "pgv.modeling_report/1",
+  "reports": [
+    {
+      "view_id": "modeling.traceability.cards",
+      "selection_key": "node_filter",
+      "tab": "validation",
+      "section_ids": [
+        "report-trace"
+      ],
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "view_id": "modeling.traceability.cards",
+      "selection_key": "node_filter",
+      "tab": "preprocessing",
+      "section_ids": [
+        "report-trace"
+      ],
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "view_id": "modeling.traceability.cards",
+      "selection_key": "node_filter",
+      "tab": "eda",
+      "section_ids": [
+        "report-trace"
+      ],
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "view_id": "modeling.workflow.overview",
+      "selection_key": "modeling_stage",
+      "tab": "candidate_generation",
+      "section_ids": [
+        "report-candidates"
+      ],
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "view_id": "modeling.workflow.overview",
+      "selection_key": "modeling_stage",
+      "tab": "tuning",
+      "section_ids": [
+        "report-tuning-summary",
+        "report-tuning-params",
+        "report-tuning-trials",
+        "report-tuning-folds",
+        "report-tuning-conditions"
+      ],
+      "kinds": [
+        "html_table",
+        "html_table",
+        "html_table",
+        "html_table",
+        "html_table"
+      ]
+    },
+    {
+      "view_id": "modeling.workflow.overview",
+      "selection_key": "modeling_stage",
+      "tab": "comparison",
+      "section_ids": [
+        "report-ranking",
+        "report-correlation",
+        "report-ranking-evidence",
+        "report-comparison-conditions"
+      ],
+      "kinds": [
+        "html_table",
+        "html_table",
+        "html_table",
+        "html_table"
+      ]
+    },
+    {
+      "view_id": "modeling.workflow.overview",
+      "selection_key": "modeling_stage",
+      "tab": "selection",
+      "section_ids": [
+        "report-ranking",
+        "report-selection",
+        "report-ranking-evidence",
+        "report-comparison-conditions"
+      ],
+      "kinds": [
+        "html_table",
+        "html_table",
+        "html_table",
+        "html_table"
+      ]
+    },
+    {
+      "view_id": "modeling.workflow.overview",
+      "selection_key": "modeling_stage",
+      "tab": "model_card",
+      "section_ids": [
+        "report-model-card"
+      ],
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "view_id": "modeling.diagnostics.residuals",
+      "selection_key": "model",
+      "tab": "*",
+      "section_ids": [
+        "report-diagnostics-context",
+        "report-diagnostics-tests",
+        "report-diagnostics-notes",
+        "report-diagnostics-params"
+      ],
+      "kinds": [
+        "html_table",
+        "html_table",
+        "html_table",
+        "html_table"
+      ]
+    },
+    {
+      "view_id": "modeling.panel.metrics",
+      "selection_key": null,
+      "tab": null,
+      "section_ids": [
+        "report-panel-metrics"
+      ],
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "view_id": "modeling.backtest.comparison",
+      "selection_key": "modeling_tab",
+      "tab": "metrics",
+      "section_ids": [
+        "main",
+        "modeling-comparison-metrics"
+      ],
+      "kinds": [
+        "recharts_svg",
+        "html_table"
+      ]
+    }
   ]
 }

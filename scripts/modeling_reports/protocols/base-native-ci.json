@@ -1,0 +1,21 @@
+{
+  "commit": "85dec67875f6badea62b65e53dbd929bb7827b4e",
+  "runs": [
+    {
+      "name": "PGV PNG overflow and definitive rejection",
+      "id": 49826752003,
+      "conclusion": "success"
+    },
+    {
+      "name": "SVIS-10 Shared print presenter",
+      "id": 49826751484,
+      "conclusion": "success"
+    },
+    {
+      "name": "SVIS-11 A4 scientific sheets",
+      "id": 49826751809,
+      "conclusion": "success"
+    }
+  ],
+  "scope": "base only, not acceptance of this patch"
+}

@@ -39,7 +39,7 @@ def _leaves(value, path=''):
     return [{'field':path,'value':_cell(value)}]
 
 
-def apply_snapshot(snapshot, data, view, selection):
+def apply_legacy_snapshot(snapshot, data, view, selection):
     validate_selection(view,selection)
     source=data.get('modeling_source')
     if not isinstance(source,dict) or source.get('version')!=VERSION or not isinstance(source.get('response'),dict) or not isinstance(source.get('params'),dict):
@@ -137,3 +137,11 @@ def apply_snapshot(snapshot, data, view, selection):
         if 'modeling_'+field in params:metadata['coverage'][field]=params['modeling_'+field]
     metadata['notes'].append('Представление: '+VERSION+'; выбор: '+json.dumps(selection,ensure_ascii=False,sort_keys=True))
     return snapshot
+
+
+def apply_snapshot(snapshot, data, view, selection):
+    from apps.api.modeling_reports import apply_report
+    # Legacy clients without a resolved subview retain their historical projection.
+    if not selection and view != "modeling.panel.metrics":
+        return apply_legacy_snapshot(snapshot, data, view, selection)
+    return apply_report(snapshot, data, view, selection)

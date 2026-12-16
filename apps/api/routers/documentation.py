@@ -1267,7 +1267,7 @@ def list_visual_sources_route(request: Request, run_id: str) -> dict[str, Any]:
         return _export_flat_error(422, "invalid_selection", str(exc))
 
 
-@router.post("/runs/{run_id}/visuals", status_code=202)
+@router.post("/runs/{run_id}/visuals", status_code=202, responses={200:{"description":"Frozen Modeling CSV/JSON archive (format=data)","content":{"application/zip":{}}}})
 def request_visual_export_route(
     request: Request, run_id: str, payload: dict[str, Any]
 ) -> dict[str, Any]:
@@ -1338,6 +1338,7 @@ def request_visual_export_route(
             date_column=str(payload.get("date_column") or "").strip() or None,
             selection=raw_selection,
             render_requested_at=_now_iso_for_export(),
+            output_format=str(payload.get("format") or "png"),
         )
     except UnknownExportView as exc:
         return _export_flat_error(422, "unknown_view", str(exc))
@@ -1383,6 +1384,16 @@ def request_visual_export_route(
         return _export_flat_error(
             503, "visual_export_unavailable", "Экспорт временно недоступен"
         )
+    if 'data_archive' in outcome:
+        from apps.api.security_audit import record_standard
+        record_standard(ACTION_DOWNLOAD_REQUESTED, 'allowed', actor_subject=subject.subject_id,
+            actor_via=subject.via, tenant_id=subject.tenant_id, resource_kind='visual_result',
+            resource_id=str(payload.get('result_ref')), run_id=run_id,
+            policy_basis='R09 object authorization', details={'format':'modeling-data','view_id':view_id})
+        return Response(outcome['data_archive'],status_code=200,media_type='application/zip',
+            headers={'Content-Disposition':'attachment; filename="modeling-data.zip"',
+                     'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'})
+
     return {
         **outcome,
         "status_url": outcome.get("status_url", ""),

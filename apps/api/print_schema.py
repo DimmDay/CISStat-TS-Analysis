@@ -602,7 +602,11 @@ def validate_print_snapshot(
     if detail_level is None or detail_level not in DETAIL_LEVELS:
         out.append(_violation("missing_field", "display.detail_level", "detail_level обязателен"))
     expected_kinds = None
-    if display.get('presentation_version') is not None:
+    if display.get('presentation_version') == 'pgv.modeling_report/1':
+        from apps.api.modeling_reports import validate_report
+        try: expected_kinds = validate_report(snapshot)
+        except ValueError: out.append(_violation('invalid_presentation','display.presentation_version','неполный состав отчёта Modeling'))
+    elif display.get('presentation_version') is not None:
         from apps.api.preprocessing_scenes import VERSION, scene_for
         try:
             tab_key = 'preprocessing_tab'

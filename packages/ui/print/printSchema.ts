@@ -1,3 +1,4 @@
+import {modelingReportScene} from './modelingReport';
 import modelingCatalog from '../../../config/modeling_print_scenes.json';
 import edaCatalog from "../../../config/eda_print_scenes.json";
 import preprocessingCatalog from "../../../config/preprocessing_print_scenes.json";
@@ -880,7 +881,14 @@ export function validateVisualPrintSnapshot(
     out.push(violation("missing_field", "display.detail_level", "detail_level обязателен"));
   }
   let expectedKinds: string[] | undefined;
-  if (display.presentation_version != null) {
+  if (display.presentation_version === modelingCatalog.report_version) {
+    const selection=asRecord(asRecord(value.selection).values);
+    const scene=modelingReportScene(value.view_id,selection);
+    const sections=Array.isArray(display.sections)?display.sections:[];
+    if(!scene || JSON.stringify(sections.map(s=>asRecord(s).section_id))!==JSON.stringify(scene.section_ids))
+      out.push(violation('invalid_presentation','display.presentation_version','неполный состав отчёта Modeling'));
+    else expectedKinds=scene.kinds;
+  } else if (display.presentation_version != null) {
     const catalog=display.presentation_version===modelingCatalog.version?modelingCatalog:display.presentation_version===edaCatalog.version?edaCatalog:preprocessingCatalog;
     const tabKey=display.presentation_version===modelingCatalog.version ? ((value.view_id)==='modeling.traceability.cards'?'node_filter':(value.view_id)==='modeling.backtest.comparison'?'modeling_tab':'modeling_stage') : display.presentation_version===edaCatalog.version?'eda_tab':'preprocessing_tab';
     const scene=catalog.scenes.find(s=>s.view_id===value.view_id && s.tab===asRecord(asRecord(value.selection).values)[tabKey]);

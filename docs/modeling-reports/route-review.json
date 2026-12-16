@@ -1,0 +1,82 @@
+{
+  "base": "85dec67875f6badea62b65e53dbd929bb7827b4e",
+  "entries": 687,
+  "api": 293,
+  "semantics_equal": true,
+  "evidence_line_changes": [
+    {
+      "id": "api:GET:/v1/documentation/runs/{run_id}/passport-sources",
+      "before": [
+        {
+          "source": "apps/api/routers/documentation.py",
+          "symbol": "list_passport_sources_route"
+        },
+        {
+          "source": "apps/api/main.py",
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/documentation.py",
+          "symbol": "list_passport_sources_route"
+        },
+        {
+          "source": "apps/api/main.py",
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/documentation/runs/{run_id}/passport-documents",
+      "before": [
+        {
+          "source": "apps/api/routers/documentation.py",
+          "symbol": "request_passport_document_route"
+        },
+        {
+          "source": "apps/api/main.py",
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/documentation.py",
+          "symbol": "request_passport_document_route"
+        },
+        {
+          "source": "apps/api/main.py",
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/documentation/runs/{run_id}/passport-sources/recover",
+      "before": [
+        {
+          "source": "apps/api/routers/documentation.py",
+          "symbol": "recover_passport_sources_route"
+        },
+        {
+          "source": "apps/api/main.py",
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/documentation.py",
+          "symbol": "recover_passport_sources_route"
+        },
+        {
+          "source": "apps/api/main.py",
+          "symbol": "include_router"
+        }
+      ]
+    }
+  ],
+  "baseline_sha_before": "8069b3c9dbae1143719939c96d454ced320fa1f7a28ada3f8f17ad8547acff6a",
+  "baseline_sha_after": "1b5b106d262a5e02eda582c9297e5e12781f08c4aabd8b26a281700046ea2859",
+  "admin_wire_unchanged": true,
+  "sql_unchanged": true,
+  "http_change": "Existing POST /visuals: additive format=data, 200 ZIP; PNG still 202. No new URL or method."
+}

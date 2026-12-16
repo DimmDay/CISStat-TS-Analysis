@@ -75,13 +75,29 @@ export function paginatePassportDocument({maxPages}: {maxPages:number}): {pages:
         for(const el of Array.from(fragment.querySelectorAll<HTMLElement>('[data-pgv-band]')))
           if(!(bands.get(el.dataset.pgvBand!)||[]).some(id=>keep.has(id)))el.remove();
         for(const el of Array.from(fragment.querySelectorAll<HTMLElement>('[data-pgv-container]')).reverse())if(!el.querySelector('[data-pgv-unit]'))el.remove();
-        if(refs.length){const identity=document.createElement('div');identity.dataset.testid='print-page-source';identity.style.cssText=`font-size:${8.5*300/72}px;line-height:1.2;overflow-wrap:anywhere`;identity.textContent='Источник: '+refs.join(' ; ');fragment.querySelector('header')?.appendChild(identity);}
+        if(refs.length){const identity=document.createElement('div');identity.dataset.testid='print-page-source';identity.style.cssText=`font-size:${8.5*300/72}px;line-height:1.2;overflow-wrap:anywhere`;identity.textContent='Источник: '+refs.join(' ; ');const header=fragment.querySelector('header');if(header)header.appendChild(identity);else if(source.dataset.reportFlow==='true')fragment.prepend(identity);}
         const slot=page.querySelector<HTMLElement>('[data-testid="print-page-content"]')!;
         slot.replaceChildren(...prefix.map(el=>el.cloneNode(true)),fragment);
       }
       let page=makePage(),selected:string[]=[];
       const save=()=>pages.push({surface_id:page.id,unit_ids:selected.slice(),source_refs:refs.slice(),role,section_index:section});
       if(!ids.length){fill(page,[]);if(!fit(page))fail('render_content_overflow: indivisible document header');save();}
+      if(source.dataset.reportFlow==='true' && ids.length){
+        // Positive-flow report tables are monotone in the number of rows.
+        // Measure the largest complete prefix instead of cloning a large report
+        // once per row; the final fit and exact unit coverage remain mandatory.
+        let start=0;
+        while(start<ids.length){
+          let low=0,high=ids.length-start;
+          while(low<high){
+            const mid=Math.ceil((low+high)/2);fill(page,ids.slice(start,start+mid));
+            if(fit(page))low=mid;else high=mid-1;
+          }
+          if(!low)fail('render_content_overflow: indivisible row/block or header');
+          selected=ids.slice(start,start+low);fill(page,selected);save();start+=low;
+          if(start<ids.length)page=makePage();
+        }
+      }else{
       for(const id of ids){
         fill(page,[...selected,id]);
         if(!fit(page)){
@@ -91,7 +107,8 @@ export function paginatePassportDocument({maxPages}: {maxPages:number}): {pages:
         }
         selected.push(id);
       }
-      if(ids.length)save();total+=ids.length;
+      if(ids.length)save();      }
+      total+=ids.length;
     });
     pages.forEach((p,i)=>{
       const page=document.getElementById(p.surface_id)!;

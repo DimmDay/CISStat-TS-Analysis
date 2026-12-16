@@ -1,0 +1,24 @@
+{
+  "previous": 429,
+  "current": 433,
+  "removed": [],
+  "added": [
+    [
+      "apps/print-renderer/src/pageSet.test.ts",
+      "PGV14 page set: complete coverage, repeated labels, bounded output report flow packs multiple tables with exact row coverage and bounded prefix measurements"
+    ],
+    [
+      "packages/ui/print/reportTable.test.tsx",
+      "wide report bands repeat identity and preserve every cell fragment exactly"
+    ],
+    [
+      "packages/ui/print/reportTable.test.tsx",
+      "empty reports keep headings and honest empty state"
+    ],
+    [
+      "packages/ui/print/reportTable.test.tsx",
+      "long identity never reappears as an unsplit repeated cell"
+    ]
+  ],
+  "validator_unchanged": true
+}

@@ -1,0 +1,15 @@
+(node:6) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL packages/ui/print/reportTable.test.tsx
+  ● Test suite failed to run
+
+    [96mpackages/ui/print/reportTable.test.tsx[0m:[93m3[0m:[93m27[0m - [91merror[0m[90m TS2307: [0mCannot find module './reportTable' or its corresponding type declarations.
+
+    [7m3[0m import {ReportTable} from './reportTable';
+    [7m [0m [91m                          ~~~~~~~~~~~~~~~[0m
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        2.634 s
+Ran all test suites within paths "packages/ui/print/reportTable.test.tsx".

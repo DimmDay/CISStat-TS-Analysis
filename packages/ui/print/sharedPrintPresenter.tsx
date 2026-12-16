@@ -1,3 +1,4 @@
+import {ReportTable} from './reportTable';
 import {EdaPlot,EdaMatrix,validateEdaChart,validateEdaMatrix} from "./edaCharts";
 import {PreprocessingChart, PreprocessingMatrix, validatePreprocessingChart} from "./preprocessingCharts";
 /** SVIS-10: common source components/models; no fetch, fit or scientific math. */
@@ -89,13 +90,13 @@ function validateFrozenModel(section: any): string | null {
   return null;
 }
 
-export function SharedPrintSection({section, width, layout}: {section: any; width: number; layout?:{pageHeight:number;single:boolean;profileId:string}}) {
+export function SharedPrintSection({section, width, layout}: {section: any; width: number; layout?:{pageHeight:number;single:boolean;profileId:string;reportTables?:boolean}}) {
   return <section data-testid="shared-print-section">
     {section.spec?.title && !(layout?.single && section.shared_chart?.kind === "timeseries") ? <h2 style={{fontSize:PRINT_TYPE_SCALE.body,margin:"0 0 8px"}}>{section.spec.title}</h2> : null}
     <SharedPrintBody section={section} width={width} layout={layout} />
   </section>;
 }
-function SharedPrintBody({section, width, layout}: {section: any; width: number; layout?:{pageHeight:number;single:boolean;profileId:string}}) {
+function SharedPrintBody({section, width, layout}: {section: any; width: number; layout?:{pageHeight:number;single:boolean;profileId:string;reportTables?:boolean}}) {
   if (["eda-cartesian/1","eda-intervals/1"].includes(section.shared_chart?.kind)) return <EdaPlot source={section.shared_chart} width={width} pageHeight={layout?.pageHeight||2400}/>;
   if (section.shared_heatmap?.render_as === 'eda-matrix/1') return <EdaMatrix model={section.shared_heatmap} width={width} pageHeight={layout?.pageHeight||2400}/>;
   if (section.shared_chart?.kind === "cartesian/1") {
@@ -124,6 +125,7 @@ function SharedPrintBody({section, width, layout}: {section: any; width: number;
     const source = section.shared_table;
     const result = buildTableViewModel(source, source.rows);
     if (!result.ok || result.vm.ignoredCellCount) throw new Error("invalid shared table");
+    if(layout?.reportTables)return <ReportTable source={source} width={width}/>;
     return <ScientificTable vm={result.vm} focusable={false} />;
   }
   if (section.shared_heatmap) {
