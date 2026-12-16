@@ -233,7 +233,13 @@ export const DEMO_DATASETS: DemoDataset[] = [
     description:
       "Месячный ряд (тренд + годовая сезонность) с выбросами и пропусками -- быстрый прогон до «Прогнозирования» без нейро-моделей.",
     fileName: "forecast_monitor_synthetic_n150.csv",
-    columnDescriptions: {value: {display_name: "Синтетический показатель", units: "усл. ед."}},
+    // Единицы осей (точечная правка 2026-12-16): X -- календарный шаг
+    // «месяц (UTC)», Y -- синтетический показатель в усл. ед. Зеркалится
+    // в apps/api/data/demo_catalog.json (scripts/svis11_1/demo_catalog.cjs).
+    columnDescriptions: {
+      date: {display_name: "Дата", units: "месяц (UTC)"},
+      value: {display_name: "Синтетический показатель", units: "усл. ед."},
+    },
     generateCsv: generateForecastMonitor,
   },
   {
@@ -244,6 +250,12 @@ export const DEMO_DATASETS: DemoDataset[] = [
     rowsLabel: "730 дней",
     description: "Дневная выручка одного магазина за 2 года: тренд, недельная сезонность, редкие промо-всплески.",
     fileName: "demo_retail_revenue.csv",
+    // Единицы осей (точечная правка 2026-12-16): X -- день (UTC),
+    // Y -- дневная выручка в рублях.
+    columnDescriptions: {
+      date: {display_name: "Дата", units: "день (UTC)"},
+      revenue: {display_name: "Дневная выручка", units: "руб."},
+    },
     generateCsv: generateRetailRevenue,
   },
   {
@@ -254,6 +266,13 @@ export const DEMO_DATASETS: DemoDataset[] = [
     rowsLabel: "5 регионов × 60 мес.",
     description: "Месячное потребление электроэнергии в 5 регионах за 5 лет: зимний пик, сбалансированная панель.",
     fileName: "demo_energy_consumption.csv",
+    // Единицы осей (точечная правка 2026-12-16): X -- месяц (UTC)
+    // (колонка month), Y -- потребление в МВт·ч (колонка consumption_mwh).
+    // region -- ось сущностей панели, единиц не имеет (не декларируется).
+    columnDescriptions: {
+      month: {display_name: "Дата", units: "месяц (UTC)"},
+      consumption_mwh: {display_name: "Потребление электроэнергии", units: "МВт·ч"},
+    },
     generateCsv: generateEnergyConsumption,
   },
   {
@@ -264,6 +283,18 @@ export const DEMO_DATASETS: DemoDataset[] = [
     rowsLabel: "500 торговых дней",
     description: "Дневные Open/High/Low/Close/Volume синтетического инструмента: случайное блуждание цены.",
     fileName: "demo_finance_ohlcv.csv",
+    // Единицы осей (точечная правка 2026-12-16): X -- торговый день (UTC);
+    // Y -- цены OHLC синтетического инструмента в условных денежных
+    // единицах (не привязываем витринный синтетический ряд к реальной
+    // валюте), volume -- объём торгов в штуках торгуемого инструмента.
+    columnDescriptions: {
+      date: {display_name: "Дата", units: "торговый день (UTC)"},
+      open: {display_name: "Цена открытия", units: "усл. ден. ед."},
+      high: {display_name: "Максимум дня", units: "усл. ден. ед."},
+      low: {display_name: "Минимум дня", units: "усл. ден. ед."},
+      close: {display_name: "Цена закрытия", units: "усл. ден. ед."},
+      volume: {display_name: "Объём торгов", units: "шт."},
+    },
     generateCsv: generateFinanceOhlcv,
   },
 ];

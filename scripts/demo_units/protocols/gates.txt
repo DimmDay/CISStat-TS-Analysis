@@ -1,0 +1,52 @@
+# Протокол локальных гейтов — точечная правка демо-датасетов (16.12.2026)
+База exact 1b5d989c1... (main). Команды и итоги:
+
+$ node scripts/svis11_1/demo_catalog.cjs --check
+demo catalog: 4 exact CSV sources verified
+
+$ python3 -m unittest tests.api.test_svis11_1_source_acceptance -v (сводка)
+Ran 16 tests in 6.589s
+
+OK
+
+$ python3 scripts/local_gates.py --only svis-sheet --skip-install
+=== СВОДКА ===
+  PASS  svis-sheet    19.8 c
+
+ИТОГ: выбранные гейты зелёные
+
+$ python3 scripts/local_gates.py --only svis-upload-source,svis-temporal,svis-dataset-meta --skip-install
+
+=== СВОДКА ===
+  PASS  svis-dataset-meta     4.5 c
+  PASS  svis-temporal     9.2 c
+  PASS  svis-upload-source    16.9 c
+
+ИТОГ: выбранные гейты зелёные
+
+$ python3 scripts/local_gates.py --only auth00 --auth00-target index --skip-install (INDEX после явного git add; commit/push не выполнялись)
+--- auth00: PASS (90.3 c)
+
+=== СВОДКА ===
+  PASS  auth00     90.3 c
+
+ИТОГ: выбранные гейты зелёные
+
+AUTH-00 дрейф до --write: только source_fingerprints ровно 4 изменённых reviewed-источников; counts/entries не менялись: API 293 / entries 687, policies/baseline/scope SAME — РОУТЫ НЕ ЗАТРОНУТЫ.
+
+$ npm run typecheck --workspace=@cisstat/ts-analysis-standalone
+> tsc --noEmit
+
+tsc --noEmit: exit 0 (без вывода)
+
+$ npm run build --workspace=@cisstat/ts-analysis-standalone
+ ✓ Compiled successfully
+next build: успешно (маршрут /upload prerendered)
+
+$ jest --runTestsByPath packages/ui/components/TsAnalysisUpload.test.tsx (после правки)
+Tests:       68 passed, 68 total
+Snapshots:   0 total
+Time:        5.747 s
+Ran all test suites within paths "packages/ui/components/TsAnalysisUpload.test.tsx".
+
+Смежные demo-сюиты: demoDatasets.test.ts, demo-cert.test.ts, svis11_1.test.tsx, svis11_1-demo-upload.test.tsx, dashboard-pivot.test.tsx — 5 suites / 38 tests PASS; tests.unit.test_eda_scene_models + tests.unit.test_svis02_dataset_meta — 54 tests OK.

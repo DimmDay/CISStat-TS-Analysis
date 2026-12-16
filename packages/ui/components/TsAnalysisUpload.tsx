@@ -606,6 +606,21 @@ export function TsAnalysisUpload() {
   const columnsInfo = uploadData?.columns_info ?? [];
   const numericCols = columnsInfo.filter((c) => c.type_icon === "numeric").map((c) => c.name);
 
+  // ── Отображаемый признак селектора (точечная правка 2026-12-16,
+  // отчёт тимлида: demo_finance_ohlcv.csv) ──
+  // При неоднозначном датасете (2+ числовых кандидатов) бэкенд по
+  // ПРОГР-25-A честно НЕ фиксирует признак (target_column=null), а
+  // селектор показывает РЕКОМЕНДАЦИЮ suggested_column (ПРОГР-25-B:
+  // отображение не персистится). Остановка «График» фетчила ряд только
+  // зафиксированного selectedFeature -- при видимом «Исследуемый признак:
+  // open» первичная загрузка demo_finance_ohlcv.csv (5 числовых) давала
+  // «Нет данных для построения графика». displayedFeature зеркалит
+  // значение селектора (selected ?? suggested ?? первая числовая) и
+  // служит основой ЧТЕНИЙ остановки «График»: только GET, фиксации/POST
+  // нет -- фиксация остаётся исключительным правом явного выбора
+  // пользователя (ПРОГР-25-B не нарушается).
+  const displayedFeature = selectedFeature ?? suggestedColumn ?? numericCols[0] ?? null;
+
   // ── Загрузка описательной статистики (реальный эндпоинт) ──
   const fetchStats = useCallback(async () => {
     setStatsLoading(true);
@@ -698,8 +713,12 @@ export function TsAnalysisUpload() {
     detection && detection.dateCol.selected !== "(не использовать)" ? detection.dateCol.selected : null;
   // Identity and points belong to the same response. A previous dataset or
   // transformed series cannot become exportable during the next request.
+  // Точечная правка 2026-12-16: ключ несёт displayedFeature (отображаемый
+  // признак селектора) -- при незафиксированном признаке ряд
+  // запрашивается для рекомендации, и экспорт обязан быть привязан
+  // именно к этому ответу.
   const timeseriesRequestKey = JSON.stringify([
-    uploadData?.dataset_id, selectedFeature, confidentDateCol, transformEpoch,
+    uploadData?.dataset_id, displayedFeature, confidentDateCol, transformEpoch,
   ]);
 
   // ── Линейный график (остановка «График», авто при заходе -- в отличие
@@ -714,8 +733,16 @@ export function TsAnalysisUpload() {
   // selectedFeature/confidentDateCol при преобразовании не меняются --
   // без transformEpoch эффект не перезапускается и данные остаются
   // старыми (дефект воспроизведён тестом upload-panel-chart-refresh).
+  // Точечная правка 2026-12-16: остановка «График» строит ряд
+  // ОТОБРАЖАЕМОГО признака (displayedFeature), а не только
+  // зафиксированного selectedFeature -- иначе первичная загрузка
+  // demo_finance_ohlcv.csv при видимом «Исследуемый признак: open»
+  // показывала «Нет данных для построения графика» (5 числовых
+  // кандидатов -- честная нефиксация ПРОГР-25-A, рекомендация open).
+  // Запрос GET-only: фиксации/POST нет (ПРОГР-25-B), явный выбор
+  // пользователя переключает ряд через обновление selectedFeature.
   useEffect(() => {
-    if (!selectedFeature || !confidentDateCol || !isUploaded) {
+    if (!displayedFeature || !confidentDateCol || !isUploaded) {
       setTimeseriesResult(null);
       return;
     }
@@ -724,7 +751,7 @@ export function TsAnalysisUpload() {
     setTimeseriesResult(null);
     apiFetch(
       sessionApiUrl(
-        `/dataset/timeseries?column=${encodeURIComponent(selectedFeature)}&date_column=${encodeURIComponent(confidentDateCol)}`
+        `/dataset/timeseries?column=${encodeURIComponent(displayedFeature)}&date_column=${encodeURIComponent(confidentDateCol)}`
       ),
       { credentials: "include" }
     )
@@ -744,7 +771,7 @@ export function TsAnalysisUpload() {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedFeature, confidentDateCol, isUploaded, transformEpoch, uploadData?.dataset_id]);
+  }, [displayedFeature, confidentDateCol, isUploaded, transformEpoch, uploadData?.dataset_id]);
 
   // Сбрасываем декомпозицию при смене признака -- старый результат для
   // другой колонки не должен "залипать" под новым выбором (пользователь
@@ -752,11 +779,13 @@ export function TsAnalysisUpload() {
   // UPLOAD-RECOMP-2-FIX (2026-10-20): transformEpoch -- панельное
   // преобразование меняет содержимое датасета; результат декомпозиции
   // ПАНЕЛИ не переживает apply (ленивый пересчёт той же кнопкой).
+  // Точечная правка 2026-12-16: сброс по displayedFeature -- смена
+  // РЕКОМЕНДАЦИИ (до фиксации) тоже не должна оставлять старый результат.
   useEffect(() => {
     setDecomposition(null);
     setDecompositionSeries(null);
     setDecompositionRequested(false);
-  }, [selectedFeature, confidentDateCol, transformEpoch]);
+  }, [displayedFeature, confidentDateCol, transformEpoch]);
 
   // ── «Весь датасет»: сброс кэша страниц при смене датасета ──
   // Гонка «страницы старого датасета под новым» невозможна: ключ
@@ -865,15 +894,19 @@ export function TsAnalysisUpload() {
   // данный декомпозированный ряд на дополнительном графике") -- один
   // клик по кнопке запускает ОБА запроса параллельно (бейджи + график
   // компонент), не два отдельных действия пользователя.
+  // Точечная правка 2026-12-16: декомпозиция -- вторая секция той же
+  // остановки «График», её расчёт обязан следовать отображаемому признаку
+  // (иначе кнопка рядом с построенным рядом рекомендации молчит).
+  // GET-only, ленивый расчёт по кнопке -- прежние контракты.
   const fetchDecomposition = useCallback(() => {
-    if (!selectedFeature || !confidentDateCol) return;
+    if (!displayedFeature || !confidentDateCol) return;
     setDecompositionRequested(true);
     setDecompositionLoading(true);
     const badgesUrl = sessionApiUrl(
-      `/dataset/decomposition?column=${encodeURIComponent(selectedFeature)}&date_column=${encodeURIComponent(confidentDateCol)}`
+      `/dataset/decomposition?column=${encodeURIComponent(displayedFeature)}&date_column=${encodeURIComponent(confidentDateCol)}`
     );
     const seriesUrl = sessionApiUrl(
-      `/dataset/decomposition-series?column=${encodeURIComponent(selectedFeature)}&date_column=${encodeURIComponent(confidentDateCol)}`
+      `/dataset/decomposition-series?column=${encodeURIComponent(displayedFeature)}&date_column=${encodeURIComponent(confidentDateCol)}`
     );
     Promise.all([
       apiFetch(badgesUrl, { credentials: "include" }).then((r) => (r.ok ? r.json() : null)),
@@ -888,7 +921,7 @@ export function TsAnalysisUpload() {
         setDecompositionSeries(null);
       })
       .finally(() => setDecompositionLoading(false));
-  }, [selectedFeature, confidentDateCol]);
+  }, [displayedFeature, confidentDateCol]);
 
   // Если в сессии уже есть активный датасет (пользователь пришёл сюда по
   // кнопке "Продолжить" с Home), подтягиваем превью/техинфо/качество +
@@ -1902,6 +1935,18 @@ export function TsAnalysisUpload() {
                     Выбрано автоматически — можно изменить
                   </p>
                 )}
+                {/* Точечная правка 2026-12-16 (demo_finance_ohlcv): при
+                    незафиксированном признаке селектор показывает
+                    РЕКОМЕНДАЦИЮ бэкенда (ПРОГР-25-A/B) -- остановка
+                    «График» строит её ряд (только чтение), поэтому
+                    рядом честная пометка: это рекомендация, а не
+                    зафиксированный выбор. Против: показать ряд без
+                    пометки -- пользователь принял бы её за фиксацию. */}
+                {!selectedFeature && displayedFeature && (
+                  <p className="text-[10px] text-neutral-400 mt-1" data-testid="suggested-feature-hint">
+                    Признак не зафиксирован: «{displayedFeature}» — рекомендация платформы, её ряд показан на остановке «График». Явный выбор в списке зафиксирует признак.
+                  </p>
+                )}
               </div>
             )}
 
@@ -2288,8 +2333,8 @@ export function TsAnalysisUpload() {
                        Единицы -- из доверенного слоя SVIS-02 (units ответа). */
                     <FigureFrame
                       testId="figure-upload-chart"
-                      title={`Ряд признака «${timeseries?.display_name ?? timeseries?.column ?? selectedFeature ?? "—"}»`}
-                      subtitle={selectedFeature ? buildUnitsSubtitle(timeseries?.display_name ?? selectedFeature, timeseries?.units) : null}
+                      title={`Ряд признака «${timeseries?.display_name ?? timeseries?.column ?? displayedFeature ?? "—"}»`}
+                      subtitle={displayedFeature ? buildUnitsSubtitle(timeseries?.display_name ?? displayedFeature, timeseries?.units) : null}
                       caption={buildDatasetSourceCaption(uploadData)}
                       ariaLabel="Научное представление: линейный график ряда признака"
                     >
@@ -2297,7 +2342,7 @@ export function TsAnalysisUpload() {
                         <VisualExportChartScope key={`${timeseriesRequestKey}:${timeseriesResult?.identity?.result_ref ?? "pending"}`} viewId="upload.chart.series"
                           dateColumn={timeseries?.date_column ?? confidentDateCol} sourceIdentity={timeseriesResult?.identity}
                           selection={timeseries ? { selected_column: timeseries.column } : undefined} label="линейный график признака"
-                          disabled={timeseriesLoading || !timeseriesResult?.identity || timeseriesResult.requestKey !== timeseriesRequestKey || timeseries?.column !== selectedFeature || timeseries?.date_column !== confidentDateCol}
+                          disabled={timeseriesLoading || !timeseriesResult?.identity || timeseriesResult.requestKey !== timeseriesRequestKey || timeseries?.column !== displayedFeature || timeseries?.date_column !== confidentDateCol}
                           disabledReason={timeseriesLoading ? "Дождитесь загрузки ряда для экспорта PNG." : "Показанный ряд не привязан к сохранённому ответу — обновите представление."}>
                           <TimeSeriesLineChart data={timeseries} loading={timeseriesLoading} />
                         </VisualExportChartScope>
@@ -2317,7 +2362,7 @@ export function TsAnalysisUpload() {
                         />
                         {decompositionRequested && (
                           <div className="mt-3">
-                            <VisualExportChartScope viewId="upload.chart.decomposition_series" dateColumn={confidentDateCol} sourceIdentity={identityFor("upload.chart.decomposition_series")} selection={selectedFeature ? { selected_column: selectedFeature } : undefined} label="компоненты декомпозиции">
+                            <VisualExportChartScope viewId="upload.chart.decomposition_series" dateColumn={confidentDateCol} sourceIdentity={identityFor("upload.chart.decomposition_series")} selection={displayedFeature ? { selected_column: displayedFeature } : undefined} label="компоненты декомпозиции">
                               <DecompositionSeriesChart data={decompositionSeries} loading={decompositionLoading} />
                             </VisualExportChartScope>
                           </div>

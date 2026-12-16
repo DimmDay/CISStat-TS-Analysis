@@ -134,6 +134,97 @@ class SourceAcceptanceTests(_IsolationBase):
         self.assertIn('источнике',r.json()['detail'])
 
 
+class DemoCatalogUnitsTests(_IsolationBase):
+    """Семантически верные единицы измерения осей демо-датасетов
+    (точечная правка 2026-12-16, отчёт тимлида).
+
+    Демо -- синтетические витринные наборы; для каждого из четырёх
+    серверный reviewed каталог (apps/api/data/demo_catalog.json,
+    зеркало packages/ui/lib/demoDatasets.ts) обязан декларировать
+    единицы оси X (календарная колонка: день/месяц/торговый день, UTC)
+    и оси Y (значения). Единицы -- доверенный слой SVIS-02
+    (authority=demo_catalog): они всплывают на ответе ряда остановки
+    «График» (units/display_name) и в captured per-column metadata
+    freeze-источников. Единицы НЕ выводятся из значений -- только
+    декларация."""
+
+    DECLARED = {
+        'forecast_monitor_n150': ('forecast_monitor_synthetic_n150.csv', {
+            'date': ('Дата', 'месяц (UTC)'),
+            'value': ('Синтетический показатель', 'усл. ед.'),
+        }),
+        'retail_revenue': ('demo_retail_revenue.csv', {
+            'date': ('Дата', 'день (UTC)'),
+            'revenue': ('Дневная выручка', 'руб.'),
+        }),
+        'energy_consumption': ('demo_energy_consumption.csv', {
+            'month': ('Дата', 'месяц (UTC)'),
+            'consumption_mwh': ('Потребление электроэнергии', 'МВт·ч'),
+        }),
+        'finance_ohlcv': ('demo_finance_ohlcv.csv', {
+            'date': ('Дата', 'торговый день (UTC)'),
+            'open': ('Цена открытия', 'усл. ден. ед.'),
+            'high': ('Максимум дня', 'усл. ден. ед.'),
+            'low': ('Минимум дня', 'усл. ден. ед.'),
+            'close': ('Цена закрытия', 'усл. ден. ед.'),
+            'volume': ('Объём торгов', 'шт.'),
+        }),
+    }
+
+    def setUp(self):
+        super().setUp()
+        self.client.cookies.set('cisstat_session_id', 'demo-units-session', domain='testserver.local')
+
+    def test_all_four_demos_declare_axes_units_and_surface_on_timeseries(self):
+        import json
+        from apps.api.session_store import get_session_store
+        catalog = json.loads((ROOT / 'apps/api/data/demo_catalog.json').read_text(encoding='utf-8'))
+        for demo_id, (filename, columns) in self.DECLARED.items():
+            with self.subTest(demo=demo_id):
+                entry = next(r for r in catalog['datasets'] if r['id'] == demo_id)
+                expected = {c: {'display_name': d, 'units': u} for c, (d, u) in columns.items()}
+                self.assertEqual(entry['columns'], expected)
+                r = self.client.post('/v1/internal/upload',
+                    data={'demo_id': demo_id, 'demo_version': '1'},
+                    files={'file': (filename, (ROOT / 'tests/fixtures/svis11_1' / filename).read_bytes(), 'text/csv')})
+                self.assertEqual(r.status_code, 200, r.text)
+                session = get_session_store().get(self.client.cookies['cisstat_session_id'])
+                # Ось X: календарная колонка описана каталогом (единица
+                # шага дискретизации времени), display_name тоже.
+                date_col = 'month' if demo_id == 'energy_consumption' else 'date'
+                self.assertEqual(session.column_metadata[date_col]['units'], columns[date_col][1])
+                self.assertEqual(session.column_metadata[date_col]['display_name'], columns[date_col][0])
+                self.assertEqual(session.column_metadata[date_col]['authority'], 'demo_catalog')
+                # Ось Y: единица и display_name исследуемого признака
+                # всплывают на ответе ряда остановки «График» (XOR-форма).
+                target = next(c for c in columns if c != date_col)
+                tr = self.client.get('/v1/session/dataset/timeseries',
+                    params={'column': target, 'date_column': date_col})
+                self.assertEqual(tr.status_code, 200, tr.text)
+                body = tr.json()
+                self.assertEqual(body['units'], {'value': columns[target][1], 'reason': None})
+                self.assertEqual(body.get('display_name'), columns[target][0])
+
+    def test_demo_units_reach_captured_source_facts_columns(self):
+        """Captured per-column metadata (EDA/freeze source_facts) несёт
+        декларации осей: колонка даты и значения -- с units/display_name
+        из каталога, authority=demo_catalog."""
+        import json
+        from apps.api.session_store import get_session_store
+        from apps.api.scientific_dataset_meta import column_meta_block
+        filename, columns = self.DECLARED['finance_ohlcv']
+        r = self.client.post('/v1/internal/upload',
+            data={'demo_id': 'finance_ohlcv', 'demo_version': '1'},
+            files={'file': (filename, (ROOT / 'tests/fixtures/svis11_1' / filename).read_bytes(), 'text/csv')})
+        self.assertEqual(r.status_code, 200, r.text)
+        session = get_session_store().get(self.client.cookies['cisstat_session_id'])
+        block = column_meta_block(session)
+        self.assertEqual(set(block), set(columns))
+        self.assertEqual(block['open']['units'], {'value': 'усл. ден. ед.'})
+        self.assertEqual(block['date']['units'], {'value': 'торговый день (UTC)'})
+        self.assertEqual(block['volume']['display_name'], {'value': 'Объём торгов'})
+
+
 class ValidationPrintAcceptanceTests(_IsolationBase):
     """Real upload/validation/export, including the unconfirmed Structure path."""
 

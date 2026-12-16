@@ -2317,3 +2317,258 @@ describe("SVIS-05: эталонный источник «Загрузка» (SOU
     expect(screen.queryByText(/Меняется автоматически под активную остановку слева/)).toBeNull();
   });
 });
+
+// ════════════════════════════════════════════════════════════════════════
+// Демо demo_finance_ohlcv.csv: остановка «График» при первичной загрузке
+// (точечная правка 2026-12-16, отчёт тимлида).
+//
+// Дефект: у demo_finance_ohlcv.csv ПЯТЬ числовых кандидатов (open/high/
+// low/close/volume) -- по ПРОГР-25-A честная неоднозначность: бэкенд НЕ
+// фиксирует признак (target_column=null), селектор показывает РЕКОМЕНДАЦИЮ
+// «open» (suggested_column, ПРОГР-25-B -- без авто-POST). Остановка
+// «График» фетчила ряд только зафиксированного selectedFeature -- при
+// видимом «Исследуемый признак: open» график датасета НЕ воспроизводился
+// («Нет данных для построения графика»). У остальных трёх демо ровно одна
+// числовая колонка -- авто-фиксация скрывала дефект.
+//
+// Контракт исправления: остановка «График» строит ряд ОТОБРАЖАЕМОГО
+// признака селектора (selected ?? suggested), только чтение (GET),
+// фиксации/POST нет (ПРОГР-25-B); честная пометка «рекомендация не
+// зафиксирована» у селектора; явный выбор пользователя переключает ряд.
+// ════════════════════════════════════════════════════════════════════════
+
+describe("Демо demo_finance_ohlcv: остановка «График» при первичной загрузке", () => {
+  const FINANCE_NUMERIC = ["open", "high", "low", "close", "volume"];
+
+  // Реалистичный multipart-ответ бэкенда для demo_finance_ohlcv.csv
+  // (те же колонки, что в tests/fixtures/svis11_1/demo_finance_ohlcv.csv).
+  const financeUploadResponse = {
+    ...okUploadResponse,
+    name: "demo_finance_ohlcv.csv",
+    rows: 500,
+    columns: 6,
+    columns_info: [
+      { name: "date", dtype: "object", type_icon: "datetime", non_null: 500, nulls: 0, unique: 500 },
+      ...FINANCE_NUMERIC.map((name) => ({ name, dtype: "float64", type_icon: "numeric", non_null: 500, nulls: 0, unique: 500 })),
+    ],
+  };
+
+  // Ответ target-column для неоднозначного датасета (ПРОГР-25-A: 2+
+  // кандидата -- честное «не выбран», рекомендация open).
+  const ambiguousTarget = {
+    target_column: null,
+    target_column_source: null,
+    suggested_column: "open",
+    available_columns: FINANCE_NUMERIC,
+    has_dataset: true,
+  };
+
+  const financeTimeseries = (column: string) => ({
+    column,
+    date_column: "date",
+    display_name: `Признак ${column}`,
+    points: [
+      { x: "2022-01-03T00:00:00", t: Date.UTC(2022, 0, 3), y: 152.4 },
+      { x: "2022-01-04T00:00:00", t: Date.UTC(2022, 0, 4), y: 151.1 },
+      { x: "2022-01-05T00:00:00", t: Date.UTC(2022, 0, 5), y: 153.9 },
+    ],
+    sampled: false,
+    sampling_method: null,
+    original_count: 3,
+    was_resorted: false,
+    time_kind: "date_only",
+    render_mode: "line",
+    units: { value: "усл. ден. ед.", reason: null },
+  });
+
+  function mockFinanceDemoFetch(timeseriesUrls: string[]) {
+    global.fetch = jest.fn((url: string, init?: RequestInit) => {
+      const u = typeof url === "string" ? url : String(url);
+      if (u.includes("/session/current")) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve({ has_active_dataset: false, dataset: null, stages: {}, last_active_stage: null, updated_at: null }),
+        });
+      }
+      if (u.endsWith("/session/dataset")) {
+        return Promise.resolve({ ok: false, json: () => Promise.resolve(null) });
+      }
+      if (u.includes("/dataset/structure-detection")) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve(defaultStructureDetection),
+        });
+      }
+      if (u.includes("/dataset/timeseries")) {
+        timeseriesUrls.push(u);
+        const column = new URL(u, "http://test.local").searchParams.get("column") ?? "open";
+        return Promise.resolve({
+          ok: true,
+          headers: new Headers(),
+          json: () => Promise.resolve(financeTimeseries(column)),
+        });
+      }
+      if (u.includes("/target-column")) {
+        if ((init?.method ?? "GET").toUpperCase() === "POST") {
+          let fixed = ambiguousTarget;
+          try {
+            const body = JSON.parse(String(init?.body ?? "{}"));
+            fixed = { ...ambiguousTarget, target_column: body.column, target_column_source: "user" };
+          } catch { /* некорректное тело -- честный отказ ниже по статусу */ }
+          return Promise.resolve({ ok: true, json: () => Promise.resolve(fixed) });
+        }
+        return Promise.resolve({ ok: true, json: () => Promise.resolve(ambiguousTarget) });
+      }
+      if (u.includes("/dataset/stats")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve(okStatsResponse) });
+      }
+      if (u.includes("/dataset/distribution")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve(okDistributionResponse) });
+      }
+      if (u.includes("/dataset/decomposition")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve({ applicable: false, reason: "тест" }) });
+      }
+      if (u.includes("upload-stops")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve({ reported: 5, run_id: null }) });
+      }
+      if (u.includes("/trace")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve({ run_id: null, nodes: [] }) });
+      }
+      if (u.includes("/date-column")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve({ date_column: "date", has_dataset: true }) });
+      }
+      if (u.includes("/upload")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve(financeUploadResponse) });
+      }
+      return Promise.resolve({ ok: true, json: () => Promise.resolve({}) });
+    }) as unknown as typeof fetch;
+  }
+
+  async function uploadFinanceDemoViaCard() {
+    render(
+      <AppShellProvider>
+        <TsAnalysisUpload />
+      </AppShellProvider>,
+    );
+    // Первичная загрузка через карточку демо (SVIS-11.1 путь).
+    fireEvent.click(await screen.findByTestId("demo-dataset-finance_ohlcv"));
+    await waitFor(() => expect(screen.getByText("График")).toBeInTheDocument());
+  }
+
+  it("первичная загрузка: график ряда отображаемого признака open воспроизводится на остановке «График»", async () => {
+    const timeseriesUrls: string[] = [];
+    mockFinanceDemoFetch(timeseriesUrls);
+    await uploadFinanceDemoViaCard();
+
+    fireEvent.click(screen.getByText("График"));
+
+    // Ряд строится ИМЕННО для отображаемого признака open (рекомендация
+    // селектора), не «Нет данных для построения графика».
+    await waitFor(() => {
+      expect(timeseriesUrls.some((u) => u.includes("column=open") && u.includes("date_column=date"))).toBe(true);
+    });
+    const seriesSection = await screen.findByTestId("figure-section-series");
+    expect(seriesSection).toBeTruthy();
+    expect(await screen.findByText(/3 точек/)).toBeInTheDocument();
+    expect(screen.queryByText("Нет данных для построения графика")).not.toBeInTheDocument();
+    // Честный заголовок научной формы -- показанный признак (display_name
+    // из ответа бэкенда приоритетнее имени колонки); единицы -- из
+    // доверенного слоя ответа.
+    const frameText = screen.getByTestId("figure-upload-chart").textContent ?? "";
+    expect(frameText).toContain("Ряд признака «Признак open»");
+    expect(frameText).toContain("единицы: усл. ден. ед.");
+  });
+
+  it("рекомендация без фиксации помечается честно; явный выбор фиксирует признак и переключает ряд", async () => {
+    const timeseriesUrls: string[] = [];
+    mockFinanceDemoFetch(timeseriesUrls);
+    await uploadFinanceDemoViaCard();
+
+    // При незафиксированном признаке селектор отображает рекомендацию --
+    // рядом честная пометка (не «выбрано автоматически»: фиксации нет).
+    expect(screen.getByTestId("suggested-feature-hint").textContent).toContain("open");
+    expect(screen.queryByTestId("auto-selected-hint")).toBeNull();
+
+    // Явный выбор пользователя -- фиксация (POST) и переключение ряда.
+    fireEvent.change(screen.getByDisplayValue("open"), { target: { value: "close" } });
+    await waitFor(() => {
+      const posts = (global.fetch as jest.Mock).mock.calls.filter(
+        ([u, init]: unknown[]) => typeof u === "string" && u.includes("/target-column") && (init as RequestInit | undefined)?.method === "POST",
+      );
+      expect(posts.length).toBeGreaterThan(0);
+    });
+    await waitFor(() => {
+      expect(screen.queryByTestId("suggested-feature-hint")).toBeNull();
+    });
+    await waitFor(() => {
+      expect(timeseriesUrls.some((u) => u.includes("column=close"))).toBe(true);
+    });
+  });
+
+  it("регрессия: авто-фиксация единственной числовой (forecast_monitor) по-прежнему строит ряд зафиксированного признака", async () => {
+    const timeseriesUrls: string[] = [];
+    // forecast_monitor_synthetic_n150.csv: ровно одна числовая value --
+    // бэкенд авто-фиксирует её (source=auto), селектор показывает value.
+    const forecastUpload = {
+      ...okUploadResponse,
+      name: "forecast_monitor_synthetic_n150.csv",
+      columns_info: [
+        { name: "date", dtype: "object", type_icon: "datetime", non_null: 147, nulls: 3, unique: 150 },
+        { name: "value", dtype: "float64", type_icon: "numeric", non_null: 147, nulls: 3, unique: 147 },
+      ],
+    };
+    global.fetch = jest.fn((url: string, init?: RequestInit) => {
+      const u = typeof url === "string" ? url : String(url);
+      if (u.includes("/session/current")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve({ has_active_dataset: false, dataset: null, stages: {}, last_active_stage: null, updated_at: null }) });
+      }
+      if (u.endsWith("/session/dataset")) {
+        return Promise.resolve({ ok: false, json: () => Promise.resolve(null) });
+      }
+      if (u.includes("/dataset/structure-detection")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve(defaultStructureDetection) });
+      }
+      if (u.includes("/dataset/timeseries")) {
+        timeseriesUrls.push(u);
+        const column = new URL(u, "http://test.local").searchParams.get("column") ?? "value";
+        return Promise.resolve({ ok: true, headers: new Headers(), json: () => Promise.resolve(financeTimeseries(column)) });
+      }
+      if (u.includes("/target-column")) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve({ target_column: "value", target_column_source: "auto", suggested_column: "value", available_columns: ["value"], has_dataset: true }),
+        });
+      }
+      if (u.includes("/dataset/stats")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve(okStatsResponse) });
+      }
+      if (u.includes("/dataset/distribution")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve(okDistributionResponse) });
+      }
+      if (u.includes("upload-stops")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve({ reported: 5, run_id: null }) });
+      }
+      if (u.includes("/trace")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve({ run_id: null, nodes: [] }) });
+      }
+      if (u.includes("/upload")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve(forecastUpload) });
+      }
+      return Promise.resolve({ ok: true, json: () => Promise.resolve({}) });
+    }) as unknown as typeof fetch;
+
+    render(
+      <AppShellProvider>
+        <TsAnalysisUpload />
+      </AppShellProvider>,
+    );
+    fireEvent.click(await screen.findByTestId("demo-dataset-forecast_monitor_n150"));
+    await waitFor(() => expect(screen.getByText("График")).toBeInTheDocument());
+    fireEvent.click(screen.getByText("График"));
+    await waitFor(() => {
+      expect(timeseriesUrls.some((u) => u.includes("column=value") && u.includes("date_column=date"))).toBe(true);
+    });
+    // Авто-фиксация -- прежняя честная пометка «выбрано автоматически».
+    expect(screen.getByTestId("auto-selected-hint")).toBeInTheDocument();
+  });
+});

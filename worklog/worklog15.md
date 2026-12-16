@@ -1340,3 +1340,120 @@ uncertain/финансовые holds и aware rollback сохраняются. V
 
 Пакет EDA: manifest/CRC/byte parity и clean overlay на59a6baa проверены;
 полный CI hash manifest переносим. Перечень файлов — scripts/eda_tabs/files.txt.
+
+---
+
+## DEMO-UNITS — точечная правка демо-датасетов: единицы осей X/Y всех четырёх демо и остановка «График» на demo_finance_ohlcv (16.12.2026)
+
+Задача тимлида: (1) назначить каждому из четырёх демо-датасетов семантически
+верные единицы измерения по осям X и Y; (2) воспроизвести и исправить дефект —
+на вкладке «Загрузка» с исследуемым признаком `open` при первичной загрузке
+demo_finance_ohlcv.csv не воспроизводится график датасета на остановке
+«График». Проверить затронутость роутов; при необходимости local_gates и карта
+роутов. ZIP новых/обновлённых файлов в открытый контейнер; команды VM — в чат.
+База exact 1b5d989c1 (main); commit/push не выполнялись.
+
+### Воспроизведение
+
+* HTTP-контур (TestClient, изолированный durable-слой,
+  scripts/repro_finance_open_chart.py, репликация точной
+  последовательности UI standalone): POST /v1/internal/upload с
+  demo_id=finance_ohlcv → GET /dataset → GET /dataset/structure-detection
+  (date, confidence=100) → GET /target-column → POST /target-column open →
+  GET /dataset/timeseries?column=open&date_column=date — 200, 500 точек.
+  Бэкенд НЕ дефектен: ряд `open` и остальных числовых колонок строится.
+* Корень на фронте: у demo_finance_ohlcv.csv ПЯТЬ числовых кандидатов —
+  по ПРОГР-25-A бэкенд честно НЕ фиксирует признак (target_column=null,
+  suggested_column=open), селектор «Исследуемый признак» отображает
+  РЕКОМЕНДАЦИЮ open (ПРОГР-25-B: отображение не персистится), а эффект
+  остановки «График» фетчил ряд только зафиксированного selectedFeature →
+  при видимом «open» — «Нет данных для построения графика». У остальных
+  трёх демо ровно одна числовая колонка: авто-фиксация скрывала дефект.
+* RED (TDD): новый корпус Jest «Демо demo_finance_ohlcv: остановка „График“
+  при первичной загрузке» в TsAnalysisUpload.test.tsx — 2 падения (ряд open
+  не запрашивался; честной пометки не было), регрессия авто-фиксации
+  (forecast_monitor) — зелёный; Python-тест единиц — падения по каталогу.
+
+### Реализация
+
+* packages/ui/components/TsAnalysisUpload.tsx: displayedFeature =
+  selectedFeature ?? suggestedColumn ?? numericCols[0] — зеркало значения
+  селектора. Основа: запрос ряда /dataset/timeseries (GET-only),
+  timeseriesRequestKey, декомпозиция (вторая секция ТОЙ ЖЕ остановки:
+  fetchDecomposition + сброс), заголовок/subtitle FigureFrame, disabled-гейт
+  и selection экспорта upload.chart.series/decomposition_series. Честная
+  пометка data-testid=suggested-feature-hint у селектора («Признак не
+  зафиксирован: «open» — рекомендация платформы, её ряд показан на остановке
+  «График». Явный выбор в списке зафиксирует признак»); при авто-фиксации —
+  прежняя auto-selected-hint. Фиксация осталась исключительным правом явного
+  выбора (POST /target-column, source=user) — ПРОГР-25-B не нарушена,
+  авто-POST не введён. Остановка «Распределение» сознательно не тронута
+  (вне объёма задачи; сценарий с незафиксированным признаком — отдельная
+  задача, отмечена тимлиду).
+* Единицы осей (доверенный слой SVIS-02, authority=demo_catalog; единицы НЕ
+  выводятся из значений): forecast_monitor_n150 — date «Дата, месяц (UTC)»,
+  value «Синтетический показатель, усл. ед.» (сохранено); retail_revenue —
+  date «Дата, день (UTC)», revenue «Дневная выручка, руб.»;
+  energy_consumption — month «Дата, месяц (UTC)», consumption_mwh
+  «Потребление электроэнергии, МВт·ч» (region — ось сущностей панели, единиц
+  не имеет, не декларируется); finance_ohlcv — date «Дата, торговый день
+  (UTC)», open/high/low/close «Цена открытия/Максимум дня/Минимум дня/Цена
+  закрытия, усл. ден. ед.» (синтетический витринный инструмент сознательно
+  не привязан к реальной валюте), volume «Объём торгов, шт.».
+  Декларации в packages/ui/lib/demoDatasets.ts; каталог и фикстуры
+  перегенерированы ШТАТНЫМ генератором scripts/svis11_1/demo_catalog.cjs —
+  sha256/байты CSV и тест-фикстур не изменились, в каталоге только columns.
+  Единицы всплывают на ответах ряда/распределения/декомпозиции (units XOR,
+  display_name) и в captured per-column metadata freeze-источников
+  (column_meta_block, ось X тоже описана).
+* GREEN: DemoCatalogUnitsTests (2 теста × 4 демо: каталог↔декларации,
+  units/display_name на ответе ряда, metadata в source_facts); новый Jest
+  корпус 3 теста (ряд open воспроизводится, пометка+фиксация переключают
+  ряд, регрессия авто-фиксации value). Повторный прогон репродукции:
+  timeseries open → units {value: усл. ден. ед.}, display_name «Цена
+  открытия».
+
+### Проверки
+
+svis-sheet PASS (demo_catalog.cjs --check по трём TZ-сценариям корпуса,
+unittest 16 OK, Jest 13 suites/184), svis-upload-source PASS,
+svis-dataset-meta PASS, svis-temporal PASS, auth00 PASS (INDEX после явного
+git add поставки; --auth00-target index). Смежные: demoDatasets/demo-cert/
+svis11_1/svis11_1-demo-upload/dashboard-pivot — 5 suites/38 PASS;
+test_eda_scene_models + test_svis02_dataset_meta — 54 OK. TypeScript:
+tsc --noEmit standalone — чисто; next build standalone — успешно. Полный
+протокол — scripts/demo_units/protocols/gates.txt.
+
+РОУТЫ НЕ ЗАТРОНУТЫ: AUTH-00 до штатного inventory.py --write — дрейф только
+source_fingerprints ровно 4 изменённых reviewed-источников
+(demo_catalog.json, TsAnalysisUpload.tsx, demoDatasets.ts,
+test_svis11_1_source_acceptance.py); counts/baseline/policies/scope SAME,
+API 293 / entries 687, added/missing=[] — новых URL/методов/DTO/guards нет,
+карта роутов прежняя. scripts/local_gates.py НЕ менялся (состав шагов GATES
+прежний: новые тесты уже входят в списки svis-sheet и svis-upload-source);
+scripts/local_gates.md дополнен разделом задачи. docs/auth00/inventory.json
+обновлён штатным генератором.
+
+Средовые границы (честно, дельта-0): DATABASE_URL file:-DSN — артефакт
+песочницы, лечится env -u (урок worklog13/15); тестовый мусор
+data/artifacts/objects удалён (git clean, tracked не тронуты). Node
+v24.23.0 (не pinned v22) — Jest/tsc/next build прошли; production-сборки
+обеих оболочек и Windows-паритет — у тимлида в CI. Локальные отчёты не
+являются VM/native PNG-сертификатом.
+
+### Поставка и VM
+
+ZIP — только changed/new задачи (scripts/demo_units/files.txt): демо-каталог,
+demoDatasets.ts, TsAnalysisUpload.tsx (+тесты), units-тесты HTTP, inventory
+(штатные fingerprints), local_gates.md, docs/demo_units/{delivery,vm}.md,
+протокол, полный worklog15. Контур: витрина «Загрузки»; новые URL/DTO/SQL/
+guards/ENV/DDL/секреты не вводились; uncertain/финансовые holds не трогались.
+
+VM: меняются содержимое API и web; print-renderer источниками задачи не
+затронут (его образ пересобирать не требуется; при coherent-тройке
+пересоберётся без изменений содержимого). Штатный coherent rollout по
+regular_release/08_december_2026.md (разделы 4–17) с новым согласованным
+SHA тимлида: команды — docs/demo_units/vm.md, выдаются в чат по одному
+блоку. Приёмка: Ctrl+F5 «Загрузка» → карточка OHLCV → «График» строит ряд
+open сразу; пометка рекомендации; явный выбор переключает ряд; единицы
+усл. ден. ед./руб./МВт·ч/усл. ед. на subtitle; AUTH-00 counts прежние.

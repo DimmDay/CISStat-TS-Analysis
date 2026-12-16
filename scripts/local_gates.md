@@ -1643,3 +1643,19 @@ ARP08 entries pin менять только при фактическом review
 верификаторы не ослабляются. Полный протокол Node22 включает обе production
 сборки; он не выдаёт native PNG/VM/Windows-сертификат. Поставка/приёмка —
 `docs/eda-tabs/`, full worklog15, safe changed/new ZIP.
+
+### Демо-датасеты: единицы осей X/Y и остановка «График» на demo_finance_ohlcv (16.12.2026)
+
+Точечная правка витрины «Загрузки». Покрытие — СУЩЕСТВУЮЩИМИ гейтами, состав
+шагов GATES в `local_gates.py` НЕ менялся: единицы и дефект графика закрыты
+списками `svis-sheet` (demo_catalog.cjs --check + unittest
+tests.api.test_svis11_1_source_acceptance — новые DemoCatalogUnitsTests для
+всех четырёх демо, и Jest TsAnalysisUpload.test.tsx — новый корпус
+«Демо demo_finance_ohlcv: остановка „График“ при первичной загрузке») и
+`svis-upload-source` (units XOR на ответах ряда; научная форма остановки),
+`svis-dataset-meta` (доверенный слой column_meta_block), `svis-temporal`
+(SVIS-03 ряд). AUTH-00: роуты НЕ затронуты — все 687 entries/counts/policies
+прежние (API 293), штатный `inventory.py --write` обновил только
+source_fingerprints четырёх изменённых reviewed-источников; карта роутов
+без изменений. Поставка/приёмка/VM — `docs/demo_units/`, протокол —
+`scripts/demo_units/protocols/gates.txt`.
