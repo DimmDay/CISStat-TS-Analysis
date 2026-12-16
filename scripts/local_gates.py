@@ -193,6 +193,7 @@ GATES: list[tuple[str, str, str, list[list[str]]]] = [
         ["npm","run","build","--workspace=@cisstat/print-renderer"],
         ["node","scripts/pgv_png_overflow/chromium.cjs"],
         ["node","scripts/pgv_png_viewport/chromium.cjs"],
+        ["node","scripts/modeling_png/chromium.cjs"],
         [sys.executable,"scripts/pgv_png_overflow/verify_postgres.py"],
     ]),
     ("admin-resources", "admin_resources.yml contracts", "Named administrator self/email quotas, exact CU, idempotency and reviewed routes", [

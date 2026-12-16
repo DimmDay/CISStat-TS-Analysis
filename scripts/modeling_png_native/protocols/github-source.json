@@ -1,0 +1,45 @@
+{
+  "commit": "272daf550c9a68984819eefd3b1dd65824c6e1e6",
+  "files": [
+    {
+      "path": "apps/print-renderer/src/rendererCore.tsx",
+      "sha": "2b7655b6ad3f5d2ea671e3e404ca011d6b4454e9",
+      "matches_delivered_source": true
+    },
+    {
+      "path": "scripts/local_gates.py",
+      "sha": "d990f444e42183d26d99ffc1a816de567274c243",
+      "matches_delivered_source": true
+    },
+    {
+      "path": "scripts/pgv_png_overflow/layout.test.tsx",
+      "sha": "8ae388cc918c377040e4909b554ae26c670d3532",
+      "matches_delivered_source": true
+    },
+    {
+      "path": "scripts/pgv_png_overflow/chromium.cjs",
+      "sha": "035c6c48f61e11d4275ab46509965e75039125c3",
+      "matches_delivered_source": true
+    },
+    {
+      "path": "scripts/pgv_png_viewport/chromium.cjs",
+      "sha": "2ab924ab70e7258e5ad5d13570c3d7063104eea0",
+      "matches_delivered_source": true
+    },
+    {
+      "path": "scripts/modeling_png/layout.test.tsx",
+      "sha": "e2bd8ecd71bd249656f0056c4b0ebfedeb0b5b67",
+      "matches_delivered_source": true
+    },
+    {
+      "path": "scripts/modeling_png/chromium.cjs",
+      "sha": "488c5925c7f849ad091f24d5268b3f6eafd5a544",
+      "matches_delivered_source": true
+    },
+    {
+      "path": "docs/auth00/inventory.json",
+      "sha": "2b1ebeace5f2229386a66f2a9ecffab85b8dc8a4",
+      "matches_delivered_source": true
+    }
+  ]
+}

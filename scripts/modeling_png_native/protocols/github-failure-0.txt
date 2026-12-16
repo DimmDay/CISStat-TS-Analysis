@@ -1,0 +1,1161 @@
+2026-12-16T14:22:27.0271658Z Локальные гейты (база 272daf5, AUTH-00 target=INDEX): svis-print
+2026-12-16T14:22:27.0272140Z 
+2026-12-16T14:22:27.0273393Z === ГЕЙТ svis-print (svis_print.yml shared presenter) — SVIS-10 versioned frozen bridge, exact columns/NA/signed scale, common fixed-size source presenters and legacy v1 compatibility; requires API requirements and npm ci
+2026-12-16T14:22:27.0275088Z     $ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python -m unittest tests.unit.test_svis10_print_bridge tests.unit.test_svis09_print_identity tests.api.test_svis09_export_binding_http -v
+2026-12-16T14:22:27.3068792Z test_decomposition_scientific_chart_carries_axes_legend_units (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_decomposition_scientific_chart_carries_axes_legend_units)
+2026-12-16T14:22:27.3396321Z Дефект печати декомпозиции: shared kind=scientific получает ... ok
+2026-12-16T14:22:27.3401979Z test_explicit_version_and_notice_do_not_mutate_historical_input (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_explicit_version_and_notice_do_not_mutate_historical_input) ... ok
+2026-12-16T14:22:27.3407095Z test_frozen_signed_scale_is_not_replaced_by_observed_extrema (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_frozen_signed_scale_is_not_replaced_by_observed_extrema) ... ok
+2026-12-16T14:22:27.3633481Z test_header_on_new_passport_is_separate_from_scientific_sections (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_header_on_new_passport_is_separate_from_scientific_sections) ... ok
+2026-12-16T14:22:27.3636880Z test_legacy_pearson_only_fact_cannot_fake_selected_spearman (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_legacy_pearson_only_fact_cannot_fake_selected_spearman) ... ok
+2026-12-16T14:22:27.3640634Z test_legacy_wire_remains_v1_without_retroactive_notice (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_legacy_wire_remains_v1_without_retroactive_notice) ... ok
+2026-12-16T14:22:27.3645901Z test_new_shared_chart_carries_exact_producer_points_gaps_and_units (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_new_shared_chart_carries_exact_producer_points_gaps_and_units) ... ok
+2026-12-16T14:22:27.3650913Z test_one_column_and_explicit_units_precision_are_preserved (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_one_column_and_explicit_units_precision_are_preserved) ... ok
+2026-12-16T14:22:27.3656129Z test_real_column_ids_override_incompatible_static_headings (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_real_column_ids_override_incompatible_static_headings) ... ok
+2026-12-16T14:22:27.3661778Z test_selected_spearman_comes_from_the_same_frozen_response (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_selected_spearman_comes_from_the_same_frozen_response) ... ok
+2026-12-16T14:22:27.3666895Z test_square_matrix_table_preserves_row_labels_and_all_columns (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_square_matrix_table_preserves_row_labels_and_all_columns) ... ok
+2026-12-16T14:22:27.3670850Z test_table_refuses_ragged_rows_instead_of_mislabeling_values (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_table_refuses_ragged_rows_instead_of_mislabeling_values) ... ok
+2026-12-16T14:22:27.3673786Z test_validation_check_table_builds_shared_table_and_wire (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_validation_check_table_builds_shared_table_and_wire)
+2026-12-16T14:22:27.3676440Z Дефект «Не удалось создать PNG» на «Типах данных»: срез с ... ok
+2026-12-16T14:22:27.4352913Z test_vm_acceptance_distinguishes_legacy_and_complete_shared_wire (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_vm_acceptance_distinguishes_legacy_and_complete_shared_wire) ... ok
+2026-12-16T14:22:27.4356437Z test_wire_carries_exact_section_axes_legend_and_units (tests.unit.test_svis10_print_bridge.SharedPrintBridgeTests.test_wire_carries_exact_section_axes_legend_and_units) ... ok
+2026-12-16T14:22:27.4426683Z test_legacy_key_format_unchanged (tests.unit.test_svis09_print_identity.LegacyProducerKeyCompat.test_legacy_key_format_unchanged) ... ok
+2026-12-16T14:22:27.4429160Z test_legacy_svg_key_format_unchanged (tests.unit.test_svis09_print_identity.LegacyProducerKeyCompat.test_legacy_svg_key_format_unchanged) ... ok
+2026-12-16T14:22:27.4431617Z test_v2_key_derives_from_identity_digest (tests.unit.test_svis09_print_identity.LegacyProducerKeyCompat.test_v2_key_derives_from_identity_digest) ... ok
+2026-12-16T14:22:27.4433866Z test_v2_key_stable_on_repeat (tests.unit.test_svis09_print_identity.LegacyProducerKeyCompat.test_v2_key_stable_on_repeat) ... ok
+2026-12-16T14:22:27.4435875Z test_deterministic_digest (tests.unit.test_svis09_print_identity.PrintIdentityContract.test_deterministic_digest) ... ok
+2026-12-16T14:22:27.4437952Z test_hidden_series_changes_identity (tests.unit.test_svis09_print_identity.PrintIdentityContract.test_hidden_series_changes_identity) ... ok
+2026-12-16T14:22:27.4440239Z test_identity_payload_fields (tests.unit.test_svis09_print_identity.PrintIdentityContract.test_identity_payload_fields) ... ok
+2026-12-16T14:22:27.4442307Z test_profile_change_changes_identity (tests.unit.test_svis09_print_identity.PrintIdentityContract.test_profile_change_changes_identity) ... ok
+2026-12-16T14:22:27.4444858Z test_renderer_env_change_changes_identity (tests.unit.test_svis09_print_identity.PrintIdentityContract.test_renderer_env_change_changes_identity) ... ok
+2026-12-16T14:22:27.4447248Z test_result_content_change_changes_identity (tests.unit.test_svis09_print_identity.PrintIdentityContract.test_result_content_change_changes_identity) ... ok
+2026-12-16T14:22:27.4449913Z test_selection_change_changes_identity (tests.unit.test_svis09_print_identity.PrintIdentityContract.test_selection_change_changes_identity) ... ok
+2026-12-16T14:22:27.4451999Z test_versions_pinned (tests.unit.test_svis09_print_identity.PrintIdentityContract.test_versions_pinned) ... ok
+2026-12-16T14:22:27.4453850Z test_allowlist_from_registry (tests.unit.test_svis09_print_identity.SelectionAllowlist.test_allowlist_from_registry) ... ok
+2026-12-16T14:22:27.4455792Z test_unknown_view_honest_empty (tests.unit.test_svis09_print_identity.SelectionAllowlist.test_unknown_view_honest_empty) ... ok
+2026-12-16T14:22:27.4458027Z test_validate_selection_accepts_registry_keys (tests.unit.test_svis09_print_identity.SelectionAllowlist.test_validate_selection_accepts_registry_keys) ... ok
+2026-12-16T14:22:27.4460502Z test_validate_selection_none_passes (tests.unit.test_svis09_print_identity.SelectionAllowlist.test_validate_selection_none_passes) ... ok
+2026-12-16T14:22:27.4462755Z test_validate_selection_rejects_unknown_key (tests.unit.test_svis09_print_identity.SelectionAllowlist.test_validate_selection_rejects_unknown_key) ... ok
+2026-12-16T14:22:27.9668615Z test_binding_marker_latest_honest (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_binding_marker_latest_honest) ... ok
+2026-12-16T14:22:27.9671574Z test_binding_marker_response_bound (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_binding_marker_response_bound) ... ok
+2026-12-16T14:22:27.9674712Z test_computed_at_unknown_not_replaced_by_export_time (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_computed_at_unknown_not_replaced_by_export_time) ... ok
+2026-12-16T14:22:27.9677355Z test_counts_legend_absent_honest_null (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_counts_legend_absent_honest_null) ... ok
+2026-12-16T14:22:27.9680345Z test_counts_legend_honest_lift (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_counts_legend_honest_lift) ... ok
+2026-12-16T14:22:27.9755901Z test_print_identity_embedded (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_print_identity_embedded) ... ok
+2026-12-16T14:22:27.9758974Z test_provenance_from_durable_facts (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_provenance_from_durable_facts) ... ok
+2026-12-16T14:22:27.9762502Z test_selection_values_merged_honestly (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_selection_values_merged_honestly) ... ok
+2026-12-16T14:22:27.9765449Z test_warnings_absent_honest_empty (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_warnings_absent_honest_empty) ... ok
+2026-12-16T14:22:27.9768421Z test_warnings_carried_from_frozen_fact (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_warnings_carried_from_frozen_fact) ... ok
+2026-12-16T14:22:28.6962564Z test_missing_result_ref_is_honest_409_not_latest (tests.api.test_svis09_export_binding_http.TestBindingBeforeArtifact.test_missing_result_ref_is_honest_409_not_latest) ... /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+2026-12-16T14:22:28.6966218Z   from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+2026-12-16T14:22:31.9128756Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+2026-12-16T14:22:31.9131643Z   _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+2026-12-16T14:22:32.8876761Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:32.8890544Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/testclient.py:445: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+2026-12-16T14:22:32.8895190Z   return super().request(
+2026-12-16T14:22:32.9010622Z DEBUG:asyncio:Using selector: EpollSelector
+2026-12-16T14:22:33.0781840Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.0798974Z INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 409 Conflict"
+2026-12-16T14:22:33.0805370Z ok
+2026-12-16T14:22:33.0815085Z test_stale_expected_revision_conflicts_without_artifact (tests.api.test_svis09_export_binding_http.TestBindingBeforeArtifact.test_stale_expected_revision_conflicts_without_artifact) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.0826360Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/testclient.py:445: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+2026-12-16T14:22:33.0828581Z   return super().request(
+2026-12-16T14:22:33.0830561Z DEBUG:asyncio:Using selector: EpollSelector
+2026-12-16T14:22:33.0854125Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.0868017Z INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 409 Conflict"
+2026-12-16T14:22:33.0873417Z ok
+2026-12-16T14:22:33.0882276Z test_unknown_selection_key_rejected_before_artifact (tests.api.test_svis09_export_binding_http.TestBindingBeforeArtifact.test_unknown_selection_key_rejected_before_artifact) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.0902612Z DEBUG:asyncio:Using selector: EpollSelector
+2026-12-16T14:22:33.0925139Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.0954406Z INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 422 Unprocessable Entity"
+2026-12-16T14:22:33.0959236Z ok
+2026-12-16T14:22:33.0972679Z test_legacy_v1_snapshot_untouched_after_new_export (tests.api.test_svis09_export_binding_http.TestHistoricalCompatibility.test_legacy_v1_snapshot_untouched_after_new_export) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.0977195Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.0990093Z DEBUG:asyncio:Using selector: EpollSelector
+2026-12-16T14:22:33.1010328Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1017188Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1026081Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1032192Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1045843Z INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+2026-12-16T14:22:33.1053101Z ok
+2026-12-16T14:22:33.1061145Z test_profile_change_creates_new_snapshot (tests.api.test_svis09_export_binding_http.TestResponseBoundRepeat.test_profile_change_creates_new_snapshot) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1072962Z DEBUG:asyncio:Using selector: EpollSelector
+2026-12-16T14:22:33.1091989Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1099533Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1108669Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1112620Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1125200Z INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+2026-12-16T14:22:33.1130638Z DEBUG:asyncio:Using selector: EpollSelector
+2026-12-16T14:22:33.1148497Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1156189Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1165485Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1168532Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1181475Z INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+2026-12-16T14:22:33.1190871Z ok
+2026-12-16T14:22:33.1198506Z test_repeat_identical_request_reuses_snapshot (tests.api.test_svis09_export_binding_http.TestResponseBoundRepeat.test_repeat_identical_request_reuses_snapshot) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1209882Z DEBUG:asyncio:Using selector: EpollSelector
+2026-12-16T14:22:33.1227115Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1233984Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1242341Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1245243Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1258940Z INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+2026-12-16T14:22:33.1263969Z DEBUG:asyncio:Using selector: EpollSelector
+2026-12-16T14:22:33.1280721Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1284258Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1286195Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1298574Z INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+2026-12-16T14:22:33.1305133Z ok
+2026-12-16T14:22:33.1311792Z test_selection_change_creates_new_snapshot (tests.api.test_svis09_export_binding_http.TestResponseBoundRepeat.test_selection_change_creates_new_snapshot) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1322514Z DEBUG:asyncio:Using selector: EpollSelector
+2026-12-16T14:22:33.1339462Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1345678Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1353852Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1356206Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1369240Z INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+2026-12-16T14:22:33.1373980Z DEBUG:asyncio:Using selector: EpollSelector
+2026-12-16T14:22:33.1391363Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1397383Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1406854Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1409355Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1432997Z INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+2026-12-16T14:22:33.1434115Z ok
+2026-12-16T14:22:33.1441355Z test_counts_legend_honest_lift (tests.api.test_svis09_export_binding_http.TestSnapshotHonesty.test_counts_legend_honest_lift) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1448295Z DEBUG:asyncio:Using selector: EpollSelector
+2026-12-16T14:22:33.1466080Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1472865Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1480802Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1483421Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1495487Z INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+2026-12-16T14:22:33.1502436Z ok
+2026-12-16T14:22:33.1510099Z test_legacy_latest_marker_honest (tests.api.test_svis09_export_binding_http.TestSnapshotHonesty.test_legacy_latest_marker_honest) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1521959Z DEBUG:asyncio:Using selector: EpollSelector
+2026-12-16T14:22:33.1539696Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1546076Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1554317Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1557226Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1571001Z INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+2026-12-16T14:22:33.1577980Z ok
+2026-12-16T14:22:33.1585187Z test_response_bound_marker_and_identity_embedded (tests.api.test_svis09_export_binding_http.TestSnapshotHonesty.test_response_bound_marker_and_identity_embedded) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1598447Z DEBUG:asyncio:Using selector: EpollSelector
+2026-12-16T14:22:33.1616319Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1623127Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1631868Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1634797Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1649507Z INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+2026-12-16T14:22:33.1656273Z ok
+2026-12-16T14:22:33.1664072Z test_snapshot_completeness_frozen_facts (tests.api.test_svis09_export_binding_http.TestSnapshotHonesty.test_snapshot_completeness_frozen_facts) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1675682Z DEBUG:asyncio:Using selector: EpollSelector
+2026-12-16T14:22:33.1694938Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1702415Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1712052Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1715076Z INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+2026-12-16T14:22:33.1729494Z INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+2026-12-16T14:22:33.1735936Z ok
+2026-12-16T14:22:33.1736215Z 
+2026-12-16T14:22:33.1736669Z ----------------------------------------------------------------------
+2026-12-16T14:22:33.1737336Z Ran 53 tests in 5.867s
+2026-12-16T14:22:33.1737583Z 
+2026-12-16T14:22:33.1737670Z OK
+2026-12-16T14:22:33.6034456Z     $ node node_modules/jest/bin/jest.js --runInBand --runTestsByPath apps/print-renderer/src/sharedPresenter.test.tsx apps/print-renderer/src/transportCancel.test.ts packages/ui/lib/scientificPresenters.test.ts packages/ui/components/svis07-eda-source-wiring.test.tsx packages/ui/dkt3-chart-vars.test.ts
+2026-12-16T14:22:38.2938752Z PASS packages/ui/lib/scientificPresenters.test.ts
+2026-12-16T14:22:42.2133384Z PASS packages/ui/components/svis07-eda-source-wiring.test.tsx
+2026-12-16T14:22:42.3192274Z   ● Console
+2026-12-16T14:22:42.3192634Z 
+2026-12-16T14:22:42.3192804Z     console.warn
+2026-12-16T14:22:42.3193430Z       The width(0) and height(0) of chart should be greater than 0,
+2026-12-16T14:22:42.3195009Z              please check the style of container, or the props width(100%) and height(100%),
+2026-12-16T14:22:42.3196130Z              or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+2026-12-16T14:22:42.3196969Z              height and width.
+2026-12-16T14:22:42.3197256Z 
+2026-12-16T14:22:42.3198370Z     [0m [90m 213 |[39m describe([32m"SVIS-07: EdaCorrelationOverview — уровень ДИ из фактического alpha"[39m[33m,[39m () [33m=>[39m {
+2026-12-16T14:22:42.3200138Z      [90m 214 |[39m   it([32m"honest CI level without hardcoded 95%"[39m[33m,[39m () [33m=>[39m {
+2026-12-16T14:22:42.3201188Z     [31m[1m>[22m[39m[90m 215 |[39m     render(
+2026-12-16T14:22:42.3201924Z      [90m     |[39m           [31m[1m^[22m[39m
+2026-12-16T14:22:42.3202809Z      [90m 216 |[39m       [33m<[39m[33mEdaCorrelationOverview[39m
+2026-12-16T14:22:42.3204458Z      [90m 217 |[39m         profile[33m=[39m{[33mCORRELATION[39m} loading[33m=[39m{[36mfalse[39m} error[33m=[39m{[36mnull[39m} noDataset[33m=[39m{[36mfalse[39m}
+2026-12-16T14:22:42.3206252Z      [90m 218 |[39m         maxLags[33m=[39m{[35m10[39m} onMaxLagsChange[33m=[39m{() [33m=>[39m {}}[0m
+2026-12-16T14:22:42.3206907Z 
+2026-12-16T14:22:42.3207279Z       at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+2026-12-16T14:22:42.3208185Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+2026-12-16T14:22:42.3209444Z       at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+2026-12-16T14:22:42.3210571Z       at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+2026-12-16T14:22:42.3211564Z       at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+2026-12-16T14:22:42.3212793Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+2026-12-16T14:22:42.3213846Z       at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+2026-12-16T14:22:42.3215038Z       at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+2026-12-16T14:22:42.3216176Z       at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+2026-12-16T14:22:42.3217272Z       at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+2026-12-16T14:22:42.3218422Z       at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+2026-12-16T14:22:42.3219838Z       at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+2026-12-16T14:22:42.3220984Z       at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+2026-12-16T14:22:42.3222237Z       at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+2026-12-16T14:22:42.3223448Z       at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+2026-12-16T14:22:42.3224371Z       at act (node_modules/react/cjs/react.development.js:2582:11)
+2026-12-16T14:22:42.3225241Z       at node_modules/@testing-library/react/dist/act-compat.js:46:25
+2026-12-16T14:22:42.3226211Z       at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+2026-12-16T14:22:42.3227169Z       at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+2026-12-16T14:22:42.3228425Z       at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:215:11)
+2026-12-16T14:22:42.3229331Z 
+2026-12-16T14:22:42.3229508Z     console.warn
+2026-12-16T14:22:42.3230099Z       The width(0) and height(0) of chart should be greater than 0,
+2026-12-16T14:22:42.3231097Z              please check the style of container, or the props width(100%) and height(100%),
+2026-12-16T14:22:42.3232241Z              or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+2026-12-16T14:22:42.3233083Z              height and width.
+2026-12-16T14:22:42.3233381Z 
+2026-12-16T14:22:42.3233666Z     [0m [90m 225 |[39m
+2026-12-16T14:22:42.3235035Z      [90m 226 |[39m   it([32m"lag unit line and method line from actual facts"[39m[33m,[39m () [33m=>[39m {
+2026-12-16T14:22:42.3236092Z     [31m[1m>[22m[39m[90m 227 |[39m     render(
+2026-12-16T14:22:42.3236795Z      [90m     |[39m           [31m[1m^[22m[39m
+2026-12-16T14:22:42.3237624Z      [90m 228 |[39m       [33m<[39m[33mEdaCorrelationOverview[39m
+2026-12-16T14:22:42.3239519Z      [90m 229 |[39m         profile[33m=[39m{[33mCORRELATION[39m} loading[33m=[39m{[36mfalse[39m} error[33m=[39m{[36mnull[39m} noDataset[33m=[39m{[36mfalse[39m}
+2026-12-16T14:22:42.3241286Z      [90m 230 |[39m         maxLags[33m=[39m{[35m10[39m} onMaxLagsChange[33m=[39m{() [33m=>[39m {}}[0m
+2026-12-16T14:22:42.3241949Z 
+2026-12-16T14:22:42.3242306Z       at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+2026-12-16T14:22:42.3243237Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+2026-12-16T14:22:42.3244268Z       at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+2026-12-16T14:22:42.3245371Z       at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+2026-12-16T14:22:42.3246373Z       at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+2026-12-16T14:22:42.3247311Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+2026-12-16T14:22:42.3248459Z       at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+2026-12-16T14:22:42.3249783Z       at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+2026-12-16T14:22:42.3250888Z       at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+2026-12-16T14:22:42.3251948Z       at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+2026-12-16T14:22:42.3253305Z       at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+2026-12-16T14:22:42.3254452Z       at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+2026-12-16T14:22:42.3255617Z       at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+2026-12-16T14:22:42.3256878Z       at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+2026-12-16T14:22:42.3258062Z       at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+2026-12-16T14:22:42.3258969Z       at act (node_modules/react/cjs/react.development.js:2582:11)
+2026-12-16T14:22:42.3260023Z       at node_modules/@testing-library/react/dist/act-compat.js:46:25
+2026-12-16T14:22:42.3260979Z       at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+2026-12-16T14:22:42.3261923Z       at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+2026-12-16T14:22:42.3263017Z       at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:227:11)
+2026-12-16T14:22:42.3263702Z 
+2026-12-16T14:22:42.3263868Z     console.warn
+2026-12-16T14:22:42.3264520Z       The width(0) and height(0) of chart should be greater than 0,
+2026-12-16T14:22:42.3265530Z              please check the style of container, or the props width(100%) and height(100%),
+2026-12-16T14:22:42.3266700Z              or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+2026-12-16T14:22:42.3267537Z              height and width.
+2026-12-16T14:22:42.3267863Z 
+2026-12-16T14:22:42.3268130Z     [0m [90m 240 |[39m
+2026-12-16T14:22:42.3269534Z      [90m 241 |[39m   it([32m"selected tab keeps own identity (ACF active, PACF not rendered)"[39m[33m,[39m () [33m=>[39m {
+2026-12-16T14:22:42.3270720Z     [31m[1m>[22m[39m[90m 242 |[39m     render(
+2026-12-16T14:22:42.3271437Z      [90m     |[39m           [31m[1m^[22m[39m
+2026-12-16T14:22:42.3272283Z      [90m 243 |[39m       [33m<[39m[33mEdaCorrelationOverview[39m
+2026-12-16T14:22:42.3274005Z      [90m 244 |[39m         profile[33m=[39m{[33mCORRELATION[39m} loading[33m=[39m{[36mfalse[39m} error[33m=[39m{[36mnull[39m} noDataset[33m=[39m{[36mfalse[39m}
+2026-12-16T14:22:42.3276016Z      [90m 245 |[39m         maxLags[33m=[39m{[35m10[39m} onMaxLagsChange[33m=[39m{() [33m=>[39m {}}[0m
+2026-12-16T14:22:42.3276675Z 
+2026-12-16T14:22:42.3277055Z       at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+2026-12-16T14:22:42.3277971Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+2026-12-16T14:22:42.3279221Z       at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+2026-12-16T14:22:42.3280289Z       at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+2026-12-16T14:22:42.3281288Z       at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+2026-12-16T14:22:42.3282236Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+2026-12-16T14:22:42.3283322Z       at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+2026-12-16T14:22:42.3284476Z       at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+2026-12-16T14:22:42.3285530Z       at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+2026-12-16T14:22:42.3286609Z       at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+2026-12-16T14:22:42.3287698Z       at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+2026-12-16T14:22:42.3288785Z       at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+2026-12-16T14:22:42.3290080Z       at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+2026-12-16T14:22:42.3291327Z       at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+2026-12-16T14:22:42.3292799Z       at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+2026-12-16T14:22:42.3293758Z       at act (node_modules/react/cjs/react.development.js:2582:11)
+2026-12-16T14:22:42.3294645Z       at node_modules/@testing-library/react/dist/act-compat.js:46:25
+2026-12-16T14:22:42.3295582Z       at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+2026-12-16T14:22:42.3296544Z       at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+2026-12-16T14:22:42.3297643Z       at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:242:11)
+2026-12-16T14:22:42.3298313Z 
+2026-12-16T14:22:42.3298483Z     console.warn
+2026-12-16T14:22:42.3299289Z       The width(0) and height(0) of chart should be greater than 0,
+2026-12-16T14:22:42.3300269Z              please check the style of container, or the props width(100%) and height(100%),
+2026-12-16T14:22:42.3301413Z              or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+2026-12-16T14:22:42.3302251Z              height and width.
+2026-12-16T14:22:42.3302538Z 
+2026-12-16T14:22:42.3303936Z     [0m [90m 249 |[39m     expect(screen[33m.[39mqueryByRole([32m"img"[39m[33m,[39m { name[33m:[39m [35m/График PACF/[39m }))[33m.[39mnot[33m.[39mtoBeInTheDocument()[33m;[39m
+2026-12-16T14:22:42.3305567Z      [90m 250 |[39m     [90m// Переключение вкладки меняет identity панели.[39m
+2026-12-16T14:22:42.3307266Z     [31m[1m>[22m[39m[90m 251 |[39m     fireEvent[33m.[39mclick(screen[33m.[39mgetByRole([32m"tab"[39m[33m,[39m { name[33m:[39m [32m"PACF"[39m }))[33m;[39m
+2026-12-16T14:22:42.3308674Z      [90m     |[39m               [31m[1m^[22m[39m
+2026-12-16T14:22:42.3310561Z      [90m 252 |[39m     expect(screen[33m.[39mgetByRole([32m"img"[39m[33m,[39m { name[33m:[39m [35m/График PACF для price/[39m }))[33m.[39mtoBeInTheDocument()[33m;[39m
+2026-12-16T14:22:42.3312855Z      [90m 253 |[39m     expect(screen[33m.[39mqueryByRole([32m"img"[39m[33m,[39m { name[33m:[39m [35m/График ACF для price/[39m }))[33m.[39mnot[33m.[39mtoBeInTheDocument()[33m;[39m
+2026-12-16T14:22:42.3314236Z      [90m 254 |[39m   })[33m;[39m[0m
+2026-12-16T14:22:42.3314851Z 
+2026-12-16T14:22:42.3315231Z       at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+2026-12-16T14:22:42.3316142Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+2026-12-16T14:22:42.3317184Z       at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+2026-12-16T14:22:42.3318254Z       at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+2026-12-16T14:22:42.3319415Z       at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+2026-12-16T14:22:42.3320351Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+2026-12-16T14:22:42.3321403Z       at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+2026-12-16T14:22:42.3322640Z       at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+2026-12-16T14:22:42.3323823Z       at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+2026-12-16T14:22:42.3324977Z       at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+2026-12-16T14:22:42.3326153Z       at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+2026-12-16T14:22:42.3327374Z       at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+2026-12-16T14:22:42.3328552Z       at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+2026-12-16T14:22:42.3330102Z       at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+2026-12-16T14:22:42.3331350Z       at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+2026-12-16T14:22:42.3332335Z       at act (node_modules/react/cjs/react.development.js:2582:11)
+2026-12-16T14:22:42.3333510Z       at node_modules/@testing-library/react/dist/act-compat.js:46:25
+2026-12-16T14:22:42.3334578Z       at Object.eventWrapper (node_modules/@testing-library/react/dist/pure.js:106:28)
+2026-12-16T14:22:42.3335685Z       at fireEvent (node_modules/@testing-library/dom/dist/events.js:12:35)
+2026-12-16T14:22:42.3336925Z       at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/dom/dist/events.js:110:36)
+2026-12-16T14:22:42.3338438Z       at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+2026-12-16T14:22:42.3340106Z       at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:251:15)
+2026-12-16T14:22:42.3340850Z 
+2026-12-16T14:22:42.3341053Z     console.warn
+2026-12-16T14:22:42.3341660Z       The width(0) and height(0) of chart should be greater than 0,
+2026-12-16T14:22:42.3342603Z              please check the style of container, or the props width(100%) and height(100%),
+2026-12-16T14:22:42.3343752Z              or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+2026-12-16T14:22:42.3344584Z              height and width.
+2026-12-16T14:22:42.3344918Z 
+2026-12-16T14:22:42.3345928Z     [0m [90m 257 |[39m describe([32m"SVIS-07: EdaIhOverview — estimator, знаменатели, NA"[39m[33m,[39m () [33m=>[39m {
+2026-12-16T14:22:42.3347557Z      [90m 258 |[39m   it([32m"estimator line from facts"[39m[33m,[39m () [33m=>[39m {
+2026-12-16T14:22:42.3348678Z     [31m[1m>[22m[39m[90m 259 |[39m     render(
+2026-12-16T14:22:42.3349677Z      [90m     |[39m           [31m[1m^[22m[39m
+2026-12-16T14:22:42.3350533Z      [90m 260 |[39m       [33m<[39m[33mEdaIhOverview[39m
+2026-12-16T14:22:42.3352156Z      [90m 261 |[39m         profile[33m=[39m{[33mIH[39m} loading[33m=[39m{[36mfalse[39m} error[33m=[39m{[36mnull[39m} noDataset[33m=[39m{[36mfalse[39m}
+2026-12-16T14:22:42.3354749Z      [90m 262 |[39m         parameters[33m=[39m{{ sharpness[33m:[39m [35m0.25[39m[33m,[39m minSamples[33m:[39m [35m20[39m[33m,[39m topK[33m:[39m [35m10[39m[33m,[39m maxLag[33m:[39m [35m3[39m }}[0m
+2026-12-16T14:22:42.3355968Z 
+2026-12-16T14:22:42.3356355Z       at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+2026-12-16T14:22:42.3357712Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+2026-12-16T14:22:42.3358828Z       at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+2026-12-16T14:22:42.3360207Z       at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+2026-12-16T14:22:42.3361266Z       at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+2026-12-16T14:22:42.3362281Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+2026-12-16T14:22:42.3363437Z       at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+2026-12-16T14:22:42.3364705Z       at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+2026-12-16T14:22:42.3365899Z       at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+2026-12-16T14:22:42.3367056Z       at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+2026-12-16T14:22:42.3368255Z       at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+2026-12-16T14:22:42.3369664Z       at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+2026-12-16T14:22:42.3370815Z       at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+2026-12-16T14:22:42.3372158Z       at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+2026-12-16T14:22:42.3373414Z       at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+2026-12-16T14:22:42.3374343Z       at act (node_modules/react/cjs/react.development.js:2582:11)
+2026-12-16T14:22:42.3375285Z       at node_modules/@testing-library/react/dist/act-compat.js:46:25
+2026-12-16T14:22:42.3376589Z       at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+2026-12-16T14:22:42.3377619Z       at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+2026-12-16T14:22:42.3378777Z       at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:259:11)
+2026-12-16T14:22:42.3379699Z 
+2026-12-16T14:22:42.3379882Z     console.warn
+2026-12-16T14:22:42.3380526Z       The width(0) and height(0) of chart should be greater than 0,
+2026-12-16T14:22:42.3381562Z              please check the style of container, or the props width(100%) and height(100%),
+2026-12-16T14:22:42.3382734Z              or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+2026-12-16T14:22:42.3383616Z              height and width.
+2026-12-16T14:22:42.3383928Z 
+2026-12-16T14:22:42.3384223Z     [0m [90m 271 |[39m
+2026-12-16T14:22:42.3385321Z      [90m 272 |[39m   it([32m"conditional map NA bin and row denominators"[39m[33m,[39m () [33m=>[39m {
+2026-12-16T14:22:42.3386848Z     [31m[1m>[22m[39m[90m 273 |[39m     [36mconst[39m { container } [33m=[39m render(
+2026-12-16T14:22:42.3387885Z      [90m     |[39m                                 [31m[1m^[22m[39m
+2026-12-16T14:22:42.3388789Z      [90m 274 |[39m       [33m<[39m[33mEdaIhOverview[39m
+2026-12-16T14:22:42.3390603Z      [90m 275 |[39m         profile[33m=[39m{[33mIH[39m} loading[33m=[39m{[36mfalse[39m} error[33m=[39m{[36mnull[39m} noDataset[33m=[39m{[36mfalse[39m}
+2026-12-16T14:22:42.3393027Z      [90m 276 |[39m         parameters[33m=[39m{{ sharpness[33m:[39m [35m0.25[39m[33m,[39m minSamples[33m:[39m [35m20[39m[33m,[39m topK[33m:[39m [35m10[39m[33m,[39m maxLag[33m:[39m [35m3[39m }}[0m
+2026-12-16T14:22:42.3394245Z 
+2026-12-16T14:22:42.3394646Z       at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+2026-12-16T14:22:42.3395609Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+2026-12-16T14:22:42.3396725Z       at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+2026-12-16T14:22:42.3397888Z       at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+2026-12-16T14:22:42.3399485Z       at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+2026-12-16T14:22:42.3400498Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+2026-12-16T14:22:42.3401630Z       at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+2026-12-16T14:22:42.3402853Z       at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+2026-12-16T14:22:42.3404038Z       at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+2026-12-16T14:22:42.3405151Z       at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+2026-12-16T14:22:42.3406344Z       at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+2026-12-16T14:22:42.3407565Z       at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+2026-12-16T14:22:42.3408710Z       at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+2026-12-16T14:22:42.3410245Z       at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+2026-12-16T14:22:42.3411482Z       at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+2026-12-16T14:22:42.3412471Z       at act (node_modules/react/cjs/react.development.js:2582:11)
+2026-12-16T14:22:42.3413396Z       at node_modules/@testing-library/react/dist/act-compat.js:46:25
+2026-12-16T14:22:42.3414385Z       at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+2026-12-16T14:22:42.3415412Z       at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+2026-12-16T14:22:42.3416581Z       at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:273:33)
+2026-12-16T14:22:42.3417270Z 
+2026-12-16T14:22:42.3417448Z     console.warn
+2026-12-16T14:22:42.3418298Z       The width(0) and height(0) of chart should be greater than 0,
+2026-12-16T14:22:42.3419595Z              please check the style of container, or the props width(100%) and height(100%),
+2026-12-16T14:22:42.3420808Z              or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+2026-12-16T14:22:42.3421716Z              height and width.
+2026-12-16T14:22:42.3422023Z 
+2026-12-16T14:22:42.3423109Z     [0m [90m 289 |[39m describe([32m"SVIS-07: EdaSeasonalityOverview — фазовые границы и оси спектра"[39m[33m,[39m () [33m=>[39m {
+2026-12-16T14:22:42.3424952Z      [90m 290 |[39m   it([32m"phase bounds honest label (no hardcoded 95% series names)"[39m[33m,[39m () [33m=>[39m {
+2026-12-16T14:22:42.3426478Z     [31m[1m>[22m[39m[90m 291 |[39m     [36mconst[39m { container } [33m=[39m render(
+2026-12-16T14:22:42.3427524Z      [90m     |[39m                                 [31m[1m^[22m[39m
+2026-12-16T14:22:42.3428512Z      [90m 292 |[39m       [33m<[39m[33mEdaSeasonalityOverview[39m
+2026-12-16T14:22:42.3430517Z      [90m 293 |[39m         profile[33m=[39m{[33mSEASONALITY[39m} loading[33m=[39m{[36mfalse[39m} error[33m=[39m{[36mnull[39m} noDataset[33m=[39m{[36mfalse[39m}
+2026-12-16T14:22:42.3432580Z      [90m 294 |[39m         parameters[33m=[39m{{ minCycles[33m:[39m [35m3[39m[33m,[39m maxCandidates[33m:[39m [35m5[39m }}[0m
+2026-12-16T14:22:42.3433433Z 
+2026-12-16T14:22:42.3433847Z       at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+2026-12-16T14:22:42.3434741Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+2026-12-16T14:22:42.3435807Z       at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+2026-12-16T14:22:42.3436915Z       at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+2026-12-16T14:22:42.3437965Z       at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+2026-12-16T14:22:42.3438973Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+2026-12-16T14:22:42.3440339Z       at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+2026-12-16T14:22:42.3441897Z       at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+2026-12-16T14:22:42.3443041Z       at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+2026-12-16T14:22:42.3444140Z       at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+2026-12-16T14:22:42.3445313Z       at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+2026-12-16T14:22:42.3446450Z       at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+2026-12-16T14:22:42.3447574Z       at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+2026-12-16T14:22:42.3448963Z       at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+2026-12-16T14:22:42.3450415Z       at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+2026-12-16T14:22:42.3451384Z       at act (node_modules/react/cjs/react.development.js:2582:11)
+2026-12-16T14:22:42.3452317Z       at node_modules/@testing-library/react/dist/act-compat.js:46:25
+2026-12-16T14:22:42.3453326Z       at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+2026-12-16T14:22:42.3454317Z       at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+2026-12-16T14:22:42.3455612Z       at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:291:33)
+2026-12-16T14:22:42.3456338Z 
+2026-12-16T14:22:42.3456523Z     console.warn
+2026-12-16T14:22:42.3457168Z       The width(0) and height(0) of chart should be greater than 0,
+2026-12-16T14:22:42.3458234Z              please check the style of container, or the props width(100%) and height(100%),
+2026-12-16T14:22:42.3459803Z              or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+2026-12-16T14:22:42.3460540Z              height and width.
+2026-12-16T14:22:42.3460740Z 
+2026-12-16T14:22:42.3461081Z     [0m [90m 296 |[39m       [33m/[39m[33m>[39m[33m,[39m
+2026-12-16T14:22:42.3461499Z      [90m 297 |[39m     )[33m;[39m
+2026-12-16T14:22:42.3462392Z     [31m[1m>[22m[39m[90m 298 |[39m     fireEvent[33m.[39mclick(screen[33m.[39mgetByRole([32m"tab"[39m[33m,[39m { name[33m:[39m [32m"Фазовый профиль"[39m }))[33m;[39m
+2026-12-16T14:22:42.3463164Z      [90m     |[39m               [31m[1m^[22m[39m
+2026-12-16T14:22:42.3463889Z      [90m 299 |[39m     [36mconst[39m line [33m=[39m screen[33m.[39mgetByTestId([32m"eda-phase-bounds-line"[39m)[33m;[39m
+2026-12-16T14:22:42.3464728Z      [90m 300 |[39m     expect(line)[33m.[39mtoHaveTextContent([32m"±1,96·SE"[39m)[33m;[39m
+2026-12-16T14:22:42.3465626Z      [90m 301 |[39m     expect(line[33m.[39mtextContent)[33m.[39mnot[33m.[39mtoContain([32m"Верхняя 95% граница"[39m)[33m;[39m[0m
+2026-12-16T14:22:42.3466097Z 
+2026-12-16T14:22:42.3466324Z       at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+2026-12-16T14:22:42.3466840Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+2026-12-16T14:22:42.3467440Z       at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+2026-12-16T14:22:42.3468065Z       at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+2026-12-16T14:22:42.3468622Z       at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+2026-12-16T14:22:42.3469433Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+2026-12-16T14:22:42.3470064Z       at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+2026-12-16T14:22:42.3470707Z       at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+2026-12-16T14:22:42.3471317Z       at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+2026-12-16T14:22:42.3471909Z       at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+2026-12-16T14:22:42.3472529Z       at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+2026-12-16T14:22:42.3473310Z       at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+2026-12-16T14:22:42.3473917Z       at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+2026-12-16T14:22:42.3474592Z       at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+2026-12-16T14:22:42.3475247Z       at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+2026-12-16T14:22:42.3475755Z       at act (node_modules/react/cjs/react.development.js:2582:11)
+2026-12-16T14:22:42.3476234Z       at node_modules/@testing-library/react/dist/act-compat.js:46:25
+2026-12-16T14:22:42.3476800Z       at Object.eventWrapper (node_modules/@testing-library/react/dist/pure.js:106:28)
+2026-12-16T14:22:42.3477380Z       at fireEvent (node_modules/@testing-library/dom/dist/events.js:12:35)
+2026-12-16T14:22:42.3478026Z       at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/dom/dist/events.js:110:36)
+2026-12-16T14:22:42.3478819Z       at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+2026-12-16T14:22:42.3479719Z       at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:298:15)
+2026-12-16T14:22:42.3480101Z 
+2026-12-16T14:22:42.3480201Z     console.warn
+2026-12-16T14:22:42.3480540Z       The width(0) and height(0) of chart should be greater than 0,
+2026-12-16T14:22:42.3481089Z              please check the style of container, or the props width(100%) and height(100%),
+2026-12-16T14:22:42.3481727Z              or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+2026-12-16T14:22:42.3482193Z              height and width.
+2026-12-16T14:22:42.3482362Z 
+2026-12-16T14:22:42.3483084Z     [0m [90m 306 |[39m describe([32m"SVIS-07: EdaStructuralBreaksOverview — оси, метод, статистика Чоу"[39m[33m,[39m () [33m=>[39m {
+2026-12-16T14:22:42.3483928Z      [90m 307 |[39m   it([32m"honest method line visible"[39m[33m,[39m () [33m=>[39m {
+2026-12-16T14:22:42.3484461Z     [31m[1m>[22m[39m[90m 308 |[39m     render(
+2026-12-16T14:22:42.3484852Z      [90m     |[39m           [31m[1m^[22m[39m
+2026-12-16T14:22:42.3485346Z      [90m 309 |[39m       [33m<[39m[33mEdaStructuralBreaksOverview[39m
+2026-12-16T14:22:42.3486273Z      [90m 310 |[39m         profile[33m=[39m{[33mSTRUCTURAL[39m} loading[33m=[39m{[36mfalse[39m} error[33m=[39m{[36mnull[39m} noDataset[33m=[39m{[36mfalse[39m}
+2026-12-16T14:22:42.3487517Z      [90m 311 |[39m         parameters[33m=[39m{{ alpha[33m:[39m [35m0.05[39m[33m,[39m minSegment[33m:[39m [35m10[39m[33m,[39m penaltyMultiplier[33m:[39m [35m1[39m }}[0m
+2026-12-16T14:22:42.3488092Z 
+2026-12-16T14:22:42.3488308Z       at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+2026-12-16T14:22:42.3488823Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+2026-12-16T14:22:42.3489527Z       at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+2026-12-16T14:22:42.3490140Z       at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+2026-12-16T14:22:42.3490705Z       at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+2026-12-16T14:22:42.3491227Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+2026-12-16T14:22:42.3491814Z       at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+2026-12-16T14:22:42.3492445Z       at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+2026-12-16T14:22:42.3493047Z       at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+2026-12-16T14:22:42.3493630Z       at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+2026-12-16T14:22:42.3494256Z       at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+2026-12-16T14:22:42.3494872Z       at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+2026-12-16T14:22:42.3495606Z       at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+2026-12-16T14:22:42.3496282Z       at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+2026-12-16T14:22:42.3496919Z       at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+2026-12-16T14:22:42.3497438Z       at act (node_modules/react/cjs/react.development.js:2582:11)
+2026-12-16T14:22:42.3497934Z       at node_modules/@testing-library/react/dist/act-compat.js:46:25
+2026-12-16T14:22:42.3498456Z       at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+2026-12-16T14:22:42.3499098Z       at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+2026-12-16T14:22:42.3499716Z       at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:308:11)
+2026-12-16T14:22:42.3500091Z 
+2026-12-16T14:22:42.3500186Z     console.warn
+2026-12-16T14:22:42.3500537Z       The width(0) and height(0) of chart should be greater than 0,
+2026-12-16T14:22:42.3501087Z              please check the style of container, or the props width(100%) and height(100%),
+2026-12-16T14:22:42.3501733Z              or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+2026-12-16T14:22:42.3502206Z              height and width.
+2026-12-16T14:22:42.3502378Z 
+2026-12-16T14:22:42.3502517Z     [0m [90m 322 |[39m
+2026-12-16T14:22:42.3503150Z      [90m 323 |[39m   it([32m"candidates table shows Chow statistic next to p-value"[39m[33m,[39m () [33m=>[39m {
+2026-12-16T14:22:42.3503907Z     [31m[1m>[22m[39m[90m 324 |[39m     [36mconst[39m { container } [33m=[39m render(
+2026-12-16T14:22:42.3504606Z      [90m     |[39m                                 [31m[1m^[22m[39m
+2026-12-16T14:22:42.3505747Z      [90m 325 |[39m       [33m<[39m[33mEdaStructuralBreaksOverview[39m
+2026-12-16T14:22:42.3507291Z      [90m 326 |[39m         profile[33m=[39m{[33mSTRUCTURAL[39m} loading[33m=[39m{[36mfalse[39m} error[33m=[39m{[36mnull[39m} noDataset[33m=[39m{[36mfalse[39m}
+2026-12-16T14:22:42.3509349Z      [90m 327 |[39m         parameters[33m=[39m{{ alpha[33m:[39m [35m0.05[39m[33m,[39m minSegment[33m:[39m [35m10[39m[33m,[39m penaltyMultiplier[33m:[39m [35m1[39m }}[0m
+2026-12-16T14:22:42.3509957Z 
+2026-12-16T14:22:42.3510183Z       at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+2026-12-16T14:22:42.3510695Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+2026-12-16T14:22:42.3511279Z       at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+2026-12-16T14:22:42.3511898Z       at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+2026-12-16T14:22:42.3512466Z       at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+2026-12-16T14:22:42.3513002Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+2026-12-16T14:22:42.3513597Z       at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+2026-12-16T14:22:42.3514230Z       at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+2026-12-16T14:22:42.3514846Z       at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+2026-12-16T14:22:42.3515439Z       at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+2026-12-16T14:22:42.3516061Z       at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+2026-12-16T14:22:42.3516683Z       at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+2026-12-16T14:22:42.3517281Z       at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+2026-12-16T14:22:42.3517968Z       at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+2026-12-16T14:22:42.3518614Z       at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+2026-12-16T14:22:42.3519471Z       at act (node_modules/react/cjs/react.development.js:2582:11)
+2026-12-16T14:22:42.3519958Z       at node_modules/@testing-library/react/dist/act-compat.js:46:25
+2026-12-16T14:22:42.3520483Z       at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+2026-12-16T14:22:42.3521011Z       at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+2026-12-16T14:22:42.3521620Z       at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:324:33)
+2026-12-16T14:22:42.3521997Z 
+2026-12-16T14:22:42.3522091Z     console.warn
+2026-12-16T14:22:42.3522433Z       The width(0) and height(0) of chart should be greater than 0,
+2026-12-16T14:22:42.3522979Z              please check the style of container, or the props width(100%) and height(100%),
+2026-12-16T14:22:42.3523613Z              or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+2026-12-16T14:22:42.3524079Z              height and width.
+2026-12-16T14:22:42.3524248Z 
+2026-12-16T14:22:42.3524935Z     [0m [90m 337 |[39m describe([32m"SVIS-07: EdaFeatureSelectionOverview — ассоциация ≠ причинность, честный VIF"[39m[33m,[39m () [33m=>[39m {
+2026-12-16T14:22:42.3525840Z      [90m 338 |[39m   it([32m"association note visible and honest"[39m[33m,[39m () [33m=>[39m {
+2026-12-16T14:22:42.3526405Z     [31m[1m>[22m[39m[90m 339 |[39m     render(
+2026-12-16T14:22:42.3526800Z      [90m     |[39m           [31m[1m^[22m[39m
+2026-12-16T14:22:42.3527275Z      [90m 340 |[39m       [33m<[39m[33mEdaFeatureSelectionOverview[39m
+2026-12-16T14:22:42.3528239Z      [90m 341 |[39m         profile[33m=[39m{[33mFEATURE_SELECT[39m} loading[33m=[39m{[36mfalse[39m} error[33m=[39m{[36mnull[39m} noDataset[33m=[39m{[36mfalse[39m}
+2026-12-16T14:22:42.3530114Z      [90m 342 |[39m         parameters[33m=[39m{{ alpha[33m:[39m [35m0.05[39m[33m,[39m maxLag[33m:[39m [35m3[39m[33m,[39m correlationThreshold[33m:[39m [35m0.3[39m[33m,[39m vifThreshold[33m:[39m [35m10[39m[33m,[39m differenceOrder[33m:[39m [35m0[39m }}[0m
+2026-12-16T14:22:42.3530999Z 
+2026-12-16T14:22:42.3531215Z       at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+2026-12-16T14:22:42.3531723Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+2026-12-16T14:22:42.3532309Z       at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+2026-12-16T14:22:42.3532920Z       at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+2026-12-16T14:22:42.3533479Z       at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+2026-12-16T14:22:42.3534004Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+2026-12-16T14:22:42.3534595Z       at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+2026-12-16T14:22:42.3535239Z       at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+2026-12-16T14:22:42.3535855Z       at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+2026-12-16T14:22:42.3536441Z       at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+2026-12-16T14:22:42.3537069Z       at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+2026-12-16T14:22:42.3537692Z       at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+2026-12-16T14:22:42.3538294Z       at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+2026-12-16T14:22:42.3539097Z       at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+2026-12-16T14:22:42.3539753Z       at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+2026-12-16T14:22:42.3540267Z       at act (node_modules/react/cjs/react.development.js:2582:11)
+2026-12-16T14:22:42.3540759Z       at node_modules/@testing-library/react/dist/act-compat.js:46:25
+2026-12-16T14:22:42.3541497Z       at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+2026-12-16T14:22:42.3542023Z       at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+2026-12-16T14:22:42.3542789Z       at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:339:11)
+2026-12-16T14:22:42.3543415Z 
+2026-12-16T14:22:42.3543568Z     console.warn
+2026-12-16T14:22:42.3543917Z       The width(0) and height(0) of chart should be greater than 0,
+2026-12-16T14:22:42.3544470Z              please check the style of container, or the props width(100%) and height(100%),
+2026-12-16T14:22:42.3545105Z              or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+2026-12-16T14:22:42.3545589Z              height and width.
+2026-12-16T14:22:42.3545752Z 
+2026-12-16T14:22:42.3546384Z     [0m [90m 351 |[39m   it([32m"SVIS-10 matrix keeps missing cells distinct from zero after switching method"[39m[33m,[39m () [33m=>[39m {
+2026-12-16T14:22:42.3549565Z      [90m 352 |[39m     [36mconst[39m profile [33m=[39m {[33m...[39m[33mFEATURE_SELECT[39m[33m,[39m correlation_matrix[33m:[39m[{row[33m:[39m[32m"A"[39m[33m,[39mcolumn[33m:[39m[32m"A"[39m[33m,[39mpearson[33m:[39m[35m1[39m[33m,[39mspearman[33m:[39m[35m1[39m}[33m,[39m{row[33m:[39m[32m"B"[39m[33m,[39mcolumn[33m:[39m[32m"B"[39m[33m,[39mpearson[33m:[39m[35m1[39m[33m,[39mspearman[33m:[39m[35m1[39m}[33m,[39m{row[33m:[39m[32m"A"[39m[33m,[39mcolumn[33m:[39m[32m"B"[39m[33m,[39mpearson[33m:[39m[33m-[39m[35m0.2[39m[33m,[39mspearman[33m:[39m[35m0.6[39m}]}[33m;[39m
+2026-12-16T14:22:42.3553841Z     [31m[1m>[22m[39m[90m 353 |[39m     [36mconst[39m {container} [33m=[39m render([33m<[39m[33mEdaFeatureSelectionOverview[39m profile[33m=[39m{profile} loading[33m=[39m{[36mfalse[39m} error[33m=[39m{[36mnull[39m} noDataset[33m=[39m{[36mfalse[39m} parameters[33m=[39m{{alpha[33m:[39m[35m0.05[39m[33m,[39mmaxLag[33m:[39m[35m3[39m[33m,[39mcorrelationThreshold[33m:[39m[35m0.3[39m[33m,[39mvifThreshold[33m:[39m[35m10[39m[33m,[39mdifferenceOrder[33m:[39m[35m0[39m}} onParametersChange[33m=[39m{()[33m=>[39m{}} [33m/[39m[33m>[39m)[33m;[39m
+2026-12-16T14:22:42.3555878Z      [90m     |[39m                               [31m[1m^[22m[39m
+2026-12-16T14:22:42.3556708Z      [90m 354 |[39m     fireEvent[33m.[39mclick(screen[33m.[39mgetByRole([32m"tab"[39m[33m,[39m {name[33m:[39m[32m"Матрица"[39m}))[33m;[39m
+2026-12-16T14:22:42.3557735Z      [90m 355 |[39m     expect(container[33m.[39mquerySelector([32m'[title="B × A: —"]'[39m))[33m.[39mtoBeInTheDocument()[33m;[39m
+2026-12-16T14:22:42.3558642Z      [90m 356 |[39m     [90m// NA tile is light in either theme: text uses the canonical light axis role.[39m[0m
+2026-12-16T14:22:42.3559194Z 
+2026-12-16T14:22:42.3559415Z       at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+2026-12-16T14:22:42.3559924Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+2026-12-16T14:22:42.3560510Z       at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+2026-12-16T14:22:42.3561120Z       at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+2026-12-16T14:22:42.3561682Z       at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+2026-12-16T14:22:42.3562210Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+2026-12-16T14:22:42.3562796Z       at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+2026-12-16T14:22:42.3563439Z       at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+2026-12-16T14:22:42.3564048Z       at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+2026-12-16T14:22:42.3564633Z       at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+2026-12-16T14:22:42.3565267Z       at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+2026-12-16T14:22:42.3566031Z       at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+2026-12-16T14:22:42.3566656Z       at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+2026-12-16T14:22:42.3567349Z       at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+2026-12-16T14:22:42.3568011Z       at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+2026-12-16T14:22:42.3568596Z       at act (node_modules/react/cjs/react.development.js:2582:11)
+2026-12-16T14:22:42.3569185Z       at node_modules/@testing-library/react/dist/act-compat.js:46:25
+2026-12-16T14:22:42.3569711Z       at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+2026-12-16T14:22:42.3570252Z       at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+2026-12-16T14:22:42.3570855Z       at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:353:31)
+2026-12-16T14:22:42.3571236Z 
+2026-12-16T14:22:42.3571330Z     console.warn
+2026-12-16T14:22:42.3571682Z       The width(0) and height(0) of chart should be greater than 0,
+2026-12-16T14:22:42.3572232Z              please check the style of container, or the props width(100%) and height(100%),
+2026-12-16T14:22:42.3572865Z              or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+2026-12-16T14:22:42.3573340Z              height and width.
+2026-12-16T14:22:42.3573503Z 
+2026-12-16T14:22:42.3573652Z     [0m [90m 365 |[39m
+2026-12-16T14:22:42.3574267Z      [90m 366 |[39m   it([32m"VIF infinite honest clamp and p-value extremes honest"[39m[33m,[39m () [33m=>[39m {
+2026-12-16T14:22:42.3575020Z     [31m[1m>[22m[39m[90m 367 |[39m     [36mconst[39m { container } [33m=[39m render(
+2026-12-16T14:22:42.3575689Z      [90m     |[39m                                 [31m[1m^[22m[39m
+2026-12-16T14:22:42.3576214Z      [90m 368 |[39m       [33m<[39m[33mEdaFeatureSelectionOverview[39m
+2026-12-16T14:22:42.3577159Z      [90m 369 |[39m         profile[33m=[39m{[33mFEATURE_SELECT[39m} loading[33m=[39m{[36mfalse[39m} error[33m=[39m{[36mnull[39m} noDataset[33m=[39m{[36mfalse[39m}
+2026-12-16T14:22:42.3578816Z      [90m 370 |[39m         parameters[33m=[39m{{ alpha[33m:[39m [35m0.05[39m[33m,[39m maxLag[33m:[39m [35m3[39m[33m,[39m correlationThreshold[33m:[39m [35m0.3[39m[33m,[39m vifThreshold[33m:[39m [35m10[39m[33m,[39m differenceOrder[33m:[39m [35m0[39m }}[0m
+2026-12-16T14:22:42.3579782Z 
+2026-12-16T14:22:42.3579996Z       at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+2026-12-16T14:22:42.3580507Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+2026-12-16T14:22:42.3581093Z       at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+2026-12-16T14:22:42.3581707Z       at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+2026-12-16T14:22:42.3582270Z       at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+2026-12-16T14:22:42.3582796Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+2026-12-16T14:22:42.3583383Z       at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+2026-12-16T14:22:42.3584026Z       at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+2026-12-16T14:22:42.3584633Z       at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+2026-12-16T14:22:42.3585222Z       at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+2026-12-16T14:22:42.3585843Z       at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+2026-12-16T14:22:42.3586473Z       at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+2026-12-16T14:22:42.3587074Z       at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+2026-12-16T14:22:42.3587894Z       at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+2026-12-16T14:22:42.3588541Z       at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+2026-12-16T14:22:42.3589173Z       at act (node_modules/react/cjs/react.development.js:2582:11)
+2026-12-16T14:22:42.3589664Z       at node_modules/@testing-library/react/dist/act-compat.js:46:25
+2026-12-16T14:22:42.3590186Z       at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+2026-12-16T14:22:42.3590710Z       at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+2026-12-16T14:22:42.3591322Z       at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:367:33)
+2026-12-16T14:22:42.3591700Z 
+2026-12-16T14:22:42.3591792Z     console.warn
+2026-12-16T14:22:42.3592142Z       The width(0) and height(0) of chart should be greater than 0,
+2026-12-16T14:22:42.3592688Z              please check the style of container, or the props width(100%) and height(100%),
+2026-12-16T14:22:42.3593326Z              or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+2026-12-16T14:22:42.3593797Z              height and width.
+2026-12-16T14:22:42.3593959Z 
+2026-12-16T14:22:42.3594209Z     [0m [90m 372 |[39m       [33m/[39m[33m>[39m[33m,[39m
+2026-12-16T14:22:42.3594595Z      [90m 373 |[39m     )[33m;[39m
+2026-12-16T14:22:42.3595436Z     [31m[1m>[22m[39m[90m 374 |[39m     fireEvent[33m.[39mclick(screen[33m.[39mgetByRole([32m"tab"[39m[33m,[39m { name[33m:[39m [32m"VIF"[39m }))[33m;[39m
+2026-12-16T14:22:42.3596170Z      [90m     |[39m               [31m[1m^[22m[39m
+2026-12-16T14:22:42.3597137Z      [90m 375 |[39m     expect(screen[33m.[39mgetByTestId([32m"eda-vif-clamp-note"[39m))[33m.[39mtoHaveTextContent([32m"∞"[39m)[33m;[39m
+2026-12-16T14:22:42.3598128Z      [90m 376 |[39m     expect(screen[33m.[39mgetByTestId([32m"eda-vif-clamp-note"[39m))[33m.[39mtoHaveTextContent(
+2026-12-16T14:22:42.3598804Z      [90m 377 |[39m       [32m"2×порога (10)"[39m[33m,[39m[0m
+2026-12-16T14:22:42.3599181Z 
+2026-12-16T14:22:42.3599395Z       at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+2026-12-16T14:22:42.3599898Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+2026-12-16T14:22:42.3600474Z       at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+2026-12-16T14:22:42.3601084Z       at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+2026-12-16T14:22:42.3601642Z       at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+2026-12-16T14:22:42.3602163Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+2026-12-16T14:22:42.3602754Z       at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+2026-12-16T14:22:42.3603388Z       at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+2026-12-16T14:22:42.3604001Z       at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+2026-12-16T14:22:42.3604592Z       at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+2026-12-16T14:22:42.3605221Z       at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+2026-12-16T14:22:42.3605848Z       at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+2026-12-16T14:22:42.3606451Z       at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+2026-12-16T14:22:42.3607136Z       at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+2026-12-16T14:22:42.3607789Z       at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+2026-12-16T14:22:42.3608303Z       at act (node_modules/react/cjs/react.development.js:2582:11)
+2026-12-16T14:22:42.3608786Z       at node_modules/@testing-library/react/dist/act-compat.js:46:25
+2026-12-16T14:22:42.3609455Z       at Object.eventWrapper (node_modules/@testing-library/react/dist/pure.js:106:28)
+2026-12-16T14:22:42.3610164Z       at fireEvent (node_modules/@testing-library/dom/dist/events.js:12:35)
+2026-12-16T14:22:42.3610820Z       at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/dom/dist/events.js:110:36)
+2026-12-16T14:22:42.3611603Z       at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+2026-12-16T14:22:42.3612344Z       at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:374:15)
+2026-12-16T14:22:42.3612725Z 
+2026-12-16T14:22:42.3612823Z     console.warn
+2026-12-16T14:22:42.3613163Z       The width(0) and height(0) of chart should be greater than 0,
+2026-12-16T14:22:42.3613711Z              please check the style of container, or the props width(100%) and height(100%),
+2026-12-16T14:22:42.3614353Z              or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+2026-12-16T14:22:42.3614819Z              height and width.
+2026-12-16T14:22:42.3614994Z 
+2026-12-16T14:22:42.3615570Z     [0m [90m 385 |[39m describe([32m"SVIS-07: EdaDistributionOverview — bins и p-value extremes"[39m[33m,[39m () [33m=>[39m {
+2026-12-16T14:22:42.3616439Z      [90m 386 |[39m   it([32m"adjusted bins line and units honest"[39m[33m,[39m () [33m=>[39m {
+2026-12-16T14:22:42.3616980Z     [31m[1m>[22m[39m[90m 387 |[39m     render(
+2026-12-16T14:22:42.3617384Z      [90m     |[39m           [31m[1m^[22m[39m
+2026-12-16T14:22:42.3617844Z      [90m 388 |[39m       [33m<[39m[33mEdaDistributionOverview[39m
+2026-12-16T14:22:42.3618769Z      [90m 389 |[39m         profile[33m=[39m{[33mDISTRIBUTION[39m} loading[33m=[39m{[36mfalse[39m} error[33m=[39m{[36mnull[39m} noDataset[33m=[39m{[36mfalse[39m}
+2026-12-16T14:22:42.3620034Z      [90m 390 |[39m         parameters[33m=[39m{{ alpha[33m:[39m [35m0.05[39m[33m,[39m bins[33m:[39m [35m20[39m }}[0m
+2026-12-16T14:22:42.3620460Z 
+2026-12-16T14:22:42.3620674Z       at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+2026-12-16T14:22:42.3621190Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+2026-12-16T14:22:42.3621762Z       at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+2026-12-16T14:22:42.3622367Z       at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+2026-12-16T14:22:42.3622933Z       at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+2026-12-16T14:22:42.3623449Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+2026-12-16T14:22:42.3624037Z       at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+2026-12-16T14:22:42.3624680Z       at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+2026-12-16T14:22:42.3625293Z       at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+2026-12-16T14:22:42.3625889Z       at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+2026-12-16T14:22:42.3626516Z       at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+2026-12-16T14:22:42.3627136Z       at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+2026-12-16T14:22:42.3627750Z       at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+2026-12-16T14:22:42.3628434Z       at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+2026-12-16T14:22:42.3629214Z       at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+2026-12-16T14:22:42.3629730Z       at act (node_modules/react/cjs/react.development.js:2582:11)
+2026-12-16T14:22:42.3630213Z       at node_modules/@testing-library/react/dist/act-compat.js:46:25
+2026-12-16T14:22:42.3630735Z       at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+2026-12-16T14:22:42.3631267Z       at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+2026-12-16T14:22:42.3631997Z       at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:387:11)
+2026-12-16T14:22:42.3632376Z 
+2026-12-16T14:22:42.3632475Z     console.warn
+2026-12-16T14:22:42.3632812Z       The width(0) and height(0) of chart should be greater than 0,
+2026-12-16T14:22:42.3633359Z              please check the style of container, or the props width(100%) and height(100%),
+2026-12-16T14:22:42.3633997Z              or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+2026-12-16T14:22:42.3634460Z              height and width.
+2026-12-16T14:22:42.3634629Z 
+2026-12-16T14:22:42.3634817Z     [0m [90m 407 |[39m       }][33m,[39m
+2026-12-16T14:22:42.3635174Z      [90m 408 |[39m     }[33m;[39m
+2026-12-16T14:22:42.3635681Z     [31m[1m>[22m[39m[90m 409 |[39m     [36mconst[39m { container } [33m=[39m render(
+2026-12-16T14:22:42.3636227Z      [90m     |[39m                                 [31m[1m^[22m[39m
+2026-12-16T14:22:42.3636729Z      [90m 410 |[39m       [33m<[39m[33mEdaDistributionOverview[39m
+2026-12-16T14:22:42.3637577Z      [90m 411 |[39m         profile[33m=[39m{tiny} loading[33m=[39m{[36mfalse[39m} error[33m=[39m{[36mnull[39m} noDataset[33m=[39m{[36mfalse[39m}
+2026-12-16T14:22:42.3638546Z      [90m 412 |[39m         parameters[33m=[39m{{ alpha[33m:[39m [35m0.05[39m[33m,[39m bins[33m:[39m [35m20[39m }}[0m
+2026-12-16T14:22:42.3638953Z 
+2026-12-16T14:22:42.3639299Z       at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+2026-12-16T14:22:42.3639808Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+2026-12-16T14:22:42.3640389Z       at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+2026-12-16T14:22:42.3641115Z       at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+2026-12-16T14:22:42.3641684Z       at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+2026-12-16T14:22:42.3642215Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+2026-12-16T14:22:42.3642800Z       at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+2026-12-16T14:22:42.3643429Z       at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+2026-12-16T14:22:42.3644042Z       at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+2026-12-16T14:22:42.3644630Z       at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+2026-12-16T14:22:42.3645250Z       at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+2026-12-16T14:22:42.3645879Z       at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+2026-12-16T14:22:42.3646484Z       at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+2026-12-16T14:22:42.3647173Z       at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+2026-12-16T14:22:42.3647864Z       at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+2026-12-16T14:22:42.3648373Z       at act (node_modules/react/cjs/react.development.js:2582:11)
+2026-12-16T14:22:42.3648856Z       at node_modules/@testing-library/react/dist/act-compat.js:46:25
+2026-12-16T14:22:42.3649476Z       at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+2026-12-16T14:22:42.3650001Z       at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+2026-12-16T14:22:42.3650605Z       at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:409:33)
+2026-12-16T14:22:42.3650979Z 
+2026-12-16T14:22:42.3651071Z     console.warn
+2026-12-16T14:22:42.3651412Z       The width(0) and height(0) of chart should be greater than 0,
+2026-12-16T14:22:42.3651964Z              please check the style of container, or the props width(100%) and height(100%),
+2026-12-16T14:22:42.3652594Z              or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+2026-12-16T14:22:42.3653188Z              height and width.
+2026-12-16T14:22:42.3653352Z 
+2026-12-16T14:22:42.3654415Z     [0m [90m 421 |[39m describe([32m"SVIS-07: EdaStationarityOverview — оси value-графиков с единицами"[39m[33m,[39m () [33m=>[39m {
+2026-12-16T14:22:42.3655326Z      [90m 422 |[39m   it([32m"units subtitle and honest p formatting"[39m[33m,[39m () [33m=>[39m {
+2026-12-16T14:22:42.3656027Z     [31m[1m>[22m[39m[90m 423 |[39m     [36mconst[39m { container } [33m=[39m render(
+2026-12-16T14:22:42.3656582Z      [90m     |[39m                                 [31m[1m^[22m[39m
+2026-12-16T14:22:42.3657083Z      [90m 424 |[39m       [33m<[39m[33mEdaStationarityOverview[39m
+2026-12-16T14:22:42.3658019Z      [90m 425 |[39m         profile[33m=[39m{[33mSTATIONARITY[39m} loading[33m=[39m{[36mfalse[39m} error[33m=[39m{[36mnull[39m} noDataset[33m=[39m{[36mfalse[39m}
+2026-12-16T14:22:42.3659227Z      [90m 426 |[39m         parameters[33m=[39m{{ alpha[33m:[39m [35m0.05[39m[33m,[39m rollingWindow[33m:[39m [35m12[39m }}[0m
+2026-12-16T14:22:42.3659683Z 
+2026-12-16T14:22:42.3659895Z       at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+2026-12-16T14:22:42.3660410Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+2026-12-16T14:22:42.3660982Z       at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+2026-12-16T14:22:42.3661603Z       at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+2026-12-16T14:22:42.3662168Z       at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+2026-12-16T14:22:42.3662696Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+2026-12-16T14:22:42.3663419Z       at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+2026-12-16T14:22:42.3664070Z       at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+2026-12-16T14:22:42.3664695Z       at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+2026-12-16T14:22:42.3665278Z       at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+2026-12-16T14:22:42.3665908Z       at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+2026-12-16T14:22:42.3666535Z       at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+2026-12-16T14:22:42.3667213Z       at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+2026-12-16T14:22:42.3668194Z       at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+2026-12-16T14:22:42.3669134Z       at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+2026-12-16T14:22:42.3669849Z       at act (node_modules/react/cjs/react.development.js:2582:11)
+2026-12-16T14:22:42.3681008Z       at node_modules/@testing-library/react/dist/act-compat.js:46:25
+2026-12-16T14:22:42.3681607Z       at renderRoot (node_modules/@testing-library/react/dist/pure.js:189:26)
+2026-12-16T14:22:42.3682164Z       at render (node_modules/@testing-library/react/dist/pure.js:291:10)
+2026-12-16T14:22:42.3682783Z       at Object.<anonymous> (packages/ui/components/svis07-eda-source-wiring.test.tsx:423:33)
+2026-12-16T14:22:42.3683168Z 
+2026-12-16T14:22:42.3683275Z     console.warn
+2026-12-16T14:22:42.3683625Z       The width(0) and height(0) of chart should be greater than 0,
+2026-12-16T14:22:42.3684187Z              please check the style of container, or the props width(100%) and height(100%),
+2026-12-16T14:22:42.3684824Z              or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+2026-12-16T14:22:42.3685300Z              height and width.
+2026-12-16T14:22:42.3685473Z 
+2026-12-16T14:22:42.3685688Z       at warn (node_modules/recharts/lib/util/LogUtils.js:22:17)
+2026-12-16T14:22:42.3686194Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:136:24
+2026-12-16T14:22:42.3686965Z       at updateMemo (node_modules/react-dom/cjs/react-dom.development.js:16427:19)
+2026-12-16T14:22:42.3687583Z       at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17067:16)
+2026-12-16T14:22:42.3688147Z       at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+2026-12-16T14:22:42.3688663Z       at node_modules/recharts/lib/component/ResponsiveContainer.js:111:41
+2026-12-16T14:22:42.3689395Z       at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+2026-12-16T14:22:42.3690028Z       at updateForwardRef (node_modules/react-dom/cjs/react-dom.development.js:19245:20)
+2026-12-16T14:22:42.3690630Z       at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21675:16)
+2026-12-16T14:22:42.3691225Z       at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27465:14)
+2026-12-16T14:22:42.3691840Z       at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26599:12)
+2026-12-16T14:22:42.3692468Z       at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26505:5)
+2026-12-16T14:22:42.3693064Z       at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26473:7)
+2026-12-16T14:22:42.3693746Z       at performConcurrentWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:25777:74)
+2026-12-16T14:22:42.3694412Z       at workLoop (node_modules/scheduler/cjs/scheduler.development.js:266:34)
+2026-12-16T14:22:42.3694979Z       at flushWork (node_modules/scheduler/cjs/scheduler.development.js:239:14)
+2026-12-16T14:22:42.3695623Z       at performWorkUntilDeadline (node_modules/scheduler/cjs/scheduler.development.js:533:21)
+2026-12-16T14:22:42.3696314Z       at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+2026-12-16T14:22:42.3696667Z 
+2026-12-16T14:22:42.6231607Z PASS packages/ui/dkt3-chart-vars.test.ts
+2026-12-16T14:22:44.7418580Z PASS apps/print-renderer/src/sharedPresenter.test.tsx
+2026-12-16T14:22:46.1750481Z PASS apps/print-renderer/src/transportCancel.test.ts
+2026-12-16T14:22:46.1751084Z 
+2026-12-16T14:22:46.1769782Z Test Suites: 5 passed, 5 total
+2026-12-16T14:22:46.1770338Z Tests:       71 passed, 71 total
+2026-12-16T14:22:46.1770812Z Snapshots:   0 total
+2026-12-16T14:22:46.1771210Z Time:        12.033 s
+2026-12-16T14:22:46.1773748Z Ran all test suites within paths "apps/print-renderer/src/sharedPresenter.test.tsx", "apps/print-renderer/src/transportCancel.test.ts", "packages/ui/lib/scientificPresenters.test.ts", "packages/ui/components/svis07-eda-source-wiring.test.tsx", "packages/ui/dkt3-chart-vars.test.ts".
+2026-12-16T14:22:46.2251593Z {"ts_level":"info","event":"render_cancelled","renderer_version":"print-renderer/1","request_id":"smoke-cyrillic"}
+2026-12-16T14:22:46.2253249Z {"ts_level":"info","event":"render_ok","renderer_version":"print-renderer/1","request_id":"pgv:djob-87b193f2712f485788c53ad7b05469ba","profile":"figure-landscape","width":2400,"height":1500,"bytes":11,"duration_ms":1,"sha256":"fixture","sanitizer_warnings":0}
+2026-12-16T14:22:46.2255294Z {"ts_level":"info","event":"render_ok","renderer_version":"print-renderer/1","request_id":"pgv:djob-87b193f2712f485788c53ad7b05469ba","profile":"figure-landscape","width":2400,"height":1500,"bytes":11,"duration_ms":1,"sha256":"fixture","sanitizer_warnings":0}
+2026-12-16T14:22:46.2258068Z {"ts_level":"info","event":"render_ok","renderer_version":"print-renderer/1","request_id":"pgv:djob-87b193f2712f485788c53ad7b05469ba","profile":"figure-landscape","width":2400,"height":1500,"bytes":11,"duration_ms":1,"sha256":"fixture","sanitizer_warnings":0}
+2026-12-16T14:22:46.2261918Z {"ts_level":"info","event":"render_ok","renderer_version":"print-renderer/1","request_id":"pgv:djob-87b193f2712f485788c53ad7b05469ba","profile":"figure-landscape","width":2400,"height":1500,"bytes":11,"duration_ms":1,"sha256":"fixture","sanitizer_warnings":0}
+2026-12-16T14:22:46.7261698Z     $ /opt/hostedtoolcache/node/22.23.5/x64/bin/npm run build --workspace=@cisstat/print-renderer
+2026-12-16T14:22:46.8505230Z 
+2026-12-16T14:22:46.8505916Z > @cisstat/print-renderer@0.1.0 build
+2026-12-16T14:22:46.8506420Z > tsc -p tsconfig.build.json
+2026-12-16T14:22:46.8506674Z 
+2026-12-16T14:22:50.8803972Z --- svis-print: PASS (23.9 c)
+2026-12-16T14:22:50.8804442Z 
+2026-12-16T14:22:50.8806902Z === СВОДКА ===
+2026-12-16T14:22:50.8807302Z   PASS  svis-print    23.9 c
+2026-12-16T14:22:50.8807578Z 
+2026-12-16T14:22:50.8807840Z ИТОГ: выбранные гейты зелёные
+2026-12-16T14:22:50.8911282Z ##[group]Run node node_modules/playwright-core/cli.js install --with-deps chromium
+2026-12-16T14:22:50.8911934Z [36;1mnode node_modules/playwright-core/cli.js install --with-deps chromium[0m
+2026-12-16T14:22:50.8955259Z shell: /usr/bin/bash -e {0}
+2026-12-16T14:22:50.8955525Z env:
+2026-12-16T14:22:50.8955731Z   PYTHONUTF8: 1
+2026-12-16T14:22:50.8955963Z   PYTHONIOENCODING: utf-8
+2026-12-16T14:22:50.8956286Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-16T14:22:50.8956742Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-16T14:22:50.8957211Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-16T14:22:50.8957612Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-16T14:22:50.8958013Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-16T14:22:50.8958418Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-16T14:22:50.8958779Z ##[endgroup]
+2026-12-16T14:22:51.1786659Z Installing dependencies...
+2026-12-16T14:22:51.1867014Z Switching to root user to install dependencies...
+2026-12-16T14:22:51.3743956Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-16T14:22:51.3898512Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2026-12-16T14:22:51.4207190Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+2026-12-16T14:22:51.4223410Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+2026-12-16T14:22:51.4357106Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+2026-12-16T14:22:51.4446204Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+2026-12-16T14:22:51.5481922Z Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+2026-12-16T14:22:51.5662514Z Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [977 kB]
+2026-12-16T14:22:51.5783514Z Get:9 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [899 kB]
+2026-12-16T14:22:51.6877727Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1549 kB]
+2026-12-16T14:22:51.6974678Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [329 kB]
+2026-12-16T14:22:51.7020373Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1757 kB]
+2026-12-16T14:22:51.7107798Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [363 kB]
+2026-12-16T14:22:51.7128925Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2082 kB]
+2026-12-16T14:22:51.7254619Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+2026-12-16T14:22:51.7267201Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+2026-12-16T14:22:51.7285131Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [14.9 kB]
+2026-12-16T14:22:51.7528139Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+2026-12-16T14:22:51.8134834Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1313 kB]
+2026-12-16T14:22:51.8642635Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [260 kB]
+2026-12-16T14:22:51.8666861Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1291 kB]
+2026-12-16T14:22:51.8735224Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [274 kB]
+2026-12-16T14:22:51.8767887Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]
+2026-12-16T14:22:51.8892082Z Get:24 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]
+2026-12-16T14:22:51.8901843Z Get:25 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+2026-12-16T14:22:51.8916968Z Get:26 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+2026-12-16T14:23:03.2297444Z Fetched 14.6 MB in 2s (9701 kB/s)
+2026-12-16T14:23:05.0708141Z Reading package lists...
+2026-12-16T14:23:05.1117121Z Reading package lists...
+2026-12-16T14:23:05.4274452Z Building dependency tree...
+2026-12-16T14:23:05.4281750Z Reading state information...
+2026-12-16T14:23:05.5738054Z libatk-bridge2.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-16T14:23:05.5739296Z libatk-bridge2.0-0t64 set to manually installed.
+2026-12-16T14:23:05.5740045Z libatk1.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-16T14:23:05.5740620Z libatk1.0-0t64 set to manually installed.
+2026-12-16T14:23:05.5741204Z libatspi2.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-16T14:23:05.5741774Z libatspi2.0-0t64 set to manually installed.
+2026-12-16T14:23:05.5742313Z libcairo2 is already the newest version (1.18.0-3build1).
+2026-12-16T14:23:05.5742853Z libcairo2 set to manually installed.
+2026-12-16T14:23:05.5743432Z libdrm2 is already the newest version (2.4.125-1ubuntu0.1~24.04.2).
+2026-12-16T14:23:05.5743918Z libdrm2 set to manually installed.
+2026-12-16T14:23:05.5744399Z libgbm1 is already the newest version (25.2.8-0ubuntu0.24.04.5).
+2026-12-16T14:23:05.5744860Z libgbm1 set to manually installed.
+2026-12-16T14:23:05.5745345Z libglib2.0-0t64 is already the newest version (2.80.0-6ubuntu3.10).
+2026-12-16T14:23:05.5746079Z libglib2.0-0t64 set to manually installed.
+2026-12-16T14:23:05.5746833Z libnspr4 is already the newest version (2:4.35-1.1build1).
+2026-12-16T14:23:05.5747358Z libnspr4 set to manually installed.
+2026-12-16T14:23:05.5747818Z libnss3 is already the newest version (2:3.98-1ubuntu0.3).
+2026-12-16T14:23:05.5748255Z libnss3 set to manually installed.
+2026-12-16T14:23:05.5748708Z libx11-6 is already the newest version (2:1.8.7-1ubuntu0.1).
+2026-12-16T14:23:05.5749393Z libx11-6 set to manually installed.
+2026-12-16T14:23:05.5749835Z libxcb1 is already the newest version (1.15-1ubuntu2).
+2026-12-16T14:23:05.5750260Z libxcb1 set to manually installed.
+2026-12-16T14:23:05.5750739Z libxcomposite1 is already the newest version (1:0.4.5-1build3).
+2026-12-16T14:23:05.5751220Z libxcomposite1 set to manually installed.
+2026-12-16T14:23:05.5751705Z libxdamage1 is already the newest version (1:1.1.6-1build1).
+2026-12-16T14:23:05.5752459Z libxdamage1 set to manually installed.
+2026-12-16T14:23:05.5753100Z libxext6 is already the newest version (2:1.3.4-1build2).
+2026-12-16T14:23:05.5753532Z libxext6 set to manually installed.
+2026-12-16T14:23:05.5753961Z libxfixes3 is already the newest version (1:6.0.0-2build1).
+2026-12-16T14:23:05.5754371Z libxfixes3 set to manually installed.
+2026-12-16T14:23:05.5754790Z libxkbcommon0 is already the newest version (1.6.0-1build1).
+2026-12-16T14:23:05.5755203Z libxkbcommon0 set to manually installed.
+2026-12-16T14:23:05.5755628Z libxrandr2 is already the newest version (2:1.5.2-2build1).
+2026-12-16T14:23:05.5756029Z libxrandr2 set to manually installed.
+2026-12-16T14:23:05.5756441Z xvfb is already the newest version (2:21.1.12-1ubuntu1.9).
+2026-12-16T14:23:05.5757007Z fonts-noto-color-emoji is already the newest version (2.047-0ubuntu0.24.04.1).
+2026-12-16T14:23:05.5757585Z libfontconfig1 is already the newest version (2.15.0-1.1ubuntu2).
+2026-12-16T14:23:05.5758016Z libfontconfig1 set to manually installed.
+2026-12-16T14:23:05.5758485Z libfreetype6 is already the newest version (2.13.2+dfsg-1ubuntu0.2).
+2026-12-16T14:23:05.5758923Z libfreetype6 set to manually installed.
+2026-12-16T14:23:05.5759668Z fonts-liberation is already the newest version (1:2.1.5-3).
+2026-12-16T14:23:05.5760464Z fonts-liberation set to manually installed.
+2026-12-16T14:23:05.5760890Z The following additional packages will be installed:
+2026-12-16T14:23:05.5761396Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+2026-12-16T14:23:05.5761996Z   dbus-user-session libasound2-data libpangocairo-1.0-0 libpangoft2-1.0-0
+2026-12-16T14:23:05.5762616Z   xfonts-encodings xfonts-utils
+2026-12-16T14:23:05.5762912Z Suggested packages:
+2026-12-16T14:23:05.5763207Z   alsa-utils libasound2-plugins cups-common
+2026-12-16T14:23:05.5763529Z Recommended packages:
+2026-12-16T14:23:05.5763927Z   fonts-ipafont-mincho fonts-tlwg-loma alsa-ucm-conf alsa-topology-conf
+2026-12-16T14:23:06.3275374Z The following NEW packages will be installed:
+2026-12-16T14:23:06.3276459Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+2026-12-16T14:23:06.3287472Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+2026-12-16T14:23:06.3288018Z   xfonts-utils
+2026-12-16T14:23:06.3292540Z The following packages will be upgraded:
+2026-12-16T14:23:06.3293154Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+2026-12-16T14:23:06.3295871Z   dbus-user-session libasound2-data libasound2t64 libcups2t64 libdbus-1-3
+2026-12-16T14:23:06.3302266Z   libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0
+2026-12-16T14:23:06.3571348Z 13 upgraded, 9 newly installed, 0 to remove and 182 not upgraded.
+2026-12-16T14:23:06.3571852Z Need to get 22.7 MB of archives.
+2026-12-16T14:23:06.3572314Z After this operation, 79.6 MB of additional disk space will be used.
+2026-12-16T14:23:06.3572844Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-16T14:23:06.3813757Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-ipafont-gothic all 00303-21ubuntu1 [3513 kB]
+2026-12-16T14:23:06.4095068Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-system-bus-common all 1.14.10-4ubuntu4.2 [82.4 kB]
+2026-12-16T14:23:06.4115282Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-session-bus-common all 1.14.10-4ubuntu4.2 [81.2 kB]
+2026-12-16T14:23:06.4134650Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-user-session amd64 1.14.10-4ubuntu4.2 [9968 B]
+2026-12-16T14:23:06.4151230Z Get:6 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-daemon amd64 1.14.10-4ubuntu4.2 [118 kB]
+2026-12-16T14:23:06.4173218Z Get:7 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-bin amd64 1.14.10-4ubuntu4.2 [39.3 kB]
+2026-12-16T14:23:06.4191254Z Get:8 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus amd64 1.14.10-4ubuntu4.2 [24.3 kB]
+2026-12-16T14:23:06.4211349Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libdbus-1-3 amd64 1.14.10-4ubuntu4.2 [211 kB]
+2026-12-16T14:23:06.4239705Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 fonts-freefont-ttf all 20211204+svn4273-2 [5641 kB]
+2026-12-16T14:23:06.4586435Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-tlwg-loma-otf all 1:0.7.3-1 [107 kB]
+2026-12-16T14:23:06.4608730Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-unifont all 1:15.1.01-1build1 [2993 kB]
+2026-12-16T14:23:06.4833052Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-wqy-zenhei all 0.9.45-8 [7472 kB]
+2026-12-16T14:23:06.5449821Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2t64 amd64 1.2.11-1ubuntu0.6 [397 kB]
+2026-12-16T14:23:06.5507172Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2-data all 1.2.11-1ubuntu0.6 [21.8 kB]
+2026-12-16T14:23:06.5529577Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 libcups2t64 amd64 2.4.7-1.2ubuntu7.17 [275 kB]
+2026-12-16T14:23:06.5588325Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 libpangocairo-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [28.8 kB]
+2026-12-16T14:23:06.5608070Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 libpangoft2-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [42.6 kB]
+2026-12-16T14:23:06.5628075Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 libpango-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [232 kB]
+2026-12-16T14:23:06.6123385Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-encodings all 1:1.0.5-0ubuntu2 [578 kB]
+2026-12-16T14:23:06.6219870Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-utils amd64 1:7.7+6build3 [94.4 kB]
+2026-12-16T14:23:06.6244546Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 xfonts-cyrillic all 1:1.0.5+nmu1 [384 kB]
+2026-12-16T14:23:06.6312550Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-scalable all 1:1.0.3-1.3 [304 kB]
+2026-12-16T14:23:06.9555765Z Fetched 22.7 MB in 0s (76.5 MB/s)
+2026-12-16T14:23:07.0174194Z Selecting previously unselected package fonts-ipafont-gothic.
+2026-12-16T14:23:07.0554615Z (Reading database ... 
+2026-12-16T14:23:07.0555096Z (Reading database ... 5%
+2026-12-16T14:23:07.0555624Z (Reading database ... 10%
+2026-12-16T14:23:07.0555973Z (Reading database ... 15%
+2026-12-16T14:23:07.0556309Z (Reading database ... 20%
+2026-12-16T14:23:07.0556641Z (Reading database ... 25%
+2026-12-16T14:23:07.0556976Z (Reading database ... 30%
+2026-12-16T14:23:07.0557326Z (Reading database ... 35%
+2026-12-16T14:23:07.0557663Z (Reading database ... 40%
+2026-12-16T14:23:07.0558002Z (Reading database ... 45%
+2026-12-16T14:23:07.0558332Z (Reading database ... 50%
+2026-12-16T14:23:07.1070729Z (Reading database ... 55%
+2026-12-16T14:23:07.6467779Z (Reading database ... 60%
+2026-12-16T14:23:07.9938510Z (Reading database ... 65%
+2026-12-16T14:23:08.4094248Z (Reading database ... 70%
+2026-12-16T14:23:08.8217377Z (Reading database ... 75%
+2026-12-16T14:23:09.5240218Z (Reading database ... 80%
+2026-12-16T14:23:10.5789446Z (Reading database ... 85%
+2026-12-16T14:23:11.5151159Z (Reading database ... 90%
+2026-12-16T14:23:12.4152165Z (Reading database ... 95%
+2026-12-16T14:23:12.4152723Z (Reading database ... 100%
+2026-12-16T14:23:12.4153334Z (Reading database ... 217194 files and directories currently installed.)
+2026-12-16T14:23:12.4199710Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-21ubuntu1_all.deb ...
+2026-12-16T14:23:12.4302167Z Unpacking fonts-ipafont-gothic (00303-21ubuntu1) ...
+2026-12-16T14:23:12.6847043Z Preparing to unpack .../01-dbus-system-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+2026-12-16T14:23:12.6863051Z Unpacking dbus-system-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-16T14:23:12.7351947Z Preparing to unpack .../02-dbus-session-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+2026-12-16T14:23:12.7369832Z Unpacking dbus-session-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-16T14:23:12.7750675Z Preparing to unpack .../03-dbus-user-session_1.14.10-4ubuntu4.2_amd64.deb ...
+2026-12-16T14:23:12.7768069Z Unpacking dbus-user-session (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-16T14:23:12.8228258Z Preparing to unpack .../04-dbus-daemon_1.14.10-4ubuntu4.2_amd64.deb ...
+2026-12-16T14:23:12.8246619Z Unpacking dbus-daemon (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-16T14:23:12.8932585Z Preparing to unpack .../05-dbus-bin_1.14.10-4ubuntu4.2_amd64.deb ...
+2026-12-16T14:23:12.8949615Z Unpacking dbus-bin (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-16T14:23:12.9649798Z Preparing to unpack .../06-dbus_1.14.10-4ubuntu4.2_amd64.deb ...
+2026-12-16T14:23:12.9730980Z Unpacking dbus (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-16T14:23:13.0237751Z Preparing to unpack .../07-libdbus-1-3_1.14.10-4ubuntu4.2_amd64.deb ...
+2026-12-16T14:23:13.0280126Z Unpacking libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-16T14:23:13.0536086Z Selecting previously unselected package fonts-freefont-ttf.
+2026-12-16T14:23:13.0680628Z Preparing to unpack .../08-fonts-freefont-ttf_20211204+svn4273-2_all.deb ...
+2026-12-16T14:23:13.0687447Z Unpacking fonts-freefont-ttf (20211204+svn4273-2) ...
+2026-12-16T14:23:13.1555525Z Selecting previously unselected package fonts-tlwg-loma-otf.
+2026-12-16T14:23:13.1696427Z Preparing to unpack .../09-fonts-tlwg-loma-otf_1%3a0.7.3-1_all.deb ...
+2026-12-16T14:23:13.1704201Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1) ...
+2026-12-16T14:23:13.1931769Z Selecting previously unselected package fonts-unifont.
+2026-12-16T14:23:13.2071167Z Preparing to unpack .../10-fonts-unifont_1%3a15.1.01-1build1_all.deb ...
+2026-12-16T14:23:13.2077493Z Unpacking fonts-unifont (1:15.1.01-1build1) ...
+2026-12-16T14:23:13.3175605Z Selecting previously unselected package fonts-wqy-zenhei.
+2026-12-16T14:23:13.3317540Z Preparing to unpack .../11-fonts-wqy-zenhei_0.9.45-8_all.deb ...
+2026-12-16T14:23:13.3424833Z Unpacking fonts-wqy-zenhei (0.9.45-8) ...
+2026-12-16T14:23:13.8349642Z Preparing to unpack .../12-libasound2t64_1.2.11-1ubuntu0.6_amd64.deb ...
+2026-12-16T14:23:13.8443280Z Unpacking libasound2t64:amd64 (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+2026-12-16T14:23:13.8982404Z Preparing to unpack .../13-libasound2-data_1.2.11-1ubuntu0.6_all.deb ...
+2026-12-16T14:23:13.8999829Z Unpacking libasound2-data (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+2026-12-16T14:23:13.9880450Z Preparing to unpack .../14-libcups2t64_2.4.7-1.2ubuntu7.17_amd64.deb ...
+2026-12-16T14:23:13.9902152Z Unpacking libcups2t64:amd64 (2.4.7-1.2ubuntu7.17) over (2.4.7-1.2ubuntu7.14) ...
+2026-12-16T14:23:14.0388096Z Preparing to unpack .../15-libpangocairo-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+2026-12-16T14:23:14.0410239Z Unpacking libpangocairo-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+2026-12-16T14:23:14.0939346Z Preparing to unpack .../16-libpangoft2-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+2026-12-16T14:23:14.1028550Z Unpacking libpangoft2-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+2026-12-16T14:23:14.1490896Z Preparing to unpack .../17-libpango-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+2026-12-16T14:23:14.1585140Z Unpacking libpango-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+2026-12-16T14:23:14.1834140Z Selecting previously unselected package xfonts-encodings.
+2026-12-16T14:23:14.1976951Z Preparing to unpack .../18-xfonts-encodings_1%3a1.0.5-0ubuntu2_all.deb ...
+2026-12-16T14:23:14.1982947Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu2) ...
+2026-12-16T14:23:14.2285804Z Selecting previously unselected package xfonts-utils.
+2026-12-16T14:23:14.2430004Z Preparing to unpack .../19-xfonts-utils_1%3a7.7+6build3_amd64.deb ...
+2026-12-16T14:23:14.2437913Z Unpacking xfonts-utils (1:7.7+6build3) ...
+2026-12-16T14:23:14.2980939Z Selecting previously unselected package xfonts-cyrillic.
+2026-12-16T14:23:14.3121954Z Preparing to unpack .../20-xfonts-cyrillic_1%3a1.0.5+nmu1_all.deb ...
+2026-12-16T14:23:14.3128809Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1) ...
+2026-12-16T14:23:14.3478810Z Selecting previously unselected package xfonts-scalable.
+2026-12-16T14:23:14.3619451Z Preparing to unpack .../21-xfonts-scalable_1%3a1.0.3-1.3_all.deb ...
+2026-12-16T14:23:14.3626658Z Unpacking xfonts-scalable (1:1.0.3-1.3) ...
+2026-12-16T14:23:14.4142438Z Setting up libpango-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+2026-12-16T14:23:14.4162395Z Setting up fonts-wqy-zenhei (0.9.45-8) ...
+2026-12-16T14:23:14.4274229Z Setting up fonts-freefont-ttf (20211204+svn4273-2) ...
+2026-12-16T14:23:14.4291900Z Setting up libasound2-data (1.2.11-1ubuntu0.6) ...
+2026-12-16T14:23:14.4309340Z Setting up libasound2t64:amd64 (1.2.11-1ubuntu0.6) ...
+2026-12-16T14:23:14.4329438Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1) ...
+2026-12-16T14:23:14.4347624Z Setting up libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) ...
+2026-12-16T14:23:14.4365346Z Setting up xfonts-encodings (1:1.0.5-0ubuntu2) ...
+2026-12-16T14:23:14.4382410Z Setting up fonts-ipafont-gothic (00303-21ubuntu1) ...
+2026-12-16T14:23:14.4446495Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+2026-12-16T14:23:14.4460765Z Setting up dbus-session-bus-common (1.14.10-4ubuntu4.2) ...
+2026-12-16T14:23:14.4480079Z Setting up libpangoft2-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+2026-12-16T14:23:14.4500101Z Setting up dbus-system-bus-common (1.14.10-4ubuntu4.2) ...
+2026-12-16T14:23:14.5258165Z Setting up libcups2t64:amd64 (2.4.7-1.2ubuntu7.17) ...
+2026-12-16T14:23:14.5277543Z Setting up dbus-bin (1.14.10-4ubuntu4.2) ...
+2026-12-16T14:23:14.5295036Z Setting up libpangocairo-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+2026-12-16T14:23:14.5311982Z Setting up fonts-unifont (1:15.1.01-1build1) ...
+2026-12-16T14:23:14.5329326Z Setting up dbus-daemon (1.14.10-4ubuntu4.2) ...
+2026-12-16T14:23:14.5416332Z Setting up xfonts-utils (1:7.7+6build3) ...
+2026-12-16T14:23:14.5458761Z Setting up dbus-user-session (1.14.10-4ubuntu4.2) ...
+2026-12-16T14:23:14.5487612Z Setting up dbus (1.14.10-4ubuntu4.2) ...
+2026-12-16T14:23:14.5771178Z A reboot is required to replace the running dbus-daemon.
+2026-12-16T14:23:14.5771722Z Please reboot the system when convenient.
+2026-12-16T14:23:14.8822645Z Setting up xfonts-cyrillic (1:1.0.5+nmu1) ...
+2026-12-16T14:23:14.9285809Z Setting up xfonts-scalable (1:1.0.3-1.3) ...
+2026-12-16T14:23:14.9712474Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+2026-12-16T14:23:15.1039166Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-16T14:23:15.1155679Z Not building database; man-db/auto-update is not 'true'.
+2026-12-16T14:23:15.1167984Z Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+2026-12-16T14:23:16.7918032Z 
+2026-12-16T14:23:16.7918718Z Running kernel seems to be up-to-date.
+2026-12-16T14:23:16.7919331Z 
+2026-12-16T14:23:16.7919550Z Restarting services...
+2026-12-16T14:23:16.8066085Z 
+2026-12-16T14:23:16.8066665Z Service restarts being deferred:
+2026-12-16T14:23:16.8070503Z  /etc/needrestart/restart.d/dbus.service
+2026-12-16T14:23:16.8071198Z  systemctl restart networkd-dispatcher.service
+2026-12-16T14:23:16.8071612Z 
+2026-12-16T14:23:16.8071905Z No containers need to be restarted.
+2026-12-16T14:23:16.8072256Z 
+2026-12-16T14:23:16.8072602Z No user sessions are running outdated binaries.
+2026-12-16T14:23:16.8073004Z 
+2026-12-16T14:23:16.8073533Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-16T14:23:17.9920780Z Downloading Chromium 143.0.7499.4 (playwright build v1200) from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1200/chromium-linux.zip
+2026-12-16T14:23:18.1937700Z |                                                                                |   0% of 164.7 MiB
+2026-12-16T14:23:18.3563937Z |■■■■■■■■                                                                        |  10% of 164.7 MiB
+2026-12-16T14:23:18.4542843Z |■■■■■■■■■■■■■■■■                                                                |  20% of 164.7 MiB
+2026-12-16T14:23:18.5713285Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 164.7 MiB
+2026-12-16T14:23:18.7418613Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 164.7 MiB
+2026-12-16T14:23:18.8626597Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 164.7 MiB
+2026-12-16T14:23:19.0118481Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 164.7 MiB
+2026-12-16T14:23:19.1459363Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 164.7 MiB
+2026-12-16T14:23:19.3127839Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 164.7 MiB
+2026-12-16T14:23:19.4746020Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 164.7 MiB
+2026-12-16T14:23:19.5661181Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 164.7 MiB
+2026-12-16T14:23:21.9409508Z Chromium 143.0.7499.4 (playwright build v1200) downloaded to /home/runner/.cache/ms-playwright/chromium-1200
+2026-12-16T14:23:21.9412793Z Downloading FFMPEG playwright build v1011 from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip
+2026-12-16T14:23:22.1553678Z |                                                                                |   0% of 2.3 MiB
+2026-12-16T14:23:22.1929837Z |■■■■■■■■                                                                        |  10% of 2.3 MiB
+2026-12-16T14:23:22.2093569Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.3 MiB
+2026-12-16T14:23:22.2199840Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.3 MiB
+2026-12-16T14:23:22.2264475Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.3 MiB
+2026-12-16T14:23:22.2325396Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.3 MiB
+2026-12-16T14:23:22.2371320Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.3 MiB
+2026-12-16T14:23:22.2411601Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.3 MiB
+2026-12-16T14:23:22.2447271Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.3 MiB
+2026-12-16T14:23:22.2477534Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.3 MiB
+2026-12-16T14:23:22.2522988Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.3 MiB
+2026-12-16T14:23:22.3058924Z FFMPEG playwright build v1011 downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1011
+2026-12-16T14:23:22.3062708Z Downloading Chromium Headless Shell 143.0.7499.4 (playwright build v1200) from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1200/chromium-headless-shell-linux.zip
+2026-12-16T14:23:22.5071645Z |                                                                                |   0% of 109.7 MiB
+2026-12-16T14:23:22.6233560Z |■■■■■■■■                                                                        |  10% of 109.7 MiB
+2026-12-16T14:23:22.6928557Z |■■■■■■■■■■■■■■■■                                                                |  20% of 109.7 MiB
+2026-12-16T14:23:22.7850775Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 109.7 MiB
+2026-12-16T14:23:22.8407211Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 109.7 MiB
+2026-12-16T14:23:22.9145732Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 109.7 MiB
+2026-12-16T14:23:22.9729806Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 109.7 MiB
+2026-12-16T14:23:23.0474199Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 109.7 MiB
+2026-12-16T14:23:23.1264939Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 109.7 MiB
+2026-12-16T14:23:23.2124919Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 109.7 MiB
+2026-12-16T14:23:23.2882496Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 109.7 MiB
+2026-12-16T14:23:25.0170361Z Chromium Headless Shell 143.0.7499.4 (playwright build v1200) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1200
+2026-12-16T14:23:25.0320413Z ##[group]Run export CISSTAT_TEST_CHROMIUM_PATH="$(node -e 'process.stdout.write(require("playwright-core").chromium.executablePath())')"
+2026-12-16T14:23:25.0322249Z [36;1mexport CISSTAT_TEST_CHROMIUM_PATH="$(node -e 'process.stdout.write(require("playwright-core").chromium.executablePath())')"[0m
+2026-12-16T14:23:25.0323635Z [36;1mpython scripts/local_gates.py --only svis-print-native --skip-install[0m
+2026-12-16T14:23:25.0381621Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T14:23:25.0382012Z env:
+2026-12-16T14:23:25.0382217Z   PYTHONUTF8: 1
+2026-12-16T14:23:25.0382454Z   PYTHONIOENCODING: utf-8
+2026-12-16T14:23:25.0382782Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-16T14:23:25.0383247Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-16T14:23:25.0383727Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-16T14:23:25.0384189Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-16T14:23:25.0384595Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-16T14:23:25.0385008Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-16T14:23:25.0385360Z ##[endgroup]
+2026-12-16T14:23:25.3745797Z Локальные гейты (база 272daf5, AUTH-00 target=INDEX): svis-print-native
+2026-12-16T14:23:25.3746203Z 
+2026-12-16T14:23:25.3747186Z === ГЕЙТ svis-print-native (svis_print.yml Chromium) — SVIS-10 real Python -> compiled htmlWorker -> JS-off Chromium, explicit browser required, no VM certification
+2026-12-16T14:23:25.3748495Z     $ /opt/hostedtoolcache/node/22.23.5/x64/bin/npm run build --workspace=@cisstat/print-renderer
+2026-12-16T14:23:25.4859726Z 
+2026-12-16T14:23:25.4861122Z > @cisstat/print-renderer@0.1.0 build
+2026-12-16T14:23:25.4861919Z > tsc -p tsconfig.build.json
+2026-12-16T14:23:25.4862300Z 
+2026-12-16T14:23:29.4449496Z     $ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python scripts/svis10/run.py
+2026-12-16T14:23:32.6828534Z {"name":"timeseries","metrics":[{"width":2480,"height":3508,"slotWidth":2197,"slotHeight":2487,"scrollWidth":2197,"scrollHeight":2487,"notices":1,"noticeFont":35.4167,"minTickFont":35.4167,"paths":1,"svg":[{"width":2196,"height":420}]}]}
+2026-12-16T14:23:33.8539374Z {"name":"figure","metrics":[{"width":2400,"height":1500,"slotWidth":2117,"slotHeight":423,"scrollWidth":2117,"scrollHeight":759,"notices":1,"noticeFont":35.4167,"minTickFont":35.4167,"paths":1,"svg":[{"width":2116,"height":420}]}]}
+2026-12-16T14:23:34.4551130Z {"name":"landscape","metrics":[{"width":3508,"height":2480,"slotWidth":3225,"slotHeight":1559,"scrollWidth":3225,"scrollHeight":1559,"notices":1,"noticeFont":35.4167,"minTickFont":35.4167,"paths":1,"svg":[{"width":3224,"height":420}]}]}
+2026-12-16T14:23:35.5546886Z {"name":"unknown-units","metrics":[{"width":2480,"height":3508,"slotWidth":2197,"slotHeight":2487,"scrollWidth":2197,"scrollHeight":2487,"notices":1,"noticeFont":35.4167,"minTickFont":35.4167,"paths":1,"svg":[{"width":2196,"height":420}]}]}
+2026-12-16T14:23:36.6124744Z {"name":"table","metrics":[{"width":2480,"height":3508,"slotWidth":2197,"slotHeight":2487,"scrollWidth":2197,"scrollHeight":2487,"notices":1,"noticeFont":35.4167,"minTickFont":null,"paths":0,"svg":[]}]}
+2026-12-16T14:23:37.6709847Z {"name":"heatmap","metrics":[{"width":2480,"height":3508,"slotWidth":2197,"slotHeight":2487,"scrollWidth":2197,"scrollHeight":2487,"notices":1,"noticeFont":35.4167,"minTickFont":null,"paths":0,"svg":[]}]}
+2026-12-16T14:23:38.7323321Z {"name":"spearman","metrics":[{"width":2480,"height":3508,"slotWidth":2197,"slotHeight":2487,"scrollWidth":2197,"scrollHeight":2487,"notices":1,"noticeFont":35.4167,"minTickFont":null,"paths":0,"svg":[]}]}
+2026-12-16T14:23:39.8498139Z {"name":"multi","metrics":[{"width":2480,"height":3508,"slotWidth":2197,"slotHeight":2487,"scrollWidth":2197,"scrollHeight":2487,"notices":1,"noticeFont":35.4167,"minTickFont":35.4167,"paths":2,"svg":[{"width":2096,"height":500}]}]}
+2026-12-16T14:23:40.9949505Z {"name":"mixed","metrics":[{"width":2480,"height":3508,"slotWidth":2197,"slotHeight":2487,"scrollWidth":2197,"scrollHeight":2487,"notices":1,"noticeFont":35.4167,"minTickFont":35.4167,"paths":3,"svg":[{"width":2196,"height":420},{"width":2096,"height":500}]}]}
+2026-12-16T14:23:42.1949713Z {"name":"p01","metrics":[{"width":2480,"height":3508,"slotWidth":2197,"slotHeight":2848,"scrollWidth":2197,"scrollHeight":2848,"notices":1,"noticeFont":35.4167,"minTickFont":null,"paths":0,"svg":[]},{"width":2480,"height":3508,"slotWidth":2197,"slotHeight":2848,"scrollWidth":2197,"scrollHeight":2848,"notices":1,"noticeFont":35.4167,"minTickFont":null,"paths":0,"svg":[]},{"width":2480,"height":3508,"slotWidth":2197,"slotHeight":2848,"scrollWidth":2197,"scrollHeight":2848,"notices":1,"noticeFont":35.4167,"minTickFont":null,"paths":0,"svg":[]},{"width":2480,"height":3508,"slotWidth":2197,"slotHeight":2848,"scrollWidth":2197,"scrollHeight":2848,"notices":1,"noticeFont":35.4167,"minTickFont":null,"paths":0,"svg":[]}]}
+2026-12-16T14:23:45.1473741Z {"name":"p02","metrics":[{"width":2480,"height":3508,"slotWidth":2197,"slotHeight":2848,"scrollWidth":2197,"scrollHeight":2848,"notices":1,"noticeFont":35.4167,"minTickFont":null,"paths":0,"svg":[]},{"width":2480,"height":3508,"slotWidth":2197,"slotHeight":2848,"scrollWidth":2197,"scrollHeight":2848,"notices":1,"noticeFont":35.4167,"minTickFont":null,"paths":0,"svg":[]},{"width":2480,"height":3508,"slotWidth":2197,"slotHeight":2848,"scrollWidth":2197,"scrollHeight":2848,"notices":1,"noticeFont":35.4167,"minTickFont":null,"paths":0,"svg":[]}]}
+2026-12-16T14:23:47.4331119Z {"name":"legacy","metrics":[{"width":2400,"height":1500,"slotWidth":2117,"slotHeight":511,"scrollWidth":2117,"scrollHeight":1116,"notices":0,"noticeFont":null,"minTickFont":null,"paths":0,"svg":[]}]}
+2026-12-16T14:23:47.5008288Z AssertionError [ERR_ASSERTION]: legacy vertical overflow
+2026-12-16T14:23:47.5009868Z     at main (/home/runner/work/CISStat-TS-Analysis/CISStat-TS-Analysis/scripts/svis10/chromium.cjs:31:273)
+2026-12-16T14:23:47.5158393Z Traceback (most recent call last):
+2026-12-16T14:23:47.5159828Z   File "/home/runner/work/CISStat-TS-Analysis/CISStat-TS-Analysis/scripts/svis10/run.py", line 26, in <module>
+2026-12-16T14:23:47.5171710Z     if __name__ == '__main__': raise SystemExit(main())
+2026-12-16T14:23:47.5172344Z                                                 ^^^^^^
+2026-12-16T14:23:47.5173208Z   File "/home/runner/work/CISStat-TS-Analysis/CISStat-TS-Analysis/scripts/svis10/run.py", line 23, in main
+2026-12-16T14:23:47.5174202Z     with tempfile.TemporaryDirectory(prefix='svis10-') as tmp: run(Path(tmp))
+2026-12-16T14:23:47.5174890Z                                                                ^^^^^^^^^^^^^^
+2026-12-16T14:23:47.5175744Z   File "/home/runner/work/CISStat-TS-Analysis/CISStat-TS-Analysis/scripts/svis10/run.py", line 20, in run
+2026-12-16T14:23:47.5176835Z     subprocess.run(['node',str(ROOT/'scripts/svis10/chromium.cjs'),str(out/'fixtures')],cwd=ROOT,check=True)
+2026-12-16T14:23:47.5177859Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+2026-12-16T14:23:47.5360466Z     raise CalledProcessError(retcode, process.args,
+2026-12-16T14:23:47.5362725Z subprocess.CalledProcessError: Command '['node', '/home/runner/work/CISStat-TS-Analysis/CISStat-TS-Analysis/scripts/svis10/chromium.cjs', '/tmp/svis10-loz15l3s/fixtures']' returned non-zero exit status 1.
+2026-12-16T14:23:47.5436250Z     FAILED STEP (exit 1): /opt/hostedtoolcache/Python/3.12.16/x64/bin/python scripts/svis10/run.py
+2026-12-16T14:23:47.5437616Z --- svis-print-native: FAIL (22.2 c)
+2026-12-16T14:23:47.5438080Z 
+2026-12-16T14:23:47.5438523Z === СВОДКА ===
+2026-12-16T14:23:47.5439369Z   FAIL  svis-print-native    22.2 c
+2026-12-16T14:23:47.5440584Z   FAILED STEP svis-print-native: /opt/hostedtoolcache/Python/3.12.16/x64/bin/python scripts/svis10/run.py
+2026-12-16T14:23:47.5441456Z 
+2026-12-16T14:23:47.5441856Z ИТОГ: НЕ ПУШТЕ — есть красные гейты
+2026-12-16T14:23:47.5528632Z ##[error]Process completed with exit code 1.
+2026-12-16T14:23:47.5691040Z

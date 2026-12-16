@@ -795,7 +795,9 @@ function renderSectionElement(
     },
     // Frozen SVG already declares its viewport. Do not invent 900px of blank space.
     heightPx: section.height_px ?? null,
-    children: viewport ? React.createElement("svg", {
+    // The full-width viewport belongs to science_sheet/1. Historical v1/v2
+    // frames retain their frozen physical geometry and overflow semantics.
+    children: layout && viewport ? React.createElement("svg", {
       "data-testid": "frozen-svg-print-width",
       xmlns: "http://www.w3.org/2000/svg",
       width: width - 2,
@@ -809,7 +811,8 @@ function renderSectionElement(
       // together. No XML rewrite, CSS transform overflow, raster stretch or crop.
       dangerouslySetInnerHTML: {__html: sanitized.xml},
     })) : React.createElement("div", {
-      style: {width:"100%",maxWidth:"100%",...Object.fromEntries(Object.entries(CHART_VARS_LIGHT).map(([name,value])=>["--"+name,value]))},
+      style: {...Object.fromEntries(Object.entries(CHART_VARS_LIGHT).map(([name,value])=>["--"+name,value])),
+        ...(viewport ? {width:viewport.width,height:viewport.height} : {width:"100%",maxWidth:"100%"})},
       dangerouslySetInnerHTML: {__html:sanitized.xml},
     }),
   });

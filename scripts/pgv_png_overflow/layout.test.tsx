@@ -10,12 +10,11 @@ test("frozen SVG uses its existing intrinsic geometry instead of an invented 900
   const section = document.querySelector(
     '[data-testid="print-chart-section"]',
   )!;
-  const box = section.querySelector("svg svg")!.parentElement!
+  const box = section.querySelector("svg")!.parentElement!
     .parentElement! as HTMLElement;
-  expect(box.tagName.toLowerCase()).toBe("svg");
-  expect(Number(box.getAttribute("height"))).toBeGreaterThan(300);
-  expect(section.querySelector("svg svg")!.getAttribute("width")).toBe("600");
-  expect(section.querySelector("svg svg")!.getAttribute("height")).toBe("300");
+  expect(box.style.height).toBe("auto");
+  expect(section.querySelector("svg")!.getAttribute("width")).toBe("600");
+  expect(section.querySelector("svg")!.getAttribute("height")).toBe("300");
   expect(section.querySelector("path")!.getAttribute("d")).toBe(
     "M0 200 L600 0",
   );
@@ -52,9 +51,10 @@ test("responsive Recharts viewport stays at frozen926x354 and its XML is unchang
   const before = JSON.stringify(input);
   const html = buildPrintHtml(input, 1, 1);
   const doc = new DOMParser().parseFromString(html, "text/html");
-  const svg = doc.querySelector('svg svg')!;
-  const viewport = svg.parentElement!.parentElement! as unknown as SVGElement;
-  expect(viewport.getAttribute('viewBox')).toBe('0 0 926 354');
+  const svg = doc.querySelector('svg')!;
+  const viewport = svg.parentElement as HTMLElement;
+  expect(viewport.style.width).toBe('926px');
+  expect(viewport.style.height).toBe('354px');
   expect(viewport.style.getPropertyValue('--chart-blue')).toBe('#2563EB');
   expect(svg.getAttribute('style')).toBe('width:100%;height:100%');
   expect(svg.getAttribute('viewBox')).toBe('0 0 926 354');

@@ -1,0 +1,23 @@
+2026-12-16T14:14:44.0394911Z Локальные гейты (база 272daf55, AUTH-00 target=INDEX): pgv-png-overflow-native
+2026-12-16T14:14:44.0395333Z 
+2026-12-16T14:14:44.0396207Z === ГЕЙТ pgv-png-overflow-native (pgv_png_overflow.yml native) — Real Chromium frame and native PG guarded child/rejection/recovery; explicit browser and DSN
+2026-12-16T14:14:44.0397167Z     $ /opt/hostedtoolcache/node/22.23.5/x64/bin/npm run build --workspace=@cisstat/print-renderer
+2026-12-16T14:14:44.1256451Z 
+2026-12-16T14:14:44.1257574Z > @cisstat/print-renderer@0.1.0 build
+2026-12-16T14:14:44.1258182Z > tsc -p tsconfig.build.json
+2026-12-16T14:14:44.1258684Z 
+2026-12-16T14:14:46.9914055Z     $ node scripts/pgv_png_overflow/chromium.cjs
+2026-12-16T14:14:50.9260782Z Chromium overflow oracle failed: upload.chart.series
+2026-12-16T14:14:50.9261104Z 
+2026-12-16T14:14:50.9261303Z false !== true
+2026-12-16T14:14:50.9261431Z 
+2026-12-16T14:14:50.9325173Z     FAILED STEP (exit 1): node scripts/pgv_png_overflow/chromium.cjs
+2026-12-16T14:14:50.9325598Z --- pgv-png-overflow-native: FAIL (6.9 c)
+2026-12-16T14:14:50.9326595Z 
+2026-12-16T14:14:50.9326968Z === СВОДКА ===
+2026-12-16T14:14:50.9327242Z   FAIL  pgv-png-overflow-native     6.9 c
+2026-12-16T14:14:50.9327699Z   FAILED STEP pgv-png-overflow-native: node scripts/pgv_png_overflow/chromium.cjs
+2026-12-16T14:14:50.9327953Z 
+2026-12-16T14:14:50.9328169Z ИТОГ: НЕ ПУШТЕ — есть красные гейты
+2026-12-16T14:14:50.9400920Z ##[error]Process completed with exit code 1.
+2026-12-16T14:14:50.9615174Z

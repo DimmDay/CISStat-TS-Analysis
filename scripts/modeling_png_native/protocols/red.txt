@@ -1,0 +1,40 @@
+(node:8) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL scripts/modeling_png/layout.test.tsx (7.488 s)
+  ● historical pgv.render_payload/1 without science layout keeps its frozen physical size
+
+    expect(received).toBeNull()
+
+    Received: <svg data-testid="frozen-svg-print-width" height="1057" preserveAspectRatio="xMinYMin meet" style="display:block;--chart-axis:#171717;--chart-axis-muted:#A3A3A3;--chart-axis-text:#737373;--chart-blue:#2563EB;--chart-blue-pale:#93C5FD;--chart-blue-soft:#60A5FA;--chart-border:#E5E5E5;--chart-brand:#2E3192;--chart-brand-soft:#E8EAF6;--chart-cyan:#0891B2;--chart-grid:#F0F0F0;--chart-neutral:#9CA3AF;--chart-reference:#D4D4D4;--chart-slate:#94A3B8;--chart-surface:#FFFFFF;--chart-violet:#7C3AED;--status-error:#DC2626;--status-error-bright:#F87171;--status-error-strong:#EF4444;--status-success:#16A34A;--status-success-bright:#4ADE80;--status-warning:#D97706;--status-warning-bright:#FBBF24;--status-warning-mid:#F59E0B;--wave-home-1:#F8FCFF;--wave-home-2:#EFF6FD;--wave-home-3:#E9EEFF;--wave-home-4:#DCEBFA;--wave-home-5:#D4E3FA;--wave-home-6:#D8E0FA;--wave-home-7:#D9E9FA;--wave-home-8:#C8DDF7;--wave-home-9:#C7D5F7;--wave-home-10:#E7F2FC;--wave-home-11:#D6E7FA;--wave-home-12:#D9E2FC;--wave-home-13:#D7E8FA;--wave-home-14:#D2DBFA;--wave-home-stroke:#FFFFFF;--wave-nav-1:#F7FBFE;--wave-nav-2:#EEF6FD;--wave-nav-3:#E7EEFF;--wave-nav-4:#DDECFB;--wave-nav-5:#D4E5FB;--wave-nav-6:#D0DAF8;--wave-nav-7:#D6E8FA;--wave-nav-8:#C9DCF8;--wave-nav-9:#C8D6F7;--wave-nav-10:#E5F1FC;--wave-nav-11:#D7E7FA;--wave-nav-12:#D8E1FB;--wave-nav-13:#D9EAFB;--wave-nav-14:#CBDDF8;--wave-nav-15:#C8D7F8;--wave-nav-16:#D9EAFB;--wave-nav-17:#D1DBFA;--wave-nav-18:#FFFFFF;--wave-nav-19:#FFFFFF;--wave-nav-20:#FFFFFF" viewBox="0 0 600 300" width="2114" xmlns="http://www.w3.org/2000/svg"><g data-testid="frozen-svg-geometry"><svg height="300" width="600" xmlns="http://www.w3.org/2000/svg"><path d="M0 200 L600 0" /></svg></g></svg>
+
+      33 |  expect(validateRenderPayload(p).violations).toEqual([]);
+      34 |  const doc=new DOMParser().parseFromString(buildPrintHtml(p,1,1),'text/html');
+    > 35 |  expect(doc.querySelector('[data-testid="frozen-svg-print-width"]')).toBeNull();
+         |                                                                      ^
+      36 |  const svg=doc.querySelector('svg')!;const viewport=svg.parentElement as HTMLElement;
+      37 |  expect(viewport.style.width).toBe('600px');expect(viewport.style.height).toBe('300px');
+      38 |  expect(svg.getAttribute('width')).toBe('600');expect(svg.getAttribute('height')).toBe('300');
+
+      at scripts/modeling_png/layout.test.tsx:35:70
+
+  ● historical pgv.render_payload/2 without science layout keeps its frozen physical size
+
+    expect(received).toBeNull()
+
+    Received: <svg data-testid="frozen-svg-print-width" height="1057" preserveAspectRatio="xMinYMin meet" style="display:block;--chart-axis:#171717;--chart-axis-muted:#A3A3A3;--chart-axis-text:#737373;--chart-blue:#2563EB;--chart-blue-pale:#93C5FD;--chart-blue-soft:#60A5FA;--chart-border:#E5E5E5;--chart-brand:#2E3192;--chart-brand-soft:#E8EAF6;--chart-cyan:#0891B2;--chart-grid:#F0F0F0;--chart-neutral:#9CA3AF;--chart-reference:#D4D4D4;--chart-slate:#94A3B8;--chart-surface:#FFFFFF;--chart-violet:#7C3AED;--status-error:#DC2626;--status-error-bright:#F87171;--status-error-strong:#EF4444;--status-success:#16A34A;--status-success-bright:#4ADE80;--status-warning:#D97706;--status-warning-bright:#FBBF24;--status-warning-mid:#F59E0B;--wave-home-1:#F8FCFF;--wave-home-2:#EFF6FD;--wave-home-3:#E9EEFF;--wave-home-4:#DCEBFA;--wave-home-5:#D4E3FA;--wave-home-6:#D8E0FA;--wave-home-7:#D9E9FA;--wave-home-8:#C8DDF7;--wave-home-9:#C7D5F7;--wave-home-10:#E7F2FC;--wave-home-11:#D6E7FA;--wave-home-12:#D9E2FC;--wave-home-13:#D7E8FA;--wave-home-14:#D2DBFA;--wave-home-stroke:#FFFFFF;--wave-nav-1:#F7FBFE;--wave-nav-2:#EEF6FD;--wave-nav-3:#E7EEFF;--wave-nav-4:#DDECFB;--wave-nav-5:#D4E5FB;--wave-nav-6:#D0DAF8;--wave-nav-7:#D6E8FA;--wave-nav-8:#C9DCF8;--wave-nav-9:#C8D6F7;--wave-nav-10:#E5F1FC;--wave-nav-11:#D7E7FA;--wave-nav-12:#D8E1FB;--wave-nav-13:#D9EAFB;--wave-nav-14:#CBDDF8;--wave-nav-15:#C8D7F8;--wave-nav-16:#D9EAFB;--wave-nav-17:#D1DBFA;--wave-nav-18:#FFFFFF;--wave-nav-19:#FFFFFF;--wave-nav-20:#FFFFFF" viewBox="0 0 600 300" width="2114" xmlns="http://www.w3.org/2000/svg"><g data-testid="frozen-svg-geometry"><svg height="300" width="600" xmlns="http://www.w3.org/2000/svg"><path d="M0 200 L600 0" /></svg></g></svg>
+
+      33 |  expect(validateRenderPayload(p).violations).toEqual([]);
+      34 |  const doc=new DOMParser().parseFromString(buildPrintHtml(p,1,1),'text/html');
+    > 35 |  expect(doc.querySelector('[data-testid="frozen-svg-print-width"]')).toBeNull();
+         |                                                                      ^
+      36 |  const svg=doc.querySelector('svg')!;const viewport=svg.parentElement as HTMLElement;
+      37 |  expect(viewport.style.width).toBe('600px');expect(viewport.style.height).toBe('300px');
+      38 |  expect(svg.getAttribute('width')).toBe('600');expect(svg.getAttribute('height')).toBe('300');
+
+      at scripts/modeling_png/layout.test.tsx:35:70
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 3 passed, 5 total
+Snapshots:   0 total
+Time:        8.52 s
+Ran all test suites within paths "scripts/modeling_png/layout.test.tsx".

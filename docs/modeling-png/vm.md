@@ -1,6 +1,10 @@
 # MODELING-PNG: VM и приёмка (16.12.2026)
 
-База пакета 8c83be6d0b58d55e0a02634bc441d784112ec7dd. Новый approved full SHA
+База native hotfix: 272daf550c9a68984819eefd3b1dd65824c6e1e6 (проверена через
+GitHub reader; локальный HEAD остаётся 8c83be6). Hotfix меняет renderer: перед
+релизом обязательны зелёные svis-print-native, svis-sheet-native и
+pgv-png-overflow-native на новом SHA. Старые красные runs не являются приёмкой.
+Основной Modeling пакет был подготовлен на 8c83be6d0b58d55e0a02634bc441d784112ec7dd. Новый approved full SHA
 появится после review/commit/push тимлида и зелёного CI. SHA базы не является SHA
 исправления. Agent ничего на VM не применял. Изменены API, обе web-оболочки и
 print-renderer: требуется штатная coherent-пересборка всех трёх образов.

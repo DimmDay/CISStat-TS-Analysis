@@ -1,0 +1,52 @@
+{
+  "passed_non_native": true,
+  "native_executed": false,
+  "native_pending": "new GitHub runs after timlead commit/push",
+  "base_commit": "272daf550c9a68984819eefd3b1dd65824c6e1e6",
+  "gates": {
+    "svis-sheet": "PASS",
+    "svis-print": "PASS",
+    "svis-modeling": "PASS",
+    "pgv-png-overflow": "PASS"
+  },
+  "tests": {
+    "width_compatibility_red": {
+      "passed": 3,
+      "failed": 2
+    },
+    "width_compatibility_green": {
+      "passed": 5,
+      "failed": 0
+    },
+    "focused_green": 10,
+    "print_jest": {
+      "suites": 19,
+      "passed": 309
+    },
+    "auth00_unit": 69,
+    "fixture_generation_api": 13
+  },
+  "renderer_build": "PASS",
+  "arp08_verify": "PASS",
+  "inventory_check": "PASS",
+  "route_entries_unchanged": true,
+  "route_entries": 687,
+  "source_fingerprints_changed": [
+    "apps/print-renderer/src/rendererCore.tsx",
+    "scripts/local_gates.py",
+    "scripts/modeling_png/chromium.cjs",
+    "scripts/modeling_png/layout.test.tsx",
+    "scripts/pgv_png_overflow/chromium.cjs",
+    "scripts/pgv_png_overflow/layout.test.tsx",
+    "scripts/pgv_png_viewport/chromium.cjs"
+  ],
+  "index_parity": {
+    "temporary_index": true,
+    "real_index_unchanged": true,
+    "exit": 0
+  },
+  "diagnostic_note": "unit-command-error.txt is an initial mistyped module name; corrected four-module run auth00-unit.txt passes 69 tests. No source was changed for this command error.",
+  "vm_applied": false,
+  "committed": false,
+  "pushed": false
+}

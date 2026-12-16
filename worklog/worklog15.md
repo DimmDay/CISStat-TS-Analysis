@@ -1646,3 +1646,31 @@ AUTH00 unit 69/69. Все runtime-файлы прошлого ZIP провере
 Inventory.entries прежние; изменились ровно fingerprints ARP08 baseline и
 unit test. Source/index parity проверена в изолированном INDEX; рабочий INDEX
 сохранён. Поставка — scripts/modeling_png_arp08/files.txt, SHA256/CRC/byte parity.
+
+---
+
+## MODELING-PNG: native CI compatibility, 16.12.2026
+
+Прочитаны GitHub jobs для 272daf5: svis10 и svis11 падают на legacy vertical
+ overflow (511/1116 px), pgv overflow — на upload.chart.series fit false/true.
+Browser installation успешна. Ошибка предыдущего renderer: full-width scaling
+распространился на исторические frames /1 и /2 без science_sheet/1. Совпадение
+remote исходников с предыдущим пакетом подтверждено Git blob SHA, без git sync.
+
+TDD compatibility RED 2 / scientific GREEN 3; после ограничения scaling маркером
+science_sheet/1 — GREEN 5. Legacy intrinsic size и native rejection wide/tall
+восстановлены. Новые Modeling sheets сохраняют full-width SVG, ratio, metadata,
+legend и честный overflow отказ. Добавлен реальный synthetic HTTP-frozen OOF
+fixture и scientific native width oracle в pgv-png-overflow-native; negative
+height control и network abort. Существующие svis10/11 native oracle не ослаблены.
+Маршруты/SQL/guards/transport/deps прежние; inventory fingerprints обновлены.
+Рабочий INDEX, commit/push и VM не тронуты. Native приёмка ожидает нового CI;
+локальный browser недоступен, альтернативные установки не предпринимаются.
+Пакет и протоколы: scripts/modeling_png_native/files.txt; VM: docs/modeling-png/vm.md.
+
+Итог native hotfix: четыре затронутых non-native gates PASS; renderer build PASS;
+print Jest 19 suites / 309 tests PASS, AUTH00 69/69 PASS, ARP08 verify PASS.
+Все 687 inventory entries неизменны, изменены fingerprints семи исходников.
+Временный INDEX parity PASS; реальный INDEX сохранён. Локальный native не
+запускался; требуется повторная CI-приёмка. Начальная дополнительная unit-команда
+содержала неверное имя модуля; исправленный полный набор прошёл 69/69.

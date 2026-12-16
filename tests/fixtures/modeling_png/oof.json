@@ -1,0 +1,255 @@
+{
+  "schema_version": "pgv.render_payload/2",
+  "request_id": "modeling-test",
+  "snapshot": {
+    "annotations": {
+      "revision": 0
+    },
+    "binding": {
+      "expected_context_id": null,
+      "expected_data_revision": null,
+      "kind": "response_bound",
+      "result_ref": "shown-modeling"
+    },
+    "checkpoint": {
+      "reused": false
+    },
+    "counts": {},
+    "data_artifact": {
+      "artifact_id": "art-2db911b5c6044e70a963e048ad659246",
+      "artifact_version": "7",
+      "hash_algorithm": "sha256(canonical_json)",
+      "hash_reason": null,
+      "source_hash": "00b46bc3f0983f5e7891b77687b2ca33236c7adc24c65bae44ea9131a85f9d11"
+    },
+    "dimensions": {
+      "entity_column": null,
+      "entity_id": null,
+      "mode": "univariate"
+    },
+    "display": {
+      "detail_level": "expanded",
+      "sections": [
+        {
+          "axes": [
+            {
+              "limits": null,
+              "name": "Время ряда",
+              "scale": "linear",
+              "units": {
+                "reason": "legacy_unknown",
+                "value": null
+              }
+            },
+            {
+              "limits": null,
+              "name": "Значение",
+              "scale": "linear",
+              "units": {
+                "reason": "legacy_unknown",
+                "value": null
+              }
+            }
+          ],
+          "heatmap_scale": null,
+          "legend_ordering": [
+            "Факт (чёрный)",
+            "Fixed-origin прогноз (синий)"
+          ],
+          "renderer_kind": "recharts_svg",
+          "screen_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"926\" height=\"210\"><path d=\"M0 180 L926 20\"/></svg>",
+          "screen_svg_sha256": "939c47fddf48c20b58ecdce1e01822c8aa08821c43b1ee5e8172442ed37e4995",
+          "section_id": "main",
+          "table_headings": null,
+          "title": null,
+          "units": [
+            {
+              "reason": "legacy_unknown",
+              "value": null
+            }
+          ]
+        }
+      ],
+      "subtitle": "OOF-предсказания по fold'ам (Line); явные result refs/folds -- execution.result_ref + fold-состав frozen данных (spec §2). PGV-12: «Скачать PNG» (freeze -- sweep modeling_artifacts).",
+      "title": "Моделирование: OOF — Shown"
+    },
+    "expected_context": {
+      "context_id": "ctx-svis09-1",
+      "data_revision": "7"
+    },
+    "legend_ordering": null,
+    "method": {
+      "method": "backtest_oof",
+      "origin": "producer_freeze",
+      "parameters": {}
+    },
+    "platform_notice": {
+      "text": "Исследование проводится на платформе CISStat DataTime Lab. Лаборатория предоставляет инструментарий - единое аналитическое пространство для исследования временных рядов. Результат зависит от последовательности используемых аналитиком методов и алгоритмов исследования",
+      "version": "platform_notice/1"
+    },
+    "print": {
+      "layout_version": "pgv.science_sheet/1",
+      "page_count": 1,
+      "presenter_version": "pgv.print_presenter/2",
+      "profile_id": "a4-portrait",
+      "theme": "light-print"
+    },
+    "provenance": {
+      "dataset_fingerprint": "svis09svis09svis09svis09svis09svis09",
+      "execution_ref": "producer:pgv-03/modeling_backtest",
+      "producer_origin": "producer_freeze"
+    },
+    "refs": {
+      "context_id": "ctx-svis09-1",
+      "data_revision": "7",
+      "date_column": "date",
+      "target_column": "value"
+    },
+    "renderer_env": {
+      "dependency_status": "unknown",
+      "env_digest": "2c35a046da23c19f661307fc6c2b630459992651b05323785c29ed3b9d7185d7",
+      "font_profile": "print-fonts-dejavu/1",
+      "renderer_version": "print-renderer/1",
+      "unavailable_reason": null
+    },
+    "result": {
+      "print_identity": {
+        "builder_version": "visual_exports/6",
+        "digest": "2efdc7d4a3e04fbd3cae5e4a5bdee4af9cf7961443e0bc5c97090540e1c56482",
+        "version": "pgv.print_identity/2"
+      },
+      "result_artifact_id": "art-2db911b5c6044e70a963e048ad659246",
+      "result_digest": "00b46bc3f0983f5e7891b77687b2ca33236c7adc24c65bae44ea9131a85f9d11",
+      "result_digest_reason": null,
+      "result_ref": "shown-modeling",
+      "result_schema_version": "pgv.visual_result/1",
+      "screen_svg_sha256": "939c47fddf48c20b58ecdce1e01822c8aa08821c43b1ee5e8172442ed37e4995"
+    },
+    "sampling": {
+      "applicable": true,
+      "mode": "full",
+      "point_cap": null,
+      "reason": null
+    },
+    "schema_version": "pgv.visual_print_snapshot/1",
+    "science_metadata": {
+      "caption_policy": "svis11.1/1",
+      "coverage": {
+        "displayed_end": 1735689600000.0,
+        "displayed_points": 1,
+        "displayed_rows": null,
+        "displayed_start": 1735689600000.0,
+        "input_rows": null,
+        "matrix_columns": null,
+        "matrix_rows": null,
+        "observed_end": null,
+        "observed_start": null,
+        "sampling_method": null,
+        "selected_rows": 1,
+        "time_kind": null,
+        "valid_pairs": null
+      },
+      "dataset": {
+        "dataset_id": null,
+        "name": null,
+        "source_description": null,
+        "source_kind": null
+      },
+      "notes": [
+        "Модель: m; условия: {\"strategy\": null, \"horizon\": null, \"n_folds\": null, \"cohort_id\": null, \"backtest_run_id\": null}",
+        "Представление: pgv.modeling_print/1; выбор: {\"model\": \"m\"}"
+      ],
+      "subject": {
+        "date_column": "date",
+        "display_name": null,
+        "entity_column": null,
+        "entity_id": null,
+        "mode": "univariate",
+        "name": "value",
+        "units": [
+          {
+            "reason": "unknown",
+            "value": null
+          }
+        ]
+      },
+      "timing": {
+        "prepared_at": null
+      },
+      "version": "pgv.science_metadata/1"
+    },
+    "scope": "research",
+    "selection": {
+      "allowlist": [
+        "fold",
+        "model",
+        "window"
+      ],
+      "values": {
+        "model": "m"
+      }
+    },
+    "sensitive": {
+      "raw_data_included": false,
+      "sensitive_fields_policy": "metadata-only; raw данные не вкладываются (spec §11)"
+    },
+    "times": {
+      "captured_at": "2026-12-16T14:31:30.442845+00:00",
+      "captured_at_reason": null,
+      "computed_at": null,
+      "computed_at_reason": "producer_not_reported",
+      "locale": "ru-RU",
+      "render_requested_at": "2026-12-16T14:31:30.444605+00:00",
+      "timezone": "UTC"
+    },
+    "view_id": "modeling.backtest.oof",
+    "warnings": []
+  },
+  "sections": [
+    {
+      "section_id": "main",
+      "kind": "recharts_svg",
+      "spec": {
+        "section_id": "main",
+        "renderer_kind": "recharts_svg",
+        "title": null,
+        "axes": [
+          {
+            "limits": null,
+            "name": "Время ряда",
+            "scale": "linear",
+            "units": {
+              "reason": "legacy_unknown",
+              "value": null
+            }
+          },
+          {
+            "limits": null,
+            "name": "Значение",
+            "scale": "linear",
+            "units": {
+              "reason": "legacy_unknown",
+              "value": null
+            }
+          }
+        ],
+        "legend_ordering": [
+          "Факт (чёрный)",
+          "Fixed-origin прогноз (синий)"
+        ],
+        "units": [
+          {
+            "reason": "legacy_unknown",
+            "value": null
+          }
+        ],
+        "table_headings": null,
+        "heatmap_scale": null
+      },
+      "svg_xml": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"926\" height=\"210\"><path d=\"M0 180 L926 20\"/></svg>"
+    }
+  ],
+  "options": {
+    "page_set": true
+  }
+}
