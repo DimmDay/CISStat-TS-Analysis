@@ -104,7 +104,7 @@ PRINT_IDENTITY_VERSION = "pgv.print_identity/2"
 
 #: Версия builder'а identity/снапшота (меняется вместе с механикой
 #: сборки -- иначе identity не отражала бы изменившийся печатный вход).
-PRINT_IDENTITY_BUILDER_VERSION = "visual_exports/5"
+PRINT_IDENTITY_BUILDER_VERSION = "visual_exports/6"
 
 
 def _renderer_env_digest_of(renderer_env: Mapping[str, Any]) -> str:
@@ -1380,6 +1380,9 @@ def build_visual_print_snapshot(
             from apps.api.science_sheet import SCIENCE_LAYOUT_VERSION, build_science_metadata
             snapshot['print']['layout_version'] = SCIENCE_LAYOUT_VERSION
             snapshot['science_metadata'] = build_science_metadata(snapshot, data, dict(artifact_refs))
+            if site_view_id.startswith('modeling.') and selection_values:
+                from apps.api.modeling_print import apply_snapshot
+                snapshot = apply_snapshot(snapshot, data, site_view_id, selection_values)
             if eda_scene:
                 from apps.api.eda_scenes import apply_snapshot
                 snapshot = apply_snapshot(snapshot, data, eda_scene, selection_values or {}, dict(artifact_refs))
@@ -1690,6 +1693,12 @@ def request_visual_export(
             raise VisualExportError(str(exc)) from exc
         if not result_ref:
             raise VisualSourceUnavailable('source_unavailable: EDA требует ссылку показанного ответа')
+    if view_id.startswith('modeling.'):
+        from apps.api.modeling_print import validate_selection
+        try: validate_selection(view_id, selection_values)
+        except ValueError as exc: raise VisualExportError(str(exc)) from exc
+    if view_id.startswith('modeling.') and selection_values and not result_ref:
+        raise VisualSourceUnavailable('source_unavailable: нужен сохранённый показанный ответ моделирования')
     if "preprocessing_tab" in selection_values:
         from apps.api.preprocessing_scenes import scene_for
         try:
@@ -1724,6 +1733,13 @@ def request_visual_export(
         from apps.api.eda_scenes import frozen_source, scene_for
         try:
             frozen_source((result_payload.get('payload') or {}).get('data') or {}, scene_for(view_id,selection_values['eda_tab']))
+        except ValueError as exc:
+            raise VisualSourceUnavailable(str(exc)) from exc
+    if view_id.startswith('modeling.') and selection_values:
+        from apps.api.modeling_print import apply_snapshot
+        try:
+            apply_snapshot({'display':{},'method':{},'science_metadata':{'subject':{},'coverage':{},'notes':[]}},
+                           (result_payload.get('payload') or {}).get('data') or {},view_id,selection_values)
         except ValueError as exc:
             raise VisualSourceUnavailable(str(exc)) from exc
     # SVIS-09: ранняя сверка привязки (гонка старого UI): ожидания

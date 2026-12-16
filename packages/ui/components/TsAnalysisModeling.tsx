@@ -73,6 +73,7 @@ import { Metric } from "./Metric";
 import { BacktestComparisonChart } from "./BacktestComparisonChart";
 // PGV-12: «Скачать PNG» панельных метрик (html_table -- печать из
 // frozen данных, freeze в момент ответа POST /panel/backtest).
+import {visualSourceIdentityFromHeaders, type VisualSourceIdentity} from "../lib/visualExports";
 import { VisualExportButton } from "./VisualExportButton";
 import { BacktestOofChart } from "./BacktestOofChart";
 import { StatusIcon, type CheckStatus } from "./StatusIcon";
@@ -214,6 +215,7 @@ export function TsAnalysisModeling() {
   const descRef = useRef<HTMLDivElement>(null);
 
   // ── Бэктест ──
+  const [candidateIdentity, setCandidateIdentity] = useState<VisualSourceIdentity | null>(null);
   const [backtestResults, setBacktestResults] = useState<
     Record<string, BacktestResponse>
   >({});
@@ -268,7 +270,7 @@ export function TsAnalysisModeling() {
           ));
         }
         if (body?.artifacts?.backtests) {
-          setBacktestResults(body.artifacts.backtests as Record<string, BacktestResponse>);
+          setBacktestResults(Object.fromEntries(Object.entries(body.artifacts.backtests).map(([id, value]) => [id, {...(value as BacktestResponse), visualIdentity: visualSourceIdentityFromHeaders(response.headers)}])));
         }
         if (body?.artifacts?.execution_scope) {
           setExecutionScope(body.artifacts.execution_scope as ModelingExecutionScope);
@@ -299,7 +301,7 @@ export function TsAnalysisModeling() {
         return;
       }
       if (body?.profile && body?.checkpoint && body?.validation_strategy) {
-        const context = body as ModelingContext;
+        const context = {...body, visualIdentity: visualSourceIdentityFromHeaders(response.headers)} as ModelingContext;
         if (context.ready) {
           // GET state may persist a Redis artifact migration.  Finish that
           // optimistic write before POST candidates starts from this context.
@@ -411,6 +413,7 @@ export function TsAnalysisModeling() {
         );
       }
       const data: CandidatesResponse = await res.json();
+      setCandidateIdentity(visualSourceIdentityFromHeaders(res.headers));
       const baselineRes = await apiFetch(`${API_BASE}/v1/session/modeling/baselines`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -1051,6 +1054,7 @@ export function TsAnalysisModeling() {
         )}
 
         {(["candidate_generation", "baseline_estimation", "backtest"].includes(activeStageId)) && (<>
+        {activeStageId === "candidate_generation" && <VisualExportButton key={`${candidateIdentity?.result_ref ?? "pending"}-${availabilityFilter}-${levelFilter}`} viewId="modeling.workflow.overview" label="Кандидаты" selection={{modeling_stage:"candidate_generation",availability_filter:availabilityFilter,level_filter:levelFilter}} captureIdentity={false} sourceIdentity={candidateIdentity} disabled={!candidateIdentity} disabledReason="Сначала загрузите кандидатов."/>}
 
         {/* ── Ошибка API ── */}
         {error && (
@@ -1685,6 +1689,7 @@ interface PanelPassportInfo {
 }
 
 interface PanelBacktestInfo {
+  visualIdentity?: VisualSourceIdentity | null;
   model_id: string;
   model_name: string;
   status: string;
@@ -1829,7 +1834,7 @@ function PanelContourSection() {
         });
         const body = await res.json();
         if (!res.ok) throw new Error(body?.detail ?? "Панельный бэктест не выполнен");
-        setBacktest(body as PanelBacktestInfo);
+        setBacktest({...body,visualIdentity:visualSourceIdentityFromHeaders(res.headers)} as PanelBacktestInfo);
         setBacktestModel(modelId);
       } catch (exc) {
         setError(exc instanceof Error ? exc.message : "Ошибка панельного бэктеста");
@@ -2047,7 +2052,11 @@ function PanelContourSection() {
                       в frozen данных и panel_columns сессии). */}
                   <div className="mb-1 flex justify-end">
                     <VisualExportButton
+                      key={backtest.visualIdentity?.result_ref ?? 'pending'}
                       viewId="modeling.panel.metrics"
+                      sourceIdentity={backtest.visualIdentity}
+                      captureIdentity={false}
+                      disabled={!backtest.visualIdentity}
                       label="Скачать PNG: метрики по сущностям"
                       compact
                     />

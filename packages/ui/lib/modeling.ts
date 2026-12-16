@@ -300,6 +300,7 @@ export interface BacktestFoldResult {
 }
 
 export interface BacktestResponse {
+  visualIdentity?: import("./visualExports").VisualSourceIdentity | null;
   model_id: string;
   model_name: string;
   family_id: string;
@@ -562,6 +563,7 @@ export interface ModelingTraceNode {
 }
 
 export interface ModelingContext {
+  visualIdentity?: import("./visualExports").VisualSourceIdentity | null;
   ready: boolean;
   data_source: "session";
   fingerprint: string;

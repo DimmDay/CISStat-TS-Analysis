@@ -1683,3 +1683,12 @@ HTTP-контур `scripts/repro_finance_distribution.py` (бэкенд отда
 `inventory.py --write` обновил только source_fingerprints двух изменённых
 reviewed-источников (TsAnalysisUpload.tsx и local_gates.md -- этот раздел);
 карта роутов без изменений.
+
+## MODELING-PNG — active scientific results and full print width (16.12.2026)
+
+База 8c83be6. В svis-modeling добавлены unit/HTTP/UI проверки моделирования,
+сборка renderer и scripts/modeling_png/verify.py --check: реальные frozen HTTP
+ответы -> worker wires -> compiled SSR и отрицательные контроли. Native width
+oracle запускается отдельно scripts/modeling_png/chromium.cjs с явным
+CISSTAT_TEST_CHROMIUM_PATH; автоматической установки браузера нет. Границы и
+полный аудит 11 остановок + panel: docs/modeling-png/design.md.

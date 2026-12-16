@@ -1,3 +1,4 @@
+import modelingCatalog from '../../../config/modeling_print_scenes.json';
 import edaCatalog from "../../../config/eda_print_scenes.json";
 import preprocessingCatalog from "../../../config/preprocessing_print_scenes.json";
 // packages/ui/print/printSchema.ts
@@ -880,8 +881,8 @@ export function validateVisualPrintSnapshot(
   }
   let expectedKinds: string[] | undefined;
   if (display.presentation_version != null) {
-    const catalog=display.presentation_version===edaCatalog.version?edaCatalog:preprocessingCatalog;
-    const tabKey=display.presentation_version===edaCatalog.version?'eda_tab':'preprocessing_tab';
+    const catalog=display.presentation_version===modelingCatalog.version?modelingCatalog:display.presentation_version===edaCatalog.version?edaCatalog:preprocessingCatalog;
+    const tabKey=display.presentation_version===modelingCatalog.version ? ((value.view_id)==='modeling.traceability.cards'?'node_filter':(value.view_id)==='modeling.backtest.comparison'?'modeling_tab':'modeling_stage') : display.presentation_version===edaCatalog.version?'eda_tab':'preprocessing_tab';
     const scene=catalog.scenes.find(s=>s.view_id===value.view_id && s.tab===asRecord(asRecord(value.selection).values)[tabKey]);
     if (display.presentation_version!==catalog.version || !scene) out.push(violation("invalid_presentation","display.presentation_version","неизвестная версия или вкладка"));
     else {

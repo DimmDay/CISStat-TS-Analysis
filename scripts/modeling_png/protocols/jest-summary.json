@@ -1,0 +1,19 @@
+{
+  "success": true,
+  "numPassedTestSuites": 326,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 1,
+  "numPassedTests": 3718,
+  "numFailedTests": 0,
+  "numPendingTests": 2,
+  "pending": [
+    {
+      "file": "scripts/pgv10cert/test_p10cert_red_evidence.test.ts",
+      "test": "p10cert RED R1b: sanitizeFrozenSvg против namespace-форм удаляет <svg:script> из замороженного SVG (ns-форма script-элемента)"
+    },
+    {
+      "file": "scripts/pgv10cert/test_p10cert_red_evidence.test.ts",
+      "test": "p10cert RED R1b: sanitizeFrozenSvg против namespace-форм удаляет <svg:foreignObject> из замороженного SVG (ns-форма)"
+    }
+  ]
+}

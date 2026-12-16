@@ -1,0 +1,90 @@
+{
+  "base": "8c83be6d0b58d55e0a02634bc441d784112ec7dd",
+  "state": "ready_for_review",
+  "gates": {
+    "svis-print": {
+      "state": "PASS",
+      "seconds": 21.5
+    },
+    "svis-contract": {
+      "state": "PASS",
+      "seconds": 3.1
+    },
+    "svis-scenes": {
+      "state": "PASS",
+      "seconds": 6.1
+    },
+    "svis-modeling": {
+      "state": "PASS",
+      "seconds": 47.4
+    },
+    "svis-freeze": {
+      "state": "PASS",
+      "seconds": 12.1
+    },
+    "pgv-png-overflow": {
+      "state": "PASS",
+      "seconds": 18.8
+    },
+    "pgv16": {
+      "state": "PASS",
+      "seconds": 7.1
+    },
+    "pgv1314cert": {
+      "state": "PASS",
+      "seconds": 242.0
+    }
+  },
+  "pgv_complete_local_ci": true,
+  "pgv_report": "scripts/modeling_png/protocols/pgv-ci/summary.json",
+  "jest": {
+    "success": true,
+    "numPassedTestSuites": 326,
+    "numFailedTestSuites": 0,
+    "numPendingTestSuites": 1,
+    "numPassedTests": 3718,
+    "numFailedTests": 0,
+    "numPendingTests": 2,
+    "pending": [
+      {
+        "file": "scripts/pgv10cert/test_p10cert_red_evidence.test.ts",
+        "test": "p10cert RED R1b: sanitizeFrozenSvg против namespace-форм удаляет <svg:script> из замороженного SVG (ns-форма script-элемента)"
+      },
+      {
+        "file": "scripts/pgv10cert/test_p10cert_red_evidence.test.ts",
+        "test": "p10cert RED R1b: sanitizeFrozenSvg против namespace-форм удаляет <svg:foreignObject> из замороженного SVG (ns-форма)"
+      }
+    ]
+  },
+  "new_unit_http_tests": 19,
+  "http_ssr_scenes": 11,
+  "additional_backend": {
+    "passed": 58,
+    "failed": 1,
+    "baseline_reproduced": true,
+    "failure": "DeepAR refusal message; reproduced on clean git archive of base",
+    "log": "scripts/modeling_png/protocols/baseline-deepar-clean.txt"
+  },
+  "routes": {
+    "base": "8c83be6d0b58d55e0a02634bc441d784112ec7dd",
+    "added": [],
+    "removed": [],
+    "semantic_changes": [],
+    "entries": 687,
+    "counts_unchanged": true,
+    "policies_unchanged": true
+  },
+  "native_png": false,
+  "vm_accepted": false,
+  "committed": false,
+  "pushed": false,
+  "real_index_unchanged": true,
+  "index_parity": {
+    "temporary_index": true,
+    "real_index_unchanged": true,
+    "exit": 0,
+    "delivery_files": 110
+  },
+  "accepted_gate_log": "scripts/modeling_png/protocols/accepted-gates-current.txt",
+  "new_ui_layout_tests": 5
+}

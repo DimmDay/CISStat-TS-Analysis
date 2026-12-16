@@ -1,0 +1,71 @@
+{
+  "version": "pgv.modeling_scene/1",
+  "scenes": [
+    {
+      "view_id": "modeling.traceability.cards",
+      "tab": "validation",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "view_id": "modeling.traceability.cards",
+      "tab": "preprocessing",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "view_id": "modeling.traceability.cards",
+      "tab": "eda",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "view_id": "modeling.workflow.overview",
+      "tab": "candidate_generation",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "view_id": "modeling.workflow.overview",
+      "tab": "tuning",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "view_id": "modeling.workflow.overview",
+      "tab": "comparison",
+      "kinds": [
+        "html_table",
+        "html_table"
+      ]
+    },
+    {
+      "view_id": "modeling.workflow.overview",
+      "tab": "selection",
+      "kinds": [
+        "html_table",
+        "html_table"
+      ]
+    },
+    {
+      "view_id": "modeling.workflow.overview",
+      "tab": "model_card",
+      "kinds": [
+        "html_table"
+      ]
+    },
+    {
+      "view_id": "modeling.backtest.comparison",
+      "tab": "metrics",
+      "kinds": [
+        "recharts_svg",
+        "html_table"
+      ]
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import { Button } from "./Button";
 // panel»): «Скачать PNG» научных таблиц workflow и отчёта диагностики
 // (печать из frozen данных -- freeze в момент ответа GET /state и
 // POST /diagnostics; таблицы печатаются без screen-геометрии).
+import {visualSourceIdentityFromHeaders} from "../lib/visualExports";
 import { VisualExportButton } from "./VisualExportButton";
 import { getApiBase } from "../lib/apiClient";
 import type {
@@ -152,6 +153,7 @@ async function postJson(path: string, body: Record<string, unknown>) {
   if (!response.ok) {
     throw new Error(apiErrorDetail(payload.detail, response.status));
   }
+  Object.defineProperty(payload,"visualIdentity",{value:visualSourceIdentityFromHeaders(response.headers),enumerable:false});
   return payload;
 }
 
@@ -348,7 +350,7 @@ export function ModelingWorkflowOverview({
         if (job.status !== "completed" || !tuningResult) {
           throw new Error("Tuning job завершён без верифицируемого результата");
         }
-        return tuningResult as unknown as Record<string, unknown>;
+        return {...tuningResult, visualIdentity: (job as unknown as Record<string, unknown>).visualIdentity} as unknown as Record<string, unknown>;
       },
       "tuning",
     ) as unknown as TuningResult | null;
@@ -407,6 +409,10 @@ export function ModelingWorkflowOverview({
     && !selectionAnalysis.ensemble.baseline_comparison?.eligible,
   );
 
+  const shownExport = stageId === "comparison" ? comparison
+    : stageId === "selection" ? selection ?? selectionAnalysis
+    : stageId === "model_card" ? card : result;
+  const exportIdentity = (shownExport as unknown as {visualIdentity?: import("../lib/visualExports").VisualSourceIdentity} | null)?.visualIdentity;
   return (
     <section className="flex h-[468px] min-h-0 flex-col rounded-lg border border-neutral-200 bg-white p-4" data-testid="modeling-workflow-overview">
       <div className="shrink-0">
@@ -414,8 +420,14 @@ export function ModelingWorkflowOverview({
             (frozen результат -- GET /state, html_table без геометрии). */}
         <div className="mb-2 flex justify-end">
           <VisualExportButton
-            viewId="modeling.workflow.overview"
-            label="Скачать PNG: workflow моделирования"
+            key={`${stageId}-${exportIdentity?.result_ref ?? 'pending'}-${familyFilter}-${diagnosticFilter}-${applicabilityFilter}-${baselineFilter}`}
+            viewId={stageId === "diagnostics" ? "modeling.diagnostics.residuals" : "modeling.workflow.overview"}
+            label={`Скачать PNG: ${stageId}`}
+            selection={stageId === "diagnostics" ? {model: modelId} : {modeling_stage: stageId, family_filter: familyFilter, diagnostic_filter: diagnosticFilter, applicability_filter: applicabilityFilter, baseline_filter: baselineFilter}}
+            sourceIdentity={exportIdentity}
+            captureIdentity={false}
+            disabled={loading || !shownExport || !exportIdentity}
+            disabledReason="Сначала получите результат этой остановки."
             compact
           />
         </div>
@@ -565,13 +577,7 @@ export function ModelingWorkflowOverview({
           {/* PGV-12: печать отчёта диагностики следует смонтированной
               поверхности (standalone ResidualDiagnosticsPanel не
               смонтирован -- честная маркировка реестра PGV-12). */}
-          <div className="mb-2 flex justify-end">
-            <VisualExportButton
-              viewId="modeling.diagnostics.residuals"
-              label="Скачать PNG: диагностика остатков"
-              compact
-            />
-          </div>
+
           <div className="mb-3 grid grid-cols-2 gap-2 rounded border border-blue-200 bg-blue-50 p-2 text-[10px] text-blue-900" data-testid="diagnostics-lineage">
             <span><b>OOF:</b> {diagnosticsResult.residuals_source}</span>
             <span><b>Параметры:</b> {diagnosticsResult.params_source}</span>

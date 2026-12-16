@@ -1,0 +1,17 @@
+docs/arp08/contract-baseline.json
+docs/auth00/inventory.json
+docs/modeling-png-arp08/delivery.md
+docs/modeling-png-arp08/review.json
+docs/modeling-png-arp08/verification.json
+scripts/modeling_png_arp08/checksums.sha256
+scripts/modeling_png_arp08/files.txt
+scripts/modeling_png_arp08/protocols/admin-resources.txt
+scripts/modeling_png_arp08/protocols/auth00-unit.txt
+scripts/modeling_png_arp08/protocols/green-unit.txt
+scripts/modeling_png_arp08/protocols/index-parity.json
+scripts/modeling_png_arp08/protocols/index-parity.txt
+scripts/modeling_png_arp08/protocols/inventory.txt
+scripts/modeling_png_arp08/protocols/red-unit.txt
+scripts/modeling_png_arp08/protocols/red-verifier.txt
+tests/unit/test_arp08_delivery.py
+worklog/worklog16.md

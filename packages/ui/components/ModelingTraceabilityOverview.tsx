@@ -68,7 +68,12 @@ export function ModelingTraceabilityOverview({ context }: { context: ModelingCon
             GET /v1/session/modeling/context). */}
         <div className="mt-2 flex justify-end">
           <VisualExportButton
+            key={`${group}-${context.visualIdentity?.result_ref ?? 'pending'}`}
             viewId="modeling.traceability.cards"
+            selection={{node_filter:group}}
+            sourceIdentity={context.visualIdentity}
+            captureIdentity={false}
+            disabled={!context.visualIdentity}
             label="Скачать PNG: трассируемость"
             compact
           />

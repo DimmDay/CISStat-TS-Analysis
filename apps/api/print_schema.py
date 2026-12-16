@@ -609,6 +609,20 @@ def validate_print_snapshot(
             if display['presentation_version'] == 'pgv.eda_scene/1':
                 from apps.api.eda_scenes import VERSION, scene_for
                 tab_key = 'eda_tab'
+            if display['presentation_version'] == 'pgv.modeling_scene/1':
+                VERSION = 'pgv.modeling_scene/1'
+                from apps.api.modeling_print import validate_selection
+                values=_rec(_rec(snapshot.get('selection')).get('values'))
+                validate_selection(snapshot.get('view_id'), values)
+                key='node_filter' if snapshot.get('view_id')=='modeling.traceability.cards' else 'modeling_tab' if snapshot.get('view_id')=='modeling.backtest.comparison' else 'modeling_stage'
+                from pathlib import Path
+                import json
+                model_catalog=json.loads((Path(__file__).resolve().parents[2]/'config/modeling_print_scenes.json').read_text(encoding='utf8'))
+                def scene_for(view, tab):
+                    matches=[r for r in model_catalog['scenes'] if r['view_id']==view and r['tab']==tab]
+                    if len(matches)!=1: raise ValueError('unknown modeling scene')
+                    return matches[0]
+                tab_key=key
             if display['presentation_version'] != VERSION:
                 raise ValueError('unknown scene version')
             scene = scene_for(snapshot.get('view_id'), (_rec(_rec(snapshot.get('selection')).get('values'))).get(tab_key))

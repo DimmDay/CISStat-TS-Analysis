@@ -2764,13 +2764,13 @@ ADAPTER_SPECS: dict[str, VisualAdapterSpec] = {
     # ── Modeling (2) ─────────────────────────────────────────────────
     "modeling.backtest.comparison": _spec(
         "modeling.backtest.comparison", "recharts_svg", "backtest_comparison",
-        lambda r: _backtest_comparison_data(r.get("backtests") or {}),
+        lambda r: _backtest_comparison_data(r.get("backtests") or (r.get("artifacts") or {}).get("backtests") or {}),
         _DIMENSIONLESS, dict(_FULL),
         selection_keys=("metric", "models", "folds"),
     ),
     "modeling.backtest.oof": _spec(
         "modeling.backtest.oof", "recharts_svg", "backtest_oof",
-        lambda r: _backtest_oof_data(r.get("backtests") or {}),
+        lambda r: _backtest_oof_data(r.get("backtests") or (r.get("artifacts") or {}).get("backtests") or {}),
         _units_unknown, dict(_FULL),
         selection_keys=("fold", "window"),
     ),
@@ -3168,6 +3168,9 @@ def build_visual_result_payload(
                               'response': deepcopy(dict(response)), 'params': deepcopy(dict(params))}
         if params.get('eda_date_column'):
             data['date_column'] = params['eda_date_column']
+    if view_id.startswith("modeling."):
+        from apps.api.modeling_print import VERSION
+        data['modeling_source'] = {'version': VERSION, 'response': copy.deepcopy(dict(response)), 'params': copy.deepcopy(dict(params or {}))}
     # Validation tables need the time reference even before Structure has
     # been confirmed. The producer captured it in params at calculation time;
     # eager and lazy transfers use the same params/ref, without session reads.

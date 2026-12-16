@@ -1,0 +1,24 @@
+(node:8) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL scripts/modeling_png/layout.test.tsx
+  ● OOF screen geometry fills print width without rewriting the frozen SVG
+
+    expect(received).not.toBeNull()
+
+    Received: null
+
+       8 |  const doc=new DOMParser().parseFromString(buildPrintHtml(p,1,1),'text/html');
+       9 |  const frame=doc.querySelector('[data-testid="frozen-svg-print-width"]') as HTMLElement;
+    > 10 |  expect(frame).not.toBeNull();
+         |                    ^
+      11 |  const viewport=frame.firstElementChild as HTMLElement;
+      12 |  expect(parseFloat(frame.style.width)).toBeGreaterThan(1900);
+      13 |  const scale=parseFloat(viewport.style.transform.replace(/scale\((.*)\)/,'$1'));
+
+      at Object.<anonymous> (scripts/modeling_png/layout.test.tsx:10:20)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        5.073 s
+Ran all test suites within paths "scripts/modeling_png/layout.test.tsx".

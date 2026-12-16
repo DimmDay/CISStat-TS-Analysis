@@ -1,0 +1,11 @@
+test_baseline_risk_filter_matches_ui_and_keeps_only_shown_rows (tests.unit.test_modeling_png.ModelingPrintTests.test_baseline_risk_filter_matches_ui_and_keeps_only_shown_rows) ... ok
+test_invalid_group_stage_and_wrong_result_are_rejected (tests.unit.test_modeling_png.ModelingPrintTests.test_invalid_group_stage_and_wrong_result_are_rejected) ... ok
+test_legacy_source_is_not_silently_substituted (tests.unit.test_modeling_png.ModelingPrintTests.test_legacy_source_is_not_silently_substituted) ... ok
+test_selected_oof_model_controls_metadata (tests.unit.test_modeling_png.ModelingPrintTests.test_selected_oof_model_controls_metadata) ... ok
+test_stage_result_not_pipeline_status_and_null_not_zero (tests.unit.test_modeling_png.ModelingPrintTests.test_stage_result_not_pipeline_status_and_null_not_zero) ... ok
+test_trace_group_is_filtered_and_evidence_preserved (tests.unit.test_modeling_png.ModelingPrintTests.test_trace_group_is_filtered_and_evidence_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.004s
+
+OK

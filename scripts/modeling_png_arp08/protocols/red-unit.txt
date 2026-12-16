@@ -1,0 +1,17 @@
+test_reviewed_route_entry_baseline_matches_delivered_inventory (tests.unit.test_arp08_delivery.ContractDeliveryTests.test_reviewed_route_entry_baseline_matches_delivered_inventory) ... FAIL
+
+======================================================================
+FAIL: test_reviewed_route_entry_baseline_matches_delivered_inventory (tests.unit.test_arp08_delivery.ContractDeliveryTests.test_reviewed_route_entry_baseline_matches_delivered_inventory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-modeling/tests/unit/test_arp08_delivery.py", line 24, in test_reviewed_route_entry_baseline_matches_delivered_inventory
+    self.assertEqual(
+AssertionError: 'fbabbbacb6ec93416e401f4d2fdc8eb1d190b90d87591c94b7c2642255f7ce42' != '8069b3c9dbae1143719939c96d454ced320fa1f7a28ada3f8f17ad8547acff6a'
+- fbabbbacb6ec93416e401f4d2fdc8eb1d190b90d87591c94b7c2642255f7ce42
++ 8069b3c9dbae1143719939c96d454ced320fa1f7a28ada3f8f17ad8547acff6a
+ : Reviewed route entries drift: review the changed entries and deliver the matching ARP08 baseline
+
+----------------------------------------------------------------------
+Ran 1 test in 0.046s
+
+FAILED (failures=1)

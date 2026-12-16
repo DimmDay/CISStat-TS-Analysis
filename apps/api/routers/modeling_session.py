@@ -1037,6 +1037,14 @@ def _tuning_job_signature(
     return hashlib.sha256(encoded).hexdigest()
 
 
+def _notify_modeling_print(request, session, response, result, stage):
+    body = result.model_dump(mode='json') if hasattr(result, 'model_dump') else result
+    _promotion.notify_visual_result(request, session,
+        view_ids=('modeling.workflow.overview',), response=body,
+        params={'modeling_stage': stage}, http_response=response,
+        computed_at=body.get('created_at') or body.get('generated_at') or (body.get('card') or {}).get('created_at'))
+
+
 @router.get("/context")
 def get_modeling_context(
     request: Request,
@@ -1225,7 +1233,7 @@ def get_modeling_state(request: Request, response: Response):
     # (best-effort; AC06 -- экспорт не пересчитывает состояние).
     _promotion.notify_visual_result(
         request, session,
-        view_ids=("modeling.workflow.overview",),
+        view_ids=("modeling.workflow.overview", "modeling.backtest.oof", "modeling.backtest.comparison"),
         response=state_response,
         params={"family_filter": None, "cohort": None},
         http_response=response,
@@ -1306,6 +1314,7 @@ def generate_modeling_candidates(
     _refresh_execution_readiness(session)
     session.touch()
     store.save(session)
+    _notify_modeling_print(request, session, response, result, 'candidate_generation')
     return result
 
 
@@ -2011,6 +2020,13 @@ def _model_job_view(
     return view
 
 
+def _model_job_export_view(request, session, response, job, **options):
+    shown = _model_job_view(session, job, **options)
+    if job.get('status') == 'completed' and shown.get('result'):
+        _notify_modeling_print(request, session, response, shown['result'], 'tuning')
+    return shown
+
+
 def _find_replayable_model_job(
     session, *, signature: str, idempotency_key: Optional[str],
 ) -> Optional[dict[str, Any]]:
@@ -2132,7 +2148,7 @@ def start_modeling_job(
         session, signature=signature, idempotency_key=payload.idempotency_key,
     )
     if replay:
-        return _model_job_view(session, replay, idempotent_replay=True)
+        return _model_job_export_view(request, session, response, replay, idempotent_replay=True)
 
     now = utc_now().isoformat()
     job_id = model_job_id(request,session,signature,payload.idempotency_key)
@@ -2190,9 +2206,9 @@ def start_modeling_job(
                 idempotency_key=payload.idempotency_key,
             )
             if replay:
-                return _model_job_view(current, replay, idempotent_replay=True)
+                return _model_job_export_view(request, current, response, replay, idempotent_replay=True)
         raise
-    return _model_job_view(session, job)
+    return _model_job_export_view(request, session, response, job)
 
 
 @router.get("/jobs/{job_id}")
@@ -2202,7 +2218,7 @@ def get_modeling_job(job_id: str, request: Request, response: Response):
     job = (session.modeling_artifacts.get("model_jobs") or {}).get(job_id)
     if not job:
         raise HTTPException(status_code=404, detail="Model job не найден или устарел")
-    return _model_job_view(session, job)
+    return _model_job_export_view(request, session, response, job)
 
 
 @router.post("/jobs/{job_id}/cancel")
@@ -2220,7 +2236,7 @@ def cancel_modeling_job(
     if job.get("status") == "completed":
         raise HTTPException(status_code=409, detail="Завершённый model job нельзя отменить")
     if job.get("status") == "cancelled":
-        return _model_job_view(session, job, idempotent_replay=True)
+        return _model_job_export_view(request, session, response, job, idempotent_replay=True)
     now = utc_now().isoformat()
     job["status"] = "cancelled"
     job["updated_at"] = now
@@ -2235,9 +2251,9 @@ def cancel_modeling_job(
             if current is not None else None
         )
         if latest and latest.get("status") == "cancelled":
-            return _model_job_view(current, latest, idempotent_replay=True)
+            return _model_job_export_view(request, current, response, latest, idempotent_replay=True)
         raise
-    return _model_job_view(session, job)
+    return _model_job_export_view(request, session, response, job)
 
 
 @router.post("/jobs/{job_id}/step")
@@ -2254,7 +2270,7 @@ def step_modeling_job(
     if not job:
         raise HTTPException(status_code=404, detail="Model job не найден или устарел")
     if job.get("status") == "completed":
-        return _model_job_view(session, job, idempotent_replay=True)
+        return _model_job_export_view(request, session, response, job, idempotent_replay=True)
     if job.get("status") in {"cancelled", "failed", "stale"}:
         raise HTTPException(
             status_code=409,
@@ -2262,7 +2278,7 @@ def step_modeling_job(
         )
     current_step = int(job.get("next_step", 0))
     if payload.expected_step < current_step:
-        return _model_job_view(session, job, idempotent_replay=True)
+        return _model_job_export_view(request, session, response, job, idempotent_replay=True)
     if payload.expected_step > current_step:
         raise HTTPException(
             status_code=409,
@@ -2404,14 +2420,14 @@ def step_modeling_job(
             if current is not None else None
         )
         if latest and int(latest.get("next_step", 0)) > current_step:
-            return _model_job_view(current, latest, idempotent_replay=True)
+            return _model_job_export_view(request, current, response, latest, idempotent_replay=True)
         raise
     if job.get("status") == "failed":
         raise HTTPException(status_code=422, detail=job.get("error"))
     # C03: промоушен артефактов шага job-тюнинга (идемпотентный sweep;
     # возврат ответа не меняется)
     _promotion.notify_modeling_artifacts_updated(request, session)
-    return _model_job_view(session, job)
+    return _model_job_export_view(request, session, response, job)
 
 
 @router.post("/tuning/start")
@@ -2531,6 +2547,7 @@ def step_modeling_tuning(
     if not job:
         raise HTTPException(status_code=404, detail="Tuning job не найден или устарел")
     if job.get("status") == "completed":
+        _notify_modeling_print(request, session, response, job["tuning_response"], "tuning")
         return {
             "job_id": payload.job_id, "job_signature": job["job_signature"],
             "status": "completed", "completed_trials": job["next_trial_index"],
@@ -2655,6 +2672,7 @@ def step_modeling_tuning(
     job["trial_backtests"] = []
     session.touch()
     store.save(session)
+    _notify_modeling_print(request, session, response, job['tuning_response'], 'tuning')
     return {
         "job_id": payload.job_id, "job_signature": job["job_signature"],
         "status": "completed", "completed_trials": job["next_trial_index"],
@@ -3035,6 +3053,7 @@ def compare_modeling_candidates(
     session.modeling_pipeline["selection"] = "in_progress"
     session.touch()
     store.save(session)
+    _notify_modeling_print(request, session, response, result, 'comparison')
     return result
 
 
@@ -3075,6 +3094,7 @@ def evaluate_modeling_selection(
     session.modeling_pipeline["model_card"] = "pending"
     session.touch()
     store.save(session)
+    _notify_modeling_print(request, session, response, {'comparison': comparison, 'analysis': result}, 'selection')
     return result
 
 
@@ -3185,6 +3205,7 @@ def select_modeling_candidate(
     session.modeling_pipeline["model_card"] = "in_progress"
     session.touch()
     store.save(session)
+    _notify_modeling_print(request, session, response, {'comparison': comparison, 'analysis': analysis, 'selection': result}, 'selection')
     return result
 
 
@@ -3363,6 +3384,7 @@ def create_model_card(
     store.save(session)
     # C03: промоушен карточки модели в durable-слой (sweep)
     _promotion.notify_modeling_artifacts_updated(request, session)
+    _notify_modeling_print(request, session, response, result, 'model_card')
     return result
 
 

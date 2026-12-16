@@ -1,0 +1,827 @@
+{
+  "source_base": "8c83be6d0b58d55e0a02634bc441d784112ec7dd",
+  "previous_package_sha256": "c0c7ec7fc5ec89fbcdfd01a217a694c0b0c2cebedee019ed6f15f7e01e0310e8",
+  "route_entries": 687,
+  "added": [],
+  "removed": [],
+  "semantic_changes": [],
+  "evidence_source_changes": [],
+  "only_evidence_line_changes": [
+    {
+      "id": "api:GET:/v1/session/modeling/card",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 3369,
+          "symbol": "list_model_cards"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 3391,
+          "symbol": "list_model_cards"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/modeling/card/{card_id}",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 3392,
+          "symbol": "get_model_card"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 3414,
+          "symbol": "get_model_card"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/modeling/context",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 1040,
+          "symbol": "get_modeling_context"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 1048,
+          "symbol": "get_modeling_context"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/modeling/feature-regressors",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 1120,
+          "symbol": "get_modeling_feature_regressors"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 1128,
+          "symbol": "get_modeling_feature_regressors"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/modeling/jobs/{job_id}",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 2198,
+          "symbol": "get_modeling_job"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 2214,
+          "symbol": "get_modeling_job"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/modeling/panel/candidates",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 3640,
+          "symbol": "panel_candidates"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 3662,
+          "symbol": "panel_candidates"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:GET:/v1/session/modeling/state",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 1202,
+          "symbol": "get_modeling_state"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 1210,
+          "symbol": "get_modeling_state"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/modeling/backtest",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 1424,
+          "symbol": "run_modeling_backtest"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 1433,
+          "symbol": "run_modeling_backtest"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/modeling/backtest/exclude",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 1641,
+          "symbol": "decide_modeling_backtest_scope"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 1650,
+          "symbol": "decide_modeling_backtest_scope"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/modeling/baselines",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 1312,
+          "symbol": "bootstrap_modeling_baselines"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 1321,
+          "symbol": "bootstrap_modeling_baselines"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/modeling/candidates",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 1236,
+          "symbol": "generate_modeling_candidates"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 1244,
+          "symbol": "generate_modeling_candidates"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/modeling/card",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 3191,
+          "symbol": "create_model_card"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 3212,
+          "symbol": "create_model_card"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/modeling/compare",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 2858,
+          "symbol": "compare_modeling_candidates"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 2876,
+          "symbol": "compare_modeling_candidates"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/modeling/diagnostics",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 2787,
+          "symbol": "diagnose_modeling_candidate"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 2805,
+          "symbol": "diagnose_modeling_candidate"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/modeling/diagnostics/ensure",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 2817,
+          "symbol": "ensure_modeling_diagnostics"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 2835,
+          "symbol": "ensure_modeling_diagnostics"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/modeling/jobs/start",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 2105,
+          "symbol": "start_modeling_job"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 2121,
+          "symbol": "start_modeling_job"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/modeling/jobs/{job_id}/cancel",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 2208,
+          "symbol": "cancel_modeling_job"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 2224,
+          "symbol": "cancel_modeling_job"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/modeling/jobs/{job_id}/step",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 2243,
+          "symbol": "step_modeling_job"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 2259,
+          "symbol": "step_modeling_job"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/modeling/panel/backtest",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 3714,
+          "symbol": "panel_backtest"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 3736,
+          "symbol": "panel_backtest"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/modeling/panel/forecast",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 3782,
+          "symbol": "panel_forecast"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 3804,
+          "symbol": "panel_forecast"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/modeling/panel/passport",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 3503,
+          "symbol": "build_panel_passport_for_session"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 3525,
+          "symbol": "build_panel_passport_for_session"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/modeling/panel/passport/confirm",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 3576,
+          "symbol": "confirm_panel_entry_checkpoint"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 3598,
+          "symbol": "confirm_panel_entry_checkpoint"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/modeling/select",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 3081,
+          "symbol": "select_modeling_candidate"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 3101,
+          "symbol": "select_modeling_candidate"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/modeling/selection/evaluate",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 3041,
+          "symbol": "evaluate_modeling_selection"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 3060,
+          "symbol": "evaluate_modeling_selection"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/modeling/tune",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 1799,
+          "symbol": "tune_modeling_candidate"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 1808,
+          "symbol": "tune_modeling_candidate"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/modeling/tuning/skip",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 1681,
+          "symbol": "skip_modeling_tuning"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 1690,
+          "symbol": "skip_modeling_tuning"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/modeling/tuning/skip-pending",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 1723,
+          "symbol": "skip_all_pending_modeling_tuning"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 1732,
+          "symbol": "skip_all_pending_modeling_tuning"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/modeling/tuning/start",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 2417,
+          "symbol": "start_modeling_tuning"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 2433,
+          "symbol": "start_modeling_tuning"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:POST:/v1/session/modeling/tuning/step",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 2520,
+          "symbol": "step_modeling_tuning"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 2536,
+          "symbol": "step_modeling_tuning"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    },
+    {
+      "id": "api:PUT:/v1/session/modeling/feature-regressors",
+      "before": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 1130,
+          "symbol": "set_modeling_feature_regressors"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ],
+      "after": [
+        {
+          "source": "apps/api/routers/modeling_session.py",
+          "line": 1138,
+          "symbol": "set_modeling_feature_regressors"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 244,
+          "symbol": "include_router"
+        }
+      ]
+    }
+  ],
+  "changed_entries": 30,
+  "http_wire_unchanged": true,
+  "sql_migrations_unchanged": true,
+  "baseline_origin_unchanged": "8dc27b8f080cdb3e00d9c6931c6e6a629e00f7f1",
+  "old_entries_sha256": "fbabbbacb6ec93416e401f4d2fdc8eb1d190b90d87591c94b7c2642255f7ce42",
+  "reviewed_entries_sha256": "8069b3c9dbae1143719939c96d454ced320fa1f7a28ada3f8f17ad8547acff6a"
+}

@@ -1,0 +1,19 @@
+test_modeling_png (unittest.loader._FailedTest.test_modeling_png) ... ERROR
+
+======================================================================
+ERROR: test_modeling_png (unittest.loader._FailedTest.test_modeling_png)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_modeling_png
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-modeling/tests/unit/test_modeling_png.py", line 3, in <module>
+    from apps.api.modeling_print import apply_snapshot, validate_selection
+ModuleNotFoundError: No module named 'apps.api.modeling_print'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

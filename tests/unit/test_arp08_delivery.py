@@ -12,6 +12,20 @@ class ContractDeliveryTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
 
+    def test_reviewed_route_entry_baseline_matches_delivered_inventory(self):
+        import hashlib
+        import json
+        from scripts.arp08.verify import canonical
+
+        root = Path(__file__).resolve().parents[2]
+        baseline = json.loads((root / "docs/arp08/contract-baseline.json").read_text(encoding="utf8"))
+        inventory = json.loads((root / "docs/auth00/inventory.json").read_text(encoding="utf8"))
+        actual = hashlib.sha256(canonical(inventory["entries"]).encode("utf8")).hexdigest()
+        self.assertEqual(
+            baseline["inventory_entries_sha256"], actual,
+            "Reviewed route entries drift: review the changed entries and deliver the matching ARP08 baseline",
+        )
+
     def test_wire_includes_transitive_refs_and_rejects_mutation(self):
         from scripts.arp08.verify import wire_contract, require_equal
 

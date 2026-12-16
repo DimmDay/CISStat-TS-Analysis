@@ -12,18 +12,18 @@ async function main(){
  const cases=['upload.chart.series','upload.distribution.histogram','upload.overview.tech_table'].map(view=>({name:view,payload:JSON.parse(fs.readFileSync(root+'/tests/fixtures/pgv_png_ssr/'+view+'.json','utf8')),fits:true}));
  const copy=()=>JSON.parse(JSON.stringify(cases[0].payload));
  const fixed=copy();fixed.sections[0].height_px=3100;cases.push({name:'explicit_indivisible_height',payload:fixed,fits:false});
- const wide=copy();wide.sections[0].svg_xml=wide.sections[0].svg_xml.replace('width="600"','width="4000"');cases.push({name:'indivisible_width',payload:wide,fits:false});
+ const wide=copy();wide.sections[0].svg_xml=wide.sections[0].svg_xml.replace('width="600"','width="4000"');cases.push({name:'wide_vector_scaled',payload:wide,fits:true});
  const mini=copy();mini.options={scale:.25};cases.push({name:'readiness_scale_geometry',payload:mini,fits:true});
  for(const c of cases){const input=JSON.stringify(c.payload),checked=core.validateRenderPayload(c.payload);assert.deepEqual(checked.violations,[]);
  await page.setContent(core.buildPrintHtml(c.payload,1,1));await page.evaluate(()=>document.fonts.ready);
  const measured=await page.evaluate(()=>{
   const surface=document.querySelector('[data-testid="print-page-surface"]'),target=surface.querySelector('[data-testid="print-probe-content"]')||surface,slot=target.querySelector('[data-testid="print-page-content"]');
   const metrics={scrollWidth:Math.max(target.scrollWidth,target.clientWidth+Math.max(0,slot.scrollWidth-slot.clientWidth)),clientWidth:target.clientWidth,scrollHeight:Math.max(target.scrollHeight,target.clientHeight+Math.max(0,slot.scrollHeight-slot.clientHeight)),clientHeight:target.clientHeight};
-  const footer=target.querySelector('[data-testid="print-footer"]'),header=target.querySelector('[data-testid="print-header"]'),svg=target.querySelector('svg');
+  const footer=target.querySelector('[data-testid="print-footer"]'),header=target.querySelector('[data-testid="print-header"]'),svg=target.querySelector('[data-testid="frozen-svg-geometry"] svg')||target.querySelector('svg');
   return {metrics,header:!!header,footer:!!footer,svg:svg?{width:svg.getAttribute('width'),height:svg.getAttribute('height'),d:svg.querySelector('path')?.getAttribute('d')}:null,minFrameFont:Math.min(...[...header.querySelectorAll('span'),...footer.querySelectorAll('span')].map(e=>parseFloat(getComputedStyle(e).fontSize)))};
  });
  assert.equal(!core.detectSurfaceOverflow(measured.metrics),c.fits,c.name);assert.ok(measured.header&&measured.footer);assert.ok(measured.minFrameFont>=35,c.name+' physical typography');assert.equal(JSON.stringify(c.payload),input,'source mutation');
- if(c.fits&&measured.svg){assert.equal(measured.svg.width,'600');assert.equal(measured.svg.height,'300');assert.equal(measured.svg.d,'M0 200 L600 0');}
+ if(c.fits&&measured.svg){assert.equal(measured.svg.width,/width="([^"]+)/.exec(c.payload.sections[0].svg_xml)[1]);assert.equal(measured.svg.height,'300');assert.equal(measured.svg.d,'M0 200 L600 0');}
  if(c.fits){const png=core.injectPngPhys(await page.locator('[data-testid="print-page-surface"]').screenshot(),300);const info=core.parsePngChunks(png);assert.equal(info.physPpuX,11811);assert.equal(info.physPpuY,11811);assert.ok(info.idatBytes>0);}
  report.cases.push({name:c.name,expected_fit:c.fits,...measured});
  }report.passed=true;console.log(JSON.stringify(report));

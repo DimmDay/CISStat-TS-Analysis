@@ -1562,3 +1562,87 @@ Ctrl+F5 «Загрузка» → карточка OHLCV → первичная �
 переключает распределение (volume -- шт.); экспорт триптиха привязан к
 показанному ответу; «График» 16d8078 и авто-фиксация остальных демо -- без
 регрессий; AUTH-00 counts прежние.
+
+---
+
+## MODELING-PNG: активное представление моделирования и ширина печати
+
+Синхронизация по прямому указанию тимлида: exact 8c83be6d0b58d55e0a02634bc441d784112ec7dd,
+отдельный worktree. Ни commit, ни push не выполняются.
+
+Аудит всех 11 остановок и panel выполнен: docs/modeling-png/design.md. Подтверждена
+ветка дефекта ширины: экранный SVG остаётся шириной 926px внутри широкой формы
+печати. RED-тест сохранён. Реализован векторный viewport на полную доступную ширину
+с сохранением исходной SVG-геометрии и пропорций; высокая неделимая фигура остаётся
+под native overflow guard.
+
+Исправлены экспорт всех групп вместо активной группы трассируемости, отсутствие
+model_id OOF и подмена результата остановки workflow общей таблицей статусов.
+Кандидаты, завершённый tuning, диагностика, comparison, selection, card и panel
+привязаны к сохранённому показанному ответу; научного пересчёта при PNG нет.
+Рейтинг/матрица/метрики/основания выбора сохраняют реальные числа и NA.
+Registry, versioned scenes и print builder /6 согласованы; новых URL/DTO/DDL/ENV нет.
+
+Тесты TDD, HTTP и SSR; итоговые протоколы — scripts/modeling_png/protocols/.
+Роуты проверяются AUTH-00 и actual OpenAPI/proxy parity; меняются fingerprints и
+номера evidence, не семантика маршрутов. Состав local_gates дополнен новыми проверками.
+
+Native PNG/VM не объявляются принятыми: Chromium недоступен, альтернативная установка
+отклонена automatic approval review как обход browser-блокировки локального стенда.
+Native width-oracles и VM acceptance включены в поставку. Полный процесс coherent
+API/web/renderer rollout — docs/modeling-png/vm.md (штатный регламент 08.12.2026).
+
+Средовой сбой расширенного прогона: ENOSPC при Next build/параллельных тестах.
+Удалены только воспроизводимые `.next` старых рабочих копий; исходники и
+прошлые ZIP/отчёты сохранены. Затронутые прогоны повторяются после освобождения
+места. Неуспешный протокол сохраняется отдельно, в PASS не переименовывается.
+
+Общий Jest: 326 suites / 3717 tests PASS, два исторических RED-контроля
+в scripts/pgv10cert/test_p10cert_red_evidence.test.ts остаются skipped.
+Дополнительный backend-набор: 58 PASS, один baseline-сбой DeepAR (текст 422
+не совпадает с ожиданием); подтверждён на чистом git archive 8c83be6.
+В финальной итерации дополнены метаданные/легенда OOF и replay-identity tuning;
+source_fence корректно отверг прогон во время правок. Приёмочный прогон
+выполняется повторно на неизменяемых исходниках (accepted-gates.txt).
+
+Финальная приёмка на неизменяемом коде: svis-print, svis-contract,
+svis-scenes, svis-modeling, svis-freeze, pgv-png-overflow, pgv16 и
+pgv1314cert PASS. Полная PGV CI-процедура включает renderer build,
+pytest, print Jest, typography, CP1252 filesystem parity, routes,
+inventory, typecheck обеих оболочек и обе production web builds.
+Полный sealed CI со всеми hash-bound evidence: protocols/pgv-ci/.
+Реальный INDEX сохраняется; parity проверяется в отдельном временном INDEX.
+Файловый манифест и SHA-256-проверка ZIP входят в поставку.
+
+Окончательный пакет: после проверки queued-state при смене фильтров
+добавлен отдельный UI regression. Восемь гейтов повторно PASS на последнем
+коде (accepted-gates-current.txt); полный Jest повторно 3718 PASS,
+два исторических RED-контроля skipped. Смена фильтров каталога/рейтинга
+сбрасывает состояние PNG. Последний полный CI hash-bound report — pgv-ci/.
+
+---
+
+## MODELING-PNG: ARP08 baseline correction, 16.12.2026
+
+По локальному прогону тимлида упал admin-resources на scripts/arp08/verify.py
+--check; приложенный AUTH00 log зелёный. Воспроизведён Reviewed route entries
+drift: при прошлой поставке обновлён inventory с evidence.line для modeling,
+но пропущен ARP08 inventory_entries_sha256. Ошибка комплектации предыдущего
+пакета. Сравнение ВСЕХ 687 записей с 8c83be6: только 30 изменений evidence.line,
+остальные поля, источники evidence и политики совпали. Реальные HTTP wire со
+всеми referenced schemas и SQL migration hashes прежние. Полный review:
+docs/modeling-png-arp08/review.json.
+
+В baseline изменён только inventory_entries_sha256; base/wire/migrations
+сохранены. verifier не ослаблен. Добавлен unit regression на согласованность
+baseline с inventory в существующий test_arp08_delivery (admin-resources).
+RED зафиксирован до исправления. Обновлены два source fingerprints AUTH00.
+Runtime, DTO, SQL, guards и Compose не меняются, отдельные images не нужны.
+Поставка дополняет прежний ZIP, регламент основной VM-поставки сохраняется.
+Commit/push/автоматический staging рабочего INDEX не выполняются.
+
+Финальная проверка hotfix: admin-resources PASS (54.6s), ARP08 unit 5/5,
+AUTH00 unit 69/69. Все runtime-файлы прошлого ZIP проверены побайтно — прежние.
+Inventory.entries прежние; изменились ровно fingerprints ARP08 baseline и
+unit test. Source/index parity проверена в изолированном INDEX; рабочий INDEX
+сохранён. Поставка — scripts/modeling_png_arp08/files.txt, SHA256/CRC/byte parity.

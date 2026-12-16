@@ -654,6 +654,30 @@ def notify_visual_result(
     if eda_view:
         params = _capture_eda(session, eda_view, params, response)
 
+    if any(v.startswith('modeling.') for v in view_ids):
+        from apps.api.modeling_print import VERSION
+        from apps.api.scientific_dataset_meta import column_units
+        params = dict(params or {})
+        column = getattr(session, 'target_column', None)
+        params.update(modeling_print_version=VERSION, modeling_column=column,
+                      modeling_date_column=getattr(session, 'date_column', None),
+                      modeling_units=column_units(session, column))
+        frame = getattr(session, 'dataframe', None)
+        if frame is not None:
+            params['modeling_input_rows'] = len(frame)
+            date = params['modeling_date_column']
+            if date in frame.columns:
+                import pandas as pd
+                dates=pd.to_datetime(frame[date],errors='coerce',utc=True)
+                valid=dates.notna()
+                if column in frame.columns:
+                    values=pd.to_numeric(frame[column],errors='coerce')
+                    valid &= values.notna() & ~values.isin([float('inf'),float('-inf')])
+                observed=dates[valid]
+                params['modeling_valid_pairs']=int(valid.sum())
+                params['modeling_observed_start']=int(observed.min().timestamp()*1000) if len(observed) else None
+                params['modeling_observed_end']=int(observed.max().timestamp()*1000) if len(observed) else None
+
     ref = _visual_producers.save_visual_response(
         session,
         response=response,

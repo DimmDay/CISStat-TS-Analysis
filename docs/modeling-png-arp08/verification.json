@@ -1,0 +1,29 @@
+{
+  "state": "ready_for_review",
+  "scope": "additive hotfix on the previous MODELING-PNG package",
+  "admin_resources": "PASS",
+  "arp08_unit_tests": {
+    "passed": 5,
+    "failed": 0
+  },
+  "auth00_unit_tests": {
+    "passed": 69,
+    "failed": 0
+  },
+  "runtime_byte_parity_with_previous_package": true,
+  "runtime_files_checked": 21,
+  "inventory_entries_unchanged_from_previous_package": true,
+  "changed_source_fingerprints": [
+    "docs/arp08/contract-baseline.json",
+    "tests/unit/test_arp08_delivery.py"
+  ],
+  "new_images_required_for_this_hotfix": false,
+  "vm_accepted": false,
+  "committed": false,
+  "pushed": false,
+  "index_parity": {
+    "temporary_index": true,
+    "real_index_unchanged": true,
+    "exit": 0
+  }
+}

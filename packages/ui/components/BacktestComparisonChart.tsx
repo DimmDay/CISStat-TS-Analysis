@@ -123,7 +123,7 @@ export function BacktestComparisonChart({
   const directionNote = metricDirectionNote("mase");
 
   return (
-    <VisualExportChartScope viewId="modeling.backtest.comparison" label="сравнение бэктестов">
+    <VisualExportChartScope key={entries[0]?.visualIdentity?.result_ref ?? "pending"} viewId="modeling.backtest.comparison" label="сравнение бэктестов" selection={{modeling_tab:"metrics"}} sourceIdentity={entries[0]?.visualIdentity} captureIdentity={false} disabled={!entries[0]?.visualIdentity || entries.some(e=>e.visualIdentity?.result_ref!==entries[0]?.visualIdentity?.result_ref)}>
     <div>
       <div className="h-[180px] border border-neutral-200 rounded bg-white px-1 pt-2 pb-1">
         <ResponsiveContainer width="100%" height="100%">

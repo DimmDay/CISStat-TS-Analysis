@@ -1,0 +1,13 @@
+DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using python library for writing JSON byte strings
+{"status": "ok", "actual_api": 293, "inventory_api": 293, "registry_bindings": 297, "inventory_entries": 687, "added": [], "missing": []}
+ARP-01 schemas/examples: PASS (contract only; no runtime effect)
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-modeling/scripts/arp08/verify.py", line 148, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-modeling/scripts/arp08/verify.py", line 128, in main
+    require_equal(
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-modeling/scripts/arp08/verify.py", line 26, in require_equal
+    raise ValueError(label + " drift; review required")
+ValueError: Reviewed route entries drift; review required

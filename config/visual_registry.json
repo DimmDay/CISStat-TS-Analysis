@@ -2,7 +2,7 @@
   "schema_version": "pgv.visual_registry/1",
   "generated_from": "packages/ui/lib/visualExportRegistry.ts",
   "pgv_task": "PGV-00",
-  "registry_version": "pgv16-dfa2d8920aaea2b1",
+  "registry_version": "pgv16-f39d8969463dffee",
   "modules": {
     "navigator": 16,
     "upload": 12,
@@ -2069,7 +2069,13 @@
       ],
       "view_params": [
         "family_filter",
-        "cohort"
+        "cohort",
+        "modeling_stage",
+        "diagnostic_filter",
+        "applicability_filter",
+        "baseline_filter",
+        "availability_filter",
+        "level_filter"
       ],
       "applicability": "univariate+panel",
       "caption_schema": "pgv.caption/modeling.workflow/1",
@@ -2124,7 +2130,8 @@
       "view_params": [
         "metric",
         "models",
-        "folds"
+        "folds",
+        "modeling_tab"
       ],
       "applicability": "univariate",
       "caption_schema": "pgv.caption/modeling.backtest/1",
@@ -2151,7 +2158,8 @@
       ],
       "view_params": [
         "fold",
-        "window"
+        "window",
+        "model"
       ],
       "applicability": "univariate",
       "caption_schema": "pgv.caption/modeling.backtest/1",

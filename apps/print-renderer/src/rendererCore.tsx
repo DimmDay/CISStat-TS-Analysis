@@ -1,3 +1,4 @@
+import modelingCatalog from '../../../config/modeling_print_scenes.json';
 import edaCatalog from "../../../config/eda_print_scenes.json";
 import preprocessingCatalog from "../../../config/preprocessing_print_scenes.json";
 // apps/print-renderer/src/rendererCore.tsx
@@ -165,8 +166,8 @@ export function validateRenderPayload(raw: unknown): {
   }
   const display=(snapshot as any).display;
   if(display?.presentation_version != null){
-    const catalog=display.presentation_version===edaCatalog.version?edaCatalog:preprocessingCatalog;
-    const tabKey=display.presentation_version===edaCatalog.version?'eda_tab':'preprocessing_tab';
+    const catalog=display.presentation_version===modelingCatalog.version?modelingCatalog:display.presentation_version===edaCatalog.version?edaCatalog:preprocessingCatalog;
+    const tabKey=display.presentation_version===modelingCatalog.version ? (((snapshot as any).view_id)==='modeling.traceability.cards'?'node_filter':((snapshot as any).view_id)==='modeling.backtest.comparison'?'modeling_tab':'modeling_stage') : display.presentation_version===edaCatalog.version?'eda_tab':'preprocessing_tab';
     const scene=catalog.scenes.find(s=>s.view_id===(snapshot as any).view_id && s.tab===(snapshot as any).selection?.values?.[tabKey]);
     if(display.presentation_version===edaCatalog.version && scene && 'series_keys' in scene && JSON.stringify(display.sections?.[0]?.shared_chart?.data?.series?.map((s:any)=>s.key))!==JSON.stringify(scene.series_keys)) out.push(violation('invalid_payload','snapshot.display.sections','incomplete EDA chart series'));
     if(display.presentation_version!==catalog.version || !scene || JSON.stringify(display.sections?.map((s:any)=>s.renderer_kind))!==JSON.stringify(scene.kinds)) out.push(violation("invalid_payload","snapshot.display","unknown preprocessing presentation or incomplete tab composition"));
@@ -794,14 +795,22 @@ function renderSectionElement(
     },
     // Frozen SVG already declares its viewport. Do not invent 900px of blank space.
     heightPx: section.height_px ?? null,
-    children: React.createElement("div", {
-      style: {
-        ...Object.fromEntries(Object.entries(CHART_VARS_LIGHT).map(([name, value]) => ["--" + name, value])),
-        ...(viewport ? { width: viewport.width, height: viewport.height } : { width: "100%", maxWidth: "100%" }),
-      },
-      // dangerouslySetInnerHTML осознанно: вход — санитизированный frozen
-      // SVG producer'а (AC19: sanitizeFrozenSvg + JS-off + CSP + request-block).
-      dangerouslySetInnerHTML: { __html: sanitized.xml },
+    children: viewport ? React.createElement("svg", {
+      "data-testid": "frozen-svg-print-width",
+      xmlns: "http://www.w3.org/2000/svg",
+      width: width - 2,
+      height: viewport.height * (width - 2) / viewport.width,
+      viewBox: `0 0 ${viewport.width} ${viewport.height}`,
+      preserveAspectRatio: "xMinYMin meet",
+      style: {display: "block", ...Object.fromEntries(Object.entries(CHART_VARS_LIGHT).map(([name,value])=>["--"+name,value]))},
+    }, React.createElement("g", {
+      "data-testid": "frozen-svg-geometry",
+      // A vector viewport scales the frozen coordinate system and typography
+      // together. No XML rewrite, CSS transform overflow, raster stretch or crop.
+      dangerouslySetInnerHTML: {__html: sanitized.xml},
+    })) : React.createElement("div", {
+      style: {width:"100%",maxWidth:"100%",...Object.fromEntries(Object.entries(CHART_VARS_LIGHT).map(([name,value])=>["--"+name,value]))},
+      dangerouslySetInnerHTML: {__html:sanitized.xml},
     }),
   });
 }

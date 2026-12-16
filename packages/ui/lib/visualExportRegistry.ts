@@ -1423,7 +1423,7 @@ export const VISUAL_SITE_REGISTRY_MODELING: VisualSiteRecord[] = [
     // фактуру; modeling_artifact_ref в ответе отсутствует -- refs не
     // фабрикуются (§6), артефактный ref результата -- execution.result_ref.
     required_refs: ["context_id", "data_revision", "target_column"],
-    view_params: ["family_filter", "cohort"],
+    view_params: ["family_filter", "cohort", "modeling_stage", "diagnostic_filter", "applicability_filter", "baseline_filter", "availability_filter", "level_filter"],
     applicability: "univariate+panel",
     caption_schema: "pgv.caption/modeling.workflow/1",
     export_status: "planned",
@@ -1464,7 +1464,7 @@ export const VISUAL_SITE_REGISTRY_MODELING: VisualSiteRecord[] = [
     // ['backtests'] не несёт id карточки/артефакта -- refs трассы
     // сессии; артефактный ref -- execution.result_ref (vr-...).
     required_refs: ["context_id", "data_revision", "target_column"],
-    view_params: ["metric", "models", "folds"],
+    view_params: ["metric", "models", "folds", "modeling_tab"],
     applicability: "univariate",
     caption_schema: "pgv.caption/modeling.backtest/1",
     export_status: "planned",
@@ -1480,7 +1480,7 @@ export const VISUAL_SITE_REGISTRY_MODELING: VisualSiteRecord[] = [
     renderer_kind: "recharts_svg",
     source_adapter: "pgv-03/modeling_backtest",
     required_refs: ["context_id", "data_revision", "target_column"],
-    view_params: ["fold", "window"],
+    view_params: ["fold", "window", "model"],
     applicability: "univariate",
     caption_schema: "pgv.caption/modeling.backtest/1",
     export_status: "planned",

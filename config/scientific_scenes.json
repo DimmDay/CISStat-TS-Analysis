@@ -1,6 +1,6 @@
 {
   "schema_version": "pgv.scientific_scene_inventory/1",
-  "inventory_version": "sv00-19ab6811e694cf72",
+  "inventory_version": "sv00-2b7fc556d2243739",
   "generated_from": "packages/ui/lib/scientificScenes.ts",
   "pgv_task": "SVIS-00",
   "acceptance_ladder": [
@@ -4155,7 +4155,13 @@
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[modeling.workflow.overview]",
       "view_params": [
         "family_filter",
-        "cohort"
+        "cohort",
+        "modeling_stage",
+        "diagnostic_filter",
+        "applicability_filter",
+        "baseline_filter",
+        "availability_filter",
+        "level_filter"
       ],
       "required_refs": [
         "context_id",
@@ -4234,7 +4240,8 @@
       "view_params": [
         "metric",
         "models",
-        "folds"
+        "folds",
+        "modeling_tab"
       ],
       "required_refs": [
         "context_id",
@@ -4273,7 +4280,8 @@
       "semantic_owner": "apps/api/visual_producers.py::ADAPTER_SPECS[modeling.backtest.oof]",
       "view_params": [
         "fold",
-        "window"
+        "window",
+        "model"
       ],
       "required_refs": [
         "context_id",

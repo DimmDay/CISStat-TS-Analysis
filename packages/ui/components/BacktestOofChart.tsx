@@ -42,7 +42,7 @@ export function BacktestOofChart({ result }: { result: BacktestResponse }) {
   );
 
   return (
-    <VisualExportChartScope viewId="modeling.backtest.oof" label="OOF бэктеста">
+    <VisualExportChartScope key={`${result.model_id}-${result.visualIdentity?.result_ref ?? "pending"}`} viewId="modeling.backtest.oof" label="OOF бэктеста" selection={{model:result.model_id}} sourceIdentity={result.visualIdentity} captureIdentity={false} disabled={!result.visualIdentity}>
     <div data-fold-boundaries={foldBoundaryLabels.join(" | ")}>
       <div
         role="img"
