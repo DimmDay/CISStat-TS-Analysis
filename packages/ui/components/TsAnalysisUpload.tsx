@@ -658,15 +658,27 @@ export function TsAnalysisUpload() {
   // панельное преобразование (entity-filter/panel-aggregate) меняет
   // СОДЕРЖИМОЕ датасета при том же dataset_id -- распределение старой
   // панели не должно «залипать» после apply.
+  // Точечная правка 2026-12-16 (после релиза DEMO-UNITS 16d8078):
+  // остановка «Распределение» строится по ОТОБРАЖАЕМОМУ признаку
+  // селектора (displayedFeature), а не только зафиксированному
+  // selectedFeature -- иначе первичная загрузка demo_finance_ohlcv.csv
+  // (5 числовых кандидатов -- честная нефиксация ПРОГР-25-A,
+  // рекомендация open) давала «Распределение признака «—»» и «Нет
+  // данных» во всех трёх секциях: эффект молча выходил при
+  // selectedFeature=null и запрос /dataset/distribution вообще не
+  // уходил (репродуктор scripts/repro_finance_distribution.py:
+  // бэкенд отдаёт распределение по ВСЕМ числовым колонкам). Запрос
+  // GET-only: фиксации/POST нет (ПРОГР-25-B), явный выбор пользователя
+  // переключает распределение через обновление selectedFeature.
   useEffect(() => {
-    if (!selectedFeature || !isUploaded) {
+    if (!displayedFeature || !isUploaded) {
       setDistribution(null);
       return;
     }
     let cancelled = false;
     setDistributionLoading(true);
     setDistributionIdentity(null);
-    apiFetch(sessionApiUrl(`/dataset/distribution?column=${encodeURIComponent(selectedFeature)}`), {
+    apiFetch(sessionApiUrl(`/dataset/distribution?column=${encodeURIComponent(displayedFeature)}`), {
       credentials: "include",
     })
       .then(async (r) => {
@@ -693,7 +705,7 @@ export function TsAnalysisUpload() {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedFeature, isUploaded, transformEpoch]);
+  }, [displayedFeature, isUploaded, transformEpoch]);
 
   // Уверенно определённая date-колонка (порог 70 -- тот же, что уже
   // используется для статуса остановки «Структура», см. stopStatus ниже)
@@ -1705,7 +1717,13 @@ export function TsAnalysisUpload() {
       setPanelAggBusy(false);
     }
   }, [detection, panelAggFunc, panelAggBusy, handlePanelTransformApplied]);
-  const selectedStats = stats?.find((s) => s.name === selectedFeature) ?? null;
+  // Точечная правка 2026-12-16: описательная статистика на остановке
+  // «Распределение» следует ОТОБРАЖАЕМОМУ признаку селектора -- при
+  // незафиксированной рекомендации (demo_finance_ohlcv, 5 числовых)
+  // блок «Тип распределения»/метрик работал только по зафиксированному
+  // selectedFeature и на первичной загрузке показывал «Статистика
+  // недоступна для этой колонки» рядом с построенными графиками.
+  const selectedStats = stats?.find((s) => s.name === displayedFeature) ?? null;
 
   return (
     <div className="space-y-5">
@@ -1944,7 +1962,7 @@ export function TsAnalysisUpload() {
                     пометки -- пользователь принял бы её за фиксацию. */}
                 {!selectedFeature && displayedFeature && (
                   <p className="text-[10px] text-neutral-400 mt-1" data-testid="suggested-feature-hint">
-                    Признак не зафиксирован: «{displayedFeature}» — рекомендация платформы, её ряд показан на остановке «График». Явный выбор в списке зафиксирует признак.
+                    Признак не зафиксирован: «{displayedFeature}» — рекомендация платформы, её ряд и распределение показаны на остановках «График» и «Распределение». Явный выбор в списке зафиксирует признак.
                   </p>
                 )}
               </div>
@@ -2385,14 +2403,14 @@ export function TsAnalysisUpload() {
                        единицы -- из доверенного слоя (units ответа). */
                     <FigureFrame
                       testId="figure-upload-distribution"
-                      title={`Распределение признака «${distribution?.column ?? selectedFeature ?? "—"}»`}
-                      subtitle={selectedFeature ? buildUnitsSubtitle(selectedFeature, distribution?.units) : null}
+                      title={`Распределение признака «${distribution?.column ?? displayedFeature ?? "—"}»`}
+                      subtitle={displayedFeature ? buildUnitsSubtitle(displayedFeature, distribution?.units) : null}
                       caption={buildDatasetSourceCaption(uploadData)}
                       ariaLabel="Научное представление: распределение признака"
                     >
-                      <VisualExportButton key={`${selectedFeature}:${transformEpoch}`} viewId="upload.distribution.scatter" label="три графика распределения" buttonText="Скачать PNG" dateColumn={confidentDateCol}
-                        sourceIdentity={distributionIdentity} selection={{selected_column:distribution?.column??selectedFeature,composition:"distribution-triptych/1"}}
-                        disabled={distributionLoading||!distributionIdentity?.result_ref||distribution?.column!==selectedFeature}
+                      <VisualExportButton key={`${displayedFeature}:${transformEpoch}`} viewId="upload.distribution.scatter" label="три графика распределения" buttonText="Скачать PNG" dateColumn={confidentDateCol}
+                        sourceIdentity={distributionIdentity} selection={{selected_column:distribution?.column??displayedFeature,composition:"distribution-triptych/1"}}
+                        disabled={distributionLoading||!distributionIdentity?.result_ref||distribution?.column!==displayedFeature}
                         disabledReason={confidentDateCol === null ? undefined : "Дождитесь сохранения показанного распределения; если результат недоступен, обновите представление."} />
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                         <FigureSection testId="figure-section-scatter" title="Точечный график">
@@ -2767,7 +2785,7 @@ export function TsAnalysisUpload() {
                 </p>
                 {selectedStats?.stats && (
                   <p className="text-sm bg-brand-light/60 rounded px-3 py-2 text-neutral-700">
-                    <strong>{selectedFeature}</strong>: {selectedStats.stats.distribution_hint.toLowerCase()}
+                    <strong>{displayedFeature}</strong>: {selectedStats.stats.distribution_hint.toLowerCase()}
                   </p>
                 )}
               </article>

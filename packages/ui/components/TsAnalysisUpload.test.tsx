@@ -2572,3 +2572,378 @@ describe("Демо demo_finance_ohlcv: остановка «График» пр�
     expect(screen.getByTestId("auto-selected-hint")).toBeInTheDocument();
   });
 });
+
+// ════════════════════════════════════════════════════════════════════════
+// Демо demo_finance_ohlcv.csv: остановка «Распределение» при первичной
+// загрузке (точечная правка 2026-12-16, отчёт тимлида после релиза
+// DEMO-UNITS 16d8078).
+//
+// Дефект: правка DEMO-UNITS перевела остановку «График» на
+// displayedFeature (отображаемый признак селектора), но остановка
+// «Распределение» осталась на зафиксированном selectedFeature. У
+// demo_finance_ohlcv.csv ПЯТЬ числовых кандидатов -- по ПРОГР-25-A
+// первичная загрузка НЕ фиксирует признак (target_column=null,
+// рекомендация open), selectedFeature=null -- эффект распределения
+// молча выходил (setDistribution(null)), запрос
+// /dataset/distribution вообще НЕ уходил, и остановка рендерила
+// «Распределение признака «—»», «Нет данных» во всех трёх секциях и
+// «Статистика недоступна для этой колонки». HTTP-контур (репродуктор
+// scripts/repro_finance_distribution.py) подтверждает: бэкенд отдаёт
+// распределение по ВСЕМ числовым колонкам (200, 500 точек, units из
+// доверенного слоя) -- дефект фронтовый, тот же класс, что был у
+// «Графика» до 16d8078 (тогда остановка «Распределение» была вне
+// объёма задачи -- теперь закрытый сценарий).
+//
+// Контракт исправления: остановка «Распределение» читает
+// ОТОБРАЖАЕМЫЙ признак селектора (selected ?? suggested), только
+// чтение (GET), фиксации/POST нет (ПРОГР-25-B); экспорт привязан к
+// показанному ответу; описательная статистика следует тому же
+// признаку; честная пометка у селектора называет ОБЕ остановки
+// («График» и «Распределение»); явный выбор пользователя
+// переключает распределение.
+// ════════════════════════════════════════════════════════════════════════
+
+describe("Демо demo_finance_ohlcv: остановка «Распределение» при первичной загрузке", () => {
+  const FINANCE_NUMERIC = ["open", "high", "low", "close", "volume"];
+
+  // Реалистичный multipart-ответ бэкенда для demo_finance_ohlcv.csv
+  // (те же колонки, что в tests/fixtures/svis11_1/demo_finance_ohlcv.csv).
+  const financeUploadResponse = {
+    ...okUploadResponse,
+    name: "demo_finance_ohlcv.csv",
+    rows: 500,
+    columns: 6,
+    columns_info: [
+      { name: "date", dtype: "object", type_icon: "datetime", non_null: 500, nulls: 0, unique: 500 },
+      ...FINANCE_NUMERIC.map((name) => ({ name, dtype: "float64", type_icon: "numeric", non_null: 500, nulls: 0, unique: 500 })),
+    ],
+  };
+
+  // Ответ target-column для неоднозначного датасета (ПРОГР-25-A: 2+
+  // кандидата -- честное «не выбран», рекомендация open).
+  const ambiguousTarget = {
+    target_column: null,
+    target_column_source: null,
+    suggested_column: "open",
+    available_columns: FINANCE_NUMERIC,
+    has_dataset: true,
+  };
+
+  const financeDistribution = (column: string) => ({
+    column,
+    non_null_count: 500,
+    min: 98.7,
+    max: 210.3,
+    scatter: Array.from({ length: 20 }, (_, i) => ({ x: i, y: 100 + i * 5 })),
+    scatter_sampled: true,
+    scatter_sampling_method: "lttb",
+    scatter_original_count: 500,
+    histogram: [
+      { x0: 98.7, x1: 136, count: 160 },
+      { x0: 136, x1: 173, count: 190 },
+      { x0: 173, x1: 210.3, count: 150 },
+    ],
+    kde: Array.from({ length: 8 }, (_, i) => ({ x: 100 + i * 14, y: 0.004 * (i + 1) })),
+    kde_method: "gaussian_kde",
+    kde_bandwidth: 0.31,
+    kde_bandwidth_rule: "scott",
+    kde_not_applicable_reason: null,
+    // SVIS-05: доверенные единицы колонки из каталога демо (DEMO-UNITS).
+    units: column === "volume" ? { value: "шт.", reason: null } : { value: "усл. ден. ед.", reason: null },
+  });
+
+  // Описательная статистика для ВСЕХ числовых колонок finance-демо:
+  // после исправления selectedStats следует отображаемому признаку.
+  const financeStatsResponse = {
+    columns: FINANCE_NUMERIC.map((name) => ({
+      name,
+      non_null_count: 500,
+      stats: {
+        mean: 151.3,
+        median: 150.2,
+        std: 24.8,
+        skewness: 0.35,
+        kurtosis: -0.6,
+        q1: 134.1,
+        q3: 168.4,
+        iqr: 34.3,
+        distribution_hint: "Лёгкая правая асимметрия",
+      },
+    })),
+    min_non_null_for_stats: 2,
+  };
+
+  function mockFinanceDemoFetch(distributionUrls: string[]) {
+    global.fetch = jest.fn((url: string, init?: RequestInit) => {
+      const u = typeof url === "string" ? url : String(url);
+      if (u.includes("/session/current")) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve({ has_active_dataset: false, dataset: null, stages: {}, last_active_stage: null, updated_at: null }),
+        });
+      }
+      if (u.endsWith("/session/dataset")) {
+        return Promise.resolve({ ok: false, json: () => Promise.resolve(null) });
+      }
+      if (u.includes("/dataset/structure-detection")) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve(defaultStructureDetection),
+        });
+      }
+      if (u.includes("/dataset/timeseries")) {
+        const column = new URL(u, "http://test.local").searchParams.get("column") ?? "open";
+        return Promise.resolve({
+          ok: true,
+          headers: new Headers(),
+          json: () => Promise.resolve({
+            column,
+            date_column: "date",
+            display_name: `Признак ${column}`,
+            points: [
+              { x: "2022-01-03T00:00:00", t: Date.UTC(2022, 0, 3), y: 152.4 },
+              { x: "2022-01-04T00:00:00", t: Date.UTC(2022, 0, 4), y: 151.1 },
+            ],
+            sampled: false,
+            sampling_method: null,
+            original_count: 2,
+            was_resorted: false,
+            time_kind: "date_only",
+            render_mode: "line",
+            units: { value: "усл. ден. ед.", reason: null },
+          }),
+        });
+      }
+      if (u.includes("/target-column")) {
+        if ((init?.method ?? "GET").toUpperCase() === "POST") {
+          let fixed = ambiguousTarget;
+          try {
+            const body = JSON.parse(String(init?.body ?? "{}"));
+            fixed = { ...ambiguousTarget, target_column: body.column, target_column_source: "user" };
+          } catch { /* некорректное тело -- честный отказ ниже по статусу */ }
+          return Promise.resolve({ ok: true, json: () => Promise.resolve(fixed) });
+        }
+        return Promise.resolve({ ok: true, json: () => Promise.resolve(ambiguousTarget) });
+      }
+      if (u.includes("/dataset/stats")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve(financeStatsResponse) });
+      }
+      if (u.includes("/dataset/distribution")) {
+        distributionUrls.push(u);
+        const column = new URL(u, "http://test.local").searchParams.get("column") ?? "open";
+        // PGV-контур: ответ морозится с identity-заголовками -- экспорт
+        // привязывается ИМЕННО к показанному распределению.
+        return Promise.resolve({
+          ok: true,
+          headers: new Headers({ "X-Visual-Result-Ref": "vr-finance-distr", "X-Visual-Context-Id": "ctx-finance", "X-Visual-Data-Revision": "0" }),
+          json: () => Promise.resolve(financeDistribution(column)),
+        });
+      }
+      if (u.includes("/dataset/decomposition")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve({ applicable: false, reason: "тест" }) });
+      }
+      if (u.includes("upload-stops")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve({ reported: 5, run_id: null }) });
+      }
+      if (u.includes("/trace")) {
+        // Экспортный поток резолвит run_id исследования через GET /trace
+        // (единый источник слоя 1): с run_id=null POST /visuals легитимно
+        // не уходит -- в этом корпусе run нужен для контрактного assert
+        // привязки экспорта к показанному распределению.
+        return Promise.resolve({ ok: true, json: () => Promise.resolve({ run_id: "RUN-FINANCE-DISTR", context_id: "ctx-finance", nodes: [] }) });
+      }
+      if (u.includes("/date-column")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve({ date_column: "date", has_dataset: true }) });
+      }
+      if (u.endsWith("/visuals")) {
+        // POST /v1/documentation/runs/{run_id}/visuals -- постановка PNG-
+        // экспорта в очередь (202, §11): контракт ответа { job: { job_id } }.
+        return Promise.resolve({ ok: true, status: 202, json: () => Promise.resolve({ job: { job_id: "job-finance-distr" } }) });
+      }
+      if (u.includes("/upload")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve(financeUploadResponse) });
+      }
+      return Promise.resolve({ ok: true, json: () => Promise.resolve({}) });
+    }) as unknown as typeof fetch;
+  }
+
+  async function uploadFinanceDemoViaCard() {
+    render(
+      <AppShellProvider>
+        <TsAnalysisUpload />
+      </AppShellProvider>,
+    );
+    // Первичная загрузка через карточку демо (SVIS-11.1 путь).
+    fireEvent.click(await screen.findByTestId("demo-dataset-finance_ohlcv"));
+    await waitFor(() => expect(screen.getByText("Распределение")).toBeInTheDocument());
+  }
+
+  it("первичная загрузка: распределение отображаемого признака open воспроизводится на остановке «Распределение»", async () => {
+    const distributionUrls: string[] = [];
+    mockFinanceDemoFetch(distributionUrls);
+    await uploadFinanceDemoViaCard();
+
+    fireEvent.click(screen.getByText("Распределение"));
+
+    // Запрос уходит ИМЕННО для отображаемого признака open (рекомендация
+    // селектора): до исправления эффект молча выходил при
+    // selectedFeature=null -- запроса не было вовсе.
+    await waitFor(() => {
+      expect(distributionUrls.some((u) => u.includes("column=open"))).toBe(true);
+    });
+    await waitFor(() => {
+      expect(screen.getByTestId("figure-upload-distribution")).toBeTruthy();
+    });
+    // Честный заголовок научной формы -- показанный признак (не «—»).
+    const frameText = screen.getByTestId("figure-upload-distribution").textContent ?? "";
+    expect(frameText).toContain("Распределение признака «open»");
+    // Единицы -- из доверенного слоя ответа (SVIS-05).
+    expect(screen.getByTestId("figure-subtitle").textContent).toContain("единицы: усл. ден. ед.");
+    // Секции заполнены реальными данными ответа -- не «Нет данных».
+    expect(screen.getByTestId("figure-section-scatter").textContent).not.toContain("Нет данных");
+    expect(screen.getByTestId("figure-section-histogram").textContent).not.toContain("Нет данных");
+    expect(screen.getByTestId("figure-section-kde").textContent).not.toContain("Нет данных");
+    // Описательная статистика следует отображаемому признаку (не
+    // «Статистика недоступна для этой колонки»).
+    expect(frameText).toContain("Тип распределения:");
+    expect(frameText).not.toContain("Статистика недоступна для этой колонки.");
+    // Экспорт привязан к показанному ответу (identity-заголовки + колонка
+    // совпадает с отображаемым признаком) -- кнопка активна без фиксации.
+    const exportButton = within(screen.getByTestId("figure-upload-distribution")).getByTestId("visual-export-upload.distribution.scatter");
+    await waitFor(() => expect(exportButton).toBeEnabled());
+    fireEvent.click(exportButton);
+    await waitFor(() => {
+      const visuals = (global.fetch as jest.Mock).mock.calls.filter(([u]) => String(u).endsWith("/visuals"));
+      expect(visuals.length).toBeGreaterThan(0);
+      const body = JSON.parse(String(visuals[0][1].body));
+      expect(body.selection).toEqual({ selected_column: "open", composition: "distribution-triptych/1" });
+    });
+  });
+
+  it("рекомендация без фиксации помечается честно (обе остановки); явный выбор close переключает распределение", async () => {
+    const distributionUrls: string[] = [];
+    mockFinanceDemoFetch(distributionUrls);
+    await uploadFinanceDemoViaCard();
+
+    // При незафиксированном признаке пометка называет ОБЕ остановки,
+    // на которых показаны данные рекомендации («График» и «Распределение»).
+    expect(screen.getByTestId("suggested-feature-hint").textContent).toContain("open");
+    expect(screen.getByTestId("suggested-feature-hint").textContent).toContain("График");
+    expect(screen.getByTestId("suggested-feature-hint").textContent).toContain("Распределение");
+
+    fireEvent.click(screen.getByText("Распределение"));
+    await waitFor(() => {
+      expect(distributionUrls.some((u) => u.includes("column=open"))).toBe(true);
+    });
+
+    // Явный выбор пользователя -- фиксация (POST) и переключение
+    // распределения на выбранную колонку.
+    fireEvent.change(screen.getByDisplayValue("open"), { target: { value: "close" } });
+    await waitFor(() => {
+      const posts = (global.fetch as jest.Mock).mock.calls.filter(
+        ([u, init]: unknown[]) => typeof u === "string" && u.includes("/target-column") && (init as RequestInit | undefined)?.method === "POST",
+      );
+      expect(posts.length).toBeGreaterThan(0);
+    });
+    await waitFor(() => {
+      expect(screen.queryByTestId("suggested-feature-hint")).toBeNull();
+    });
+    await waitFor(() => {
+      expect(distributionUrls.some((u) => u.includes("column=close"))).toBe(true);
+    });
+    await waitFor(() => {
+      const frameText = screen.getByTestId("figure-upload-distribution").textContent ?? "";
+      expect(frameText).toContain("Распределение признака «close»");
+    });
+  });
+
+  it("регрессия: авто-фиксация единственной числовой (forecast_monitor) -- распределение по-прежнему строится по зафиксированному признаку", async () => {
+    const distributionUrls: string[] = [];
+    // forecast_monitor_synthetic_n150.csv: ровно одна числовая value --
+    // бэкенд авто-фиксирует её (source=auto), селектор показывает value.
+    const forecastUpload = {
+      ...okUploadResponse,
+      name: "forecast_monitor_synthetic_n150.csv",
+      columns_info: [
+        { name: "date", dtype: "object", type_icon: "datetime", non_null: 147, nulls: 3, unique: 150 },
+        { name: "value", dtype: "float64", type_icon: "numeric", non_null: 147, nulls: 3, unique: 147 },
+      ],
+    };
+    global.fetch = jest.fn((url: string) => {
+      const u = typeof url === "string" ? url : String(url);
+      if (u.includes("/session/current")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve({ has_active_dataset: false, dataset: null, stages: {}, last_active_stage: null, updated_at: null }) });
+      }
+      if (u.endsWith("/session/dataset")) {
+        return Promise.resolve({ ok: false, json: () => Promise.resolve(null) });
+      }
+      if (u.includes("/dataset/structure-detection")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve(defaultStructureDetection) });
+      }
+      if (u.includes("/dataset/timeseries")) {
+        const column = new URL(u, "http://test.local").searchParams.get("column") ?? "value";
+        return Promise.resolve({
+          ok: true,
+          headers: new Headers(),
+          json: () => Promise.resolve({
+            column,
+            date_column: "date",
+            display_name: `Признак ${column}`,
+            points: [{ x: "2022-01-03T00:00:00", t: Date.UTC(2022, 0, 3), y: 152.4 }],
+            sampled: false,
+            sampling_method: null,
+            original_count: 1,
+            was_resorted: false,
+            time_kind: "date_only",
+            render_mode: "line",
+            units: { value: "усл. ед.", reason: null },
+          }),
+        });
+      }
+      if (u.includes("/target-column")) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve({ target_column: "value", target_column_source: "auto", suggested_column: "value", available_columns: ["value"], has_dataset: true }),
+        });
+      }
+      if (u.includes("/dataset/stats")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve(financeStatsResponse) });
+      }
+      if (u.includes("/dataset/distribution")) {
+        distributionUrls.push(u);
+        const column = new URL(u, "http://test.local").searchParams.get("column") ?? "value";
+        return Promise.resolve({
+          ok: true,
+          headers: new Headers({ "X-Visual-Result-Ref": "vr-fm-distr", "X-Visual-Context-Id": "ctx-fm", "X-Visual-Data-Revision": "0" }),
+          json: () => Promise.resolve(financeDistribution(column)),
+        });
+      }
+      if (u.includes("upload-stops")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve({ reported: 5, run_id: null }) });
+      }
+      if (u.includes("/trace")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve({ run_id: null, nodes: [] }) });
+      }
+      if (u.includes("/upload")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve(forecastUpload) });
+      }
+      return Promise.resolve({ ok: true, json: () => Promise.resolve({}) });
+    }) as unknown as typeof fetch;
+
+    render(
+      <AppShellProvider>
+        <TsAnalysisUpload />
+      </AppShellProvider>,
+    );
+    fireEvent.click(await screen.findByTestId("demo-dataset-forecast_monitor_n150"));
+    await waitFor(() => expect(screen.getByText("Распределение")).toBeInTheDocument());
+    fireEvent.click(screen.getByText("Распределение"));
+    await waitFor(() => {
+      expect(distributionUrls.some((u) => u.includes("column=value"))).toBe(true);
+    });
+    // Авто-фиксация -- прежняя честная пометка «выбрано автоматически».
+    expect(screen.getByTestId("auto-selected-hint")).toBeInTheDocument();
+    const frameText = screen.getByTestId("figure-upload-distribution").textContent ?? "";
+    expect(frameText).toContain("Распределение признака «value»");
+  });
+});

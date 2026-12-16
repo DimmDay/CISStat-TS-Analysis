@@ -1,0 +1,95 @@
+# Протокол гейтов — демо demo_finance_ohlcv: первичный рендер «Распределения» (16.12.2026)
+
+База: exact 16d8078cb7ba16ae7fe75a1c18d93504366646e3 (main). commit/push не выполнялись.
+Песочница перезапускалась между задачами: репозиторий переклонирован и сверен
+с remote main на 16d8078 (git rev-parse --short=7 HEAD → 16d8078).
+
+## 1. Репродукция дефекта
+
+HTTP-контур (изолированный durable-слой, TestClient; точная последовательность
+UI standalone при ПЕРВИЧНОЙ загрузке демо-карточки, без явной фиксации
+признака): scripts/repro_finance_distribution.py
+
+  [upload] status=200, numeric=['open','high','low','close','volume']
+  [target-column GET] target=None suggested=open source=None (ПРОГР-25-A/B)
+  [distribution open]  200, column=open, non_null=500, scatter=500, histogram=30, kde=yes,
+                       units={'value': 'усл. ден. ед.', 'reason': None}
+  [distribution high/low/close] 200, units усл. ден. ед.; [volume] 200, units шт.
+
+ВЕРДИКТ: бэкенд НЕ дефектен -- /dataset/distribution отвечает 200 по ВСЕМ
+числовым колонкам на первичной загрузке (target_column=null). Дефект
+фронтовый: эффект «Распределения» гейтился на зафиксированном
+selectedFeature (null) и запрос вообще не уходил.
+
+## 2. TDD RED (Jest, packages/ui/components/TsAnalysisUpload.test.tsx)
+
+Новый корпус «Демо demo_finance_ohlcv: остановка „Распределение“ при
+первичной загрузке»:
+
+  ✕ первичная загрузка: распределение отображаемого признака open ...
+      ожидание column=open в URL /dataset/distribution -- НЕ выполнено:
+      запрос не ушёл вовсе (дефект воспроизведён на уровне UI-контракта)
+  ✕ рекомендация без фиксации помечается честно (обе остановки) ...
+      пометка не называла остановку «Распределение»
+  ✓ регрессия: авто-фиксация единственной числовой (forecast_monitor)
+
+## 3. TDD GREEN
+
+  npx jest -t "остановка «Распределение» при первичной загрузке"
+  → 3 passed (68 skipped)
+  npx jest components/TsAnalysisUpload.test.tsx
+  → 71 passed
+  смежные: upload-png-date-context / upload-panel-chart-refresh(+cert-oracles) /
+  upload-column-headers-unified / useTargetColumn / progr25bcert_useTargetColumn /
+  TsAnalysisUpload.database → 7 suites, 38 passed
+  полный npx jest → 322 suites passed, 3696 tests passed, 2 skipped;
+  два suite-уровневых флака песочницы (scientificModelingSource,
+  scientificPreprocessingSource) при параллельных workers -- перепрогон
+  поодиночке и парой зелёный (111 passed), файлы не касаются «Загрузки»
+  и правки.
+  демо-наборы: demoDatasets / svis11_1 / svis11_1-demo-upload → 3 suites, 29 passed
+
+## 4. Локальные гейты (scripts/local_gates.py --skip-install)
+
+  svis-upload-source  PASS (18.3 s)
+  svis-sheet          PASS (20.3 s)  -- включает TsAnalysisUpload.test.tsx
+  svis-dataset-meta   PASS (4.7 s)
+  svis-temporal       PASS (9.2 s)
+  Состав шагов GATES НЕ менялся: файл теста уже входит в списки
+  svis-sheet и svis-upload-source (local_gates.py:125,163).
+
+## 5. AUTH-00 (check_routes)
+
+  Дрейф-аудит (scripts/demo_distribution_fix/auth00_drift_audit.py):
+  counts/entries/baseline/policies SAME; added/missing=[]; изменены ровно
+  ДВА fingerprints изменённых reviewed-источников --
+  packages/ui/components/TsAnalysisUpload.tsx и scripts/local_gates.md
+  (раздел задачи; последний обнаружен контрольным перепрогоном после
+  дополнения). Штатный генератор: python3 scripts/auth00/inventory.py --write
+  → {"status":"ok","counts":{"api":293,...},"entries":687} -- как в 16d8078.
+  Контрольный перепрогон после финального состояния поставки: fingerprints
+  changed=[] (inventory == worktree), check_committed INDEX-parity ok,
+  unittest test_auth00* -- 69 OK.
+  git add (INDEX) → check_committed.py --target index → ok
+  (613 discovery surfaces; full reviewed inventory/source parity)
+  unittest discover -s tests/unit -p "test_auth00*.py" → 69 tests OK
+  inventory.py --check → ok
+
+  РОУТЫ НЕ ЗАТРОНУТЫ: новых URL/методов/DTO/guards нет; карта роутов
+  (docs/auth00/inventory.json/md, 687 entries) прежняя содержательно.
+
+## 6. Сборка
+
+  npm run typecheck --workspace=@cisstat/ts-analysis-standalone → чисто
+  npm run typecheck --workspace=@cisstat/ts-analysis-embedded    → чисто
+  npm run build   --workspace=@cisstat/ts-analysis-standalone    → успешно
+
+## 7. Средовые границы (честно)
+
+* Node v24.23.0 (не pinned v22) -- Jest/tsc/next build прошли; production-
+  сборки обеих оболочек и Windows-паритет -- у тимлида в CI.
+* DATABASE_URL file:-DSN -- артефакт песочницы, лечится env -u
+  (урок worklog13/15); все прогоны гейтов и репродуктор выполнены
+  с env -u DATABASE_URL.
+* Тестовый мусор data/artifacts/objects удалён (git clean, tracked не тронуты).
+* Локальные отчёты не являются VM/native PNG-сертификатом.

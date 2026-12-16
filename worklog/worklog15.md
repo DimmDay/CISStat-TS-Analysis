@@ -1457,3 +1457,108 @@ SHA тимлида: команды — docs/demo_units/vm.md, выдаются �
 блоку. Приёмка: Ctrl+F5 «Загрузка» → карточка OHLCV → «График» строит ряд
 open сразу; пометка рекомендации; явный выбор переключает ряд; единицы
 усл. ден. ед./руб./МВт·ч/усл. ед. на subtitle; AUTH-00 counts прежние.
+
+---
+
+## DEMO-DISTRIBUTION — первичный рендер остановки «Распределение» на demo_finance_ohlcv после релиза 16d8078 (16.12.2026)
+
+Задача тимлида: после релиза DEMO-UNITS на demo_finance_ohlcv.csv сломался
+первичный рендер остановки «Распределение» вкладки «Загрузка»; воспроизвести,
+спроектировать и исправить; проверить роуты; при необходимости local_gates и
+карта роутов; ZIP в открытый контейнер; команды VM -- в чат. База exact
+16d8078cb7ba16ae7fe75a1c18d93504366646e3 (main; песочница перезапускалась --
+репозиторий переклонирован и сверен). commit/push не выполнялись.
+
+### Воспроизведение
+
+* Диагноз: правка DEMO-UNITS перевела остановку «График» на displayedFeature,
+  а «Распределение» осталась на зафиксированном selectedFeature.
+  demo_finance_ohlcv -- единственное демо с ПЯТЬЮ числовыми кандидатами: по
+  ПРОГР-25-A первичная загрузка честно НЕ фиксирует признак
+  (target_column=null, suggested_column=open) -- selectedFeature=null, эффект
+  распределения молча выходил (setDistribution(null)), запрос
+  GET /dataset/distribution не уходил вовсе; остановка рендерила «Распределение
+  признака «—»», «Нет данных» во всех трёх секциях и «Статистика недоступна
+  для этой колонки». Класс дефекта тот же, что у «Графика» до 16d8078;
+  сценарий с незафиксированным признаком тогда был сознательно вне объёма
+  (отмечен тимлиду) -- настоящий пункт закрывает его.
+* HTTP-контур (TestClient, изолированный durable-слой,
+  scripts/repro_finance_distribution.py, точная последовательность UI
+  standalone БЕЗ явной фиксации): upload → dataset → structure-detection
+  (date, confidence=100) → target-column GET (target=null, suggested=open) →
+  distribution?column=open -- 200, 500 точек, histogram=30, kde=yes, units
+  «усл. ден. ед.»; high/low/close -- 200, volume -- 200 «шт.». Бэкенд НЕ
+  дефектен: распределение строится по ВСЕМ числовым колонкам с единицами
+  доверенного слоя SVIS-02 -- дефект ТОЛЬКО фронтовый.
+* RED (TDD): новый Jest корпус «Демо demo_finance_ohlcv: остановка
+  „Распределение“ при первичной загрузке» в TsAnalysisUpload.test.tsx -- 2
+  падения (запрос column=open не уходил; пометка не называла остановку),
+  регрессия авто-фиксации (forecast_monitor) -- зелёный.
+
+### Реализация
+
+* packages/ui/components/TsAnalysisUpload.tsx, зеркально 16d8078: эффект
+  распределения -- гейт и запрос по displayedFeature (GET-only, фиксации/POST
+  нет -- ПРОГР-25-B не нарушена, фиксация осталась исключительным правом
+  явного выбора); гонка -- прежний cancelled-гвайрд + экспортный гейт
+  distribution?.column !== displayedFeature; заголовок/subtitle FigureFrame,
+  key/selection/disabled VisualExportButton -- по отображаемому признаку
+  (экспорт привязан к показанному ответу, PGV identity-заголовки);
+  selectedStats -- по displayedFeature (блок «Тип распределения»/метрики и
+  аннотация «Зачем это здесь» работают при незафиксированной рекомендации);
+  честная пометка у селектора называет ОБЕ остановки («График» и
+  «Распределение»). DatasetPassportPanel сознательно НЕ тронут -- привязка
+  паспортов к зафиксированному target_column (PGV-контур) не менялась.
+* GREEN: корпус 3/3; полный TsAnalysisUpload.test.tsx 71/71; смежные
+  upload-* / useTargetColumn / database -- 7 suites/38; полный Jest 322
+  suites/3696 (два suite-флака песочницы scientificModeling/Preprocessing-
+  Source перепрогоном сняты -- вне правки); демо-наборы demoDatasets/
+  svis11_1/svis11_1-demo-upload -- 3 suites/29.
+
+### Проверки
+
+svis-upload-source PASS (18.3s), svis-sheet PASS (20.3s), svis-dataset-meta
+PASS, svis-temporal PASS; scripts/local_gates.py НЕ менялся (TsAnalysisUpload.test.tsx
+уже в списках svis-sheet:125 и svis-upload-source:163); scripts/local_gates.md
+дополнен разделом задачи. TypeScript: tsc --noEmit standalone и embedded --
+чисто; next build standalone -- успешно. Полный протокол --
+scripts/demo_distribution_fix/protocols/gates.txt.
+
+РОУТЫ НЕ ЗАТРОНУТЫ: AUTH-00 -- дрейф-аудит
+(scripts/demo_distribution_fix/auth00_drift_audit.py): counts/entries/
+baseline/policies SAME, added/missing=[], изменены ровно ДВА fingerprints
+изменённых reviewed-источников (TsAnalysisUpload.tsx и local_gates.md --
+второй выявлен контрольным перепрогоном после дополнения раздела задачи);
+штатный inventory.py --write: api 293 / entries 687 -- как в 16d8078;
+карта роутов прежняя содержательно; финальный контроль: fingerprints
+changed=[] (inventory == worktree), check_committed INDEX-parity ok
+(613 discovery surfaces), unittest test_auth00* -- 69 OK, inventory
+--check ok, docs/auth00/inventory.json обновлён штатным генератором.
+
+Средовые границы (честно): Node v24.23.0 (не pinned v22) -- Jest/tsc/next
+build прошли; DATABASE_URL file:-DSN -- артефакт песочницы, лечится env -u
+(урок worklog13/15); тестовый мусор data/artifacts/objects удалён (git
+clean); песочница перезапускалась между задачами -- репозиторий переклонирован
+на exact 16d8078. Production-сборки обеих оболочек и Windows-паритет -- у
+тимлида в CI; локальные отчёты не являются VM/native PNG-сертификатом.
+
+### Поставка и VM
+
+ZIP -- только changed/new задачи (scripts/demo_distribution_fix/files.txt):
+TsAnalysisUpload.tsx (+тест-корпус), inventory (штатный fingerprint),
+репродуктор, drift-аудит, files.txt, протокол, docs/demo_distribution_fix/
+{delivery,vm}.md, local_gates.md, полный worklog15. Контур: витрина
+«Загрузки»; новые URL/DTO/SQL/guards/ENV/DDL/секреты не вводились;
+uncertain/финансовые holds не трогались; бэкенд и print-renderer не затронуты.
+
+VM: меняется содержимое ТОЛЬКО web (TsAnalysisUpload.tsx); API/print-renderer
+источниками не затронуты (при coherent-тройке пересоберутся без изменений
+содержимого). Штатный coherent rollout по regular_release/08_december_2026.md
+(разделы 4–17) с новым согласованным SHA тимлида: команды --
+docs/demo_distribution_fix/vm.md, выдаются в чат по одному блоку. Приёмка:
+Ctrl+F5 «Загрузка» → карточка OHLCV → первичная загрузка → «Распределение»
+строит три графика по open сразу (заголовок «open», units усл. ден. ед.,
+статистика заполнена); пометка называет обе остановки; явный выбор close
+переключает распределение (volume -- шт.); экспорт триптиха привязан к
+показанному ответу; «График» 16d8078 и авто-фиксация остальных демо -- без
+регрессий; AUTH-00 counts прежние.
