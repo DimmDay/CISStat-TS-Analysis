@@ -1758,3 +1758,27 @@ AUTH00 INDEX-parity PASS: 613 discovery surfaces, полный reviewed source/i
 в отдельном GIT_INDEX_FILE. SHA256 рабочего INDEX до/после совпадает.
 Пакет содержит только текущие изменения относительно db205d8, список файлов
 и SHA256; runtime data, node_modules, .next, секреты и чужие изменения исключены.
+
+---
+
+## Modeling CI unittest dependency — 17.12.2026, hotfix к 06ddad6
+
+GitHub run 50004900698: ubuntu job 154139855356 и windows job 154139855719
+ошиблись на ModuleNotFoundError pytest. Ошибка предыдущей поставки: unittest
+импортировал PNG helper из pytest test module; dev runtime скрывал зависимость.
+Исходные unit/inventory blobs сверены с 06ddad6 без нового checkout/sync.
+Helper заменён локальным стандартным struct/zlib PNG fixture. Добавлен
+регрессионный fresh-interpreter тест с запретом pytest/_pytest, валидирующий
+архив v2 через API. RED поймал точный импорт, GREEN 5/5. Полнота, CRC,
+geometry/ppi/hashes остаются обязательными; runtime и workflow не меняются.
+AUTH00 обновляет только fingerprint изменённого unittest; маршруты прежние.
+VM rebuild не нужен. Commit/push/рабочий INDEX/VM агент не изменяет.
+
+Финальная проверка hotfix: svis-modeling целиком PASS (63.3s), включая
+92 Python tests упавшего шага, 113 Jest, renderer build, HTTP SSR corpus
+и worker/download/replay, с запретом импорта pytest/_pytest во всех Python
+subprocess. check_routes PASS: 293 API / 687 entries, added/missing пусты.
+Inventory PASS; AUTH00 временный INDEX parity PASS (613 discovery surfaces),
+SHA256 рабочего INDEX не изменён. Windows matrix требует нового CI-коммита
+тимлида; локально выполнен Linux. В ZIP только данный hotfix поверх 06ddad6.
+Старые пакеты/протоколы сохранены, runtime images не требуют пересборки.

@@ -1711,7 +1711,7 @@
     "tests/unit/test_eda_scene_models.py": "666b4e311db041c538273a09ee8bcc7aac37c1fb288e264ea4def89b472bd5d4",
     "tests/unit/test_email_entry_fix.py": "312e3a665d5cc90c94756b38d74a85f818773383e75e5d67af9eb8ee9f95a32b",
     "tests/unit/test_kabinet_demo_cert.py": "67dbf92df7eaed1cf66fbb2deb01b4187fa90d45ed7974465be79b26d2cc94c9",
-    "tests/unit/test_modeling_page_sets.py": "0038e3d9900442d2b6082322d1675bcc7bec04c54a1d0bebe91541717cf39b27",
+    "tests/unit/test_modeling_page_sets.py": "4bebfa5d3468b79bbe96445df98b64632f3cc454969093a61b387bb2605bfd7e",
     "tests/unit/test_modeling_png.py": "41137920284dd11d9f24ce2614642f2ccbba654655184b650647d293ca771c47",
     "tests/unit/test_modeling_reports.py": "aef0f40f1b0785d8a83b9c652812b38c35387bea5b9f1afe820aa9ecd4118c81",
     "tests/unit/test_personal_demo.py": "87b3639df4b8fe516404223f1625b1f4b4051e4e3571f68912fb75094cb334ec",

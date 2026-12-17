@@ -1,10 +1,18 @@
 """Python boundary regression; synthetic PNG bytes, no Chromium claim."""
-import copy, hashlib, io, json, unittest, zipfile
+import copy, hashlib, io, json, struct, subprocess, sys, unittest, zipfile, zlib
 from pathlib import Path
 from apps.api.print_page_sets import validate_page_set, PageSetInvalid
 from apps.api.modeling_reports import apply_report
 from apps.api.visual_producers import build_visual_result_payload
-from scripts.pgv14.test_page_sets import png
+
+
+def png(width, height):
+    """Standard-library fixture: this unittest gate does not install pytest."""
+    def chunk(name, data):
+        return struct.pack('>I', len(data)) + name + data + struct.pack('>I', zlib.crc32(name + data) & 0xffffffff)
+    raw = zlib.compress((b'\0' + b'\xff\xff\xff\xff' * width) * height)
+    return (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', width, height, 8, 6, 0, 0, 0))
+            + chunk(b'pHYs', struct.pack('>IIB', 11811, 11811, 1)) + chunk(b'IDAT', raw) + chunk(b'IEND', b''))
 
 
 def payload():
@@ -37,6 +45,27 @@ def package(p,version=2,mutate=None):
 
 
 class ModelingPageSets(unittest.TestCase):
+    def test_boundary_does_not_require_pytest(self):
+        # Fresh interpreter: an installed developer pytest must not hide a CI dependency.
+        code = '''
+import importlib.abc, sys
+class WithoutPytest(importlib.abc.MetaPathFinder):
+    def find_spec(self, fullname, path=None, target=None):
+        if fullname.split('.')[0] in ('pytest', '_pytest'):
+            raise ModuleNotFoundError("No module named 'pytest' (CI regression guard)", name=fullname)
+sys.meta_path.insert(0, WithoutPytest())
+from tests.unit import test_modeling_page_sets as boundary
+p = boundary.payload()
+result = boundary.validate_page_set(boundary.package(p), p)
+assert result.manifest['page_set_version'] == 'pgv.page_set/2'
+assert not any(n.split('.')[0] in ('pytest', '_pytest') for n in sys.modules)
+print('Standalone unittest boundary without pytest: PASS')
+'''
+        result = subprocess.run([sys.executable, '-c', code], cwd=Path(__file__).resolve().parents[2],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('without pytest: PASS', result.stdout)
+
     def test_multi_section_flow_is_accepted_with_exact_logical_coverage(self):
         p=payload();r=validate_page_set(package(p),p)
         self.assertEqual(r.format,'zip');self.assertEqual(r.manifest['page_count'],2)

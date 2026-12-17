@@ -1,0 +1,44 @@
+{
+  "base": "06ddad6a0cf819a01cbefecd73c07b889cedd4a4",
+  "github_run": 50004900698,
+  "failure": "ModuleNotFoundError: pytest via scripts.pgv14.test_page_sets.png",
+  "fix": "Local stdlib struct/zlib PNG fixture; no pytest test-module import",
+  "red": {
+    "failed": true,
+    "exact_import_regression": true
+  },
+  "green": {
+    "tests": 5,
+    "passed": true
+  },
+  "full_svis_modeling": {
+    "passed": true,
+    "pytest_imports_blocked": true,
+    "python_tests": 92,
+    "renderer_build": true,
+    "jest": true,
+    "ssr": true,
+    "http_worker_download_replay": true,
+    "jest_tests": 113,
+    "gate_duration_s": 63.3
+  },
+  "route_parity": {
+    "passed": true,
+    "api": 293,
+    "entries": 687,
+    "added": [],
+    "missing": []
+  },
+  "inventory_delta": "one existing unittest fingerprint only",
+  "runtime_changed": false,
+  "requirements_workflow_changed": false,
+  "vm_rebuild_required": false,
+  "commit_push_vm": false,
+  "windows_retest": "awaits new GitHub commit by team lead; both original CI traceback causes confirmed",
+  "auth00_index_parity": {
+    "passed": true,
+    "temporary_index": true,
+    "real_index_unchanged": true,
+    "discovery_surfaces": 613
+  }
+}

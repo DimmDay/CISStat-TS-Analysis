@@ -1,0 +1,10 @@
+test_boundary_does_not_require_pytest (tests.unit.test_modeling_page_sets.ModelingPageSets.test_boundary_does_not_require_pytest) ... ok
+test_coverage_cannot_be_forged_or_downgraded (tests.unit.test_modeling_page_sets.ModelingPageSets.test_coverage_cannot_be_forged_or_downgraded) ... ok
+test_current_v1_folded_output_reproduces_report_rejection (tests.unit.test_modeling_page_sets.ModelingPageSets.test_current_v1_folded_output_reproduces_report_rejection) ... ok
+test_multi_section_flow_is_accepted_with_exact_logical_coverage (tests.unit.test_modeling_page_sets.ModelingPageSets.test_multi_section_flow_is_accepted_with_exact_logical_coverage) ... ok
+test_new_protocol_is_not_allowed_for_unrelated_layout (tests.unit.test_modeling_page_sets.ModelingPageSets.test_new_protocol_is_not_allowed_for_unrelated_layout) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.486s
+
+OK
