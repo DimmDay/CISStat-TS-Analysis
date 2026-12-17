@@ -50,6 +50,19 @@ def package(p,fmt='png',count=21,mutate=None):
 
 
 class ModelingCollections(unittest.TestCase):
+    def test_pdf_page_count_stays_exact_in_both_orientations(self):
+        from apps.api.modeling_collections import validate_pdf
+        from apps.api.print_schema import resolve_print_profile
+        from reportlab.pdfgen.canvas import Canvas
+        for profile in ('a4-portrait','a4-landscape'):
+            g=resolve_print_profile(profile);b=io.BytesIO()
+            c=Canvas(b,pagesize=(g['width_mm']*72/25.4,g['height_mm']*72/25.4),invariant=True)
+            c.drawString(20,40,'The only physical sheet');c.showPage();c.save()
+            validate_pdf(b.getvalue(),g,1)
+            for count in (0,2,20):
+                with self.subTest(profile=profile,count=count),self.assertRaisesRegex(CollectionInvalid,'PDF encryption/page count'):
+                    validate_pdf(b.getvalue(),g,count)
+
     def test_cross_volume_coverage_and_pdf_download(self):
         for fmt,count in [('png',21),('pdf',5),('pdf',21)]:
             with self.subTest(fmt=fmt,count=count):

@@ -66,12 +66,16 @@ export function preparePdfVolume({surfaceIds,widthMm,heightMm}:{surfaceIds:strin
  const prior=document.querySelector('[data-pdf-volume]');prior?.remove();
  let style=document.getElementById('pgv-pdf-style');
  if(!style){style=document.createElement('style');style.id='pgv-pdf-style';document.head.appendChild(style);}
- style.textContent=`@page {size:${widthMm}mm ${heightMm}mm;margin:0} @media print {html,body{margin:0!important;padding:0!important} body > :not([data-pdf-volume]){display:none!important} [data-pdf-page]{break-after:page;page-break-after:always} [data-pdf-page]:last-child{break-after:auto;page-break-after:auto}}`;
+ style.textContent=`@page {size:${widthMm}mm ${heightMm}mm;margin:0} @media print {html,body{margin:0!important;padding:0!important} body > :not([data-pdf-volume]){display:none!important} [data-pdf-page]{break-inside:avoid;page-break-inside:avoid;break-after:page;page-break-after:always} [data-pdf-page]:last-child{break-after:auto;page-break-after:auto}}`;
  const wrapper=document.createElement('div');wrapper.dataset.pdfVolume='true';
  for(const id of surfaceIds){
   const original=document.getElementById(id);if(!original)throw new Error('missing PDF surface');
   const outer=document.createElement('div');outer.dataset.pdfPage='true';
-  outer.style.cssText=`width:${widthMm}mm;height:${heightMm}mm;position:relative;margin:0;padding:0;`;
+  // A transform changes paint size, not the source layer's layout overflow.
+  // Contain the already fitted 300ppi sheet in its physical page, otherwise
+  // Chromium can fragment that overflow into additional PDF pages. This also
+  // contains the subpixel difference between rounded print pixels and mm.
+  outer.style.cssText=`width:${widthMm}mm;height:${heightMm}mm;position:relative;margin:0;padding:0;box-sizing:border-box;overflow:hidden;`;
   const page=original.cloneNode(true) as HTMLElement;page.removeAttribute('id');page.style.position='absolute';page.style.left='0';page.style.top='0';page.style.margin='0';page.style.transform='scale(0.32)';page.style.transformOrigin='top left';
   outer.appendChild(page);wrapper.appendChild(outer);
  }

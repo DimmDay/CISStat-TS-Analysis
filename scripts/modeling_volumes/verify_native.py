@@ -1,10 +1,11 @@
 """Strict native >20-page PNG/PDF corpus; same API boundary as worker."""
-import io,json,os,subprocess,sys,tempfile,zipfile
+import io,json,os,re,subprocess,sys,tempfile,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 # Direct script execution puts scripts/modeling_volumes on sys.path, not ROOT.
 sys.path.insert(0,str(ROOT))
-from apps.api.modeling_collections import validate_collection
+from apps.api.modeling_collections import validate_collection,validate_pdf
+from apps.api.print_schema import resolve_print_profile
 from pypdf import PdfReader
 
 def main():
@@ -22,8 +23,13 @@ def main():
                     text=''
                     for v in result.manifest['volumes']:
                         reader=PdfReader(io.BytesIO(z.read(v['files'][0]['filename'])))
-                        text+=''.join(page.extract_text() for page in reader.pages)
-                        for page in reader.pages:
+                        for offset,page in enumerate(reader.pages):
+                            page_text=page.extract_text() or '';text+=page_text
+                            # Page count alone cannot detect duplicated/reordered sheets.
+                            for label,number,total in [('Том',v['index'],result.manifest['volume_count']),
+                                (r'Стр\.',offset+1,v['page_count']),
+                                ('Всего',v['first_page']+offset,result.manifest['page_count'])]:
+                                assert re.search(label+rf'\s+{number}\s+из\s+{total}(?!\d)',page_text),f'{path.name}: wrong PDF folio {label} {number}/{total}'
                             fonts=(page['/Resources'].get('/Font') or {}).get_object()
                             assert fonts, 'Text PDF fonts required'
                             for f in fonts.values():
@@ -33,6 +39,9 @@ def main():
                                     descriptor=target.get('/FontDescriptor')
                                     assert descriptor and any(descriptor.get_object().get(k) for k in ('/FontFile','/FontFile2','/FontFile3')),'Embedded font required'
                     assert 'испытания' in text.lower() and '500' in text,'Searchable Cyrillic and last trial required'
+                profile=resolve_print_profile(p['snapshot']['print']['profile_id'])
+                validate_pdf(Path(str(path)+'.single.pdf').read_bytes(),profile,1)
+                print(path.name+': single PDF sheet and every volume/page folio PASS')
             print(path.name+': production API validator PASS')
     return 0
 if __name__=='__main__':raise SystemExit(main())

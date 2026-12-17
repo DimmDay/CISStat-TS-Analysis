@@ -23,3 +23,23 @@ test('PDF pages retain the same DOM and translate 300ppi pixels into physical pa
  expect(document.querySelector<HTMLElement>('[data-pdf-volume] article')?.style.transform).toBe('scale(0.32)');
  expect(document.head.textContent).toContain('210mm 297mm');
 });
+test('each physical PDF sheet contains transformed overflow without fragmenting its source layer',()=>{
+ document.head.innerHTML='';document.body.innerHTML='<article id="sheet" style="width:3508px;height:2480px"><footer>Последняя строка</footer></article>';
+ preparePdfVolume({surfaceIds:['sheet'],widthMm:297,heightMm:210});
+ const sheet=document.querySelector<HTMLElement>('[data-pdf-page]')!;
+ expect(sheet.style.overflow).toBe('hidden');
+ expect(sheet.style.boxSizing).toBe('border-box');
+ expect(document.head.textContent).toContain('break-inside:avoid');
+ expect(sheet.textContent).toBe('Последняя строка');
+ expect(document.getElementById('sheet')).not.toBeNull();
+});
+test('PDF full and final volumes replace only the print copy and retain originals',()=>{
+ document.head.innerHTML='';document.body.innerHTML=Array.from({length:21},(_,i)=>`<article id="sheet-${i}">Row ${i}</article>`).join('');
+ preparePdfVolume({surfaceIds:Array.from({length:20},(_,i)=>`sheet-${i}`),widthMm:210,heightMm:297});
+ expect(document.querySelectorAll('[data-pdf-page]')).toHaveLength(20);
+ preparePdfVolume({surfaceIds:['sheet-20'],widthMm:210,heightMm:297});
+ expect(document.querySelectorAll('[data-pdf-page]')).toHaveLength(1);
+ expect(document.querySelectorAll('[data-pdf-volume]')).toHaveLength(1);
+ expect(document.querySelector('[data-pdf-page]')?.textContent).toBe('Row 20');
+ expect(document.querySelectorAll('body > article')).toHaveLength(21);
+});

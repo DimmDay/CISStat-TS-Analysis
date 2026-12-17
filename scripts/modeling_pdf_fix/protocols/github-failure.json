@@ -1,0 +1,31 @@
+{
+  "base": "0670a999bb76b01deb2449ee04bde59fb66dbad8",
+  "workflow_run": 50074350051,
+  "job": 154377919259,
+  "trace": [
+    "2026-12-17T14:23:30.4759532Z INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals \"HTTP/1.1 202 Accepted\"",
+    "2026-12-17T14:23:30.4847015Z ok",
+    "2026-12-17T14:23:30.4847161Z ",
+    "2026-12-17T14:23:30.4847422Z ----------------------------------------------------------------------",
+    "2026-12-17T14:23:30.4847791Z Ran 1 test in 2.115s",
+    "2026-12-17T14:23:30.4847924Z ",
+    "2026-12-17T14:23:30.4848000Z OK",
+    "2026-12-17T14:25:56.9129640Z {\"passed\":true,\"native\":true,\"cases\":[{\"name\":\"a4-landscape-pdf.json\",\"pages\":94,\"volumes\":5,\"bytes\":1641411},{\"name\":\"a4-landscape-png.json\",\"pages\":94,\"volumes\":5,\"bytes\":40475656},{\"name\":\"a4-portrait-pdf.json\",\"pages\":66,\"volumes\":4,\"bytes\":1381352},{\"name\":\"a4-portrait-png.json\",\"pages\":66,\"volumes\":4,\"bytes\":31185778}]}",
+    "2026-12-17T14:25:57.0097642Z Traceback (most recent call last):",
+    "2026-12-17T14:25:57.0098296Z   File \"/home/runner/work/CISStat-TS-Analysis/CISStat-TS-Analysis/scripts/modeling_volumes/verify_native.py\", line 38, in <module>",
+    "2026-12-17T14:25:57.0098796Z     if __name__=='__main__':raise SystemExit(main())",
+    "2026-12-17T14:25:57.0099063Z                                              ^^^^^^",
+    "2026-12-17T14:25:57.0099530Z   File \"/home/runner/work/CISStat-TS-Analysis/CISStat-TS-Analysis/scripts/modeling_volumes/verify_native.py\", line 19, in main",
+    "2026-12-17T14:25:57.0099976Z     result=validate_collection(raw,p)",
+    "2026-12-17T14:25:57.0100191Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "2026-12-17T14:25:57.0100899Z   File \"/home/runner/work/CISStat-TS-Analysis/CISStat-TS-Analysis/apps/api/modeling_collections.py\", line 122, in validate_collection",
+    "2026-12-17T14:25:57.0101402Z     if fmt=='pdf':validate_pdf(data,g,vc);single=data",
+    "2026-12-17T14:25:57.0101659Z                   ^^^^^^^^^^^^^^^^^^^^^^^",
+    "2026-12-17T14:25:57.0103833Z   File \"/home/runner/work/CISStat-TS-Analysis/CISStat-TS-Analysis/apps/api/modeling_collections.py\", line 30, in validate_pdf",
+    "2026-12-17T14:25:57.0104501Z     _require(not reader.is_encrypted and len(reader.pages)==count,'PDF encryption/page count')",
+    "2026-12-17T14:25:57.0105195Z   File \"/home/runner/work/CISStat-TS-Analysis/CISStat-TS-Analysis/apps/api/modeling_collections.py\", line 16, in _require",
+    "2026-12-17T14:25:57.0105835Z     if not ok:raise CollectionInvalid('renderer_bad_output: modeling_collection '+reason)",
+    "2026-12-17T14:25:57.0106283Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "2026-12-17T14:25:57.0106888Z apps.api.modeling_collections.CollectionInvalid: renderer_bad_output: modeling_collection PDF encryption/page count"
+  ]
+}

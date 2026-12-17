@@ -1,0 +1,67 @@
+{
+  "base": "0670a999bb76b01deb2449ee04bde59fb66dbad8",
+  "status": "REQUIRES_NATIVE_CI",
+  "runtime_change": "physical PDF sheet overflow containment only; shared production/native function",
+  "api_validator_changed": false,
+  "png_path_changed": false,
+  "new_routes_sql_env_dependencies": false,
+  "red": {
+    "failed": 1,
+    "passed": 4
+  },
+  "green": {
+    "passed": 5
+  },
+  "strict_print_jest": 439,
+  "python_boundary_pypdf7": {
+    "version": "7.4.0",
+    "passed": 11
+  },
+  "svis_modeling_gate": "PASS",
+  "pgv_png_overflow_final_gate": "PASS",
+  "arp08": "PASS",
+  "route_parity": {
+    "api": 293,
+    "entries": 687,
+    "added": [],
+    "missing": []
+  },
+  "native": {
+    "native_executed": false,
+    "native_reproduction": false,
+    "native_pass": false,
+    "browser": "Chromium 143.0.7499.4 Playwright 1.57.0 build 1200",
+    "explicit_user_install_approval": true,
+    "install_exit": 1,
+    "failure": "official CDN GatewayExceptionResponse HTTP400",
+    "bypasses": false,
+    "required_before_VM": "new GitHub SHA pgv-png-overflow-native; original 0670a99 rerun does not use fix"
+  },
+  "case_inventory": {
+    "old": 437,
+    "new": 439,
+    "removed": []
+  },
+  "commit_push_vm": false,
+  "real_index_staged": false,
+  "full_pgv_ci_procedure": {
+    "passed": true,
+    "python_tests": 188,
+    "subtests": 81,
+    "strict_print_jest": 439,
+    "typography": 18,
+    "cp1252": true,
+    "renderer_build": true,
+    "typecheck_embedded_standalone": true,
+    "production_build_embedded_standalone": true,
+    "sealed_evidence": "protocols/pgv-ci-evidence.zip",
+    "pgv13_pgv14_task_certification": false
+  },
+  "auth00_index_parity": {
+    "passed": true,
+    "temporary_index": true,
+    "real_index_unchanged": true,
+    "discovery_surfaces": 613
+  },
+  "root_cause_evidence": "CSS overflow contract reproduced by RED; native PDF page count discrepancy is confirmed only by GitHub traceback; proposed cause remains inference until native CI"
+}

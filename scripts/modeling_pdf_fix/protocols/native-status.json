@@ -1,0 +1,11 @@
+{
+  "native_executed": false,
+  "native_reproduction": false,
+  "native_pass": false,
+  "browser": "Chromium 143.0.7499.4 Playwright 1.57.0 build 1200",
+  "explicit_user_install_approval": true,
+  "install_exit": 1,
+  "failure": "official CDN GatewayExceptionResponse HTTP400",
+  "bypasses": false,
+  "required_before_VM": "new GitHub SHA pgv-png-overflow-native; original 0670a99 rerun does not use fix"
+}

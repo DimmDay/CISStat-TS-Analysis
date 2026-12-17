@@ -1,0 +1,50 @@
+Локальные гейты (база 0670a999, AUTH-00 target=INDEX): pgv-png-overflow
+
+=== ГЕЙТ pgv-png-overflow (pgv_png_overflow.yml contracts) — Real frozen SVG geometry, bound terminal refusal and durable job navigation
+    $ /workspace/scratch/93079fe40610/tooling/python/bin/python -m unittest tests.unit.test_pgv_png_overflow tests.unit.test_pgv_png_overflow_recovery tests.unit.test_pgv_svis_transport tests.unit.test_pgv_overflow_route_delta tests.unit.test_modeling_volumes_native -v
+DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using python library for writing JSON byte strings
+test_bound_ack_round_trips_the_real_child_error_protocol (tests.unit.test_pgv_png_overflow.RejectionProof.test_bound_ack_round_trips_the_real_child_error_protocol) ... ok
+test_only_owned_print_call_and_bound_completion_can_settle (tests.unit.test_pgv_png_overflow.RejectionProof.test_only_owned_print_call_and_bound_completion_can_settle) ... ok
+test_only_one_original_request_rejection_is_evidence (tests.unit.test_pgv_png_overflow_recovery.LegacyRefusalEvidence.test_only_one_original_request_rejection_is_evidence) ... ok
+test_empty_or_skipped_cases_are_not_a_pass (tests.unit.test_pgv_png_overflow_recovery.StrictNativeGate.test_empty_or_skipped_cases_are_not_a_pass) ... ok
+test_missing_runtime_is_not_a_pass (tests.unit.test_pgv_png_overflow_recovery.StrictNativeGate.test_missing_runtime_is_not_a_pass) ... Disposable CISSTAT_AUTH_TEST_DSN and real CISSTAT_TEST_CHROMIUM_PATH required; no tests ran.
+Disposable CISSTAT_AUTH_TEST_DSN and real CISSTAT_TEST_CHROMIUM_PATH required; no tests ran.
+Disposable CISSTAT_AUTH_TEST_DSN and real CISSTAT_TEST_CHROMIUM_PATH required; no tests ran.
+ok
+test_explicit_uds_and_legacy_tcp_still_use_normal_admission (tests.unit.test_pgv_svis_transport.PrintTransportAdmission.test_explicit_uds_and_legacy_tcp_still_use_normal_admission) ... ok
+test_foreign_account_is_denied_before_transport_disclosure (tests.unit.test_pgv_svis_transport.PrintTransportAdmission.test_foreign_account_is_denied_before_transport_disclosure) ... ok
+test_missing_or_blank_transport_refuses_before_admission (tests.unit.test_pgv_svis_transport.PrintTransportAdmission.test_missing_or_blank_transport_refuses_before_admission) ... ok
+test_python_document_render_does_not_require_container_transport (tests.unit.test_pgv_svis_transport.PrintTransportAdmission.test_python_document_render_does_not_require_container_transport) ... ok
+test_exact_reviewed_additions_are_accepted (tests.unit.test_pgv_overflow_route_delta.ReviewedRouteDelta.test_exact_reviewed_additions_are_accepted) ... ok
+test_removed_and_reclassified_baseline_route_are_rejected (tests.unit.test_pgv_overflow_route_delta.ReviewedRouteDelta.test_removed_and_reclassified_baseline_route_are_rejected) ... ok
+test_unknown_addition_and_missing_expected_addition_are_rejected (tests.unit.test_pgv_overflow_route_delta.ReviewedRouteDelta.test_unknown_addition_and_missing_expected_addition_are_rejected) ... ok
+test_child_failure_is_not_hidden (tests.unit.test_modeling_volumes_native.ModelingVolumesNative.test_child_failure_is_not_hidden) ... ok
+test_direct_cli_still_requires_explicit_native_browser (tests.unit.test_modeling_volumes_native.ModelingVolumesNative.test_direct_cli_still_requires_explicit_native_browser) ... ok
+test_isolated_script_imports_real_validator_and_accepts_collection (tests.unit.test_modeling_volumes_native.ModelingVolumesNative.test_isolated_script_imports_real_validator_and_accepts_collection) ... ok
+test_validator_refusal_is_not_hidden (tests.unit.test_modeling_volumes_native.ModelingVolumesNative.test_validator_refusal_is_not_hidden) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 5.717s
+
+OK
+    $ node node_modules/jest/bin/jest.js --runInBand --runTestsByPath scripts/pgv_png_overflow/layout.test.tsx scripts/pgv_png_overflow/navigation.test.tsx packages/ui/lib/visualExportRegistry.coverage.test.ts
+(node:32) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Test Suites: 3 passed, 3 total
+Tests:       25 passed, 25 total
+Snapshots:   0 total
+Time:        5.225 s
+Ran all test suites within paths "scripts/pgv_png_overflow/layout.test.tsx", "scripts/pgv_png_overflow/navigation.test.tsx", "packages/ui/lib/visualExportRegistry.coverage.test.ts".
+    $ /workspace/scratch/93079fe40610/tooling/python/bin/python scripts/pgv_png_overflow/check_routes.py
+DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using python library for writing JSON byte strings
+{"status": "ok", "actual_api": 293, "inventory_api": 293, "registry_bindings": 297, "inventory_entries": 687, "added": [], "missing": []}
+{"status": "ok", "added": ["api:POST:/v1/admin/resources/access-context", "api:POST:/v1/admin/resources/access-preview", "api:POST:/v1/admin/resources/diagnostics", "api:POST:/v1/admin/resources/lifecycle", "api:POST:/v1/documentation/runs/{run_id}/passport-sources/recover"], "removed": [], "existing_route_semantics_preserved": true, "response_change": "optional latest_job metadata per print revision; existing GET"}
+--- pgv-png-overflow: PASS (39.1 c)
+
+=== СВОДКА ===
+  PASS  pgv-png-overflow    39.1 c
+
+ИТОГ: выбранные гейты зелёные

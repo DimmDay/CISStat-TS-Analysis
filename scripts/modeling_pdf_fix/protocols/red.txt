@@ -1,0 +1,25 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL apps/print-renderer/src/modelingCollection.test.ts (16.639 s)
+  ● each physical PDF sheet contains transformed overflow without fragmenting its source layer
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "hidden"
+    Received: ""
+
+      28 |  preparePdfVolume({surfaceIds:['sheet'],widthMm:297,heightMm:210});
+      29 |  const sheet=document.querySelector<HTMLElement>('[data-pdf-page]')!;
+    > 30 |  expect(sheet.style.overflow).toBe('hidden');
+         |                               ^
+      31 |  expect(sheet.style.boxSizing).toBe('border-box');
+      32 |  expect(document.head.textContent).toContain('break-inside:avoid');
+      33 |  expect(sheet.textContent).toBe('Последняя строка');
+
+      at Object.<anonymous> (apps/print-renderer/src/modelingCollection.test.ts:30:31)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 4 passed, 5 total
+Snapshots:   0 total
+Time:        21.216 s
+Ran all test suites within paths "apps/print-renderer/src/modelingCollection.test.ts".

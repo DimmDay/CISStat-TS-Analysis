@@ -1746,5 +1746,13 @@
   [
     "scripts/pgv08cert/test_p8cert_red_evidence.test.ts",
     "p8cert RED-свидетельства (падают, пока находки не устранены) R3 / F-P8C6: знаменатели смоук-фикстуры IH согласны (row_totals суммируются к n_observations)"
+  ],
+  [
+    "apps/print-renderer/src/modelingCollection.test.ts",
+    "each physical PDF sheet contains transformed overflow without fragmenting its source layer"
+  ],
+  [
+    "apps/print-renderer/src/modelingCollection.test.ts",
+    "PDF full and final volumes replace only the print copy and retain originals"
   ]
 ]

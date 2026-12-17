@@ -28,6 +28,12 @@ async function main(){
     await page.evaluate(preparePdfVolume,{surfaceIds:plan.pages.slice(start,start+20).map(p=>p.surface_id),widthMm:g.width_mm,heightMm:g.height_mm});
     files.push({name:`volume-${String(start/20+1).padStart(3,'0')}.pdf`,data:await page.pdf({printBackground:true,preferCSSPageSize:true,width:`${g.width_mm}mm`,height:`${g.height_mm}mm`,margin:{top:0,bottom:0,left:0,right:0}})});
    }else for(let i=0;i<plan.pages.length;i++)files.push({name:`volume-${String(Math.floor(i/20)+1).padStart(3,'0')}/page-${String(i%20+1).padStart(3,'0')}.png`,data:core.injectPngPhys(await page.locator('#'+plan.pages[i].surface_id).screenshot(),300)});
+   // A single selected sheet exercises the last-child/no-trailing-break case.
+   // Keep it outside the delivered collection: it is a native engine probe.
+   if(fmt==='pdf'){
+    await page.evaluate(preparePdfVolume,{surfaceIds:[plan.pages[0].surface_id],widthMm:g.width_mm,heightMm:g.height_mm});
+    fs.writeFileSync(path.join(dir,name+'.single.pdf'),await page.pdf({printBackground:true,preferCSSPageSize:true,width:`${g.width_mm}mm`,height:`${g.height_mm}mm`,margin:{top:0,bottom:0,left:0,right:0}}));
+   }
    const {archive}=buildModelingCollection(p,plan,files);fs.writeFileSync(path.join(dir,name+'.zip'),archive);
    results.push({name,pages:plan.pages.length,volumes:Math.ceil(plan.pages.length/20),bytes:archive.length});await context.close();
   }

@@ -2007,3 +2007,41 @@ VM build/apply/миграций для hotfix нет; основной runtime �
 PASS (vm_accepted=false). Чистый9246b71 + actual ZIP: inventory, actual
 check_routes и4 isolated import regression PASS. ZIP exact members/CRC/
 source bytes и исходный префикс журнала проверены. Product runtime прежний.
+
+---
+
+## Modeling PDF page count CI — 17.12.2026, база 0670a99
+
+Синхронизация в отдельный detached worktree. Через GitHub получен traceback
+run50074350051: native DOM план94/66 страниц сформирован, production PDF
+validator отказал на encryption/page count. Общая production/native функция
+preparePdfVolume получила overflow:hidden, border-box и break-inside:avoid
+на physical sheet: transform300ppi не должен раздувать printable overflow.
+API validator и его лимиты не ослаблены; PDF страницы не удаляются/не
+фильтруются, PNG layout и scientific source не менялись. RED/5-case GREEN,
+Python exact-page negative, native one-sheet A4 и каждый folio добавлены.
+Native пока не подтверждён: бинарник отсутствует, загрузка штатного
+Chromium была отклонена automatic approval review. Запрошено разрешение,
+обход не выполняется. Рабочий INDEX/commit/push/VM не меняются.
+
+Пользователь разрешил установку штатного Chromium143.0.7499.4. Повторная
+официальная установка Playwright1200 завершилась сетевым шлюзом400; браузер
+не установлен, native PDF reproduction/PASS не заявляется. Обхода нет.
+439 strict print Jest, 188 Python+81 subtests, CP1252 и pypdf7.4.0 boundary
+11 tests PASS. svis-modeling PASS99 initial Python/113 source Jest и весь
+collection lifecycle. Первый overflow gate поймал мой лишний appendix в
+reviewed local_gates.md; appendix убран, карта source fingerprints снова
+совпадает. Финальная отдельная проверка overflow gate сохранена без правки
+первоначального лога. API/runtime validator и лимиты не ослаблялись.
+
+Финал локального PGV CI procedure: PASS, 188 Python tests +81 subtests,
+439 strict print Jest, 18 typography, CP1252, оба typecheck, renderer и обе
+web production builds. Последний pgv-png-overflow PASS39.1s, svis-modeling
+PASS202.1s. ARP08/293API/687entries PASS без новых/пропавших routes.
+AUTH00 INDEX parity PASS613 surfaces в отдельном INDEX; рабочий INDEX
+не изменён. Все source fingerprints sealed CI совпадают с поставкой.
+ZIP — кандидат поверх0670a99, native НЕ пройден локально: user approval
+получен, но официальный CDN вернул GatewayExceptionResponse400. Нельзя
+считать исходный native PDF-дефект локально воспроизведённым/устранённым
+до успешного CI с реальным Chromium. До native PASS на VM не применять.
+Поставка download/upload; commit/push/VM не выполнялись.
