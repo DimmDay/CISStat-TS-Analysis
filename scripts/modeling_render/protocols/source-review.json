@@ -1,0 +1,25 @@
+{
+  "base": "db205d8fe8045a4c11953502d09c03f4b7c5abfe",
+  "routes_changed": false,
+  "new_reviewed_sources": [
+    "apps/print-renderer/src/pageSetOutput.ts",
+    "scripts/modeling_render/controlled.cjs",
+    "scripts/modeling_render/validate_archives.py",
+    "tests/unit/test_modeling_page_sets.py",
+    "tests/api/test_modeling_render_lifecycle.py"
+  ],
+  "case_inventory": {
+    "old": 433,
+    "new": 434,
+    "added": "mixed report pages preserve logical section membership and ordinals",
+    "removed": []
+  },
+  "risk_controls": [
+    "Strict v1 preserved for P01/P02 and historical outputs",
+    "V2 scoped to validated modeling_report/1 catalog",
+    "Exact section coverage/order and per-section canonical units; hashes/CRC/geometry/ppi/limits retained",
+    "API/renderer require coherent rollout; builder/8 makes a new immutable print input"
+  ],
+  "http_dto_sql_env_compose_dependencies_changed": false,
+  "page_set_metadata_protocol": "v2 for modeling_report/1 only"
+}

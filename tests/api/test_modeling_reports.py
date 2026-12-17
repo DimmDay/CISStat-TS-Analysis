@@ -70,6 +70,13 @@ class ModelingReportHttp(png._IsolationBase):
             ('model_card','modeling.workflow.overview',{'card':{'model_info':{'model_id':'m'},'performance':{'backtest_metrics':{'rmse':0},'oof_predictions':[{'actual':i} for i in range(3000)]},'limitations':['Нет независимого holdout.']}},{'modeling_stage':'model_card'},{'modeling_stage':'model_card'}),
             ('panel','modeling.panel.metrics',{'model_id':'panel','panel':{'entity_metrics':{'A':{'mae':0,'rmse':0,'mase':None},'B':{'mae':2,'rmse':2,'mase':1}}}},{},{}),
         ]
+        cases += [('trace-'+group,'modeling.traceability.cards',png.TRACE,{'node_filter':group},{}) for group in ('validation','preprocessing','eda')]
+        cases += [
+          ('candidates','modeling.workflow.overview',{'candidates':[{'model_id':'m','model_name':'M','available_actions':['backtest']}]},{'modeling_stage':'candidate_generation'},{'modeling_stage':'candidate_generation'}),
+          ('selection','modeling.workflow.overview',{'ranking':ranking,'analysis':{'reason':'Сохранённое основание'},'selection':{'model_id':'m0'}},{'modeling_stage':'selection'},{'modeling_stage':'selection'}),
+          ('backtest-comparison','modeling.backtest.comparison',png.BACKTEST,{'modeling_tab':'metrics'},{}),
+          ('oof','modeling.backtest.oof',png.BACKTEST,{'model':'m'},{}),
+        ]
         for name,view,response,selection,params in cases:
             with self.subTest(name=name):
                 png._seed_run();png._seed_session_object()
@@ -79,11 +86,16 @@ class ModelingReportHttp(png._IsolationBase):
                     session.modeling_artifacts['panel_columns']={'entity_column':'country'}
                 frozen=png.build_visual_result_payload(view,response,result_ref=name,computed_at=None,params=params)
                 freeze_visual_result(png.RUN_ID,png._owner_subject(),payload=frozen,session_id=png.SESSION_ID)
-                result=self.post({'view_id':view,'result_ref':name,'selection':selection})
+                body={'view_id':view,'result_ref':name,'selection':selection}
+                if view.endswith(('.oof','.comparison')):body['screen_svg']=png.SCREEN_SVG
+                result=self.post(body)
                 self.assertEqual(result.status_code,202,result.text)
                 body=result.json();snap=self.payload(body['snapshot_artifact_id']);source=self.payload(body['result_artifact_id'])
                 self.assertEqual(validate_print_snapshot(snap),[])
                 wire=build_print_render_payload_from_basis({'snapshot':snap,'visual_result':source},request_id='report-'+name)
+                # Corpus generation must not fill the tenant's real queue limit.
+                from apps.api.document_jobs import DocumentDeliveryService
+                DocumentDeliveryService.create_default().cancel_job(body['job']['job_id'],png._owner_subject())
                 destination=os.environ.get('MODELING_REPORT_WIRE_DIR')
                 if destination:
                     out=Path(destination);out.mkdir(parents=True,exist_ok=True)

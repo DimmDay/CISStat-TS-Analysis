@@ -1,0 +1,23 @@
+test_coverage_cannot_be_forged_or_downgraded (tests.unit.test_modeling_page_sets.ModelingPageSets.test_coverage_cannot_be_forged_or_downgraded) ... ok
+test_current_v1_folded_output_reproduces_report_rejection (tests.unit.test_modeling_page_sets.ModelingPageSets.test_current_v1_folded_output_reproduces_report_rejection) ... ok
+test_multi_section_flow_is_accepted_with_exact_logical_coverage (tests.unit.test_modeling_page_sets.ModelingPageSets.test_multi_section_flow_is_accepted_with_exact_logical_coverage) ... ERROR
+test_new_protocol_is_not_allowed_for_unrelated_layout (tests.unit.test_modeling_page_sets.ModelingPageSets.test_new_protocol_is_not_allowed_for_unrelated_layout) ... ok
+
+======================================================================
+ERROR: test_multi_section_flow_is_accepted_with_exact_logical_coverage (tests.unit.test_modeling_page_sets.ModelingPageSets.test_multi_section_flow_is_accepted_with_exact_logical_coverage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-modeling-render/tests/unit/test_modeling_page_sets.py", line 41, in test_multi_section_flow_is_accepted_with_exact_logical_coverage
+    p=payload();r=validate_page_set(package(p),p)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-modeling-render/apps/api/print_page_sets.py", line 100, in validate_page_set
+    _require(not validate_print_set_manifest(m) and m['page_set_version']=='pgv.page_set/1' and m['set_id']==payload['request_id'] and m['render_version']=='print-renderer/1' and m['metadata_filename']=='metadata.json' and m['data_included'] is False and m['profile_id']==profile['id'] and m['width']==width and m['height']==height and m['ppi']==300,'manifest profile')
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-modeling-render/apps/api/print_page_sets.py", line 35, in _require
+    if not ok:raise PageSetInvalid('renderer_bad_output: page_set '+reason)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps.api.print_page_sets.PageSetInvalid: renderer_bad_output: page_set manifest profile
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.291s
+
+FAILED (errors=1)

@@ -1730,5 +1730,9 @@
   [
     "packages/ui/print/reportTable.test.tsx",
     "wide report bands repeat identity and preserve every cell fragment exactly"
+  ],
+  [
+    "apps/print-renderer/src/pageSet.test.ts",
+    "PGV14 page set: complete coverage, repeated labels, bounded output mixed report pages preserve logical section membership and ordinals"
   ]
 ]

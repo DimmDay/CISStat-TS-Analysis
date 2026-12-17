@@ -1,0 +1,62 @@
+{
+  "base": "db205d8fe8045a4c11953502d09c03f4b7c5abfe",
+  "date": "2026-12-17",
+  "code_fix": true,
+  "reproduction": "v1 folded multi-section report rejected at section coverage/order",
+  "gates": {
+    "svis-sheet": "PASS",
+    "svis-print": "PASS",
+    "svis-modeling": "PASS",
+    "svis-freeze": "PASS",
+    "pgv-png-overflow": "PASS",
+    "admin-resources": "PASS"
+  },
+  "full_ci": {
+    "passed": true,
+    "python_tests": 188,
+    "python_subtests": 81,
+    "print_jest": 434,
+    "typography": 18,
+    "cp1252_parity": true,
+    "route_inventory": true,
+    "typecheck_embedded_standalone": true,
+    "build_renderer_embedded_standalone": true
+  },
+  "jest": {
+    "numTotalTests": 3731,
+    "numPassedTests": 3729,
+    "numPendingTests": 2,
+    "numFailedTests": 0,
+    "numPassedTestSuites": 328
+  },
+  "auth00_tests": 69,
+  "lifecycle": {
+    "representations": 12,
+    "ready_download_replay": true,
+    "negative_missing_section_no_publication": true,
+    "production_ts_assembler": true,
+    "png_fixture": "synthetic nonvisual",
+    "native": false
+  },
+  "ssr": {
+    "representations": 12,
+    "a4_profiles": 2,
+    "cases": 24,
+    "native": false
+  },
+  "native_ci_extended": "24 real archives, all pages, same Python validator after Chromium rendering; requires approved CI runtime",
+  "live_ui": "Opened Modeling; no active dataset/run in cloud browser. User failure job inaccessible; user cannot supply id/error code. No claimed UI visual acceptance.",
+  "vm_executed": false,
+  "commit_push": false,
+  "real_index_staged": false,
+  "task_certification": {
+    "PGV-13": false,
+    "PGV-14": false
+  },
+  "auth00_index_parity": {
+    "passed": true,
+    "temporary_index": true,
+    "discovery_surfaces": 613,
+    "real_index_unchanged": true
+  }
+}

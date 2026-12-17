@@ -1,0 +1,263 @@
+test_all_stops_reach_ready_download_and_replay (tests.api.test_modeling_render_lifecycle.ModelingLifecycle.test_all_stops_reach_ready_download_and_replay) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/starlette/testclient.py:445: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  return super().request(
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+(node:29) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/starlette/testclient.py:445: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  return super().request(
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=read subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/documentation/renditions/drend-9cb1a7a3d3c0413780d4232561d46722/content "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=read subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+(node:44) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/starlette/testclient.py:445: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  return super().request(
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=read subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/documentation/renditions/drend-520342a0c8ba442baab86e3bc43f8b88/content "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=read subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+(node:59) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/starlette/testclient.py:445: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  return super().request(
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=read subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/documentation/renditions/drend-13823650f426403d91c0c6f5826b3371/content "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=read subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+(node:74) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/starlette/testclient.py:445: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  return super().request(
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=read subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/documentation/renditions/drend-6f073862db6841c29d889f2917d59972/content "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=read subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+(node:89) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/starlette/testclient.py:445: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  return super().request(
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=read subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/documentation/renditions/drend-b886196964fb4f0aada806422dfb0437/content "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=read subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+(node:104) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/starlette/testclient.py:445: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  return super().request(
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=read subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/documentation/renditions/drend-c9ab91b92fc348c7b37ce53cc30d9bd8/content "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=read subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+(node:119) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/starlette/testclient.py:445: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  return super().request(
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=read subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/documentation/renditions/drend-536fa88ce3a14a988d1854b41369305e/content "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=read subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+(node:134) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/starlette/testclient.py:445: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  return super().request(
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=read subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/documentation/renditions/drend-9732c074d53344fbb1036aa5f7c4d483/content "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=read subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+(node:149) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/starlette/testclient.py:445: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  return super().request(
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=read subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/documentation/renditions/drend-c2b85ca4145b4f1ca5bf39f8ebed1e80/content "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=read subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+(node:164) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/starlette/testclient.py:445: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  return super().request(
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=read subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/documentation/renditions/drend-ffc537d0a85a48eb80ff7fbbf0cdee5c/content "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=read subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+(node:179) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/starlette/testclient.py:445: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  return super().request(
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=read subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/documentation/renditions/drend-b064f1b9964e43e9a46d0f8994695229/content "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=read subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+(node:194) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/starlette/testclient.py:445: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  return super().request(
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=read subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/documentation/renditions/drend-6f2f7261a99c4c4f9ac63caa62ab049c/content "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=read subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+ok
+test_incomplete_report_is_failed_without_partial_publication (tests.api.test_modeling_render_lifecycle.ModelingLifecycle.test_incomplete_report_is_failed_without_partial_publication) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+(node:209) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+WARNING:apps.api.document_render_worker:Document render worker: job djob-177be68ea4724a21b6c5dc7813c61e08 terminal failed (renderer_bad_output)
+ok
+test_coverage_cannot_be_forged_or_downgraded (tests.unit.test_modeling_page_sets.ModelingPageSets.test_coverage_cannot_be_forged_or_downgraded) ... ok
+test_current_v1_folded_output_reproduces_report_rejection (tests.unit.test_modeling_page_sets.ModelingPageSets.test_current_v1_folded_output_reproduces_report_rejection) ... ok
+test_multi_section_flow_is_accepted_with_exact_logical_coverage (tests.unit.test_modeling_page_sets.ModelingPageSets.test_multi_section_flow_is_accepted_with_exact_logical_coverage) ... ok
+test_new_protocol_is_not_allowed_for_unrelated_layout (tests.unit.test_modeling_page_sets.ModelingPageSets.test_new_protocol_is_not_allowed_for_unrelated_layout) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 11.761s
+
+OK

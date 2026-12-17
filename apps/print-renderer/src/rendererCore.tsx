@@ -896,13 +896,13 @@ export function buildPrintHtml(
       React.createElement(ReportContainer, reportFlow?{
         "data-testid":"print-science-article","data-print-role":"V01","data-report-flow":"true",
         "data-print-source-refs":JSON.stringify([snapshot.result.result_ref]),
-      }:null, payload.sections.map((section) => {
+      }:null, payload.sections.map((section,sectionIndex) => {
         const layout = science ? {pageHeight:profile.height_px,single:payload.sections.length===1,profileId:profile.id,reportTables:(snapshot.display as any).presentation_version === "pgv.modeling_report/1"} : undefined;
         const content = React.createElement(React.Fragment, {key:section.section_id},
           renderSectionElement(section,pageIndex,pageCount,shared,science ? profile.width_px-2*PRINT_SPACING_PX.page_margin : profile.width_px-284,layout),
           shared && section.spec?.caption ? React.createElement("p",{style:{fontSize:PRINT_TYPE_SCALE.small}},section.spec.caption) : null,
           shared && section.spec?.notes?.length ? React.createElement("ul",{style:{fontSize:PRINT_TYPE_SCALE.small}},section.spec.notes.map((note:string,i:number)=>React.createElement("li",{key:i},note))) : null);
-        if(reportFlow)return React.createElement("section",{key:section.section_id,"data-report-section":section.section_id},
+        if(reportFlow)return React.createElement("section",{key:section.section_id,"data-report-section":section.section_id,"data-report-section-index":sectionIndex},
           React.createElement("div",{"data-print-keep":section.kind==="recharts_svg"?"true":undefined},content));
         if (!science || documentSections) return content;
         return React.createElement("article",{key:section.section_id,"data-testid":"print-science-article","data-print-role":"V01","data-print-source-refs":JSON.stringify([snapshot.result.result_ref])},

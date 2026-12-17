@@ -1723,3 +1723,38 @@ content-box widths+padding; НД заменяет повтор длинной nu
 не предпринимались. Native/VM/P01-P02 certification не заявляются. Требуется
 новый согласованный full SHA после commit/push тимлида, затем coherent
 API/web/renderer rollout по полному VM runbook. Agent commit/push/VM не делал.
+
+---
+
+## Modeling PNG acceptance — 17.12.2026, база db205d8
+
+UI «Не удалось создать PNG», CSV/JSON работает. Найден детерминированный
+разрыв renderer/API: общий report article выдавал section_index0 для всех
+страниц, API требовал coverage всех logical sections. Старый layout oracle
+не вызывал API validator. Воспроизведён renderer_bad_output: section coverage.
+Новый page_set/2 и page_metadata/2 только для modeling_report/1 сохраняют
+logical section:ordinal и section_indices. API проверяет полный состав,
+source/role, порядок/gaps/duplicates, metadata, hashes/CRC/geometry/ppi/limits.
+V1/P01/P02 не ослаблены. Общий production assembler использован в worker и
+native oracle. Builder/8 создаёт новый input вместо failed истории /7.
+Все12представлений прошли actual HTTP -> production TS assembler(controlled
+PNG) -> DocumentRenderWorker -> ready -> HTTP download -> same job replay;
+missing-section пакет failed без partial ready. Native corpus12×2A4 дополнен
+всеми screenshots и ТОЙ ЖЕ Python приемкой ZIP. Локальный Chromium отсутствует.
+Live cloud UI без активного исследования; конкретный job/error_code запрошен.
+Рабочий INDEX не stage, commit/push/VM не выполнялись. Поставка и full VM:
+scripts/modeling_render/files.txt, docs/modeling-render/vm.md.
+
+Финальная проверка текущей поставки: RED 4 tests (ожидаемая ошибка v2 до
+исправления), GREEN 4/4; lifecycle+boundary 6/6 с 12 вариантами; SSR 24/24
+без native claim. Шесть профильных local gates PASS. Полная PGV CI procedure
+PASS: 188 Python tests + 81 subtests, 434 print Jest, 18 typography, CP1252,
+routes/inventory, оба typecheck и обе production web builds, renderer build.
+Общий Jest: 3729 PASS, 2 штатных skipped, 0 FAIL; AUTH00 unit 69/69.
+Пользователь не располагает job_id/error_code; конкретный job не исследован.
+Протоколы сохранены, sealed PGV evidence и полный Jest JSON вложены без
+изменения исходных bytes. Native Chromium и VM acceptance не заявлены.
+AUTH00 INDEX-parity PASS: 613 discovery surfaces, полный reviewed source/inventory
+в отдельном GIT_INDEX_FILE. SHA256 рабочего INDEX до/после совпадает.
+Пакет содержит только текущие изменения относительно db205d8, список файлов
+и SHA256; runtime data, node_modules, .next, секреты и чужие изменения исключены.

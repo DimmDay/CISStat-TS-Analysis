@@ -104,7 +104,7 @@ PRINT_IDENTITY_VERSION = "pgv.print_identity/2"
 
 #: Версия builder'а identity/снапшота (меняется вместе с механикой
 #: сборки -- иначе identity не отражала бы изменившийся печатный вход).
-PRINT_IDENTITY_BUILDER_VERSION = "visual_exports/7"
+PRINT_IDENTITY_BUILDER_VERSION = "visual_exports/8"
 
 
 def _renderer_env_digest_of(renderer_env: Mapping[str, Any]) -> str:

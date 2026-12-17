@@ -1,3 +1,4 @@
+import {buildRenderedPageSet} from './pageSetOutput';
 // apps/print-renderer/src/renderWorker.ts
 //
 // PGV-08 — Sandboxed renderer container: браузерный слой (playwright-core,
@@ -406,11 +407,7 @@ export class PrintRenderWorker {
         if(bytes>50*1024*1024)throw new PageSetError('export_too_large','PNG bytes');
         pages.push({name:`page-${String(pages.length+1).padStart(3,'0')}.png`,data});
       }
-      const metadata=Buffer.from(JSON.stringify({schema_version:'pgv.page_metadata/1',source_payload:payload,
-        renderer_version:RENDERER_VERSION,font_profile:RENDERER_FONT_PROFILE,page_count:pages.length,
-        pages:pages.map((p,i)=>({...plan.pages[i],index:i+1,filename:p.name,size_bytes:p.data.length,width,height,ppi:300,sha256:createHash('sha256').update(p.data).digest('hex')}))}));
-      const archive=buildPageArchive(pages,metadata,{schema_version:'pgv.print_manifest/1',page_set_version:'pgv.page_set/1',set_id:payload.request_id,render_version:RENDERER_VERSION,metadata_filename:'metadata.json',data_included:false,profile_id:geometry.profile_id,
-        width,height,ppi:profilePpi(geometry.profile_id),intended_size_mm:{width:resolvePrintProfile(geometry.profile_id)!.width_mm,height:resolvePrintProfile(geometry.profile_id)!.height_mm},unit_count:plan.unit_count,pages:plan.pages});
+      const {archive}=buildRenderedPageSet(payload,plan,pages,width,height,profilePpi(geometry.profile_id));
       if(cancelled())throw new RenderTimeoutError(effectiveS);
       return {png:pages[0].data,archive,pageCount:pages.length,width,height,ppi:profilePpi(geometry.profile_id),
         durationMs:Date.now()-startedAt,sha256:createHash('sha256').update(archive).digest('hex'),sanitizerWarnings:collectSanitizerWarnings(payload)};

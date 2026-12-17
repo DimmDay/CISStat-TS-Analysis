@@ -94,12 +94,21 @@ def validate_page_set(raw:bytes,payload:dict)->PageSetResult:
             _require(sum(e.file_size for e in entries)<=MAX_BYTES and all(e.file_size<=MAX_BYTES for e in entries),'expanded size')
             _require(all(re.fullmatch(r'page-\d{3}\.png|manifest\.json|metadata\.json',n) for n in names),'member path')
             m=_json(archive.read('manifest.json'));meta_bytes=archive.read('metadata.json');meta=_json(meta_bytes)
+            flow=m.get('page_set_version')=='pgv.page_set/2'
+            _require(m.get('page_set_version') in ('pgv.page_set/1','pgv.page_set/2'),'page set version')
+            if flow:
+                from apps.api.modeling_reports import validate_report
+                snap=payload.get('snapshot',{})
+                _require(snap.get('display',{}).get('presentation_version')=='pgv.modeling_report/1','flow presentation')
+                expected=validate_report(snap)
+                _require([s.get('kind') for s in payload['sections']]==expected and
+                    [s.get('section_id') for s in payload['sections']]==[s.get('section_id') for s in snap['display']['sections']],'flow composition')
             pages=m['pages'];count=len(pages)
             _require(type(m['page_count']) is int and m['page_count']==count and 1<=count<=MAX_PAGES,'page count')
             _require(names==[f'page-{i+1:03}.png' for i in range(count)]+['metadata.json','manifest.json'],'member order')
-            _require(not validate_print_set_manifest(m) and m['page_set_version']=='pgv.page_set/1' and m['set_id']==payload['request_id'] and m['render_version']=='print-renderer/1' and m['metadata_filename']=='metadata.json' and m['data_included'] is False and m['profile_id']==profile['id'] and m['width']==width and m['height']==height and m['ppi']==300,'manifest profile')
+            _require(not validate_print_set_manifest(m) and m['set_id']==payload['request_id'] and m['render_version']=='print-renderer/1' and m['metadata_filename']=='metadata.json' and m['data_included'] is False and m['profile_id']==profile['id'] and m['width']==width and m['height']==height and m['ppi']==300,'manifest profile')
             _require(m['metadata']=={'filename':'metadata.json','size_bytes':len(meta_bytes),'sha256':_sha(meta_bytes)},'metadata hash')
-            _require(meta['schema_version']=='pgv.page_metadata/1' and _same(meta['source_payload'],payload),'frozen input binding')
+            _require(meta['schema_version']==('pgv.page_metadata/2' if flow else 'pgv.page_metadata/1') and _same(meta['source_payload'],payload),'frozen input binding')
             _require(meta['renderer_version']=='print-renderer/1' and meta['font_profile']=='print-fonts-dejavu/1','renderer binding')
             _require(meta['page_count']==count and len(meta['pages'])==count,'metadata count')
             units=[];sections=[];data=[]
@@ -120,13 +129,25 @@ def validate_page_set(raw:bytes,payload:dict)->PageSetResult:
                     _require(isinstance(ref,str) and bool(ref),'V01 result ref')
                     refs=[ref];role='V01'
                 _require(p['source_refs']==refs and p['role']==role,'source identity')
-                _require(isinstance(p['unit_ids'],list) and all(isinstance(u,str) and re.fullmatch(str(section)+r':\d+',u) for u in p['unit_ids']),'unit identifiers')
-                units.extend(p['unit_ids']);sections.append(section)
+                if flow:
+                    covered=p.get('section_indices')
+                    _require(isinstance(covered,list) and bool(covered) and all(type(k) is int and 0<=k<len(payload['sections']) for k in covered),'logical section indices')
+                    _require(covered==sorted(set(covered)) and section==covered[0],'logical section order')
+                    _require(isinstance(p['unit_ids'],list) and bool(p['unit_ids']) and all(isinstance(u,str) and re.fullmatch(r'(0|[1-9]\d*):(0|[1-9]\d*)',u) for u in p['unit_ids']),'logical unit identifiers')
+                    logical=[int(u.split(':')[0]) for u in p['unit_ids']]
+                    _require(logical==sorted(logical) and sorted(set(logical))==covered,'logical unit membership')
+                    _require(all(payload['sections'][k]['kind'] in ('recharts_svg','html_table','html_heatmap','html_cards','ih_conditional') for k in covered),'flow section kind')
+                    sections.extend(covered)
+                else:
+                    _require(isinstance(p['unit_ids'],list) and all(isinstance(u,str) and re.fullmatch(str(section)+r':\d+',u) for u in p['unit_ids']),'unit identifiers')
+                    sections.append(section)
+                units.extend(p['unit_ids'])
                 content=archive.read(p['filename'])
                 _require(len(content)==p['size_bytes'] and _sha(content)==p['sha256']==p['png_sha256'] and p['page_role']==p['role'] and p['width_px']==width and p['height_px']==height,'page hash/role/geometry')
                 validate_png(content,width,height);data.append(content)
                 mp=meta['pages'][i]
-                _require(all(mp.get(k)==p.get(k) for k in ('index','filename','sha256','size_bytes','source_refs','role','section_index','unit_ids')),'metadata page identity/hash')
+                keys=('index','filename','sha256','size_bytes','source_refs','role','section_index','unit_ids') + (('section_indices',) if flow else ())
+                _require(all(mp.get(k)==p.get(k) for k in keys),'metadata page identity/hash')
             _require(sections==sorted(sections) and set(sections)==set(range(len(payload['sections']))),'section coverage/order')
             _require(type(m['unit_count']) is int and len(units)==m['unit_count']==len(set(units)),'unit coverage')
             for section in set(sections):

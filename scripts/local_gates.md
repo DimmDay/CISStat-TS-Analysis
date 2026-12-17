@@ -1705,3 +1705,13 @@ scripts/modeling_reports/verify.py --check (real HTTP -> compiled SSR).
 не запускается и не считается пройденным. Пересборка API/web/renderer обязательна.
 POST /visuals: прежний PNG 202; format=data только Modeling, ZIP 200,
 тот же owner/selection/CAS контур, без создания job и lazy artifacts.
+
+
+## Modeling PNG archive boundary (db205d8, 17.12.2026)
+
+svis-modeling: новый tests.unit.test_modeling_page_sets; после renderer build —
+tests.api.test_modeling_render_lifecycle (actual worker READY + HTTP download,
+production TS assembler, controlled nonvisual PNG, replay и corrupt coverage).
+modeling_reports native:12representations×2A4, every-page PNG->production archive
+->apps.api.print_page_sets.validate_page_set. Ни layout-only, ни SSR-only не
+являются publication/visual acceptance. P01/P02/v1 сохраняют прежние проверки.

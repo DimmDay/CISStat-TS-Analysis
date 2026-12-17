@@ -24,12 +24,23 @@ describe('PGV14 page set: complete coverage, repeated labels, bounded output',()
     expect(document.querySelectorAll('[id^="pgv-page-"]')).toHaveLength(3);
   });
   test('report flow packs multiple tables with exact row coverage and bounded prefix measurements',()=>{
-    install(40);document.querySelector<HTMLElement>('article')!.dataset.reportFlow='true';
+    install(40);document.querySelector<HTMLElement>('article')!.dataset.reportFlow='true';document.querySelector<HTMLElement>('article')!.dataset.reportSectionIndex='0';
     document.querySelector('tbody')!.insertAdjacentHTML('beforeend','<tr><td>Second section last record</td></tr>');
     const plan=paginatePassportDocument({maxPages:20});
     expect(plan.unit_count).toBe(41);expect(plan.pages.length).toBe(11);
     expect(new Set(plan.pages.flatMap(p=>p.unit_ids)).size).toBe(41);
     expect(plan.pages.flatMap(p=>p.unit_ids)).toEqual(Array.from({length:41},(_,i)=>`0:${i}`));
+  });
+  test('mixed report pages preserve logical section membership and ordinals',()=>{
+    install(10);const article=document.querySelector<HTMLElement>('article')!;
+    article.dataset.reportFlow='true';
+    const rows=[...article.querySelectorAll('tbody tr')].filter(r=>!r.querySelector('[colspan]'));
+    rows.forEach((r,i)=>(r as HTMLElement).dataset.reportSectionIndex=i<3?'0':'1');
+    const plan=paginatePassportDocument({maxPages:20});
+    expect(plan.pages[0].section_indices).toEqual([0,1]);
+    expect(plan.pages[0].unit_ids).toEqual(['0:0','0:1','0:2','1:0']);
+    expect(plan.pages[1].section_index).toBe(1);
+    expect(plan.pages.flatMap(p=>p.unit_ids)).toEqual(['0:0','0:1','0:2',...Array.from({length:7},(_,i)=>`1:${i}`)]);
   });
   test('page cap refuses whole set',()=>{install(10);expect(()=>paginatePassportDocument({maxPages:2})).toThrow(/export_too_large/);});
   test('a single indivisible row cannot be clipped into a page',()=>{install(1,25);expect(()=>paginatePassportDocument({maxPages:20})).toThrow(/render_content_overflow/);});

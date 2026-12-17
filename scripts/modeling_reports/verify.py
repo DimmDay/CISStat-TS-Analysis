@@ -10,5 +10,8 @@ def main():
         env={**os.environ,'MODELING_REPORT_WIRE_DIR':tmp}
         r=subprocess.run([sys.executable,'-m','unittest','tests.api.test_modeling_reports','-v'],cwd=ROOT,env=env)
         if r.returncode:return r.returncode
-        return subprocess.run(['node',str(ROOT/'scripts/modeling_reports/verify.cjs'),tmp,*(['--native'] if args.native else [])],cwd=ROOT,env=env).returncode
+        rendered=subprocess.run(['node',str(ROOT/'scripts/modeling_reports/verify.cjs'),tmp,*(['--native'] if args.native else [])],cwd=ROOT,env=env).returncode
+        if rendered:return rendered
+        if args.native:return subprocess.run([sys.executable,str(ROOT/'scripts/modeling_render/validate_archives.py'),tmp],cwd=ROOT).returncode
+        return 0
 if __name__=='__main__':raise SystemExit(main())

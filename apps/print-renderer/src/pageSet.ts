@@ -7,7 +7,7 @@ export class PageSetError extends Error {
     super(`${code}: ${message}`); this.name='PageSetError';
   }
 }
-export interface PlannedPage { surface_id:string; unit_ids:string[]; source_refs:string[]; role:string; section_index:number; }
+export interface PlannedPage { surface_id:string; unit_ids:string[]; source_refs:string[]; role:string; section_index:number; section_indices?:number[]; }
 /** Runs inside Chromium. Self-contained (serialized by Playwright); no imports,
  * network or scientific recomputation. The DOM is our trusted compiled SSR. */
 export function paginatePassportDocument({maxPages}: {maxPages:number}): {pages:PlannedPage[]; unit_count:number} {
@@ -45,7 +45,15 @@ export function paginatePassportDocument({maxPages}: {maxPages:number}): {pages:
       const source=article.cloneNode(true) as HTMLElement;
       const ids:string[]=[],bands=new Map<string,string[]>();
       let group='';
-      function atom(el:HTMLElement){const id=`${section}:${ids.length}`;el.dataset.pgvUnit=id;ids.push(id);if(group)bands.get(group)!.push(id);}
+      const perSection=new Map<number,number>();
+      function atom(el:HTMLElement){
+        const rawSection=el.closest('[data-report-section-index]')?.getAttribute('data-report-section-index');
+        if(source.dataset.reportFlow==='true'&&rawSection==null)fail('render_content_overflow: missing logical section identity');
+        const logical=source.dataset.reportFlow==='true'?Number(rawSection):section;
+        if(!Number.isInteger(logical)||logical<0)fail('render_content_overflow: missing logical section identity');
+        const ordinal=source.dataset.reportFlow==='true'?(perSection.get(logical)||0):ids.length;
+        perSection.set(logical,ordinal+1);
+        const id=`${logical}:${ordinal}`;el.dataset.pgvUnit=id;ids.push(id);if(group)bands.get(group)!.push(id);}
       function visit(el:HTMLElement){
         if(el.tagName==='HEADER'||el.tagName==='FOOTER'||/^H[1-6]$/.test(el.tagName))return;
         if(el.tagName==='TABLE'){
@@ -80,7 +88,12 @@ export function paginatePassportDocument({maxPages}: {maxPages:number}): {pages:
         slot.replaceChildren(...prefix.map(el=>el.cloneNode(true)),fragment);
       }
       let page=makePage(),selected:string[]=[];
-      const save=()=>pages.push({surface_id:page.id,unit_ids:selected.slice(),source_refs:refs.slice(),role,section_index:section});
+      const save=()=>{
+        const covered=Array.from(new Set(selected.map(id=>Number(id.split(':')[0]))));
+        pages.push({surface_id:page.id,unit_ids:selected.slice(),source_refs:refs.slice(),role,
+          section_index:source.dataset.reportFlow==='true'?covered[0]:section,
+          ...(source.dataset.reportFlow==='true'?{section_indices:covered}:{})});
+      };
       if(!ids.length){fill(page,[]);if(!fit(page))fail('render_content_overflow: indivisible document header');save();}
       if(source.dataset.reportFlow==='true' && ids.length){
         // Positive-flow report tables are monotone in the number of rows.
