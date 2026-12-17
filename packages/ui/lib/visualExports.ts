@@ -180,6 +180,7 @@ export interface RequestVisualExportInput {
    */
   selection?: Record<string, string | number | boolean | null> | null;
   profileId?: string;
+  format?: "png"|"pdf";
   dateColumn?: string | null;
 }
 
@@ -214,6 +215,7 @@ export function requestVisualExport(
 ): Promise<ApiResult<VisualExportOutcome>> {
   const body: Record<string, unknown> = {
     view_id: input.viewId,
+    ...(input.format ? {format:input.format} : {}),
     ...(input.profileId ? { profile_id: input.profileId } : {}),
     ...(input.screenSvg ? { screen_svg: input.screenSvg } : {}),
     ...(input.expectedContextId ? { expected_context_id: input.expectedContextId } : {}),

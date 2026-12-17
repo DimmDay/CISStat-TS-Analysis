@@ -23,7 +23,7 @@ import { documentationApiUrl } from "./documentation";
 
 export type PassportDocumentMode = "single" | "set" | "compare";
 export type PrintDocumentFamily = "visuals" | "passports";
-export type PrintRenditionFormat = "png" | "zip" | "json";
+export type PrintRenditionFormat = "png" | "pdf" | "zip" | "json";
 
 /** Запись pgv.passport_history/1 в листинге пикера (§8; контент -- только
  * метаданные: полный паспорт остаётся в durable-слое). */

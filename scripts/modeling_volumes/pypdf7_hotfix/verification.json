@@ -1,0 +1,44 @@
+{
+  "base_zip": "cisstat-modeling-volumes-pdf-3abc380.zip",
+  "cause": "pypdf7 removed PdfWriter.add_js; fixture failed before validator",
+  "red_actual_pypdf7": true,
+  "checks": {
+    "pypdf_6_21_4_collections": {
+      "passed": true,
+      "tests": 6
+    },
+    "pypdf_7_0_0_boundary_http_worker": {
+      "passed": true,
+      "tests": 11
+    },
+    "exact_failed_unittest_step_pypdf7": {
+      "passed": true,
+      "tests": 98
+    },
+    "routes_arp08": {
+      "passed": true,
+      "api": 293,
+      "bindings": 297,
+      "entries": 687
+    },
+    "auth00_unit": {
+      "passed": true,
+      "tests": 69
+    },
+    "temporary_index_parity": {
+      "passed": true,
+      "surfaces": 613,
+      "main_index_preserved": true
+    },
+    "delta_overlay": {
+      "passed": true,
+      "base": "clean 3abc380 + original 75-file ZIP + hotfix ZIP",
+      "pypdf": "7.0.0",
+      "collection_tests": 6,
+      "inventory_and_actual_routes": true
+    }
+  },
+  "runtime_changed": false,
+  "vm_build_required_for_hotfix": false,
+  "native_or_production_certification": false
+}

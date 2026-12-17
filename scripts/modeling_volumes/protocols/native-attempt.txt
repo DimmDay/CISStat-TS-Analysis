@@ -1,0 +1,65 @@
+test_large_frozen_reports_have_bounded_collection_intent (tests.api.test_modeling_collections.ModelingCollectionLifecycle.test_large_frozen_reports_have_bounded_collection_intent) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/starlette/testclient.py:455: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  return super().request(
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/starlette/testclient.py:455: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  return super().request(
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 14.173s
+
+OK
+browserType.launch: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /usr/bin/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=AcceptCHFrame,AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --enable-automation --disable-infobars --disable-search-engine-choice-screen --disable-sync --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --disable-dev-shm-usage --user-data-dir=/workspace/scratch/c2165e3f643f/tmp/playwright_chromiumdev_profile-YuTXF8 --remote-debugging-pipe --no-startup-window
+<launched> pid=43
+[pid=43][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found
+Call log:
+[2m  - <launching> /usr/bin/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=AcceptCHFrame,AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --enable-automation --disable-infobars --disable-search-engine-choice-screen --disable-sync --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --disable-dev-shm-usage --user-data-dir=/workspace/scratch/c2165e3f643f/tmp/playwright_chromiumdev_profile-YuTXF8 --remote-debugging-pipe --no-startup-window[22m
+[2m  - <launched> pid=43[22m
+[2m  - [pid=43][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found[22m
+[2m  - [pid=43] <gracefully close start>[22m
+[2m  - [pid=43] <kill>[22m
+[2m  - [pid=43] <will force kill>[22m
+[2m  - [pid=43] exception while trying to kill process: Error: kill ESRCH[22m
+[2m  - [pid=43] <process did exit: exitCode=127, signal=null>[22m
+[2m  - [pid=43] starting temporary directories cleanup[22m
+[2m  - [pid=43] finished temporary directories cleanup[22m
+[2m  - [pid=43] <gracefully close end>[22m
+
+    at main (/workspace/scratch/c2165e3f643f/CISStat-TS-Analysis/scripts/modeling_volumes/native.cjs:10:58)
+    at Object.<anonymous> (/workspace/scratch/c2165e3f643f/CISStat-TS-Analysis/scripts/modeling_volumes/native.cjs:37:1)
+Traceback (most recent call last):
+  File "/workspace/scratch/c2165e3f643f/CISStat-TS-Analysis/scripts/modeling_volumes/verify_native.py", line 35, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ^^^^^^
+  File "/workspace/scratch/c2165e3f643f/CISStat-TS-Analysis/scripts/modeling_volumes/verify_native.py", line 11, in main
+    subprocess.run(['node','scripts/modeling_volumes/native.cjs',tmp],cwd=ROOT,env=env,check=True)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['node', 'scripts/modeling_volumes/native.cjs', '/workspace/scratch/c2165e3f643f/tmp/modeling-volumes-ycs34fct']' returned non-zero exit status 1.

@@ -192,7 +192,7 @@ def is_valid_print_revision_id(value: Any) -> bool:
 # PGV-09 (§1 «PNG-only»): каталог форматов печатных renditions этой
 # поставки. D01–D12 (snapshot-поток) не тронуты; P01/P02-комплекты --
 # PGV-13/14.
-PRINT_RENDITION_FORMATS = frozenset({"png"})
+PRINT_RENDITION_FORMATS = frozenset({"png", "pdf"})
 
 # Каталог basis-артефактов печатного рендера (§10.2; PGV-09 -- V01,
 # PGV-13 -- самодостаточные входы P01/P02). Иные basis_kind -- честный
@@ -2431,6 +2431,16 @@ class DocumentDeliveryService:
                 f"{sorted(PRINT_RENDER_BASIS_KINDS)} (§10.2; PGV-09/PGV-13)"
             )
         basis_artifact_id = revision.basis_artifact_ids[0]
+        # A format is part of the immutable print identity, including its sidecar.
+        # Never overwrite PNG metadata with a PDF (or vice versa) on one revision.
+        if format == 'pdf' or revision.basis_kind == 'visual_print_snapshot':
+            from apps.api.print_render_payload import load_print_render_input
+            from apps.api.modeling_collections import collection_enabled
+            basis = load_print_render_input(basis_artifact_id)
+            snapshot = basis.get('snapshot', {})
+            modern = collection_enabled(snapshot)
+            if format == 'pdf' and not modern or modern and format != snapshot['print'].get('output_format','png'):
+                raise UnsupportedFormatError('unsupported_format: request a new Modeling export for another format')
         # PGV14: requested PNG intent may have produced a concrete ZIP.
         # Replay the ready job pointer; never schedule another job just because
         # its actual media differs from the request's intent.

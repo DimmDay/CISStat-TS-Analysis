@@ -1,0 +1,13 @@
+[napi-postinstall@0.3.8] Failed to find package "@unrs/resolver-binding-linux-x64-gnu" on the file system
+
+This can happen if you use the "--no-optional" flag. The "optionalDependencies"
+package.json feature is used by unrs-resolver to install the correct napi binary
+for your current platform. This install script will now attempt to work around
+this. If that fails, you need to remove the "--no-optional" flag to use unrs-resolver.
+
+[napi-postinstall@0.3.8] Trying to install package "@unrs/resolver-binding-linux-x64-gnu" using npm
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        23.518 s
+Ran all test suites matching apps/print-renderer/src/modelingCollection.test.ts.

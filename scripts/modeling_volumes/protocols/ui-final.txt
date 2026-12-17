@@ -1,0 +1,6 @@
+
+Test Suites: 2 passed, 2 total
+Tests:       22 passed, 22 total
+Snapshots:   0 total
+Time:        28.626 s
+Ran all test suites matching packages/ui/components/VisualExportButton.test.tsx|packages/ui/components/PrintDocumentsPanel.test.tsx.

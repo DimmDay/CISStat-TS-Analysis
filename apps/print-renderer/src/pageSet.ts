@@ -7,10 +7,10 @@ export class PageSetError extends Error {
     super(`${code}: ${message}`); this.name='PageSetError';
   }
 }
-export interface PlannedPage { surface_id:string; unit_ids:string[]; source_refs:string[]; role:string; section_index:number; section_indices?:number[]; }
+export interface PlannedPage { surface_id:string; unit_ids:string[]; source_refs:string[]; role:string; section_index:number; section_indices?:number[]; cell_ids?:string[]; }
 /** Runs inside Chromium. Self-contained (serialized by Playwright); no imports,
  * network or scientific recomputation. The DOM is our trusted compiled SSR. */
-export function paginatePassportDocument({maxPages}: {maxPages:number}): {pages:PlannedPage[]; unit_count:number} {
+export function paginatePassportDocument({maxPages,pagesPerVolume}: {maxPages:number;pagesPerVolume?:number}): {pages:PlannedPage[]; unit_count:number} {
   const original=document.querySelector<HTMLElement>('[data-testid="print-page-surface"]');
   if(!original)throw new Error('render_content_overflow: missing print surface');
   const template=original.cloneNode(true) as HTMLElement;
@@ -38,7 +38,7 @@ export function paginatePassportDocument({maxPages}: {maxPages:number}): {pages:
   // Reserve the widest folio before fitting, so crossing page 9 cannot
   // unexpectedly grow the footer after preflight.
   for(const span of Array.from(template.querySelectorAll('[data-testid="print-footer"] span')))
-    if(/^Стр\. \d+ из \d+$/.test(span.textContent||''))span.textContent=`Стр. ${maxPages} из ${maxPages}`;
+    if(/^Стр\. \d+ из \d+$/.test(span.textContent||''))span.textContent=pagesPerVolume ? `Том ${Math.ceil(maxPages/pagesPerVolume)} из ${Math.ceil(maxPages/pagesPerVolume)} · Стр. ${pagesPerVolume} из ${pagesPerVolume} · Всего ${maxPages} из ${maxPages}` : `Стр. ${maxPages} из ${maxPages}`;
   original.style.display='none';
   try{
     articles.forEach((article,section)=>{
@@ -92,7 +92,10 @@ export function paginatePassportDocument({maxPages}: {maxPages:number}): {pages:
         const covered=Array.from(new Set(selected.map(id=>Number(id.split(':')[0]))));
         pages.push({surface_id:page.id,unit_ids:selected.slice(),source_refs:refs.slice(),role,
           section_index:source.dataset.reportFlow==='true'?covered[0]:section,
-          ...(source.dataset.reportFlow==='true'?{section_indices:covered}:{})});
+          ...(source.dataset.reportFlow==='true'?{section_indices:covered}:{}),
+          ...(pagesPerVolume?{cell_ids:Array.from(new Set(Array.from(page.querySelectorAll<HTMLElement>('[data-report-cell]')).filter(el=>el.dataset.repeat!=='true').map(el=>JSON.stringify([
+            Number(el.closest('[data-report-section-index]')?.getAttribute('data-report-section-index')),
+            Number(el.closest('[data-report-row]')?.getAttribute('data-report-row')),el.dataset.reportCell]))))}:{})});
       };
       if(!ids.length){fill(page,[]);if(!fit(page))fail('render_content_overflow: indivisible document header');save();}
       if(source.dataset.reportFlow==='true' && ids.length){
@@ -126,7 +129,7 @@ export function paginatePassportDocument({maxPages}: {maxPages:number}): {pages:
     pages.forEach((p,i)=>{
       const page=document.getElementById(p.surface_id)!;
       const footer=page.querySelector('[data-testid="print-footer"]')!;
-      for(const span of Array.from(footer.querySelectorAll('span')))if(/^Стр\. \d+ из \d+$/.test(span.textContent||''))span.textContent=`Стр. ${i+1} из ${pages.length}`;
+      for(const span of Array.from(footer.querySelectorAll('span')))if(/^(Стр\. \d+ из \d+|Том )/.test(span.textContent||''))span.textContent=pagesPerVolume ? `Том ${Math.floor(i/pagesPerVolume)+1} из ${Math.ceil(pages.length/pagesPerVolume)} · Стр. ${i%pagesPerVolume+1} из ${Math.min(pagesPerVolume,pages.length-Math.floor(i/pagesPerVolume)*pagesPerVolume)} · Всего ${i+1} из ${pages.length}` : `Стр. ${i+1} из ${pages.length}`;
       if(!fit(page))fail('render_content_overflow: final numbered page');
     });
     const all=pages.flatMap(p=>p.unit_ids);

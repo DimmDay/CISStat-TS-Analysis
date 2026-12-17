@@ -1,0 +1,11 @@
+test_active_pdf_is_rejected (tests.unit.test_modeling_collections.ModelingCollections.test_active_pdf_is_rejected) ... ok
+test_cross_volume_coverage_and_pdf_download (tests.unit.test_modeling_collections.ModelingCollections.test_cross_volume_coverage_and_pdf_download) ... ok
+test_missing_last_source_cell_is_rejected_even_with_contiguous_units (tests.unit.test_modeling_collections.ModelingCollections.test_missing_last_source_cell_is_rejected_even_with_contiguous_units) ... ok
+test_requires_exact_intent_and_new_modeling_report (tests.unit.test_modeling_collections.ModelingCollections.test_requires_exact_intent_and_new_modeling_report) ... ok
+test_tampering_is_rejected (tests.unit.test_modeling_collections.ModelingCollections.test_tampering_is_rejected) ... ok
+test_total_cap_and_legacy_boundary (tests.unit.test_modeling_collections.ModelingCollections.test_total_cap_and_legacy_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 20.361s
+
+OK

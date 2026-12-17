@@ -1,0 +1,19 @@
+test_modeling_collections (unittest.loader._FailedTest.test_modeling_collections) ... ERROR
+
+======================================================================
+ERROR: test_modeling_collections (unittest.loader._FailedTest.test_modeling_collections)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_modeling_collections
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/c2165e3f643f/CISStat-TS-Analysis/tests/unit/test_modeling_collections.py", line 4, in <module>
+    from apps.api.modeling_collections import validate_collection,CollectionInvalid
+ModuleNotFoundError: No module named 'apps.api.modeling_collections'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

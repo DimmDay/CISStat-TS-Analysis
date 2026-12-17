@@ -111,7 +111,7 @@ export interface RenderPagePayload {
   snapshot: VisualPrintSnapshotV1;
   sections: readonly SharedRenderSection[];
   /** Опции рендера: timeout_s (зажим hard cap'ом, AC20); scale — только probe. */
-  options?: { timeout_s?: number | null; scale?: number | null; page_set?: boolean };
+  options?: { timeout_s?: number | null; scale?: number | null; page_set?: boolean; modeling_collection?: string; output_format?: "png"|"pdf" };
 }
 
 /** Нарушение валидации (паритет кодов PGV-01 для PGV-09-интеграции). */
@@ -221,6 +221,16 @@ export function validateRenderPayload(raw: unknown): {
         !((snapshot as any).print?.layout_version===SCIENCE_LAYOUT_VERSION && shared &&
           ["recharts_svg","html_table","html_heatmap","html_cards","ih_conditional"].includes(s?.kind))))))
       out.push(violation("invalid_selection", "options.page_set", "page-set requires full-size P01/P02 or versioned scientific V01"));
+  }
+  const collectionOptions=options as RenderPagePayload['options'];
+  if(collectionOptions?.modeling_collection != null || collectionOptions?.output_format != null){
+    if(collectionOptions?.modeling_collection!=='pgv.modeling_collection/1' ||
+       (snapshot.print as any).collection_version!=='pgv.modeling_collection/1' ||
+       display?.presentation_version!=='pgv.modeling_report/1' ||
+       !['png','pdf'].includes(collectionOptions.output_format||'') ||
+       collectionOptions.output_format!==((snapshot.print as any).output_format??'png') ||
+       collectionOptions.page_set!==true || scale!==1)
+      out.push(violation('invalid_selection','options.modeling_collection','versioned Modeling report collection required'));
   }
   const sections = value.sections;
   if (!Array.isArray(sections) || sections.length === 0) {

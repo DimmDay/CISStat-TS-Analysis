@@ -51,6 +51,7 @@ const METADATA_KIND_LABELS: Record<string, string> = {
   png: "PNG (одна страница)",
   zip: "ZIP: все страницы PNG",
   json: "Метаданные (JSON)",
+  pdf: "PDF",
 };
 
 function formatBytes(size: number): string {
@@ -194,9 +195,9 @@ export function PrintDocumentsPanel({
   }, [activeJobEntry, load]);
 
   const handleRequestPng = useCallback(
-    async (printRevisionId: string) => {
+    async (printRevisionId: string, format: "png"|"pdf" = "png") => {
       setJobError(null);
-      const result = await requestPrintRendition(printRevisionId, "png");
+      const result = await requestPrintRendition(printRevisionId, format);
       if (!result.ok) {
         setJobError(
           passportDocumentErrorText(result.status, result.error?.code ?? null),
@@ -209,7 +210,7 @@ export function PrintDocumentsPanel({
         state: (result.data!.job.state as JobPayload["state"]) ?? "queued",
         run_id: "",
         snapshot_id: "",
-        format: "png",
+        format,
         redaction_profile: "",
         revision_id: printRevisionId,
         rendition_id: null,
@@ -249,6 +250,7 @@ export function PrintDocumentsPanel({
           });
           if (!resp.ok) throw Object.assign(new Error("metadata_unavailable"), { status: resp.status });
           const metadata = (await resp.json()) as {
+            collection?: {page_count:number;output_format:string;pages:PageMetaRow[];volumes:{index:number;first_page:number;last_page:number}[]};
             page_count?: number;
             profile_id?: string;
             source_payload?: {snapshot?: {print?: {profile_id?: string}}};
@@ -258,12 +260,12 @@ export function PrintDocumentsPanel({
           if (frozenProfileId && metadataProfile!==frozenProfileId) throw new Error("Профиль metadata не совпадает с сохранённой версией");
           setPreview({
             key,
-            mainFormat: "zip",
+            mainFormat: main.format,
             objectUrl: null,
-            pages: metadata.pages ?? [],
-            pageCount: metadata.page_count ?? metadata.pages?.length ?? null,
+            pages: metadata.collection?.pages ?? metadata.pages ?? [],
+            pageCount: metadata.collection?.page_count ?? metadata.page_count ?? metadata.pages?.length ?? null,
             profileId: metadataProfile,
-            note: "Комплект страниц не рисуется в браузере: состав из frozen metadata; скачайте ZIP для печати.",
+            note: metadata.collection ? `Тома ${metadata.collection.output_format.toUpperCase()}: ${metadata.collection.volumes.map(v=>`${v.index} (стр. ${v.first_page}–${v.last_page})`).join('; ')}. Скачайте файл для печати.` : "Комплект страниц не рисуется в браузере: состав из frozen metadata; скачайте ZIP для печати.",
           });
         } else {
           setPreview({
@@ -354,6 +356,7 @@ export function PrintDocumentsPanel({
                   const main =
                     revision.renditions.find((item) => item.format === "png") ??
                     revision.renditions.find((item) => item.format === "zip") ??
+                    revision.renditions.find((item) => item.format === "pdf") ??
                     null;
                   const meta =
                     revision.renditions.find((item) => item.format === "json") ?? null;
@@ -372,8 +375,8 @@ export function PrintDocumentsPanel({
                               className="rounded-full bg-brand/10 px-3 py-1 font-medium text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                             >
                               {main.format === "zip"
-                                ? "Скачать все страницы PNG (ZIP)"
-                                : "Скачать PNG"}{" "}
+                                ? (document.print_kind==='V01'?"Скачать комплект (ZIP)":"Скачать все страницы PNG (ZIP)")
+                                : main.format==='pdf'?"Скачать PDF":"Скачать PNG"}{" "}
                               ({formatBytes(main.size_bytes)})
                             </a>
                             {meta && (
@@ -410,14 +413,14 @@ export function PrintDocumentsPanel({
                             <button
                               type="button"
                               data-testid="pgv15-request-png"
-                              onClick={() => void handleRequestPng(revision.print_revision_id)}
+                              onClick={() => void handleRequestPng(revision.print_revision_id, revision.latest_job?.format==='pdf'?'pdf':'png')}
                               className="rounded-full bg-brand/10 px-2 py-1 font-medium text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                             >
-                              Запросить PNG
+                              Запросить {revision.latest_job?.format==='pdf'?'PDF':'PNG'}
                             </button>
                           )}
                           {job?.execution_state === "uncertain" && <span role="alert">Остановка исполнителя не подтверждена. Обратитесь к администратору.</span>}
-                          {job?.state === "failed" && <span role="alert">{job.error_code === "render_content_overflow" ? "График не помещается в выбранный размер страницы." : job.error_code === "export_too_large" ? "Превышен допустимый объём печатного экспорта." : "Не удалось создать PNG."}</span>}
+                          {job?.state === "failed" && <span role="alert">{job.error_code === "render_content_overflow" ? "График не помещается в выбранный размер страницы." : job.error_code === "export_too_large" ? "Превышен допустимый объём печатного экспорта." : job.format==='pdf'?"Не удалось создать PDF.":"Не удалось создать PNG."}</span>}
                           {job?.state === "cancelled" && <span role="status">Экспорт отменён.</span>}
                           {job && job.execution_state !== "uncertain" && (job.state === "queued" || job.state === "rendering") && (
                             <span role="status" className="text-neutral-500">
@@ -459,7 +462,7 @@ export function PrintDocumentsPanel({
               className="mt-2 max-h-[420px] w-auto max-w-full rounded border border-neutral-200 bg-white dark:border-neutral-700"
             />
           )}
-          {preview.mainFormat === "zip" && (
+          {(preview.mainFormat === "zip" || preview.mainFormat === "pdf") && (
             <ul data-testid="pgv15-preview-pages" className="ml-4 mt-2 list-disc text-xs text-neutral-600 dark:text-neutral-300">
               {preview.pages.map((page, index) => (
                 <li key={page.filename ?? index}>

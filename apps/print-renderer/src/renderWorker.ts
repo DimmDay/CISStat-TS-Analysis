@@ -1,3 +1,4 @@
+import {collectionEnabled,buildModelingCollection,preparePdfVolume,COLLECTION_MAX_PAGES} from './modelingCollection';
 import {buildRenderedPageSet} from './pageSetOutput';
 // apps/print-renderer/src/renderWorker.ts
 //
@@ -393,23 +394,38 @@ export class PrintRenderWorker {
     if (payload.options?.page_set) {
       await page.evaluate(() => document.fonts.ready.then(() => undefined));
       let plan;
-      try { plan = await page.evaluate(paginatePassportDocument, {maxPages:20}); }
+      try { plan = await page.evaluate(paginatePassportDocument, collectionEnabled(payload) ? {maxPages:COLLECTION_MAX_PAGES,pagesPerVolume:20} : {maxPages:20}); }
       catch (error) {
         const code = String(error).includes("export_too_large") ? "export_too_large" : "render_content_overflow";
         throw new PageSetError(code, "pagination refused a row/block or page budget");
       }
       const pages: {name:string; data:Buffer}[]=[];
+      const files: {name:string;data:Buffer}[]=[];
       let bytes=0;
-      for (const descriptor of plan.pages) {
-        if(cancelled()) throw new RenderTimeoutError(effectiveS);
-        const raw=await page.locator('#'+descriptor.surface_id).screenshot({type:"png",timeout:remainingMs()});
-        const data=injectPngPhys(raw,profilePpi(geometry.profile_id));bytes+=data.length;
-        if(bytes>50*1024*1024)throw new PageSetError('export_too_large','PNG bytes');
-        pages.push({name:`page-${String(pages.length+1).padStart(3,'0')}.png`,data});
+      const collection=collectionEnabled(payload) && (plan.pages.length>20 || payload.options?.output_format==='pdf');
+      if(payload.options?.output_format==='pdf') {
+        const profile=resolvePrintProfile(geometry.profile_id)!;
+        for(let start=0;start<plan.pages.length;start+=20){
+          if(cancelled())throw new RenderTimeoutError(effectiveS);
+          await page.evaluate(preparePdfVolume,{surfaceIds:plan.pages.slice(start,start+20).map(p=>p.surface_id),widthMm:profile.width_mm,heightMm:profile.height_mm});
+          const data=await page.pdf({printBackground:true,preferCSSPageSize:true,width:`${profile.width_mm}mm`,height:`${profile.height_mm}mm`,margin:{top:0,bottom:0,left:0,right:0}});
+          bytes+=data.length;if(bytes>50*1024*1024)throw new PageSetError('export_too_large','PDF bytes');
+          files.push({name:`volume-${String(start/20+1).padStart(3,'0')}.pdf`,data});
+        }
+      } else {
+        for (const descriptor of plan.pages) {
+          if(cancelled()) throw new RenderTimeoutError(effectiveS);
+          const raw=await page.locator('#'+descriptor.surface_id).screenshot({type:"png",timeout:remainingMs()});
+          const data=injectPngPhys(raw,profilePpi(geometry.profile_id));bytes+=data.length;
+          if(bytes>50*1024*1024)throw new PageSetError('export_too_large','PNG bytes');
+          const i=pages.length;
+          pages.push({name:`page-${String(i+1).padStart(3,'0')}.png`,data});
+          files.push({name:`volume-${String(Math.floor(i/20)+1).padStart(3,'0')}/page-${String(i%20+1).padStart(3,'0')}.png`,data});
+        }
       }
-      const {archive}=buildRenderedPageSet(payload,plan,pages,width,height,profilePpi(geometry.profile_id));
+      const {archive}=collection ? buildModelingCollection(payload,plan,files) : buildRenderedPageSet(payload,plan,pages,width,height,profilePpi(geometry.profile_id));
       if(cancelled())throw new RenderTimeoutError(effectiveS);
-      return {png:pages[0].data,archive,pageCount:pages.length,width,height,ppi:profilePpi(geometry.profile_id),
+      return {png:pages[0]?.data??Buffer.alloc(0),archive,pageCount:plan.pages.length,width,height,ppi:profilePpi(geometry.profile_id),
         durationMs:Date.now()-startedAt,sha256:createHash('sha256').update(archive).digest('hex'),sanitizerWarnings:collectSanitizerWarnings(payload)};
     }
     const surface = page.locator('[data-testid="print-page-surface"]');

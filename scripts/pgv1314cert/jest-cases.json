@@ -72,6 +72,18 @@
     "PGV-08 launch ownership before handshake unsafe PID not-a-pid cannot signal another group"
   ],
   [
+    "apps/print-renderer/src/modelingCollection.test.ts",
+    "PDF pages retain the same DOM and translate 300ppi pixels into physical paper"
+  ],
+  [
+    "apps/print-renderer/src/modelingCollection.test.ts",
+    "collection assembler splits global plan into bounded volumes with all hashes"
+  ],
+  [
+    "apps/print-renderer/src/modelingCollection.test.ts",
+    "missing volume, total page cap and aggregate byte cap refuse the whole collection"
+  ],
+  [
     "apps/print-renderer/src/pageSet.test.ts",
     "PGV14 page set: complete coverage, repeated labels, bounded output ZIP contains explicit member hashes without circular archive hash"
   ],
@@ -89,7 +101,15 @@
   ],
   [
     "apps/print-renderer/src/pageSet.test.ts",
+    "PGV14 page set: complete coverage, repeated labels, bounded output mixed report pages preserve logical section membership and ordinals"
+  ],
+  [
+    "apps/print-renderer/src/pageSet.test.ts",
     "PGV14 page set: complete coverage, repeated labels, bounded output page cap refuses whole set"
+  ],
+  [
+    "apps/print-renderer/src/pageSet.test.ts",
+    "PGV14 page set: complete coverage, repeated labels, bounded output report flow packs multiple tables with exact row coverage and bounded prefix measurements"
   ],
   [
     "apps/print-renderer/src/pageSet.test.ts",
@@ -972,6 +992,18 @@
     "PGV13-VIS-01: целевая шкала типа (основной 9–10 pt, служебный ~8 pt) физическая читаемость @300ppi: тело ≥ 9 pt (37.5 px), служебная ≥ 8 pt (33.33 px)"
   ],
   [
+    "packages/ui/print/reportTable.test.tsx",
+    "empty reports keep headings and honest empty state"
+  ],
+  [
+    "packages/ui/print/reportTable.test.tsx",
+    "long identity never reappears as an unsplit repeated cell"
+  ],
+  [
+    "packages/ui/print/reportTable.test.tsx",
+    "wide report bands repeat identity and preserve every cell fragment exactly"
+  ],
+  [
     "packages/ui/print/scienceSheet.test.tsx",
     "historical v2 without the new layout keeps its technical frame"
   ],
@@ -1714,25 +1746,5 @@
   [
     "scripts/pgv08cert/test_p8cert_red_evidence.test.ts",
     "p8cert RED-свидетельства (падают, пока находки не устранены) R3 / F-P8C6: знаменатели смоук-фикстуры IH согласны (row_totals суммируются к n_observations)"
-  ],
-  [
-    "apps/print-renderer/src/pageSet.test.ts",
-    "PGV14 page set: complete coverage, repeated labels, bounded output report flow packs multiple tables with exact row coverage and bounded prefix measurements"
-  ],
-  [
-    "packages/ui/print/reportTable.test.tsx",
-    "empty reports keep headings and honest empty state"
-  ],
-  [
-    "packages/ui/print/reportTable.test.tsx",
-    "long identity never reappears as an unsplit repeated cell"
-  ],
-  [
-    "packages/ui/print/reportTable.test.tsx",
-    "wide report bands repeat identity and preserve every cell fragment exactly"
-  ],
-  [
-    "apps/print-renderer/src/pageSet.test.ts",
-    "PGV14 page set: complete coverage, repeated labels, bounded output mixed report pages preserve logical section membership and ordinals"
   ]
 ]

@@ -175,12 +175,13 @@ GATES: list[tuple[str, str, str, list[list[str]]]] = [
         [sys.executable, "scripts/eda_tabs/verify.py", "--check"],
     ]),
     ("svis-modeling", "svis_modeling_sources.yml modeling/forecasting sources", "SVIS-08 modeling/forecasting sources: metric direction stated from the fact with best-by-color removed (order expressed as persistent text), comparison comparability conditions from the actual pool fields with honest legacy absence and named conflicts, companion table with full model names and honest missing metrics, OOF source lines with labeled fold boundaries, forecast cutoff from the last actual history label and honest interval ribbon (full/absent/partial never fabricated, zeros not substituted), panel selection note and dash-not-zero table cells, accuracy vintage from expected_accuracy_source with horizon maturity, sensitivity params as persistent text, producer bridge transferring facts into frozen slices with honest legacy absence, shared two-runtime fixture corpus", [
-        [sys.executable, "-m", "unittest", "tests.unit.test_svis08_modeling_meta", "tests.api.test_svis08_modeling_http", "tests.unit.test_modeling_png", "tests.api.test_modeling_png", "tests.unit.test_modeling_reports", "tests.api.test_modeling_reports", "tests.unit.test_modeling_page_sets", "-v"],
+        [sys.executable, "-m", "unittest", "tests.unit.test_svis08_modeling_meta", "tests.api.test_svis08_modeling_http", "tests.unit.test_modeling_png", "tests.api.test_modeling_png", "tests.unit.test_modeling_reports", "tests.api.test_modeling_reports", "tests.unit.test_modeling_page_sets", "tests.unit.test_modeling_collections", "-v"],
         ["node", "node_modules/jest/bin/jest.js", "--runInBand", "--runTestsByPath", "packages/ui/lib/scientificModelingSource.test.ts", "packages/ui/components/svis08-source-wiring.test.tsx", "packages/ui/components/modeling-png.test.tsx", "scripts/modeling_png/layout.test.tsx", "packages/ui/print/reportTable.test.tsx", "packages/ui/components/modeling-data-export.test.tsx"],
         ["npm", "run", "build", "--workspace=@cisstat/print-renderer"],
         [sys.executable, "scripts/modeling_png/verify.py", "--check"],
         [sys.executable, "scripts/modeling_reports/verify.py", "--check"],
-        [sys.executable, "-m", "unittest", "tests.api.test_modeling_render_lifecycle", "-v"],
+        ["node","node_modules/jest/bin/jest.js","--runInBand","apps/print-renderer/src/modelingCollection.test.ts","packages/ui/components/VisualExportButton.test.tsx","packages/ui/components/PrintDocumentsPanel.test.tsx"],
+        [sys.executable, "-m", "unittest", "tests.api.test_modeling_render_lifecycle", "tests.api.test_modeling_collections", "-v"],
     ]),
     ("svis-freeze", "svis_freeze.yml freeze/identity", "SVIS-09 exact accepted-source freeze and history compatibility: response-bound result_ref/context/data_revision captured at display time (no fresh proof at click) with resolved display selection validated against the view allowlist BEFORE artifact creation, early binding checks against the frozen result (stale UI race -> 409 context_changed with zero artifacts, unknown selection key -> 422), honest binding marker response_bound|latest, versioned print identity pgv.print_identity/2 covering profile/selection/full SVG sha256/presentation+builder+layout versions/pinned renderer env with repeat-identical no-duplicate and byte-identical legacy v1 keys, complete frozen snapshot (warnings/counts/legend/provenance from durable facts, computed_at unknown never replaced by export time), shared validator parity with honest legacy absence", [
         [sys.executable, "-m", "unittest", "tests.unit.test_svis09_print_identity", "tests.api.test_svis09_export_binding_http", "-v"],
@@ -197,6 +198,7 @@ GATES: list[tuple[str, str, str, list[list[str]]]] = [
         ["node","scripts/pgv_png_viewport/chromium.cjs"],
         ["node","scripts/modeling_png/chromium.cjs"],
         [sys.executable,"scripts/modeling_reports/verify.py","--native"],
+        [sys.executable,"scripts/modeling_volumes/verify_native.py"],
         [sys.executable,"scripts/pgv_png_overflow/verify_postgres.py"],
     ]),
     ("admin-resources", "admin_resources.yml contracts", "Named administrator self/email quotas, exact CU, idempotency and reviewed routes", [

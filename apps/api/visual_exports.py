@@ -104,7 +104,7 @@ PRINT_IDENTITY_VERSION = "pgv.print_identity/2"
 
 #: Версия builder'а identity/снапшота (меняется вместе с механикой
 #: сборки -- иначе identity не отражала бы изменившийся печатный вход).
-PRINT_IDENTITY_BUILDER_VERSION = "visual_exports/8"
+PRINT_IDENTITY_BUILDER_VERSION = "visual_exports/9"
 
 
 def _renderer_env_digest_of(renderer_env: Mapping[str, Any]) -> str:
@@ -125,6 +125,7 @@ def build_print_identity(
     selection: Mapping[str, Any],
     renderer_env_digest: str,
     caption_facts: Optional[Mapping[str, Any]] = None,
+    output_format: str = "png",
 ) -> dict[str, Any]:
     """Канонический payload identity печатного снимка (pgv.print_identity/2)
     из ФАКТИЧЕСКИХ фактов (spec §6 SVIS-09 строка 4: «Версионированный
@@ -146,6 +147,7 @@ def build_print_identity(
             str(screen_svg_sha256) if screen_svg_sha256 else None
         ),
         "profile_id": str(profile_id),
+        "output_format": output_format,
         # Resolved display selection (subview/series/entity/window/sort/
         # filter) -- значимая метадата: иная выборка -- иной print input.
         "selection": {
@@ -1076,6 +1078,7 @@ def build_visual_print_snapshot(
     selection_values: Optional[Mapping[str, Any]] = None,
     binding: Optional[Mapping[str, Any]] = None,
     print_identity: Optional[Mapping[str, Any]] = None,
+    output_format: str = "png",
 ) -> dict[str, Any]:
     """Сборка pgv.visual_print_snapshot/1 из frozen visual_result
     (ЧИСТАЯ функция от durable-фактов; правила PGV-01 -- валидатор).
@@ -1384,6 +1387,9 @@ def build_visual_print_snapshot(
             if site_view_id.startswith('modeling.') and (selection_values or site_view_id=='modeling.panel.metrics'):
                 from apps.api.modeling_print import apply_snapshot
                 snapshot = apply_snapshot(snapshot, data, site_view_id, selection_values)
+            if snapshot.get('display',{}).get('presentation_version')=='pgv.modeling_report/1' and print_identity.get('builder_version')=='visual_exports/9':
+                snapshot['print']['collection_version']='pgv.modeling_collection/1'
+                snapshot['print']['output_format']=output_format
             if eda_scene:
                 from apps.api.eda_scenes import apply_snapshot
                 snapshot = apply_snapshot(snapshot, data, eda_scene, selection_values or {}, dict(artifact_refs))
@@ -1677,12 +1683,12 @@ def request_visual_export(
     except (PromotionDenied, ArtifactAccessDenied) as exc:
         raise VisualExportAccessDenied("экспорт недоступен") from exc
 
-    if output_format not in ('png','data') or output_format=='data' and not view_id.startswith('modeling.'):
+    if output_format not in ('png','pdf','data') or output_format in ('pdf','data') and not view_id.startswith('modeling.'):
         from apps.api.document_jobs import UnsupportedFormatError
         raise UnsupportedFormatError('unsupported_format: формат экспорта недоступен для этого вида')
     if output_format=='data' and view_id!='modeling.panel.metrics' and not selection:
         raise VisualExportError('invalid_selection: выберите представление моделирования')
-    if output_format=='data' and not result_ref:
+    if output_format in ('pdf','data') and not result_ref:
         raise VisualSourceUnavailable('source_unavailable: полный экспорт требует показанный сохранённый ответ')
     if resolve_print_profile(profile_id) is None:
         raise VisualExportError(
@@ -1747,10 +1753,13 @@ def request_visual_export(
     if view_id.startswith('modeling.') and selection_values:
         from apps.api.modeling_print import apply_snapshot
         try:
-            apply_snapshot({'display':{},'method':{},'science_metadata':{'subject':{},'coverage':{},'notes':[]}},
+            preview = apply_snapshot({'display':{},'method':{},'science_metadata':{'subject':{},'coverage':{},'notes':[]}},
                            (result_payload.get('payload') or {}).get('data') or {},view_id,selection_values)
         except ValueError as exc:
             raise VisualSourceUnavailable(str(exc)) from exc
+        if output_format=='pdf' and preview.get('display',{}).get('presentation_version')!='pgv.modeling_report/1':
+            from apps.api.document_jobs import UnsupportedFormatError
+            raise UnsupportedFormatError('unsupported_format: PDF доступен для структурированных отчётов Моделирования')
     # SVIS-09: ранняя сверка привязки (гонка старого UI): ожидания
     # клиента против ЗАФИКСИРОВАННОГО результата; расхождение -- честный
     # 409 ДО сборки/создания артефакта.
@@ -1814,6 +1823,7 @@ def request_visual_export(
         selection=selection_values,
         renderer_env_digest=_renderer_env_digest_of(renderer_env),
         caption_facts=dict(getattr(result_artifact, "refs", None) or {}),
+        output_format=output_format,
     )
     identity_digest = print_identity_digest(identity)
     producer_key = (
@@ -1838,6 +1848,7 @@ def request_visual_export(
             date_column=date_column,
             render_requested_at=render_requested_at,
             selection_values=selection_values,
+            output_format=output_format,
             binding={
                 # Честная метка привязки: клиент назвал result_ref
                 # конкретного ответа либо legacy-поток «последнего».
@@ -1886,7 +1897,7 @@ def request_visual_export(
     #    общий жизненный цикл; renderer-контейнер PGV-08).
     job, rendition = documents.request_print_rendition(
         revision.print_revision_id,
-        format="png",
+        format=output_format,
         subject=subject,
         session_id=session_id,
         redaction_profile=redaction_profile,

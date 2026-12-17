@@ -1782,3 +1782,167 @@ Inventory PASS; AUTH00 временный INDEX parity PASS (613 discovery surfa
 SHA256 рабочего INDEX не изменён. Windows matrix требует нового CI-коммита
 тимлида; локально выполнен Linux. В ZIP только данный hotfix поверх 06ddad6.
 Старые пакеты/протоколы сохранены, runtime images не требуют пересборки.
+
+---
+
+## MODELING-VOLUMES / PDF — 17.12.2026, база 3abc380
+
+После восстановления среды клонирован main, exact HEAD
+3abc38077e2dfcaaaa65af6ba7e9e379a4ab68c2. AGENTS.md, summary3/worklog15 и
+контур Modeling изучены; проект/риски до runtime edits —
+docs/modeling-volumes/design.md. Commit/push и VM-действия не выполнялись,
+секреты/production DB не запрашивались. Исходный префикс worklog15 сохранён
+побайтно. Из-за заполненного диска использован sparse checkout без старых
+protocols/reports/assets; все reviewed sources присутствуют, нужный старый
+PGV07 RED protocol восстановлен из Git. Это особенность локальной среды,
+состав поставки ограничен текущей задачей.
+
+Реализация: pgv.modeling_collection/1, только новые structured Modeling
+reports. PNG до20 страниц сохраняет прежний PNG/page-set путь, более20 — ZIP
+volume-NNN/page-NNN.png. PDF создаётся Chromium из того же измеренного DOM
+(300ppi pixels→physical scale0.32), до20 страниц — один PDF, больше — ZIP
+volume-NNN.pdf. Тома по20, конечный потолок5томов/100страниц. Все тома одного
+renderer request разделяют прежние 60s/8MiB request/50MiB output и существующие
+memory/PID/sandbox caps; timeout не обновляется на каждом томе. Это не обещание
+вместить любой100-страничный документ в60s: over-budget/indivisible content
+честно отклоняется без уменьшения шрифтов/обрезки, CSV/JSON остаётся доступен.
+
+Одна admitted job, прежние worker authority/lease/cancel/fencing и atomic
+publication. Контракт проверяет порядок/диапазоны томов и страниц, global
+section:ordinal coverage, source refs, exact input/metadata/hash/CRC/geometry,
+bounded ZIP и пассивный PDF (count/physical page size, encryption/active actions
+отвергаются). Независимые cell IDs section/row/column сравниваются с ожидаемыми
+ячейками frozen таблиц, поэтому потеря последней строки не скрывается
+поддельными непрерывными ordinal/counts. Нет ready до проверки всех томов.
+
+Builder visual_exports/8→/9: output_format включён в immutable identity и
+snapshot. PNG/PDF имеют отдельные revisions/sidecars; готовый повтор возвращает
+прежний job и сохранённые bytes. Отдельные повторные Chromium PDF renders не
+объявляются побайтно детерминированными по volatile PDF metadata. Это обычный
+text/vector PDF, не PDF/A/юридическая подпись. OOF сохраняет PNG/data path.
+UI: PDF в селекторе, сброс неподдержанного PDF при переходе в OOF, скачивание
+PDF/ZIP и состав томов в «Документах», корректный PDF refusal. История не
+переписывается; новая версия builder не переиспользует failed /8 input.
+
+TDD: red-boundary — отсутствие нового модуля; red-source-coverage — настоящий
+assertion FAIL «CollectionInvalid not raised» при удалении последней source
+cell, затем GREEN. Latest collection corpus11/11 OK:6 unit +5 HTTP/lifecycle,
+реальный production TS assembler с controlled PNG/PDF→DocumentRenderWorker→
+ready→authorized download/hash/replay, отдельный single-PDF Content-Type,
+late-volume failure без partial ready и format/sidecar isolation. Controlled
+pixels/PDF не считаются native layout. Прежний Modeling backend35/35 OK,
+PGV14/P01-P02 regression56/56 PASS. Print Jest25suites/437tests PASS; старые434
+имени сохранены и добавлены3. UI22PASS; renderer build и обе web typechecks PASS.
+
+Default svis-modeling расширен новыми unittest/HTTP/UI проверками; CI Ubuntu/
+Windows вызывает тот же gate, новой скрытой pytest зависимости нет.
+Native pgV overflow gate расширен четырьмя реальными500-trial frozen fixtures
+(обе A4×PNG/PDF), exact DOM cell fragments, томами/foliо, PDF searchable Cyrillic/
+embedded fonts и ТЕМ ЖЕ Python validator. Реальный запуск здесь завершился на
+отсутствующем Chromium binary за /usr/bin/chromium wrapper; native PASS не
+заявляется. Альтернативные browser установки не предпринимались.
+
+Фактические scoped gates: svis-modeling, pgv-png-overflow PASS; svis-sheet/
+svis-print сначала RED из-за старых трёх builder /8 assertions, после явного
+pin update к /9 и нового format-identity теста все svis-sheet/svis-print/
+svis-freeze PASS. Первый admin-resources прошёл unit/UI, но поймал reviewed
+inventory drift во время завершения metadata; повтор выполняется после final
+inventory. Точные final статусы — scripts/modeling_volumes/verification.json.
+Ни первоначальные FAIL, ни средовые ошибки не подменены в протоколах.
+
+Routes: actual ASGI293/inventory293, bindings297, entries687, added/missing[].
+Новых URL/HTTP methods/DTO/SQL/guards нет; существующий format contract расширен
+scoped PDF. Три прежних worker line IDs730→734,767→771,789→793 сопоставлены по
+тем же операциям; остальное — evidence.line и reviewed fingerprints. Review:
+route-review.json. ARP08 entries pin обновлён после semantic review; wire7admin
+paths/32schemas/40SQL сохранён, verifier PASS с vm_accepted=false. AUTH00 source/
+Git snapshot parity и clean overlay проверяются перед выдачей (final evidence
+отдельно). Основной INDEX/refs не используются для commit/staging поставки.
+
+Честные ограничения среды: исходно свободно менее700MiB из20GiB; npm ci и
+production Next build embedded остановились на ENOSPC. Удалялся только свой
+воспроизводимый install/cache/.next, исходники/старые пользовательские данные
+не удалялись. Минимальный task runtime использует lock-compatible TS6/Jest30 и
+Node24; полный pgv1314cert driver корректно отказал: требуется Node22.
+Успешные renderer build/typechecks/437 print Jest не выдаются за полный зелёный
+PGV CI или production web build. На машине тимлида/в CI обязательны штатный
+npm ci, Node22, полный default local_gates и native corpus до production.
+
+Поставка: scripts/modeling_volumes/files.txt, pack_zip.py, verification.json,
+protocols, docs/modeling-volumes/{design,delivery,route-review,vm}, полный
+worklog15; ZIP только changed/new текущей задачи, exact members/CRC/byte parity.
+VM нужен новый approved full SHA после commit/push и полного зелёного CI;
+coherent API/web/renderer build→capture→prepare-ipc→A/B→candidate→SIGKILL/recreate
+→check→drain→stop→apply→live→HTTP→UI по vm.md. Никаких новых миграций/ENV/access/
+CU/credit/reset/requeue/refund. Aware rollback, ordered inputs, старые bundles/
+images/IPC и фактические uncertain/holds сохраняются. PGV13/14 certification
+этой задачей не заявляется. Команды выполняет оператор по одному блоку.
+
+Финальная проверка поставки: admin-resources повторно PASS (71 unit/62 UI +
+actual routes/ARP08), AUTH00 69/69 OK; temporary INDEX parity PASS613 surfaces.
+SHA256 основного INDEX до/после8554293ba5f58007e7c7c8db7f7e7a142b0c0553a29171d6a1d71d3de3475281.
+Обе финальные typechecks exit0, Bash syntax всех29 VM blocks PASS, сами VM
+команды не исполнялись. Clean git archive HEAD3abc380 + фактический ZIP overlay:
+inventory/actual ASGI/ARP08 PASS,34 boundary/identity tests OK; runtime/test
+source byte parity PASS. После overlay изменены только итоговые metadata,
+протокол и эта запись; проверенный runtime/tests не менялись. Финальный ZIP
+повторно проверен exact members/CRC/source bytes; исходный префикс152034байта
+worklog15 сохранён. Полная production приёмка остаётся pending Node22 CI,
+web image builds, native PNG/PDF и VM/UI; их PASS не заявляется.
+
+---
+
+## MODELING-VOLUMES — pypdf7 fixture hotfix (17.12.2026)
+
+Тимлид сообщил единственный FAIL svis-modeling, остальные local gates PASS,
+включая полный pgv1314cert и общий Jest. Первый приложенный auth00 лог зелёный
+(69 tests/INDEX/source parity), traceback отсутствовал. Тот же98-test шаг на
+Linux task runtime pypdf6.21.4 повторно прошёл98/98; это не опровергало отказ.
+После получения svis-modeling-failure.log установлен точный корень: единственный
+ERROR test_active_pdf_is_rejected, PdfWriter.add_js удалён в pypdf7 и бросает
+DeprecationError ДО вызова validate_collection. Разница связана с версией
+зависимости, а не с доказанным дефектом Windows/runtime PDF.
+
+Без новой синхронизации, staging основного INDEX, commit/push и VM-действий.
+База — прежний75-file ZIP поверх3abc380. Прежний полный префикс worklog15
+сохранён побайтно. Проект/риски до правки — docs/modeling-volumes/pypdf7/design.md.
+
+TDD RED воспроизведён НА РЕАЛЬНОМ pypdf7.0.0 в отдельном task install (исходный
+тест неизменён, точный DeprecationError). Negative fixture теперь использует
+public PdfReader/PdfWriter.add_page и generic PDF objects: записывает page
+/AA /O JavaScript action без removed/version-specific writer shortcut.
+Перед validator проверяются сохранённые /S=/JavaScript и /JS=app.alert(1),
+а отказ теперь обязан содержать PDF active content. Контроль не стал слабее;
+никаких skips, exception swallowing, dependency downgrade/pin не вводилось.
+
+GREEN pypdf6.21.4: все6 collection boundary tests OK. GREEN pypdf7.0.0:11
+unit+real HTTP/production TS assembler/worker/ready/download/replay tests OK,
+включая single PDF и incomplete-volume refusal без partial ready. Exact98-test
+первый шаг svis-modeling повторён с pypdf7; final evidence — protocols/.
+Реальный Windows rerun и GitHub CI после commit выполняются тимлидом;
+успешный Linux не выдаётся за Windows PASS.
+
+Изменён только tests/unit/test_modeling_collections.py и документация поставки.
+По сравнению с прежним ZIP все runtime/renderer/UI файлы побайтно прежние.
+Routes293/bindings297/entries687, added/missing[], все entries/policies unchanged.
+Inventory обновляет ровно2 fingerprints (unit fixture + local_gates.md).
+ARP08 baseline/wire7/32schemas/40SQL, versioned schemas, GATES/CI dependencies,
+437 print Jest denominator, Dockerfiles/SQL/ENV и guards не менялись.
+Actual ASGI/ARP08 и exact fixture refusal PASS; временный INDEX/source parity
+проверяется перед выдачей, итоговые статусы — verification.json. Source/runtime сборки повторно
+не требуются: они не изменены, полный PGV/Jest тимлида был зелёным.
+
+Поставка — delta поверх основного ZIP: scripts/modeling_volumes/pypdf7_hotfix/
+files.txt, protocols, verification.json; docs/modeling-volumes/pypdf7 и полный
+worklog15. Exact members/CRC/source bytes и original ZIP+hotfix overlay
+проверяются перед выдачей. Для hotfix нет VM build/apply/миграций/access/CU/
+credit/reset/requeue/refund. Основной runtime томов/PDF сохраняет требование
+штатного coherent API/web/renderer релиза нового approved SHA после полного
+зелёного CI/native. Предыдущий архив и его FAIL-свидетельство сохранены.
+
+Итог перед выдачей: exact failed step98/98 на pypdf7.0.0, boundary6/6 на
+pypdf6.21.4, boundary+lifecycle11/11 на pypdf7.0.0; AUTH00 unit69/69,
+временный INDEX613 surfaces PASS (основной INDEX сохранён). Чистая база
+3abc380 + исходный75-file ZIP + реальный hotfix ZIP: inventory/check_routes
+и6 collection tests PASS. ZIP exact members/CRC/source bytes проверены;
+полный исходный префикс журнала161632 bytes и runtime побайтно сохранены.

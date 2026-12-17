@@ -1,0 +1,12 @@
+{
+  "base": "3abc38077e2dfcaaaa65af6ba7e9e379a4ab68c2",
+  "api_routes": 293,
+  "entries": 687,
+  "semantic_entry_changes": [],
+  "worker_line_ids": {
+    "730": 734,
+    "767": 771,
+    "789": 793
+  },
+  "explanation": "Same three thread-dispatch operations/guards; IDs embed changed source line. Other diffs only evidence.line. HTTP format accepts scoped PDF; no new URL/method/DTO/SQL."
+}

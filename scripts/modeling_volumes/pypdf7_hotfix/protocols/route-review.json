@@ -1,0 +1,12 @@
+{
+  "entries": 687,
+  "api_routes": 293,
+  "bindings": 297,
+  "entry_semantics_changed": false,
+  "policies_changed": false,
+  "fingerprints_changed": [
+    "scripts/local_gates.md",
+    "tests/unit/test_modeling_collections.py"
+  ],
+  "arp08_baseline_changed": false
+}

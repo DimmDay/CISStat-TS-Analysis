@@ -296,3 +296,14 @@ describe("PrintDocumentsPanel — «Запросить PNG» (replay, AC09)", ()
     expect(alert.textContent).toContain("err:429");
   });
 });
+
+test('PDF collection preview presents volume ranges from its own metadata',async()=>{
+  const payload=documentPayload('visuals',true);const revision=payload.data.documents[0].revisions[0];
+  revision.renditions[0]={...revision.renditions[0],format:'pdf',media_type:'application/pdf'};
+  mockListDocuments.mockResolvedValue(payload);
+  mockApiFetch.mockResolvedValue({ok:true,json:async()=>({source_payload:{snapshot:{print:{profile_id:'figure-landscape'}}},collection:{output_format:'pdf',page_count:21,pages:[],volumes:[{index:1,first_page:1,last_page:20},{index:2,first_page:21,last_page:21}]}})});
+  render(<PrintDocumentsPanel runId="RUN-1" family="visuals"/>);
+  await screen.findByText(/Скачать PDF/);
+  fireEvent.click(screen.getByTestId('pgv15-preview-button'));
+  await screen.findByText(/Тома PDF: 1 \(стр. 1–20\); 2 \(стр. 21–21\)/);
+});

@@ -87,9 +87,14 @@ export function VisualExportButton({
   disabledReason = null,
   compact = false,
 }: VisualExportButtonProps) {
-  const [format,setFormat]=useState<"png"|"data">("png");
+  const [format,setFormat]=useState<"png"|"pdf"|"data">("png");
   const [profileId, setProfileId] = useState<PrintProfileId>(DEFAULT_PRINT_PROFILE_ID);
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
+  useEffect(() => {
+    setPhase({kind:'idle'});
+    if(!viewId.startsWith('modeling.') || viewId==='modeling.backtest.oof')
+      setFormat(value=>value==='pdf'?'png':value);
+  },[viewId]);
   // SVIS-09: identity, СОХРАНЁННАЯ в момент показа (не на клик).
   const identityRef = useRef<VisualSourceIdentity | null>(null);
   useEffect(() => {
@@ -157,6 +162,7 @@ export function VisualExportButton({
       runId: run.data.run_id,
       viewId,
       profileId,
+      format:format==='pdf'?'pdf':'png',
       screenSvg,
       dateColumn,
       expectedContextId: identity?.context_id ?? run.data.context_id ?? null,
@@ -178,14 +184,15 @@ export function VisualExportButton({
   return (
     <span className="inline-flex flex-col items-start gap-1">
       {viewId.startsWith('modeling.')&&<label className="text-[11px]">Содержимое экспорта
-        <select aria-label="Содержимое экспорта" value={format} disabled={blocked||phase.kind==='submitting'} onChange={e=>{setFormat(e.target.value as 'png'|'data');setPhase({kind:'idle'});}}>
+        <select aria-label="Содержимое экспорта" value={format} disabled={blocked||phase.kind==='submitting'} onChange={e=>{setFormat(e.target.value as 'png'|'pdf'|'data');setPhase({kind:'idle'});}}>
           <option value="png">Научный отчёт PNG / комплект страниц</option>
+          {viewId!=='modeling.backtest.oof'&&<option value="pdf">Научный отчёт PDF / комплект томов</option>}
           <option value="data">Полные данные CSV/JSON (ZIP)</option>
         </select>
       </label>}
-      {format==='png'&&viewId.startsWith('modeling.')&&<span className="text-[11px] text-neutral-500">Большой отчёт — комплект PNG. Полные данные доступны в CSV/JSON.</span>}
+      {format==='png'&&viewId.startsWith('modeling.')&&<span className="text-[11px] text-neutral-500">Большой отчёт разбивается на тома до 20 страниц. Полные данные доступны в CSV/JSON.</span>}
       {format==='data'&&<span className="text-[11px] text-neutral-500">CSV: все строки выбранного представления; JSON: полный сохранённый ответ, включая другие модели в нём.</span>}
-      {format==='png'&&<PrintProfileSelect value={profileId} disabled={blocked || phase.kind === "submitting"} onChange={value=>{setProfileId(value);setPhase({kind:"idle"});}} />}
+      {format!=='data'&&<PrintProfileSelect value={profileId} disabled={blocked || phase.kind === "submitting"} onChange={value=>{setProfileId(value);setPhase({kind:"idle"});}} />}
       <button
         type="button"
         onClick={onClick}
@@ -197,7 +204,7 @@ export function VisualExportButton({
             ? blockedReason
             : `Экспорт печатного PNG: ${label}`
         }
-        aria-label={format==='data'?'Скачать CSV/JSON':`Скачать PNG: ${label}`}
+        aria-label={format==='data'?'Скачать CSV/JSON':`Скачать ${format.toUpperCase()}: ${label}`}
         className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs transition-colors ${
           blocked
             ? "cursor-not-allowed border-neutral-200 bg-neutral-50 text-neutral-400"
@@ -206,7 +213,7 @@ export function VisualExportButton({
               : "border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-100"
         } ${compact ? "text-[11px] px-2 py-0.5" : ""}`}
       >
-        {isQueued ? "PNG в очереди" : phase.kind === "submitting" ? "Подготовка экспорта…" : format==='data'?"Скачать CSV/JSON":buttonText}
+        {isQueued ? `${format.toUpperCase()} в очереди` : phase.kind === "submitting" ? "Подготовка экспорта…" : format==='data'?"Скачать CSV/JSON":format==='pdf'?"Скачать PDF":buttonText}
       </button>
       {phase.kind==='downloaded'&&<span role="status">Файл CSV/JSON подготовлен, скачивание запущено.</span>}
       {phase.kind === "error" && (
@@ -216,7 +223,7 @@ export function VisualExportButton({
       )}
       {phase.kind === "queued" && (
         <span role="status" data-testid={`visual-export-status-${viewId}`} className="text-[11px] text-neutral-500">
-          Задание {phase.jobId}: готовый PNG появится в «Документах исследования → Визуализации».
+          Задание {phase.jobId}: готовый {format.toUpperCase()} или ZIP с томами появится в «Документах исследования → Визуализации».
         </span>
       )}
       {blocked && (

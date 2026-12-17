@@ -1,0 +1,97 @@
+{
+  "base": "3abc38077e2dfcaaaa65af6ba7e9e379a4ab68c2",
+  "implementation": true,
+  "vm_deployed": false,
+  "checks": {
+    "collection_unit_http": {
+      "passed": true,
+      "tests": 11
+    },
+    "modeling_regression": {
+      "passed": true,
+      "tests": 35
+    },
+    "legacy_pgv14_p01_p02": {
+      "passed": true,
+      "tests": 56
+    },
+    "print_jest": {
+      "passed": true,
+      "suites": 25,
+      "tests": 437
+    },
+    "ui": {
+      "passed": true,
+      "tests": 22
+    },
+    "renderer_build": {
+      "passed": true
+    },
+    "web_typecheck": {
+      "passed": true
+    },
+    "svis_modeling": {
+      "passed": true
+    },
+    "svis_sheet_print_freeze": {
+      "passed": true
+    },
+    "pgv_png_overflow": {
+      "passed": true
+    },
+    "admin_resources": {
+      "passed": true,
+      "unit_tests": 71,
+      "ui_tests": 62
+    },
+    "auth00": {
+      "passed": true,
+      "unit_tests": 69,
+      "index_parity": true,
+      "surfaces": 613,
+      "main_index_preserved": true
+    },
+    "clean_overlay": {
+      "passed": true,
+      "unit_tests": 34,
+      "actual_asgi": true,
+      "arp08": true,
+      "runtime_test_source_byte_parity": true
+    }
+  },
+  "boundaries": {
+    "web_production_build": {
+      "passed": false,
+      "reason": "ENOSPC"
+    },
+    "full_pgv1314cert": {
+      "passed": false,
+      "reason": "Node24; strict driver requires Node22"
+    },
+    "native_png_pdf": {
+      "passed": false,
+      "reason": "/usr/bin/chromium wrapper cannot launch actual binary"
+    },
+    "PGV13_certified": false,
+    "PGV14_certified": false
+  },
+  "runtime_contract": {
+    "version": "pgv.modeling_collection/1",
+    "pages_per_volume": 20,
+    "max_volumes": 5,
+    "max_pages": 100,
+    "total_renderer_seconds": 60,
+    "total_output_bytes": 52428800,
+    "request_bytes": 8388608,
+    "atomic_publication": true
+  },
+  "routes": {
+    "api": 293,
+    "bindings": 297,
+    "entries": 687,
+    "added": [],
+    "missing": []
+  },
+  "production_requires": "New teamlead approved commit; full Node22 gates/CI including native corpus; coherent three-image VM release.",
+  "delivery_state": "implementation_ready_for_teamlead_validation"
+}

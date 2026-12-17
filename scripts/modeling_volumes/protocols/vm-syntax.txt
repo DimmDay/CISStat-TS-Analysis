@@ -1,0 +1,1 @@
+PASS: bash -n for all 29 VM blocks. No command executed on VM.

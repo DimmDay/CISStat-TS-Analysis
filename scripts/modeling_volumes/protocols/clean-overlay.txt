@@ -1,0 +1,55 @@
+COMMAND ['scripts/auth00/inventory.py', '--check']
+{"status": "ok", "counts": {"api": 293, "framework": 8, "internal_operation": 45, "legacy_authority": 1, "legacy_widget": 250, "page": 43, "proxy": 2, "renderer": 4, "static_asset": 1, "storage": 20, "task_alias": 4, "transport": 3, "worker": 13}, "entries": 687}
+EXIT 0
+COMMAND ['scripts/auth06/check_routes.py']
+{"status": "ok", "actual_api": 293, "inventory_api": 293, "registry_bindings": 297, "inventory_entries": 687, "added": [], "missing": []}
+EXIT 0
+COMMAND ['scripts/arp08/verify.py', '--check']
+{"status": "ok", "actual_api": 293, "inventory_api": 293, "registry_bindings": 297, "inventory_entries": 687, "added": [], "missing": []}
+ARP-01 schemas/examples: PASS (contract only; no runtime effect)
+{"passed": true, "base": "8dc27b8f080cdb3e00d9c6931c6e6a629e00f7f1", "http_routes": 7, "schemas": 32, "sql_files": 40, "route_entries": 687, "vm_accepted": false}
+EXIT 0
+COMMAND ['-m', 'unittest', 'tests.unit.test_modeling_collections', 'tests.unit.test_svis09_print_identity', '-v']
+test_active_pdf_is_rejected (tests.unit.test_modeling_collections.ModelingCollections.test_active_pdf_is_rejected) ... /workspace/scratch/c2165e3f643f/tmp/modeling-volumes-overlay-0f81c51m/tests/unit/test_modeling_collections.py:85: DeprecationWarning: add_js is deprecated and will be removed in pypdf 7.0.0. Use add_open_action instead.
+  r=PdfReader(io.BytesIO(files[0][1]));w=PdfWriter();w.append_pages_from_reader(r);w.add_js('app.alert(1)')
+ok
+test_cross_volume_coverage_and_pdf_download (tests.unit.test_modeling_collections.ModelingCollections.test_cross_volume_coverage_and_pdf_download) ... ok
+test_missing_last_source_cell_is_rejected_even_with_contiguous_units (tests.unit.test_modeling_collections.ModelingCollections.test_missing_last_source_cell_is_rejected_even_with_contiguous_units) ... ok
+test_requires_exact_intent_and_new_modeling_report (tests.unit.test_modeling_collections.ModelingCollections.test_requires_exact_intent_and_new_modeling_report) ... ok
+test_tampering_is_rejected (tests.unit.test_modeling_collections.ModelingCollections.test_tampering_is_rejected) ... ok
+test_total_cap_and_legacy_boundary (tests.unit.test_modeling_collections.ModelingCollections.test_total_cap_and_legacy_boundary) ... ok
+test_legacy_key_format_unchanged (tests.unit.test_svis09_print_identity.LegacyProducerKeyCompat.test_legacy_key_format_unchanged) ... ok
+test_legacy_svg_key_format_unchanged (tests.unit.test_svis09_print_identity.LegacyProducerKeyCompat.test_legacy_svg_key_format_unchanged) ... ok
+test_v2_key_derives_from_identity_digest (tests.unit.test_svis09_print_identity.LegacyProducerKeyCompat.test_v2_key_derives_from_identity_digest) ... ok
+test_v2_key_stable_on_repeat (tests.unit.test_svis09_print_identity.LegacyProducerKeyCompat.test_v2_key_stable_on_repeat) ... ok
+test_deterministic_digest (tests.unit.test_svis09_print_identity.PrintIdentityContract.test_deterministic_digest) ... ok
+test_hidden_series_changes_identity (tests.unit.test_svis09_print_identity.PrintIdentityContract.test_hidden_series_changes_identity) ... ok
+test_identity_payload_fields (tests.unit.test_svis09_print_identity.PrintIdentityContract.test_identity_payload_fields) ... ok
+test_output_format_changes_identity (tests.unit.test_svis09_print_identity.PrintIdentityContract.test_output_format_changes_identity) ... ok
+test_profile_change_changes_identity (tests.unit.test_svis09_print_identity.PrintIdentityContract.test_profile_change_changes_identity) ... ok
+test_renderer_env_change_changes_identity (tests.unit.test_svis09_print_identity.PrintIdentityContract.test_renderer_env_change_changes_identity) ... ok
+test_result_content_change_changes_identity (tests.unit.test_svis09_print_identity.PrintIdentityContract.test_result_content_change_changes_identity) ... ok
+test_selection_change_changes_identity (tests.unit.test_svis09_print_identity.PrintIdentityContract.test_selection_change_changes_identity) ... ok
+test_versions_pinned (tests.unit.test_svis09_print_identity.PrintIdentityContract.test_versions_pinned) ... ok
+test_allowlist_from_registry (tests.unit.test_svis09_print_identity.SelectionAllowlist.test_allowlist_from_registry) ... ok
+test_unknown_view_honest_empty (tests.unit.test_svis09_print_identity.SelectionAllowlist.test_unknown_view_honest_empty) ... ok
+test_validate_selection_accepts_registry_keys (tests.unit.test_svis09_print_identity.SelectionAllowlist.test_validate_selection_accepts_registry_keys) ... ok
+test_validate_selection_none_passes (tests.unit.test_svis09_print_identity.SelectionAllowlist.test_validate_selection_none_passes) ... ok
+test_validate_selection_rejects_unknown_key (tests.unit.test_svis09_print_identity.SelectionAllowlist.test_validate_selection_rejects_unknown_key) ... ok
+test_binding_marker_latest_honest (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_binding_marker_latest_honest) ... ok
+test_binding_marker_response_bound (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_binding_marker_response_bound) ... ok
+test_computed_at_unknown_not_replaced_by_export_time (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_computed_at_unknown_not_replaced_by_export_time) ... ok
+test_counts_legend_absent_honest_null (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_counts_legend_absent_honest_null) ... ok
+test_counts_legend_honest_lift (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_counts_legend_honest_lift) ... ok
+test_print_identity_embedded (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_print_identity_embedded) ... ok
+test_provenance_from_durable_facts (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_provenance_from_durable_facts) ... ok
+test_selection_values_merged_honestly (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_selection_values_merged_honestly) ... ok
+test_warnings_absent_honest_empty (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_warnings_absent_honest_empty) ... ok
+test_warnings_carried_from_frozen_fact (tests.unit.test_svis09_print_identity.SnapshotCompleteness.test_warnings_carried_from_frozen_fact) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 26.346s
+
+OK
+EXIT 0
+Clean HEAD3abc380 + actual ZIP source overlay: PASS. Runtime/test source byte parity: PASS.

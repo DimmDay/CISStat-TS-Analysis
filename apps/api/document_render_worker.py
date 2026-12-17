@@ -684,7 +684,11 @@ class DocumentRenderWorker:
         if payload.get("options", {}).get("page_set") is True:
             from apps.api.print_page_sets import validate_page_set, publish_page_set
             try:
-                result = validate_page_set(content, payload)
+                if payload.get('options',{}).get('modeling_collection') and (payload['options'].get('output_format')=='pdf' or _is_modeling_collection(content)):
+                    from apps.api.modeling_collections import validate_collection
+                    result = validate_collection(content, payload)
+                else:
+                    result = validate_page_set(content, payload)
                 done, _ = publish_page_set(service, claimed, result, str(basis.get("basis_sha256") or ""))
                 return done.state
             except Exception as exc:
@@ -924,6 +928,22 @@ def _build_print_payload(basis: dict[str, Any], job: DocumentJobRecord) -> dict[
     request_id -- от job'а: трассировка рендера связана с job, §13.1)."""
     from apps.api.print_render_payload import build_print_render_payload_from_basis
 
-    return build_print_render_payload_from_basis(
-        basis, request_id=f"pgv:{job.job_id}"
-    )
+    payload = build_print_render_payload_from_basis(basis, request_id=f"pgv:{job.job_id}")
+    if job.format == 'pdf' or payload.get('options',{}).get('modeling_collection'):
+        from apps.api.modeling_collections import collection_enabled
+        if not collection_enabled(payload['snapshot']) or job.format != payload['snapshot']['print'].get('output_format','png'):
+            from apps.api.document_jobs import UnsupportedFormatError
+            raise UnsupportedFormatError('unsupported_format: PDF requires a Modeling report')
+    return payload
+
+
+def _is_modeling_collection(content: bytes) -> bool:
+    # Bounded discriminator only. The selected validator checks every byte/member.
+    import io,zipfile,json
+    try:
+        if len(content)>50*1024*1024:return False
+        with zipfile.ZipFile(io.BytesIO(content)) as z:
+            info=z.getinfo('manifest.json')
+            if info.file_size>1024*1024:return False
+            return json.loads(z.read(info)).get('schema_version')=='pgv.modeling_collection/1'
+    except (ValueError,KeyError,OSError,zipfile.BadZipFile):return False

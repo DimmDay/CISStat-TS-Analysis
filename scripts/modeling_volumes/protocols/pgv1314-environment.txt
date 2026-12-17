@@ -1,0 +1,1 @@
+{"state": "FAIL", "passed": false, "error_type": "ValueError", "detail": "Full CI parity requires Node22, as pgv1314cert.yml; found v24.24.0"}

@@ -1,0 +1,15 @@
+test_missing_last_source_cell_is_rejected_even_with_contiguous_units (tests.unit.test_modeling_collections.ModelingCollections.test_missing_last_source_cell_is_rejected_even_with_contiguous_units) ... FAIL
+
+======================================================================
+FAIL: test_missing_last_source_cell_is_rejected_even_with_contiguous_units (tests.unit.test_modeling_collections.ModelingCollections.test_missing_last_source_cell_is_rejected_even_with_contiguous_units)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c2165e3f643f/CISStat-TS-Analysis/tests/unit/test_modeling_collections.py", line 95, in test_missing_last_source_cell_is_rejected_even_with_contiguous_units
+    with self.assertRaises(CollectionInvalid):validate_collection(package(p,mutate=missing),p)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CollectionInvalid not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 5.351s
+
+FAILED (failures=1)

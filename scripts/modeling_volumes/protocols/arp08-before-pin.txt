@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/c2165e3f643f/CISStat-TS-Analysis/scripts/arp08/verify.py", line 148, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/scratch/c2165e3f643f/CISStat-TS-Analysis/scripts/arp08/verify.py", line 119, in main
+    routes()
+  File "/workspace/scratch/c2165e3f643f/CISStat-TS-Analysis/scripts/auth06/check_routes.py", line 15, in main
+    report = check()
+             ^^^^^^^
+  File "/workspace/scratch/c2165e3f643f/CISStat-TS-Analysis/scripts/auth00/inventory.py", line 420, in check
+    raise ValueError('Inventory drift: ' + str(DEST / name))
+ValueError: Inventory drift: docs/auth00/inventory.json

@@ -123,7 +123,7 @@
       ]
     },
     "document.object": {
-      "observed": "Existing document object/scopes/lifecycle policy consumes AUTH-03 shared context; legacy session surrogate only outside scoped mode. Account ownership bridge remains AUTH-09. AUTH-09 common run gate enforces Account/tenant before role/dev compatibility; original author remains provenance. Lazy visual freeze uses actual caller.",
+      "observed": "Existing document object/scopes/lifecycle policy consumes AUTH-03 shared context; legacy session surrogate only outside scoped mode. Account ownership bridge remains AUTH-09. AUTH-09 common run gate enforces Account/tenant before role/dev compatibility; original author remains provenance. Lazy visual freeze uses actual caller. Modeling collection/1: PNG/PDF volumes share one bounded admitted worker and current publication/CAS; PDF is restricted to new frozen Modeling reports. Strict per-volume/global coverage, hashes and passive PDF validation precede atomic ready publication. Format is part of immutable print identity.",
       "target": "Same unified account-aware object authority for metadata, preview, content, jobs and lifecycle; no ID-as-permission.",
       "follow_up": [
         "AUTH-03",
@@ -8536,40 +8536,6 @@
       "canonical_operation": "internal_operation:pgv_png_overflow.native",
       "admission": "Explicit disposable PostgreSQL and host Chromium test process; not production launcher"
     },
-    "worker:apps/api/document_render_worker.py:730": {
-      "policy": "worker.authority",
-      "stage": "platform",
-      "stage_namespace": "service",
-      "resource": "authorized frozen print input",
-      "effects": [
-        "thread_dispatch",
-        "private_renderer_request"
-      ],
-      "canonical_operation": "renderer.ipc.render",
-      "admission": "managed AUTH-13 path remains fenced; legacy print worker has cancellation/deadline monitoring, backend remains publisher"
-    },
-    "worker:apps/api/document_render_worker.py:767": {
-      "policy": "worker.authority",
-      "stage": "platform",
-      "stage_namespace": "service",
-      "resource": "queued operation",
-      "effects": [
-        "thread_dispatch"
-      ],
-      "canonical_operation": "apps/api/document_render_worker.py:_target via _run_with_deadline",
-      "admission": "recheck revoke/grant/reservation + fencing before execution and publication"
-    },
-    "worker:apps/api/document_render_worker.py:789": {
-      "policy": "worker.authority",
-      "stage": "platform",
-      "stage_namespace": "service",
-      "resource": "queued operation",
-      "effects": [
-        "thread_dispatch"
-      ],
-      "canonical_operation": "apps/api/document_render_worker.py:self._loop",
-      "admission": "recheck revoke/grant/reservation + fencing before execution and publication"
-    },
     "worker:apps/api/png_renderer_client.py:505": {
       "policy": "renderer.ipc",
       "stage": "platform",
@@ -8684,6 +8650,40 @@
       ],
       "canonical_operation": "api:POST:/v1/admin/resources/access-context",
       "admission": "named personal ADMIN auth_session + MFA + Origin/CSRF; Account/subject membership binding; independent READ ONLY REPEATABLE READ; bounded allowlist; no approval/provisioning/admission or other mutation"
+    },
+    "worker:apps/api/document_render_worker.py:734": {
+      "policy": "worker.authority",
+      "stage": "platform",
+      "stage_namespace": "service",
+      "resource": "authorized frozen print input",
+      "effects": [
+        "thread_dispatch",
+        "private_renderer_request"
+      ],
+      "canonical_operation": "renderer.ipc.render",
+      "admission": "managed AUTH-13 path remains fenced; legacy print worker has cancellation/deadline monitoring, backend remains publisher"
+    },
+    "worker:apps/api/document_render_worker.py:771": {
+      "policy": "worker.authority",
+      "stage": "platform",
+      "stage_namespace": "service",
+      "resource": "queued operation",
+      "effects": [
+        "thread_dispatch"
+      ],
+      "canonical_operation": "apps/api/document_render_worker.py:_target via _run_with_deadline",
+      "admission": "recheck revoke/grant/reservation + fencing before execution and publication"
+    },
+    "worker:apps/api/document_render_worker.py:793": {
+      "policy": "worker.authority",
+      "stage": "platform",
+      "stage_namespace": "service",
+      "resource": "queued operation",
+      "effects": [
+        "thread_dispatch"
+      ],
+      "canonical_operation": "apps/api/document_render_worker.py:self._loop",
+      "admission": "recheck revoke/grant/reservation + fencing before execution and publication"
     }
   },
   "extra_surfaces": [
@@ -9885,6 +9885,7 @@
     "apps/api/migrations/0040_admin_personal_access.sql",
     "apps/api/model_execution.py",
     "apps/api/model_jobs.py",
+    "apps/api/modeling_collections.py",
     "apps/api/modeling_print.py",
     "apps/api/modeling_reports.py",
     "apps/api/ownership.py",
@@ -9930,6 +9931,8 @@
     "apps/print-renderer/src/backendPayload.test.tsx",
     "apps/print-renderer/src/frozenSvgViewport.ts",
     "apps/print-renderer/src/healthcheck.ts",
+    "apps/print-renderer/src/modelingCollection.test.ts",
+    "apps/print-renderer/src/modelingCollection.ts",
     "apps/print-renderer/src/pageSet.test.ts",
     "apps/print-renderer/src/pageSet.ts",
     "apps/print-renderer/src/pageSetOutput.ts",
@@ -10295,6 +10298,10 @@
     "scripts/modeling_render/validate_archives.py",
     "scripts/modeling_reports/verify.cjs",
     "scripts/modeling_reports/verify.py",
+    "scripts/modeling_volumes/assemble.cjs",
+    "scripts/modeling_volumes/native.cjs",
+    "scripts/modeling_volumes/pack_zip.py",
+    "scripts/modeling_volumes/verify_native.py",
     "scripts/personal_demo/manage.py",
     "scripts/personal_demo/migrate.py",
     "scripts/personal_demo/requirements.txt",
@@ -10406,6 +10413,7 @@
     "tests/api/test_cisstat_stack_deployment.py",
     "tests/api/test_distribution_triptych.py",
     "tests/api/test_eda_tabs.py",
+    "tests/api/test_modeling_collections.py",
     "tests/api/test_modeling_png.py",
     "tests/api/test_modeling_render_lifecycle.py",
     "tests/api/test_modeling_reports.py",
@@ -10481,6 +10489,7 @@
     "tests/unit/test_eda_scene_models.py",
     "tests/unit/test_email_entry_fix.py",
     "tests/unit/test_kabinet_demo_cert.py",
+    "tests/unit/test_modeling_collections.py",
     "tests/unit/test_modeling_page_sets.py",
     "tests/unit/test_modeling_png.py",
     "tests/unit/test_modeling_reports.py",

@@ -1715,3 +1715,34 @@ production TS assembler, controlled nonvisual PNG, replay и corrupt coverage).
 modeling_reports native:12representations×2A4, every-page PNG->production archive
 ->apps.api.print_page_sets.validate_page_set. Ни layout-only, ни SSR-only не
 являются publication/visual acceptance. P01/P02/v1 сохраняют прежние проверки.
+
+## MODELING-VOLUMES — 17.12.2026, база 3abc380
+
+`svis-modeling` расширен collection/1 unittest boundary, real HTTP → production
+TS assembler → worker/ready/download/replay и UI PDF/volume preview. Новый TS
+assembler test входит также в print Jest selection; точный PGV1314 каталог
+обновлён без удаления прежних имён. CI svis_modeling_sources Ubuntu/Windows
+вызывает тот же default gate без новой pytest-зависимости.
+`pgv-png-overflow-native` дополнен `scripts/modeling_volumes/verify_native.py`:
+реальные >20 страниц обеих A4/PNG/PDF, все frozen cell fragments, тома/фолио,
+PDF searchable Cyrillic/embedded fonts, затем тот же Python production
+validator. Missing Chromium — отказ, skip не PASS. SSR/controlled bytes не
+являются native/VM свидетельством.
+
+Вся job сохраняет 8 MiB request / 50 MiB output / 60 s и существующий admission;
+collection ceiling — 5×20 страниц, старые page_set/1,/2 максимум20.
+Stage: `git add --pathspec-from-file=scripts/modeling_volumes/files.txt`, затем
+`python scripts/local_gates.py --only svis-modeling,svis-freeze,svis-print,svis-sheet,pgv-png-overflow,admin-resources,auth00,pgv1314cert --skip-install`.
+Полный default gates/CI выполняются перед production по регламенту.
+
+### MODELING-VOLUMES: pypdf7 fixture hotfix (17.12.2026)
+
+В pypdf7 удалён PdfWriter.add_js; прежний negative PDF fixture падал до
+validate_collection. Fixture теперь формирует настоящую page /AA /O JavaScript
+action через generic PDF objects, проверяет сохранённые /S и /JS и требует
+точную ошибку PDF active content. Совместимость проверяется на pypdf6 и7 без
+пина/отката библиотеки и без skips. Runtime/CI dependencies и состав GATES
+прежние; existing svis-modeling собирает тот же98-test первый шаг.
+Hotfix накладывается поверх cisstat-modeling-volumes-pdf-3abc380.zip:
+`git add -f --pathspec-from-file=scripts/modeling_volumes/pypdf7_hotfix/files.txt`,
+затем `python scripts/local_gates.py --only svis-modeling,auth00 --skip-install`.

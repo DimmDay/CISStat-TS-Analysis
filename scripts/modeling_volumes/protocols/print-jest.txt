@@ -1,0 +1,53 @@
+FAIL scripts/pgv07cert/test_p7cert_oracles.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /workspace/scratch/c2165e3f643f/tmp/jest_rs/jest-transform-cache-c98844a86c4ef69c507fb29708185dc7-c2161eaf34f91d7149d0eb215bd5db19/6b/test_p7cert_oraclestest_6bf9ba0940c5a308f8bb914122fced8f
+    Failure message: ENOSPC: no space left on device, write
+
+      at writeFileSync (../tooling/node_modules/write-file-atomic/lib/index.js:223:10)
+      at writeCacheFile (../tooling/node_modules/@jest/transform/build/index.js:712:33)
+      at writeCodeCacheFile (../tooling/node_modules/@jest/transform/build/index.js:682:3)
+      at ScriptTransformer._buildTransformResult (../tooling/node_modules/@jest/transform/build/index.js:382:5)
+      at ScriptTransformer.transformSource (../tooling/node_modules/@jest/transform/build/index.js:424:17)
+      at ScriptTransformer._transformAndBuildScript (../tooling/node_modules/@jest/transform/build/index.js:512:40)
+      at ScriptTransformer.transform (../tooling/node_modules/@jest/transform/build/index.js:551:19)
+
+FAIL apps/print-renderer/src/rendererCore.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /workspace/scratch/c2165e3f643f/tmp/jest_rs/jest-transform-cache-c98844a86c4ef69c507fb29708185dc7-c2161eaf34f91d7149d0eb215bd5db19/d9/rendererCoretest_d9b7b25898764978e6a568f364a4517f.map
+    Failure message: ENOSPC: no space left on device, write
+
+      at writeFileSync (../tooling/node_modules/write-file-atomic/lib/index.js:223:10)
+      at writeCacheFile (../tooling/node_modules/@jest/transform/build/index.js:712:33)
+      at ScriptTransformer._buildTransformResult (../tooling/node_modules/@jest/transform/build/index.js:380:7)
+      at ScriptTransformer.transformSource (../tooling/node_modules/@jest/transform/build/index.js:424:17)
+      at ScriptTransformer._transformAndBuildScript (../tooling/node_modules/@jest/transform/build/index.js:512:40)
+      at ScriptTransformer.transform (../tooling/node_modules/@jest/transform/build/index.js:551:19)
+
+FAIL packages/ui/print/printLayout.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /workspace/scratch/c2165e3f643f/tmp/jest_rs/jest-transform-cache-c98844a86c4ef69c507fb29708185dc7-c2161eaf34f91d7149d0eb215bd5db19/b3/printLayouttest_b33fb704a4791d1bdcac64437ee25203
+    Failure message: ENOSPC: no space left on device, write
+
+      at writeFileSync (../tooling/node_modules/write-file-atomic/lib/index.js:223:10)
+      at writeCacheFile (../tooling/node_modules/@jest/transform/build/index.js:712:33)
+      at writeCodeCacheFile (../tooling/node_modules/@jest/transform/build/index.js:682:3)
+      at ScriptTransformer._buildTransformResult (../tooling/node_modules/@jest/transform/build/index.js:382:5)
+      at ScriptTransformer.transformSource (../tooling/node_modules/@jest/transform/build/index.js:424:17)
+      at ScriptTransformer._transformAndBuildScript (../tooling/node_modules/@jest/transform/build/index.js:512:40)
+      at ScriptTransformer.transform (../tooling/node_modules/@jest/transform/build/index.js:551:19)
+
+FAIL packages/ui/print/printSchema.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /workspace/scratch/c2165e3f643f/tmp/jest_rs/jest-transform-cache-c98844a86c4ef69c507fb29708185dc7-c2161eaf34f91d7149d0eb215bd5db19/6b/printSchematest_6b113cecbf62229376961d3211e92b6c.map
+    Failure message: ENOSPC: no space left on device, write
+
+      at writeFileSync (../tooling/node_modules/write-file-atomic/lib/index.js:223:10)
+      at writeCacheFile (../tooling/node_modules/@jest/transform/build/index.js:712:33)
+      at ScriptTransformer._buildTransformResult (../tooling/node_modules/@jest/transform/build/index.js:380:7)
+      at ScriptTransformer.transformSource (../tooling/node_modules/@jest/transform/build/index.js:424:17)
+      at ScriptTransformer._transformAndBuildScript (../tooling/node_modules/@jest/transform/build/index.js:512:40)
+      at ScriptTransformer.transform (../tooling/node_modules/@jes

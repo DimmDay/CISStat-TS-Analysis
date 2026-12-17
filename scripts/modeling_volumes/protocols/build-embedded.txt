@@ -1,0 +1,28 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @cisstat/ts-analysis-embedded@0.1.0 build
+> next build
+
+  ▲ Next.js 14.2.35
+
+   Creating an optimized production build ...
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOSPC: no space left on device, write
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOSPC: no space left on device, mkdir '/workspace/scratch/c2165e3f643f/CISStat-TS-Analysis/apps/embedded/.next/cache/webpack/client-production'
+Failed to compile.
+
+Error: ENOSPC: no space left on device, mkdir '/workspace/scratch/c2165e3f643f/CISStat-TS-Analysis/apps/embedded/.next/static'
+
+
+> Build failed because of webpack errors
+npm error Lifecycle script `build` failed with error:
+npm error code 1
+npm error path /workspace/scratch/c2165e3f643f/CISStat-TS-Analysis/apps/embedded
+npm error workspace @cisstat/ts-analysis-embedded@0.1.0
+npm error location /workspace/scratch/c2165e3f643f/CISStat-TS-Analysis/apps/embedded
+npm error command failed
+npm error command sh -c next build
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

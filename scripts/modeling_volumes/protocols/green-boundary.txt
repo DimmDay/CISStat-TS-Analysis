@@ -1,0 +1,12 @@
+test_active_pdf_is_rejected (tests.unit.test_modeling_collections.ModelingCollections.test_active_pdf_is_rejected) ... /workspace/scratch/c2165e3f643f/CISStat-TS-Analysis/tests/unit/test_modeling_collections.py:77: DeprecationWarning: add_js is deprecated and will be removed in pypdf 7.0.0. Use add_open_action instead.
+  r=PdfReader(io.BytesIO(files[0][1]));w=PdfWriter();w.append_pages_from_reader(r);w.add_js('app.alert(1)')
+ok
+test_cross_volume_coverage_and_pdf_download (tests.unit.test_modeling_collections.ModelingCollections.test_cross_volume_coverage_and_pdf_download) ... ok
+test_requires_exact_intent_and_new_modeling_report (tests.unit.test_modeling_collections.ModelingCollections.test_requires_exact_intent_and_new_modeling_report) ... ok
+test_tampering_is_rejected (tests.unit.test_modeling_collections.ModelingCollections.test_tampering_is_rejected) ... ok
+test_total_cap_and_legacy_boundary (tests.unit.test_modeling_collections.ModelingCollections.test_total_cap_and_legacy_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 26.167s
+
+OK

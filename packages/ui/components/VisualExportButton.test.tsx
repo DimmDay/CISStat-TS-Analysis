@@ -185,3 +185,25 @@ test("explicit displayed date reaches the existing export client", async () => {
   fireEvent.click(screen.getByTestId("visual-export-upload.chart.series"));
   await waitFor(() => expect(requestVisualExportMock).toHaveBeenCalledWith(expect.objectContaining({dateColumn: "month"})));
 });
+
+describe('Modeling PDF volumes',()=>{
+  it('queues PDF with the same shown identity and resets format state',async()=>{
+    resolveCurrentRunMock.mockResolvedValue({ok:true,status:200,data:{run_id:'RUN-PDF',context_id:'ctx'}});
+    requestVisualExportMock.mockResolvedValue({ok:true,status:202,data:{job:{job_id:'djob-pdf'}}});
+    render(<VisualExportButton viewId="modeling.workflow.overview" label="Tuning" sourceIdentity={{result_ref:'vr-shown',context_id:'ctx',data_revision:3,digest:null}} selection={{modeling_stage:'tuning'}}/>);
+    fireEvent.change(screen.getByLabelText('Содержимое экспорта'),{target:{value:'pdf'}});
+    fireEvent.click(screen.getByRole('button',{name:'Скачать PDF: Tuning'}));
+    await waitFor(()=>expect(requestVisualExportMock).toHaveBeenCalledWith(expect.objectContaining({format:'pdf',resultRef:'vr-shown',expectedDataRevision:3,selection:{modeling_stage:'tuning'}})));
+    await screen.findByText('PDF в очереди');
+    fireEvent.change(screen.getByLabelText('Содержимое экспорта'),{target:{value:'png'}});
+    expect(screen.getByRole('button',{name:'Скачать PNG: Tuning'})).toBeEnabled();
+  });
+});
+
+test('switching from PDF report to OOF resets the unsupported PDF choice',()=>{
+ const {rerender}=render(<VisualExportButton viewId="modeling.workflow.overview"/>);
+ fireEvent.change(screen.getByLabelText('Содержимое экспорта'),{target:{value:'pdf'}});
+ rerender(<VisualExportButton viewId="modeling.backtest.oof"/>);
+ expect(screen.getByLabelText('Содержимое экспорта')).toHaveValue('png');
+ expect(screen.queryByRole('option',{name:/отчёт PDF/})).not.toBeInTheDocument();
+});

@@ -509,6 +509,9 @@ def build_render_payload(
     }
     if _rec(snapshot_payload.get('print')).get('layout_version') == 'pgv.science_sheet/1':
         out['options'] = {'page_set': True}
+        from apps.api.modeling_collections import collection_enabled,COLLECTION_VERSION
+        if collection_enabled(snapshot_payload):
+            out['options'].update(modeling_collection=COLLECTION_VERSION,output_format=snapshot_payload['print'].get('output_format','png'))
     return out
 
 
