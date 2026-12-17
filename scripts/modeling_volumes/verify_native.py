@@ -2,6 +2,11 @@
 import io,json,os,subprocess,sys,tempfile,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
+# Direct script execution puts scripts/modeling_volumes on sys.path, not ROOT.
+sys.path.insert(0,str(ROOT))
+from apps.api.modeling_collections import validate_collection
+from pypdf import PdfReader
+
 def main():
     if not os.environ.get('CISSTAT_TEST_CHROMIUM_PATH'):raise SystemExit('Real approved Chromium required')
     with tempfile.TemporaryDirectory(prefix='modeling-volumes-') as tmp:
@@ -9,8 +14,6 @@ def main():
         command=[sys.executable,'-m','unittest','tests.api.test_modeling_collections.ModelingCollectionLifecycle.test_large_frozen_reports_have_bounded_collection_intent','-v']
         subprocess.run(command,cwd=ROOT,env=env,check=True)
         subprocess.run(['node','scripts/modeling_volumes/native.cjs',tmp],cwd=ROOT,env=env,check=True)
-        from apps.api.modeling_collections import validate_collection
-        from pypdf import PdfReader
         for path in sorted(Path(tmp).glob('*.json')):
             p=json.loads(path.read_text(encoding='utf8'));raw=Path(str(path)+'.zip').read_bytes()
             result=validate_collection(raw,p)

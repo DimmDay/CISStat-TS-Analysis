@@ -1746,3 +1746,29 @@ action через generic PDF objects, проверяет сохранённые
 Hotfix накладывается поверх cisstat-modeling-volumes-pdf-3abc380.zip:
 `git add -f --pathspec-from-file=scripts/modeling_volumes/pypdf7_hotfix/files.txt`,
 затем `python scripts/local_gates.py --only svis-modeling,auth00 --skip-install`.
+
+
+### Modeling native verifier import hotfix (17.12.2026)
+
+`pgv-png-overflow` дополнен `tests.unit.test_modeling_volumes_native`: отдельный
+изолированный Python-процесс без ambient PYTHONPATH, реальный production
+validator и контролируемые bytes PNG21. Проверяет импорт apps, отказ на
+повреждённом ZIP, ненулевой exit дочернего процесса и обязательный native
+browser guard. Это contract regression, не native rendering certification.
+
+`verify_native.py` сам добавляет ROOT в sys.path, как другие CLI проекта,
+и импортирует validator/PdfReader до тяжёлого рендера. Native-команда,
+Chromium requirement, check=True, четыре корпуса, поиск кириллицы и проверка
+встроенных PDF-шрифтов остаются прежними. Не нужно задавать PYTHONPATH в CI.
+
+После распаковки delta на9246b7189e1af7459935dbc831ef52eab048ce39:
+
+```powershell
+git add -f --pathspec-from-file=scripts/modeling_volumes/native_import_hotfix/files.txt
+python scripts/local_gates.py --only pgv-png-overflow,auth00 --skip-install
+```
+
+Затем полный штатный default прогон и новый commit/push тимлидом. GitHub
+pgv_png_overflow.yml повторяет strict native gate на disposable PG16/18.
+Без реального browser/DSN не выдавать contract PASS за native PASS.
+Hotfix не меняет runtime/Docker inputs и сам не требует VM rebuild/apply.

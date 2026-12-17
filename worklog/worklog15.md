@@ -1946,3 +1946,64 @@ pypdf6.21.4, boundary+lifecycle11/11 на pypdf7.0.0; AUTH00 unit69/69,
 3abc380 + исходный75-file ZIP + реальный hotfix ZIP: inventory/check_routes
 и6 collection tests PASS. ZIP exact members/CRC/source bytes проверены;
 полный исходный префикс журнала161632 bytes и runtime побайтно сохранены.
+
+---
+
+## MODELING-VOLUMES — native CLI imports hotfix (17.12.2026)
+
+Тимлид подтвердил полный локальный GREEN; GitHub PG16/18 упал в
+scripts/modeling_volumes/verify_native.py с ModuleNotFoundError: apps.
+Новая рабочая среда не сохранила прежний checkout; восстановлен свежий
+main9246b7189e1af7459935dbc831ef52eab048ce39. Исходный журнал из этого
+commit сохранён побайтно (166339 bytes; SHA256
+ffc60371ba1e9d8f0d6188a0ca6e1165a5919893aae4610962a0814aab5e6b32).
+Изучены AGENTS.md, структура/gates/workflow/production validator.
+Проект/риски до правки: docs/modeling-volumes/native-import/design.md.
+
+GitHub run50062985636, job154338345704 postgres18: реальный native.cjs
+успешно построил PNG/PDF A4 landscape94pages/5volumes и portrait66/4;
+последующий импорт production Python validator упал. ROOT был вычислен,
+но не вставлен в sys.path; cwd=ROOT исправляет только дочерние процессы.
+CI excerpt сохранён, предыдущие evidence не переписаны.
+
+TDD RED: новый isolated-process regression на исходном verifier воспроизвёл
+именно ModuleNotFoundError: apps. Исправление следует CLI-конвенции проекта:
+sys.path.insert(0,str(ROOT)); validator/PdfReader импортируются перед
+дорогим рендером, чтобы зависимость падала сразу. Нет PYTHONPATH workaround,
+catch/skip/downgrade и ослабления validators/fonts/Cyrillic/check=True.
+
+Новый tests/unit/test_modeling_volumes_native.py: отдельный Python -I без
+ambient PYTHONPATH и cwd repo, script-directory sys.path[0], реальный apps
+validator; только export/browser subprocesses controlled. Позитив PNG21,
+повреждённый ZIP, child nonzero exit и прямой CLI browser guard. Это
+регрессия import boundary, не native rendering certification. Включена
+в существующий pgv-png-overflow contracts (Linux/Windows workflow прежний).
+
+GREEN Python3.12.16: regression4 + collection6 на pypdf6.21.4; точный
+обновлённый Python-шаг pgv-png-overflow16/16 на pypdf7.0.0; AUTH00 unit69/69.
+Actual check_routes PASS: API293/bindings297/entries687, added/missing[].
+Временный INDEX/source parity PASS613 discovery surfaces; основной INDEX
+не staging и сохранён (cad1b58fc0118f43b07989a66efcabadc291eaf784d250948265429c5a33c7df).
+Python compilation PASS. Остальные итоговые проверки/ограничения отражены
+в verification.json и protocols/ перед выдачей.
+
+Review: entries/policies/counts inventory неизменны; обновлены3 fingerprints
+(verifier, local_gates.py/.md), добавлен reviewed fingerprint нового теста.
+Policy review дополнен только reviewed_sources новым тестом. apps/packages/
+renderer/Docker inputs/SQL/guards/limits/API DTO не менялись. Пересборка JS/
+образов для Python CLI-only hotfix не требуется. Нативный browser binary
+в этой среде недоступен; strict Chromium+PG16/18 повторит GitHub на новом
+SHA тимлида. Contract PASS не выдаётся за новый native/production PASS.
+
+Поставка — отдельный delta ZIP поверх9246b71: canonical files.txt, design/
+delivery, verification/protocols и полный worklog15; exact members/CRC/source
+bytes и сохранение исходного префикса проверяются при упаковке. Re-run
+старого SHA не меняет исходники: нужен новый commit тимлида. Дополнительных
+VM build/apply/миграций для hotfix нет; основной runtime томов/PDF выпускается
+штатным coherent API/web/renderer релизом после approved SHA/full CI/native.
+Агент не commit/push и не выполняет VM/secret/access/CU/reset/requeue/refund.
+
+Итог поставки: также collection6/6 на pypdf7.0.0, ARP08 wire7/32schemas/40SQL
+PASS (vm_accepted=false). Чистый9246b71 + actual ZIP: inventory, actual
+check_routes и4 isolated import regression PASS. ZIP exact members/CRC/
+source bytes и исходный префикс журнала проверены. Product runtime прежний.

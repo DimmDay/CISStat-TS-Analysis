@@ -1,0 +1,22 @@
+Run: https://github.com/DimmDay/CISStat-TS-Analysis/actions/runs/50062985636
+Job: postgres (18), 154338345704
+Commit: 9246b7189e1af7459935dbc831ef52eab048ce39
+
+2026-12-17T13:38:37.2250659Z {"passed":true,"native":true,"cases":[{"name":"a4-landscape-pdf.json","pages":94,"volumes":5,"bytes":1641674},{"name":"a4-landscape-png.json","pages":94,"volumes":5,"bytes":40549805},{"name":"a4-portrait-pdf.json","pages":66,"volumes":4,"bytes":1381566},{"name":"a4-portrait-png.json","pages":66,"volumes":4,"bytes":31240992}]}
+2026-12-17T13:38:37.3370890Z Traceback (most recent call last):
+2026-12-17T13:38:37.3371814Z   File "/home/runner/work/CISStat-TS-Analysis/CISStat-TS-Analysis/scripts/modeling_volumes/verify_native.py", line 35, in <module>
+2026-12-17T13:38:37.3381449Z     if __name__=='__main__':raise SystemExit(main())
+2026-12-17T13:38:37.3381852Z                                              ^^^^^^
+2026-12-17T13:38:37.3382534Z   File "/home/runner/work/CISStat-TS-Analysis/CISStat-TS-Analysis/scripts/modeling_volumes/verify_native.py", line 12, in main
+2026-12-17T13:38:37.3383231Z     from apps.api.modeling_collections import validate_collection
+2026-12-17T13:38:37.3383676Z ModuleNotFoundError: No module named 'apps'
+2026-12-17T13:38:37.3442969Z     FAILED STEP (exit 1): /opt/hostedtoolcache/Python/3.12.16/x64/bin/python scripts/modeling_volumes/verify_native.py
+2026-12-17T13:38:37.3443713Z --- pgv-png-overflow-native: FAIL (208.2 c)
+2026-12-17T13:38:37.3443961Z 
+2026-12-17T13:38:37.3445470Z === СВОДКА ===
+2026-12-17T13:38:37.3446161Z   FAIL  pgv-png-overflow-native   208.2 c
+2026-12-17T13:38:37.3446896Z   FAILED STEP pgv-png-overflow-native: /opt/hostedtoolcache/Python/3.12.16/x64/bin/python scripts/modeling_volumes/verify_native.py
+2026-12-17T13:38:37.3447505Z 
+2026-12-17T13:38:37.3447899Z ИТОГ: НЕ ПУШТЕ — есть красные гейты
+2026-12-17T13:38:37.3533575Z ##[error]Process completed with exit code 1.
+2026-12-17T13:38:37.3635670Z Post job cleanup.

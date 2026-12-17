@@ -1,0 +1,56 @@
+{
+  "base_commit": "9246b7189e1af7459935dbc831ef52eab048ce39",
+  "checks": {
+    "red_isolated_import": "reproduced ModuleNotFoundError: apps before fix",
+    "green_pypdf6": {
+      "passed": true,
+      "tests": 10,
+      "pypdf": "6.21.4"
+    },
+    "overflow_python_step_pypdf7": {
+      "passed": true,
+      "tests": 16,
+      "pypdf": "7.0.0"
+    },
+    "collections_pypdf7": {
+      "passed": true,
+      "tests": 6
+    },
+    "auth00_unit": {
+      "passed": true,
+      "tests": 69
+    },
+    "temporary_index_parity": {
+      "passed": true,
+      "discovery_surfaces": 613,
+      "main_index_preserved": true
+    },
+    "actual_routes": {
+      "passed": true,
+      "api": 293,
+      "bindings": 297,
+      "entries": 687
+    },
+    "arp08": {
+      "passed": true,
+      "wire_routes": 7,
+      "schemas": 32,
+      "sql_files": 40
+    },
+    "python_compilation": {
+      "passed": true
+    },
+    "delta_overlay": {
+      "passed": true,
+      "base": "clean 9246b71 + actual hotfix ZIP",
+      "regression_tests": 4,
+      "inventory_and_actual_routes": true
+    }
+  },
+  "product_runtime_changed": false,
+  "vm_build_required_for_hotfix": false,
+  "native_or_production_certification": false,
+  "native_limitation": "No runnable Chromium binary in task environment; strict real Chromium + disposable PG16/18 remains in GitHub",
+  "full_js_gate_repeated": false,
+  "js_limitation": "No JS changes; user reported local default gates green; this task runs updated Python step and AUTH00, not a new whole JS suite"
+}

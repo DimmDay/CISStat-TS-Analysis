@@ -188,7 +188,7 @@ GATES: list[tuple[str, str, str, list[list[str]]]] = [
         ["node", "node_modules/jest/bin/jest.js", "--runInBand", "--runTestsByPath", "packages/ui/lib/visualExports.svis09.test.ts", "packages/ui/components/svis09-export-wiring.test.tsx", "packages/ui/components/upload-panel-chart-refresh.test.tsx"],
     ]),
     ("pgv-png-overflow", "pgv_png_overflow.yml contracts", "Real frozen SVG geometry, bound terminal refusal and durable job navigation", [
-        [sys.executable,"-m","unittest","tests.unit.test_pgv_png_overflow","tests.unit.test_pgv_png_overflow_recovery","tests.unit.test_pgv_svis_transport","tests.unit.test_pgv_overflow_route_delta","-v"],
+        [sys.executable,"-m","unittest","tests.unit.test_pgv_png_overflow","tests.unit.test_pgv_png_overflow_recovery","tests.unit.test_pgv_svis_transport","tests.unit.test_pgv_overflow_route_delta","tests.unit.test_modeling_volumes_native","-v"],
         ["node","node_modules/jest/bin/jest.js","--runInBand","--runTestsByPath","scripts/pgv_png_overflow/layout.test.tsx","scripts/pgv_png_overflow/navigation.test.tsx", "packages/ui/lib/visualExportRegistry.coverage.test.ts"],
         [sys.executable,"scripts/pgv_png_overflow/check_routes.py"],
     ]),

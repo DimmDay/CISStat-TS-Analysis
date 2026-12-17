@@ -1,0 +1,36 @@
+test_child_failure_is_not_hidden (tests.unit.test_modeling_volumes_native.ModelingVolumesNative.test_child_failure_is_not_hidden) ... ok
+test_direct_cli_still_requires_explicit_native_browser (tests.unit.test_modeling_volumes_native.ModelingVolumesNative.test_direct_cli_still_requires_explicit_native_browser) ... ok
+test_isolated_script_imports_real_validator_and_accepts_collection (tests.unit.test_modeling_volumes_native.ModelingVolumesNative.test_isolated_script_imports_real_validator_and_accepts_collection) ... FAIL
+test_validator_refusal_is_not_hidden (tests.unit.test_modeling_volumes_native.ModelingVolumesNative.test_validator_refusal_is_not_hidden) ... FAIL
+
+======================================================================
+FAIL: test_isolated_script_imports_real_validator_and_accepts_collection (tests.unit.test_modeling_volumes_native.ModelingVolumesNative.test_isolated_script_imports_real_validator_and_accepts_collection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c2165e3f643f/CISStat-TS-Analysis/tests/unit/test_modeling_volumes_native.py", line 65, in test_isolated_script_imports_real_validator_and_accepts_collection
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<string>", line 17, in <module>
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/scratch/c2165e3f643f/CISStat-TS-Analysis/scripts/modeling_volumes/verify_native.py", line 35, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ^^^^^^
+  File "/workspace/scratch/c2165e3f643f/CISStat-TS-Analysis/scripts/modeling_volumes/verify_native.py", line 12, in main
+    from apps.api.modeling_collections import validate_collection
+ModuleNotFoundError: No module named 'apps'
+
+
+======================================================================
+FAIL: test_validator_refusal_is_not_hidden (tests.unit.test_modeling_volumes_native.ModelingVolumesNative.test_validator_refusal_is_not_hidden)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c2165e3f643f/CISStat-TS-Analysis/tests/unit/test_modeling_volumes_native.py", line 72, in test_validator_refusal_is_not_hidden
+    self.assertIn("CollectionInvalid", result.stderr)
+AssertionError: 'CollectionInvalid' not found in 'Traceback (most recent call last):\n  File "<string>", line 17, in <module>\n  File "<frozen runpy>", line 287, in run_path\n  File "<frozen runpy>", line 98, in _run_module_code\n  File "<frozen runpy>", line 88, in _run_code\n  File "/workspace/scratch/c2165e3f643f/CISStat-TS-Analysis/scripts/modeling_volumes/verify_native.py", line 35, in <module>\n    if __name__==\'__main__\':raise SystemExit(main())\n                                             ^^^^^^\n  File "/workspace/scratch/c2165e3f643f/CISStat-TS-Analysis/scripts/modeling_volumes/verify_native.py", line 12, in main\n    from apps.api.modeling_collections import validate_collection\nModuleNotFoundError: No module named \'apps\'\n'
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.416s
+
+FAILED (failures=2)

@@ -1,0 +1,18 @@
+COMMAND ['scripts/auth00/inventory.py', '--check']
+{"status": "ok", "counts": {"api": 293, "framework": 8, "internal_operation": 45, "legacy_authority": 1, "legacy_widget": 250, "page": 43, "proxy": 2, "renderer": 4, "static_asset": 1, "storage": 20, "task_alias": 4, "transport": 3, "worker": 13}, "entries": 687}
+EXIT 0
+COMMAND ['scripts/auth06/check_routes.py']
+{"status": "ok", "actual_api": 293, "inventory_api": 293, "registry_bindings": 297, "inventory_entries": 687, "added": [], "missing": []}
+EXIT 0
+COMMAND ['-m', 'unittest', 'tests.unit.test_modeling_volumes_native', '-v']
+test_child_failure_is_not_hidden (tests.unit.test_modeling_volumes_native.ModelingVolumesNative.test_child_failure_is_not_hidden) ... ok
+test_direct_cli_still_requires_explicit_native_browser (tests.unit.test_modeling_volumes_native.ModelingVolumesNative.test_direct_cli_still_requires_explicit_native_browser) ... ok
+test_isolated_script_imports_real_validator_and_accepts_collection (tests.unit.test_modeling_volumes_native.ModelingVolumesNative.test_isolated_script_imports_real_validator_and_accepts_collection) ... ok
+test_validator_refusal_is_not_hidden (tests.unit.test_modeling_volumes_native.ModelingVolumesNative.test_validator_refusal_is_not_hidden) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 5.871s
+
+OK
+EXIT 0
+PASS: clean 9246b71 + actual hotfix ZIP; isolated script + real validator.
