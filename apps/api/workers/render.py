@@ -83,8 +83,16 @@ def process(worker, job, snapshot=None):
             auth_error(409, "worker_stopped")
         page_set = None
         if job.print_revision_id and payload.get("options", {}).get("page_set") is True:
-            from apps.api.print_page_sets import validate_page_set
-            page_set = validate_page_set(content, payload)
+            from apps.api.document_render_worker import _validate_print_page_set
+            from apps.api.png_renderer_client import RendererBadOutput
+            try:
+                page_set = _validate_print_page_set(content, payload)
+            except RendererBadOutput:
+                # The pure child has already returned and joined. Attribute a
+                # local validation failure without converting remote uncertainty
+                # or a publication/cancel/fence failure into a known rejection.
+                work.failure_code = "renderer_bad_output"
+                raise
         output = {}
 
         def publish(c):

@@ -920,7 +920,7 @@
     "apps/api/doc_profiles.py": "a509c667b1ddc95990878a602ce1b86d50b25cd5b78f76c3cf05988bd7615cc3",
     "apps/api/document_jobs.py": "361b4c286f6f99bdce68b648fa62f0f1b34805510359f1373e76dcd1b3e8828d",
     "apps/api/document_lifecycle.py": "ef6484e43e159d85ada7fa5d36cefce17b6e3db302a5bc6b01a2433eb25bdf54",
-    "apps/api/document_render_worker.py": "2fe8b8633974f45c801ecb8db365fd5769659665bfc6d4c7a21f8c092bb57f4c",
+    "apps/api/document_render_worker.py": "9a08e78bf4e61b8b7ace27528a14e79ab035a0bba5720a966cd9ce0353a7c31c",
     "apps/api/document_renditions.py": "b61bac80c0141b931375b6438041bfbc2e9bb5d0b21fcaa0c60dae90a80d44ea",
     "apps/api/eda_correlation.py": "35d746def1aa07e022408cc351e83fe1c8206b53045ef834dd17c07b4b552bdb",
     "apps/api/eda_distribution.py": "3b1e856e183acf9f2fe84e282123bbbb37dbc0bacddbdaa86b80a6ba32d09946",
@@ -1095,7 +1095,7 @@
     "apps/api/workers/execution.py": "36ba8602f1fa7be42dc1a44e7f654f415533bc747538c50388d764d778db9a46",
     "apps/api/workers/migrations.py": "abb02312820a48746f32cc5516e233d2e553516e5a3a7a634dbec077f007d98c",
     "apps/api/workers/process.py": "3d23b39fe8f09933c99bf066b9104ffecf3f3c13bac36578f000d5fb63b09bbc",
-    "apps/api/workers/render.py": "f9636195c149e2c216e81b534011eb30ad2e9f2327905806e4c2c2f322c82e6f",
+    "apps/api/workers/render.py": "7a3faf0f52b9b514a1f1d1ef9420482f813fd11c45fe6a677666f1d1abf210bc",
     "apps/api/workers/services.py": "e28f69d699c02cbfa88e1a27350cb7370fdadf56c6b3097c2803511251047701",
     "apps/api/workers/spool.py": "c98940666e34c763b862041992b4c1e3665b5ebaf210c6f3846846ecc74a0bea",
     "apps/embedded/app/account/page.tsx": "29f18a6f3f8097214cfb73a9dca933dad614e3eaa018004458eb64eb4db19df5",
@@ -1213,7 +1213,7 @@
     "docs/arp04_resources.md": "81517630d1cb96327350185fbe49cb24d8144238146186ebcb2c88b18cd86c51",
     "docs/arp04_resources_vm.md": "bf1b4157774766338690ee2976964c4a3ec252f51962263e1d133a5f4513f76d",
     "docs/arp06/login_refusals.md": "b230842a69cf671c2d104acc57da71f1ed0bb2ab30f10055f0a1611223214cb1",
-    "docs/arp08/contract-baseline.json": "8fd60cf19193b1d4a2b9b2e82fa27f9511276d7a09a37ebe6af37f6bc44401f9",
+    "docs/arp08/contract-baseline.json": "b56b6aaa4785fc1b69cd8b617a6a710e6599df75866da7bb0b9fef86187b0fff",
     "docs/auth00/operation_variants.md": "82743622e1cfac71938ede0c6e13178566fe9104678a10a7b2e42cd797d56632",
     "docs/auth00/threat_model.md": "e0a6c25975ee152e270d91263139cff0e5042495c24a120c251762e6c22bca13",
     "docs/auth01/design.md": "809f3ad18292bccdf806b17251753c3dbed48c2a581a47dc38570d25c02346dc",
@@ -1518,8 +1518,8 @@
     "scripts/eda_tabs/verify.py": "5d939980af2b76b00234216c421a6707c873eed93ec7911d3d9874f5f1ed5244",
     "scripts/eda_tabs/verify_ssr.cjs": "1836444ec81cc4c05fb20262bc888059a8b8ee61927db2195bd7a53f8c75b682",
     "scripts/email_upload_fix/demo_files.js": "68f93512bb115a3b6d9f874128f324f1120c8ebe8b9a3e5e51e24dfd53be82f7",
-    "scripts/local_gates.md": "98d0217514a33e2303e7772a2b2e08237885b8504aafc78702bd189e75fc7128",
-    "scripts/local_gates.py": "b00c4d17ee2461d433577fedf9ea6169d3cc602f4a716d1f7e20c61c9419c70a",
+    "scripts/local_gates.md": "e7940e302b104679d012cd143f809472ebfb140f7068a46e95325fc1bc34312c",
+    "scripts/local_gates.py": "d0d7944e4a7fbe5237d2fd95560049b44a7c8b26b5b2ef96a6a3585804c654cf",
     "scripts/modeling_png/chromium.cjs": "ceacb8cc0ef049ac429759f033d280c7216ab0163a89b0e3bdae420eabad78c4",
     "scripts/modeling_png/layout.test.tsx": "ffaa0811336e9ffd3900a6e92ef6a92a509ce663ed524645bcc237c3f553fb57",
     "scripts/modeling_png/verify.py": "9aac54f01c27839ecb472b1e22169eb58faad0a33772874ccb697164185b6a7a",
@@ -1644,6 +1644,7 @@
     "tests/api/test_distribution_triptych.py": "8f034dc8055f6ed9ae8ea569404bb9f8ef85568abaec3906394fa2ced8ed5e2c",
     "tests/api/test_eda_tabs.py": "e0f39d83e7a3181b257e55b46c3355216012c6099a20df3519efaf07136a02e4",
     "tests/api/test_modeling_collections.py": "f0b82940020274fcc615f614d310b2cfac9489ce43567d5aa7312571a7807fe0",
+    "tests/api/test_modeling_pdf_bridge.py": "f65684526b00d68fb1534e0d0a85830ea271f41972df8a8ac624330d96934187",
     "tests/api/test_modeling_png.py": "d9db5121fa803a0b945672392b34350b6b9cbf1c31f4bf005ffc1c18da80599b",
     "tests/api/test_modeling_render_lifecycle.py": "7efb9a8bd9d50c3f9eeaa73bc3650b22813aa47b2ab33fc06748328861d2f9d9",
     "tests/api/test_modeling_reports.py": "f85e8876b30bdbe659db0b7f78116aba406d2947908935798c6246609f4d33b3",
@@ -22173,7 +22174,7 @@
       "stage_namespace": "service"
     },
     {
-      "id": "worker:apps/api/document_render_worker.py:734",
+      "id": "worker:apps/api/document_render_worker.py:731",
       "kind": "worker",
       "method": "DISPATCH",
       "path": "run",
@@ -22181,7 +22182,7 @@
       "evidence": [
         {
           "source": "apps/api/document_render_worker.py",
-          "line": 734,
+          "line": 731,
           "symbol": "run"
         }
       ],
@@ -22198,7 +22199,7 @@
       "admission": "managed AUTH-13 path remains fenced; legacy print worker has cancellation/deadline monitoring, backend remains publisher"
     },
     {
-      "id": "worker:apps/api/document_render_worker.py:771",
+      "id": "worker:apps/api/document_render_worker.py:768",
       "kind": "worker",
       "method": "DISPATCH",
       "path": "target",
@@ -22206,7 +22207,7 @@
       "evidence": [
         {
           "source": "apps/api/document_render_worker.py",
-          "line": 771,
+          "line": 768,
           "symbol": "target"
         }
       ],
@@ -22222,7 +22223,7 @@
       "admission": "recheck revoke/grant/reservation + fencing before execution and publication"
     },
     {
-      "id": "worker:apps/api/document_render_worker.py:793",
+      "id": "worker:apps/api/document_render_worker.py:790",
       "kind": "worker",
       "method": "DISPATCH",
       "path": "self._loop",
@@ -22230,7 +22231,7 @@
       "evidence": [
         {
           "source": "apps/api/document_render_worker.py",
-          "line": 793,
+          "line": 790,
           "symbol": "self._loop"
         }
       ],

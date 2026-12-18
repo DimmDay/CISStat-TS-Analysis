@@ -1772,3 +1772,11 @@ python scripts/local_gates.py --only pgv-png-overflow,auth00 --skip-install
 pgv_png_overflow.yml повторяет strict native gate на disposable PG16/18.
 Без реального browser/DSN не выдавать contract PASS за native PASS.
 Hotfix не меняет runtime/Docker inputs и сам не требует VM rebuild/apply.
+
+
+Modeling PDF bridge (da9a4ea, 18.12.2026): svis-modeling теперь включает
+tests.api.test_modeling_pdf_bridge. Реальный protected adapter + Execution
+и bounded Python child, общий dispatcher/validators, guarded publication,
+HTTP download/replay. Authority SQL заменена явным in-memory test double;
+Chromium/PG/VM certification этим не заявляются. Native renderer corpus
+прежний; новая проверка закрывает последующую API AUTH13 bridge boundary.

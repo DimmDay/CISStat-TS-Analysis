@@ -181,7 +181,7 @@ GATES: list[tuple[str, str, str, list[list[str]]]] = [
         [sys.executable, "scripts/modeling_png/verify.py", "--check"],
         [sys.executable, "scripts/modeling_reports/verify.py", "--check"],
         ["node","node_modules/jest/bin/jest.js","--runInBand","apps/print-renderer/src/modelingCollection.test.ts","packages/ui/components/VisualExportButton.test.tsx","packages/ui/components/PrintDocumentsPanel.test.tsx"],
-        [sys.executable, "-m", "unittest", "tests.api.test_modeling_render_lifecycle", "tests.api.test_modeling_collections", "-v"],
+        [sys.executable, "-m", "unittest", "tests.api.test_modeling_render_lifecycle", "tests.api.test_modeling_collections", "tests.api.test_modeling_pdf_bridge", "-v"],
     ]),
     ("svis-freeze", "svis_freeze.yml freeze/identity", "SVIS-09 exact accepted-source freeze and history compatibility: response-bound result_ref/context/data_revision captured at display time (no fresh proof at click) with resolved display selection validated against the view allowlist BEFORE artifact creation, early binding checks against the frozen result (stale UI race -> 409 context_changed with zero artifacts, unknown selection key -> 422), honest binding marker response_bound|latest, versioned print identity pgv.print_identity/2 covering profile/selection/full SVG sha256/presentation+builder+layout versions/pinned renderer env with repeat-identical no-duplicate and byte-identical legacy v1 keys, complete frozen snapshot (warnings/counts/legend/provenance from durable facts, computed_at unknown never replaced by export time), shared validator parity with honest legacy absence", [
         [sys.executable, "-m", "unittest", "tests.unit.test_svis09_print_identity", "tests.api.test_svis09_export_binding_http", "-v"],

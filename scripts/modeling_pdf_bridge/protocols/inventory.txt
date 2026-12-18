@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-pdf-bridge/scripts/auth00/inventory.py", line 444, in <module>
+    main()
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-pdf-bridge/scripts/auth00/inventory.py", line 434, in main
+    report = build(ROOT)
+             ^^^^^^^^^^^
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-pdf-bridge/scripts/auth00/inventory.py", line 330, in build
+    raise ValueError('Unclassified or removed entries: ' + repr(sorted(set(bindings) ^ {x['id'] for x in raw})))
+ValueError: Unclassified or removed entries: ['worker:apps/api/document_render_worker.py:731', 'worker:apps/api/document_render_worker.py:734', 'worker:apps/api/document_render_worker.py:768', 'worker:apps/api/document_render_worker.py:771', 'worker:apps/api/document_render_worker.py:790', 'worker:apps/api/document_render_worker.py:793']

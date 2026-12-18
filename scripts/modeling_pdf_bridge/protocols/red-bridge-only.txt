@@ -1,0 +1,168 @@
+test_cancel_before_publication_preserves_cancelled_without_staging (tests.api.test_modeling_pdf_bridge.ModelingPdfBridge.test_cancel_before_publication_preserves_cancelled_without_staging) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/starlette/testclient.py:445: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  return super().request(
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+WARNING:apps.api.document_render_worker:Document render worker: цикл не выполнен (renderer_bad_output: page_set member path) -- продолжаю по расписанию
+FAIL
+test_corrupt_pdf_is_terminal_bad_output_without_staging (tests.api.test_modeling_pdf_bridge.ModelingPdfBridge.test_corrupt_pdf_is_terminal_bad_output_without_staging) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/starlette/testclient.py:445: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  return super().request(
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+WARNING:apps.api.document_render_worker:Document render worker: цикл не выполнен (renderer_bad_output: invalid page_set BadZipFile) -- продолжаю по расписанию
+FAIL
+test_missing_png_volume_is_terminal_bad_output_without_staging (tests.api.test_modeling_pdf_bridge.ModelingPdfBridge.test_missing_png_volume_is_terminal_bad_output_without_staging) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+WARNING:apps.api.document_render_worker:Document render worker: цикл не выполнен (renderer_bad_output: page_set member path) -- продолжаю по расписанию
+FAIL
+test_multivolume_pdf_ready_guarded_download_replay (tests.api.test_modeling_pdf_bridge.ModelingPdfBridge.test_multivolume_pdf_ready_guarded_download_replay) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+WARNING:apps.api.document_render_worker:Document render worker: цикл не выполнен (renderer_bad_output: page_set member path) -- продолжаю по расписанию
+FAIL
+test_multivolume_png_ready_guarded_download_replay (tests.api.test_modeling_pdf_bridge.ModelingPdfBridge.test_multivolume_png_ready_guarded_download_replay) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+WARNING:apps.api.document_render_worker:Document render worker: цикл не выполнен (renderer_bad_output: page_set member count/duplicates) -- продолжаю по расписанию
+FAIL
+test_plain_png_page_set_keeps_existing_validator (tests.api.test_modeling_pdf_bridge.ModelingPdfBridge.test_plain_png_page_set_keeps_existing_validator) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=read subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: GET http://testserver/v1/documentation/renditions/drend-574c4ecb6ac64361a9aadd28aa9780fa/content "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+ok
+test_single_pdf_ready_guarded_download_replay (tests.api.test_modeling_pdf_bridge.ModelingPdfBridge.test_single_pdf_ready_guarded_download_replay) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+WARNING:apps.api.document_render_worker:Document render worker: цикл не выполнен (renderer_bad_output: page_set member path) -- продолжаю по расписанию
+FAIL
+test_unverified_remote_failure_keeps_uncertain_and_never_publishes (tests.api.test_modeling_pdf_bridge.ModelingPdfBridge.test_unverified_remote_failure_keeps_uncertain_and_never_publishes) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+WARNING:apps.api.document_render_worker:Document render worker: цикл не выполнен (unverified remote transport output) -- продолжаю по расписанию
+ok
+
+======================================================================
+FAIL: test_cancel_before_publication_preserves_cancelled_without_staging (tests.api.test_modeling_pdf_bridge.ModelingPdfBridge.test_cancel_before_publication_preserves_cancelled_without_staging)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-pdf-bridge/tests/api/test_modeling_pdf_bridge.py", line 201, in test_cancel_before_publication_preserves_cancelled_without_staging
+    self.assertEqual(job.state, 'cancelled')
+AssertionError: 'failed' != 'cancelled'
+- failed
++ cancelled
+
+
+======================================================================
+FAIL: test_corrupt_pdf_is_terminal_bad_output_without_staging (tests.api.test_modeling_pdf_bridge.ModelingPdfBridge.test_corrupt_pdf_is_terminal_bad_output_without_staging)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-pdf-bridge/tests/api/test_modeling_pdf_bridge.py", line 176, in test_corrupt_pdf_is_terminal_bad_output_without_staging
+    self.assertEqual((job.state, job.error_code), ('failed', 'renderer_bad_output'))
+AssertionError: Tuples differ: ('failed', 'worker_stopped') != ('failed', 'renderer_bad_output')
+
+First differing element 1:
+'worker_stopped'
+'renderer_bad_output'
+
+- ('failed', 'worker_stopped')
++ ('failed', 'renderer_bad_output')
+
+======================================================================
+FAIL: test_missing_png_volume_is_terminal_bad_output_without_staging (tests.api.test_modeling_pdf_bridge.ModelingPdfBridge.test_missing_png_volume_is_terminal_bad_output_without_staging)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-pdf-bridge/tests/api/test_modeling_pdf_bridge.py", line 185, in test_missing_png_volume_is_terminal_bad_output_without_staging
+    self.assertEqual((job.state, job.error_code), ('failed', 'renderer_bad_output'))
+AssertionError: Tuples differ: ('failed', 'worker_stopped') != ('failed', 'renderer_bad_output')
+
+First differing element 1:
+'worker_stopped'
+'renderer_bad_output'
+
+- ('failed', 'worker_stopped')
++ ('failed', 'renderer_bad_output')
+
+======================================================================
+FAIL: test_multivolume_pdf_ready_guarded_download_replay (tests.api.test_modeling_pdf_bridge.ModelingPdfBridge.test_multivolume_pdf_ready_guarded_download_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-pdf-bridge/tests/api/test_modeling_pdf_bridge.py", line 166, in test_multivolume_pdf_ready_guarded_download_replay
+    self.ready_download(fmt='pdf', count=21, actual='zip')
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-pdf-bridge/tests/api/test_modeling_pdf_bridge.py", line 144, in ready_download
+    self.assertEqual(job.state, 'ready', (job.error_code, self.report))
+AssertionError: 'failed' != 'ready'
+- failed
++ ready
+ : ('worker_stopped', {'at': '2026-12-18T13:43:55.383275+00:00', 'reclaimed': 0, 'claimed': 1, 'ready': 0, 'failed': 0, 'requeued': 0})
+
+======================================================================
+FAIL: test_multivolume_png_ready_guarded_download_replay (tests.api.test_modeling_pdf_bridge.ModelingPdfBridge.test_multivolume_png_ready_guarded_download_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-pdf-bridge/tests/api/test_modeling_pdf_bridge.py", line 169, in test_multivolume_png_ready_guarded_download_replay
+    self.ready_download(fmt='png', count=21, actual='zip')
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-pdf-bridge/tests/api/test_modeling_pdf_bridge.py", line 144, in ready_download
+    self.assertEqual(job.state, 'ready', (job.error_code, self.report))
+AssertionError: 'failed' != 'ready'
+- failed
++ ready
+ : ('worker_stopped', {'at': '2026-12-18T13:43:56.402091+00:00', 'reclaimed': 0, 'claimed': 1, 'ready': 0, 'failed': 0, 'requeued': 0})
+
+======================================================================
+FAIL: test_single_pdf_ready_guarded_download_replay (tests.api.test_modeling_pdf_bridge.ModelingPdfBridge.test_single_pdf_ready_guarded_download_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-pdf-bridge/tests/api/test_modeling_pdf_bridge.py", line 163, in test_single_pdf_ready_guarded_download_replay
+    self.ready_download(fmt='pdf', count=5, actual='pdf')
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-pdf-bridge/tests/api/test_modeling_pdf_bridge.py", line 144, in ready_download
+    self.assertEqual(job.state, 'ready', (job.error_code, self.report))
+AssertionError: 'failed' != 'ready'
+- failed
++ ready
+ : ('worker_stopped', {'at': '2026-12-18T13:43:58.384990+00:00', 'reclaimed': 0, 'claimed': 1, 'ready': 0, 'failed': 0, 'requeued': 0})
+
+----------------------------------------------------------------------
+Ran 8 tests in 10.813s
+
+FAILED (failures=6)

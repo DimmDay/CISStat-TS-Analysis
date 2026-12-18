@@ -2118,3 +2118,41 @@ commit/push и зелёного полного CI по docs/modeling-pdf-folio/v
 Native приёмка UI (PDF из живого моделирования) — по §приёмки vm.md после
 релиза. PGV13/14 certification этой задачей не заявляется. Агент не commit/
 push и не выполняет VM/secret/access/CU/reset/requeue/refund.
+
+---
+
+## Modeling PDF bridge — 18.12.2026, база da9a4ea
+
+README коллеги из вложения проверен. Protected AUTH13 render adapter
+отправлял коллекцию PDF/PNG в обычный validate_page_set; legacy dispatcher
+уже существовал. RED exact page_set member path + worker_stopped, 6/8 failures.
+Общий dispatcher используется обеими ветками; после полученного/joined
+ответа validation failure отмечается renderer_bad_output и учитывается как
+failed только после authoritative projection. Cancel/fence/remote_unknown
+не маскируются. Дополнительный malformed manifest-list RED/green закрывает
+AttributeError в bounded discriminator. Итоговый protected-path green9/9.
+Real Execution/run_bounded/validators/publication/HTTP hash+replay, SQL
+authority — test double, байты synthetic, не PG/Chromium certificate.
+Новый тест включён в svis-modeling. Публикация остаётся work.publish guarded,
+без ослабления validation/лимитов. README restart-совет заменён полным
+coherent VM release: простой restart прежнего image не разворачивает код.
+Рабочий INDEX/commit/push/VM/секреты не затрагивались.
+
+113 смежных pytest-тестов (P9/PGV09/DOCLOG5) и15 unittest (AUTH13 execution/
+collection boundary) PASS. Первый интегральный прогон выявил перенос трёх
+worker thread source locations; AUTH00 policy/map и ARP08 entries SHA pin
+обновлены с доказательством normalized entries == base687. Новых HTTP
+routes/политик/SQL нет, final check_routes и ARP08 PASS.
+
+Финальная проверка поставки: full PGV CI procedure PASS —188 Python tests
++81 subtests,440 strict print Jest,18 typography,CP1252,renderer build,
+оба typecheck и обе production web builds. svis-modeling PASS108.8s,
+pgv-png-overflow PASS30.0s,admin-resources PASS60.2s. AUTH00613 discovery
+surfaces source/INDEX parity PASS во временном INDEX; SHA рабочего INDEX
+до/после совпадает. Sealed CI evidence сохранено без правки bytes.
+По результатам: гипотеза подтверждена точным воспроизведением защищённого
+пути, исправление и9 регрессий готовы. Authority SQL в новом тесте — double;
+native PostgreSQL/production VM приёмка не заявляются. Runtime renderer/UI
+не менялись, CI базы da9a4ea через GitHub проверен (50 success). Поставка
+ZIP только этой задачи с checksum/manifest, full VM runbook; commit/push
+и VM агент не выполнял, исторические jobs/uncertain/holds не трогал.

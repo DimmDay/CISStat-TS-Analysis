@@ -1,0 +1,31 @@
+test_non_object_manifest_is_bad_output_without_staging (tests.api.test_modeling_pdf_bridge.ModelingPdfBridge.test_non_object_manifest_is_bad_output_without_staging) ... INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+/workspace/scratch/93079fe40610/tooling/python/lib/python3.12/site-packages/starlette/testclient.py:445: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  return super().request(
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+WARNING:apps.api.document_render_worker:Document render worker: цикл не выполнен ('list' object has no attribute 'get') -- продолжаю по расписанию
+FAIL
+
+======================================================================
+FAIL: test_non_object_manifest_is_bad_output_without_staging (tests.api.test_modeling_pdf_bridge.ModelingPdfBridge.test_non_object_manifest_is_bad_output_without_staging)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-pdf-bridge/tests/api/test_modeling_pdf_bridge.py", line 192, in test_non_object_manifest_is_bad_output_without_staging
+    self.assertEqual((job.state, job.error_code), ('failed', 'renderer_bad_output'))
+AssertionError: Tuples differ: ('failed', 'worker_stopped') != ('failed', 'renderer_bad_output')
+
+First differing element 1:
+'worker_stopped'
+'renderer_bad_output'
+
+- ('failed', 'worker_stopped')
++ ('failed', 'renderer_bad_output')
+
+----------------------------------------------------------------------
+Ran 1 test in 4.206s
+
+FAILED (failures=1)

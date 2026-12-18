@@ -1,0 +1,14 @@
+DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using python library for writing JSON byte strings
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-pdf-bridge/scripts/auth06/check_routes.py", line 69, in <module>
+    main()
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-pdf-bridge/scripts/auth06/check_routes.py", line 15, in main
+    report = check()
+             ^^^^^^^
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-pdf-bridge/scripts/auth00/inventory.py", line 414, in check
+    actual = build(root)
+             ^^^^^^^^^^^
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-pdf-bridge/scripts/auth00/inventory.py", line 330, in build
+    raise ValueError('Unclassified or removed entries: ' + repr(sorted(set(bindings) ^ {x['id'] for x in raw})))
+ValueError: Unclassified or removed entries: ['worker:apps/api/document_render_worker.py:731', 'worker:apps/api/document_render_worker.py:734', 'worker:apps/api/document_render_worker.py:768', 'worker:apps/api/document_render_worker.py:771', 'worker:apps/api/document_render_worker.py:790', 'worker:apps/api/document_render_worker.py:793']

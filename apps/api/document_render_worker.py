@@ -453,12 +453,13 @@ class DocumentRenderWorker:
         from apps.api.workers.bridge import enabled
         if enabled():
             from apps.api.workers.render import process
-            from apps.api.png_renderer_client import RendererPageSetRefused
+            from apps.api.png_renderer_client import RendererPageSetRefused, RendererBadOutput
             try:
                 return process(self, job)
-            except RendererPageSetRefused as exc:
+            except (RendererPageSetRefused, RendererBadOutput) as exc:
+                code = exc.code if isinstance(exc, RendererPageSetRefused) else "renderer_bad_output"
                 current = self._delivery_service().registry.get_job(job.job_id)
-                if current is not None and current.state == "failed" and current.error_code == exc.code:
+                if current is not None and current.state == "failed" and current.error_code == code:
                     return "failed"
                 if current is not None and current.state == "cancelled":
                     return "cancelled"
@@ -682,13 +683,9 @@ class DocumentRenderWorker:
                 return "cancelled"
             return self._fail_or_requeue(claimed, self._error_code(exc))
         if payload.get("options", {}).get("page_set") is True:
-            from apps.api.print_page_sets import validate_page_set, publish_page_set
+            from apps.api.print_page_sets import publish_page_set
             try:
-                if payload.get('options',{}).get('modeling_collection') and (payload['options'].get('output_format')=='pdf' or _is_modeling_collection(content)):
-                    from apps.api.modeling_collections import validate_collection
-                    result = validate_collection(content, payload)
-                else:
-                    result = validate_page_set(content, payload)
+                result = _validate_print_page_set(content, payload)
                 done, _ = publish_page_set(service, claimed, result, str(basis.get("basis_sha256") or ""))
                 return done.state
             except Exception as exc:
@@ -937,13 +934,24 @@ def _build_print_payload(basis: dict[str, Any], job: DocumentJobRecord) -> dict[
     return payload
 
 
+def _validate_print_page_set(content: bytes, payload: dict):
+    """One dispatcher for legacy and guarded workers; every byte is still validated."""
+    options = payload.get('options', {})
+    if options.get('modeling_collection') and (options.get('output_format') == 'pdf' or _is_modeling_collection(content)):
+        from apps.api.modeling_collections import validate_collection
+        return validate_collection(content, payload)
+    from apps.api.print_page_sets import validate_page_set
+    return validate_page_set(content, payload)
+
+
 def _is_modeling_collection(content: bytes) -> bool:
     # Bounded discriminator only. The selected validator checks every byte/member.
-    import io,zipfile,json
+    import io,zipfile,json,zlib
     try:
         if len(content)>50*1024*1024:return False
         with zipfile.ZipFile(io.BytesIO(content)) as z:
             info=z.getinfo('manifest.json')
-            if info.file_size>1024*1024:return False
-            return json.loads(z.read(info)).get('schema_version')=='pgv.modeling_collection/1'
-    except (ValueError,KeyError,OSError,zipfile.BadZipFile):return False
+            if info.file_size>1024*1024 or info.flag_bits&1 or info.compress_type not in (0,8):return False
+            manifest=json.loads(z.read(info))
+            return isinstance(manifest,dict) and manifest.get('schema_version')=='pgv.modeling_collection/1'
+    except (ValueError,KeyError,OSError,zipfile.BadZipFile,zlib.error,RecursionError):return False

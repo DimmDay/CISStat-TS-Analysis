@@ -8651,7 +8651,7 @@
       "canonical_operation": "api:POST:/v1/admin/resources/access-context",
       "admission": "named personal ADMIN auth_session + MFA + Origin/CSRF; Account/subject membership binding; independent READ ONLY REPEATABLE READ; bounded allowlist; no approval/provisioning/admission or other mutation"
     },
-    "worker:apps/api/document_render_worker.py:734": {
+    "worker:apps/api/document_render_worker.py:731": {
       "policy": "worker.authority",
       "stage": "platform",
       "stage_namespace": "service",
@@ -8663,7 +8663,7 @@
       "canonical_operation": "renderer.ipc.render",
       "admission": "managed AUTH-13 path remains fenced; legacy print worker has cancellation/deadline monitoring, backend remains publisher"
     },
-    "worker:apps/api/document_render_worker.py:771": {
+    "worker:apps/api/document_render_worker.py:768": {
       "policy": "worker.authority",
       "stage": "platform",
       "stage_namespace": "service",
@@ -8674,7 +8674,7 @@
       "canonical_operation": "apps/api/document_render_worker.py:_target via _run_with_deadline",
       "admission": "recheck revoke/grant/reservation + fencing before execution and publication"
     },
-    "worker:apps/api/document_render_worker.py:793": {
+    "worker:apps/api/document_render_worker.py:790": {
       "policy": "worker.authority",
       "stage": "platform",
       "stage_namespace": "service",
@@ -10414,6 +10414,7 @@
     "tests/api/test_distribution_triptych.py",
     "tests/api/test_eda_tabs.py",
     "tests/api/test_modeling_collections.py",
+    "tests/api/test_modeling_pdf_bridge.py",
     "tests/api/test_modeling_png.py",
     "tests/api/test_modeling_render_lifecycle.py",
     "tests/api/test_modeling_reports.py",

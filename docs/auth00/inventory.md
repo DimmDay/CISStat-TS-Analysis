@@ -825,9 +825,9 @@
 | worker:apps/api/authentication/demo_sweeper.py:47 | apps/api/authentication/demo_sweeper.py:run / service:platform | compute.calibrated / independent physical wall deadline and aggregate Linux process-group RSS | apps/api/authentication/demo_sweeper.py:47 |
 | worker:apps/api/authentication/ops_sweeper.py:104 | apps/api/authentication/ops_sweeper.py:run / service:platform | auth.ops_delivery / mandatory audit outbox, revocation ledger retention, and first-trial admin email delivery | apps/api/authentication/ops_sweeper.py:104 |
 | worker:apps/api/delivery_worker.py:182 | apps/api/delivery_worker.py:self._loop / service:platform | worker.authority / queued operation | apps/api/delivery_worker.py:182 |
-| worker:apps/api/document_render_worker.py:734 | apps/api/document_render_worker.py:run / service:platform | worker.authority / authorized frozen print input | apps/api/document_render_worker.py:734 |
-| worker:apps/api/document_render_worker.py:771 | apps/api/document_render_worker.py:target / service:platform | worker.authority / queued operation | apps/api/document_render_worker.py:771 |
-| worker:apps/api/document_render_worker.py:793 | apps/api/document_render_worker.py:self._loop / service:platform | worker.authority / queued operation | apps/api/document_render_worker.py:793 |
+| worker:apps/api/document_render_worker.py:731 | apps/api/document_render_worker.py:run / service:platform | worker.authority / authorized frozen print input | apps/api/document_render_worker.py:731 |
+| worker:apps/api/document_render_worker.py:768 | apps/api/document_render_worker.py:target / service:platform | worker.authority / queued operation | apps/api/document_render_worker.py:768 |
+| worker:apps/api/document_render_worker.py:790 | apps/api/document_render_worker.py:self._loop / service:platform | worker.authority / queued operation | apps/api/document_render_worker.py:790 |
 | worker:apps/api/png_renderer_client.py:505 | apps/api/png_renderer_client.py:watch / service:platform | renderer.ipc / request-owned IPC connection | apps/api/png_renderer_client.py:505 |
 | worker:apps/api/workers/process.py:176 | apps/api/workers/process.py:supervise / service:platform | compute.calibrated / independent physical wall deadline and aggregate Linux process-group RSS | apps/api/workers/process.py:176 |
 | worker:delivery.run_once | worker:delivery.run_once / service:platform | worker.authority / delivery outbox; research runs; checkpoint files | apps/api/delivery_worker.py:118 |

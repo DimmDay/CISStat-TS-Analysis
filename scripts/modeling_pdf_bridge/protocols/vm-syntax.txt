@@ -1,0 +1,1 @@
+bash -n: 28 blocks PASS; VM commands not executed.

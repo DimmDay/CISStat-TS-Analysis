@@ -1,0 +1,15 @@
+{
+  "base": "da9a4eaa12439589a615cad3b4f1880e9ffc0f63",
+  "api_routes_changed": false,
+  "entry_count": 687,
+  "moved_worker_locations": {
+    "worker:apps/api/document_render_worker.py:734": "worker:apps/api/document_render_worker.py:731",
+    "worker:apps/api/document_render_worker.py:771": "worker:apps/api/document_render_worker.py:768",
+    "worker:apps/api/document_render_worker.py:793": "worker:apps/api/document_render_worker.py:790"
+  },
+  "normalized_entries_equal_base": true,
+  "worker_targets_resources_effects_canonical_admission_preserved": true,
+  "arp08_old_entries_sha256": "eacda688f58b7faabf05ad09122adf1d8bd26543aa9ea6dd73fac408ee3d5715",
+  "arp08_new_entries_sha256": "05ac147e26b8a3506a5957e60e7f8f88451f41a84a2dfceed9cbcfa7cbea5e06",
+  "arp08_wire_sql_fields_changed": false
+}

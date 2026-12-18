@@ -1,0 +1,21 @@
+test_authority_revoke_stops_work_within_bound (tests.unit.test_auth13_workers.WorkerUnitTests.test_authority_revoke_stops_work_within_bound) ... ok
+test_child_never_inherits_authority_secrets (tests.unit.test_auth13_workers.WorkerUnitTests.test_child_never_inherits_authority_secrets) ... ok
+test_crash_has_positive_exit_evidence (tests.unit.test_auth13_workers.WorkerUnitTests.test_crash_has_positive_exit_evidence) ... ok
+test_joined_domain_failure_is_not_unknown_execution (tests.unit.test_auth13_workers.WorkerUnitTests.test_joined_domain_failure_is_not_unknown_execution) ... ok
+test_pure_result_is_returned_only_after_join (tests.unit.test_auth13_workers.WorkerUnitTests.test_pure_result_is_returned_only_after_join) ... ok
+test_timeout_stops_process_before_return (tests.unit.test_auth13_workers.WorkerUnitTests.test_timeout_stops_process_before_return) ... ok
+test_unknown_stop_does_not_reuse_not_started_proof (tests.unit.test_auth13_workers.WorkerUnitTests.test_unknown_stop_does_not_reuse_not_started_proof) ... Worker execution stopped: worker_stop_unknown
+ok
+test_worker_service_key_is_redacted_in_operational_errors (tests.unit.test_auth13_workers.WorkerUnitTests.test_worker_service_key_is_redacted_in_operational_errors) ... ok
+test_active_pdf_is_rejected (tests.unit.test_modeling_collections.ModelingCollections.test_active_pdf_is_rejected) ... ok
+test_cross_volume_coverage_and_pdf_download (tests.unit.test_modeling_collections.ModelingCollections.test_cross_volume_coverage_and_pdf_download) ... ok
+test_missing_last_source_cell_is_rejected_even_with_contiguous_units (tests.unit.test_modeling_collections.ModelingCollections.test_missing_last_source_cell_is_rejected_even_with_contiguous_units) ... ok
+test_pdf_page_count_stays_exact_in_both_orientations (tests.unit.test_modeling_collections.ModelingCollections.test_pdf_page_count_stays_exact_in_both_orientations) ... ok
+test_requires_exact_intent_and_new_modeling_report (tests.unit.test_modeling_collections.ModelingCollections.test_requires_exact_intent_and_new_modeling_report) ... ok
+test_tampering_is_rejected (tests.unit.test_modeling_collections.ModelingCollections.test_tampering_is_rejected) ... ok
+test_total_cap_and_legacy_boundary (tests.unit.test_modeling_collections.ModelingCollections.test_total_cap_and_legacy_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 12.905s
+
+OK
