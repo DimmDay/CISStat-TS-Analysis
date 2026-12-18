@@ -1,0 +1,16 @@
+# GREEN: python3 scripts/modeling_volumes/verify_native.py on fixed tree (base dff31c3 + folio fix)
+# Chromium: playwright-core 1.57.0 chromium-1200 (143.0.7499.4), renderer rebuilt from fixed sources
+  return super().request(
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 4.489s
+
+OK
+{"passed":true,"native":true,"cases":[{"name":"a4-landscape-pdf.json","pages":94,"volumes":5,"bytes":1380528},{"name":"a4-landscape-png.json","pages":94,"volumes":5,"bytes":41062081},{"name":"a4-portrait-pdf.json","pages":66,"volumes":4,"bytes":1197013},{"name":"a4-portrait-png.json","pages":66,"volumes":4,"bytes":30916997}]}
+a4-landscape-pdf.json: single PDF sheet and every volume/page folio PASS
+a4-landscape-pdf.json: production API validator PASS
+a4-landscape-png.json: production API validator PASS
+a4-portrait-pdf.json: single PDF sheet and every volume/page folio PASS
+a4-portrait-pdf.json: production API validator PASS
+a4-portrait-png.json: production API validator PASS

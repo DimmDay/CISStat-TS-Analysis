@@ -1,0 +1,29 @@
+RED (unit): new contract test on unchanged preparePdfVolume (transform)
+Command: node node_modules/jest/bin/jest.js --runInBand apps/print-renderer/src/modelingCollection.test.ts
+Node: v22.23.5
+
+  ● PDF print scale participates in layout as zoom so a following sheet cannot drop the bottom
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "0.32"
+    Received: undefined
+
+      28 |  preparePdfVolume({surfaceIds:['pgv-page-1','pgv-page-2'],widthMm:297,heightMm:210});
+      29 |  const clone=document.querySelector<HTMLElement>('[data-pdf-volume] article')!;
+    > 30 |  expect(clone.style.zoom).toBe('0.32');
+         |                           ^
+      31 |  expect(clone.style.transform).toBe('');
+      32 |  expect(clone.style.transformOrigin).toBe('');
+      33 |  });
+
+    at Object.<anonymous> (apps/print-renderer/src/modelingCollection.test.ts:30:27)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 5 passed, 6 total
+
+The five pre-existing tests passed on unchanged code; the two assertions that
+encoded the defective transform mechanism (style.transform === 'scale(0.32)'
+and the case name "…transformed overflow…") are updated together with the fix
+and the strict jest-cases.json denominator 439 -> 440 (one rename, one add,
+no removals beyond the rename).

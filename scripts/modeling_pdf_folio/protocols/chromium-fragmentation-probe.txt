@@ -1,0 +1,81 @@
+# Chromium print fragmentation probe (playwright-core 1.57.0, chromium-1200)
+# node scripts/modeling_pdf_folio/chromium_probe.cjs <variant> /tmp/probe.pdf && python3 scripts/modeling_pdf_folio/chromium_probe_extract.py /tmp/probe.pdf
+--- variant: base
+base: 10192 bytes
+/tmp/p2f-base.pdf: pages=5 mediabox=RectangleObject([0, 0, 841.91998, 594.95996])
+page1: {'1': (0, 708, 7)} len=53
+page2: {'2': (0, 708, 7)} len=53
+page3: {'3': (0, 2460, 26)} len=243
+page4: {} len=0
+page5: {} len=0
+--- variant: no_breakafter
+unknown variant
+Traceback (most recent call last):
+  File "/home/z/my-project/src/CISStat-TS-Analysis/scripts/modeling_pdf_folio/chromium_probe_extract.py", line 4, in <module>
+    data=open(sys.argv[1],'rb').read()
+         ^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/p2f-no_breakafter.pdf'
+--- variant: no_avoid
+unknown variant
+Traceback (most recent call last):
+  File "/home/z/my-project/src/CISStat-TS-Analysis/scripts/modeling_pdf_folio/chromium_probe_extract.py", line 4, in <module>
+    data=open(sys.argv[1],'rb').read()
+         ^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/p2f-no_avoid.pdf'
+--- variant: no_overflow
+unknown variant
+Traceback (most recent call last):
+  File "/home/z/my-project/src/CISStat-TS-Analysis/scripts/modeling_pdf_folio/chromium_probe_extract.py", line 4, in <module>
+    data=open(sys.argv[1],'rb').read()
+         ^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/p2f-no_overflow.pdf'
+--- variant: zoom_inner
+zoom_inner: 9209 bytes
+/tmp/p2f-zoom_inner.pdf: pages=3 mediabox=RectangleObject([0, 0, 841.91998, 594.95996])
+page1: {'1': (0, 2460, 26)} len=234
+page2: {'2': (0, 2460, 26)} len=234
+page3: {'3': (0, 2460, 26)} len=234
+--- variant: zoom_px_sheet
+zoom_px_sheet: 9249 bytes
+/tmp/p2f-zoom_px_sheet.pdf: pages=3 mediabox=RectangleObject([0, 0, 841.91998, 595.91998])
+page1: {'1': (0, 2460, 26)} len=242
+page2: {'2': (0, 2460, 26)} len=242
+page3: {'3': (0, 2460, 26)} len=242
+--- variant isolation probe (scripts/modeling_pdf_folio/chromium_probe_variants.cjs): transform stays; toggles: break-after / break-inside:avoid / overflow:hidden / last-child
+--- variant: base
+base: 9562 bytes
+/tmp/p1f-base.pdf: pages=4 mediabox=RectangleObject([0, 0, 841.91998, 594.95996])
+page1: bands=['0', '1', '2', '3', '4', '5', '6'] tail='B0-0 B1-118 B2-236 B3-354 B4-472 B5-590 B6-708'
+page2: bands=['0', '1', '2', '3', '4', '5', '6'] tail='B0-0 B1-118 B2-236 B3-354 B4-472 B5-590 B6-708'
+page3: bands=['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20'] tail='4-1652 B15-1770 B16-1888 B17-2006 B18-2124 B19-2242 B20-2360'
+page4: bands=[] tail=''
+--- variant: no_breakafter
+no_breakafter: 9562 bytes
+/tmp/p1f-no_breakafter.pdf: pages=4 mediabox=RectangleObject([0, 0, 841.91998, 594.95996])
+page1: bands=['0', '1', '2', '3', '4', '5', '6'] tail='B0-0 B1-118 B2-236 B3-354 B4-472 B5-590 B6-708'
+page2: bands=['0', '1', '2', '3', '4', '5', '6'] tail='B0-0 B1-118 B2-236 B3-354 B4-472 B5-590 B6-708'
+page3: bands=['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20'] tail='4-1652 B15-1770 B16-1888 B17-2006 B18-2124 B19-2242 B20-2360'
+page4: bands=[] tail=''
+--- variant: no_avoid
+no_avoid: 9562 bytes
+/tmp/p1f-no_avoid.pdf: pages=4 mediabox=RectangleObject([0, 0, 841.91998, 594.95996])
+page1: bands=['0', '1', '2', '3', '4', '5', '6'] tail='B0-0 B1-118 B2-236 B3-354 B4-472 B5-590 B6-708'
+page2: bands=['0', '1', '2', '3', '4', '5', '6'] tail='B0-0 B1-118 B2-236 B3-354 B4-472 B5-590 B6-708'
+page3: bands=['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20'] tail='4-1652 B15-1770 B16-1888 B17-2006 B18-2124 B19-2242 B20-2360'
+page4: bands=[] tail=''
+--- variant: no_overflow
+no_overflow: 13283 bytes
+/tmp/p1f-no_overflow.pdf: pages=6 mediabox=RectangleObject([0, 0, 841.91998, 594.95996])
+page1: bands=['0', '1', '2', '3', '4', '5', '6'] tail='B0-0 B1-118 B2-236 B3-354 B4-472 B5-590 B6-708'
+page2: bands=['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13'] tail='1416 B13-1534 B0-0 B1-118 B2-236 B3-354 B4-472 B5-590 B6-708'
+page3: bands=['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20'] tail='1416 B13-1534 B0-0 B1-118 B2-236 B3-354 B4-472 B5-590 B6-708'
+page4: bands=['7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20'] tail='60 B7-826 B8-944 B9-1062 B10-1180 B11-1298 B12-1416 B13-1534'
+page5: bands=['14', '15', '16', '17', '18', '19', '20'] tail='4-1652 B15-1770 B16-1888 B17-2006 B18-2124 B19-2242 B20-2360'
+page6: bands=[] tail=''
+--- variant: no_last
+no_last: 9562 bytes
+/tmp/p1f-no_last.pdf: pages=4 mediabox=RectangleObject([0, 0, 841.91998, 594.95996])
+page1: bands=['0', '1', '2', '3', '4', '5', '6'] tail='B0-0 B1-118 B2-236 B3-354 B4-472 B5-590 B6-708'
+page2: bands=['0', '1', '2', '3', '4', '5', '6'] tail='B0-0 B1-118 B2-236 B3-354 B4-472 B5-590 B6-708'
+page3: bands=['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20'] tail='4-1652 B15-1770 B16-1888 B17-2006 B18-2124 B19-2242 B20-2360'
+page4: bands=[] tail=''

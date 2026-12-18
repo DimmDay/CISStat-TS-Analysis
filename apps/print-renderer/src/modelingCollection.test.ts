@@ -20,10 +20,18 @@ test('PDF pages retain the same DOM and translate 300ppi pixels into physical pa
  preparePdfVolume({surfaceIds:['pgv-page-2'],widthMm:210,heightMm:297});
  expect(document.querySelectorAll('[data-pdf-volume]')).toHaveLength(1);
  expect(document.querySelector('[data-pdf-volume]')?.textContent).toBe('Second');
- expect(document.querySelector<HTMLElement>('[data-pdf-volume] article')?.style.transform).toBe('scale(0.32)');
+ expect(document.querySelector<HTMLElement>('[data-pdf-volume] article')?.style.zoom).toBe('0.32');
  expect(document.head.textContent).toContain('210mm 297mm');
 });
-test('each physical PDF sheet contains transformed overflow without fragmenting its source layer',()=>{
+test('PDF print scale participates in layout as zoom so a following sheet cannot drop the bottom',()=>{
+ document.head.innerHTML='';document.body.innerHTML='<main><article id="pgv-page-1"><footer>Том 1 из 5</footer></article><article id="pgv-page-2">Second</article></main>';
+ preparePdfVolume({surfaceIds:['pgv-page-1','pgv-page-2'],widthMm:297,heightMm:210});
+ const clone=document.querySelector<HTMLElement>('[data-pdf-volume] article')!;
+ expect(clone.style.zoom).toBe('0.32');
+ expect(clone.style.transform).toBe('');
+ expect(clone.style.transformOrigin).toBe('');
+});
+test('each physical PDF sheet contains layout-scaled overflow without fragmenting its source layer',()=>{
  document.head.innerHTML='';document.body.innerHTML='<article id="sheet" style="width:3508px;height:2480px"><footer>Последняя строка</footer></article>';
  preparePdfVolume({surfaceIds:['sheet'],widthMm:297,heightMm:210});
  const sheet=document.querySelector<HTMLElement>('[data-pdf-page]')!;

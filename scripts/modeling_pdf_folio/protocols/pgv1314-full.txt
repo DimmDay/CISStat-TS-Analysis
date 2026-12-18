@@ -1,0 +1,5 @@
+# pgv1314cert full CI procedure (verify_ci_local.py --out /tmp/pgv1314-folio-evidence)
+# Node v22.23.5; state PASS passed=true; task_certification PGV-13/14 = false (и не заявляется)
+# checks exit0: workspace_dependencies, renderer_build, pytest, print_jest(total 440),
+#  typography, windows_parity, routes, inventory, typecheck, web_builds
+# evidence: /tmp/pgv1314-folio-evidence (вне checkout); логи сохранены в evidence

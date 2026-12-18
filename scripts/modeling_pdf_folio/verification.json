@@ -1,0 +1,119 @@
+{
+ "base": "dff31c3fe581b64ba86882670ea0a4d75d7f4d83",
+ "task": "MODELING-PDF-FOLIO: native PDF folio fix (Chromium print fragmentation vs paint-only transform)",
+ "status": "READY_FOR_REVIEW_COMMIT_CI",
+ "runtime_change": "preparePdfVolume scales the PDF clone in layout (CSS zoom 0.32) instead of paint-only transform: scale(0.32); coefficient and physical geometry unchanged",
+ "api_validator_changed": false,
+ "png_path_changed": false,
+ "new_routes_sql_env_dependencies": false,
+ "red_native": {
+  "evidence": "protocols/red-native.txt",
+  "assert": "a4-landscape-pdf.json: wrong PDF folio Том 1/5",
+  "reproduced_locally_on_exact_base": true,
+  "same_ci_chromium": "playwright-core 1.57.0 chromium-1200 (143.0.7499.4)"
+ },
+ "root_cause_evidence": "isolated marked-band probes: transformed full-height sheet loses its bottom on every page followed by another sheet; last sheet (break-after:auto) paints fully; zoom variant paints all bands on every sheet with exact page count (protocols/chromium-fragmentation-probe.txt)",
+ "red_jest": {
+  "evidence": "protocols/red-jest.txt",
+  "failed": 1,
+  "passed": 5
+ },
+ "green_jest": {
+  "evidence": "protocols/green-jest.txt",
+  "passed": 6
+ },
+ "native_full_gate": {
+  "evidence": "protocols/green-native.txt, protocols/native-gate-full.log",
+  "gate": "pgv-png-overflow-native",
+  "command": "python scripts/local_gates.py --only pgv-png-overflow-native --skip-install",
+  "result": "PASS 314.8 c",
+  "owned_pg": "disposable PostgreSQL 16.2 TCP, migrations applied, server_version recorded",
+  "folio_check": "a4-landscape-pdf.json and a4-portrait-pdf.json: single PDF sheet and every volume/page folio PASS",
+  "production_validator": "all four corpus cases PASS",
+  "note": "https://datasetup.ru lines in the log are the in-process TestClient base_url (ASGITransport); no production network calls"
+ },
+ "scoped_gates": {
+  "svis-modeling": "PASS 94.1 c",
+  "pgv-png-overflow": "PASS 26.6 c",
+  "admin-resources": "PASS 58.7 c",
+  "auth00": "PASS 86.9 c final (temporary GIT_INDEX_FILE; real index byte-identical before/after; log protocols/auth00-gate.log)"
+ },
+ "full_global_jest": {
+  "total": 3740,
+  "passed": 3738,
+  "failed": 0,
+  "pending": 2,
+  "pending_note": "two historical RED controls (scripts/pgv10cert/test_p10cert_red_evidence.test.ts) stay skipped by design"
+ },
+ "full_pgv_ci_procedure": {
+  "command": "python scripts/pgv1314cert/cifix/verify_ci_local.py --out /tmp/pgv1314-folio-evidence",
+  "node": "v22.23.5",
+  "passed": true,
+  "checks_exit0": [
+   "workspace_dependencies",
+   "renderer_build",
+   "pytest",
+   "print_jest",
+   "typography",
+   "windows_parity",
+   "routes",
+   "inventory",
+   "typecheck",
+   "web_builds"
+  ],
+  "strict_print_jest": 440,
+  "print_jest_suites": 25,
+  "pgv13_pgv14_task_certification": false,
+  "evidence": "protocols/pgv1314-summary.json, protocols/pgv1314-full.txt"
+ },
+ "case_inventory": {
+  "old": 439,
+  "new": 440,
+  "renamed": "each physical PDF sheet contains transformed overflow without fragmenting its source layer -> each physical PDF sheet contains layout-scaled overflow without fragmenting its source layer",
+  "added": "PDF print scale participates in layout as zoom so a following sheet cannot drop the bottom",
+  "removed_beyond_rename": []
+ },
+ "inventory": {
+  "fingerprints_updated": [
+   "apps/print-renderer/src/modelingCollection.ts",
+   "apps/print-renderer/src/modelingCollection.test.ts",
+   "scripts/pgv1314cert/jest-cases.json"
+  ],
+  "route_parity": {
+   "api": 293,
+   "entries": 687,
+   "added": [],
+   "missing": []
+  },
+  "discovery_surfaces": 613
+ },
+ "env_lesson": {
+  "evidence": "protocols/env-fastapi-parity.txt",
+  "issue": "sandbox pip mirror resolved fastapi 0.128.0; OpenAPI access contract name collision DiagnosticsResponse reproduces on CLEAN base dff31c3 with it",
+  "parity_version": "fastapi==0.168.1 (CI 17.12 era); clean base + delivery PASS on it",
+  "not_a_delivery_defect": true
+ },
+ "vm_blocks_bash_syntax": {
+  "blocks": 28,
+  "fails": 0,
+  "evidence": "protocols/vm-syntax.txt"
+ },
+ "commit_push_vm": false,
+ "real_index_staged": false,
+ "untracked_test_artifacts_removed": "data/artifacts of own runs removed from checkout; task files only remain untracked",
+ "pending": [
+  "GitHub pgv-png-overflow-native on the new approved SHA after commit/push (local PASS does not replace CI)",
+  "coherent API/web/renderer VM release per docs/modeling-pdf-folio/vm.md, then live UI PDF folio acceptance steps 1-7"
+ ],
+ "delivery_zip": {
+  "path": "download/upload/modeling-pdf-folio.zip",
+  "files": 32,
+  "packer": "exact members == files.txt, CRC testzip, source byte parity, arp08 validate_manifest",
+  "archive_sha256_recorded_in": "scripts/modeling_pdf_folio/protocols/package-final.txt"
+ },
+ "data_artifacts_incident": {
+  "what": "rm -rf data/artifacts deleted 461 files that were TRACKED at HEAD (mixed tracked/untracked artifact store); tracked files restored via git restore data/ before the final auth00 run",
+  "resolution": "working tree == HEAD + task files; auth00 temp-index parity re-run on restored tree: PASS 86.9 c, 613 discovery surfaces, real index byte-identical",
+  "lesson": "checkout hygiene must be git-status-aware, not a blanket rm of data dirs"
+ }
+}

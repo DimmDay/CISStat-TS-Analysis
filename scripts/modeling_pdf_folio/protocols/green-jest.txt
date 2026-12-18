@@ -1,0 +1,11 @@
+GREEN (unit): fixed preparePdfVolume
+Command: node node_modules/jest/bin/jest.js --runInBand apps/print-renderer/src/modelingCollection.test.ts
+Node: v22.23.5
+  ✓ collection assembler splits global plan into bounded volumes with all hashes (6 ms)
+  ✓ missing volume, total page cap and aggregate byte cap refuse the whole collection (584 ms)
+  ✓ PDF pages retain the same DOM and translate 300ppi pixels into physical paper (21 ms)
+  ✓ PDF print scale participates in layout as zoom so a following sheet cannot drop the bottom (4 ms)
+  ✓ each physical PDF sheet contains layout-scaled overflow without fragmenting its source layer (4 ms)
+  ✓ PDF full and final volumes replace only the print copy and retain originals (10 ms)
+Test Suites: 1 passed, 1 total
+Tests:       6 passed, 6 total

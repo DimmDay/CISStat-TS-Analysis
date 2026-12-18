@@ -1,0 +1,9 @@
+# Средовой урок: pip-зеркало песочницы поставило fastapi 0.128.0 (старее пина >=0.110
+# без верхней границы). На нём воспроизводится OpenAPI access contract name collision
+# DiagnosticsResponse НА ЧИСТОЙ БАЗЕ dff31c3 (detached worktree) — дефект не из поставки.
+# Версия паритета CI 17.12: fastapi==0.168.1 (релиз 0.168.2/0.168.3 17.12 после запусков).
+# На 0.168.1: arp05/check_routes.py чистой базы PASS (293/293/297/687, added/missing[]).
+
+fastapi 0.128.0 + чистая база: FAIL collision DiagnosticsResponse
+fastapi 0.168.1 + чистая база: PASS
+fastapi 0.168.1 + база dff31c3 + поставка: admin-resources PASS 58.7c (все шаги)

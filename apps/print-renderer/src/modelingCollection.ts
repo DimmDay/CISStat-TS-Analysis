@@ -61,7 +61,15 @@ export function buildModelingCollection(payload:RenderPagePayload,plan:{pages:Pl
 }
 
 /** Serialized into Chromium. Keep originals for subsequent volumes; clones are
- * print-only. 300ppi print pixels -> 96 CSS px/in -> exact physical pt/mm. */
+ * print-only. 300ppi print pixels -> 96 CSS px/in -> exact physical pt/mm.
+ * The scale folds into LAYOUT (CSS zoom), not a paint-only transform: Chromium
+ * print fragmentation drops everything below the first fragment of a
+ * transformed full-height sheet whenever another sheet follows (native corpus
+ * a4-landscape-pdf: volume pages 1..19 kept only the platform notice header,
+ * tables and the folio footer vanished; the last sheet painted fully). zoom
+ * keeps the same physical text size while each [data-pdf-page] sheet stays
+ * one physical page (break rules + overflow:hidden contain the subpixel
+ * difference between rounded print pixels and mm). */
 export function preparePdfVolume({surfaceIds,widthMm,heightMm}:{surfaceIds:string[];widthMm:number;heightMm:number}) {
  const prior=document.querySelector('[data-pdf-volume]');prior?.remove();
  let style=document.getElementById('pgv-pdf-style');
@@ -71,12 +79,13 @@ export function preparePdfVolume({surfaceIds,widthMm,heightMm}:{surfaceIds:strin
  for(const id of surfaceIds){
   const original=document.getElementById(id);if(!original)throw new Error('missing PDF surface');
   const outer=document.createElement('div');outer.dataset.pdfPage='true';
-  // A transform changes paint size, not the source layer's layout overflow.
-  // Contain the already fitted 300ppi sheet in its physical page, otherwise
-  // Chromium can fragment that overflow into additional PDF pages. This also
-  // contains the subpixel difference between rounded print pixels and mm.
+  // zoom changes the layer's layout size, so print fragmentation never sees a
+  // transformed overflow. Contain the already fitted 300ppi sheet in its
+  // physical page (1122.56x793.6 painted px inside 297x210mm = 1122.52x793.70
+  // CSS px), otherwise Chromium can fragment that overflow into additional
+  // PDF pages; this also contains the subpixel rounded-print-pixels/mm gap.
   outer.style.cssText=`width:${widthMm}mm;height:${heightMm}mm;position:relative;margin:0;padding:0;box-sizing:border-box;overflow:hidden;`;
-  const page=original.cloneNode(true) as HTMLElement;page.removeAttribute('id');page.style.position='absolute';page.style.left='0';page.style.top='0';page.style.margin='0';page.style.transform='scale(0.32)';page.style.transformOrigin='top left';
+  const page=original.cloneNode(true) as HTMLElement;page.removeAttribute('id');page.style.position='absolute';page.style.left='0';page.style.top='0';page.style.margin='0';page.style.zoom='0.32';
   outer.appendChild(page);wrapper.appendChild(outer);
  }
  document.body.appendChild(wrapper);

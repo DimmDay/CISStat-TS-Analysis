@@ -2045,3 +2045,76 @@ ZIP — кандидат поверх0670a99, native НЕ пройден лок�
 считать исходный native PDF-дефект локально воспроизведённым/устранённым
 до успешного CI с реальным Chromium. До native PASS на VM не применять.
 Поставка download/upload; commit/push/VM не выполнялись.
+
+---
+
+## MODELING-PDF-FOLIO: native PDF folio fix — 18.12.2026, база dff31c3
+
+Задача тимлида: pgv-png-overflow-native упал в GitHub Actions после dff31c3
+(«wrong PDF folio Том 1/5» в scripts/modeling_volumes/verify_native.py).
+Среда восстановлена: клон main, exact dff31c3, дерево чистое; AGENTS.md,
+хвост worklog15 и контур Modeling изучены. Commit/push и VM-действия не
+выполнялись, секреты не запрашивались, исходный префикс журнала сохранён
+побайтно (174201 bytes). Штатный Chromium в этот раз установлен официально
+(playwright-core 1.57.0, chromium-1200 = Chromium 143.0.7499.4, тот же build,
+что ставит CI) — native corpus воспроизведён локально на точной базе:
+a4-landscape-pdf.json: wrong PDF folio Том 1/5, байт-в-байт как в CI.
+RED-протокол — scripts/modeling_pdf_folio/protocols/red-native.txt.
+
+Диагностика по страницам: в каждом томе страницы 1–19 содержат только
+колонтитул платформы (658 chars), таблица и футер с «Том N из 5 · Стр. k из
+20 · Всего p из 94» отсутствуют; страница 20 (последний лист,
+break-after:auto) — полная (1789 chars). Счёт страниц 20/20 корректен
+(validate_pdf проходит): низ каждого НЕ последнего листа не напечатан вовсе,
+а не перенесён. Изолированный минимальный эксперимент с помеченными полосами
+(scripts/modeling_pdf_folio/chromium_probe*.cjs, протоколы/) локализовал
+класс дефекта: Chromium print-фрагментация теряет НИЗ full-height листа с
+paint-only transform:scale на каждой странице, за которой следует ещё один
+лист; последний лист печатается целиком. Без overflow:hidden дефект счёта
+страниц возвращается — правка dff31c3 сохраняется полностью.
+
+Решение: preparePdfVolume масштабирует клон в LAYOUT — page.style.zoom='0.32'
+вместо transform/transformOrigin (коэффициент прежний 96/300; все профили
+300ppi). zoom не наследуется (проверено в Chromium build 1200: computed zoom
+потомка =1, масштаб одинарный); layout клона 1122.56×793.6 CSS px внутри
+листа 1122.52×793.70: запас снизу 0.1px, справа 0.04px поглощает прежний
+overflow:hidden листа; физический размер страницы и @page не меняются
+(mediabox 841.92×594.96pt, отклонение 0.32pt < допуска 0.75pt). PNG-путь,
+SSR байт-паритет, лимиты, валидатор, routes/SQL/ENV не затронуты.
+
+TDD: новый Jest-контракт «PDF print scale participates in layout as zoom so a
+following sheet cannot drop the bottom» RED на неизменённом коде (zoom пуст,
+transform установлен; protocols/red-jest.txt), затем GREEN 6/6. Два прежних
+утверждения того же DOM-факта обновлены на новую механику; кейс
+«…transformed overflow…» переименован в «…layout-scaled overflow…» — strict
+jest-cases.json 439→440 (одно переименование + одно добавление, verifier не
+менялся). GREEN нативного корпуса: полный pgv-png-overflow-native локально
+(owned disposable PostgreSQL 16.2 TCP, реальный Chromium): renderer build,
+три chromium.cjs корректуры, modeling_reports --native, modeling_volumes
+verify_native.py («single PDF sheet and every volume/page folio PASS» обоих
+A4 PDF-фикстур), pgv_png_overflow verify_postgres 7/7 — PASS 314.8c
+(protocols/green-native.txt, native-gate-full.log). HTTPS-строки datasetup.ru
+в логе — base_url in-process TestClient (ASGITransport), реальных обращений
+к production нет.
+
+Финальные проверки: svis-modeling, pgv-png-overflow, admin-resources,
+auth00 (временный GIT_INDEX_FILE; основной INDEX не staging), pgv1314cert
+полная процедура на Node22.23.5 (renderer build, pytest, print Jest
+знаменатель 440, typography, CP1252, routes, inventory, оба typecheck, обе
+web production builds), общий Jest — точные статусы в
+scripts/modeling_pdf_folio/verification.json и protocols/. Inventory
+обновлён ровно тремя fingerprints (modelingCollection.ts/.test.ts,
+jest-cases.json); counts/entries прежние: API 293 / bindings 297 / entries
+687, added/missing []. bash -n всех 28 VM-блоков PASS.
+
+Поставка: scripts/modeling_pdf_folio/{files.txt,pack_zip.py,verification.json,
+chromium_probe*.cjs,chromium_probe_extract.py,protocols/},
+docs/modeling-pdf-folio/{design,delivery,vm}.md, полный worklog15; ZIP только
+changed/new текущей задачи поверх чистого dff31c3, exact members/CRC/source
+byte parity, manifest через arp08 validate_manifest. VM: renderer runtime
+изменён — штатный coherent API/web/renderer релиз нового approved SHA после
+commit/push и зелёного полного CI по docs/modeling-pdf-folio/vm.md; новых
+миграций/ENV/выдачи периода нет; uncertain/holds/baseline сохраняются.
+Native приёмка UI (PDF из живого моделирования) — по §приёмки vm.md после
+релиза. PGV13/14 certification этой задачей не заявляется. Агент не commit/
+push и не выполняет VM/secret/access/CU/reset/requeue/refund.

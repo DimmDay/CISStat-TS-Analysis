@@ -1,0 +1,5 @@
+MODELING-PDF-FOLIO — проверка VM-блоков
+=======================================
+docs/modeling-pdf-folio/vm.md: 28 bash-блоков, `bash -n` на каждом: 0 ошибок
+(аналог scripts/modeling_pdf_fix/protocols/vm-syntax.txt). Сами команды на VM
+агентом не исполнялись.

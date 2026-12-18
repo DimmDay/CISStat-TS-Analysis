@@ -1,0 +1,9 @@
+MODELING-PDF-FOLIO — финальная упаковка
+=======================================
+ZIP: download/upload/modeling-pdf-folio.zip (открытый контейнер для тимлида)
+files: 31 (exact members == files.txt, arp08 validate_manifest)
+CRC: ok (testzip), source byte parity: ok (все 31 файлов побайтно = checkout)
+checksums.sha256 внутри архива: 30 строк (без self-row), сверены с содержимым архива
+SHA256 архива сообщается в чате отдельной строкой (в сам ZIP не включается:
+self-reference невозможен). Файлы после этой упаковки не менялись; runtime/test
+sources заморожены.

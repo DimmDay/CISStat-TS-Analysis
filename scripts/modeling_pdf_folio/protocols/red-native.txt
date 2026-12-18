@@ -1,0 +1,42 @@
+RED: pgv-png-overflow-native — modeling_volumes/verify_native.py folio assert
+=============================================================================
+Base: dff31c3fe581b64ba86882670ea0a4d75d7f4d83 (main, Modeling PDF page count CI)
+Local reproduction, 2026-12-18. Same Chromium build as GitHub CI:
+playwright-core 1.57.0, chromium-1200 (Chromium 143.0.7499.4),
+CISSTAT_TEST_CHROMIUM_PATH=/home/z/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome.
+Command: python3 scripts/modeling_volumes/verify_native.py
+(after npm run build --workspace=@cisstat/print-renderer)
+
+native.cjs stage (identical to GitHub run 50074350051 plan):
+{"passed":true,"native":true,"cases":[{"name":"a4-landscape-pdf.json","pages":94,
+"volumes":5,"bytes":1070766},{"name":"a4-landscape-png.json","pages":94,"volumes":5,
+"bytes":41062378},{"name":"a4-portrait-pdf.json","pages":66,"volumes":4,"bytes":960730},
+{"name":"a4-portrait-png.json","pages":66,"volumes":4,"bytes":30915303}]}
+
+Failure (same assert/message as GitHub run after dff31c3):
+Traceback (most recent call last):
+  File "scripts/modeling_volumes/verify_native.py", line 47, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+  File "scripts/modeling_volumes/verify_native.py", line 32, in main
+    assert re.search(label+rf'\s+{number}\s+из\s+{total}(?!\d)',page_text),\
+        f'{path.name}: wrong PDF folio {label} {number}/{total}'
+AssertionError: a4-landscape-pdf.json: wrong PDF folio Том 1/5
+
+Per-page diagnosis of volume-001/volume-002 (pypdf extract_text):
+  pages 1..19 of each volume: 658 chars, ONLY the platform notice header;
+  the report table AND the footer folio ("Том N из 5 · Стр. k из 20 ·
+  Всего p из 94") are absent from the extracted text;
+  page 20 of each volume (last sheet, break-after:auto): 1789 chars, full
+  content including the exact folio. Volume PDF page count = 20 (validate_pdf
+  passed), so nothing was fragmented into extra pages: the bottom of every
+  non-final sheet was dropped by the Chromium print pipeline.
+
+Diagnostic probe (scripts/modeling_pdf_folio/chromium_probe.cjs, minimal
+document, marked bands every 118 print px + fine bands near the bottom):
+  transform:scale(0.32) clone in overflow:hidden sheet, break-inside:avoid,
+  break-after:page → pages 1..N-1 paint bands Y 0..708 (print px) only;
+  the last sheet (break-after:auto) paints all bands 0..2460; extra empty
+  page. Variants removing break-after, break-inside:avoid or changing sheet
+  sizing in px keep the same cutoff. Removing overflow:hidden restores
+  fragmentation (the original page-count bug). Replacing transform with
+  CSS zoom:0.32 paints ALL bands 0..2460 on EVERY sheet, page count exact.
