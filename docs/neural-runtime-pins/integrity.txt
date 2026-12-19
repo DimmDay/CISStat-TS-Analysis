@@ -1,0 +1,9 @@
+Base: accd34ab3e7566cf204e224160e10d9399cc152f
+PASS: all 687 inventory entries equal base, including route/operation policy fields.
+PASS: all inventory sections except source_fingerprints equal base.
+PASS: policy_review changes only reviewed_sources (+tests/unit/test_neural_runtime_pins.py).
+PASS: Dockerfile differs only by exact CPU wheel pin; all model training smoke commands unchanged.
+PASS: packaging.SpecifierSet("==2.15.0") accepts installed version 2.15.0+cpu.
+PASS: changed Python files compile; git diff --check.
+Docker available: False
+NOT RUN: image build/native neural training; must pass in the regular release build.

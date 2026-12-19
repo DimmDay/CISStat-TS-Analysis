@@ -1,0 +1,23 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+Fugue tests will be initialized with options:
+rootdir: /workspace/scratch/93079fe40610/CISStat-TS-Analysis-neural-pins
+configfile: pytest.ini
+plugins: fugue-0.9.9, syrupy-7.0.4, typeguard-4.7.0, xdist-3.9.0, cov-7.1.0, anyio-4.14.2
+collected 97 items
+
+tests/unit/test_neural_runtime_pins.py ..                                [  2%]
+tests/unit/test_neural_contract.py ..................................... [ 40%]
+....................................                                     [ 77%]
+tests/unit/test_neural_capacity_guard.py ......................          [100%]
+
+=============================== warnings summary ===============================
+../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 97 passed, 1 warning in 3.76s =========================

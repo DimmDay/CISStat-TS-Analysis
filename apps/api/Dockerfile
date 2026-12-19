@@ -77,7 +77,7 @@ COPY apps/api/requirements-neural.txt ./apps/api/requirements-neural.txt
 # Если pip не установит redis (например, из-за кэша слоя), сборка упадёт
 # здесь с явной ошибкой, а не в runtime через fallback на Memory.
 RUN pip install --no-cache-dir -r apps/api/requirements.txt \
-    && pip install --no-cache-dir 'torch>=2.1,<3' --index-url https://download.pytorch.org/whl/cpu \
+    && pip install --no-cache-dir 'torch==2.15.0+cpu' --index-url https://download.pytorch.org/whl/cpu \
     && pip install --no-cache-dir -r apps/api/requirements-neural.txt \
     && python -c "import redis; print('redis OK:', redis.__version__)" \
     && python -c "import psycopg; print('psycopg OK:', psycopg.__version__)" \

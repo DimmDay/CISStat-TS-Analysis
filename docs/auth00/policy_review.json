@@ -10507,6 +10507,7 @@
     "tests/unit/test_modeling_png.py",
     "tests/unit/test_modeling_reports.py",
     "tests/unit/test_modeling_volumes_native.py",
+    "tests/unit/test_neural_runtime_pins.py",
     "tests/unit/test_personal_demo.py",
     "tests/unit/test_personal_demo_admin.py",
     "tests/unit/test_personal_demo_entry_pointer.py",

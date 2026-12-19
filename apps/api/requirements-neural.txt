@@ -33,5 +33,6 @@
 #   max_epochs deprecated (единый бюджет max_steps), accelerator обязателен
 #   явный (BaseModel молча ставит "gpu"), quantile-выходы point-loss моделей
 #   через conformal (fit prediction_intervals + predict level).
-torch>=2.1,<3                # BaseModel/Lightning-движок; CPU-колёса: --index-url https://download.pytorch.org/whl/cpu
-neuralforecast>=3.0,<4.0     # единый runtime пяти нейро-моделей (Task 137)
+torch==2.15.0                # BaseModel/Lightning-движок; CPU-колёса: --index-url https://download.pytorch.org/whl/cpu
+neuralforecast==3.4.0     # единый runtime пяти нейро-моделей (Task 137)
+pytorch-lightning==2.6.6
