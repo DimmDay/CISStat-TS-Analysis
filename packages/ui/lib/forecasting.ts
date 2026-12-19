@@ -1,5 +1,6 @@
 import { scientificErrorMessage } from "./scientificErrors";
 import { apiFetch } from "./browserTransport";
+import {readVisualResponse, type VisualResponseIdentity, type VisualSourceIdentity} from "./visualExports";
 // packages/ui/lib/forecasting.ts
 //
 // Типы и API-хелперы этапа «Прогнозирование» (spec_forecasting2.md §6-§7).
@@ -35,7 +36,10 @@ export interface ForecastTraceEvent {
   payload: Record<string, unknown>;
 }
 
-export interface ForecastRun {
+export interface ForecastComparison extends VisualResponseIdentity { forecasts: ForecastRun[] }
+
+export interface ForecastRun extends VisualResponseIdentity {
+  sensitivityIdentity?: VisualSourceIdentity | null;
   forecast_id: string;
   model_card_id: string;
   model_id: string;
@@ -116,7 +120,7 @@ async function parse<T>(resp: Response): Promise<T> {
     const message = scientificErrorMessage(detail) ?? `HTTP ${resp.status}`;
     throw new Error(message);
   }
-  return (await resp.json()) as T;
+  return readVisualResponse<T>(resp);
 }
 
 export async function fetchCardSummaries(): Promise<CardSummary[]> {
@@ -129,6 +133,13 @@ export async function fetchForecastHistory(): Promise<ForecastRun[]> {
   const resp = await apiFetch(`${base()}/forecast`, { credentials: "include" });
   const body = await parse<{ forecasts: ForecastRun[] }>(resp);
   return body.forecasts;
+}
+
+/** Reopen a selected saved result; no scientific recomputation. */
+export async function fetchForecast(forecastId: string): Promise<ForecastRun> {
+  const resp=await apiFetch(`${base()}/forecast/${encodeURIComponent(forecastId)}`,{credentials:"include"});
+  const run=await parse<ForecastRun>(resp);
+  return {...run,sensitivityIdentity:run.sensitivity?run.visualIdentity:null};
 }
 
 export async function generateForecast(payload: {
@@ -145,15 +156,14 @@ export async function generateForecast(payload: {
   return parse<ForecastRun>(resp);
 }
 
-export async function compareForecasts(forecastIds: string[]): Promise<ForecastRun[]> {
+export async function compareForecasts(forecastIds: string[]): Promise<ForecastComparison> {
   const resp = await apiFetch(`${base()}/forecast/compare`, {
     method: "POST",
     credentials: "include",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ forecast_ids: forecastIds }),
   });
-  const body = await parse<{ forecasts: ForecastRun[] }>(resp);
-  return body.forecasts;
+  return parse<ForecastComparison>(resp);
 }
 
 export async function computeSensitivity(forecastId: string): Promise<ForecastRun> {
@@ -161,7 +171,8 @@ export async function computeSensitivity(forecastId: string): Promise<ForecastRu
     method: "POST",
     credentials: "include",
   });
-  return parse<ForecastRun>(resp);
+  const {visualIdentity, ...run}=await parse<ForecastRun>(resp);
+  return {...run,sensitivityIdentity:visualIdentity};
 }
 
 export async function recordClientExport(forecastId: string, format: "png" | "pdf"): Promise<ForecastRun> {
@@ -176,4 +187,11 @@ export async function recordClientExport(forecastId: string, format: "png" | "pd
 
 export function exportUrl(forecastId: string, format: "csv" | "json"): string {
   return `${base()}/forecast/${forecastId}/export.${format}`;
+}
+
+/** RFC 4180 cells; preserve missing intervals and numeric zero. */
+export function panelForecastCsv(entities: readonly {entity:string;dates:readonly string[];point:readonly (number|null)[];lower?:readonly (number|null)[]|null;upper?:readonly (number|null)[]|null}[]):string {
+  const cell=(value:unknown)=>{const s=value==null?'':String(value);return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
+  const rows=entities.flatMap(record=>record.dates.map((date,i)=>[record.entity,date,record.point[i],record.lower?.[i],record.upper?.[i]].map(cell).join(',')));
+  return 'entity,date,point,lower,upper\r\n'+rows.join('\r\n')+(rows.length?'\r\n':'');
 }

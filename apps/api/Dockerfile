@@ -308,6 +308,7 @@ COPY config/print_schema.json config/visual_registry.json ./config/
 COPY config/preprocessing_print_scenes.json ./config/
 COPY config/eda_print_scenes.json ./config/
 COPY config/modeling_print_scenes.json ./config/
+COPY config/forecast_print_scenes.json ./config/
 RUN python -c "from apps.api.eda_scenes import CATALOG; assert len(CATALOG['scenes']) == 43; print('EDA scene runtime catalog OK')"
 RUN python -c "from apps.api.preprocessing_scenes import CATALOG; assert len(CATALOG['scenes']) == 46; print('Preprocessing scene runtime catalog OK')"
 RUN python -c "from apps.api.print_schema import load_print_schema, load_visual_registry, profile_pixel_consistency; \

@@ -1,5 +1,6 @@
 "use client";
 import { apiFetch } from "../lib/browserTransport";
+import {readVisualResponse, type VisualResponseIdentity} from "../lib/visualExports";
 
 // packages/ui/components/TsAnalysisForecasting.tsx
 //
@@ -99,6 +100,9 @@ import {
   CI_METHOD_LABELS,
   type CardSummary,
   type ForecastRun,
+  type ForecastComparison,
+  fetchForecast,
+  panelForecastCsv,
   compareForecasts,
   computeSensitivity,
   fetchCardSummaries,
@@ -160,7 +164,7 @@ export function TsAnalysisForecasting() {
   const [forecasts, setForecasts] = useState<ForecastRun[]>([]);
   const [activeForecastId, setActiveForecastId] = useState<string | null>(null);
   const [selectedForCompare, setSelectedForCompare] = useState<string[]>([]);
-  const [comparison, setComparison] = useState<ForecastRun[] | null>(null);
+  const [comparison, setComparison] = useState<ForecastComparison | null>(null);
 
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -220,6 +224,14 @@ export function TsAnalysisForecasting() {
     () => forecasts.find((run) => run.forecast_id === activeForecastId) ?? null,
     [forecasts, activeForecastId],
   );
+  useEffect(() => {
+    if (!activeForecast || activeForecast.visualIdentity) return;
+    let cancelled=false;
+    void fetchForecast(activeForecast.forecast_id).then(detail=>{
+      if(!cancelled)setForecasts(previous=>previous.map(run=>run.forecast_id===detail.forecast_id?detail:run));
+    }).catch(()=>{ /* The visible saved result remains; print stays disabled. */ });
+    return ()=>{cancelled=true;};
+  },[activeForecast?.forecast_id,activeForecast?.generated_at,activeForecast?.visualIdentity]);
   const selectedCard = cards.find((card) => card.card_id === selectedCardId) ?? null;
   const effectiveHorizon = horizon ?? selectedCard?.horizon ?? 12;
 
@@ -251,7 +263,7 @@ export function TsAnalysisForecasting() {
     try {
       const compared = await compareForecasts(selectedForCompare);
       setForecasts((previous) =>
-        previous.map((run) => compared.find((item) => item.forecast_id === run.forecast_id) ?? run),
+        previous.map((run) => ({...run,...compared.forecasts.find((item) => item.forecast_id === run.forecast_id),visualIdentity:run.visualIdentity,sensitivityIdentity:run.sensitivityIdentity})),
       );
       setComparison(compared);
     } catch (exc) {
@@ -268,7 +280,7 @@ export function TsAnalysisForecasting() {
     try {
       const updated = await computeSensitivity(activeForecast.forecast_id);
       setForecasts((previous) =>
-        previous.map((run) => (run.forecast_id === updated.forecast_id ? updated : run)),
+        previous.map((run) => (run.forecast_id === updated.forecast_id ? {...updated,visualIdentity:run.visualIdentity} : run)),
       );
     } catch (exc) {
       setError(exc instanceof Error ? exc.message : "Ошибка расчёта чувствительности");
@@ -557,21 +569,24 @@ export function TsAnalysisForecasting() {
                 <Loader2 size={16} className="animate-spin" /> Финальный рефит и прогноз…
               </div>
             )}
-            {comparison && comparison.length >= 2 && (
+            {comparison && comparison.forecasts.length >= 2 && (
               <div className="rounded-lg border border-neutral-200 bg-white p-4" data-testid="comparison-view">
                 <div className="flex items-start justify-between gap-2">
                   <h4 className="mb-2 text-sm font-semibold text-neutral-800">
-                    Наложение прогнозов ({comparison.length})
+                    Наложение прогнозов ({comparison.forecasts.length})
                   </h4>
                   {/* PGV-12: печать наложения (frozen -- POST /forecast/compare). */}
                   <VisualExportButton
                     viewId="forecasting.forecast.comparison"
+                    sourceIdentity={comparison.visualIdentity}
+                    disabled={!comparison.visualIdentity}
+                    disabledReason="Печатный снимок показанного результата недоступен. Откройте результат повторно."
                     label="Скачать PNG: наложение прогнозов"
                     compact
                   />
                 </div>
                 <ul className="mb-2 flex flex-wrap gap-2 text-[10px] text-neutral-600">
-                  {comparison.map((run) => (
+                  {comparison.forecasts.map((run) => (
                     <li key={run.forecast_id} className="rounded bg-brand/10 px-2 py-0.5 text-brand">
                       {run.model_name} · H={run.horizon}
                     </li>
@@ -593,6 +608,9 @@ export function TsAnalysisForecasting() {
                 <div className="flex justify-end">
                   <VisualExportButton
                     viewId="forecasting.forecast.chart"
+                    sourceIdentity={activeForecast.visualIdentity}
+                    disabled={!activeForecast.visualIdentity}
+                    disabledReason="Печатный снимок показанного результата недоступен. Откройте результат повторно."
                     label="Скачать PNG: график прогноза"
                     compact
                     getScreenSvg={() =>
@@ -624,6 +642,9 @@ export function TsAnalysisForecasting() {
                       {/* PGV-12: печать веера (frozen -- POST /forecast/{id}/sensitivity). */}
                       <VisualExportButton
                         viewId="forecasting.forecast.sensitivity"
+                    sourceIdentity={activeForecast.sensitivityIdentity}
+                    disabled={!activeForecast.sensitivityIdentity}
+                    disabledReason="Печатный снимок показанного результата недоступен. Откройте результат повторно."
                         label="Скачать PNG: веер чувствительности"
                         compact
                       />
@@ -824,6 +845,7 @@ export function TsAnalysisForecasting() {
           <div className="rounded-lg border border-neutral-200 bg-white p-4" data-testid="export-panel">
             <h4 className="mb-2 text-sm font-semibold text-neutral-800">Экспорт</h4>
             <ForecastExportMenu
+              sourceIdentity={activeForecast?.visualIdentity}
               forecastId={activeForecast?.forecast_id ?? null}
               chartContainerId="forecast-chart-export-anchor"
               onExported={() => {
@@ -918,7 +940,7 @@ function PanelForecastSection() {
   const [gateMessage, setGateMessage] = useState<string | null>(null);
   const [modelId, setModelId] = useState("");
   const [horizon, setPanelHorizon] = useState(6);
-  const [result, setResult] = useState<PanelForecastResult | null>(null);
+  const [result, setResult] = useState<(PanelForecastResult & VisualResponseIdentity) | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [visibleEntities, setVisibleEntities] = useState<string[]>([]);
@@ -971,9 +993,9 @@ function PanelForecastSection() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const body = await res.json();
+      const body = await readVisualResponse<PanelForecastResult & {detail?:string}>(res);
       if (!res.ok) throw new Error(body?.detail ?? "Панельный прогноз не выполнен");
-      const forecastResult = body as PanelForecastResult;
+      const forecastResult = body;
       setResult(forecastResult);
       setVisibleEntities(forecastResult.entities.slice(0, 3).map((r) => r.entity));
     } catch (exc) {
@@ -993,27 +1015,17 @@ function PanelForecastSection() {
 
   const exportCsv = useCallback(() => {
     if (!result) return;
-    const header = "entity,date,point,lower,upper";
-    const lines = result.entities.flatMap((record) =>
-      record.dates.map((date, index) =>
-        [
-          record.entity,
-          date,
-          record.point[index] ?? "",
-          record.lower?.[index] ?? "",
-          record.upper?.[index] ?? "",
-        ].join(","),
-      ),
-    );
-    const blob = new Blob([`${header}\n${lines.join("\n")}\n`], {
+    const blob = new Blob([panelForecastCsv(result.entities)], {
       type: "text/csv;charset=utf-8",
     });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
     anchor.download = `panel-forecast-${result.model_id}.csv`;
+    document.body.appendChild(anchor);
     anchor.click();
-    URL.revokeObjectURL(url);
+    anchor.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
   }, [result]);
 
   const chartData = useMemo(() => {
@@ -1160,6 +1172,10 @@ function PanelForecastSection() {
               <div className="flex justify-end">
                 <VisualExportButton
                   viewId="forecasting.forecast.panel_chart"
+                  selection={{entity:visibleEntities.join(", ")}}
+                    sourceIdentity={result.visualIdentity}
+                    disabled={!result.visualIdentity}
+                    disabledReason="Печатный снимок показанного результата недоступен. Откройте результат повторно."
                   label="Скачать PNG: панельный график"
                   compact
                   getScreenSvg={() =>
@@ -1186,6 +1202,9 @@ function PanelForecastSection() {
               <div className="mb-1 flex justify-end">
                 <VisualExportButton
                   viewId="forecasting.forecast.panel_table"
+                    sourceIdentity={result.visualIdentity}
+                    disabled={!result.visualIdentity}
+                    disabledReason="Печатный снимок показанного результата недоступен. Откройте результат повторно."
                   label="Скачать PNG: панельная таблица"
                   compact
                 />

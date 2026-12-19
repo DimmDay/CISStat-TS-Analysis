@@ -25,23 +25,29 @@ import {
   resolveCurrentRunForExport,
   visualExportErrorText,
 } from "../lib/visualExports";
+import {PrintProfileSelect} from "./PrintProfileSelect";
+import {DEFAULT_PRINT_PROFILE_ID, type PrintProfileId} from "../print/printSchema";
+import type {VisualSourceIdentity} from "../lib/visualExports";
 import { serializeChartSvgSafe } from "../lib/serializeChartSvg";
 
 export function ForecastExportMenu({
   forecastId,
+  sourceIdentity,
   chartContainerId,
   onExported,
 }: {
   forecastId: string | null;
+  sourceIdentity?:VisualSourceIdentity|null;
   chartContainerId: string;
   onExported?: (format: "csv" | "json" | "png") => void;
 }) {
+  const [profileId,setProfileId]=useState<PrintProfileId>(DEFAULT_PRINT_PROFILE_ID);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [queuedJobId, setQueuedJobId] = useState<string | null>(null);
 
   const savePng = useCallback(async () => {
-    if (!forecastId) return;
+    if (!forecastId || !sourceIdentity) return;
     setBusy(true);
     setError(null);
     try {
@@ -72,7 +78,10 @@ export function ForecastExportMenu({
         runId: run.data.run_id,
         viewId: "forecasting.forecast.chart",
         screenSvg,
-        expectedContextId: run.data.context_id ?? null,
+        profileId,
+        resultRef:sourceIdentity.result_ref,
+        expectedDataRevision:sourceIdentity.data_revision,
+        expectedContextId: sourceIdentity.context_id,
       });
       if (!outcome.ok || !outcome.data) {
         throw new Error(
@@ -89,10 +98,11 @@ export function ForecastExportMenu({
     } finally {
       setBusy(false);
     }
-  }, [forecastId, chartContainerId, onExported]);
+  }, [forecastId, chartContainerId, onExported,sourceIdentity,profileId]);
 
   return (
     <div className="flex flex-col gap-1.5" data-testid="forecast-export-menu">
+      <PrintProfileSelect value={profileId} disabled={!sourceIdentity||busy} onChange={value=>{setProfileId(value);setQueuedJobId(null);}} />
       <div className="grid grid-cols-3 gap-1.5">
         <a
           href={forecastId ? exportUrl(forecastId, "csv") : undefined}
@@ -129,7 +139,7 @@ export function ForecastExportMenu({
         <button
           type="button"
           onClick={() => void savePng()}
-          disabled={!forecastId || busy}
+          disabled={!forecastId || !sourceIdentity || busy}
           className={`flex items-center justify-center gap-1 rounded border px-2 py-1.5 text-[11px] ${
             queuedJobId
               ? "border-green-300 bg-green-50 text-green-800"

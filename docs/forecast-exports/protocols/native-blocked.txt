@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-forecast-export/scripts/forecast_exports/verify_native.py", line 24, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-forecast-export/scripts/forecast_exports/verify_native.py", line 23, in main
+    with tempfile.TemporaryDirectory(prefix='forecast-native-') as tmp:run(Path(tmp))
+                                                                       ^^^^^^^^^^^^^^
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-forecast-export/scripts/forecast_exports/verify_native.py", line 9, in run
+    if not os.environ.get('CISSTAT_TEST_CHROMIUM_PATH'):raise ValueError('CISSTAT_TEST_CHROMIUM_PATH is required; native checks were NOT run')
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: CISSTAT_TEST_CHROMIUM_PATH is required; native checks were NOT run

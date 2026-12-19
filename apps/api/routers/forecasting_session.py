@@ -418,11 +418,11 @@ def get_forecast(forecast_id: str, request: Request, response: Response):
     if run is None:
         raise _forecasting_error(404, "Прогноз не найден")
     # PGV-12: lazy transfer (§6) -- чтение существующего выпуска морозит
-    # chart/accuracy идемпотентно (producer key -- тот же digest, повтор
+    # chart/accuracy и сохранённую sensitivity идемпотентно (тот же digest, повтор
     # GET -- no-op); наука не вызывается (AC06).
     _promotion.notify_visual_result(
         request, session,
-        view_ids=("forecasting.forecast.chart", "forecasting.accuracy.metrics"),
+        view_ids=("forecasting.forecast.chart", "forecasting.accuracy.metrics") + (("forecasting.forecast.sensitivity",) if run.get("sensitivity") else ()),
         response=run,
         params={
             "origin": run.get("generated_at"),

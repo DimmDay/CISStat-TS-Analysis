@@ -1,0 +1,79 @@
+=== ГЕЙТ jest (jest.yml) — All Jest tests + renderer build + typecheck:all
+    (установка зависимостей пропущена: --skip-install)
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/npm run test:ci
+(node:1145) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test:ci
+> jest --ci --maxWorkers=2 --json --outputFile=jest-results.json
+
+(node:1158) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1188) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1187) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"ts_level":"info","event":"render_cancelled","renderer_version":"print-renderer/1","request_id":"smoke-cyrillic"}
+{"ts_level":"info","event":"render_ok","renderer_version":"print-renderer/1","request_id":"pgv:djob-87b193f2712f485788c53ad7b05469ba","profile":"figure-landscape","width":2400,"height":1500,"bytes":11,"duration_ms":1,"sha256":"fixture","sanitizer_warnings":0}
+{"ts_level":"info","event":"render_ok","renderer_version":"print-renderer/1","request_id":"pgv:djob-87b193f2712f485788c53ad7b05469ba","profile":"figure-landscape","width":2400,"height":1500,"bytes":11,"duration_ms":1,"sha256":"fixture","sanitizer_warnings":0}
+{"ts_level":"info","event":"render_ok","renderer_version":"print-renderer/1","request_id":"pgv:djob-87b193f2712f485788c53ad7b05469ba","profile":"figure-landscape","width":2400,"height":1500,"bytes":11,"duration_ms":1,"sha256":"fixture","sanitizer_warnings":0}
+{"ts_level":"info","event":"render_ok","renderer_version":"print-renderer/1","request_id":"pgv:djob-87b193f2712f485788c53ad7b05469ba","profile":"figure-landscape","width":2400,"height":1500,"bytes":11,"duration_ms":1,"sha256":"fixture","sanitizer_warnings":0}
+
+Test Suites: 1 skipped, 332 passed, 332 of 333 total
+Tests:       2 skipped, 3746 passed, 3748 total
+Snapshots:   0 total
+Time:        402.996 s
+Ran all test suites.
+Test results written to: jest-results.json
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/npm run build --workspace=@cisstat/print-renderer
+(node:1237) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @cisstat/print-renderer@0.1.0 build
+> tsc -p tsconfig.build.json
+
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/npm run typecheck:all
+(node:1258) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> typecheck:all
+> npm run typecheck:clean && npm run typecheck --workspace=@cisstat/ts-analysis-embedded && npm run typecheck --workspace=@cisstat/ts-analysis-standalone
+
+(node:1271) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> typecheck:clean
+> node -e "const f=require('fs');['apps/embedded/.next','apps/standalone/.next'].forEach(p=>f.rmSync(p,{recursive:true,force:true}))"
+
+(node:1284) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1292) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @cisstat/ts-analysis-embedded@0.1.0 typecheck
+> tsc --noEmit
+
+(node:1313) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @cisstat/ts-analysis-standalone@0.1.0 typecheck
+> tsc --noEmit
+
+--- jest: PASS (432.9 c)
+
+=== СВОДКА ===
+  PASS  pgv1314cert   568.8 c
+  PASS  jest      432.9 c
+
+ИТОГ: выбранные гейты зелёные

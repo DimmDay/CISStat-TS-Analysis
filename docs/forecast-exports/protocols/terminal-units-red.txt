@@ -1,0 +1,17 @@
+test_complete_table_and_honest_truncation_without_source_mutation (tests.unit.test_forecast_print.ForecastPrint.test_complete_table_and_honest_truncation_without_source_mutation) ... FAIL
+test_new_print_catalog_is_in_deployed_api_web_and_renderer_builds (tests.unit.test_forecast_print.ForecastPrint.test_new_print_catalog_is_in_deployed_api_web_and_renderer_builds) ... ok
+
+======================================================================
+FAIL: test_complete_table_and_honest_truncation_without_source_mutation (tests.unit.test_forecast_print.ForecastPrint.test_complete_table_and_honest_truncation_without_source_mutation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-forecast-export/tests/unit/test_forecast_print.py", line 22, in test_complete_table_and_honest_truncation_without_source_mutation
+    self.assertEqual(section['shared_table']['columns'][2]['units'],{'value':None,'reason':'unknown'})
+AssertionError: {'value': 'dimensionless', 'reason': None} != {'value': None, 'reason': 'unknown'}
+- {'reason': None, 'value': 'dimensionless'}
++ {'reason': 'unknown', 'value': None}
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.011s
+
+FAILED (failures=1)

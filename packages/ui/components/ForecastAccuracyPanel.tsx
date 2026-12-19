@@ -48,6 +48,9 @@ export function ForecastAccuracyPanel({ run }: { run: ForecastRun }) {
             прогноза» переносится в печатную подпись вида). */}
         <VisualExportButton
           viewId="forecasting.accuracy.metrics"
+          sourceIdentity={run.visualIdentity}
+          disabled={!run.visualIdentity}
+          disabledReason="Печатный снимок показанного результата недоступен. Откройте результат повторно."
           label="Скачать PNG: ожидаемая точность"
           compact
         />

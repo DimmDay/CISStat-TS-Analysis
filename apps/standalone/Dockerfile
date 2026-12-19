@@ -41,6 +41,7 @@ COPY packages/ui ./packages/ui
 COPY config/preprocessing_print_scenes.json ./config/
 COPY config/eda_print_scenes.json ./config/
 COPY config/modeling_print_scenes.json ./config/
+COPY config/forecast_print_scenes.json ./config/
 
 # shared/pipeline_nodes/*.json -- импортируются packages/ui относительно
 # КОРНЯ монорепо (eda_checks.json, upload_stops.json); без этого next build
@@ -83,6 +84,7 @@ COPY --from=build /repo/packages/ui ./packages/ui
 COPY --from=build /repo/config/preprocessing_print_scenes.json ./config/
 COPY --from=build /repo/config/eda_print_scenes.json ./config/
 COPY --from=build /repo/config/modeling_print_scenes.json ./config/
+COPY --from=build /repo/config/forecast_print_scenes.json ./config/
 COPY --from=build /repo/apps/standalone/package.json ./apps/standalone/package.json
 COPY --from=build /repo/apps/standalone/next.config.mjs ./apps/standalone/next.config.mjs
 COPY --from=build /repo/apps/standalone/public ./apps/standalone/public

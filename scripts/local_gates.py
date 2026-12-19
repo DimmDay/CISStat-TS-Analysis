@@ -127,6 +127,7 @@ GATES: list[tuple[str, str, str, list[list[str]]]] = [
     ("svis-sheet-native", "svis_sheet.yml Chromium", "SVIS-11 actual Python builders/compiled worker/Chromium/API ZIP validation; physical geometry, captions, full page coverage, true overflow; explicit browser required", [
         ["npm","run","build","--workspace=@cisstat/print-renderer"],
         [sys.executable,"scripts/svis11/run.py"],
+        [sys.executable,"scripts/forecast_exports/verify_native.py"],
         [sys.executable,"scripts/svis11_1/run.py"],
         [sys.executable,"scripts/distribution_triptych/run.py"],
     ]),
@@ -175,9 +176,11 @@ GATES: list[tuple[str, str, str, list[list[str]]]] = [
         [sys.executable, "scripts/eda_tabs/verify.py", "--check"],
     ]),
     ("svis-modeling", "svis_modeling_sources.yml modeling/forecasting sources", "SVIS-08 modeling/forecasting sources: metric direction stated from the fact with best-by-color removed (order expressed as persistent text), comparison comparability conditions from the actual pool fields with honest legacy absence and named conflicts, companion table with full model names and honest missing metrics, OOF source lines with labeled fold boundaries, forecast cutoff from the last actual history label and honest interval ribbon (full/absent/partial never fabricated, zeros not substituted), panel selection note and dash-not-zero table cells, accuracy vintage from expected_accuracy_source with horizon maturity, sensitivity params as persistent text, producer bridge transferring facts into frozen slices with honest legacy absence, shared two-runtime fixture corpus", [
-        [sys.executable, "-m", "unittest", "tests.unit.test_svis08_modeling_meta", "tests.api.test_svis08_modeling_http", "tests.unit.test_modeling_png", "tests.api.test_modeling_png", "tests.unit.test_modeling_reports", "tests.api.test_modeling_reports", "tests.unit.test_modeling_page_sets", "tests.unit.test_modeling_collections", "-v"],
+        [sys.executable, "-m", "unittest", "tests.unit.test_svis08_modeling_meta", "tests.api.test_svis08_modeling_http", "tests.unit.test_modeling_png", "tests.api.test_modeling_png", "tests.unit.test_modeling_reports", "tests.api.test_modeling_reports", "tests.unit.test_modeling_page_sets", "tests.unit.test_modeling_collections", "tests.unit.test_forecast_print", "-v"],
         ["node", "node_modules/jest/bin/jest.js", "--runInBand", "--runTestsByPath", "packages/ui/lib/scientificModelingSource.test.ts", "packages/ui/components/svis08-source-wiring.test.tsx", "packages/ui/components/modeling-png.test.tsx", "scripts/modeling_png/layout.test.tsx", "packages/ui/print/reportTable.test.tsx", "packages/ui/components/modeling-data-export.test.tsx"],
         ["npm", "run", "build", "--workspace=@cisstat/print-renderer"],
+        [sys.executable, "scripts/forecast_exports/verify.py", "--check"],
+        ["node", "node_modules/jest/bin/jest.js", "--runInBand", "packages/ui/lib/forecastingIdentity.test.ts", "packages/ui/print/forecastCards.test.tsx", "packages/ui/components/forecast-export-wiring.test.tsx"],
         [sys.executable, "scripts/modeling_png/verify.py", "--check"],
         [sys.executable, "scripts/modeling_reports/verify.py", "--check"],
         ["node","node_modules/jest/bin/jest.js","--runInBand","apps/print-renderer/src/modelingCollection.test.ts","packages/ui/components/VisualExportButton.test.tsx","packages/ui/components/PrintDocumentsPanel.test.tsx"],

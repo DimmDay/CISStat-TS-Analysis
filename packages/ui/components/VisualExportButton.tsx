@@ -223,7 +223,7 @@ export function VisualExportButton({
       )}
       {phase.kind === "queued" && (
         <span role="status" data-testid={`visual-export-status-${viewId}`} className="text-[11px] text-neutral-500">
-          Задание {phase.jobId}: готовый {format.toUpperCase()} или ZIP с томами появится в «Документах исследования → Визуализации».
+          Задание {phase.jobId}: готовый {format.toUpperCase()} или ZIP с {viewId.startsWith("modeling.")?"томами":"листами"} появится в «Документах исследования → Визуализации».
         </span>
       )}
       {blocked && (

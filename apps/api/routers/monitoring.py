@@ -159,7 +159,7 @@ def list_actuals(request: Request, run_id: str) -> Any:
 # ── Frozen сверки (§6 D12) ───────────────────────────────────────────
 
 
-def _freeze_d12_visual(run_id: str, subject: Any, record: Any) -> None:
+def _freeze_d12_visual(run_id: str, subject: Any, record: Any) -> Any:
     """PGV-12: best-effort freeze вида D12 (forecasting.monitoring.d12)
     из фактической записи сверки (POST при создании; GET -- lazy
     transfer §6, идемпотентно по producer key). Сбой freeze не ломает
@@ -168,7 +168,7 @@ def _freeze_d12_visual(run_id: str, subject: Any, record: Any) -> None:
     try:
         from apps.api.visual_producers import freeze_visual_from_response
 
-        freeze_visual_from_response(
+        return freeze_visual_from_response(
             run_id,
             subject,
             view_id="forecasting.monitoring.d12",
@@ -233,8 +233,11 @@ def get_comparison(
         return _error_response(exc)
     # PGV-12: lazy transfer (§6) -- чтение сверки морозит вид D12
     # идемпотентно (тот же producer key -- no-op), без науки (AC06).
-    _freeze_d12_visual(run_id, subject, record)
-    return _comparison_json(record)
+    artifact = _freeze_d12_visual(run_id, subject, record)
+    body = _comparison_json(record)
+    if artifact is not None:
+        body["visualIdentity"] = {"result_ref": artifact.refs.get("result_ref"), "context_id": artifact.context_id, "data_revision": artifact.data_revision, "digest": None}
+    return body
 
 
 # ── Решения человека (append-only; §6.1: без автопереобучения) ───────

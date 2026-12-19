@@ -606,6 +606,17 @@ def validate_print_snapshot(
         from apps.api.modeling_reports import validate_report
         try: expected_kinds = validate_report(snapshot)
         except ValueError: out.append(_violation('invalid_presentation','display.presentation_version','неполный состав отчёта Modeling'))
+    elif display.get('presentation_version') == 'pgv.forecast_report/1':
+        from pathlib import Path
+        import json
+        catalog = json.loads((Path(__file__).resolve().parents[2] / 'config/forecast_print_scenes.json').read_text(encoding='utf8'))
+        sections = display.get('sections')
+        section = _rec(sections[0]) if isinstance(sections, list) and len(sections) == 1 else {}
+        columns = _rec(section.get('shared_table')).get('columns')
+        if (snapshot.get('view_id') != catalog['view_id'] or section.get('section_id') != catalog['section_id'] or
+            not isinstance(columns, list) or [_rec(c).get('id') for c in columns] != catalog['columns']):
+            out.append(_violation('invalid_presentation','display.presentation_version','неполный состав отчёта Forecasting'))
+        expected_kinds = [catalog['kind']]
     elif display.get('presentation_version') is not None:
         from apps.api.preprocessing_scenes import VERSION, scene_for
         try:

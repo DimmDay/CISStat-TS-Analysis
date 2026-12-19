@@ -1,4 +1,5 @@
 import { apiFetch } from "./browserTransport";
+import type {VisualResponseIdentity} from "./visualExports";
 // packages/ui/lib/monitoring.ts
 //
 // DOCLOG-8 (спека §6 D12, §12.2/§12.3, AC15/AC17): клиент API контура
@@ -93,7 +94,7 @@ export interface ComparisonSummary {
   created_at: string;
 }
 
-export interface ComparisonDetail extends ComparisonSummary {
+export interface ComparisonDetail extends ComparisonSummary, VisualResponseIdentity {
   result: MonitoringResult;
 }
 

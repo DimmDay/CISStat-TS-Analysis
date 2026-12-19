@@ -1,0 +1,31 @@
+(node:6) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL packages/ui/lib/forecastingIdentity.test.ts
+  ● Test suite failed to run
+
+    [96mpackages/ui/lib/forecastingIdentity.test.ts[0m:[93m11[0m:[93m58[0m - [91merror[0m[90m TS2339: [0mProperty 'visualIdentity' does not exist on type 'ForecastRun'.
+
+    [7m11[0m  expect((await generateForecast({model_card_id:'card'})).visualIdentity).toEqual(identity);
+    [7m  [0m [91m                                                         ~~~~~~~~~~~~~~[0m
+    [96mpackages/ui/lib/forecastingIdentity.test.ts[0m:[93m16[0m:[93m16[0m - [91merror[0m[90m TS2339: [0mProperty 'visualIdentity' does not exist on type 'ForecastRun[]'.
+
+    [7m16[0m  expect(result.visualIdentity).toEqual(identity);
+    [7m  [0m [91m               ~~~~~~~~~~~~~~[0m
+    [96mpackages/ui/lib/forecastingIdentity.test.ts[0m:[93m18[0m:[93m19[0m - [91merror[0m[90m TS2339: [0mProperty 'visualIdentity' does not exist on type 'ForecastRun'.
+
+    [7m18[0m  expect(result[0].visualIdentity).toBeUndefined();
+    [7m  [0m [91m                  ~~~~~~~~~~~~~~[0m
+    [96mpackages/ui/lib/forecastingIdentity.test.ts[0m:[93m23[0m:[93m16[0m - [91merror[0m[90m TS2339: [0mProperty 'sensitivityIdentity' does not exist on type 'ForecastRun'.
+
+    [7m23[0m  expect(result.sensitivityIdentity).toEqual(identity);
+    [7m  [0m [91m               ~~~~~~~~~~~~~~~~~~~[0m
+    [96mpackages/ui/lib/forecastingIdentity.test.ts[0m:[93m24[0m:[93m16[0m - [91merror[0m[90m TS2339: [0mProperty 'visualIdentity' does not exist on type 'ForecastRun'.
+
+    [7m24[0m  expect(result.visualIdentity).toBeUndefined();
+    [7m  [0m [91m               ~~~~~~~~~~~~~~[0m
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        7.464 s
+Ran all test suites matching packages/ui/lib/forecastingIdentity.test.ts.

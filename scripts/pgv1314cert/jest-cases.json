@@ -73,11 +73,23 @@
  ],
  [
   "apps/print-renderer/src/modelingCollection.test.ts",
+  "PDF full and final volumes replace only the print copy and retain originals"
+ ],
+ [
+  "apps/print-renderer/src/modelingCollection.test.ts",
   "PDF pages retain the same DOM and translate 300ppi pixels into physical paper"
  ],
  [
   "apps/print-renderer/src/modelingCollection.test.ts",
+  "PDF print scale participates in layout as zoom so a following sheet cannot drop the bottom"
+ ],
+ [
+  "apps/print-renderer/src/modelingCollection.test.ts",
   "collection assembler splits global plan into bounded volumes with all hashes"
+ ],
+ [
+  "apps/print-renderer/src/modelingCollection.test.ts",
+  "each physical PDF sheet contains layout-scaled overflow without fragmenting its source layer"
  ],
  [
   "apps/print-renderer/src/modelingCollection.test.ts",
@@ -534,6 +546,10 @@
  [
   "apps/print-renderer/src/transportCancel.test.ts",
   "receiver enforces body cap before worker admission"
+ ],
+ [
+  "packages/ui/print/forecastCards.test.tsx",
+  "forecast sensitivity cards wrap full parameters inside the print width and paginate atomically"
  ],
  [
   "packages/ui/print/printLayout.test.tsx",
@@ -1746,17 +1762,5 @@
  [
   "scripts/pgv08cert/test_p8cert_red_evidence.test.ts",
   "p8cert RED-свидетельства (падают, пока находки не устранены) R3 / F-P8C6: знаменатели смоук-фикстуры IH согласны (row_totals суммируются к n_observations)"
- ],
- [
-  "apps/print-renderer/src/modelingCollection.test.ts",
-  "each physical PDF sheet contains layout-scaled overflow without fragmenting its source layer"
- ],
- [
-  "apps/print-renderer/src/modelingCollection.test.ts",
-  "PDF print scale participates in layout as zoom so a following sheet cannot drop the bottom"
- ],
- [
-  "apps/print-renderer/src/modelingCollection.test.ts",
-  "PDF full and final volumes replace only the print copy and retain originals"
  ]
 ]

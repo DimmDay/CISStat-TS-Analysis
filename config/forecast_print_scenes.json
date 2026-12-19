@@ -1,0 +1,7 @@
+{
+  "version": "pgv.forecast_report/1",
+  "view_id": "forecasting.forecast.sensitivity",
+  "section_id": "main",
+  "kind": "html_table",
+  "columns": ["combo", "params", "terminal", "steps"]
+}

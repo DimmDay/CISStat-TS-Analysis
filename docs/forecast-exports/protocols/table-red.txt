@@ -1,0 +1,15 @@
+test_complete_table_and_honest_truncation_without_source_mutation (tests.unit.test_forecast_print.ForecastPrint.test_complete_table_and_honest_truncation_without_source_mutation) ... ERROR
+
+======================================================================
+ERROR: test_complete_table_and_honest_truncation_without_source_mutation (tests.unit.test_forecast_print.ForecastPrint.test_complete_table_and_honest_truncation_without_source_mutation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/93079fe40610/CISStat-TS-Analysis-forecast-export/tests/unit/test_forecast_print.py", line 17, in test_complete_table_and_honest_truncation_without_source_mutation
+    self.assertEqual(out['display']['presentation_version'],'pgv.forecast_report/1')
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'presentation_version'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.011s
+
+FAILED (errors=1)

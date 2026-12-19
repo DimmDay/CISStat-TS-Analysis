@@ -1,0 +1,20 @@
+{
+  "base": "9e87498ffbc749153ca0ae78dfd6b2eec462fd48",
+  "same_entry_ids": true,
+  "same_policy_operation_guards_dependencies_effects_after_line_normalization": true,
+  "entries": 687,
+  "line_shifts": [
+    {
+      "id": "api:GET:/v1/documentation/runs/{run_id}/monitoring/comparisons/{comparison_id}/decisions",
+      "source": "apps/api/routers/monitoring.py",
+      "from": 270,
+      "to": 273
+    },
+    {
+      "id": "api:POST:/v1/documentation/runs/{run_id}/monitoring/comparisons/{comparison_id}/decisions",
+      "source": "apps/api/routers/monitoring.py",
+      "from": 243,
+      "to": 246
+    }
+  ]
+}

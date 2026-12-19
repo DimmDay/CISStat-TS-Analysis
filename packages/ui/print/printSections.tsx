@@ -387,10 +387,14 @@ export function PrintCardsSection({ spec, cards }: PrintCardsSectionProps) {
         {cards.map((card) => (
           <div
             key={card.label}
+            data-print-keep="true"
             style={{
               border: `1px solid ${PRINT_PALETTE.border}`,
               padding: `${PRINT_SPACING_PX.cell_pad_y}px ${PRINT_SPACING_PX.cell_pad}px`,
-              minWidth: PRINT_SPACING_PX.block_gap * 5,
+              minWidth: 0,
+              maxWidth: "100%",
+              boxSizing: "border-box",
+              overflowWrap: "anywhere",
             }}
           >
             <div style={{ fontSize: PRINT_TYPE_SCALE.small, color: PRINT_PALETTE.ink_faint }}>{card.label}</div>

@@ -1,3 +1,4 @@
+import forecastReportCatalog from "../../../config/forecast_print_scenes.json";
 import {modelingReportScene} from './modelingReport';
 import modelingCatalog from '../../../config/modeling_print_scenes.json';
 import edaCatalog from "../../../config/eda_print_scenes.json";
@@ -888,6 +889,14 @@ export function validateVisualPrintSnapshot(
     if(!scene || JSON.stringify(sections.map(s=>asRecord(s).section_id))!==JSON.stringify(scene.section_ids))
       out.push(violation('invalid_presentation','display.presentation_version','неполный состав отчёта Modeling'));
     else expectedKinds=scene.kinds;
+  } else if (display.presentation_version === forecastReportCatalog.version) {
+    const sections=Array.isArray(display.sections)?display.sections:[];
+    const section=asRecord(sections[0]);
+    const columns=asRecord(section.shared_table).columns;
+    if(value.view_id!==forecastReportCatalog.view_id || sections.length!==1 || section.section_id!==forecastReportCatalog.section_id ||
+       !Array.isArray(columns) || JSON.stringify(columns.map(c=>asRecord(c).id))!==JSON.stringify(forecastReportCatalog.columns))
+      out.push(violation('invalid_presentation','display.presentation_version','неполный состав отчёта Forecasting'));
+    expectedKinds=[forecastReportCatalog.kind];
   } else if (display.presentation_version != null) {
     const catalog=display.presentation_version===modelingCatalog.version?modelingCatalog:display.presentation_version===edaCatalog.version?edaCatalog:preprocessingCatalog;
     const tabKey=display.presentation_version===modelingCatalog.version ? ((value.view_id)==='modeling.traceability.cards'?'node_filter':(value.view_id)==='modeling.backtest.comparison'?'modeling_tab':'modeling_stage') : display.presentation_version===edaCatalog.version?'eda_tab':'preprocessing_tab';

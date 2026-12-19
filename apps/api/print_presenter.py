@@ -76,13 +76,37 @@ def prepare_shared_snapshot(snapshot: dict[str, Any], data: dict[str, Any]) -> d
     out["platform_notice"] = {"version": PLATFORM_NOTICE_VERSION, "text": PLATFORM_NOTICE_TEXT}
     for section in out["display"]["sections"]:
         kind = section["renderer_kind"]
+        if out.get("view_id") == "forecasting.forecast.sensitivity":
+            # Newly frozen print form only; the scientific result and old
+            # snapshots retain their original cards/data representation.
+            out["display"]["presentation_version"] = "pgv.forecast_report/1"
+            section["renderer_kind"] = kind = "html_table"
+            section["notes"] = [
+                f"Сохранённый расчёт усечён: показаны все {len(data.get('rows') or [])} сохранённых комбинаций. Это не полный перебор пространства параметров."
+                if data.get("truncated") else f"Показаны все {len(data.get('rows') or [])} сохранённых комбинаций.",
+                "Конечный прогноз — значение последнего сохранённого шага каждой комбинации.",
+            ]
+            if data.get("varied_axes"):
+                section["notes"].append("Варьируемые параметры: " + ", ".join(map(str, data["varied_axes"])))
         if isinstance(data.get("caption"), str):
             section["caption"] = data["caption"]
         if isinstance(data.get("notes"), list):
             section["notes"] = deepcopy(data["notes"])
+        if out.get("view_id") == "forecasting.forecast.panel_chart":
+            selected = (out.get("selection") or {}).get("values", {}).get("entity")
+            if isinstance(selected, str):
+                section.setdefault("notes", []).append("Показанные сущности: " + (selected or "не выбраны") + ". Таблица экспорта содержит полный сохранённый панельный прогноз.")
         if kind == "html_table":
             table = _table(data)
             if table is not None:
+                if out.get("view_id") == "forecasting.forecast.sensitivity":
+                    labels_by_id = {"combo": "Комбинация", "params": "Параметры", "terminal": "Конечный прогноз", "steps": "Шагов"}
+                    for column in table["columns"]:
+                        column["label"] = labels_by_id.get(column["id"], column["id"])
+                        if column["id"] in ("combo", "steps"):
+                            column["units"] = {"value": None, "reason": "dimensionless"}
+                        elif column["id"] == "params":
+                            column["units"] = {"value": None, "reason": "not_applicable"}
                 section["shared_table"] = table
                 labels = [str(c.get("label") or c["id"]) for c in table["columns"]]
                 section["table_headings"] = {"row": labels[:1], "column": labels[1:]}

@@ -176,6 +176,9 @@ export function MonitoringComparisonPanel({ runId }: { runId: string | null | un
       <div className="flex justify-end">
         <VisualExportButton
           viewId="forecasting.monitoring.d12"
+          sourceIdentity={detail.visualIdentity}
+          disabled={!detail.visualIdentity}
+          disabledReason="Печатный снимок сверки недоступен. Откройте сверку повторно."
           label="Скачать PNG: сверка с фактом"
           compact
         />

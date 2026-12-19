@@ -1,3 +1,4 @@
+import forecastReportCatalog from "../../../config/forecast_print_scenes.json";
 import {modelingReportScene} from '../../../packages/ui/print/modelingReport';
 import modelingCatalog from '../../../config/modeling_print_scenes.json';
 import edaCatalog from "../../../config/eda_print_scenes.json";
@@ -171,6 +172,11 @@ export function validateRenderPayload(raw: unknown): {
     if(!scene || JSON.stringify(display.sections?.map((s:any)=>s.section_id))!==JSON.stringify(scene.section_ids) ||
        JSON.stringify(display.sections?.map((s:any)=>s.renderer_kind))!==JSON.stringify(scene.kinds))
       out.push(violation('invalid_payload','snapshot.display','incomplete modeling report composition'));
+  } else if(display?.presentation_version === forecastReportCatalog.version){
+    if((snapshot as any).view_id!==forecastReportCatalog.view_id ||
+       JSON.stringify(display.sections?.map((s:any)=>[s.section_id,s.renderer_kind]))!==JSON.stringify([[forecastReportCatalog.section_id,forecastReportCatalog.kind]]) ||
+       JSON.stringify(display.sections?.[0]?.shared_table?.columns?.map((c:any)=>c.id))!==JSON.stringify(forecastReportCatalog.columns))
+      out.push(violation('invalid_payload','snapshot.display','incomplete forecast report composition'));
   } else if(display?.presentation_version != null){
     const catalog=display.presentation_version===modelingCatalog.version?modelingCatalog:display.presentation_version===edaCatalog.version?edaCatalog:preprocessingCatalog;
     const tabKey=display.presentation_version===modelingCatalog.version ? (((snapshot as any).view_id)==='modeling.traceability.cards'?'node_filter':((snapshot as any).view_id)==='modeling.backtest.comparison'?'modeling_tab':'modeling_stage') : display.presentation_version===edaCatalog.version?'eda_tab':'preprocessing_tab';
@@ -907,7 +913,7 @@ export function buildPrintHtml(
         "data-testid":"print-science-article","data-print-role":"V01","data-report-flow":"true",
         "data-print-source-refs":JSON.stringify([snapshot.result.result_ref]),
       }:null, payload.sections.map((section,sectionIndex) => {
-        const layout = science ? {pageHeight:profile.height_px,single:payload.sections.length===1,profileId:profile.id,reportTables:(snapshot.display as any).presentation_version === "pgv.modeling_report/1"} : undefined;
+        const layout = science ? {pageHeight:profile.height_px,single:payload.sections.length===1,profileId:profile.id,reportTables:reportFlow || (snapshot.display as any).presentation_version === "pgv.forecast_report/1"} : undefined;
         const content = React.createElement(React.Fragment, {key:section.section_id},
           renderSectionElement(section,pageIndex,pageCount,shared,science ? profile.width_px-2*PRINT_SPACING_PX.page_margin : profile.width_px-284,layout),
           shared && section.spec?.caption ? React.createElement("p",{style:{fontSize:PRINT_TYPE_SCALE.small}},section.spec.caption) : null,

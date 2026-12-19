@@ -1,0 +1,2 @@
+auth00 INDEX-parity: ok (613 discovery surfaces; full reviewed inventory/source parity)
+{"target": "temporary INDEX", "exit": 0, "real_index_unchanged": true, "paths": 57}

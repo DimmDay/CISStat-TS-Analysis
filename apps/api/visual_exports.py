@@ -104,7 +104,7 @@ PRINT_IDENTITY_VERSION = "pgv.print_identity/2"
 
 #: Версия builder'а identity/снапшота (меняется вместе с механикой
 #: сборки -- иначе identity не отражала бы изменившийся печатный вход).
-PRINT_IDENTITY_BUILDER_VERSION = "visual_exports/9"
+PRINT_IDENTITY_BUILDER_VERSION = "visual_exports/10"
 
 
 def _renderer_env_digest_of(renderer_env: Mapping[str, Any]) -> str:
@@ -1387,7 +1387,7 @@ def build_visual_print_snapshot(
             if site_view_id.startswith('modeling.') and (selection_values or site_view_id=='modeling.panel.metrics'):
                 from apps.api.modeling_print import apply_snapshot
                 snapshot = apply_snapshot(snapshot, data, site_view_id, selection_values)
-            if snapshot.get('display',{}).get('presentation_version')=='pgv.modeling_report/1' and print_identity.get('builder_version')=='visual_exports/9':
+            if snapshot.get('display',{}).get('presentation_version')=='pgv.modeling_report/1' and print_identity.get('builder_version')=='visual_exports/10':
                 snapshot['print']['collection_version']='pgv.modeling_collection/1'
                 snapshot['print']['output_format']=output_format
             if eda_scene:

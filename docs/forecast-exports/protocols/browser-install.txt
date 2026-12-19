@@ -1,0 +1,12 @@
+Error: Download failed: server returned code 400 body 'GatewayExceptionResponse'. URL: https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1200/chromium-linux.zip
+    at IncomingMessage.handleError (/workspace/scratch/93079fe40610/CISStat-TS-Analysis-forecast-export/node_modules/playwright-core/lib/server/registry/oopDownloadBrowserMain.js:57:23)
+    at IncomingMessage.emit (node:events:526:24)
+    at endReadableNT (node:internal/streams/readable:1965:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+Failed to install browsers
+Error: Failed to download Chromium 143.0.7499.4 (playwright build v1200), caused by
+Error: Download failure, code=1
+    at ChildProcess.<anonymous> (/workspace/scratch/93079fe40610/CISStat-TS-Analysis-forecast-export/node_modules/playwright-core/lib/server/registry/browserFetcher.js:94:32)
+    at ChildProcess.emit (node:events:514:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:324:12)
+

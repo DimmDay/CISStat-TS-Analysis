@@ -1,0 +1,26 @@
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL packages/ui/print/forecastCards.test.tsx (7.055 s)
+  ● forecast sensitivity cards wrap full parameters inside the print width and paginate atomically
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 2
+    Received length: 0
+    Received object: []
+
+       8 |  const doc=new DOMParser().parseFromString(renderToStaticMarkup(<PrintCardsSection spec={spec} cards={[{label,value:'0'},{label:'Missing',value:'—'}]}/>),'text/html');
+       9 |  const cards=doc.querySelectorAll<HTMLElement>('[data-print-keep="true"]');
+    > 10 |  expect(cards).toHaveLength(2);
+         |                ^
+      11 |  expect(cards[0].textContent).toBe(label+'0');
+      12 |  expect(cards[0].style.maxWidth).toBe('100%');
+      13 |  expect(cards[0].style.minWidth).toBe('0');
+
+      at Object.<anonymous> (packages/ui/print/forecastCards.test.tsx:10:16)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        8.585 s
+Ran all test suites matching packages/ui/print/forecastCards.test.tsx.

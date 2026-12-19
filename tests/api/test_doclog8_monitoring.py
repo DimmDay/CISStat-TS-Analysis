@@ -1164,6 +1164,13 @@ class TestMonitoringApi:
         )
         assert detail.status_code == 200
         assert detail.json()["payload_sha256"] == comparison["payload_sha256"]
+        identity = detail.json()["visualIdentity"]
+        assert identity["result_ref"]
+        printed = client.post(f"/v1/documentation/runs/{RUN_ID}/visuals", json={
+            "view_id": "forecasting.monitoring.d12", "result_ref": identity["result_ref"],
+            "expected_context_id": identity["context_id"], "expected_data_revision": identity["data_revision"],
+        })
+        assert printed.status_code == 202, printed.text
         # Несовпадение единиц -- 422 с честной причиной (AC15).
         mismatch = client.post(
             f"/v1/documentation/runs/{RUN_ID}/monitoring/comparisons",
@@ -1337,12 +1344,10 @@ class TestStaticCatalogs:
     def test_routes_registered(self):
         from apps.api.main import app
 
-        routes = [
-            r
-            for r in app.routes
-            if hasattr(r, "path") and "/monitoring/" in r.path
-        ]
-        paths = {r.path for r in routes}
+        # OpenAPI is the public registered contract; included routers may
+        # remain lazy objects in recent FastAPI versions.
+        routes = app.openapi()["paths"]
+        paths = {path for path in routes if "/monitoring/" in path}
         assert (
             "/v1/documentation/runs/{run_id}/monitoring/actuals" in paths
         )
@@ -1358,4 +1363,4 @@ class TestStaticCatalogs:
             "{comparison_id}/decisions" in paths
         )
         # 7 маршрутов (POST+GET на трёх путях + GET детализации сверки).
-        assert len(routes) == 7
+        assert sum(len(set(routes[path]) & {"get", "post"}) for path in paths) == 7

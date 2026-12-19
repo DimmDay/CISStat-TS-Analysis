@@ -1,0 +1,69 @@
+{
+  "base": "9e87498ffbc749153ca0ae78dfd6b2eec462fd48",
+  "status": "candidate-native-pending",
+  "forecast_views": 7,
+  "print_profiles": 3,
+  "http_download_cases": 21,
+  "unittest_forecast": 26,
+  "pytest_forecast": 24,
+  "pytest_forecast_subtests": 3,
+  "compiled_ssr_cases": 21,
+  "negative_composition_controls": 9,
+  "d12_pytest": 63,
+  "full_jest": {
+    "passed": 3746,
+    "preexisting_skipped": 2
+  },
+  "strict_print_jest": 441,
+  "pgv_local_state": "PASS",
+  "pgv_checks": {
+    "workspace_dependencies": {
+      "exit": 0
+    },
+    "renderer_build": {
+      "exit": 0
+    },
+    "pytest": {
+      "exit": 0
+    },
+    "print_jest": {
+      "exit": 0
+    },
+    "typography": {
+      "exit": 0
+    },
+    "windows_parity": {
+      "exit": 0
+    },
+    "routes": {
+      "exit": 0
+    },
+    "inventory": {
+      "exit": 0
+    },
+    "typecheck": {
+      "exit": 0
+    },
+    "web_builds": {
+      "exit": 0
+    }
+  },
+  "routes": {
+    "api": 293,
+    "entries": 687,
+    "changed_ids": 0
+  },
+  "index": {
+    "temporary_parity": "PASS",
+    "real_index_unchanged": true
+  },
+  "native": {
+    "state": "BLOCKED",
+    "actual_user_job_reproduced": false,
+    "browser": "Chromium143.0.7499.4 Playwright1.57.0 build1200",
+    "reason": "Official download attempts returned HTTP403/400; browser unavailable"
+  },
+  "vm_accepted": false,
+  "commit_performed": false,
+  "push_performed": false
+}
