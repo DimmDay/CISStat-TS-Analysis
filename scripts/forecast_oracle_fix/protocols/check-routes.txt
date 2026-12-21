@@ -1,0 +1,6 @@
+== AUTH-00 INDEX-parity (check_committed.py --target index)
+auth00 INDEX-parity: ok (613 discovery surfaces; full reviewed inventory/source parity)
+== AUTH-00 inventory --check
+{"status": "ok", "counts": {"api": 293, "framework": 8, "internal_operation": 45, "legacy_authority": 1, "legacy_widget": 250, "page": 43, "proxy": 2, "renderer": 4, "static_asset": 1, "storage": 20, "task_alias": 4, "transport": 3, "worker": 13}, "entries": 687}
+== AUTH-06 check_routes
+ValueError: OpenAPI access contract name collision: DiagnosticsResponse

@@ -1,0 +1,4 @@
+{"name":"forecasting.forecast.chart-figure-landscape.json","screenSvgLen":149,"violations":[],"refused":true,"ref":"render_content_overflow: indivisible row/block or header","unwired":0,"frozen":1,"frozenH":1069}
+{"name":"forecasting.forecast.chart-a4-landscape.json","screenSvgLen":149,"violations":[],"refused":true,"ref":"render_content_overflow: indivisible row/block or header","unwired":0,"frozen":1,"frozenH":1629}
+{"name":"forecasting.forecast.chart-a4-landscape.json","slotH":1312,"atomH":1682.921875,"over":370.921875,"headroom":-1701,"frozenH":1629}
+{"name":"forecasting.forecast.chart-a4-portrait.json","slotH":2246,"atomH":1163.375,"over":-1082.625,"headroom":-1181,"frozenH":1109}

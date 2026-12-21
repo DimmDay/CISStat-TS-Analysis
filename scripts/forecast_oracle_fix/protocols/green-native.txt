@@ -1,0 +1,196 @@
+{"name":"forecasting.accuracy.metrics-a4-landscape.json","pages":1,"passed":true}
+{"name":"forecasting.accuracy.metrics-a4-portrait.json","pages":1,"passed":true}
+{"name":"forecasting.accuracy.metrics-figure-landscape.json","pages":1,"passed":true}
+{"name":"forecasting.forecast.chart-a4-landscape.json","legacyForecastOverflow":true}
+{"name":"forecasting.forecast.chart-a4-landscape.json","pages":1,"passed":true}
+{"name":"forecasting.forecast.chart-a4-portrait.json","legacyForecastOverflow":false}
+{"name":"forecasting.forecast.chart-a4-portrait.json","pages":1,"passed":true}
+{"name":"forecasting.forecast.chart-figure-landscape.json","legacyForecastOverflow":true}
+{"name":"forecasting.forecast.chart-figure-landscape.json","passed":true,"expected_refusal":"render_content_overflow"}
+{"name":"forecasting.forecast.comparison-a4-landscape.json","pages":1,"passed":true}
+{"name":"forecasting.forecast.comparison-a4-portrait.json","pages":1,"passed":true}
+{"name":"forecasting.forecast.comparison-figure-landscape.json","pages":1,"passed":true}
+{"name":"forecasting.forecast.panel_chart-a4-landscape.json","pages":1,"passed":true}
+{"name":"forecasting.forecast.panel_chart-a4-portrait.json","pages":1,"passed":true}
+{"name":"forecasting.forecast.panel_chart-figure-landscape.json","passed":true,"expected_refusal":"render_content_overflow"}
+{"name":"forecasting.forecast.panel_table-a4-landscape.json","pages":1,"passed":true}
+{"name":"forecasting.forecast.panel_table-a4-portrait.json","pages":1,"passed":true}
+{"name":"forecasting.forecast.panel_table-figure-landscape.json","pages":3,"passed":true}
+{"name":"forecasting.forecast.sensitivity-a4-landscape.json","pages":8,"passed":true}
+{"name":"forecasting.forecast.sensitivity-a4-portrait.json","pages":6,"passed":true}
+{"name":"forecasting.forecast.sensitivity-figure-landscape.json","passed":true,"expected_refusal":"render_content_overflow"}
+{"name":"forecasting.monitoring.d12-a4-landscape.json","pages":1,"passed":true}
+{"name":"forecasting.monitoring.d12-a4-portrait.json","pages":1,"passed":true}
+{"name":"forecasting.monitoring.d12-figure-landscape.json","pages":1,"passed":true}
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:apps.api.identity:Run access: ALLOW run=RUN-SVIS09A1 action=write subject=subj-e7fddcd49f0e8309 via=session_surrogate reason=owner
+INFO:httpx:HTTP Request: POST http://testserver/v1/documentation/runs/RUN-SVIS09A1/visuals "HTTP/1.1 202 Accepted"
+{"name":"forecasting.accuracy.metrics-a4-landscape.json","pages":1,"passed":true}
+{"name":"forecasting.accuracy.metrics-a4-portrait.json","pages":1,"passed":true}
+{"name":"forecasting.accuracy.metrics-figure-landscape.json","pages":1,"passed":true}
+{"name":"forecasting.forecast.chart-a4-landscape.json","legacyForecastOverflow":true}
+{"name":"forecasting.forecast.chart-a4-landscape.json","pages":1,"passed":true}
+{"name":"forecasting.forecast.chart-a4-portrait.json","legacyForecastOverflow":false}
+{"name":"forecasting.forecast.chart-a4-portrait.json","pages":1,"passed":true}
+{"name":"forecasting.forecast.chart-figure-landscape.json","legacyForecastOverflow":true}
+{"name":"forecasting.forecast.chart-figure-landscape.json","passed":true,"expected_refusal":"render_content_overflow"}
+{"name":"forecasting.forecast.comparison-a4-landscape.json","pages":1,"passed":true}
+{"name":"forecasting.forecast.comparison-a4-portrait.json","pages":1,"passed":true}
+{"name":"forecasting.forecast.comparison-figure-landscape.json","pages":1,"passed":true}
+{"name":"forecasting.forecast.panel_chart-a4-landscape.json","pages":1,"passed":true}
+{"name":"forecasting.forecast.panel_chart-a4-portrait.json","pages":1,"passed":true}
+{"name":"forecasting.forecast.panel_chart-figure-landscape.json","passed":true,"expected_refusal":"render_content_overflow"}
+{"name":"forecasting.forecast.panel_table-a4-landscape.json","pages":1,"passed":true}
+{"name":"forecasting.forecast.panel_table-a4-portrait.json","pages":1,"passed":true}
+{"name":"forecasting.forecast.panel_table-figure-landscape.json","pages":3,"passed":true}
+{"name":"forecasting.forecast.sensitivity-a4-landscape.json","pages":8,"passed":true}
+{"name":"forecasting.forecast.sensitivity-a4-portrait.json","pages":6,"passed":true}
+{"name":"forecasting.forecast.sensitivity-figure-landscape.json","passed":true,"expected_refusal":"render_content_overflow"}
+{"name":"forecasting.monitoring.d12-a4-landscape.json","pages":1,"passed":true}
+{"name":"forecasting.monitoring.d12-a4-portrait.json","pages":1,"passed":true}
+{"name":"forecasting.monitoring.d12-figure-landscape.json","pages":1,"passed":true}
+{"passed": true, "native_cases": 18, "compact_profile_refusals": 3, "boundary": "validated PNG/ZIP, complete metadata/manifest; A4 refusals forbidden"}

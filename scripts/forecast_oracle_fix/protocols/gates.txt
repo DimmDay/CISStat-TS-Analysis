@@ -1,0 +1,22 @@
+{"status": "ok", "actual_api": 293, "inventory_api": 293, "registry_bindings": 297, "inventory_entries": 687, "added": [], "missing": []}
+  PASS  auth00     89.3 c
+
+ИТОГ: выбранные гейты зелёные
+  PASS  svis-sheet    19.7 c
+
+ИТОГ: выбранные гейты зелёные
+  PASS  svis-modeling   115.3 c
+
+ИТОГ: выбранные гейты зелёные
+  PASS  svis-sheet-native    73.4 c
+
+ИТОГ: выбранные гейты зелёные
+  PASS  svis-print    13.1 c
+
+ИТОГ: выбранные гейты зелёные
+  PASS  svis-print-native    22.2 c
+
+ИТОГ: выбранные гейты зелёные
+  PASS  svis-contract     2.3 c
+
+ИТОГ: выбранные гейты зелёные

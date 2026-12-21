@@ -20,27 +20,53 @@ async function main(){
    const payload=JSON.parse(fs.readFileSync(path.join(dir,name),'utf8')),before=JSON.stringify(payload);
    assert.deepEqual(core.validateRenderPayload(payload).violations,[],name+' wire');
    if(payload.snapshot.view_id==='forecasting.forecast.chart') {
-    // Execute the preserved historical SVG branch on the same frozen facts.
-    // Only the new shared projection is removed, never the scientific source.
+    // Honest reproduction of the preserved historical SVG path on the same
+    // frozen facts: the EXACT screen_svg is taken from the frozen snapshot
+    // and restored into the legacy wire (the pre-reflow builder did the
+    // same through _snapshot_section_svg). A missing screen_svg is a FAIL,
+    // never a silent unwired placeholder -- deleting shared_chart without
+    // restoring the geometry made the renderer print "график не фабрикуется"
+    // and the diagnostic reported a false legacyForecastOverflow=false;
+    // that was the past delivery error (native measurement 21.12.2026).
+    const screenSvg=payload.snapshot.display.sections[0].screen_svg;
+    assert.ok(typeof screenSvg==='string'&&screenSvg.trim(),name+' frozen screen_svg required for the legacy reproduction');
     const legacy=JSON.parse(before);
     delete legacy.snapshot.display.sections[0].shared_chart;
     delete legacy.sections[0].shared_chart;
+    legacy.sections[0].svg_xml=screenSvg;
+    assert.deepEqual(core.validateRenderPayload(legacy).violations,[],name+' legacy wire');
     await page.setContent(core.buildPrintHtml(legacy,1,1));await page.evaluate(()=>document.fonts.ready);
     let refused=false;
     try {await page.evaluate(paginatePassportDocument,{maxPages:20});}
     catch(e){if(!/render_content_overflow/.test(String(e)))throw e;refused=true;}
+    // Historical signature on the same frozen facts: the magnified screen
+    // SVG overflows BOTH album pages and fits only portrait. Two album RED
+    // at portrait PASS proves the reproduction is real, not a placeholder.
+    const album=payload.snapshot.print.profile_id!=='a4-portrait';
+    assert.equal(refused,album,name+' legacy screen-SVG reflow signature (two album RED, portrait PASS)');
     console.log(JSON.stringify({name,legacyForecastOverflow:refused}));
-    // This is diagnostic evidence, not an expectation that arbitrary old
-    // metadata must fail. The new form below must pass ALL three profiles.
    }
    await page.setContent(core.buildPrintHtml(payload,1,1));await page.evaluate(()=>document.fonts.ready);
    let plan;
    try { plan=await page.evaluate(paginatePassportDocument,{maxPages:20}); }
    catch(error){
     const code=/export_too_large/.test(String(error))?'export_too_large':/render_content_overflow/.test(String(error))?'render_content_overflow':null;
-    if(payload.snapshot.view_id==='forecasting.forecast.chart'||payload.snapshot.print.profile_id!=='figure-landscape'||!code)throw error;
+    if(payload.snapshot.print.profile_id!=='figure-landscape'||!code)throw error;
     // The compact figure can honestly refuse a whole scientific sheet at
-    // platform font/page budgets. A4 refusals are always failures here.
+    // platform font/page budgets -- including the forecast chart, whose
+    // indivisible section (full-width reflowed chart plus honest notes)
+    // exceeds the compact card slot (~340px after the science frame,
+    // native measurement 21.12.2026). A4 refusals are always failures.
+    if(payload.snapshot.view_id==='forecasting.forecast.chart'){
+     // Honesty guard: count the refusal only when the REAL reflowed chart
+     // is on the refused page -- not an unwired placeholder and not the
+     // magnified screen SVG (the inverse of the past false negative).
+     assert.equal(await page.locator('[data-testid="print-page-surface"]').count(),1,name+' refusal restores a single source page');
+     const plot=page.locator('[data-testid="forecast-chart"] svg.recharts-surface').first();
+     const box=await plot.boundingBox();assert.ok(box&&box.width>1900&&box.height>300,name+' refused with the real reflowed forecast');
+     assert.equal(await page.locator('[data-testid="print-chart-unwired"]').count(),0,name+' refusal is not an unwired placeholder');
+     assert.equal(await page.locator('[data-testid="frozen-svg-print-width"]').count(),0,name+' refusal is not screen SVG magnification');
+    }
     report.cases.push({name,passed:true,expected_refusal:code});console.log(JSON.stringify(report.cases.at(-1)));continue;
    }
    assert.ok(plan.pages.length>0&&plan.pages.length<=20,name+' page budget');

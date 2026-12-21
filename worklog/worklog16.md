@@ -220,3 +220,60 @@ compiled SSR трёх профилей PASS. AUTH00 temporary INDEX PASS 613 sur
 Bash-синтаксис 28 VM-блоков PASS, сами блоки не выполнялись.
 Все 687 entries inventory равны базе. Native и полные web builds остаются
 неподтверждёнными по указанным ограничениям; ZIP не является VM-сертификатом.
+
+---
+
+## Task ID: Forecast native oracle fix (синхронизация до 8559648) 21.12.2026
+
+Синхронизация до 8559648 («Forecast chart landscape reflow») по прямой
+указанию тимлида; коммит/пуш не выполнялись (AGENTS.md). CI svis-sheet-native
+FAIL: verify_native.py exit 1, forecasting.forecast.chart-figure-landscape.json
+-> render_content_overflow: indivisible row/block or header.
+
+Гипотеза коллеги проверена нативно (Chromium 143 из штатного кэша playwright,
+фикстуры пересобраны) и ПОДТВЕРЖДЕНА полностью: (1) отказ воспроизведён на той
+же фикстуре тем же кодом; (2) новая A4 landscape прошла; (3) диагностическая
+ветка legacyForecastOverflow=false прошлой поставки не была воспроизведением —
+после удаления shared_chart svg_xml не восстанавливался, renderer печатал
+unwired placeholder («график не фабрикуется»), отказа не было; (4) исправленная
+репродукция с точным screen_svg из frozen snapshot даёт историческую подпись:
+два album RED (figure-landscape, a4-landscape) при portrait PASS.
+
+Корневая причина (замер): слот компакт-страницы после рамки научного листа
+339.5px против неделимого атома секции графика 552.8px (reflow-график 420 +
+честные подписи 132.8) — переполнение 213px; контракт прошлой поставки «все
+три профиля» для compact физически недостижим (сам оракул требует height>300,
+слот допускает ≤~206px; ужатие даёт plot ~6px — фиктивная читаемость).
+
+Решение (TDD RED→GREEN): tests/unit/test_forecast_oracle_fix.py (6 тестов,
+RED 5/6 против pre-fix оракула) + исправление оракула
+scripts/forecast_exports/chromium.cjs — единственная точка изменения кода:
+честная legacy-репродукция (точный screen_svg, наличие обязательна, валидация
+legacy wire, подпись два album RED при portrait PASS); компактный отказ —
+честный для любого вида (возврат условия классификации к
+profile_id!=='figure-landscape'), отказ на A4 — всегда FAIL; guard компактного
+отказа графика (реальный полноширинный reflow-график на отказавшей странице,
+не unwired, не screen SVG). Продуктовый код apps//packages/ui, wire, лимиты и
+сандбокс не менялись. Тест включён в гейт svis-modeling.
+
+Гейты (штатная среда после env-уроков): auth00 PASS, svis-sheet PASS,
+svis-modeling PASS (111 unittest + 117 jest + renderer build + verify.py
+21/9), svis-sheet-native PASS (21/21, compact refusals 3 с guard'ом),
+svis-print PASS, svis-print-native PASS, svis-contract PASS. AUTH-06
+check_routes 3/3 ok: 293 API, added/missing[] — роуты не затронуты. AUTH-00
+INDEX-parity ok, инвентарь обновлён --write ( reviewed-исходники: chromium.cjs,
+local_gates.py уже в списке; новый тест-файл добавлен по паттерну прошлой
+поставки). GREEN-native подпись: chart legacyForecastOverflow true/false/true
+(a4-landscape/a4-portrait/figure-landscape).
+
+Env-уроки (protocols/env-parity.txt): statsmodels 0.14.5 в песочнице →
+штатный 0.15.0 (пол requirements.txt); fastapi 0.128.0 → коллизия
+DiagnosticsResponse на чистой базе (известный артефакт, not_a_delivery_defect),
+паритет CI fastapi==0.168.1; DATABASE_URL песочницы исключён из прогонов
+(env -u, значение не читалось); Chromium из кэша playwright 143.
+
+Ограничения: standalone/embedded web builds не запускались (диф не трогает
+apps/*); GitHub CI нового SHA и VM-приёмка не заявлены (коммит/пуш запрещены).
+ZIP только changed/new данной задачи: scripts/forecast_oracle_fix/files.txt.
+Изменения образов на VM НЕ требуются. Начисления/выдачи/сбросы и извлечение
+секретов не выполнялись; rollback baseline сохраняется.

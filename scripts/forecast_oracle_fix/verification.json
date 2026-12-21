@@ -1,0 +1,55 @@
+{
+  "task": "Forecast native oracle fix — 21.12.2026",
+  "base": "8559648",
+  "ci_symptom": "svis-sheet-native FAIL: verify_native.py exit 1; forecasting.forecast.chart-figure-landscape.json -> render_content_overflow: indivisible row/block or header",
+  "hypothesis": "colleague investigation: compact refusal of the new path + legacyForecastOverflow=false was an unwired-placeholder false negative (past delivery error); fixed oracle takes exact screen_svg from frozen snapshot, requires presence, two album RED at portrait PASS",
+  "hypothesis_verdict": "CONFIRMED in full (all 4 claims), native Chromium 143 evidence in protocols/",
+  "tdd": {
+    "red": "tests/unit/test_forecast_oracle_fix.py 5/6 FAIL against pre-fix oracle (protocols/red-unit.txt)",
+    "green": "6/6 OK after fix (protocols/green-unit.txt)",
+    "red_native": "pre-fix chromium.cjs reproduces the CI refusal exactly (protocols/red-native.txt, exit 1)",
+    "green_native": "fixed oracle: 21/21; legacy signature two album RED (a4-landscape, figure-landscape) at portrait PASS; compact refusals 3 with honesty guard (protocols/green-native.txt)"
+  },
+  "code_changes": {
+    "oracle_only": "scripts/forecast_exports/chromium.cjs (legacy reproduction + honest compact refusal + refusal honesty guard)",
+    "gates": "scripts/local_gates.py: tests.unit.test_forecast_oracle_fix added to svis-modeling",
+    "tests": "tests/unit/test_forecast_oracle_fix.py (new, 6 tests)",
+    "auth00": "policy_review.json reviewed_sources +1 (new test file); inventory.json refreshed via --write",
+    "product_code": "apps/ and packages/ui NOT changed; wire/builders/limits/sandbox NOT changed"
+  },
+  "gates_local": {
+    "auth00": "PASS 89.3s (INDEX-parity ok, 613 discovery surfaces)",
+    "svis-sheet": "PASS 19.7s",
+    "svis-modeling": "PASS 115.3s (unittest 111 OK incl. new regression; jest 117 OK; renderer build; verify.py http_ssr_cases=21, negative_controls=9)",
+    "svis-sheet-native": "PASS 73.4s (CISSTAT_TEST_CHROMIUM_PATH=Chrome for Testing 143.0.7499.4, playwright-core 1.57.0)",
+    "svis-print": "PASS 13.1s",
+    "svis-print-native": "PASS 22.2s",
+    "svis-contract": "PASS 2.3s",
+    "auth06_check_routes": "ok x3: actual_api=293, added=[], missing=[] (routes untouched)",
+    "protocol": "scripts/forecast_oracle_fix/protocols/gates.txt"
+  },
+  "measurements": {
+    "compact_slot_px": 339.5,
+    "compact_atom_px": 552.8,
+    "compact_overflow_px": 213.3,
+    "notes_lines": 3,
+    "legacy_a4_landscape_overflow_px": 370.9,
+    "legacy_a4_portrait_slack_px": 1082.6,
+    "protocol": "scripts/forecast_oracle_fix/protocols/probe-legacy-restore.txt"
+  },
+  "env_lessons": {
+    "statsmodels": "sandbox had 0.14.5; certified floor statsmodels==0.15.0 installed; 111 tests OK after",
+    "fastapi": "sandbox 0.128.0 reproduces OpenAPI contract name collision on clean base (known, modeling_pdf_folio); CI-parity fastapi==0.168.1 installed; AUTH-06 stable",
+    "database_url": "sandbox env leaked into tests; runs used env -u DATABASE_URL (value never read)",
+    "chromium": "playwright cache chromium-1200 (Chrome for Testing 143.0.7499.4); CI installs its own via playwright-core CLI",
+    "protocol": "scripts/forecast_oracle_fix/protocols/env-parity.txt"
+  },
+  "boundaries": {
+    "not_vm_certification": "host layout/PNG oracle; production launch policy unchanged",
+    "web_builds": "standalone/embedded production builds not run in sandbox (diff touches no apps/* code); print-renderer build PASS",
+    "commit_push": "forbidden by AGENTS.md; staged INDEX only (git add) for AUTH-00 parity",
+    "pending": ["GitHub CI on the new approved SHA after team-lead commit/push (local PASS does not replace CI)"]
+  },
+  "untracked_test_artifacts_removed": "data/artifacts of own runs removed; tracked data/artifacts/objects restored byte-exact via git restore after accidental rm",
+  "delivery_zip": "see final chat message (download/)"
+}

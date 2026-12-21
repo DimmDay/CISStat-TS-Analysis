@@ -1,0 +1,1 @@
+{"mode":"shared_chart удалён, svg_xml НЕ восстановлен","violations":[],"refused":false,"ref":null,"unwired":2,"unwiredText":"научная геометрия не приложена к frozen снапшоту (подключение экранной геометрии — PGV-10…12); график не фабрикуется","svgCount":0,"frozen":0}

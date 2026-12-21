@@ -1,0 +1,26 @@
+Уроки среды песочницы (21.12.2026) — продолжение линии env-уроков прошлых поставок.
+
+1) statsmodels: песочница имела 0.14.5; путь параметрической симуляции прогноза
+   (apps/api/forecasting.py::_simulation_interval) требует >=0.15.0
+   (API simulate(rng=...)); на 0.14.5ForecastResponseFacts/ProducerBridge...
+   падали 503/ассерты. Штатный пол requirements.txt и сертификационная эпоха:
+   statsmodels==0.15.0. После установки все 111 тестов svis-modeling OK.
+
+2) fastapi: песочница имела 0.128.0 (pip mirror); на НЕЙ воспроизводится
+   «OpenAPI access contract name collision: DiagnosticsResponse» на ЧИСТОЙ
+   базе (зафиксировано ещё в scripts/modeling_pdf_folio/verification.json,
+   not_a_delivery_defect=true). Паритет с CI: fastapi==0.168.1 — после
+   установки AUTH-06 check_routes стабильно ok (3/3 прогонов):
+   {"status":"ok","actual_api":293,"inventory_api":293,"added":[],
+   "missing":[]}.
+
+3) DATABASE_URL: в песочнице задан (значение не читалось — запрет секретов);
+   он протекал в тесты и уводил research-run store в Postgres-ветку →
+   «Сервис владения недоступен» (503). Прогоны тестов выполнены с
+   `env -u DATABASE_URL` (паттерн PHASE1-урока переезда в worklog_summary3).
+
+4) Chromium: штатный бинарник нет в PATH; использован кэш playwright
+   ~/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome
+   (Chrome for Testing 143.0.7499.4) с playwright-core 1.57.0 из npm ci —
+   та же мажорная линейка, что в CI (setup-node 22 + playwright-core install).
+   Хост-флаги --no-sandbox — тестовые, продовая политика запуска не менялась.

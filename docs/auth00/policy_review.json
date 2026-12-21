@@ -10503,6 +10503,7 @@
     "tests/unit/test_eda_scene_models.py",
     "tests/unit/test_email_entry_fix.py",
     "tests/unit/test_forecast_chart_fit.py",
+    "tests/unit/test_forecast_oracle_fix.py",
     "tests/unit/test_forecast_print.py",
     "tests/unit/test_kabinet_demo_cert.py",
     "tests/unit/test_modeling_collections.py",

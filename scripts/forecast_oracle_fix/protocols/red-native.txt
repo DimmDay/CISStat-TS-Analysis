@@ -1,0 +1,16 @@
+{"name":"forecasting.accuracy.metrics-a4-landscape.json","pages":1,"passed":true}
+{"name":"forecasting.accuracy.metrics-a4-portrait.json","pages":1,"passed":true}
+{"name":"forecasting.accuracy.metrics-figure-landscape.json","pages":1,"passed":true}
+{"name":"forecasting.forecast.chart-a4-landscape.json","legacyForecastOverflow":false}
+{"name":"forecasting.forecast.chart-a4-landscape.json","pages":1,"passed":true}
+{"name":"forecasting.forecast.chart-a4-portrait.json","legacyForecastOverflow":false}
+{"name":"forecasting.forecast.chart-a4-portrait.json","pages":1,"passed":true}
+{"name":"forecasting.forecast.chart-figure-landscape.json","legacyForecastOverflow":false}
+page.evaluate: Error: render_content_overflow: indivisible row/block or header
+    at fail (eval at evaluate (:290:30), <anonymous>:15:36)
+    at eval (eval at evaluate (:290:30), <anonymous>:173:29)
+    at Array.forEach (<anonymous>)
+    at paginatePassportDocument (eval at evaluate (:290:30), <anonymous>:40:18)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at main (/home/z/my-project/CISStat-TS-Analysis/scripts/forecast_exports/chromium.cjs:38:26)
