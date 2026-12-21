@@ -323,3 +323,56 @@ surfaces с временным INDEX; основной INDEX сохранён. A
 Новые/изменённые исходники после GREEN не менялись. Полная Docker-сборка,
 полный default local_gates/CI нового SHA и VM rollout выполняются далее
 тимлидом/оператором и этой host-проверкой не подменяются.
+
+---
+
+## Task ID: PGV-SVIS — панель скачивания PNG — 21.12.2026
+
+Синхронизация: bd302f05c2110a3933daae10b0031be6dd2f695e, detached checkout.
+Исследован общий контур VisualExportButton/ChartScope/tab wrappers и отдельный
+ForecastExportMenu. Изменения выполнены за один проход; дизайн до реализации:
+docs/pgv-svis-controls/design.md.
+
+На всех потребителях общий print selector и действие PNG теперь в одном
+непереносимом ряду: подпись → select → кнопка. Статусы/ошибки/hints отдельны;
+в узкой панели ряд имеет собственную горизонтальную прокрутку. Forecast
+сохраняет CSV/JSON отдельной строкой. Modeling сохраняет выбор PNG/PDF/data.
+Во всех PrintProfileSelect ровно A4 portrait/landscape, default portrait.
+Убран ставший избыточным documentsOnly. Внутренний figure-landscape остаётся
+в каталоге/API/renderer для immutable history, старые документы не переписаны.
+
+Причина тёмной подписи: palette уже инвертирует neutral-* через CSS variables,
+но dark:text-neutral-300 выбирал #3B3E47. Удалены двойные theme overrides:
+text-neutral-600 теперь #B5B8C1 на #16171C (contrast9.03:1); светлая тема
+#525252 на white (7.81:1). Select использует те же штатные surface/text роли.
+Новые цвета/глобальные CSS overrides не вводились.
+
+TDD existing svis11-profile: RED9fail/1pass, GREEN10/10; он уже входит в
+svis-sheet Linux/Windows и общий Jest. Настоящий Chromium/CSS RED воспроизвёл
+options/row/dark contrast, GREEN84 measurements (3widths×2themes×2A4×7variants),
+без переноса/overflow страницы. CSS/SSR fixtures не подменяют live app/PNG
+certification. Native script требует явный рабочий Chromium, зависимости
+репозитория/lockfile не менялись, setup tools находятся за пределами checkout.
+
+Полный Jest:333 passed suites,1 skipped;3759 passed tests,2 штатных skipped,
+167.601s, exit0. Production npm run build:all: embedded+standalone PASS;
+print-renderer tsc build PASS. Python science-sheet10/10 PASS.
+AUTH00 полный gate PASS108.8s:69 unit tests,613 discovery surfaces,
+временный отдельный INDEX; исходный INDEX и refs сохранены. Routes actual
+293 API/297bindings/687entries, added/missing[]; все entries/policies равны
+базе. Добавлены reviewed ForecastExportMenu и browser verifier, fingerprints
+только затронутых reviewed файлов. ARP08 7routes/32schemas/40SQL PASS.
+Команды gates/workflows прежние, scripts/local_gates.md дополнен инструкцией.
+
+Поставка: scripts/pgv_svis_controls/files.txt, verification.json, protocols/,
+design/delivery/vm-release и текущий worklog. ZIP только текущая дельта,
+CRC/exact member list/source byte parity проверяются при упаковке. 26 Bash
+блоков VM-регламента прошли bash -n, на VM не выполнялись.
+
+Далее тимлид: review overlay на чистой базе → explicit manifest staging →
+полный default local_gates → commit/push → все обязательные CI нового SHA →
+новый coherent API/web/renderer bundle и полный штатный rollout. Команды:
+docs/pgv-svis-controls/vm-release.md (regular_release/08_december_2026.md).
+Изменения DDL/ENV/access/CU/guard/transport отсутствуют. Docker images и VM
+не запускались, секреты с VM не получались, commit/push не выполнялись;
+uncertain/holds/production volumes и старые immutable документы сохраняются.

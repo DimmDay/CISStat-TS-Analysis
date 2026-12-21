@@ -1,0 +1,8 @@
+{
+  "node": "v24.24.0",
+  "typescript": "6.0.3",
+  "browser_fixture_binary": "@sparticuz/chromium 158.0.1 (external scratch dependency; repository dependencies unchanged)",
+  "playwright_core": "1.57.0",
+  "python": "Python 3.12.16",
+  "setup": "npm ci using existing lockfile; Python contract/scientific import dependencies installed in external scratch target; TMPDIR uses writable scratch; no Docker/VM actions"
+}

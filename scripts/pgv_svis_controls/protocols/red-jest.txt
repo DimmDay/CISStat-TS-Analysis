@@ -1,0 +1,222 @@
+FAIL packages/ui/components/svis11-profile.test.tsx
+  ● shared profile selector exposes exactly the two A4 choices
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 1
+
+      Array [
+    +   "figure-landscape",
+        "a4-portrait",
+        "a4-landscape",
+      ]
+
+      21 | const expectedProfiles=['a4-portrait','a4-landscape'];
+      22 | function expectA4Only(select:HTMLElement){
+    > 23 |  expect(within(select).getAllByRole('option').map(option=>(option as HTMLOptionElement).value)).toEqual(expectedProfiles);
+         |                                                                                                 ^
+      24 |  expect(within(select).queryByRole('option',{name:'Рисунок (альбомная)'})).not.toBeInTheDocument();
+      25 | }
+      26 | function expectPrintRow(select:HTMLElement,button:HTMLElement){
+
+      at expectA4Only (packages/ui/components/svis11-profile.test.tsx:23:97)
+      at Object.<anonymous> (packages/ui/components/svis11-profile.test.tsx:35:2)
+
+  ● one print action row for upload.overview.tech_table (compact=false, disabled=false)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 1
+
+      Array [
+    +   "figure-landscape",
+        "a4-portrait",
+        "a4-landscape",
+      ]
+
+      21 | const expectedProfiles=['a4-portrait','a4-landscape'];
+      22 | function expectA4Only(select:HTMLElement){
+    > 23 |  expect(within(select).getAllByRole('option').map(option=>(option as HTMLOptionElement).value)).toEqual(expectedProfiles);
+         |                                                                                                 ^
+      24 |  expect(within(select).queryByRole('option',{name:'Рисунок (альбомная)'})).not.toBeInTheDocument();
+      25 | }
+      26 | function expectPrintRow(select:HTMLElement,button:HTMLElement){
+
+      at expectA4Only (packages/ui/components/svis11-profile.test.tsx:23:97)
+      at packages/ui/components/svis11-profile.test.tsx:52:2
+
+  ● one print action row for validation.ranges.overview (compact=true, disabled=true)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 1
+
+      Array [
+    +   "figure-landscape",
+        "a4-portrait",
+        "a4-landscape",
+      ]
+
+      21 | const expectedProfiles=['a4-portrait','a4-landscape'];
+      22 | function expectA4Only(select:HTMLElement){
+    > 23 |  expect(within(select).getAllByRole('option').map(option=>(option as HTMLOptionElement).value)).toEqual(expectedProfiles);
+         |                                                                                                 ^
+      24 |  expect(within(select).queryByRole('option',{name:'Рисунок (альбомная)'})).not.toBeInTheDocument();
+      25 | }
+      26 | function expectPrintRow(select:HTMLElement,button:HTMLElement){
+
+      at expectA4Only (packages/ui/components/svis11-profile.test.tsx:23:97)
+      at packages/ui/components/svis11-profile.test.tsx:52:2
+
+  ● one print action row for preprocessing.missing.overview (compact=true, disabled=false)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 1
+
+      Array [
+    +   "figure-landscape",
+        "a4-portrait",
+        "a4-landscape",
+      ]
+
+      21 | const expectedProfiles=['a4-portrait','a4-landscape'];
+      22 | function expectA4Only(select:HTMLElement){
+    > 23 |  expect(within(select).getAllByRole('option').map(option=>(option as HTMLOptionElement).value)).toEqual(expectedProfiles);
+         |                                                                                                 ^
+      24 |  expect(within(select).queryByRole('option',{name:'Рисунок (альбомная)'})).not.toBeInTheDocument();
+      25 | }
+      26 | function expectPrintRow(select:HTMLElement,button:HTMLElement){
+
+      at expectA4Only (packages/ui/components/svis11-profile.test.tsx:23:97)
+      at packages/ui/components/svis11-profile.test.tsx:52:2
+
+  ● one print action row for eda.summary.overview (compact=false, disabled=false)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 1
+
+      Array [
+    +   "figure-landscape",
+        "a4-portrait",
+        "a4-landscape",
+      ]
+
+      21 | const expectedProfiles=['a4-portrait','a4-landscape'];
+      22 | function expectA4Only(select:HTMLElement){
+    > 23 |  expect(within(select).getAllByRole('option').map(option=>(option as HTMLOptionElement).value)).toEqual(expectedProfiles);
+         |                                                                                                 ^
+      24 |  expect(within(select).queryByRole('option',{name:'Рисунок (альбомная)'})).not.toBeInTheDocument();
+      25 | }
+      26 | function expectPrintRow(select:HTMLElement,button:HTMLElement){
+
+      at expectA4Only (packages/ui/components/svis11-profile.test.tsx:23:97)
+      at packages/ui/components/svis11-profile.test.tsx:52:2
+
+  ● one print action row for modeling.backtest.comparison (compact=false, disabled=false)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 1
+
+      Array [
+    +   "figure-landscape",
+        "a4-portrait",
+        "a4-landscape",
+      ]
+
+      21 | const expectedProfiles=['a4-portrait','a4-landscape'];
+      22 | function expectA4Only(select:HTMLElement){
+    > 23 |  expect(within(select).getAllByRole('option').map(option=>(option as HTMLOptionElement).value)).toEqual(expectedProfiles);
+         |                                                                                                 ^
+      24 |  expect(within(select).queryByRole('option',{name:'Рисунок (альбомная)'})).not.toBeInTheDocument();
+      25 | }
+      26 | function expectPrintRow(select:HTMLElement,button:HTMLElement){
+
+      at expectA4Only (packages/ui/components/svis11-profile.test.tsx:23:97)
+      at packages/ui/components/svis11-profile.test.tsx:52:2
+
+  ● one print action row for forecasting.forecast.table (compact=false, disabled=false)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 1
+
+      Array [
+    +   "figure-landscape",
+        "a4-portrait",
+        "a4-landscape",
+      ]
+
+      21 | const expectedProfiles=['a4-portrait','a4-landscape'];
+      22 | function expectA4Only(select:HTMLElement){
+    > 23 |  expect(within(select).getAllByRole('option').map(option=>(option as HTMLOptionElement).value)).toEqual(expectedProfiles);
+         |                                                                                                 ^
+      24 |  expect(within(select).queryByRole('option',{name:'Рисунок (альбомная)'})).not.toBeInTheDocument();
+      25 | }
+      26 | function expectPrintRow(select:HTMLElement,button:HTMLElement){
+
+      at expectA4Only (packages/ui/components/svis11-profile.test.tsx:23:97)
+      at packages/ui/components/svis11-profile.test.tsx:52:2
+
+  ● modeling content switch keeps PDF controls and data action independent
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 1
+
+      Array [
+    +   "figure-landscape",
+        "a4-portrait",
+        "a4-landscape",
+      ]
+
+      21 | const expectedProfiles=['a4-portrait','a4-landscape'];
+      22 | function expectA4Only(select:HTMLElement){
+    > 23 |  expect(within(select).getAllByRole('option').map(option=>(option as HTMLOptionElement).value)).toEqual(expectedProfiles);
+         |                                                                                                 ^
+      24 |  expect(within(select).queryByRole('option',{name:'Рисунок (альбомная)'})).not.toBeInTheDocument();
+      25 | }
+      26 | function expectPrintRow(select:HTMLElement,button:HTMLElement){
+
+      at expectA4Only (packages/ui/components/svis11-profile.test.tsx:23:97)
+      at Object.<anonymous> (packages/ui/components/svis11-profile.test.tsx:60:2)
+
+  ● forecast uses the same A4 row and preserves CSV/JSON links
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 1
+
+      Array [
+    +   "figure-landscape",
+        "a4-portrait",
+        "a4-landscape",
+      ]
+
+      21 | const expectedProfiles=['a4-portrait','a4-landscape'];
+      22 | function expectA4Only(select:HTMLElement){
+    > 23 |  expect(within(select).getAllByRole('option').map(option=>(option as HTMLOptionElement).value)).toEqual(expectedProfiles);
+         |                                                                                                 ^
+      24 |  expect(within(select).queryByRole('option',{name:'Рисунок (альбомная)'})).not.toBeInTheDocument();
+      25 | }
+      26 | function expectPrintRow(select:HTMLElement,button:HTMLElement){
+
+      at expectA4Only (packages/ui/components/svis11-profile.test.tsx:23:97)
+      at Object.<anonymous> (packages/ui/components/svis11-profile.test.tsx:71:2)
+
+Test Suites: 1 failed, 1 total
+Tests:       9 failed, 1 passed, 10 total
+Snapshots:   0 total
+Time:        4.129 s
+Ran all test suites within paths "packages/ui/components/svis11-profile.test.tsx".

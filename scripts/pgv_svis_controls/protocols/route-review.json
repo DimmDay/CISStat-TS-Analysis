@@ -1,0 +1,29 @@
+{
+  "base": "bd302f05c2110a3933daae10b0031be6dd2f695e",
+  "entries_equal": true,
+  "policies_equal": true,
+  "counts": {
+    "api": 293,
+    "framework": 8,
+    "internal_operation": 45,
+    "legacy_authority": 1,
+    "legacy_widget": 250,
+    "page": 43,
+    "proxy": 2,
+    "renderer": 4,
+    "static_asset": 1,
+    "storage": 20,
+    "task_alias": 4,
+    "transport": 3,
+    "worker": 13
+  },
+  "changed_fingerprints": [
+    "packages/ui/components/ForecastExportMenu.tsx",
+    "packages/ui/components/PassportDocumentsPanel.tsx",
+    "packages/ui/components/PrintProfileSelect.tsx",
+    "packages/ui/components/VisualExportButton.tsx",
+    "packages/ui/components/svis11-profile.test.tsx",
+    "scripts/local_gates.md",
+    "scripts/pgv_svis_controls/verify_ui.cjs"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "base": "bd302f05c2110a3933daae10b0031be6dd2f695e",
+  "scope": "PGV-SVIS print controls only: row/A4 choices/theme tokens",
+  "tdd": {
+    "red_jest": {
+      "failed": 9,
+      "passed": 1
+    },
+    "red_browser": "all three reported defects reproduced",
+    "green_profile_jest": 10
+  },
+  "all_jest": {
+    "exit_code": 0,
+    "passed_suites": 333,
+    "skipped_suites": 1,
+    "passed_tests": 3759,
+    "skipped_tests": 2,
+    "seconds": 167.601
+  },
+  "browser": {
+    "passed": true,
+    "cases": 12,
+    "measurements": 84,
+    "widths": [
+      320,
+      768,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "profiles": [
+      "a4-portrait",
+      "a4-landscape"
+    ],
+    "dark_label_rgb": "181,184,193",
+    "dark_label_contrast": 9.03,
+    "light_label_contrast": 7.81,
+    "boundary": "SSR of actual shared controls + real platform CSS in Chromium; no live app/API/job-download or PNG certification"
+  },
+  "production_builds": {
+    "embedded": 0,
+    "standalone": 0,
+    "print_renderer": 0,
+    "docker_images": "not_run"
+  },
+  "auth00": {
+    "gate": "PASS",
+    "seconds": 108.8,
+    "unit_tests": 69,
+    "index_surfaces": 613,
+    "original_index_preserved": true,
+    "entries_equal_to_base": true,
+    "policies_equal_to_base": true,
+    "changed_fingerprints": [
+      "packages/ui/components/ForecastExportMenu.tsx",
+      "packages/ui/components/PassportDocumentsPanel.tsx",
+      "packages/ui/components/PrintProfileSelect.tsx",
+      "packages/ui/components/VisualExportButton.tsx",
+      "packages/ui/components/svis11-profile.test.tsx",
+      "scripts/local_gates.md",
+      "scripts/pgv_svis_controls/verify_ui.cjs"
+    ]
+  },
+  "routes": {
+    "passed": true,
+    "api": 293,
+    "bindings": 297,
+    "entries": 687,
+    "added": [],
+    "missing": []
+  },
+  "arp08": {
+    "passed": true,
+    "routes": 7,
+    "schemas": 32,
+    "sql_files": 40
+  },
+  "science_sheet_unit": {
+    "passed": true,
+    "tests": 10
+  },
+  "vm_bash_syntax": {
+    "passed": true,
+    "blocks": 26,
+    "executed": false
+  },
+  "full_default_local_gates": "required by team lead before commit/push",
+  "future_ci_and_vm": "not_run; required on approved new SHA",
+  "commit_push": false
+}

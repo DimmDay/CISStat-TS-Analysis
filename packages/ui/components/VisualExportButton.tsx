@@ -182,9 +182,9 @@ export function VisualExportButton({
 
   const isQueued = phase.kind === "queued";
   return (
-    <span className="inline-flex flex-col items-start gap-1">
-      {viewId.startsWith('modeling.')&&<label className="text-[11px]">Содержимое экспорта
-        <select aria-label="Содержимое экспорта" value={format} disabled={blocked||phase.kind==='submitting'} onChange={e=>{setFormat(e.target.value as 'png'|'pdf'|'data');setPhase({kind:'idle'});}}>
+    <span className="inline-flex min-w-0 max-w-full flex-col items-start gap-1">
+      {viewId.startsWith('modeling.')&&<label className="max-w-full text-[11px]">Содержимое экспорта
+        <select className="max-w-full" aria-label="Содержимое экспорта" value={format} disabled={blocked||phase.kind==='submitting'} onChange={e=>{setFormat(e.target.value as 'png'|'pdf'|'data');setPhase({kind:'idle'});}}>
           <option value="png">Научный отчёт PNG / комплект страниц</option>
           {viewId!=='modeling.backtest.oof'&&<option value="pdf">Научный отчёт PDF / комплект томов</option>}
           <option value="data">Полные данные CSV/JSON (ZIP)</option>
@@ -192,6 +192,7 @@ export function VisualExportButton({
       </label>}
       {format==='png'&&viewId.startsWith('modeling.')&&<span className="text-[11px] text-neutral-500">Большой отчёт разбивается на тома до 20 страниц. Полные данные доступны в CSV/JSON.</span>}
       {format==='data'&&<span className="text-[11px] text-neutral-500">CSV: все строки выбранного представления; JSON: полный сохранённый ответ, включая другие модели в нём.</span>}
+      <span className="inline-flex max-w-full flex-nowrap items-center gap-2 overflow-x-auto align-middle">
       {format!=='data'&&<PrintProfileSelect value={profileId} disabled={blocked || phase.kind === "submitting"} onChange={value=>{setProfileId(value);setPhase({kind:"idle"});}} />}
       <button
         type="button"
@@ -205,7 +206,7 @@ export function VisualExportButton({
             : `Экспорт печатного PNG: ${label}`
         }
         aria-label={format==='data'?'Скачать CSV/JSON':`Скачать ${format.toUpperCase()}: ${label}`}
-        className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs transition-colors ${
+        className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-3 py-1 text-xs transition-colors ${
           blocked
             ? "cursor-not-allowed border-neutral-200 bg-neutral-50 text-neutral-400"
             : isQueued
@@ -215,6 +216,7 @@ export function VisualExportButton({
       >
         {isQueued ? `${format.toUpperCase()} в очереди` : phase.kind === "submitting" ? "Подготовка экспорта…" : format==='data'?"Скачать CSV/JSON":format==='pdf'?"Скачать PDF":buttonText}
       </button>
+      </span>
       {phase.kind==='downloaded'&&<span role="status">Файл CSV/JSON подготовлен, скачивание запущено.</span>}
       {phase.kind === "error" && (
         <span role="alert" data-testid={`visual-export-error-${viewId}`} className="text-[11px] text-red-700">

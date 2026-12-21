@@ -101,9 +101,31 @@ export function ForecastExportMenu({
   }, [forecastId, chartContainerId, onExported,sourceIdentity,profileId]);
 
   return (
-    <div className="flex flex-col gap-1.5" data-testid="forecast-export-menu">
+    <div className="flex min-w-0 max-w-full flex-col gap-1.5" data-testid="forecast-export-menu">
+
+      <div className="inline-flex max-w-full flex-nowrap items-center gap-2 overflow-x-auto">
       <PrintProfileSelect value={profileId} disabled={!sourceIdentity||busy} onChange={value=>{setProfileId(value);setQueuedJobId(null);}} />
-      <div className="grid grid-cols-3 gap-1.5">
+        <button
+          type="button"
+          onClick={() => void savePng()}
+          disabled={!forecastId || !sourceIdentity || busy}
+          className={`flex shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded border px-2 py-1.5 text-[11px] ${
+            queuedJobId
+              ? "border-green-300 bg-green-50 text-green-800"
+              : "border-neutral-200 bg-white text-neutral-700 hover:border-brand hover:text-brand"
+          } disabled:border-neutral-100 disabled:bg-neutral-50 disabled:text-neutral-300`}
+          data-testid="export-png"
+          aria-label="Скачать PNG прогноза через печатный конвейер"
+        >
+          {busy ? (
+            <Loader2 size={12} className="animate-spin" />
+          ) : (
+            <Download size={12} />
+          )}
+          {queuedJobId ? "PNG в очереди" : "Скачать PNG"}
+        </button>
+      </div>
+      <div className="grid grid-cols-2 gap-1.5">
         <a
           href={forecastId ? exportUrl(forecastId, "csv") : undefined}
           aria-disabled={!forecastId}
@@ -136,25 +158,7 @@ export function ForecastExportMenu({
         >
           <Download size={12} /> JSON
         </a>
-        <button
-          type="button"
-          onClick={() => void savePng()}
-          disabled={!forecastId || !sourceIdentity || busy}
-          className={`flex items-center justify-center gap-1 rounded border px-2 py-1.5 text-[11px] ${
-            queuedJobId
-              ? "border-green-300 bg-green-50 text-green-800"
-              : "border-neutral-200 bg-white text-neutral-700 hover:border-brand hover:text-brand"
-          } disabled:border-neutral-100 disabled:bg-neutral-50 disabled:text-neutral-300`}
-          data-testid="export-png"
-          aria-label="Скачать PNG прогноза через печатный конвейер"
-        >
-          {busy ? (
-            <Loader2 size={12} className="animate-spin" />
-          ) : (
-            <Download size={12} />
-          )}
-          {queuedJobId ? "PNG в очереди" : "PNG"}
-        </button>
+
       </div>
       {queuedJobId && (
         <p

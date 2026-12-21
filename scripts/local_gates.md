@@ -1,3 +1,20 @@
+# PGV-SVIS — панель экспорта PNG (21.12.2026)
+
+Существующий `svis-sheet` (Linux/Windows) уже запускает расширенный
+`packages/ui/components/svis11-profile.test.tsx`: ровно два A4 варианта,
+explicit selection/re-export, единый ряд, compact/disabled, modeling PDF/data
+и отдельный ForecastExportMenu с прежними CSV/JSON ссылками. Полный `jest`
+подхватывает его автоматически. Команды gates/workflows прежние.
+
+Дополнительная настоящая CSS/DOM проверка, без API/VM и PNG certification:
+`node scripts/pgv_svis_controls/verify_ui.cjs browser-report.json` при явно
+заданном `CISSTAT_TEST_CHROMIUM_PATH`. Требуются установленные npm зависимости
+и рабочий Chromium. Отсутствие браузера — FAIL. Скрипт проверяет 84 измерения:
+320/768/1440px × light/dark × A4 portrait/landscape × семь вариантов controls;
+нет переноса print row, прокрутка внутри узкой панели, contrast >=4.5:1.
+Подробности и поставка: `docs/pgv-svis-controls/`. Роуты и backend unchanged;
+AUTH00 обновляет reviewed fingerprints после проверки, записи карты прежние.
+
 # SVIS — PNG активной вкладки Предобработки (15.12.2026)
 
 Существующий `svis-validation-preprocessing` (Ubuntu/Windows workflow прежний)

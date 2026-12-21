@@ -375,7 +375,7 @@ export function PassportDocumentsPanel({ runId }: { runId: string }) {
 
         {sourcesPhase === "ready" && (
           <>
-            <PrintProfileSelect value={profileId} onChange={setProfileId} disabled={creating} documentsOnly />
+            <PrintProfileSelect value={profileId} onChange={setProfileId} disabled={creating} />
             {/* Режимы «один/все/сравнение» по версии (критерий PGV-15) */}
             <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Режим восстановления">
               {(Object.keys(MODE_LABELS) as PassportDocumentMode[]).map((value) => (
