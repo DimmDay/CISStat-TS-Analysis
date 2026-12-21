@@ -1,0 +1,9 @@
+test_identity_revision_is_scoped_to_forecast_chart (tests.unit.test_forecast_chart_fit.ForecastChartFit.test_identity_revision_is_scoped_to_forecast_chart) ... ok
+test_new_snapshot_uses_frozen_chart_facts_without_changing_source (tests.unit.test_forecast_chart_fit.ForecastChartFit.test_new_snapshot_uses_frozen_chart_facts_without_changing_source) ... ok
+test_complete_table_and_honest_truncation_without_source_mutation (tests.unit.test_forecast_print.ForecastPrint.test_complete_table_and_honest_truncation_without_source_mutation) ... ok
+test_new_print_catalog_is_in_deployed_api_web_and_renderer_builds (tests.unit.test_forecast_print.ForecastPrint.test_new_print_catalog_is_in_deployed_api_web_and_renderer_builds) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.236s
+
+OK

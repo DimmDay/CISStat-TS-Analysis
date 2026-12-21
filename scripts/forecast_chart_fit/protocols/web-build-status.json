@@ -1,0 +1,8 @@
+{
+  "embedded": {
+    "exit_code": 127
+  },
+  "standalone": {
+    "exit_code": 127
+  }
+}

@@ -1,3 +1,4 @@
+import {ForecastChart} from "../components/ForecastChart";
 import {ReportTable} from './reportTable';
 import {EdaPlot,EdaMatrix,validateEdaChart,validateEdaMatrix} from "./edaCharts";
 import {PreprocessingChart, PreprocessingMatrix, validatePreprocessingChart} from "./preprocessingCharts";
@@ -29,7 +30,10 @@ function validateFrozenModel(section: any): string | null {
   if (section.shared_chart) {
     if (section.kind !== "recharts_svg") return "chart kind mismatch";
     const source = section.shared_chart;
-    if (["eda-cartesian/1","eda-intervals/1"].includes(source.kind)) {
+    if (source.kind === "forecast/1") {
+      const d=source.data, labels=d?.history?.labels??[], values=d?.history?.values??[];
+      if (!d || !Array.isArray(d.points) || !Array.isArray(labels) || !Array.isArray(values) || labels.length!==values.length || labels.some((x:any)=>typeof x!=="string") || values.some((x:any)=>x!==null&&!finite(x)) || d.points.some((p:any)=>!p||typeof p.date!=="string"||!finite(p.value)||[p.ci_lower,p.ci_upper].some(x=>x!=null&&!finite(x)))) return "invalid frozen forecast";
+    } else if (["eda-cartesian/1","eda-intervals/1"].includes(source.kind)) {
       const error=validateEdaChart(source);if(error)return error;
     } else if (source.kind === "cartesian/1") {
       const error=validatePreprocessingChart(source.data); if(error)return error;
@@ -97,6 +101,7 @@ export function SharedPrintSection({section, width, layout}: {section: any; widt
   </section>;
 }
 function SharedPrintBody({section, width, layout}: {section: any; width: number; layout?:{pageHeight:number;single:boolean;profileId:string;reportTables?:boolean}}) {
+  if (section.shared_chart?.kind === "forecast/1") return <ForecastChart run={section.shared_chart.data} printLayout={{width,height:layout?.profileId==="figure-landscape"?420:Math.round((layout?.pageHeight||2400)*.375)-2*PRINT_TYPE_SCALE.small*1.25,fontSize:PRINT_TYPE_SCALE.small}}/>;
   if (["eda-cartesian/1","eda-intervals/1"].includes(section.shared_chart?.kind)) return <EdaPlot source={section.shared_chart} width={width} pageHeight={layout?.pageHeight||2400}/>;
   if (section.shared_heatmap?.render_as === 'eda-matrix/1') return <EdaMatrix model={section.shared_heatmap} width={width} pageHeight={layout?.pageHeight||2400}/>;
   if (section.shared_chart?.kind === "cartesian/1") {

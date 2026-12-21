@@ -1,0 +1,24 @@
+test_identity_revision_is_scoped_to_forecast_chart (tests.unit.test_forecast_chart_fit.ForecastChartFit.test_identity_revision_is_scoped_to_forecast_chart) ... FAIL
+test_new_snapshot_uses_frozen_chart_facts_without_changing_source (tests.unit.test_forecast_chart_fit.ForecastChartFit.test_new_snapshot_uses_frozen_chart_facts_without_changing_source) ... ERROR
+
+======================================================================
+ERROR: test_new_snapshot_uses_frozen_chart_facts_without_changing_source (tests.unit.test_forecast_chart_fit.ForecastChartFit.test_new_snapshot_uses_frozen_chart_facts_without_changing_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/tests/unit/test_forecast_chart_fit.py", line 12, in test_new_snapshot_uses_frozen_chart_facts_without_changing_source
+    self.assertEqual(result["display"]["sections"][0]["shared_chart"],{"kind":"forecast/1","data":data})
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'shared_chart'
+
+======================================================================
+FAIL: test_identity_revision_is_scoped_to_forecast_chart (tests.unit.test_forecast_chart_fit.ForecastChartFit.test_identity_revision_is_scoped_to_forecast_chart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/tests/unit/test_forecast_chart_fit.py", line 16, in test_identity_revision_is_scoped_to_forecast_chart
+    self.assertNotEqual(identity("forecasting.forecast.chart")["builder_version"],"visual_exports/10")
+AssertionError: 'visual_exports/10' == 'visual_exports/10'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.064s
+
+FAILED (failures=1, errors=1)

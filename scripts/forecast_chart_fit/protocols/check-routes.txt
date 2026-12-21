@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/scripts/auth06/check_routes.py", line 10, in <module>
+    from apps.api.main import app
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/main.py", line 278, in <module>
+    from apps.api.routers import billing, admin_resources
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/routers/billing.py", line 12, in <module>
+    from apps.api.billing.subscriptions import SubscriptionService
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/billing/subscriptions.py", line 8, in <module>
+    from psycopg.types.json import Jsonb
+ModuleNotFoundError: No module named 'psycopg'

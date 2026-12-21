@@ -1,0 +1,13 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @cisstat/ts-analysis-standalone@0.1.0 build
+> next build
+
+sh: 1: next: not found
+npm error Lifecycle script `build` failed with error:
+npm error code 127
+npm error path /workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/standalone
+npm error workspace @cisstat/ts-analysis-standalone@0.1.0
+npm error location /workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/standalone
+npm error command failed
+npm error command sh -c next build

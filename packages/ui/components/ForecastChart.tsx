@@ -77,7 +77,7 @@ export function buildRows(run: ForecastRun): Row[] {
   return rows;
 }
 
-export function ForecastChart({ run }: { run: ForecastRun }) {
+export function ForecastChart({ run, printLayout }: { run: ForecastRun; printLayout?: {width:number;height:number;fontSize:number} }) {
   const rows = buildRows(run);
   const points = run.points ?? [];
   if (points.length === 0) {
@@ -105,19 +105,11 @@ export function ForecastChart({ run }: { run: ForecastRun }) {
       ? run.history.labels[run.history.labels.length - 1]
       : null);
 
-  return (
-    <div>
-      <div
-        role="img"
-        aria-label={`Прогноз ${run.model_name}: факт, прогноз и интервал на ${run.horizon} шагов`}
-        className="h-[468px] rounded border border-neutral-200 bg-white px-1 pb-1 pt-2"
-        data-testid="forecast-chart"
-      >
-        <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart data={rows} margin={{ top: 8, right: 12, bottom: 2, left: -12 }}>
+  const chart = (
+          <ComposedChart id={printLayout ? "forecast-print" : undefined} width={printLayout?.width} height={printLayout?.height} data={rows} margin={{ top: printLayout ? printLayout.fontSize * 2 : 8, right: printLayout ? printLayout.fontSize : 12, bottom: 2, left: printLayout ? 0 : -12 }}>
             <CartesianGrid stroke="var(--chart-grid)" vertical={false} />
-            <XAxis dataKey="x" tick={TICK} minTickGap={36} />
-            <YAxis tick={TICK} width={58} domain={["auto", "auto"]} />
+            <XAxis dataKey="x" tick={printLayout ? { ...TICK, fontSize: printLayout.fontSize } : TICK} minTickGap={printLayout ? printLayout.fontSize * 3 : 36} height={printLayout ? printLayout.fontSize * 2 : undefined} />
+            <YAxis tick={printLayout ? { ...TICK, fontSize: printLayout.fontSize } : TICK} width={printLayout ? printLayout.fontSize * 3.5 : 58} domain={["auto", "auto"]} />
             <Tooltip
               labelFormatter={(label) => String(label)}
               formatter={(value: number, name: string) => {
@@ -136,7 +128,7 @@ export function ForecastChart({ run }: { run: ForecastRun }) {
                 x={rows[forecastStart]?.x}
                 stroke="var(--chart-reference)"
                 strokeDasharray="4 3"
-                label={{ value: "прогноз →", position: "insideTopRight", fontSize: 10, fill: "var(--chart-axis-text)" }}
+                label={{ value: "прогноз →", position: "insideTopRight", fontSize: printLayout?.fontSize ?? 10, fill: "var(--chart-axis-text)" }}
               />
             )}
             {ribbonRendered && (
@@ -185,7 +177,18 @@ export function ForecastChart({ run }: { run: ForecastRun }) {
               isAnimationActive={false}
             />
           </ComposedChart>
-        </ResponsiveContainer>
+  );
+
+  return (
+    <div style={printLayout ? {fontSize:printLayout.fontSize,lineHeight:1.25} : undefined}>
+      <div
+        role="img"
+        aria-label={`Прогноз ${run.model_name}: факт, прогноз и интервал на ${run.horizon} шагов`}
+        style={printLayout ? {width:printLayout.width,height:printLayout.height} : undefined}
+        className="h-[468px] rounded border border-neutral-200 bg-white px-1 pb-1 pt-2"
+        data-testid="forecast-chart"
+      >
+        {printLayout ? chart : <ResponsiveContainer width="100%" height="100%">{chart}</ResponsiveContainer>}
       </div>
       {/* SVIS-08: источник вида -- модель/срез/горизонт без наведения
           (§5.4); срез -- последняя фактическая метка истории. */}

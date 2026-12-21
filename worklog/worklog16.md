@@ -104,6 +104,8 @@ ZIP содержит только файлы текущей задачи отн�
 штатный coherent API/web/renderer rollout по VM-runbook. Новых DDL/ENV нет.
 Не применять base-only compose recreate или restart старого образа.
 
+---
+
 ## Task ID: Neural runtime deployment pins
 
 Дата: 19.12.2026 (Europe/Moscow).
@@ -165,3 +167,56 @@ pytorch-lightning==2.6.6. В Dockerfile закреплён точный CPU-whee
 
 Состав: scripts/neural_runtime_pins/files.txt.
 Проект решения, инструкция и протоколы: docs/neural-runtime-pins/.
+
+---
+
+## Task ID: Forecast chart landscape reflow — 21.12.2026
+
+База: 93fabf47a73a022e0a0cb6d15c970f4758be7152, чистый клон main по
+прямому указанию тимлида. Commit/push и VM-действия не выполнялись.
+
+Причина по коду/SSR: frozen SVG экранного Прогноза высотой 468px
+увеличивался до полной ширины печати с сохранением отношения сторон.
+При ширине экрана 926px это около 1629px в A4 landscape и 1069px в figure,
+без учёта метаданных/легенды/колонтитулов. Предыдущий native fixture был
+плоским OOF-подобным SVG и не представлял геометрию ForecastChart.
+Конкретное пользовательское задание в Chromium здесь не воспроизведено.
+
+Решение: новые снимки forecasting.forecast.chart получают shared_chart
+forecast/1 из frozen среза. Общий ForecastChart используется экраном и
+печатью: print задаёт ширину, высоту plot frame и шрифт 300ppi явно,
+без увеличения экранного SVG, повторного fit науки, обрезки или уменьшения
+шрифтов. buildRows, история/мост/прогноз/интервал/аномалии общие.
+View-scoped builder identity visual_exports/10:forecast/1 создаёт новый input;
+остальные виды сохраняют /10. Исторические snapshots не переписываются.
+
+TDD: два Python RED, затем GREEN. Renderer RED: три профильных assertion
+FAIL на исходном presenter, затем четыре Jest PASS. Compiled SSR трёх
+профилей PASS: сохранность source, детерминизм, фиксированный шрифт,
+две отрицательные проверки. Renderer TypeScript build PASS.
+Новые тесты включены в существующий svis-modeling. Native oracle использует
+screen aspect 926x468, диагностирует старую SVG-ветку и требует успешную
+новую форму во всех трёх профилях, включая figure.
+
+AUTH00: все 687 entries побайтно равны базе; новые URL/guards/SQL отсутствуют.
+Actual check_routes PASS: 293 API / 297 bindings / 687 entries, added/missing[].
+Полные итоговые статусы HTTP/ARP08/INDEX — verification.json и protocols.
+
+Ограничения: штатный Chromium143/build1200 не загрузился (ECONNRESET),
+native/VM/content acceptance не заявлены. Обе production web builds
+остановились на отсутствующем next в неполном task runtime; полный Jest,
+Node22 default local_gates и GitHub CI нового SHA не заявлены.
+До полного GREEN и native UI-приёмки поставка является кандидатом.
+
+ZIP только changed/new данной задачи; состав scripts/forecast_chart_fit/files.txt.
+Полный регламент/команды VM: docs/forecast-chart-fit/vm.md. Нужен coherent
+rebuild API/web/renderer из одного нового clean committed SHA после CI.
+Новых DDL/ENV/access/CU нет; старые jobs/uncertain/holds и rollback baseline
+сохраняются. Начисления/выдачи/сбросы и извлечение секретов не выполнялись.
+
+Финал: 32 Python, 24 real HTTP lifecycle и 4 Jest SSR теста PASS;
+compiled SSR трёх профилей PASS. AUTH00 temporary INDEX PASS 613 surfaces,
+основной INDEX сохранён; ARP08 PASS 7 routes/32 schemas/40 SQL.
+Bash-синтаксис 28 VM-блоков PASS, сами блоки не выполнялись.
+Все 687 entries inventory равны базе. Native и полные web builds остаются
+неподтверждёнными по указанным ограничениям; ZIP не является VM-сертификатом.

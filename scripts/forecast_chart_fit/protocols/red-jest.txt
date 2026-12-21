@@ -1,0 +1,54 @@
+FAIL scripts/forecast_chart_fit/layout.test.tsx (38.804 s)
+  ● forecast print reflows a4-portrait from frozen facts at fixed font size
+
+    expect(received).toBeNull()
+
+    Received: "unknown shared chart"
+
+       7 | test.each(['a4-portrait','a4-landscape','figure-landscape'])('forecast print reflows %s from frozen facts at fixed font size',profileId=>{
+       8 |  const section={kind:'recharts_svg',shared_chart:{kind:'forecast/1',data}};const before=JSON.stringify(section);
+    >  9 |  expect(validateSharedSection(section)).toBeNull();
+         |                                         ^
+      10 |  const html=renderToStaticMarkup(<SharedPrintSection section={section} width={2100} layout={{pageHeight:1500,single:true,profileId}}/>);
+      11 |  expect(html).toContain('width="2100"');expect(html).toContain(`height="${profileId==="figure-landscape"?420:Math.round(1500*.375)-2*PRINT_TYPE_SCALE.small*1.25}"`);
+      12 |  expect(html).toContain('recharts-line-curve');expect(html).toContain('recharts-area');expect(html).toContain('Fixture');
+
+      at scripts/forecast_chart_fit/layout.test.tsx:9:41
+
+  ● forecast print reflows a4-landscape from frozen facts at fixed font size
+
+    expect(received).toBeNull()
+
+    Received: "unknown shared chart"
+
+       7 | test.each(['a4-portrait','a4-landscape','figure-landscape'])('forecast print reflows %s from frozen facts at fixed font size',profileId=>{
+       8 |  const section={kind:'recharts_svg',shared_chart:{kind:'forecast/1',data}};const before=JSON.stringify(section);
+    >  9 |  expect(validateSharedSection(section)).toBeNull();
+         |                                         ^
+      10 |  const html=renderToStaticMarkup(<SharedPrintSection section={section} width={2100} layout={{pageHeight:1500,single:true,profileId}}/>);
+      11 |  expect(html).toContain('width="2100"');expect(html).toContain(`height="${profileId==="figure-landscape"?420:Math.round(1500*.375)-2*PRINT_TYPE_SCALE.small*1.25}"`);
+      12 |  expect(html).toContain('recharts-line-curve');expect(html).toContain('recharts-area');expect(html).toContain('Fixture');
+
+      at scripts/forecast_chart_fit/layout.test.tsx:9:41
+
+  ● forecast print reflows figure-landscape from frozen facts at fixed font size
+
+    expect(received).toBeNull()
+
+    Received: "unknown shared chart"
+
+       7 | test.each(['a4-portrait','a4-landscape','figure-landscape'])('forecast print reflows %s from frozen facts at fixed font size',profileId=>{
+       8 |  const section={kind:'recharts_svg',shared_chart:{kind:'forecast/1',data}};const before=JSON.stringify(section);
+    >  9 |  expect(validateSharedSection(section)).toBeNull();
+         |                                         ^
+      10 |  const html=renderToStaticMarkup(<SharedPrintSection section={section} width={2100} layout={{pageHeight:1500,single:true,profileId}}/>);
+      11 |  expect(html).toContain('width="2100"');expect(html).toContain(`height="${profileId==="figure-landscape"?420:Math.round(1500*.375)-2*PRINT_TYPE_SCALE.small*1.25}"`);
+      12 |  expect(html).toContain('recharts-line-curve');expect(html).toContain('recharts-area');expect(html).toContain('Fixture');
+
+      at scripts/forecast_chart_fit/layout.test.tsx:9:41
+
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 1 passed, 4 total
+Snapshots:   0 total
+Time:        39.742 s
+Ran all test suites.

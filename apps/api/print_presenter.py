@@ -96,6 +96,8 @@ def prepare_shared_snapshot(snapshot: dict[str, Any], data: dict[str, Any]) -> d
             selected = (out.get("selection") or {}).get("values", {}).get("entity")
             if isinstance(selected, str):
                 section.setdefault("notes", []).append("Показанные сущности: " + (selected or "не выбраны") + ". Таблица экспорта содержит полный сохранённый панельный прогноз.")
+        if out.get("view_id") == "forecasting.forecast.chart":
+            section["shared_chart"] = {"kind": "forecast/1", "data": deepcopy(data)}
         if kind == "html_table":
             table = _table(data)
             if table is not None:

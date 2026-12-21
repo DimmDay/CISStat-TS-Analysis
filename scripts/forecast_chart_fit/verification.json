@@ -1,0 +1,25 @@
+{
+  "base": "93fabf47a73a022e0a0cb6d15c970f4758be7152",
+  "status": "candidate_pending_native_and_full_CI",
+  "python_tests": 32,
+  "http_lifecycle_tests": 24,
+  "jest_ssr_tests": 4,
+  "compiled_ssr_profiles": 3,
+  "renderer_typescript_build": "PASS",
+  "actual_routes": {
+    "api": 293,
+    "bindings": 297,
+    "entries": 687,
+    "added": [],
+    "missing": []
+  },
+  "inventory_entries_equal_to_base": true,
+  "index_parity": "PASS 613 discovery surfaces; real index preserved",
+  "arp08": "PASS 7 HTTP routes / 32 schemas / 40 SQL",
+  "vm_bash_syntax": "PASS 28 blocks",
+  "native_png": "BLOCKED: official Playwright Chromium1200 download ECONNRESET; actual failed user PNG not reproduced in Chromium",
+  "web_builds": "BLOCKED: Next.js unavailable in incomplete runtime; both attempts exit127",
+  "full_default_gates_and_full_jest": "NOT RUN",
+  "vm_actions": false,
+  "commit_push": false
+}

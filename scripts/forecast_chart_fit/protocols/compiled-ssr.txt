@@ -1,0 +1,4 @@
+{"profileId":"figure-landscape","passed":true,"oldSvgHeight":1069.425485961123,"newPlotHeight":420,"boundary":"compiled SSR, not native layout"}
+{"profileId":"a4-portrait","passed":true,"oldSvgHeight":1109.8574514038876,"newPlotHeight":1227.4583333333333,"boundary":"compiled SSR, not native layout"}
+{"profileId":"a4-landscape","passed":true,"oldSvgHeight":1629.4082073434124,"newPlotHeight":841.4583333333334,"boundary":"compiled SSR, not native layout"}
+PASS 3 profiles, deterministic SSR, immutable source, 2 negative controls

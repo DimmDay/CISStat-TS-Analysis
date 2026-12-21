@@ -158,7 +158,7 @@ def build_print_identity(
         # Версии представления/сборщика/раскладки.
         "caption_facts": dict(caption_facts or {}),
         "presentation_version": PRINT_SNAPSHOT_SCHEMA_VERSION,
-        "builder_version": PRINT_IDENTITY_BUILDER_VERSION,
+        "builder_version": (PRINT_IDENTITY_BUILDER_VERSION + ":forecast/1" if view_id == "forecasting.forecast.chart" else PRINT_IDENTITY_BUILDER_VERSION),
         "layout_version": (
             f"pgv.science_sheet/1:pgv.print_presenter/2:{PLATFORM_NOTICE_VERSION}:{load_print_schema()['schema_version']}:{profile_id}"
         ),

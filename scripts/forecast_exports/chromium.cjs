@@ -19,17 +19,37 @@ async function main(){
   for(const name of files){
    const payload=JSON.parse(fs.readFileSync(path.join(dir,name),'utf8')),before=JSON.stringify(payload);
    assert.deepEqual(core.validateRenderPayload(payload).violations,[],name+' wire');
+   if(payload.snapshot.view_id==='forecasting.forecast.chart') {
+    // Execute the preserved historical SVG branch on the same frozen facts.
+    // Only the new shared projection is removed, never the scientific source.
+    const legacy=JSON.parse(before);
+    delete legacy.snapshot.display.sections[0].shared_chart;
+    delete legacy.sections[0].shared_chart;
+    await page.setContent(core.buildPrintHtml(legacy,1,1));await page.evaluate(()=>document.fonts.ready);
+    let refused=false;
+    try {await page.evaluate(paginatePassportDocument,{maxPages:20});}
+    catch(e){if(!/render_content_overflow/.test(String(e)))throw e;refused=true;}
+    console.log(JSON.stringify({name,legacyForecastOverflow:refused}));
+    // This is diagnostic evidence, not an expectation that arbitrary old
+    // metadata must fail. The new form below must pass ALL three profiles.
+   }
    await page.setContent(core.buildPrintHtml(payload,1,1));await page.evaluate(()=>document.fonts.ready);
    let plan;
    try { plan=await page.evaluate(paginatePassportDocument,{maxPages:20}); }
    catch(error){
     const code=/export_too_large/.test(String(error))?'export_too_large':/render_content_overflow/.test(String(error))?'render_content_overflow':null;
-    if(payload.snapshot.print.profile_id!=='figure-landscape'||!code)throw error;
+    if(payload.snapshot.view_id==='forecasting.forecast.chart'||payload.snapshot.print.profile_id!=='figure-landscape'||!code)throw error;
     // The compact figure can honestly refuse a whole scientific sheet at
     // platform font/page budgets. A4 refusals are always failures here.
     report.cases.push({name,passed:true,expected_refusal:code});console.log(JSON.stringify(report.cases.at(-1)));continue;
    }
    assert.ok(plan.pages.length>0&&plan.pages.length<=20,name+' page budget');
+   if(payload.snapshot.view_id==='forecasting.forecast.chart') {
+    assert.equal(payload.sections[0].shared_chart.kind,'forecast/1');
+    const plot=page.locator('#'+plan.pages[0].surface_id+' [data-testid="forecast-chart"] svg.recharts-surface');
+    const box=await plot.boundingBox();assert.ok(box&&box.width>1900&&box.height>300,'full width reflowed forecast');
+    assert.equal(await page.locator('#'+plan.pages[0].surface_id+' [data-testid="frozen-svg-print-width"]').count(),0,'no screen SVG magnification');
+   }
    const images=[];
    for(const planned of plan.pages){
     const surface=page.locator('#'+planned.surface_id);

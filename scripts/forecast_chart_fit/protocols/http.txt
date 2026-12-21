@@ -1,0 +1,413 @@
+test_forecasting_accuracy_metrics_a4_landscape (tests.api.test_forecast_exports.ForecastExports.test_forecasting_accuracy_metrics_a4_landscape) ... ERROR
+test_forecasting_accuracy_metrics_a4_portrait (tests.api.test_forecast_exports.ForecastExports.test_forecasting_accuracy_metrics_a4_portrait) ... ERROR
+test_forecasting_accuracy_metrics_figure_landscape (tests.api.test_forecast_exports.ForecastExports.test_forecasting_accuracy_metrics_figure_landscape) ... ERROR
+test_forecasting_forecast_chart_a4_landscape (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_chart_a4_landscape) ... ERROR
+test_forecasting_forecast_chart_a4_portrait (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_chart_a4_portrait) ... ERROR
+test_forecasting_forecast_chart_figure_landscape (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_chart_figure_landscape) ... ERROR
+test_forecasting_forecast_comparison_a4_landscape (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_comparison_a4_landscape) ... ERROR
+test_forecasting_forecast_comparison_a4_portrait (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_comparison_a4_portrait) ... ERROR
+test_forecasting_forecast_comparison_figure_landscape (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_comparison_figure_landscape) ... ERROR
+test_forecasting_forecast_panel_chart_a4_landscape (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_panel_chart_a4_landscape) ... ERROR
+test_forecasting_forecast_panel_chart_a4_portrait (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_panel_chart_a4_portrait) ... ERROR
+test_forecasting_forecast_panel_chart_figure_landscape (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_panel_chart_figure_landscape) ... ERROR
+test_forecasting_forecast_panel_table_a4_landscape (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_panel_table_a4_landscape) ... ERROR
+test_forecasting_forecast_panel_table_a4_portrait (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_panel_table_a4_portrait) ... ERROR
+test_forecasting_forecast_panel_table_figure_landscape (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_panel_table_figure_landscape) ... ERROR
+test_forecasting_forecast_sensitivity_a4_landscape (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_sensitivity_a4_landscape) ... ERROR
+test_forecasting_forecast_sensitivity_a4_portrait (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_sensitivity_a4_portrait) ... ERROR
+test_forecasting_forecast_sensitivity_figure_landscape (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_sensitivity_figure_landscape) ... ERROR
+test_forecasting_monitoring_d12_a4_landscape (tests.api.test_forecast_exports.ForecastExports.test_forecasting_monitoring_d12_a4_landscape) ... ERROR
+test_forecasting_monitoring_d12_a4_portrait (tests.api.test_forecast_exports.ForecastExports.test_forecasting_monitoring_d12_a4_portrait) ... ERROR
+test_forecasting_monitoring_d12_figure_landscape (tests.api.test_forecast_exports.ForecastExports.test_forecasting_monitoring_d12_figure_landscape) ... ERROR
+test_selected_saved_forecast_and_sensitivity_share_the_detail_response (tests.api.test_forecast_exports.ForecastHistoryBinding.test_selected_saved_forecast_and_sensitivity_share_the_detail_response) ... ERROR
+test_protected_worker_publication (tests.api.test_forecast_exports.ForecastPublication.test_protected_worker_publication) ... ERROR
+test_two_page_zip (tests.api.test_forecast_exports.ForecastPublication.test_two_page_zip) ... ERROR
+
+======================================================================
+ERROR: test_forecasting_accuracy_metrics_a4_landscape (tests.api.test_forecast_exports.ForecastExports.test_forecasting_accuracy_metrics_a4_landscape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/tests/api/test_svis09_export_binding_http.py", line 85, in setUp
+    from apps.api.main import app
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/main.py", line 49, in <module>
+    from apps.api.routers import logs, authentication, api_keys, demo
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/routers/demo.py", line 10, in <module>
+    from apps.api.authentication.demo import (
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/demo.py", line 17, in <module>
+    from .credentials import normalize_login
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/credentials.py", line 7, in <module>
+    from argon2 import PasswordHasher, Type, extract_parameters
+ModuleNotFoundError: No module named 'argon2'
+
+======================================================================
+ERROR: test_forecasting_accuracy_metrics_a4_portrait (tests.api.test_forecast_exports.ForecastExports.test_forecasting_accuracy_metrics_a4_portrait)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/tests/api/test_svis09_export_binding_http.py", line 85, in setUp
+    from apps.api.main import app
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/main.py", line 49, in <module>
+    from apps.api.routers import logs, authentication, api_keys, demo
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/routers/demo.py", line 10, in <module>
+    from apps.api.authentication.demo import (
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/demo.py", line 17, in <module>
+    from .credentials import normalize_login
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/credentials.py", line 7, in <module>
+    from argon2 import PasswordHasher, Type, extract_parameters
+ModuleNotFoundError: No module named 'argon2'
+
+======================================================================
+ERROR: test_forecasting_accuracy_metrics_figure_landscape (tests.api.test_forecast_exports.ForecastExports.test_forecasting_accuracy_metrics_figure_landscape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/tests/api/test_svis09_export_binding_http.py", line 85, in setUp
+    from apps.api.main import app
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/main.py", line 49, in <module>
+    from apps.api.routers import logs, authentication, api_keys, demo
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/routers/demo.py", line 10, in <module>
+    from apps.api.authentication.demo import (
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/demo.py", line 17, in <module>
+    from .credentials import normalize_login
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/credentials.py", line 7, in <module>
+    from argon2 import PasswordHasher, Type, extract_parameters
+ModuleNotFoundError: No module named 'argon2'
+
+======================================================================
+ERROR: test_forecasting_forecast_chart_a4_landscape (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_chart_a4_landscape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/tests/api/test_svis09_export_binding_http.py", line 85, in setUp
+    from apps.api.main import app
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/main.py", line 49, in <module>
+    from apps.api.routers import logs, authentication, api_keys, demo
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/routers/demo.py", line 10, in <module>
+    from apps.api.authentication.demo import (
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/demo.py", line 17, in <module>
+    from .credentials import normalize_login
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/credentials.py", line 7, in <module>
+    from argon2 import PasswordHasher, Type, extract_parameters
+ModuleNotFoundError: No module named 'argon2'
+
+======================================================================
+ERROR: test_forecasting_forecast_chart_a4_portrait (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_chart_a4_portrait)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/tests/api/test_svis09_export_binding_http.py", line 85, in setUp
+    from apps.api.main import app
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/main.py", line 49, in <module>
+    from apps.api.routers import logs, authentication, api_keys, demo
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/routers/demo.py", line 10, in <module>
+    from apps.api.authentication.demo import (
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/demo.py", line 17, in <module>
+    from .credentials import normalize_login
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/credentials.py", line 7, in <module>
+    from argon2 import PasswordHasher, Type, extract_parameters
+ModuleNotFoundError: No module named 'argon2'
+
+======================================================================
+ERROR: test_forecasting_forecast_chart_figure_landscape (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_chart_figure_landscape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/tests/api/test_svis09_export_binding_http.py", line 85, in setUp
+    from apps.api.main import app
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/main.py", line 49, in <module>
+    from apps.api.routers import logs, authentication, api_keys, demo
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/routers/demo.py", line 10, in <module>
+    from apps.api.authentication.demo import (
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/demo.py", line 17, in <module>
+    from .credentials import normalize_login
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/credentials.py", line 7, in <module>
+    from argon2 import PasswordHasher, Type, extract_parameters
+ModuleNotFoundError: No module named 'argon2'
+
+======================================================================
+ERROR: test_forecasting_forecast_comparison_a4_landscape (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_comparison_a4_landscape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/tests/api/test_svis09_export_binding_http.py", line 85, in setUp
+    from apps.api.main import app
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/main.py", line 49, in <module>
+    from apps.api.routers import logs, authentication, api_keys, demo
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/routers/demo.py", line 10, in <module>
+    from apps.api.authentication.demo import (
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/demo.py", line 17, in <module>
+    from .credentials import normalize_login
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/credentials.py", line 7, in <module>
+    from argon2 import PasswordHasher, Type, extract_parameters
+ModuleNotFoundError: No module named 'argon2'
+
+======================================================================
+ERROR: test_forecasting_forecast_comparison_a4_portrait (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_comparison_a4_portrait)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/tests/api/test_svis09_export_binding_http.py", line 85, in setUp
+    from apps.api.main import app
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/main.py", line 49, in <module>
+    from apps.api.routers import logs, authentication, api_keys, demo
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/routers/demo.py", line 10, in <module>
+    from apps.api.authentication.demo import (
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/demo.py", line 17, in <module>
+    from .credentials import normalize_login
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/credentials.py", line 7, in <module>
+    from argon2 import PasswordHasher, Type, extract_parameters
+ModuleNotFoundError: No module named 'argon2'
+
+======================================================================
+ERROR: test_forecasting_forecast_comparison_figure_landscape (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_comparison_figure_landscape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/tests/api/test_svis09_export_binding_http.py", line 85, in setUp
+    from apps.api.main import app
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/main.py", line 49, in <module>
+    from apps.api.routers import logs, authentication, api_keys, demo
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/routers/demo.py", line 10, in <module>
+    from apps.api.authentication.demo import (
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/demo.py", line 17, in <module>
+    from .credentials import normalize_login
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/credentials.py", line 7, in <module>
+    from argon2 import PasswordHasher, Type, extract_parameters
+ModuleNotFoundError: No module named 'argon2'
+
+======================================================================
+ERROR: test_forecasting_forecast_panel_chart_a4_landscape (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_panel_chart_a4_landscape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/tests/api/test_svis09_export_binding_http.py", line 85, in setUp
+    from apps.api.main import app
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/main.py", line 49, in <module>
+    from apps.api.routers import logs, authentication, api_keys, demo
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/routers/demo.py", line 10, in <module>
+    from apps.api.authentication.demo import (
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/demo.py", line 17, in <module>
+    from .credentials import normalize_login
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/credentials.py", line 7, in <module>
+    from argon2 import PasswordHasher, Type, extract_parameters
+ModuleNotFoundError: No module named 'argon2'
+
+======================================================================
+ERROR: test_forecasting_forecast_panel_chart_a4_portrait (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_panel_chart_a4_portrait)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/tests/api/test_svis09_export_binding_http.py", line 85, in setUp
+    from apps.api.main import app
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/main.py", line 49, in <module>
+    from apps.api.routers import logs, authentication, api_keys, demo
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/routers/demo.py", line 10, in <module>
+    from apps.api.authentication.demo import (
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/demo.py", line 17, in <module>
+    from .credentials import normalize_login
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/credentials.py", line 7, in <module>
+    from argon2 import PasswordHasher, Type, extract_parameters
+ModuleNotFoundError: No module named 'argon2'
+
+======================================================================
+ERROR: test_forecasting_forecast_panel_chart_figure_landscape (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_panel_chart_figure_landscape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/tests/api/test_svis09_export_binding_http.py", line 85, in setUp
+    from apps.api.main import app
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/main.py", line 49, in <module>
+    from apps.api.routers import logs, authentication, api_keys, demo
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/routers/demo.py", line 10, in <module>
+    from apps.api.authentication.demo import (
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/demo.py", line 17, in <module>
+    from .credentials import normalize_login
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/credentials.py", line 7, in <module>
+    from argon2 import PasswordHasher, Type, extract_parameters
+ModuleNotFoundError: No module named 'argon2'
+
+======================================================================
+ERROR: test_forecasting_forecast_panel_table_a4_landscape (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_panel_table_a4_landscape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/tests/api/test_svis09_export_binding_http.py", line 85, in setUp
+    from apps.api.main import app
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/main.py", line 49, in <module>
+    from apps.api.routers import logs, authentication, api_keys, demo
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/routers/demo.py", line 10, in <module>
+    from apps.api.authentication.demo import (
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/demo.py", line 17, in <module>
+    from .credentials import normalize_login
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/credentials.py", line 7, in <module>
+    from argon2 import PasswordHasher, Type, extract_parameters
+ModuleNotFoundError: No module named 'argon2'
+
+======================================================================
+ERROR: test_forecasting_forecast_panel_table_a4_portrait (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_panel_table_a4_portrait)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/tests/api/test_svis09_export_binding_http.py", line 85, in setUp
+    from apps.api.main import app
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/main.py", line 49, in <module>
+    from apps.api.routers import logs, authentication, api_keys, demo
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/routers/demo.py", line 10, in <module>
+    from apps.api.authentication.demo import (
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/demo.py", line 17, in <module>
+    from .credentials import normalize_login
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/credentials.py", line 7, in <module>
+    from argon2 import PasswordHasher, Type, extract_parameters
+ModuleNotFoundError: No module named 'argon2'
+
+======================================================================
+ERROR: test_forecasting_forecast_panel_table_figure_landscape (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_panel_table_figure_landscape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/tests/api/test_svis09_export_binding_http.py", line 85, in setUp
+    from apps.api.main import app
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/main.py", line 49, in <module>
+    from apps.api.routers import logs, authentication, api_keys, demo
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/routers/demo.py", line 10, in <module>
+    from apps.api.authentication.demo import (
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/demo.py", line 17, in <module>
+    from .credentials import normalize_login
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/credentials.py", line 7, in <module>
+    from argon2 import PasswordHasher, Type, extract_parameters
+ModuleNotFoundError: No module named 'argon2'
+
+======================================================================
+ERROR: test_forecasting_forecast_sensitivity_a4_landscape (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_sensitivity_a4_landscape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/tests/api/test_svis09_export_binding_http.py", line 85, in setUp
+    from apps.api.main import app
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/main.py", line 49, in <module>
+    from apps.api.routers import logs, authentication, api_keys, demo
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/routers/demo.py", line 10, in <module>
+    from apps.api.authentication.demo import (
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/demo.py", line 17, in <module>
+    from .credentials import normalize_login
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/credentials.py", line 7, in <module>
+    from argon2 import PasswordHasher, Type, extract_parameters
+ModuleNotFoundError: No module named 'argon2'
+
+======================================================================
+ERROR: test_forecasting_forecast_sensitivity_a4_portrait (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_sensitivity_a4_portrait)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/tests/api/test_svis09_export_binding_http.py", line 85, in setUp
+    from apps.api.main import app
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/main.py", line 49, in <module>
+    from apps.api.routers import logs, authentication, api_keys, demo
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/routers/demo.py", line 10, in <module>
+    from apps.api.authentication.demo import (
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/demo.py", line 17, in <module>
+    from .credentials import normalize_login
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/credentials.py", line 7, in <module>
+    from argon2 import PasswordHasher, Type, extract_parameters
+ModuleNotFoundError: No module named 'argon2'
+
+======================================================================
+ERROR: test_forecasting_forecast_sensitivity_figure_landscape (tests.api.test_forecast_exports.ForecastExports.test_forecasting_forecast_sensitivity_figure_landscape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/tests/api/test_svis09_export_binding_http.py", line 85, in setUp
+    from apps.api.main import app
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/main.py", line 49, in <module>
+    from apps.api.routers import logs, authentication, api_keys, demo
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/routers/demo.py", line 10, in <module>
+    from apps.api.authentication.demo import (
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/demo.py", line 17, in <module>
+    from .credentials import normalize_login
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/credentials.py", line 7, in <module>
+    from argon2 import PasswordHasher, Type, extract_parameters
+ModuleNotFoundError: No module named 'argon2'
+
+======================================================================
+ERROR: test_forecasting_monitoring_d12_a4_landscape (tests.api.test_forecast_exports.ForecastExports.test_forecasting_monitoring_d12_a4_landscape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/tests/api/test_svis09_export_binding_http.py", line 85, in setUp
+    from apps.api.main import app
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/main.py", line 49, in <module>
+    from apps.api.routers import logs, authentication, api_keys, demo
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/routers/demo.py", line 10, in <module>
+    from apps.api.authentication.demo import (
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/demo.py", line 17, in <module>
+    from .credentials import normalize_login
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/credentials.py", line 7, in <module>
+    from argon2 import PasswordHasher, Type, extract_parameters
+ModuleNotFoundError: No module named 'argon2'
+
+======================================================================
+ERROR: test_forecasting_monitoring_d12_a4_portrait (tests.api.test_forecast_exports.ForecastExports.test_forecasting_monitoring_d12_a4_portrait)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/tests/api/test_svis09_export_binding_http.py", line 85, in setUp
+    from apps.api.main import app
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/main.py", line 49, in <module>
+    from apps.api.routers import logs, authentication, api_keys, demo
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/routers/demo.py", line 10, in <module>
+    from apps.api.authentication.demo import (
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/demo.py", line 17, in <module>
+    from .credentials import normalize_login
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/credentials.py", line 7, in <module>
+    from argon2 import PasswordHasher, Type, extract_parameters
+ModuleNotFoundError: No module named 'argon2'
+
+======================================================================
+ERROR: test_forecasting_monitoring_d12_figure_landscape (tests.api.test_forecast_exports.ForecastExports.test_forecasting_monitoring_d12_figure_landscape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/tests/api/test_svis09_export_binding_http.py", line 85, in setUp
+    from apps.api.main import app
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/main.py", line 49, in <module>
+    from apps.api.routers import logs, authentication, api_keys, demo
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/routers/demo.py", line 10, in <module>
+    from apps.api.authentication.demo import (
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/demo.py", line 17, in <module>
+    from .credentials import normalize_login
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/credentials.py", line 7, in <module>
+    from argon2 import PasswordHasher, Type, extract_parameters
+ModuleNotFoundError: No module named 'argon2'
+
+======================================================================
+ERROR: test_selected_saved_forecast_and_sensitivity_share_the_detail_response (tests.api.test_forecast_exports.ForecastHistoryBinding.test_selected_saved_forecast_and_sensitivity_share_the_detail_response)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/tests/api/test_svis09_export_binding_http.py", line 85, in setUp
+    from apps.api.main import app
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/main.py", line 49, in <module>
+    from apps.api.routers import logs, authentication, api_keys, demo
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/routers/demo.py", line 10, in <module>
+    from apps.api.authentication.demo import (
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/demo.py", line 17, in <module>
+    from .credentials import normalize_login
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/credentials.py", line 7, in <module>
+    from argon2 import PasswordHasher, Type, extract_parameters
+ModuleNotFoundError: No module named 'argon2'
+
+======================================================================
+ERROR: test_protected_worker_publication (tests.api.test_forecast_exports.ForecastPublication.test_protected_worker_publication)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/tests/api/test_svis09_export_binding_http.py", line 85, in setUp
+    from apps.api.main import app
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/main.py", line 49, in <module>
+    from apps.api.routers import logs, authentication, api_keys, demo
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/routers/demo.py", line 10, in <module>
+    from apps.api.authentication.demo import (
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/demo.py", line 17, in <module>
+    from .credentials import normalize_login
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/credentials.py", line 7, in <module>
+    from argon2 import PasswordHasher, Type, extract_parameters
+ModuleNotFoundError: No module named 'argon2'
+
+======================================================================
+ERROR: test_two_page_zip (tests.api.test_forecast_exports.ForecastPublication.test_two_page_zip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/tests/api/test_svis09_export_binding_http.py", line 85, in setUp
+    from apps.api.main import app
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/main.py", line 49, in <module>
+    from apps.api.routers import logs, authentication, api_keys, demo
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/routers/demo.py", line 10, in <module>
+    from apps.api.authentication.demo import (
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/demo.py", line 17, in <module>
+    from .credentials import normalize_login
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/apps/api/authentication/credentials.py", line 7, in <module>
+    from argon2 import PasswordHasher, Type, extract_parameters
+ModuleNotFoundError: No module named 'argon2'
+
+----------------------------------------------------------------------
+Ran 24 tests in 19.962s
+
+FAILED (errors=24)
