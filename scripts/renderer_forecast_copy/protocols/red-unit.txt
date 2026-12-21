@@ -1,0 +1,16 @@
+test_complete_table_and_honest_truncation_without_source_mutation (tests.unit.test_forecast_print.ForecastPrint.test_complete_table_and_honest_truncation_without_source_mutation) ... ok
+test_new_print_catalog_is_in_deployed_api_web_and_renderer_builds (tests.unit.test_forecast_print.ForecastPrint.test_new_print_catalog_is_in_deployed_api_web_and_renderer_builds) ... ok
+test_renderer_compiler_copies_each_shared_chart_component (tests.unit.test_forecast_print.ForecastPrint.test_renderer_compiler_copies_each_shared_chart_component) ... FAIL
+
+======================================================================
+FAIL: test_renderer_compiler_copies_each_shared_chart_component (tests.unit.test_forecast_print.ForecastPrint.test_renderer_compiler_copies_each_shared_chart_component)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/CISStat-TS-Analysis/tests/unit/test_forecast_print.py", line 51, in test_renderer_compiler_copies_each_shared_chart_component
+    self.assertTrue((staged/target).is_file(),f'compiler COPY does not provide {target} imported by {presenter}')
+AssertionError: False is not true : compiler COPY does not provide packages/ui/print/../components/ForecastChart.tsx imported by packages/ui/print/sharedPrintPresenter.tsx
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.205s
+
+FAILED (failures=1)

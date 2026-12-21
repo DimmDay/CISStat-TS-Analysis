@@ -1,0 +1,8 @@
+test_complete_table_and_honest_truncation_without_source_mutation (tests.unit.test_forecast_print.ForecastPrint.test_complete_table_and_honest_truncation_without_source_mutation) ... ok
+test_new_print_catalog_is_in_deployed_api_web_and_renderer_builds (tests.unit.test_forecast_print.ForecastPrint.test_new_print_catalog_is_in_deployed_api_web_and_renderer_builds) ... ok
+test_renderer_compiler_copies_each_shared_chart_component (tests.unit.test_forecast_print.ForecastPrint.test_renderer_compiler_copies_each_shared_chart_component) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.195s
+
+OK

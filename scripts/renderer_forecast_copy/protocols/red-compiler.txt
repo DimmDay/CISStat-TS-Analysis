@@ -1,0 +1,1 @@
+../renderer-compiler-red/packages/ui/print/sharedPrintPresenter.tsx(1,29): error TS2307: Cannot find module '../components/ForecastChart' or its corresponding type declarations.

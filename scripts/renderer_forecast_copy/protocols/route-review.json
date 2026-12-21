@@ -1,0 +1,8 @@
+{
+  "entries_equal_to_base": true,
+  "entries": 687,
+  "changed_source_fingerprints": [
+    "apps/print-renderer/build/Dockerfile",
+    "tests/unit/test_forecast_print.py"
+  ]
+}

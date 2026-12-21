@@ -277,3 +277,49 @@ apps/*); GitHub CI нового SHA и VM-приёмка не заявлены (
 ZIP только changed/new данной задачи: scripts/forecast_oracle_fix/files.txt.
 Изменения образов на VM НЕ требуются. Начисления/выдачи/сбросы и извлечение
 секретов не выполнялись; rollback baseline сохраняется.
+
+---
+
+## Task ID: Renderer ForecastChart COPY — 21.12.2026
+
+База38ccc62b067737433ffa9af35ddbf8816f2d4976. Гипотеза коллеги подтверждена
+по фактическому логу VM bundle regular-38ccc62b-20261221T114728Z:
+compiler tsc TS2307 в sharedPrintPresenter.tsx(1,29), не найден
+../components/ForecastChart. Оператор подтвердил чистый main...origin/main.
+Файл есть в репозитории, но отсутствует среди compiler COPY Dockerfile.
+Прямые lib-импорты уже покрывает COPY packages/ui/lib/, Recharts — existing
+npm dependency. Директива use client к причине TS2307 не относится.
+
+Решение: одна COPY ForecastChart.tsx в compiler stage рядом с общими
+графическими компонентами. Pin Node24, runtime, browser, prune/load guard,
+научный код, transport, limits/guards/SQL/ENV не менялись.
+
+TDD: новый динамический asset-regression в существующем test_forecast_print
+проверяет реальные импорты shared presenter в реконструированном compiler
+filesystem. RED точно на отсутствии ForecastChart, затем GREEN3/3 tests.
+Реальный tsc5.9.3 на исходном COPY-наборе даёт ровно один TS2307, как VM;
+после одной COPY exit0, загрузка compiled rendererCore PASS. Полный Docker
+image build не заявлен: Docker engine здесь отсутствует. Первые host probes
+без playwright-core сохранены отдельно; после установки штатной1.57.0
+получены чистые RED/GREEN. Проверяемый runtime код после этого не менялся.
+
+Роуты/политики: все687 entries равны базе; reviewed fingerprints обновлены
+только у Dockerfile и расширенного unit. Actual check_routes/ARP08/AUTH00
+и INDEX-паритет — точные итоги в scripts/renderer_forecast_copy/protocols.
+Основной INDEX/refs не меняются, для snapshot-проверки отдельный INDEX.
+Новый unit уже входит в существующий svis-modeling Linux/Windows.
+
+Поставка только текущая дельта, files.txt, дизайн/инструкция и полный журнал;
+ZIP проходит exact members/CRC/source byte parity. Локальный review/staging,
+полные гейты, commit/push тимлида, новый зелёный CI, затем новый bundle и
+штатный coherent API/web/renderer rollout по одной команде. Неудачный bundle
+38ccc62b не переиспользуется; source на VM не патчился. Секреты не читались,
+VM mutations/commit/push/миграции/начисления/сбросы не выполнялись.
+
+Финал данной поставки: full AUTH00 PASS193.3s,69 unit tests,613 discovery
+surfaces с временным INDEX; основной INDEX сохранён. Actual check_routes
+293/297/687 added/missing[] и ARP08 7 routes/32 schemas/40 SQL PASS.
+Все687 entries равны базе; ровно2 reviewed fingerprints изменены.
+Новые/изменённые исходники после GREEN не менялись. Полная Docker-сборка,
+полный default local_gates/CI нового SHA и VM rollout выполняются далее
+тимлидом/оператором и этой host-проверкой не подменяются.

@@ -1,0 +1,7 @@
+../renderer-compiler-green/apps/print-renderer/src/renderWorker.ts(32,61): error TS2307: Cannot find module 'playwright-core' or its corresponding type declarations.
+../renderer-compiler-green/apps/print-renderer/src/renderWorker.ts(164,43): error TS2307: Cannot find module 'playwright-core' or its corresponding type declarations.
+../renderer-compiler-green/apps/print-renderer/src/renderWorker.ts(219,70): error TS2307: Cannot find module 'playwright-core' or its corresponding type declarations.
+../renderer-compiler-green/apps/print-renderer/src/renderWorker.ts(443,86): error TS2347: Untyped function calls may not accept type arguments.
+../renderer-compiler-green/apps/print-renderer/src/renderWorker.ts(443,180): error TS2347: Untyped function calls may not accept type arguments.
+../renderer-compiler-green/apps/print-renderer/src/renderWorker.ts(445,89): error TS2347: Untyped function calls may not accept type arguments.
+../renderer-compiler-green/apps/print-renderer/src/renderWorker.ts(445,184): error TS2347: Untyped function calls may not accept type arguments.

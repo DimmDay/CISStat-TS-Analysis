@@ -1,0 +1,9 @@
+{
+  "typescript": "5.9.3",
+  "react": "18.3.1",
+  "react-dom": "18.3.1",
+  "recharts": "2.15.4",
+  "@types/react": "18.3.31",
+  "@types/node": "22.20.1",
+  "playwright-core": "1.57.0"
+}

@@ -1,0 +1,6 @@
+Source: operator supplied VM output, 21.12.2026.
+VM checkout: 38ccc62b067737433ffa9af35ddbf8816f2d4976, main...origin/main clean.
+Bundle: /opt/cisstat/releases/regular-38ccc62b-20261221T114728Z
+Compiler step: tsc -p tsconfig.build.json
+../../packages/ui/print/sharedPrintPresenter.tsx(1,29): error TS2307: Cannot find module '../components/ForecastChart' or its corresponding type declarations.
+ForecastChart direct imports: recharts, ../lib/forecasting (type), ../lib/scientificModelingSource.
