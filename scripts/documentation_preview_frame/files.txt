@@ -1,0 +1,17 @@
+docs/auth00/inventory.json
+docs/auth00/policy_review.json
+docs/documentation-preview-frame/design.md
+docs/documentation-preview-frame/vm.md
+packages/ui/server/firstPartyProxy.test.ts
+packages/ui/server/firstPartyProxy.ts
+scripts/documentation_preview_frame/chromium.cjs
+scripts/documentation_preview_frame/files.txt
+scripts/documentation_preview_frame/pack_zip.py
+scripts/documentation_preview_frame/protocols/check-routes.txt
+scripts/documentation_preview_frame/protocols/gate-auth06-jest.txt
+scripts/documentation_preview_frame/protocols/green-jest.txt
+scripts/documentation_preview_frame/protocols/green-native.txt
+scripts/documentation_preview_frame/protocols/red-jest.txt
+scripts/documentation_preview_frame/protocols/red-native.txt
+scripts/documentation_preview_frame/verification.json
+worklog/worklog16.md

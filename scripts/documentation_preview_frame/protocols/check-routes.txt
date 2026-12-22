@@ -1,0 +1,5 @@
+# check_routes (AUTH-00) — routes untouched, 2026-12-22T08:45:22Z
+# env: fastapi==0.168.1 (CI parity, env lesson worklog16), env -u DATABASE_URL
+# command: python3 scripts/pgv_png_overflow/check_routes.py
+{"status": "ok", "actual_api": 293, "inventory_api": 293, "registry_bindings": 297, "inventory_entries": 687, "added": [], "missing": []}
+{"status": "ok", "added": ["api:POST:/v1/admin/resources/access-context", "api:POST:/v1/admin/resources/access-preview", "api:POST:/v1/admin/resources/diagnostics", "api:POST:/v1/admin/resources/lifecycle", "api:POST:/v1/documentation/runs/{run_id}/passport-sources/recover"], "removed": [], "existing_route_semantics_preserved": true, "response_change": "optional latest_job metadata per print revision; existing GET"}

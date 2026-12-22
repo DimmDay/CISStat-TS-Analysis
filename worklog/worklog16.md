@@ -376,3 +376,76 @@ docs/pgv-svis-controls/vm-release.md (regular_release/08_december_2026.md).
 Изменения DDL/ENV/access/CU/guard/transport отсутствуют. Docker images и VM
 не запускались, секреты с VM не получались, commit/push не выполнялись;
 uncertain/holds/production volumes и старые immutable документы сохраняются.
+
+---
+
+## Task ID: Documentation preview frame CSP — 22.12.2026
+
+База: dbe680f2fac8bf260ea9a6959c9b529348be5432 (main, синхронизация по
+прямой указанию тимлида). Commit/push и VM-действия не выполнялись.
+
+Дефект оператора: datasetup.ru/documentation, левая колонка «Документы»,
+правая панель «Предпросмотр» — внутри панели страница Chrome «Сайт
+datasetup.ru не позволяет установить соединение. ERR_BLOCKED_BY_RESPONSE»;
+скачивание файлов работает. Предпросмотр — DocumentPreview (DOCLOG-4):
+iframe sandbox="" → GET /v1/documentation/revisions/{id}/preview (§17,
+авторизованный серверный HTML: статический inline CSS, экранированный
+текст, НЕТ script/img/iframe), в проде — через first-party прокси
+оболочки (общий standalone/embedded обработчик).
+
+Корневая причина: прокси с AUTH-06 вешает на КАЖДЫЙ ответ CSP
+`default-src 'none'; frame-ancestors 'none'; sandbox`; frame-ancestors
+'none' запрещает встраивание любому предку, включая легитимный same-origin
+iframe — Chrome отказывает фрейм с ERR_BLOCKED_BY_RESPONSE; дополнительно
+default-src 'none' блокирует и inline <style> рендера. API и Caddy
+блокирующих заголовков не ставят. Дефект живёт в проде с AUTH-06 (11.2026);
+dev (прямой API, без прокси) не задет.
+
+Решение — одна точка: packages/ui/server/firstPartyProxy.ts. Маршрут
+GET /v1/documentation/revisions/{revision_id}/preview из
+proxy-routes.generated.json с upstream content-type text/html получает
+CSP `default-src 'none'; style-src 'unsafe-inline'; frame-ancestors
+'self'; sandbox` — встраивание только собственным origin оболочки,
+статический CSS §12.3/AC16, скрипты запрещены sandbox'ом. Все прочие
+ответы (включая не-HTML того же маршрута — uniform 404/503) сохраняют
+строгий CSP AUTH-06 без изменений. Роуты/SQL/ENV/политики/renderer/
+CSRF-гварды не тронуты; embedded получает фикс тем же общим обработчиком.
+
+TDD: нативный оракул scripts/documentation_preview_frame/chromium.cjs
+(playwright-core 1.57.0, Chromium 143.0.7499.4/build 1200 — та же сборка,
+что и CI; компилирует РЕАЛЬНЫЙ исходник прокси, upstream-stub + страница
+оболочки с sandboxed iframe) — --expect-blocked честно воспроизвёл отказ
+(net::ERR_BLOCKED_BY_RESPONSE при HTTP 200 и прод-CSP, текст документа
+невидим), --expect-allowed GREEN (200, текст виден, CSS применён
+rgb(29,78,216), CSP точечный, JSON-маршрут остаётся строгим). Юниты
+RED→GREEN в firstPartyProxy.test.ts (2 новых теста: CSP предпросмотра
+self+style-src+sandbox и сохранение строгого CSP везде остальному);
+RED снят на HEAD-исходнике прокси до фикса (протоколы scripts/
+documentation_preview_frame/protocols/: red-jest, red-native,
+green-jest, green-native).
+
+Гейты: check_routes exit0 — actual 293 / bindings 297 / entries 687,
+added/missing[] (второй статус-блок — информационный дрейф против
+старого frozen baseline: маршруты, добавленные последующими релизами,
+existing_route_semantics_preserved=true; из-за поставки добавленных/
+удалённых нет). Inventory --write: fingerprints ровно 2 обновлённых
+reviewed-источников + 2 добавленных (design.md, chromium.cjs); counts/
+entries/policies прежние, --check ok. test_auth00* 69 OK. Гейт auth06
+целиком: test_auth06* 3 OK, generate_proxy_routes --check ok (293),
+Jest-набор auth06 54/54. check_committed --target index во временном
+GIT_INDEX_FILE: ok, 613 discovery surfaces; sha256 реального INDEX
+до/после совпадает. typecheck:all exit0.
+
+Средовые уроки: fastapi песочницы 0.128.0 давал коллизию DiagnosticsResponse
+на OpenAPI (известный артефакт worklog16) — паритет CI fastapi==0.168.1;
+npm ci/requirements.txt/requirements-dev.txt + штатная установка
+Chromium 143.0.7499.4 выполнены по указанию тимлида.
+
+Ограничения: нативный host-оракул — не VM/production-акт; Docker-сборка,
+живой Chromium и UI-приёмка datasetup.ru — за штатным coherent release
+после commit/CI тимлида (содержимое меняется только в web; регламент
+VM: docs/documentation-preview-frame/vm.md). Поставка: ZIP только
+changed/new, files.txt scripts/documentation_preview_frame/files.txt,
+pack через arp08 validate_manifest + CRC/byte parity. Секреты не
+читались, commit/push не выполнялись; uncertain/holds/исторические
+документы сохраняются.

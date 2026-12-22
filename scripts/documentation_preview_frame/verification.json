@@ -1,0 +1,35 @@
+{
+  "task_id": "Documentation preview frame CSP",
+  "date": "2026-12-22",
+  "base": "dbe680f2fac8bf260ea9a6959c9b529348be5432",
+  "defect": "datasetup.ru/documentation «Документы» → «Предпросмотр»: ERR_BLOCKED_BY_RESPONSE (iframe sandbox=\"\" refused by CSP frame-ancestors 'none' of first-party proxy)",
+  "root_cause": "packages/ui/server/firstPartyProxy.ts (since AUTH-06) attached CSP default-src 'none'; frame-ancestors 'none'; sandbox to every proxied response, including the documentation preview HTML designed for same-origin embedding; inline <style> was additionally blocked by default-src 'none'",
+  "fix": "single change point firstPartyProxy.ts: GET /v1/documentation/revisions/{revision_id}/preview with upstream content-type text/html gets default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'self'; sandbox; every other response (incl. non-HTML of the same route) keeps the strict CSP",
+  "checks": {
+    "native_oracle": {
+      "browser": "Google Chrome for Testing 143.0.7499.4 (playwright-core 1.57.0, build 1200, same build as CI)",
+      "red": "protocols/red-native.txt — defect_reproduced=true, request_failed_error=net::ERR_BLOCKED_BY_RESPONSE, preview HTTP 200 with production CSP, frame text invisible",
+      "green": "protocols/green-native.txt — defect_fixed=true, preview 200, frame text visible, static CSS applied rgb(29,78,216), preview CSP frame-ancestors 'self'+sandbox, JSON route stays strict",
+      "boundary": "host-level oracle over the real proxy pipeline; not a VM/production acceptance act"
+    },
+    "unit_tdd": {
+      "red": "protocols/red-jest.txt — new CSP tests failed on pre-fix runtime (HEAD source)",
+      "green": "protocols/green-jest.txt — 15/15 passed"
+    },
+    "check_routes": "protocols/check-routes.txt — exit0; actual 293 / bindings 297 / entries 687, added=[] missing=[]; routes untouched",
+    "auth00_inventory": "inventory.py --write: fingerprints of exactly 2 updated reviewed sources + 2 added (design.md, chromium.cjs); counts/entries/policies unchanged; --check ok",
+    "auth00_units": "test_auth00*: 69 tests OK",
+    "auth06_gate": "test_auth06*: 3 OK; generate_proxy_routes.py --check ok (293); Jest auth06 set 54/54 (protocols/gate-auth06-jest.txt)",
+    "index_parity": "check_committed.py --target index in temporary GIT_INDEX_FILE: ok, 613 discovery surfaces; real INDEX sha256 identical before/after",
+    "typecheck": "npm run typecheck:all exit0 (embedded + standalone tsc --noEmit)"
+  },
+  "environment_lessons": [
+    "sandbox fastapi 0.128.0 → OpenAPI DiagnosticsResponse collision (known artifact, worklog16 env lessons); CI parity fastapi==0.168.1 used",
+    "standard deps installed per team lead instruction: npm ci, requirements.txt, requirements-dev.txt, Chromium via playwright-core official CDN"
+  ],
+  "honest_boundaries": [
+    "Docker image build and live datasetup.ru acceptance not performed here — coherent release per regular_release/08_december_2026.md after team lead commit/CI (web content only; docs/documentation-preview-frame/vm.md)",
+    "no commit/push, no VM actions, no secrets; uncertain/holds/historical documents untouched",
+    "Node v24.23.0 sandbox — production builds/Windows parity remain team lead/CI"
+  ]
+}

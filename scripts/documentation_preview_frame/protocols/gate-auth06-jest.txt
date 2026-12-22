@@ -1,0 +1,607 @@
+PASS packages/ui/components/auth19-login.test.tsx
+PASS packages/ui/components/arp06-login.test.tsx
+  ● Console
+
+    console.error
+      Warning: An update to LoginScreen inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+          at LoginScreen (/home/z/my-project/CISStat-TS-Analysis/packages/ui/components/LoginScreen.tsx:14:3)
+          at AuthProvider (/home/z/my-project/CISStat-TS-Analysis/packages/ui/context/AuthContext.tsx:24:3)
+
+      160 |     }
+      161 |     if (value.status === "account_required") {
+    > 162 |       setAccounts(value.accounts);
+          |       ^
+      163 |       setAccount(value.accounts[0]?.account_id ?? "");
+      164 |       return;
+      165 |     }
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at result (packages/ui/components/LoginScreen.tsx:162:7)
+      at packages/ui/components/LoginScreen.tsx:294:13
+      at action (packages/ui/components/LoginScreen.tsx:134:7)
+
+    console.error
+      Warning: An update to LoginScreen inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+          at LoginScreen (/home/z/my-project/CISStat-TS-Analysis/packages/ui/components/LoginScreen.tsx:14:3)
+          at AuthProvider (/home/z/my-project/CISStat-TS-Analysis/packages/ui/context/AuthContext.tsx:24:3)
+
+      161 |     if (value.status === "account_required") {
+      162 |       setAccounts(value.accounts);
+    > 163 |       setAccount(value.accounts[0]?.account_id ?? "");
+          |       ^
+      164 |       return;
+      165 |     }
+      166 |     setChallenge(null);
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at result (packages/ui/components/LoginScreen.tsx:163:7)
+      at packages/ui/components/LoginScreen.tsx:294:13
+      at action (packages/ui/components/LoginScreen.tsx:134:7)
+
+PASS packages/ui/components/LoginScreen.test.tsx
+  ● Console
+
+    console.error
+      Warning: An update to LoginScreen inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+          at LoginScreen (/home/z/my-project/CISStat-TS-Analysis/packages/ui/components/LoginScreen.tsx:14:3)
+          at AuthProvider (/home/z/my-project/CISStat-TS-Analysis/packages/ui/context/AuthContext.tsx:24:3)
+
+      153 |     if (!mounted.current) return;
+      154 |     if (value.status === "challenge_required") {
+    > 155 |       setChallenge(value);
+          |       ^
+      156 |       setSeed("");
+      157 |       setCode("");
+      158 |       setRecovery(value.purpose === "recovery");
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at result (packages/ui/components/LoginScreen.tsx:155:7)
+      at packages/ui/components/LoginScreen.tsx:294:13
+      at action (packages/ui/components/LoginScreen.tsx:134:7)
+
+    console.error
+      Warning: An update to LoginScreen inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+          at LoginScreen (/home/z/my-project/CISStat-TS-Analysis/packages/ui/components/LoginScreen.tsx:14:3)
+          at AuthProvider (/home/z/my-project/CISStat-TS-Analysis/packages/ui/context/AuthContext.tsx:24:3)
+
+      154 |     if (value.status === "challenge_required") {
+      155 |       setChallenge(value);
+    > 156 |       setSeed("");
+          |       ^
+      157 |       setCode("");
+      158 |       setRecovery(value.purpose === "recovery");
+      159 |       return;
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at result (packages/ui/components/LoginScreen.tsx:156:7)
+      at packages/ui/components/LoginScreen.tsx:294:13
+      at action (packages/ui/components/LoginScreen.tsx:134:7)
+
+    console.error
+      Warning: An update to LoginScreen inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+          at LoginScreen (/home/z/my-project/CISStat-TS-Analysis/packages/ui/components/LoginScreen.tsx:14:3)
+          at AuthProvider (/home/z/my-project/CISStat-TS-Analysis/packages/ui/context/AuthContext.tsx:24:3)
+
+      155 |       setChallenge(value);
+      156 |       setSeed("");
+    > 157 |       setCode("");
+          |       ^
+      158 |       setRecovery(value.purpose === "recovery");
+      159 |       return;
+      160 |     }
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at result (packages/ui/components/LoginScreen.tsx:157:7)
+      at packages/ui/components/LoginScreen.tsx:294:13
+      at action (packages/ui/components/LoginScreen.tsx:134:7)
+
+    console.error
+      Warning: An update to LoginScreen inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+          at LoginScreen (/home/z/my-project/CISStat-TS-Analysis/packages/ui/components/LoginScreen.tsx:14:3)
+          at AuthProvider (/home/z/my-project/CISStat-TS-Analysis/packages/ui/context/AuthContext.tsx:24:3)
+
+      156 |       setSeed("");
+      157 |       setCode("");
+    > 158 |       setRecovery(value.purpose === "recovery");
+          |       ^
+      159 |       return;
+      160 |     }
+      161 |     if (value.status === "account_required") {
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at result (packages/ui/components/LoginScreen.tsx:158:7)
+      at packages/ui/components/LoginScreen.tsx:294:13
+      at action (packages/ui/components/LoginScreen.tsx:134:7)
+
+    console.error
+      Warning: An update to LoginScreen inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+          at LoginScreen (/home/z/my-project/CISStat-TS-Analysis/packages/ui/components/LoginScreen.tsx:14:3)
+          at AuthProvider (/home/z/my-project/CISStat-TS-Analysis/packages/ui/context/AuthContext.tsx:24:3)
+
+      153 |     if (!mounted.current) return;
+      154 |     if (value.status === "challenge_required") {
+    > 155 |       setChallenge(value);
+          |       ^
+      156 |       setSeed("");
+      157 |       setCode("");
+      158 |       setRecovery(value.purpose === "recovery");
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at result (packages/ui/components/LoginScreen.tsx:155:7)
+      at packages/ui/components/LoginScreen.tsx:294:13
+      at action (packages/ui/components/LoginScreen.tsx:134:7)
+
+    console.error
+      Warning: An update to LoginScreen inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+          at LoginScreen (/home/z/my-project/CISStat-TS-Analysis/packages/ui/components/LoginScreen.tsx:14:3)
+          at AuthProvider (/home/z/my-project/CISStat-TS-Analysis/packages/ui/context/AuthContext.tsx:24:3)
+
+      154 |     if (value.status === "challenge_required") {
+      155 |       setChallenge(value);
+    > 156 |       setSeed("");
+          |       ^
+      157 |       setCode("");
+      158 |       setRecovery(value.purpose === "recovery");
+      159 |       return;
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at result (packages/ui/components/LoginScreen.tsx:156:7)
+      at packages/ui/components/LoginScreen.tsx:294:13
+      at action (packages/ui/components/LoginScreen.tsx:134:7)
+
+    console.error
+      Warning: An update to LoginScreen inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+          at LoginScreen (/home/z/my-project/CISStat-TS-Analysis/packages/ui/components/LoginScreen.tsx:14:3)
+          at AuthProvider (/home/z/my-project/CISStat-TS-Analysis/packages/ui/context/AuthContext.tsx:24:3)
+
+      155 |       setChallenge(value);
+      156 |       setSeed("");
+    > 157 |       setCode("");
+          |       ^
+      158 |       setRecovery(value.purpose === "recovery");
+      159 |       return;
+      160 |     }
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at result (packages/ui/components/LoginScreen.tsx:157:7)
+      at packages/ui/components/LoginScreen.tsx:294:13
+      at action (packages/ui/components/LoginScreen.tsx:134:7)
+
+    console.error
+      Warning: An update to LoginScreen inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+          at LoginScreen (/home/z/my-project/CISStat-TS-Analysis/packages/ui/components/LoginScreen.tsx:14:3)
+          at AuthProvider (/home/z/my-project/CISStat-TS-Analysis/packages/ui/context/AuthContext.tsx:24:3)
+
+      156 |       setSeed("");
+      157 |       setCode("");
+    > 158 |       setRecovery(value.purpose === "recovery");
+          |       ^
+      159 |       return;
+      160 |     }
+      161 |     if (value.status === "account_required") {
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at result (packages/ui/components/LoginScreen.tsx:158:7)
+      at packages/ui/components/LoginScreen.tsx:294:13
+      at action (packages/ui/components/LoginScreen.tsx:134:7)
+
+    console.error
+      Warning: An update to LoginScreen inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+          at LoginScreen (/home/z/my-project/CISStat-TS-Analysis/packages/ui/components/LoginScreen.tsx:14:3)
+          at AuthProvider (/home/z/my-project/CISStat-TS-Analysis/packages/ui/context/AuthContext.tsx:24:3)
+
+      160 |     }
+      161 |     if (value.status === "account_required") {
+    > 162 |       setAccounts(value.accounts);
+          |       ^
+      163 |       setAccount(value.accounts[0]?.account_id ?? "");
+      164 |       return;
+      165 |     }
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at result (packages/ui/components/LoginScreen.tsx:162:7)
+      at packages/ui/components/LoginScreen.tsx:294:13
+      at action (packages/ui/components/LoginScreen.tsx:134:7)
+
+    console.error
+      Warning: An update to LoginScreen inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+          at LoginScreen (/home/z/my-project/CISStat-TS-Analysis/packages/ui/components/LoginScreen.tsx:14:3)
+          at AuthProvider (/home/z/my-project/CISStat-TS-Analysis/packages/ui/context/AuthContext.tsx:24:3)
+
+      161 |     if (value.status === "account_required") {
+      162 |       setAccounts(value.accounts);
+    > 163 |       setAccount(value.accounts[0]?.account_id ?? "");
+          |       ^
+      164 |       return;
+      165 |     }
+      166 |     setChallenge(null);
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at result (packages/ui/components/LoginScreen.tsx:163:7)
+      at packages/ui/components/LoginScreen.tsx:294:13
+      at action (packages/ui/components/LoginScreen.tsx:134:7)
+
+    console.error
+      Warning: An update to LoginScreen inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+          at LoginScreen (/home/z/my-project/CISStat-TS-Analysis/packages/ui/components/LoginScreen.tsx:14:3)
+          at AuthProvider (/home/z/my-project/CISStat-TS-Analysis/packages/ui/context/AuthContext.tsx:24:3)
+
+      153 |     if (!mounted.current) return;
+      154 |     if (value.status === "challenge_required") {
+    > 155 |       setChallenge(value);
+          |       ^
+      156 |       setSeed("");
+      157 |       setCode("");
+      158 |       setRecovery(value.purpose === "recovery");
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at result (packages/ui/components/LoginScreen.tsx:155:7)
+      at packages/ui/components/LoginScreen.tsx:294:13
+      at action (packages/ui/components/LoginScreen.tsx:134:7)
+
+    console.error
+      Warning: An update to LoginScreen inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+          at LoginScreen (/home/z/my-project/CISStat-TS-Analysis/packages/ui/components/LoginScreen.tsx:14:3)
+          at AuthProvider (/home/z/my-project/CISStat-TS-Analysis/packages/ui/context/AuthContext.tsx:24:3)
+
+      154 |     if (value.status === "challenge_required") {
+      155 |       setChallenge(value);
+    > 156 |       setSeed("");
+          |       ^
+      157 |       setCode("");
+      158 |       setRecovery(value.purpose === "recovery");
+      159 |       return;
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at result (packages/ui/components/LoginScreen.tsx:156:7)
+      at packages/ui/components/LoginScreen.tsx:294:13
+      at action (packages/ui/components/LoginScreen.tsx:134:7)
+
+    console.error
+      Warning: An update to LoginScreen inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+          at LoginScreen (/home/z/my-project/CISStat-TS-Analysis/packages/ui/components/LoginScreen.tsx:14:3)
+          at AuthProvider (/home/z/my-project/CISStat-TS-Analysis/packages/ui/context/AuthContext.tsx:24:3)
+
+      155 |       setChallenge(value);
+      156 |       setSeed("");
+    > 157 |       setCode("");
+          |       ^
+      158 |       setRecovery(value.purpose === "recovery");
+      159 |       return;
+      160 |     }
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at result (packages/ui/components/LoginScreen.tsx:157:7)
+      at packages/ui/components/LoginScreen.tsx:294:13
+      at action (packages/ui/components/LoginScreen.tsx:134:7)
+
+    console.error
+      Warning: An update to LoginScreen inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+          at LoginScreen (/home/z/my-project/CISStat-TS-Analysis/packages/ui/components/LoginScreen.tsx:14:3)
+          at AuthProvider (/home/z/my-project/CISStat-TS-Analysis/packages/ui/context/AuthContext.tsx:24:3)
+
+      156 |       setSeed("");
+      157 |       setCode("");
+    > 158 |       setRecovery(value.purpose === "recovery");
+          |       ^
+      159 |       return;
+      160 |     }
+      161 |     if (value.status === "account_required") {
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at result (packages/ui/components/LoginScreen.tsx:158:7)
+      at packages/ui/components/LoginScreen.tsx:294:13
+      at action (packages/ui/components/LoginScreen.tsx:134:7)
+
+    console.error
+      Warning: An update to LoginScreen inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+          at LoginScreen (/home/z/my-project/CISStat-TS-Analysis/packages/ui/components/LoginScreen.tsx:14:3)
+          at AuthProvider (/home/z/my-project/CISStat-TS-Analysis/packages/ui/context/AuthContext.tsx:24:3)
+
+      164 |       return;
+      165 |     }
+    > 166 |     setChallenge(null);
+          |     ^
+      167 |     setSeed("");
+      168 |     setCode("");
+      169 |     if ("recovery_codes" in value && value.recovery_codes?.length) {
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at result (packages/ui/components/LoginScreen.tsx:166:5)
+      at packages/ui/components/LoginScreen.tsx:294:13
+      at action (packages/ui/components/LoginScreen.tsx:134:7)
+
+    console.error
+      Warning: An update to LoginScreen inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+          at LoginScreen (/home/z/my-project/CISStat-TS-Analysis/packages/ui/components/LoginScreen.tsx:14:3)
+          at AuthProvider (/home/z/my-project/CISStat-TS-Analysis/packages/ui/context/AuthContext.tsx:24:3)
+
+      165 |     }
+      166 |     setChallenge(null);
+    > 167 |     setSeed("");
+          |     ^
+      168 |     setCode("");
+      169 |     if ("recovery_codes" in value && value.recovery_codes?.length) {
+      170 |       setCodes(value.recovery_codes);
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at result (packages/ui/components/LoginScreen.tsx:167:5)
+      at packages/ui/components/LoginScreen.tsx:294:13
+      at action (packages/ui/components/LoginScreen.tsx:134:7)
+
+    console.error
+      Warning: An update to LoginScreen inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+          at LoginScreen (/home/z/my-project/CISStat-TS-Analysis/packages/ui/components/LoginScreen.tsx:14:3)
+          at AuthProvider (/home/z/my-project/CISStat-TS-Analysis/packages/ui/context/AuthContext.tsx:24:3)
+
+      166 |     setChallenge(null);
+      167 |     setSeed("");
+    > 168 |     setCode("");
+          |     ^
+      169 |     if ("recovery_codes" in value && value.recovery_codes?.length) {
+      170 |       setCodes(value.recovery_codes);
+      171 |       await auth.refresh();
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at result (packages/ui/components/LoginScreen.tsx:168:5)
+      at packages/ui/components/LoginScreen.tsx:294:13
+      at action (packages/ui/components/LoginScreen.tsx:134:7)
+
+PASS packages/ui/context/AuthContext.test.tsx
+PASS packages/ui/lib/authClient.test.ts
+PASS packages/ui/lib/browserTransport.test.ts
+PASS packages/ui/lib/auth06SourceBoundary.test.ts
+PASS packages/ui/server/firstPartyProxy.test.ts
+
+Test Suites: 8 passed, 8 total
+Tests:       54 passed, 54 total
+Snapshots:   0 total
+Time:        6.808 s
+Ran all test suites matching packages/ui/server/firstPartyProxy.test.ts|packages/ui/lib/browserTransport.test.ts|packages/ui/lib/authClient.test.ts|packages/ui/lib/auth06SourceBoundary.test.ts|packages/ui/components/LoginScreen.test.tsx|packages/ui/components/auth19-login.test.tsx|packages/ui/components/arp06-login.test.tsx|packages/ui/context/AuthContext.test.tsx.

@@ -1,0 +1,14 @@
+# Native oracle --expect-allowed (post-fix), 2026-12-22T08:43:53Z
+# command: node scripts/documentation_preview_frame/chromium.cjs --expect-allowed
+{
+  "passed": true,
+  "mode": "--expect-allowed",
+  "browser": "143.0.7499.4",
+  "scope": "host framing/CSP oracle over the real proxy pipeline; not a VM/production acceptance act",
+  "request_failed_error": null,
+  "preview_response_status": 200,
+  "preview_csp": "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'self'; sandbox",
+  "frame_text_seen": true,
+  "styled_color": "rgb(29, 78, 216)",
+  "defect_fixed": true
+}

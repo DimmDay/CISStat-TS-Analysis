@@ -46,6 +46,12 @@ const patterns = routes.map(({ method, path }) => ({
         .join("/") +
       "$",
   ),
+  // The only proxied route whose HTML is designed for same-origin embedding:
+  // the documentation preview iframe (DocumentPreview, sandbox="") on the
+  // "Документы" tab. Every other response keeps frame-ancestors 'none'.
+  frameableHtml:
+    method === "GET" &&
+    path === "/v1/documentation/revisions/{revision_id}/preview",
 }));
 class Reject extends Error {
   constructor(
@@ -290,12 +296,21 @@ export async function proxyRequest(
       await result.body?.cancel();
       fail(502, "upstream_redirect");
     }
+    // Documentation preview HTML (§12.3/AC16: static escaped markup, no
+    // script/img/iframe) is framed by its own shell; the CSP allows
+    // same-origin ancestors and the static inline CSS, scripts stay off
+    // via sandbox. Anything else (including non-HTML answers of the same
+    // route) keeps the strict no-framing policy.
+    const frameableHtml =
+      matches.some((entry) => entry.frameableHtml) &&
+      (result.headers.get("content-type") ?? "").startsWith("text/html");
     const output = new Headers({
       "cache-control": "private, no-store",
       pragma: "no-cache",
       "x-content-type-options": "nosniff",
-      "content-security-policy":
-        "default-src 'none'; frame-ancestors 'none'; sandbox",
+      "content-security-policy": frameableHtml
+        ? "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'self'; sandbox"
+        : "default-src 'none'; frame-ancestors 'none'; sandbox",
     });
     for (const name of outgoing) {
       const value = result.headers.get(name);

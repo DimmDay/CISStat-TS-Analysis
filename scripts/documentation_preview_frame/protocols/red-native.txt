@@ -1,0 +1,15 @@
+# Native oracle --expect-blocked (pre-fix reproduction), 2026-12-22T08:43:49Z
+# Chromium: Google Chrome for Testing 143.0.7499.4 (playwright-core 1.57.0, build 1200)
+# command: node scripts/documentation_preview_frame/chromium.cjs --expect-blocked
+{
+  "passed": true,
+  "mode": "--expect-blocked",
+  "browser": "143.0.7499.4",
+  "scope": "host framing/CSP oracle over the real proxy pipeline; not a VM/production acceptance act",
+  "request_failed_error": "net::ERR_BLOCKED_BY_RESPONSE",
+  "preview_response_status": 200,
+  "preview_csp": "default-src 'none'; frame-ancestors 'none'; sandbox",
+  "frame_text_seen": false,
+  "styled_color": null,
+  "defect_reproduced": true
+}

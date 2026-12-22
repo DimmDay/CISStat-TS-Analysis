@@ -1,0 +1,41 @@
+# RED unit (pre-fix runtime, new CSP tests), 2026-12-22T08:43:46Z
+# command: node node_modules/jest/bin/jest.js --runInBand --runTestsByPath packages/ui/server/firstPartyProxy.test.ts
+FAIL packages/ui/server/firstPartyProxy.test.ts
+  ✓ both origins use fixed target, only allowlisted headers and cookies (15 ms)
+  ✓ missing/null/forged/sibling Origin or cross-site fails before forwarding (4 ms)
+  ✓ reserved CSRF retry signal is only issued before forwarding (4 ms)
+  ✓ unknown routes/methods/encoded traversal and duplicate cookies are rejected (1 ms)
+  ✓ multiple cookies retain expiry commas; auth cookie weakening fails closed (2 ms)
+  ✓ upstream redirects never followed; error details never disclosed (2 ms)
+  ✓ bad config and oversized auth body never reach upstream (2 ms)
+  ✓ binary response and insecure legacy pointer deletion are transported safely (2 ms)
+  ✓ production http upstream requires explicit operator allowlist (VM cisstat-api incident 2026-11-05) (2 ms)
+  ✓ https upstream never requires allowlist, even in production (1 ms)
+  ✓ same-origin compute request preserves its idempotency key (1 ms)
+  ✓ AUTH-15 demo resume cookie crosses only the fixed first-party proxy (1 ms)
+  ✓ shown visual identity survives both first-party shells, unrelated upstream headers stay filtered (2 ms)
+  ✕ documentation preview HTML is embeddable by its own shell and renders its static CSS (datasetup.ru/documentation defect 22.12.2026) (2 ms)
+  ✓ every other proxied response keeps the strict no-framing CSP, including non-HTML answers of the preview route (1 ms)
+
+  ● documentation preview HTML is embeddable by its own shell and renders its static CSS (datasetup.ru/documentation defect 22.12.2026)
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "frame-ancestors 'self'"
+    Received string:    "default-src 'none'; frame-ancestors 'none'; sandbox"
+
+      345 |   expect(r.status).toBe(200);
+      346 |   const csp = r.headers.get("content-security-policy") ?? "";
+    > 347 |   expect(csp).toContain("frame-ancestors 'self'");
+          |               ^
+      348 |   expect(csp).not.toContain("frame-ancestors 'none'");
+      349 |   expect(csp).toContain("style-src 'unsafe-inline'");
+      350 |   expect(csp).toContain("default-src 'none'");
+
+      at Object.<anonymous> (packages/ui/server/firstPartyProxy.test.ts:347:15)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 14 passed, 15 total
+Snapshots:   0 total
+Time:        2.302 s
+Ran all test suites within paths "packages/ui/server/firstPartyProxy.test.ts".

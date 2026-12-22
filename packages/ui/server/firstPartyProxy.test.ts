@@ -322,3 +322,55 @@ test("shown visual identity survives both first-party shells, unrelated upstream
     for (const name of ["x-role","x-subject-id","x-cisstat-csrf"])expect(response.headers.has(name)).toBe(false);
   }
 });
+
+test("documentation preview HTML is embeddable by its own shell and renders its static CSS (datasetup.ru/documentation defect 22.12.2026)", async () => {
+  // Прод-дефект панели «Предпросмотр» вкладки «Документы»: прокси вешал
+  // `frame-ancestors 'none'` на КАЖДЫЙ ответ, и sandboxed iframe
+  // DocumentPreview (GET /v1/documentation/revisions/{id}/preview, тот же
+  // first-party origin) отказывался Chrome'ом с net::ERR_BLOCKED_BY_RESPONSE
+  // («Сайт datasetup.ru не позволяет установить соединение»). Preview HTML
+  // спроектирован для встраивания оболочкой (§12.3/AC16: статический
+  // экранированный HTML, НЕТ script/img/iframe) -- его CSP обязан
+  // разрешать фрейминг только СВОЕМУ origin и статический inline CSS,
+  // сохраняя sandbox (без скриптов) и запрет прочих источников.
+  upstream.mockResolvedValue(new Response(
+    "<!doctype html><html lang=\"ru\"><body><style>h1{color:#1D4ED8}</style><h1>Документ исследования</h1></body></html>",
+    { headers: { "content-type": "text/html; charset=utf-8" } },
+  ));
+  const r = await proxyRequest(
+    request("GET", "/api/v1/documentation/revisions/rev-1/preview"),
+    config,
+    upstream,
+  );
+  expect(r.status).toBe(200);
+  const csp = r.headers.get("content-security-policy") ?? "";
+  expect(csp).toContain("frame-ancestors 'self'");
+  expect(csp).not.toContain("frame-ancestors 'none'");
+  expect(csp).toContain("style-src 'unsafe-inline'");
+  expect(csp).toContain("default-src 'none'");
+  expect(csp).toContain("sandbox");
+});
+
+test("every other proxied response keeps the strict no-framing CSP, including non-HTML answers of the preview route", async () => {
+  // Строгий CSP AUTH-06 остаётся без изменений: JSON-ответы и ответы
+  // preview-маршрута без text/html (uniform 404/503) не становятся
+  // встраиваемыми -- релаксация только для спроектированного HTML-предпросмотра.
+  const json = await proxyRequest(request(), config, upstream);
+  expect(json.headers.get("content-security-policy")).toBe(
+    "default-src 'none'; frame-ancestors 'none'; sandbox",
+  );
+  upstream.mockResolvedValue(
+    new Response('{"detail":{"code":"not_found"}}', {
+      status: 404,
+      headers: { "content-type": "application/json" },
+    }),
+  );
+  const notHtml = await proxyRequest(
+    request("GET", "/api/v1/documentation/revisions/rev-1/preview"),
+    config,
+    upstream,
+  );
+  expect(notHtml.headers.get("content-security-policy")).toBe(
+    "default-src 'none'; frame-ancestors 'none'; sandbox",
+  );
+});
