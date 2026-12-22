@@ -162,3 +162,5 @@ deployment/cisstat-stack/backups/
 
 # Reviewed task evidence, binary archive avoids Git EOL conversion.
 !scripts/distribution_triptych/protocols/local-evidence.zip
+
+data/artifacts/
