@@ -1,0 +1,85 @@
+{
+  "schema_version": "pa00.verification/1",
+  "base": "aeff3749815b2b48a6f998d4ed25180068645f7e",
+  "scope": "characterization_only",
+  "known_gaps": [
+    "DEMO-01",
+    "SELECT-02",
+    "SELECT-03"
+  ],
+  "target_features_implemented": false,
+  "tdd": {
+    "red": "protocols/red-contracts.txt (missing runner/catalog)",
+    "green_auth19_units": 26,
+    "new_pa00_units": 7
+  },
+  "native": {
+    "passed": true,
+    "postgres": "16.2",
+    "old_auth19_arp06_tests": 62,
+    "pa00_tests": 14,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "final_rollback_probe_minutes_advanced": 1,
+    "services": "controlled SMTP/IdP; real disposable SQL"
+  },
+  "ui": {
+    "new_tests": 6,
+    "all_jest": {
+      "success": true,
+      "numPassedTestSuites": 334,
+      "numPendingTestSuites": 1,
+      "numPassedTests": 3767,
+      "numPendingTests": 2,
+      "numFailedTests": 0,
+      "numFailedTestSuites": 0,
+      "pa00_ui_tests": 6,
+      "note": "Complete root Jest run; existing skips remain explicit."
+    },
+    "admin_http_passed": 11
+  },
+  "builds": {
+    "embedded": "PASS",
+    "standalone": "PASS",
+    "renderer_tsc": "PASS",
+    "docker_images": "NOT RUN (no runtime change)"
+  },
+  "gates": {
+    "auth19": "PASS",
+    "auth00": "PASS",
+    "auth00_seconds": 104.1,
+    "auth00_tests": 69,
+    "index_surfaces": 613
+  },
+  "routes": {
+    "status": "ok",
+    "actual_api": 293,
+    "inventory_api": 293,
+    "registry_bindings": 297,
+    "inventory_entries": 687,
+    "added": [],
+    "missing": []
+  },
+  "entries_equal_to_base": true,
+  "policies_equal_to_base": true,
+  "runtime_sources_equal_to_base": 23,
+  "original_index": {
+    "staged_entries_equal_to_HEAD": true,
+    "entries": 6488,
+    "raw_index_bytes_unchanged": false,
+    "note": "Git status/diff may refresh INDEX stat cache; staging content is unchanged. PA00 staging/snapshot checks use a separate GIT_INDEX_FILE."
+  },
+  "arp08": {
+    "passed": true,
+    "routes": 7,
+    "schemas": 32,
+    "sql_files": 40
+  },
+  "vm": {
+    "actions": false,
+    "rebuild_required": false
+  },
+  "full_default_gates_and_future_ci": "required by team lead before release",
+  "commit_push": false
+}

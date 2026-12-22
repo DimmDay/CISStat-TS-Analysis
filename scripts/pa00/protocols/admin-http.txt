@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /workspace/scratch/ee33d8243e8c/auth-spec-repo
+configfile: pytest.ini
+plugins: typeguard-4.7.0, anyio-4.16.0, platformdirs-4.16.0
+collected 11 items
+
+tests/api/test_auth07_admin_sessions.py ...........                      [100%]
+
+=============================== warnings summary ===============================
+../pydeps/fastapi/telemetry/_api.py:10
+  /workspace/scratch/ee33d8243e8c/pydeps/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+../pydeps/starlette/testclient.py:45
+  /workspace/scratch/ee33d8243e8c/pydeps/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 11 passed, 2 warnings in 3.87s ========================

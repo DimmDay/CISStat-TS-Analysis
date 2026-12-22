@@ -1,0 +1,198 @@
+{
+  "schema_version": "pa00.baseline/1",
+  "base": "aeff3749815b2b48a6f998d4ed25180068645f7e",
+  "scope": "characterization_only",
+  "new_routes": [],
+  "runtime_fixes": [],
+  "cases": [
+    {
+      "id": "PERSON-01",
+      "area": "person",
+      "test_id": "tests.integration.test_pa00_baseline.PersonBaselineTests.test_issue_touch_and_absolute_cap",
+      "classification": "invariant",
+      "expected": {
+        "issued_idle": 120,
+        "absolute": 720,
+        "touch_capped": true,
+        "absolute_unchanged": true
+      },
+      "decision": "Keep AUTH26 values and absolute cap; future display reads timestamps."
+    },
+    {
+      "id": "PERSON-02",
+      "area": "person",
+      "test_id": "tests.integration.test_pa00_baseline.PersonBaselineTests.test_no_touch_and_inclusive_idle_expiry",
+      "classification": "invariant",
+      "expected": {
+        "no_touch_unchanged": true,
+        "status": 401,
+        "code": "invalid_credential"
+      },
+      "decision": "PA01 reader uses no-touch verification; idle boundary is inclusive."
+    },
+    {
+      "id": "WALLET-01",
+      "area": "wallet",
+      "test_id": "tests.integration.test_pa00_baseline.PersonBaselineTests.test_expired_account_wallet_denial",
+      "classification": "invariant",
+      "expected": {
+        "status": 403,
+        "code": "account_expired",
+        "active_available": 1000000,
+        "balance_unchanged": true
+      },
+      "decision": "Do not promise authenticated wallet access after account expiry; no AUTH bypass."
+    },
+    {
+      "id": "DEMO-01",
+      "area": "demo",
+      "test_id": "tests.integration.test_pa00_baseline.DemoBaselineTests.test_demo_issue_then_touch_gap",
+      "classification": "known_gap",
+      "expected": {
+        "issued_idle": 15,
+        "grant_minutes": 60,
+        "no_touch_unchanged": true,
+        "touched_idle_remaining": 59,
+        "touched_idle_equals_absolute": true,
+        "grant_unchanged": true
+      },
+      "decision": "Known AUTH26/demo touch discrepancy. Display actual persisted deadline; policy fix is a separate reviewed AUTH task."
+    },
+    {
+      "id": "DEMO-02",
+      "area": "demo",
+      "test_id": "tests.integration.test_pa00_baseline.DemoBaselineTests.test_demo_resume_preserves_grant_and_absolute_end",
+      "classification": "invariant",
+      "expected": {
+        "idle_boundary_status": 401,
+        "same_grant": true,
+        "same_absolute": true,
+        "end_status": 403,
+        "end_code": "demo_expired"
+      },
+      "decision": "Resume does not renew grant, lifetime or issued resource limits."
+    },
+    {
+      "id": "ADMIN-01",
+      "area": "admin",
+      "test_id": "tests.integration.test_pa00_baseline.DemoBaselineTests.test_named_admin_mfa_and_participant_refusal",
+      "classification": "invariant",
+      "expected": {
+        "role": "admin",
+        "mfa": true,
+        "password_requires_challenge": true,
+        "participant_status": 403
+      },
+      "decision": "Preserve named ADMIN/MFA and deny demo participant admin commands."
+    },
+    {
+      "id": "SELECT-01",
+      "area": "select",
+      "test_id": "tests.integration.test_pa00_baseline.SelectBaselineTests.test_password_selection_preserves_absolute",
+      "classification": "invariant",
+      "expected": {
+        "selected": true,
+        "same_absolute": true,
+        "same_family": true,
+        "old_status": 401
+      },
+      "decision": "Keep existing password select lifetime/rotation behavior."
+    },
+    {
+      "id": "SELECT-02",
+      "area": "select",
+      "test_id": "tests.integration.test_pa00_baseline.SelectBaselineTests.test_passwordless_selection_gap",
+      "classification": "known_gap",
+      "expected": {
+        "credential_id_absent": true,
+        "status": 503,
+        "code": "auth_authority_unavailable",
+        "rollback": true,
+        "original_account": true,
+        "failure_category": "TypeError"
+      },
+      "decision": "Known credential-less Account select gap; repair with the PA03 select integration, preserving lifetime/MFA/rollback and adding a successful-path regression."
+    },
+    {
+      "id": "SELECT-03",
+      "area": "select",
+      "test_id": "tests.integration.test_pa00_baseline.SelectBaselineTests.test_oidc_selection_gap",
+      "classification": "known_gap",
+      "expected": {
+        "credential_id_absent": true,
+        "status": 503,
+        "code": "auth_authority_unavailable",
+        "rollback": true,
+        "original_account": true,
+        "failure_category": "TypeError"
+      },
+      "decision": "Known credential-less Account select gap; repair with the PA03 select integration, preserving lifetime/MFA/rollback and adding a successful-path regression."
+    },
+    {
+      "id": "HISTORY-01",
+      "area": "history",
+      "test_id": "tests.integration.test_pa00_baseline.HistoryBaselineTests.test_current_session_only_history",
+      "classification": "invariant",
+      "expected": {
+        "current": 200,
+        "restore": 402,
+        "cross_session": 402,
+        "restore_code": "capability_not_included"
+      },
+      "decision": "Preserve current-session-only guard; no bypass via future list."
+    },
+    {
+      "id": "HISTORY-02",
+      "area": "history",
+      "test_id": "tests.integration.test_pa00_baseline.HistoryBaselineTests.test_missing_source_preserves_run_and_pointer",
+      "classification": "invariant",
+      "expected": {
+        "status": 409,
+        "missing_source": true,
+        "run_unchanged": true,
+        "pointer_unchanged": true,
+        "no_new_session": true
+      },
+      "decision": "PA05 shows missing-source refusal; no implicit new run or data reconstruction."
+    },
+    {
+      "id": "HISTORY-03",
+      "area": "history",
+      "test_id": "tests.integration.test_pa00_baseline.HistoryBaselineTests.test_raw_restore_preserves_run_and_ownership",
+      "classification": "invariant",
+      "expected": {
+        "status": 200,
+        "mode": "raw",
+        "same_run": true,
+        "new_session": true,
+        "same_owner": true,
+        "no_new_run": true
+      },
+      "decision": "PA05 reuses POST restore and labels raw semantics; no fit or new run."
+    },
+    {
+      "id": "HISTORY-04",
+      "area": "history",
+      "test_id": "tests.integration.test_pa00_baseline.HistoryBaselineTests.test_completed_and_abandoned_restore",
+      "classification": "invariant",
+      "expected": {
+        "completed": 409,
+        "abandoned": 200,
+        "resumed_status": "active"
+      },
+      "decision": "Completed is read-only; do not invent a blanket abandoned restore refusal."
+    },
+    {
+      "id": "HISTORY-05",
+      "area": "history",
+      "test_id": "tests.integration.test_pa00_baseline.HistoryBaselineTests.test_foreign_account_and_missing_run_are_uniform",
+      "classification": "invariant",
+      "expected": {
+        "existing": 404,
+        "missing": 404,
+        "same_code": true
+      },
+      "decision": "New list stays Account/tenant-scoped and must not disclose foreign runs."
+    }
+  ]
+}

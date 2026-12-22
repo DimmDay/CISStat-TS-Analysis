@@ -1,0 +1,5 @@
+Test Suites: 1 passed, 1 total
+Tests:       6 passed, 6 total
+Snapshots:   0 total
+Time:        20.961 s
+Ran all test suites within paths "packages/ui/components/pa00-account-baseline.test.tsx".

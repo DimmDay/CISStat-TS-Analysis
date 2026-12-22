@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "numPassedTestSuites": 334,
+  "numPendingTestSuites": 1,
+  "numPassedTests": 3767,
+  "numPendingTests": 2,
+  "numFailedTests": 0,
+  "numFailedTestSuites": 0,
+  "pa00_ui_tests": 6,
+  "note": "Complete root Jest run; existing skips remain explicit."
+}

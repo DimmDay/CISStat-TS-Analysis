@@ -1,0 +1,1 @@
+PASS: bash -n, 1 read-only deployment-checkout command block; not executed on VM

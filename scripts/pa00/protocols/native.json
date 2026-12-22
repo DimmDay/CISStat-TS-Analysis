@@ -1,0 +1,109 @@
+{
+  "schema_version": "pa00.evidence/1",
+  "base": "aeff3749815b2b48a6f998d4ed25180068645f7e",
+  "scope": "characterization_only",
+  "passed": true,
+  "tests": 14,
+  "skipped": 0,
+  "failures": 0,
+  "errors": 0,
+  "known_gaps": [
+    "DEMO-01",
+    "SELECT-02",
+    "SELECT-03"
+  ],
+  "observations": {
+    "WALLET-01": {
+      "active_available": 1000000,
+      "status": 403,
+      "code": "account_expired",
+      "balance_unchanged": true
+    },
+    "PERSON-01": {
+      "issued_idle": 120,
+      "absolute": 720,
+      "touch_capped": true,
+      "absolute_unchanged": true
+    },
+    "PERSON-02": {
+      "no_touch_unchanged": true,
+      "status": 401,
+      "code": "invalid_credential"
+    },
+    "DEMO-01": {
+      "issued_idle": 15,
+      "grant_minutes": 60,
+      "no_touch_unchanged": true,
+      "touched_idle_remaining": 59,
+      "touched_idle_equals_absolute": true,
+      "grant_unchanged": true
+    },
+    "DEMO-02": {
+      "idle_boundary_status": 401,
+      "same_grant": true,
+      "same_absolute": true,
+      "end_status": 403,
+      "end_code": "demo_expired"
+    },
+    "ADMIN-01": {
+      "role": "admin",
+      "mfa": true,
+      "password_requires_challenge": true,
+      "participant_status": 403
+    },
+    "SELECT-03": {
+      "credential_id_absent": true,
+      "status": 503,
+      "code": "auth_authority_unavailable",
+      "failure_category": "TypeError",
+      "rollback": true,
+      "original_account": true
+    },
+    "SELECT-01": {
+      "selected": true,
+      "same_absolute": true,
+      "same_family": true,
+      "old_status": 401
+    },
+    "SELECT-02": {
+      "credential_id_absent": true,
+      "status": 503,
+      "code": "auth_authority_unavailable",
+      "failure_category": "TypeError",
+      "rollback": true,
+      "original_account": true
+    },
+    "HISTORY-04": {
+      "completed": 409,
+      "abandoned": 200,
+      "resumed_status": "active"
+    },
+    "HISTORY-01": {
+      "current": 200,
+      "restore": 402,
+      "cross_session": 402,
+      "restore_code": "capability_not_included"
+    },
+    "HISTORY-05": {
+      "existing": 404,
+      "missing": 404,
+      "same_code": true
+    },
+    "HISTORY-02": {
+      "status": 409,
+      "missing_source": true,
+      "run_unchanged": true,
+      "pointer_unchanged": true,
+      "no_new_session": true
+    },
+    "HISTORY-03": {
+      "status": 200,
+      "mode": "raw",
+      "same_run": true,
+      "new_session": true,
+      "same_owner": true,
+      "no_new_run": true
+    }
+  },
+  "target_features_implemented": false
+}

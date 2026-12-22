@@ -1,0 +1,23 @@
+Fresh disposable PostgreSQL; TCP loopback; no production DB.
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/auth-spec-repo/scripts/pa00/run_local_postgres.py", line 41, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/scratch/ee33d8243e8c/auth-spec-repo/scripts/pa00/run_local_postgres.py", line 35, in main
+    return verify(['--out',str(args.out)] if args.out else [])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/ee33d8243e8c/auth-spec-repo/scripts/pa00/verify_postgres.py", line 68, in main
+    suite = build_suite()
+            ^^^^^^^^^^^^^
+  File "/workspace/scratch/ee33d8243e8c/auth-spec-repo/scripts/pa00/verify_postgres.py", line 57, in build_suite
+    return unittest.defaultTestLoader.loadTestsFromName(MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/ee33d8243e8c/auth-spec-repo/tests/integration/test_pa00_baseline.py", line 90, in <module>
+    class DemoBaselineTests(unittest.TestCase):
+  File "/workspace/scratch/ee33d8243e8c/auth-spec-repo/tests/integration/test_pa00_baseline.py", line 91, in DemoBaselineTests
+    setUp = demo_fixture.DemoSQLTests.setUp
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'tests.integration.test_auth15_demo' has no attribute 'DemoSQLTests'

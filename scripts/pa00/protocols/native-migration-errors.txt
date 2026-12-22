@@ -1,0 +1,43 @@
+Fresh disposable PostgreSQL; TCP loopback; no production DB.
+test_expired_account_wallet_denial (tests.integration.test_pa00_baseline.PersonBaselineTests.test_expired_account_wallet_denial) ... ok
+test_issue_touch_and_absolute_cap (tests.integration.test_pa00_baseline.PersonBaselineTests.test_issue_touch_and_absolute_cap) ... ok
+test_no_touch_and_inclusive_idle_expiry (tests.integration.test_pa00_baseline.PersonBaselineTests.test_no_touch_and_inclusive_idle_expiry) ... ok
+test_demo_issue_then_touch_gap (tests.integration.test_pa00_baseline.DemoBaselineTests.test_demo_issue_then_touch_gap) ... ok
+test_demo_resume_preserves_grant_and_absolute_end (tests.integration.test_pa00_baseline.DemoBaselineTests.test_demo_resume_preserves_grant_and_absolute_end) ... ok
+test_named_admin_mfa_and_participant_refusal (tests.integration.test_pa00_baseline.DemoBaselineTests.test_named_admin_mfa_and_participant_refusal) ... ok
+test_oidc_selection_gap (tests.integration.test_pa00_baseline.SelectBaselineTests.test_oidc_selection_gap) ... Auth operation failed operation=select category=AuthSchemaNotReady
+ok
+test_password_selection_preserves_absolute (tests.integration.test_pa00_baseline.SelectBaselineTests.test_password_selection_preserves_absolute) ... Auth operation failed operation=select category=AuthSchemaNotReady
+ERROR
+test_passwordless_selection_gap (tests.integration.test_pa00_baseline.SelectBaselineTests.test_passwordless_selection_gap) ... Auth operation failed operation=select category=AuthSchemaNotReady
+ok
+test_completed_and_abandoned_restore (tests.integration.test_pa00_baseline.HistoryBaselineTests.test_completed_and_abandoned_restore) ... DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=34641 options=-csearch_path=auth09_0ef52a02f7fa4366a046c34ccfe21dde:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+ok
+test_current_session_only_history (tests.integration.test_pa00_baseline.HistoryBaselineTests.test_current_session_only_history) ... DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=34641 options=-csearch_path=auth09_6580ce5b09784cb689d5ce74bbc09a0f:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+ok
+test_foreign_account_and_missing_run_are_uniform (tests.integration.test_pa00_baseline.HistoryBaselineTests.test_foreign_account_and_missing_run_are_uniform) ... DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=34641 options=-csearch_path=auth09_86d1a2722ae041999b4302af3cad126b:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+Run access: DENY run=RUN-966AD208 action=read subject=27a74d48-7388-48f3-a918-8fa159d75700 via=auth_session reason=account_boundary
+ok
+test_missing_source_preserves_run_and_pointer (tests.integration.test_pa00_baseline.HistoryBaselineTests.test_missing_source_preserves_run_and_pointer) ... DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=34641 options=-csearch_path=auth09_04a7d1dcdbc5476384705c36e45c314d:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+ok
+test_raw_restore_preserves_run_and_ownership (tests.integration.test_pa00_baseline.HistoryBaselineTests.test_raw_restore_preserves_run_and_ownership) ... DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=34641 options=-csearch_path=auth09_6519122fdb9d46a3bbd4af7ad0b3efd2:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+ok
+
+======================================================================
+ERROR: test_password_selection_preserves_absolute (tests.integration.test_pa00_baseline.SelectBaselineTests.test_password_selection_preserves_absolute)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/auth-spec-repo/tests/integration/test_pa00_baseline.py", line 158, in test_password_selection_preserves_absolute
+    selected=TeamService(self.store,clock=lambda:self.now).select(issued.token,person_fixture.ORIGIN,target.account_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/ee33d8243e8c/auth-spec-repo/apps/api/authentication/sessions.py", line 55, in call
+    auth_error(503, "auth_authority_unavailable")
+  File "/workspace/scratch/ee33d8243e8c/auth-spec-repo/apps/api/authentication/context.py", line 318, in auth_error
+    raise AuthHTTPException(
+apps.api.authentication.context.AuthHTTPException: 503: {'code': 'auth_authority_unavailable', 'message': 'Сервис аутентификации недоступен', 'request_id': ''}
+
+----------------------------------------------------------------------
+Ran 14 tests in 21.295s
+
+FAILED (errors=1)
+{"schema_version": "pa00.evidence/1", "base": "aeff3749815b2b48a6f998d4ed25180068645f7e", "scope": "characterization_only", "passed": false, "tests": 14, "skipped": 0, "failures": 0, "errors": 1, "known_gaps": ["DEMO-01", "SELECT-02", "SELECT-03"], "target_features_implemented": false}

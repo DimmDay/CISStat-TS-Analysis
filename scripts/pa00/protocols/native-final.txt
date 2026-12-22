@@ -1,0 +1,27 @@
+Fresh disposable PostgreSQL; TCP loopback; no production DB.
+test_expired_account_wallet_denial (tests.integration.test_pa00_baseline.PersonBaselineTests.test_expired_account_wallet_denial) ... ok
+test_issue_touch_and_absolute_cap (tests.integration.test_pa00_baseline.PersonBaselineTests.test_issue_touch_and_absolute_cap) ... ok
+test_no_touch_and_inclusive_idle_expiry (tests.integration.test_pa00_baseline.PersonBaselineTests.test_no_touch_and_inclusive_idle_expiry) ... ok
+test_demo_issue_then_touch_gap (tests.integration.test_pa00_baseline.DemoBaselineTests.test_demo_issue_then_touch_gap) ... ok
+test_demo_resume_preserves_grant_and_absolute_end (tests.integration.test_pa00_baseline.DemoBaselineTests.test_demo_resume_preserves_grant_and_absolute_end) ... ok
+test_named_admin_mfa_and_participant_refusal (tests.integration.test_pa00_baseline.DemoBaselineTests.test_named_admin_mfa_and_participant_refusal) ... ok
+test_oidc_selection_gap (tests.integration.test_pa00_baseline.SelectBaselineTests.test_oidc_selection_gap) ... ok
+test_password_selection_preserves_absolute (tests.integration.test_pa00_baseline.SelectBaselineTests.test_password_selection_preserves_absolute) ... ok
+test_passwordless_selection_gap (tests.integration.test_pa00_baseline.SelectBaselineTests.test_passwordless_selection_gap) ... ok
+test_completed_and_abandoned_restore (tests.integration.test_pa00_baseline.HistoryBaselineTests.test_completed_and_abandoned_restore) ... DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=35679 options=-csearch_path=auth09_9fb1fef632184db0badfdc42f4d57d08:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+ok
+test_current_session_only_history (tests.integration.test_pa00_baseline.HistoryBaselineTests.test_current_session_only_history) ... DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=35679 options=-csearch_path=auth09_a103c81b5d4b42058af03c69a76f8b30:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+ok
+test_foreign_account_and_missing_run_are_uniform (tests.integration.test_pa00_baseline.HistoryBaselineTests.test_foreign_account_and_missing_run_are_uniform) ... DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=35679 options=-csearch_path=auth09_569bd84d094a4122a769d687916479fc:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+Run access: DENY run=RUN-AD491BD0 action=read subject=350297ab-eca7-4ba0-9e6c-8e41700981c5 via=auth_session reason=account_boundary
+ok
+test_missing_source_preserves_run_and_pointer (tests.integration.test_pa00_baseline.HistoryBaselineTests.test_missing_source_preserves_run_and_pointer) ... DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=35679 options=-csearch_path=auth09_400613040f6b4c47aff0c345d43d96de:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+ok
+test_raw_restore_preserves_run_and_ownership (tests.integration.test_pa00_baseline.HistoryBaselineTests.test_raw_restore_preserves_run_and_ownership) ... DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=35679 options=-csearch_path=auth09_1dd017b4b9304705914bea9d9e4a2e4e:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 20.435s
+
+OK
+{"schema_version": "pa00.evidence/1", "base": "aeff3749815b2b48a6f998d4ed25180068645f7e", "scope": "characterization_only", "passed": true, "tests": 14, "skipped": 0, "failures": 0, "errors": 0, "known_gaps": ["DEMO-01", "SELECT-02", "SELECT-03"], "target_features_implemented": false}

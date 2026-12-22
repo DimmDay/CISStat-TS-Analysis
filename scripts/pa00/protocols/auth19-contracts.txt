@@ -1,0 +1,33 @@
+test_disabled_without_env (test_auth19_challenges.ConfigTests.test_disabled_without_env) ... ok
+test_enabled_and_https_only (test_auth19_challenges.ConfigTests.test_enabled_and_https_only) ... ok
+test_disabled_without_host (test_auth19_challenges.DeliveryConfigTests.test_disabled_without_host) ... ok
+test_env_config (test_auth19_challenges.DeliveryConfigTests.test_env_config) ... ok
+test_send_failure_is_safe (test_auth19_challenges.DeliveryConfigTests.test_send_failure_is_safe) ... ok
+test_email_issuer_is_not_an_idp (test_auth19_challenges.EmailSecretTests.test_email_issuer_is_not_an_idp) ... ok
+test_keyed_digests_domain_separated (test_auth19_challenges.EmailSecretTests.test_keyed_digests_domain_separated) ... ok
+test_normalize_email (test_auth19_challenges.EmailSecretTests.test_normalize_email) ... ok
+test_otp_code_shape (test_auth19_challenges.EmailSecretTests.test_otp_code_shape) ... ok
+test_token_format_gate (test_auth19_challenges.EmailSecretTests.test_token_format_gate) ... ok
+test_pair_shape_and_s256_challenge (test_auth19_challenges.PkceTests.test_pair_shape_and_s256_challenge) ... ok
+test_authorization_url_exact_params (test_auth19_challenges.ProviderTests.test_authorization_url_exact_params) ... ok
+test_discovery_issuer_mismatch_and_https (test_auth19_challenges.ProviderTests.test_discovery_issuer_mismatch_and_https) ... ok
+test_exchange_bounded_and_basic_auth (test_auth19_challenges.ProviderTests.test_exchange_bounded_and_basic_auth) ... ok
+test_id_token_happy_path_and_nonce (test_auth19_challenges.ProviderTests.test_id_token_happy_path_and_nonce) ... ok
+test_id_token_rejects_forgery_and_contract_drift (test_auth19_challenges.ProviderTests.test_id_token_rejects_forgery_and_contract_drift) ... ok
+test_no_secret_in_repr (test_auth19_challenges.ProviderTests.test_no_secret_in_repr) ... ok
+test_catalog_is_complete_and_decisions_are_explicit (test_auth19_pa00_baseline.PA00Contracts.test_catalog_is_complete_and_decisions_are_explicit) ... ok
+test_catalog_rejects_duplicate_and_missing_area (test_auth19_pa00_baseline.PA00Contracts.test_catalog_rejects_duplicate_and_missing_area) ... ok
+test_existing_auth19_runner_includes_pa00_as_required_suite (test_auth19_pa00_baseline.PA00Contracts.test_existing_auth19_runner_includes_pa00_as_required_suite) ... ok
+test_existing_evidence_is_never_reused_or_overwritten (test_auth19_pa00_baseline.PA00Contracts.test_existing_evidence_is_never_reused_or_overwritten) ... PA-00 evidence path already exists; choose a fresh file.
+ok
+test_missing_dsn_fails_before_loading_native_tests (test_auth19_pa00_baseline.PA00Contracts.test_missing_dsn_fails_before_loading_native_tests) ... PA-00 requires CISSTAT_AUTH_TEST_DSN for disposable PostgreSQL; no tests ran.
+ok
+test_report_rejects_skipped_failed_empty_or_partial_evidence (test_auth19_pa00_baseline.PA00Contracts.test_report_rejects_skipped_failed_empty_or_partial_evidence) ... ok
+test_runtime_changes_are_absent_from_delivery_scope (test_auth19_pa00_baseline.PA00Contracts.test_runtime_changes_are_absent_from_delivery_scope) ... ok
+test_csrf_flags_declared (test_auth19_routes.RouteTests.test_csrf_flags_declared) ... ok
+test_new_routes_present_and_post_only (test_auth19_routes.RouteTests.test_new_routes_present_and_post_only) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.230s
+
+OK

@@ -1,0 +1,12 @@
+{
+  "schema_version": "pa00.admin_ui/1",
+  "base": "aeff3749815b2b48a6f998d4ed25180068645f7e",
+  "account_heading": "Аккаунт и команда",
+  "account_sections": ["Ваши аккаунты", "Принять приглашение"],
+  "convert_action": "Включить командный доступ",
+  "standalone_entry": "/dashboard",
+  "embedded_entry": "/login",
+  "demo_entry": "/demo",
+  "admin_pivot": "/account",
+  "anonymous_pivot": "/login?return_to=/account"
+}

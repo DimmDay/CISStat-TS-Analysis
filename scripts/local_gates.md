@@ -1,3 +1,29 @@
+# PA-00 — baseline кабинета (22.12.2026)
+
+База aeff3749815b2b48a6f998d4ed25180068645f7e. PA-00 не реализует кабинет,
+новые endpoints и не исправляет наблюдаемые AUTH gaps. Каталог:
+`tests/fixtures/pa00/baseline.json`; ADMIN UI fixture: `admin-ui.json` рядом.
+
+Существующий `auth19` Linux/Windows подхватывает
+`test_auth19_pa00_baseline.py` (strict runner/catalog contracts).
+Существующий `auth19-postgres` и CI PostgreSQL16/18 обязательно запускают
+прежний AUTH19/ARP06 корпус, затем отдельный strict PA00 runner. Все 14
+наблюдений обязательны; empty/partial/skip/failure/mismatch — FAIL. Known gaps
+явно маркируются, characterization PASS не означает их исправление.
+`jest` автоматически включает `pa00-account-baseline.test.tsx` для двух
+реальных Account page wrappers/ADMIN и прежних entry links.
+
+После review/staging: `python scripts/local_gates.py --only auth19,auth00,jest --skip-install`.
+С disposable DSN: `python scripts/local_gates.py --only auth19-postgres --skip-install`.
+Полный default local_gates/CI нового SHA по регламенту тимлида сохраняется.
+Безопасный optional local runner, создающий только новый loopback cluster:
+`python scripts/pa00/run_local_postgres.py --suite auth19` (нужен pgserver).
+Отдельный evidence JSON: `python scripts/pa00/run_local_postgres.py --out pa00-native.json`.
+Wrapper не принимает production DSN. Сам strict runner требует явно заданный
+`CISSTAT_AUTH_TEST_DSN` только disposable PostgreSQL; отсутствие DSN не skip.
+Runtime source/route map unchanged; AUTH00 reviewed fingerprints обновлены
+для тестов/runner/fixtures/gate docs. VM rebuild для PA-00 не нужен.
+
 # PGV-SVIS — панель экспорта PNG (21.12.2026)
 
 Существующий `svis-sheet` (Linux/Windows) уже запускает расширенный

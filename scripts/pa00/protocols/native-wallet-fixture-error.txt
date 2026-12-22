@@ -1,0 +1,37 @@
+Fresh disposable PostgreSQL; TCP loopback; no production DB.
+test_expired_account_wallet_denial (tests.integration.test_pa00_baseline.PersonBaselineTests.test_expired_account_wallet_denial) ... ERROR
+test_issue_touch_and_absolute_cap (tests.integration.test_pa00_baseline.PersonBaselineTests.test_issue_touch_and_absolute_cap) ... ok
+test_no_touch_and_inclusive_idle_expiry (tests.integration.test_pa00_baseline.PersonBaselineTests.test_no_touch_and_inclusive_idle_expiry) ... ok
+test_demo_issue_then_touch_gap (tests.integration.test_pa00_baseline.DemoBaselineTests.test_demo_issue_then_touch_gap) ... ok
+test_demo_resume_preserves_grant_and_absolute_end (tests.integration.test_pa00_baseline.DemoBaselineTests.test_demo_resume_preserves_grant_and_absolute_end) ... ok
+test_named_admin_mfa_and_participant_refusal (tests.integration.test_pa00_baseline.DemoBaselineTests.test_named_admin_mfa_and_participant_refusal) ... ok
+test_oidc_selection_gap (tests.integration.test_pa00_baseline.SelectBaselineTests.test_oidc_selection_gap) ... ok
+test_password_selection_preserves_absolute (tests.integration.test_pa00_baseline.SelectBaselineTests.test_password_selection_preserves_absolute) ... ok
+test_passwordless_selection_gap (tests.integration.test_pa00_baseline.SelectBaselineTests.test_passwordless_selection_gap) ... ok
+test_completed_and_abandoned_restore (tests.integration.test_pa00_baseline.HistoryBaselineTests.test_completed_and_abandoned_restore) ... DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=41157 options=-csearch_path=auth09_2bf80ff2a37c46d991fc181f9e462f47:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+ok
+test_current_session_only_history (tests.integration.test_pa00_baseline.HistoryBaselineTests.test_current_session_only_history) ... DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=41157 options=-csearch_path=auth09_befe860e357e4cb9a88019046a475652:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+ok
+test_foreign_account_and_missing_run_are_uniform (tests.integration.test_pa00_baseline.HistoryBaselineTests.test_foreign_account_and_missing_run_are_uniform) ... DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=41157 options=-csearch_path=auth09_595039f4dff94716a916073d735b5c3f:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+Run access: DENY run=RUN-2490CE40 action=read subject=f8afeaf2-79b3-40c7-b1bc-971ed125c5e4 via=auth_session reason=account_boundary
+ok
+test_missing_source_preserves_run_and_pointer (tests.integration.test_pa00_baseline.HistoryBaselineTests.test_missing_source_preserves_run_and_pointer) ... DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=41157 options=-csearch_path=auth09_14cdd13b19eb4babb9e5ce5361db2748:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+ok
+test_raw_restore_preserves_run_and_ownership (tests.integration.test_pa00_baseline.HistoryBaselineTests.test_raw_restore_preserves_run_and_ownership) ... DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=41157 options=-csearch_path=auth09_e2c2f48a7a0e41b59d1bbaddf9c2b038:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+ok
+
+======================================================================
+ERROR: test_expired_account_wallet_denial (tests.integration.test_pa00_baseline.PersonBaselineTests.test_expired_account_wallet_denial)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/auth-spec-repo/tests/integration/test_pa00_baseline.py", line 87, in test_expired_account_wallet_denial
+    wallet.create_wallet(self.account.account_id, reason='PA00 synthetic wallet')
+  File "/workspace/scratch/ee33d8243e8c/auth-spec-repo/apps/api/billing/wallet.py", line 582, in create_wallet
+    raise ValueError("personal paid account required")
+ValueError: personal paid account required
+
+----------------------------------------------------------------------
+Ran 14 tests in 23.006s
+
+FAILED (errors=1)
+{"schema_version": "pa00.evidence/1", "base": "aeff3749815b2b48a6f998d4ed25180068645f7e", "scope": "characterization_only", "passed": false, "tests": 14, "skipped": 0, "failures": 0, "errors": 1, "known_gaps": ["DEMO-01", "SELECT-02", "SELECT-03"], "target_features_implemented": false}

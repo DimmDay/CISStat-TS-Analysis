@@ -449,3 +449,85 @@ changed/new, files.txt scripts/documentation_preview_frame/files.txt,
 pack через arp08 validate_manifest + CRC/byte parity. Секреты не
 читались, commit/push не выполнялись; uncertain/holds/исторические
 документы сохраняются.
+
+---
+
+## Task ID: PA-00 — baseline и отказные сценарии кабинета — 22.12.2026
+
+База aeff3749815b2b48a6f998d4ed25180068645f7e. Изучены AGENTS.md и
+spec_personal_account.md §14; PA-00 реализован как tests/fixtures/tooling,
+без PA-01/02 endpoints и без runtime/SQL/ENV/ADMIN UI изменений.
+Проект до реализации: docs/pa00/design.md; наблюдения/решения — baseline.md.
+
+Каталог tests/fixtures/pa00/baseline.json содержит14 обязательных native
+характеризаций person/demo/select/admin/history/wallet. Они работают на
+настоящем disposable PostgreSQL16.2, synthetic данных и существующих
+AUTH04/15/19/ownership fixtures. SMTP/IdP контролируемые, не production.
+No-touch не меняет сессию; person120m/720m, expiry inclusive; demo issue15m,
+grant60m, обычный touch через1m сдвигает idle к grant end (остаётся59m).
+Resume не переписывает grant/absolute. Named ADMIN имеет MFA, password
+требует challenge, demo participant не получает ADMIN права.
+
+Password select сохраняет family/absolute и отзывает SID. Реальные
+email/OIDC flows создают credential-less cookie; последующий TeamService
+select даёт503 auth_authority_unavailable с TypeError. Положительный
+password case исключает отсутствующую team schema. Для доказательства
+rollback время перед ошибочным select сдвинуто на1m: touch должен менять
+строку, но rollback сохраняет её, прежний Account и сессию. Это два known
+gaps, а не исправления; успешный credential-agnostic switching — PA-03.
+Третий known gap — demo-touch; отдельное согласованное AUTH исправление.
+
+Существующий wallet: активный starter читает1CU; на Account expiry403,
+underlying lot прежний. History: demo capabilities позволяют current detail,
+но межсессионный detail и restore получают402 capability_not_included.
+Физическое отсутствие synthetic исходника даёт409 без нового Session,
+смены pointer/run. Raw restore200 сохраняет run/ownership, создаёт новую
+AnalysisSession, не добавляет run; completed409, abandoned200active.
+Чужой Account и неизвестный run дают одинаковую404 границу.
+Новые future resources/list/CU claims/read-after-expiry не реализованы.
+
+UI baseline:6 Jest tests двух настоящих Account page wrappers/ADMIN,
+/dashboard pivot, guest/outage, ProductHeader и PortalNavBar entry links.
+Фикстура admin-ui.json фиксирует прежнюю оболочку; три новых tabs не добавлены,
+меню «Демо» не менялось. Отдельно старый ADMIN HTTP корпус11/11 PASS.
+
+TDD strict runner/catalog contracts: первоначальный RED на отсутствии
+реализации/каталога; GREEN. Empty/partial/duplicate collection, skips,
+failures/errors, несоответствующие observations и stale output не PASS.
+Новый JSON evidence требует новый путь. Unit также исполняет оркестрацию
+существующего AUTH19 runner с0/1/2 PA00 results: parent PASS возможен только
+при PA00 exit0. Все14 direct cases обязательны без наследованных дублей.
+
+Интеграция: существующий auth19 unit Linux/Windows автоматически включает
+7 новых contracts (всего26). Его native runner сохранил прежний обязательный
+AUTH19/ARP06 корпус62tests PASS и добавил14PA00 PASS без skips. CI workflow
+PostgreSQL16/18 прежний, новый workflow не нужен. Локально реально проверен
+PostgreSQL16.2; будущий GitHub CI нового SHA не заявлен. Gate descriptions и
+scripts/local_gates.md дополнены, команды/флаги прежние.
+
+Проверки: полный Jest334passed suites,1skipped;3767passed tests,2штатных
+skipped,0failed. Обе Next production builds и print-renderer tsc build PASS.
+AUTH19 contracts26 PASS; AUTH00 gate69tests и613 discovery surfaces INDEX
+parity PASS. Actual route check293API/297bindings/687entries, added/missing[];
+entries/policies карты равны базе. ARP08 7routes/32schemas/40SQL PASS.
+Изменения AUTH00 — reviewed test/tool sources, включая изменённый AUTH19
+native runner. В source-baseline.json23 runtime источника равны базе.
+
+Snapshot/staging использует отдельный GIT_INDEX_FILE. Содержимое исходного
+INDEX проверено по6488 staged entries: равно HEAD, ничего не staged.
+Бинарный INDEX stat cache обновлялся обычным git status/diff; байтовая
+неизменность INDEX не заявляется. HEAD/refs не перемещались, commit/push нет.
+Начальные ошибки подготовки новых fixtures (имя класса, super, migration
+branch и wallet plan) сохранены отдельно; это не runtime RED-дефекты.
+
+Поставка: scripts/pa00/files.txt, verification.json, protocols/, docs/pa00/,
+новые tests/fixtures и текущий worklog. ZIP только текущая дельта с exact
+manifest/CRC/byte parity проверкой. Тимлид: review → explicit staging → полный
+local_gates → commit/push → обязательные CI нового SHA. Полный default gate
+run не подменяется выбранными host проверками. Known gaps остаются явно
+отмеченными. Новый кабинет и33AC всей спецификации не объявлены готовыми.
+
+VM: для tests/docs-only PA-00 пересборка образов/release apply не требуется;
+опциональная clean pull/exact SHA/AUTH00 HEAD команда в docs/pa00/delivery.md.
+Никаких production DSN/писем/IdP/VM mutations, provisioning на VM или чтения
+её секретов. Runtime, issued ресурсы, uncertain/holds и документы прежние.

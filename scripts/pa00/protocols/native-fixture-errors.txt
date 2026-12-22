@@ -1,0 +1,65 @@
+Fresh disposable PostgreSQL; TCP loopback; no production DB.
+test_demo_issue_then_touch_gap (tests.integration.test_pa00_baseline.DemoBaselineTests.test_demo_issue_then_touch_gap) ... ok
+test_demo_resume_preserves_grant_and_absolute_end (tests.integration.test_pa00_baseline.DemoBaselineTests.test_demo_resume_preserves_grant_and_absolute_end) ... ok
+test_named_admin_mfa_and_participant_refusal (tests.integration.test_pa00_baseline.DemoBaselineTests.test_named_admin_mfa_and_participant_refusal) ... ok
+test_completed_and_abandoned_restore (tests.integration.test_pa00_baseline.HistoryBaselineTests.test_completed_and_abandoned_restore) ... DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=34745 options=-csearch_path=auth09_56139d616c9b4885a99afd5627754c6f:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+ok
+test_current_session_only_history (tests.integration.test_pa00_baseline.HistoryBaselineTests.test_current_session_only_history) ... DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=34745 options=-csearch_path=auth09_5fff0df1d27748d2b394d3d47d589c5f:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+ok
+test_foreign_account_and_missing_run_are_uniform (tests.integration.test_pa00_baseline.HistoryBaselineTests.test_foreign_account_and_missing_run_are_uniform) ... DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=34745 options=-csearch_path=auth09_6a28e3679c4748c8854f9de250479ad8:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+Run access: DENY run=RUN-D63B38B6 action=read subject=7c2c83b1-2534-4b7e-bb16-d88af13dc559 via=auth_session reason=account_boundary
+ok
+test_missing_source_preserves_run_and_pointer (tests.integration.test_pa00_baseline.HistoryBaselineTests.test_missing_source_preserves_run_and_pointer) ... DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=34745 options=-csearch_path=auth09_1decbaa918da4f5ebf883b21f9225440:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+ok
+test_raw_restore_preserves_run_and_ownership (tests.integration.test_pa00_baseline.HistoryBaselineTests.test_raw_restore_preserves_run_and_ownership) ... DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=34745 options=-csearch_path=auth09_528dce39da05407d8d313ee36515df0d:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+ok
+test_expired_account_wallet_denial (tests.integration.test_pa00_baseline.PersonBaselineTests.test_expired_account_wallet_denial) ... Auth operation failed operation=wallet category=AuthSchemaNotReady
+FAIL
+test_issue_touch_and_absolute_cap (tests.integration.test_pa00_baseline.PersonBaselineTests.test_issue_touch_and_absolute_cap) ... ok
+test_no_touch_and_inclusive_idle_expiry (tests.integration.test_pa00_baseline.PersonBaselineTests.test_no_touch_and_inclusive_idle_expiry) ... ok
+test_oidc_selection_gap (tests.integration.test_pa00_baseline.SelectBaselineTests.test_oidc_selection_gap) ... ERROR
+test_password_selection_preserves_absolute (tests.integration.test_pa00_baseline.SelectBaselineTests.test_password_selection_preserves_absolute) ... ERROR
+test_passwordless_selection_gap (tests.integration.test_pa00_baseline.SelectBaselineTests.test_passwordless_selection_gap) ... ERROR
+
+======================================================================
+ERROR: test_oidc_selection_gap (tests.integration.test_pa00_baseline.SelectBaselineTests.test_oidc_selection_gap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/auth-spec-repo/tests/integration/test_auth19_email_oidc.py", line 125, in setUp
+    super().setUp()
+    ^^^^^^^^^^^^^
+TypeError: super(type, obj): obj must be an instance or subtype of type
+
+======================================================================
+ERROR: test_password_selection_preserves_absolute (tests.integration.test_pa00_baseline.SelectBaselineTests.test_password_selection_preserves_absolute)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/auth-spec-repo/tests/integration/test_auth19_email_oidc.py", line 125, in setUp
+    super().setUp()
+    ^^^^^^^^^^^^^
+TypeError: super(type, obj): obj must be an instance or subtype of type
+
+======================================================================
+ERROR: test_passwordless_selection_gap (tests.integration.test_pa00_baseline.SelectBaselineTests.test_passwordless_selection_gap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/auth-spec-repo/tests/integration/test_auth19_email_oidc.py", line 125, in setUp
+    super().setUp()
+    ^^^^^^^^^^^^^
+TypeError: super(type, obj): obj must be an instance or subtype of type
+
+======================================================================
+FAIL: test_expired_account_wallet_denial (tests.integration.test_pa00_baseline.PersonBaselineTests.test_expired_account_wallet_denial)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/auth-spec-repo/tests/integration/test_pa00_baseline.py", line 86, in test_expired_account_wallet_denial
+    observe('WALLET-01', dict(status=status,code=code))
+  File "/workspace/scratch/ee33d8243e8c/auth-spec-repo/tests/integration/test_pa00_baseline.py", line 29, in observe
+    raise AssertionError(f'PA-00 observation changed: {case}: {value!r} != {EXPECTED[case]!r}; review decision/catalog')
+AssertionError: PA-00 observation changed: WALLET-01: {'status': 503, 'code': 'auth_authority_unavailable'} != {'status': 403, 'code': 'account_expired'}; review decision/catalog
+
+----------------------------------------------------------------------
+Ran 14 tests in 20.188s
+
+FAILED (failures=1, errors=3)
+{"schema_version": "pa00.evidence/1", "base": "aeff3749815b2b48a6f998d4ed25180068645f7e", "scope": "characterization_only", "passed": false, "tests": 14, "skipped": 0, "failures": 1, "errors": 3, "known_gaps": ["DEMO-01", "SELECT-02", "SELECT-03"], "target_features_implemented": false}

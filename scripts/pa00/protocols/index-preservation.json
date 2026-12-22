@@ -1,0 +1,6 @@
+{
+  "staged_entries_equal_to_HEAD": true,
+  "entries": 6488,
+  "raw_index_bytes_unchanged": false,
+  "note": "Git status/diff may refresh INDEX stat cache; staging content is unchanged. PA00 staging/snapshot checks use a separate GIT_INDEX_FILE."
+}

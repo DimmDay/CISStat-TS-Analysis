@@ -1,0 +1,10 @@
+{
+  "python": "Python 3.12.16",
+  "node": "v24.24.0",
+  "postgres": "postgres (PostgreSQL) 16.2",
+  "local_db": "fresh disposable loopback clusters; test schemas, no production data",
+  "external_services": "controlled AUTH19 SMTP/IdP doubles; no real delivery/login",
+  "ci_matrix": "existing auth19: units Ubuntu/Windows; native PostgreSQL16/18; future new-SHA CI not run here",
+  "dependency_pins_changed": false,
+  "vm_actions": false
+}

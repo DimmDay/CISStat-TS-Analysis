@@ -1,0 +1,59 @@
+test_catalog_is_complete_and_decisions_are_explicit (tests.unit.test_auth19_pa00_baseline.PA00Contracts.test_catalog_is_complete_and_decisions_are_explicit) ... ERROR
+test_catalog_rejects_duplicate_and_missing_area (tests.unit.test_auth19_pa00_baseline.PA00Contracts.test_catalog_rejects_duplicate_and_missing_area) ... ERROR
+test_existing_auth19_runner_includes_pa00_as_required_suite (tests.unit.test_auth19_pa00_baseline.PA00Contracts.test_existing_auth19_runner_includes_pa00_as_required_suite) ... FAIL
+test_missing_dsn_fails_before_loading_native_tests (tests.unit.test_auth19_pa00_baseline.PA00Contracts.test_missing_dsn_fails_before_loading_native_tests) ... ERROR
+test_report_rejects_skipped_failed_empty_or_partial_evidence (tests.unit.test_auth19_pa00_baseline.PA00Contracts.test_report_rejects_skipped_failed_empty_or_partial_evidence) ... ERROR
+test_runtime_changes_are_absent_from_delivery_scope (tests.unit.test_auth19_pa00_baseline.PA00Contracts.test_runtime_changes_are_absent_from_delivery_scope) ... ERROR
+
+======================================================================
+ERROR: test_catalog_is_complete_and_decisions_are_explicit (tests.unit.test_auth19_pa00_baseline.PA00Contracts.test_catalog_is_complete_and_decisions_are_explicit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/auth-spec-repo/tests/unit/test_auth19_pa00_baseline.py", line 15, in test_catalog_is_complete_and_decisions_are_explicit
+    from scripts.pa00.verify_postgres import load_catalog
+ModuleNotFoundError: No module named 'scripts.pa00.verify_postgres'
+
+======================================================================
+ERROR: test_catalog_rejects_duplicate_and_missing_area (tests.unit.test_auth19_pa00_baseline.PA00Contracts.test_catalog_rejects_duplicate_and_missing_area)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/auth-spec-repo/tests/unit/test_auth19_pa00_baseline.py", line 26, in test_catalog_rejects_duplicate_and_missing_area
+    from scripts.pa00.verify_postgres import load_catalog, validate_catalog
+ModuleNotFoundError: No module named 'scripts.pa00.verify_postgres'
+
+======================================================================
+ERROR: test_missing_dsn_fails_before_loading_native_tests (tests.unit.test_auth19_pa00_baseline.PA00Contracts.test_missing_dsn_fails_before_loading_native_tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/auth-spec-repo/tests/unit/test_auth19_pa00_baseline.py", line 52, in test_missing_dsn_fails_before_loading_native_tests
+    from scripts.pa00 import verify_postgres as runner
+ImportError: cannot import name 'verify_postgres' from 'scripts.pa00' (unknown location)
+
+======================================================================
+ERROR: test_report_rejects_skipped_failed_empty_or_partial_evidence (tests.unit.test_auth19_pa00_baseline.PA00Contracts.test_report_rejects_skipped_failed_empty_or_partial_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/auth-spec-repo/tests/unit/test_auth19_pa00_baseline.py", line 38, in test_report_rejects_skipped_failed_empty_or_partial_evidence
+    from scripts.pa00.verify_postgres import evidence_passed
+ModuleNotFoundError: No module named 'scripts.pa00.verify_postgres'
+
+======================================================================
+ERROR: test_runtime_changes_are_absent_from_delivery_scope (tests.unit.test_auth19_pa00_baseline.PA00Contracts.test_runtime_changes_are_absent_from_delivery_scope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/auth-spec-repo/tests/unit/test_auth19_pa00_baseline.py", line 63, in test_runtime_changes_are_absent_from_delivery_scope
+    from scripts.pa00.verify_postgres import load_catalog
+ModuleNotFoundError: No module named 'scripts.pa00.verify_postgres'
+
+======================================================================
+FAIL: test_existing_auth19_runner_includes_pa00_as_required_suite (tests.unit.test_auth19_pa00_baseline.PA00Contracts.test_existing_auth19_runner_includes_pa00_as_required_suite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/auth-spec-repo/tests/unit/test_auth19_pa00_baseline.py", line 59, in test_existing_auth19_runner_includes_pa00_as_required_suite
+    self.assertIn('scripts.pa00.verify_postgres', text)
+AssertionError: 'scripts.pa00.verify_postgres' not found in '"""Mandatory native PostgreSQL gate: missing DSN or skips is not a PASS."""\n\nimport os\nimport sys\nimport unittest\nfrom pathlib import Path\n\nROOT = Path(__file__).resolve().parents[2]\nsys.path.insert(0, str(ROOT))\n\n\ndef main():\n    if not os.environ.get("CISSTAT_AUTH_TEST_DSN"):\n        print(\n            "Set CISSTAT_AUTH_TEST_DSN to a disposable PostgreSQL database. No tests ran.",\n            file=sys.stderr,\n        )\n        return 2\n    suites = [\n        unittest.defaultTestLoader.discover(\n            str(ROOT / "tests/integration"), pattern=pattern\n        )\n        for pattern in ("test_auth19*.py", "test_arp06_login.py")\n    ]\n    if not all(s.countTestCases() > 0 for s in suites):\n        print(\n            "Required native entry suite is empty; no PASS evidence.", file=sys.stderr\n        )\n        return 1\n    suite = unittest.TestSuite(suites)\n    result = unittest.TextTestRunner(verbosity=2).run(suite)\n    return (\n        0\n        if result.wasSuccessful() and result.testsRun > 0 and not result.skipped\n        else 1\n    )\n\n\nif __name__ == "__main__":\n    sys.exit(main())\n'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+FAILED (failures=1, errors=5)

@@ -1,0 +1,37 @@
+{
+  "base": "aeff3749815b2b48a6f998d4ed25180068645f7e",
+  "entries_equal": true,
+  "policies_equal": true,
+  "counts": {
+    "api": 293,
+    "framework": 8,
+    "internal_operation": 45,
+    "legacy_authority": 1,
+    "legacy_widget": 250,
+    "page": 43,
+    "proxy": 2,
+    "renderer": 4,
+    "static_asset": 1,
+    "storage": 20,
+    "task_alias": 4,
+    "transport": 3,
+    "worker": 13
+  },
+  "added_routes": [],
+  "removed_routes": [],
+  "changed_fingerprints": [
+    "docs/pa00/baseline.md",
+    "docs/pa00/design.md",
+    "docs/pa00/source-baseline.json",
+    "packages/ui/components/pa00-account-baseline.test.tsx",
+    "scripts/auth19/verify_postgres.py",
+    "scripts/local_gates.md",
+    "scripts/local_gates.py",
+    "scripts/pa00/run_local_postgres.py",
+    "scripts/pa00/verify_postgres.py",
+    "tests/fixtures/pa00/admin-ui.json",
+    "tests/fixtures/pa00/baseline.json",
+    "tests/integration/test_pa00_baseline.py",
+    "tests/unit/test_auth19_pa00_baseline.py"
+  ]
+}
