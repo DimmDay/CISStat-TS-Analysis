@@ -1,0 +1,10 @@
+{
+  "schema_version": "pa02.evidence/1",
+  "scope": "user_read_http_routes",
+  "passed": true,
+  "tests": 11,
+  "skipped": 0,
+  "failures": 0,
+  "errors": 0,
+  "cases": 11
+}

@@ -19,13 +19,18 @@ def documents():
         admission="named authority",
     )
     additions = [
-        dict(id=x, kind="api", method="POST", path=x.split(":", 2)[-1])
+        dict(id=x, kind="api", method=x.split(":", 2)[1], path=x.split(":", 2)[-1])
         for x in (
             "api:POST:/v1/documentation/runs/{run_id}/passport-sources/recover",
             "api:POST:/v1/admin/resources/diagnostics",
             "api:POST:/v1/admin/resources/lifecycle",
         "api:POST:/v1/admin/resources/access-preview",
         "api:POST:/v1/admin/resources/access-context",
+        # PA-02 hotfix (route review 23.12.2026): reviewed additive user
+        # service READ routes; the reviewed set stays in sync with
+        # scripts/pgv_png_overflow/check_routes.py EXPECTED_ADDITIONS.
+        "api:GET:/v1/personal-account/overview",
+        "api:GET:/v1/personal-account/runs",
         )
     ]
     return {"entries": [shared]}, {"entries": [copy.deepcopy(shared), *additions]}

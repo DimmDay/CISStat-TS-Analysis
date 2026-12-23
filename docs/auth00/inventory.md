@@ -11,7 +11,7 @@
 
 | Вид | Число |
 |---|---:|
-| api | 293 |
+| api | 295 |
 | framework | 8 |
 | internal_operation | 45 |
 | legacy_authority | 1 |
@@ -30,6 +30,7 @@
 | Policy | Observed | Target | Follow-up |
 |---|---|---|---|
 | account.diagnostics | ARP-00 trusted OS/Docker operator reader: isolated PostgreSQL READ ONLY REPEATABLE READ snapshot; allowlisted Account/Identity/membership/trial/scope/budget/wallet facts; explicit selection on ambiguous email/Account. No HTTP, credentials, science payload, mutation, admission or audit writes. | Preserve operator-only authority and safe output; future named ADMIN diagnostics require separately reviewed authenticated HTTP boundary. | AUTH-08 |
+| account.personal.read | PA-02 user service READ over the PA-01 no-touch readers: personal opaque auth_session only, x-api-key/authorization rejected before any lookup, origin/fetch-site policy like the account family, SafeAuthRoute uniform error envelope and private,no-store on every response. overview/runs answer the PA-01 wire contracts from one READ ONLY REPEATABLE READ snapshot (server time, no counters, no locks, no DDL); runs is account+tenant scoped keyset paging capped 1..50 (page default 20) with the cursor bound to account/tenant/status and uniform 404 invalid_request on tampering; the science pointer cookie is a raw read-only hint that never provisions a session. | Same contract consumed by the first-party proxy for the PA-03+ UI; no ADMIN routes, no programmatic API or API-quota accounting, no cross-account reads, no response caching. | AUTH-CERT |
 | account.team | AUTH-17 personal opaque session/current membership; OWNER commands with CAS/idempotency/mandatory audit. Recipient target binding and atomic seat admission; Account switch rotates SID without extending lifetime. Seat confirmation is trusted operator only; no browser purchase flag. | One current Account/tenant, no admin bypass or demo team management; last OWNER/capacity/replay protected; provider saga AUTH-18. | AUTH-18, AUTH-CERT |
 | account.team.operator | AUTH-17 explicit migration and trusted interactive capacity confirmation; no HTTP approval endpoint, unique confirmed entitlement reference and mandatory audit; no CU credit or reset. | Only trusted operator/verified AUTH-18 provider handoff may apply a pending OWNER intent; never browser payment claims. | AUTH-18, AUTH-20 |
 | admin.account.lifecycle | ARP-04 named person ADMIN session, fresh MFA <=5min, Origin/CSRF. Suspend/restore retain ARP-03 guards. edit_policy prepares an immutable revision without runtime effect. issue_access creates a new finite access_period linked to an explicitly approved root sponsor with finite budgets, immutable profile/funding snapshot and explicit expiring promotional CU. Locked Account/Identity/profile/access/source CAS, MULTI acknowledgment, transactional audit and idempotent receipt; target sessions/challenges invalidated. No legacy scope/trial/lot rewrite, hold release or parent expansion. Activation requires explicit schema0040 and compatible current/rollback API evidence. | Preserve Account/tenant/history and financial holds; prevent privilege escalation, silent recovery and unfunded access renewal. | AUTH-08 |
@@ -131,6 +132,8 @@
 | api:GET:/v1/logs/delivery | apps.api.routers.logs:get_delivery_logs / service:observability | logs.scoped / audit/telemetry/delivery/support grant | apps/api/routers/logs.py:276 |
 | api:GET:/v1/logs/grants | apps.api.routers.logs:list_grants / service:observability | logs.scoped / audit/telemetry/delivery/support grant | apps/api/routers/logs.py:420 |
 | api:GET:/v1/logs/telemetry | apps.api.routers.logs:get_telemetry_logs / service:observability | logs.scoped / audit/telemetry/delivery/support grant | apps/api/routers/logs.py:192 |
+| api:GET:/v1/personal-account/overview | apps.api.routers.personal_account:personal_overview / service:platform | account.personal.read / own Account projection: context, access origin, state/reasons, session clocks, effective capabilities, resources and diagnostics allowlist (personal_account.overview/1) | apps/api/routers/personal_account.py:44 |
+| api:GET:/v1/personal-account/runs | apps.api.routers.personal_account:personal_runs / service:platform | account.personal.read / own Account/tenant research runs list with per-action availability and bounded keyset paging (personal_account.runs/1) | apps/api/routers/personal_account.py:54 |
 | api:GET:/v1/progress/admin/case-bank/candidates | apps.api.routers.progress:get_case_bank_candidates / service:observability | admin.key / admin cross-run projection | apps/api/routers/progress.py:2579 |
 | api:GET:/v1/progress/admin/overview | apps.api.routers.progress:get_admin_overview / service:observability | admin.key / admin cross-run projection | apps/api/routers/progress.py:2531 |
 | api:GET:/v1/progress/runs/{run_id} | apps.api.routers.progress:get_run_detail / service:platform | scientific.operation / run/checkpoint/delivery/report | apps/api/routers/progress.py:1284 |

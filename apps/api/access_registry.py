@@ -190,11 +190,20 @@ def contract_openapi() -> dict:
     from apps.api.accounts.personal_access_contract import TransitionPlan
     from apps.api.accounts.profile_context_contract import ProfileContextRequest, ProfileContextResponse
 
+    # PA-02 (spec_personal_account.md §12/§13): user-read DTO parity — the
+    # PA-01 wire models are the single source of DTO truth for the two
+    # /v1/personal-account GET routes.
+    from apps.api.personal_account.contracts import (
+        PersonalAccountOverview,
+        PersonalAccountRuns,
+    )
+
     _, schema = models_json_schema(
         [(m, "serialization") for m in (
             Capabilities, AccessRegistry, ModelWorkload, FunctionalDecision,
             AuthMeResponse, KeyMetadata, KeyListResponse, IssuedKeyResponse,
             IssueKeyBody, RotateKeyBody, VersionBody, DiagnosticLookup, DiagnosticsResponse, LifecycleChange, IssueAccessRequest, LifecycleReceipt, PersonalAccessReceipt, EditPolicyRequest, TransitionPlan, ProfileContextRequest, ProfileContextResponse,
+            PersonalAccountOverview, PersonalAccountRuns,
         )],
         ref_template="#/components/schemas/{model}",
     )

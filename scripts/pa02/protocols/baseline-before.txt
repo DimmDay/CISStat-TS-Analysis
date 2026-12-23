@@ -1,0 +1,10 @@
+=== BASELINE (before PA-02), 2026-12-23T12:02:42Z, HEAD f3ef8169d5f9947166967cca8c9a841f78f84a39 ===
+--- auth06 check_routes ---
+{"status": "ok", "actual_api": 293, "inventory_api": 293, "registry_bindings": 297, "inventory_entries": 687, "added": [], "missing": []}
+--- auth00 inventory --check ---
+{"status": "ok", "counts": {"api": 293, "framework": 8, "internal_operation": 45, "legacy_authority": 1, "legacy_widget": 250, "page": 43, "proxy": 2, "renderer": 4, "static_asset": 1, "storage": 20, "task_alias": 4, "transport": 3, "worker": 13}, "entries": 687}
+inventory_check_ok
+--- auth01 generate --check ---
+AUTH-01 generated OpenAPI/TS parity OK
+--- auth06 generate_proxy_routes --check ---
+{"status": "ok", "api_routes": 293}

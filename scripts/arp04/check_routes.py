@@ -12,6 +12,13 @@ from scripts.auth06.check_routes import main as actual
 BASE = "241087c2111663d05cbcb093437afc2d45ab9262"
 ADDED = "api:POST:/v1/admin/resources/access-preview"
 CHANGED = "api:POST:/v1/admin/resources/lifecycle"
+# PA-02 hotfix (route review 23.12.2026): reviewed additive user service READ
+# routes share the global route inventory; ARP-04 admin semantics themselves
+# stay unchanged (delta below still pins exactly the reviewed lifecycle change).
+PA02_READ = (
+    "api:GET:/v1/personal-account/overview",
+    "api:GET:/v1/personal-account/runs",
+)
 FIELDS = (
     "policy",
     "stage",
@@ -28,13 +35,14 @@ FIELDS = (
 def validate(base, current):
     by = lambda d: {e["id"]: e for e in d["entries"] if e["kind"] in ("api", "page")}
     a, b = by(base), by(current)
-    assert set(b) - set(a) == {ADDED, "api:POST:/v1/admin/resources/access-context"}
+    reviewed_added = {ADDED, "api:POST:/v1/admin/resources/access-context", *PA02_READ}
+    assert set(b) - set(a) == reviewed_added
     assert not set(a) - set(b)
     delta = {(k, f) for k in a for f in FIELDS if a[k].get(f) != b[k].get(f)}
     assert delta == {(CHANGED, "resource"), (CHANGED, "admission")}, sorted(delta)
     assert b[ADDED]["effects"] == ["read"]
     assert b[ADDED]["policy"] == "admin.account.lifecycle"
-    return dict(added=sorted([ADDED, "api:POST:/v1/admin/resources/access-context"]), removed=[], reviewed_semantic_changes=sorted(delta))
+    return dict(added=sorted(reviewed_added), removed=[], reviewed_semantic_changes=sorted(delta))
 
 
 def main():

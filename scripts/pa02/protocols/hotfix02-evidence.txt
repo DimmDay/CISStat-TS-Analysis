@@ -1,0 +1,120 @@
+PA-02 hotfix 2 evidence — 23.12.2026 — base f3ef8169d5f9947166967cca8c9a841f78f84a39
+Trigger: repeat VM local_gates red at DIFFERENT steps. run_gate stops the gate at the
+first failing step and reports only that command, so hotfix1 verified the wrong steps:
+real reds were step 1 (unittest) of pgv-png-overflow and step 5 (arp04/check_routes.py)
+of admin-resources; step 6 (arp05/check_routes.py) never ran on the VM in either pass.
+
+VM failure lines (user report):
+  FAILED STEP pgv-png-overflow: python -m unittest tests.unit.test_pgv_png_overflow
+      tests.unit.test_pgv_png_overflow_recovery tests.unit.test_pgv_svis_transport
+      tests.unit.test_pgv_overflow_route_delta tests.unit.test_modeling_volumes_native -v
+  FAILED STEP admin-resources: python scripts/arp04/check_routes.py
+
+RED reproductions in sandbox BEFORE the fix (root-cause evidence):
+  $ python -m unittest ...test_pgv_overflow_route_delta...
+  FAIL: test_exact_reviewed_additions_are_accepted
+  AssertionError: {'unexpected_added': [], 'missing_added':
+      ['api:GET:/v1/personal-account/overview', 'api:GET:/v1/personal-account/runs']}
+  $ python scripts/arp04/check_routes.py   -> assert set(b)-set(a) == {ADDED, access-context} : AssertionError
+  $ python scripts/arp05/check_routes.py   -> assert set(b)-set(a) == {ADDED} : AssertionError
+
+==============================================================================
+STEP — pgv-png-overflow step 1 (unittest, 5 modules) — GREEN after fixture sync
+$ /home/z/.venv/bin/python -m unittest tests.unit.test_pgv_png_overflow tests.unit.test_pgv_png_overflow_recovery tests.unit.test_pgv_svis_transport tests.unit.test_pgv_overflow_route_delta tests.unit.test_modeling_volumes_native
+INFO:numexpr.utils:NumExpr defaulting to 2 threads.
+....Disposable CISSTAT_AUTH_TEST_DSN and real CISSTAT_TEST_CHROMIUM_PATH required; no tests ran.
+Disposable CISSTAT_AUTH_TEST_DSN and real CISSTAT_TEST_CHROMIUM_PATH required; no tests ran.
+Disposable CISSTAT_AUTH_TEST_DSN and real CISSTAT_TEST_CHROMIUM_PATH required; no tests ran.
+............
+----------------------------------------------------------------------
+Ran 16 tests in 2.746s
+
+OK
+EXIT = 0
+==============================================================================
+STEP — pgv-png-overflow step 3 (route delta vs pin 98e8018, 7 reviewed additions)
+$ /home/z/.venv/bin/python scripts/pgv_png_overflow/check_routes.py
+{"status": "ok", "actual_api": 295, "inventory_api": 295, "registry_bindings": 299, "inventory_entries": 689, "added": [], "missing": []}
+{"status": "ok", "added": ["api:GET:/v1/personal-account/overview", "api:GET:/v1/personal-account/runs", "api:POST:/v1/admin/resources/access-context", "api:POST:/v1/admin/resources/access-preview", "api:POST:/v1/admin/resources/diagnostics", "api:POST:/v1/admin/resources/lifecycle", "api:POST:/v1/documentation/runs/{run_id}/passport-sources/recover"], "removed": [], "existing_route_semantics_preserved": true, "response_change": "optional latest_job metadata per print revision; existing GET"}
+INFO:numexpr.utils:NumExpr defaulting to 2 threads.
+EXIT = 0
+==============================================================================
+STEP — admin-resources step 1 (unittest, 11 modules) — GREEN after arp05 fixture sync
+$ /home/z/.venv/bin/python -m unittest tests.unit.test_admin_resources tests.unit.test_admin_resources_gates tests.unit.test_admin_unlimited tests.unit.test_arp00_diagnostics tests.unit.test_arp01_contract tests.unit.test_arp02_diagnostics tests.unit.test_arp03_lifecycle tests.unit.test_arp04_resources tests.unit.test_arp05_profile tests.unit.test_arp07_gate tests.unit.test_arp08_delivery
+............Required native suite is empty: test_arp00_diagnostics.py; no PASS evidence.
+...........Required native suite is empty: test_arp01_schema_constraints.py; no PASS evidence.
+...............Required native suite is empty: test_arp02_diagnostics.py; no PASS evidence.
+.....Required native suite is empty: test_arp03_lifecycle.py; no PASS evidence.
+..........Required native suite is empty: test_arp04_resources.py; no PASS evidence.
+.INFO:numexpr.utils:NumExpr defaulting to 2 threads.
+..Required native suite is empty: test_arp05_profile.py; no PASS evidence.
+.Required native suite is empty: test_arp07_regressions.py; no PASS evidence.
+.Set CISSTAT_AUTH_TEST_DSN to a disposable PostgreSQL database; no tests ran.
+.........
+----------------------------------------------------------------------
+Ran 71 tests in 6.498s
+
+OK
+EXIT = 0
+==============================================================================
+STEP — admin-resources step 3 (admin_resources delta, 12 reviewed additions)
+$ /home/z/.venv/bin/python scripts/admin_resources/check_routes.py
+{"status": "ok", "actual_api": 295, "inventory_api": 295, "registry_bindings": 299, "inventory_entries": 689, "added": [], "missing": []}
+{"status": "ok", "added": ["api:GET:/v1/admin/resources/accounts/{account_id}", "api:GET:/v1/personal-account/overview", "api:GET:/v1/personal-account/runs", "api:POST:/v1/admin/resources/access-context", "api:POST:/v1/admin/resources/access-preview", "api:POST:/v1/admin/resources/accounts/{account_id}/allocations", "api:POST:/v1/admin/resources/diagnostics", "api:POST:/v1/admin/resources/lifecycle", "api:POST:/v1/admin/resources/lookup", "api:POST:/v1/documentation/runs/{run_id}/passport-sources/recover", "page:embedded:/admin/resources", "page:standalone:/admin/resources"], "existing_route_semantics_preserved": true}
+INFO:numexpr.utils:NumExpr defaulting to 2 threads.
+EXIT = 0
+==============================================================================
+STEP — admin-resources step 4 (ARP-01 schemas/examples --check)
+$ /home/z/.venv/bin/python scripts/arp01/check_contract.py --check
+ARP-01 schemas/examples: PASS (contract only; no runtime effect)
+EXIT = 0
+==============================================================================
+STEP — admin-resources step 5 (arp04 delta vs base 241087c) — GREEN after PA02_READ
+$ /home/z/.venv/bin/python scripts/arp04/check_routes.py
+{"status": "ok", "actual_api": 295, "inventory_api": 295, "registry_bindings": 299, "inventory_entries": 689, "added": [], "missing": []}
+{"added": ["api:GET:/v1/personal-account/overview", "api:GET:/v1/personal-account/runs", "api:POST:/v1/admin/resources/access-context", "api:POST:/v1/admin/resources/access-preview"], "removed": [], "reviewed_semantic_changes": [["api:POST:/v1/admin/resources/lifecycle", "admission"], ["api:POST:/v1/admin/resources/lifecycle", "resource"]]}
+INFO:numexpr.utils:NumExpr defaulting to 2 threads.
+EXIT = 0
+==============================================================================
+STEP — admin-resources step 6 (arp05 delta vs base 62f0569) — GREEN after PA02_READ
+$ /home/z/.venv/bin/python scripts/arp05/check_routes.py
+{"status": "ok", "actual_api": 295, "inventory_api": 295, "registry_bindings": 299, "inventory_entries": 689, "added": [], "missing": []}
+{"added": ["api:GET:/v1/personal-account/overview", "api:GET:/v1/personal-account/runs", "api:POST:/v1/admin/resources/access-context"], "removed": [], "existing_route_semantics_preserved": true}
+INFO:numexpr.utils:NumExpr defaulting to 2 threads.
+EXIT = 0
+==============================================================================
+STEP — admin-resources step 7 (ARP-08 delivery pin --check; inventory_entries_sha256 over canonical entries — not touched)
+$ /home/z/.venv/bin/python scripts/arp08/verify.py --check
+{"status": "ok", "actual_api": 295, "inventory_api": 295, "registry_bindings": 299, "inventory_entries": 689, "added": [], "missing": []}
+ARP-01 schemas/examples: PASS (contract only; no runtime effect)
+{"passed": true, "base": "8dc27b8f080cdb3e00d9c6931c6e6a629e00f7f1", "http_routes": 7, "schemas": 32, "sql_files": 40, "route_entries": 689, "vm_accepted": false}
+INFO:numexpr.utils:NumExpr defaulting to 2 threads.
+EXIT = 0
+==============================================================================
+STEP — AUTH-00 inventory --check (fingerprints refreshed for exactly the 6 edited reviewed sources)
+$ /home/z/.venv/bin/python scripts/auth00/inventory.py --check
+{"status": "ok", "counts": {"api": 295, "framework": 8, "internal_operation": 45, "legacy_authority": 1, "legacy_widget": 250, "page": 43, "proxy": 2, "renderer": 4, "static_asset": 1, "storage": 20, "task_alias": 4, "transport": 3, "worker": 13}, "entries": 689}
+EXIT = 0
+==============================================================================
+STEP — auth19 unit gate (regression lock intact)
+$ /home/z/.venv/bin/python -m unittest discover -s tests/unit -p 'test_auth19*.py'
+.PA-01 evidence path already exists; choose a fresh file.
+.PA-01 requires CISSTAT_AUTH_TEST_DSN for disposable PostgreSQL; no tests ran.
+...............................
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+NO TESTS RAN
+.PA-02 evidence path already exists; choose a fresh file.
+.PA-02 requires CISSTAT_AUTH_TEST_DSN for disposable PostgreSQL; no tests ran.
+......
+----------------------------------------------------------------------
+Ran 81 tests in 1.756s
+
+OK
+EXIT = 0
+==============================================================================
+ALL STEPS EXIT 0. Jest steps of both gates are not reproducible in the sandbox (no npm ci/
+Node22 runtime); on the VM they passed in both red passes (the gates failed on other steps);
+hotfix 2 changes no UI/generated TS/API code. Inventory entries canonically unchanged
+(api 295, entries 689) — ARP-08 inventory_entries_sha256 not touched; no new DDL/ENV.

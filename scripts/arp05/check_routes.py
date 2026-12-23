@@ -11,6 +11,12 @@ from scripts.auth06.check_routes import main as actual
 
 BASE = "62f0569b909ec93c79733cd9f0c273aca1b74b14"
 ADDED = "api:POST:/v1/admin/resources/access-context"
+# PA-02 hotfix (route review 23.12.2026): reviewed additive user service READ
+# routes share the global route inventory; ARP-05 profile semantics unchanged.
+PA02_READ = (
+    "api:GET:/v1/personal-account/overview",
+    "api:GET:/v1/personal-account/runs",
+)
 FIELDS = (
     "policy",
     "stage",
@@ -27,12 +33,13 @@ FIELDS = (
 def validate(base, current):
     by = lambda d: {e["id"]: e for e in d["entries"] if e["kind"] in ("api", "page")}
     a, b = by(base), by(current)
-    assert set(b) - set(a) == {ADDED}
+    reviewed_added = {ADDED, *PA02_READ}
+    assert set(b) - set(a) == reviewed_added
     assert not set(a) - set(b)
     assert all(a[k].get(f) == b[k].get(f) for k in a for f in FIELDS)
     assert b[ADDED]["effects"] == ["read"]
     assert b[ADDED]["policy"] == "admin.resources.diagnostics"
-    return dict(added=[ADDED], removed=[], existing_route_semantics_preserved=True)
+    return dict(added=sorted(reviewed_added), removed=[], existing_route_semantics_preserved=True)
 
 
 def main():

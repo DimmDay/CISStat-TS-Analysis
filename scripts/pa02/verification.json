@@ -1,0 +1,178 @@
+{
+ "schema_version": "pa02.verification/1",
+ "base": "f3ef8169d5f9947166967cca8c9a841f78f84a39",
+ "task": "PA-02 — API и маршруты (spec_personal_account.md §14)",
+ "date": "2026-12-23",
+ "host_environment": {
+  "python": "3.12.16",
+  "fastapi": "0.168.1 (CI parity pin; sandbox had 0.128.0 — env lesson worklog16)",
+  "node": "24.23.0",
+  "postgres": "pgserver disposable TCP loopback cluster per run"
+ },
+ "gates": {
+  "auth06_check_routes": {
+   "status": "PASS",
+   "after": {
+    "actual_api": 295,
+    "inventory_api": 295,
+    "registry_bindings": 299,
+    "inventory_entries": 689,
+    "added": [],
+    "missing": []
+   },
+   "evidence": "docs/pa02/route-review.json"
+  },
+  "auth00_inventory": {
+   "status": "PASS",
+   "counts": {
+    "api": 295,
+    "entries": 689
+   },
+   "discovery_surfaces_delta": "613 -> 615 (+2 api routes)",
+   "policy_added": "account.personal.read",
+   "evidence": "scripts/auth00/inventory.py --check"
+  },
+  "auth01_generated": {
+   "status": "PASS",
+   "note": "contract_openapi exposes PA-01 wire DTOs; generated TS carries PersonalAccountOverviewDTO/PersonalAccountRunsDTO + operation account.personal.read",
+   "evidence": "scripts/auth01/generate.py --check"
+  },
+  "auth06_proxy_allowlist": {
+   "status": "PASS",
+   "api_routes": 295,
+   "evidence": "scripts/auth06/generate_proxy_routes.py --check"
+  },
+  "arp08": {
+   "status": "PASS",
+   "result": {
+    "passed": true,
+    "http_routes": 7,
+    "schemas": 32,
+    "sql_files": 40,
+    "route_entries": 689,
+    "vm_accepted": false
+   },
+   "pin_review": "inventory_entries_sha256 updated after documented review: entries delta is exactly the two PA-02 GET ids, removed [], shared entries canonically unchanged, line shifts []"
+  },
+  "auth19_unit": {
+   "status": "PASS",
+   "tests": 80,
+   "note": "61 baseline + 19 PA-02 (test_auth19_pa02_http.py); orchestration contract extended to PA-00+PA-01+PA-02"
+  },
+  "auth00_unit": {
+   "status": "PASS",
+   "tests": 69
+  },
+  "auth01_unit": {
+   "status": "PASS",
+   "tests": 26
+  },
+  "auth06_unit": {
+   "status": "PASS",
+   "tests": 3
+  },
+  "auth02_05_unit": {
+   "status": "PASS",
+   "tests": 71
+  },
+  "arp08_unit": {
+   "status": "PASS",
+   "tests": 5
+  },
+  "auth19_postgres_chain": {
+   "status": "PASS",
+   "evidence": "scripts/pa02/protocols/auth19-chain-final.txt",
+   "chain": [
+    "AUTH19/ARP06 corpus 62 PASS",
+    "PA-00 strict 14 PASS",
+    "PA-01 strict 16 PASS",
+    "PA-02 strict 11 PASS"
+   ],
+   "exit": 0
+  },
+  "pa02_native": {
+   "status": "PASS",
+   "tests": 11,
+   "skipped": 0,
+   "evidence": "scripts/pa02/protocols/pa02-native.json"
+  }
+ },
+ "tdd": {
+  "red_unit": {
+   "evidence": "scripts/pa02/protocols/red-unit.txt",
+   "result": "19 tests: 12 errors (missing router module / scripts/pa02 runner) + 7 failures (missing bindings/maps)"
+  },
+  "red_integration": "skips under missing DSN by contract; RED state of the surface is covered by the unit RED protocol",
+  "green": "all RED items closed by the reviewed implementation; no oracle weakened"
+ },
+ "honest_limits": {
+  "jest_not_run": "npm/node_modules полный Jest (включая auth06 54 и print-наборы) не запускался на host: отсутствует штатный npm ci/Node22 runtime задачи; обязательные Jest-гейты остаются за тимлидом/CI. Прямых пинов счётчика роутов в затронутых Jest-файлах не обнаружено (proxy allowlist читается динамически).",
+  "web_builds_not_run": "production npm run build:all / typecheck:all не запускались (packages/ui TS изменён только сгенерированным файлом; tsc-проверка generated parity выполнена auth01 --check)",
+  "vm_not_touched": "VM/commit/push/секреты не затрагивались; native host-прогоны — не VM-сертификат",
+  "full_local_gates_not_run": "полный default local_gates (весь CI-набор) — за тимлидом после staging"
+ },
+ "clean_overlay_verification": {
+  "method": "git worktree на чистый HEAD f3ef816 + извлечение поставки cisstat-pa02-f3ef816.zip + побайтная сверка манифеста (sha256_normalized) — расхождений нет",
+  "gates_on_overlay": {
+   "check_routes": "295/295/299/689, added/missing []",
+   "inventory_check": "PASS (api 295, entries 689)",
+   "auth01_check": "PASS",
+   "proxy_check": "PASS (295)",
+   "arp08_check": "PASS (7/32/40, route_entries 689)",
+   "auth19_unit": "80 PASS",
+   "pa02_strict_native": "11/11 PASS, exit 0 (fresh disposable pgserver cluster)"
+  },
+  "note": "наивный unittest discover по модулю собирает 67 наследованных методов фикстурных родителей — по конвенции PA не является гейтом; строго собирает только локально объявленные кейсы scripts/pa02/verify_postgres.py (паттерн PA-00/PA-01), унаследованный корпус обязателен в AUTH19/ARP06 цепочке (62 PASS)"
+ },
+ "hotfix_2026_12_23": {
+  "task": "PA-02 hotfix — красные гейты на VM (pgv-png-overflow, admin-resources, auth19)",
+  "root_causes": [
+   "route gates: pinned EXPECTED_ADDITIONS did not include the 2 reviewed PA-02 routes",
+   "auth19: denial evaluated after service()/store construction; without DATABASE_URL AuthStoreUnavailable -> 503 instead of 401; sandbox DATABASE_URL masked the order"
+  ],
+  "gates": {
+   "pgv_png_overflow": "PASS",
+   "admin_resources": "PASS",
+   "auth19_unit_both_envs": "81 PASS (no DATABASE_URL / with DATABASE_URL)",
+   "auth06_check_routes": "PASS 295/295/299/689 added=[] missing=[]",
+   "auth00_inventory_check": "PASS",
+   "auth00_unit": "PASS",
+   "proxy_allowlist_check": "PASS 295",
+   "auth01_generate_check": "PASS",
+   "auth01_unit": "PASS",
+   "arp08_verify_check": "PASS route_entries=689 vm_accepted=false",
+   "arp08_unit": "PASS",
+   "native_pa02_pgserver": "11 PASS",
+   "native_chain_auth19": "exit 0 (62+14+16+11, no skips)"
+  },
+  "evidence": "scripts/pa02/protocols/hotfix-evidence.txt"
+ },
+ "hotfix2_2026_12_23": {
+  "task": "PA-02 hotfix 2 — повторный красный прогон: run_gate останавливается на первом упавшем шаге, в hotfix1 верифицировались не те шаги",
+  "root_causes": [
+   "pgv-png-overflow: красным был шаг 1 (unittest) — синтетический fixture test_pgv_overflow_route_delta.py нёс 5 добавок против EXPECTED_ADDITIONS=7 (missing_added по 2 PA-02 GET)",
+   "admin-resources: красным был шаг 5 scripts/arp04/check_routes.py — его reviewed-дельта от базы 241087c не знала про 2 PA-02 GET; шаг 6 scripts/arp05/check_routes.py (та же проблема, база 62f0569) на VM не доходил ни в одном прогоне"
+  ],
+  "changes": [
+   "scripts/arp04/check_routes.py: PA02_READ добавлены в reviewed-множество дельты; semantic-пин lifecycle resource/admission сохранён",
+   "scripts/arp05/check_routes.py: то же расширение reviewed-дельты",
+   "tests/unit/test_pgv_overflow_route_delta.py: fixture documents() синхронизирован (7 добавок, метод выводится из id)",
+   "tests/unit/test_arp05_profile.py: ExactRouteDelta expected added = sorted([ADDED, *PA02_READ]), current несёт 3 reviewed добавки; негативные ветки сохранены"
+  ],
+  "inventory": "entries канонически не менялись (api 295, entries 689); ARP-08 пин не трогаем (inventory_entries_sha256 по entries); fingerprints обновлены ровно 4 отредактированных источников, inventory --check PASS",
+  "gates_per_step": {
+   "pgv_png_overflow_step1_unittest_5_modules": "16 PASS",
+   "pgv_png_overflow_step3_check_routes": "PASS (7 reviewed additions)",
+   "admin_resources_step1_unittest_11_modules": "71 PASS",
+   "admin_resources_step3_admin_resources_check_routes": "PASS (12 reviewed additions)",
+   "admin_resources_step4_arp01_check_contract": "PASS",
+   "admin_resources_step5_arp04_check_routes": "PASS (4 reviewed additions)",
+   "admin_resources_step6_arp05_check_routes": "PASS (3 reviewed additions)",
+   "admin_resources_step7_arp08_verify_check": "PASS (route_entries 689, ADMIN wire 7/32/40 unchanged, vm_accepted=false)",
+   "auth19_unit": "81 PASS",
+   "auth00_inventory_check": "PASS"
+  },
+  "honest_limits_hotfix2": "Jest-шаги pgv-png-overflow и admin-resources в песочнице не воспроизводимы (нет npm ci/Node22 runtime); на VM они проходили в обоих прогонах (гейт падал на другом шаге); hotfix2 не содержит изменений UI/generated TS/API-кода",
+  "evidence": "scripts/pa02/protocols/hotfix02-evidence.txt"
+ }
+}

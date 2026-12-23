@@ -482,6 +482,19 @@
     "T11"
    ]
   },
+  "account.personal.read": {
+   "observed": "PA-02 user service READ over the PA-01 no-touch readers: personal opaque auth_session only, x-api-key/authorization rejected before any lookup, origin/fetch-site policy like the account family, SafeAuthRoute uniform error envelope and private,no-store on every response. overview/runs answer the PA-01 wire contracts from one READ ONLY REPEATABLE READ snapshot (server time, no counters, no locks, no DDL); runs is account+tenant scoped keyset paging capped 1..50 (page default 20) with the cursor bound to account/tenant/status and uniform 404 invalid_request on tampering; the science pointer cookie is a raw read-only hint that never provisions a session.",
+   "target": "Same contract consumed by the first-party proxy for the PA-03+ UI; no ADMIN routes, no programmatic API or API-quota accounting, no cross-account reads, no response caching.",
+   "follow_up": [
+    "AUTH-CERT"
+   ],
+   "threats": [
+    "T01",
+    "T02",
+    "T06",
+    "T11"
+   ]
+  },
   "account.team": {
    "observed": "AUTH-17 personal opaque session/current membership; OWNER commands with CAS/idempotency/mandatory audit. Recipient target binding and atomic seat admission; Account switch rotates SID without extending lifetime. Seat confirmation is trusted operator only; no browser purchase flag.",
    "target": "One current Account/tenant, no admin bypass or demo team management; last OWNER/capacity/replay protected; provider saga AUTH-18.",
@@ -1170,6 +1183,28 @@
    "canonical_operation": "apps.api.routers.logs:get_telemetry_logs",
    "admission": "authorize-before-operation",
    "stage_namespace": "service"
+  },
+  "api:GET:/v1/personal-account/overview": {
+   "policy": "account.personal.read",
+   "stage": "platform",
+   "stage_namespace": "service",
+   "resource": "own Account projection: context, access origin, state/reasons, session clocks, effective capabilities, resources and diagnostics allowlist (personal_account.overview/1)",
+   "effects": [
+    "read"
+   ],
+   "canonical_operation": "api:GET:/v1/personal-account/overview",
+   "admission": "Personal auth_session; no user-chosen account_id (server session only); GET is read-only, no CSRF token, origin/fetch-site checked; no-touch session load then one READ ONLY REPEATABLE READ snapshot; no cookie, token or family secret in the response; cache-control private,no-store"
+  },
+  "api:GET:/v1/personal-account/runs": {
+   "policy": "account.personal.read",
+   "stage": "platform",
+   "stage_namespace": "service",
+   "resource": "own Account/tenant research runs list with per-action availability and bounded keyset paging (personal_account.runs/1)",
+   "effects": [
+    "read"
+   ],
+   "canonical_operation": "api:GET:/v1/personal-account/runs",
+   "admission": "Personal auth_session; list_runs_scoped filters owner_account_id/tenant_id inside the query (never the unscoped list_runs); page limit server-capped 1..50 default 20; cursor bound to account/tenant/status, tampered or foreign cursor is the same uniform 404 invalid_request as an unknown object; science pointer cookie read raw, no provisioning; no source files, payloads or events in rows"
   },
   "api:GET:/v1/progress/admin/case-bank/candidates": {
    "policy": "admin.key",
@@ -9901,6 +9936,7 @@
   "apps/api/routers/authentication.py",
   "apps/api/routers/documentation.py",
   "apps/api/routers/forecasting_session.py",
+  "apps/api/routers/personal_account.py",
   "apps/api/schemas.py",
   "apps/api/science_sheet.py",
   "apps/api/scientific_eda_meta.py",
@@ -10017,6 +10053,8 @@
   "docs/pa00/source-baseline.json",
   "docs/pa01/delivery.md",
   "docs/pa01/design.md",
+  "docs/pa02/delivery.md",
+  "docs/pa02/design.md",
   "docs/pgv1314_case_inventory_fix.md",
   "docs/pgv1314_cert_vm_2026-11-24.md",
   "docs/pgv1314_ci_parity_fix.md",
@@ -10327,6 +10365,8 @@
   "scripts/pa00/verify_postgres.py",
   "scripts/pa01/run_local_postgres.py",
   "scripts/pa01/verify_postgres.py",
+  "scripts/pa02/run_local_postgres.py",
+  "scripts/pa02/verify_postgres.py",
   "scripts/personal_demo/manage.py",
   "scripts/personal_demo/migrate.py",
   "scripts/personal_demo/requirements.txt",
@@ -10483,6 +10523,7 @@
   "tests/integration/test_auth22_topups.py",
   "tests/integration/test_pa00_baseline.py",
   "tests/integration/test_pa01_readers.py",
+  "tests/integration/test_pa02_http.py",
   "tests/integration/test_personal_demo.py",
   "tests/integration/test_personal_demo_admin.py",
   "tests/integration/test_personal_demo_http.py",
@@ -10516,6 +10557,7 @@
   "tests/unit/test_auth19_challenges.py",
   "tests/unit/test_auth19_pa00_baseline.py",
   "tests/unit/test_auth19_pa01_contracts.py",
+  "tests/unit/test_auth19_pa02_http.py",
   "tests/unit/test_auth19_routes.py",
   "tests/unit/test_auth21_wallet.py",
   "tests/unit/test_auth22_topups.py",

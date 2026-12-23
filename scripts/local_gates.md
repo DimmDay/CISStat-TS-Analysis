@@ -1,3 +1,84 @@
+# PA-02 — API и маршруты (23.12.2026)
+
+База f3ef8169d5f9947166967cca8c9a841f78f84a39, spec_personal_account.md §14,
+строка PA-02. HTTP-слой пользовательского чтения: два новых GET
+`/v1/personal-account/overview` и `/v1/personal-account/runs` в новом
+`apps/api/routers/personal_account.py` (router `SafeAuthRoute`,
+response_model = PA-01 wire-модели). Query-параметры без FastAPI-ограничений:
+валидация только в сервисе PA-01 — uniform 404 `invalid_request`
+(limit 1..50/default 20, RUN_STATUSES, cursor ≤512), никогда 422-расщепление.
+Указатель научной сессии — сырое чтение cookie `cisstat_session_id` без
+`session_pointer`/`get_or_create` (GET не провиженит сессию). service() —
+паттерн accounts/billing: override `app.state.personal_account_read_service` →
+`PersonalAccountReadService(auth_access_store, run_store=get_research_run_store())`.
+include_router добавлен в самый конец `apps/api/main.py` — `line_shifts=[]`
+для существующих entries AUTH-00.
+
+Карты: `access_registry.v1.json` + operation `account.personal.read`
+(service/platform/external) и ровно 2 bindings `programmatic_api=false`
+(§12.1); `policy_review.json` + policy `account.personal.read` и 2 reviewed
+bindings (effects `["read"]`); PA-01 wire-модели добавлены в
+`contract_openapi()`; регенерированы `inventory.py --write` (api 295,
+entries 689), `generate_proxy_routes.py --write` (allowlist 295),
+`auth01/generate.py --write` (generated TS + openapi.json). Фактическая дельта
+подтверждена actual route check (`docs/pa02/route-review.json`): added ровно
+2 GET, removed [], line shifts [].
+
+Существующий `auth19` Linux/Windows подхватывает `test_auth19_pa02_http.py`
+(поверхность/wiring/карты/denial-контракты, 20 unit-тестов) и обновлённую
+оркестрацию `test_auth19_pa00_baseline.py` (PA-00+PA-01+PA-02 required
+suites). Существующий `auth19-postgres` и CI PostgreSQL16/18 обязаны прогонять
+прежний корпус AUTH19/ARP06, затем strict PA-00, PA-01 и новый strict PA-02
+runner: `scripts/pa02/verify_postgres.py` — отсутствие DSN, skips, failures,
+collection drift — не PASS. Описание гейтов в `scripts/local_gates.py`
+обновлено, команды/флаги прежние.
+
+Hotfix (23.12.2026, красные гейты на VM): (1) `pgv-png-overflow` и
+`admin-resources` пиннили разрешённые добавки к inventory относительно старых
+баз — 2 маршрута PA-02 внесены в их reviewed-списки явно (другие правки
+списков запрещены: «unexpected_added» по-прежнему красит гейт); (2) denial
+HTTP-маршрутов PA-02 вычислялся ПОСЛЕ конструирования `service(request)` —
+на хосте без `DATABASE_URL` конструктор `PostgresAccessStore.from_env()`
+бросал `AuthStoreUnavailable` и запрос с API-ключом получал 503
+`auth_authority_unavailable` вместо 401 `invalid_credential` (в песочнице
+дефект маскировался заданным `DATABASE_URL`); порядок исправлен на
+entry-first на обоих GET (denial до конструирования любых сторов), добавлен
+regression-lock unit-тест (patch `from_env` → AssertionError, ожидается 401).
+Инкрементальная дельта AUTH-00: 1 entry (evidence.line `/runs` 49→54),
+set entries/counts канонически неизменны; ARP-08 `inventory_entries_sha256`
+обновлён документированным review. Подтверждение: `auth19` unit 81 PASS без
+`DATABASE_URL` и с ним; нативная цепочка `--suite auth19` exit 0
+(AUTH19/ARP06 62 + PA-00 14 + PA-01 16 + PA-02 11); оба route-гейта,
+auth00/auth01/auth06/arp08 --check — PASS (`scripts/pa02/protocols/
+hotfix-evidence.txt`).
+
+Hotfix 2 (23.12.2026, повторный красный прогон на VM): `run_gate` останавливает
+гейт на первом упавшем шаге, поэтому в hotfix 1 верифицировались не те шаги —
+реально красными были unittest-шаг `pgv-png-overflow` и
+`scripts/arp04/check_routes.py` (шаг 5 `admin-resources`); `scripts/arp05/
+check_routes.py` (шаг 6) не выполнялся ни в одном VM-прогоне. Исправлено:
+`arp04`/`arp05` — reviewed-дельты расширены теми же 2 GET PA-02
+(`PA02_READ`, semantic-пины не тронуты); синтетические fixture-тесты
+`test_pgv_overflow_route_delta.py` (5→7 добавок) и `test_arp05_profile.py`
+(expected added = sorted([ADDED, *PA02_READ])) синхронизированы с
+reviewed-множеством. Entries канонически не менялись — ARP-08 пин не трогаем;
+отпечатки inventory обновлены ровно 4 источников, `--check` PASS.
+Верификация по каждому шагу гейта отдельно (не только по скрипту из
+сообщения падения): pgv-png-overflow 16 unittest + check_routes (7) PASS;
+admin-resources 71 unittest + admin_resources/arp01/arp04/arp05/arp08 —
+PASS; auth19 unit 81 PASS. Протокол `scripts/pa02/protocols/
+hotfix02-evidence.txt`.
+
+После review/staging: `python scripts/local_gates.py --only auth19,auth00,auth01,auth06 --skip-install`.
+С disposable DSN: `python scripts/local_gates.py --only auth19-postgres --skip-install`.
+Optional local loopback cluster: `python scripts/pa02/run_local_postgres.py --suite pa02`
+(нужен pgserver) либо `--suite auth19` для полной цепочки. Отдельный evidence:
+`python scripts/pa02/run_local_postgres.py --suite pa02 --out pa02-native.json`.
+Runtime-модули API изменены (новый router-модуль), поэтому для VM после
+зелёного CI действует штатный coherent-релиз по
+regular_release/08_december_2026.md. Существующие endpoints/ADMIN-маршруты
+поведенчески не менялись; новых DDL/ENV нет.
+
 # PA-01 — контракты пользовательского чтения (23.12.2026)
 
 База 89006f60c3ec0f7cd5c0c4ae29673b180e70cf89, spec_personal_account.md §14,

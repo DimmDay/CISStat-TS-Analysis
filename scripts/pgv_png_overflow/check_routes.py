@@ -15,6 +15,10 @@ EXPECTED_ADDITIONS = frozenset(
         "api:POST:/v1/admin/resources/lifecycle",
         "api:POST:/v1/admin/resources/access-preview",
         "api:POST:/v1/admin/resources/access-context",
+        # PA-02 (spec_personal_account.md §12/§14, hotfix 23.12.2026): reviewed
+        # additive user service READ routes; existing route semantics unchanged.
+        "api:GET:/v1/personal-account/overview",
+        "api:GET:/v1/personal-account/runs",
     }
 )
 SEMANTIC_FIELDS = (

@@ -33,6 +33,8 @@ def main():
     pa00_result = pa00_main([])
     from scripts.pa01.verify_postgres import main as pa01_main
     pa01_result = pa01_main([])
+    from scripts.pa02.verify_postgres import main as pa02_main
+    pa02_result = pa02_main([])
     return (
         0
         if result.wasSuccessful()
@@ -40,6 +42,7 @@ def main():
         and not result.skipped
         and pa00_result == 0
         and pa01_result == 0
+        and pa02_result == 0
         else 1
     )
 

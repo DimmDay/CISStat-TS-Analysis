@@ -1,0 +1,66 @@
+PA-02 hotfix evidence — 23.12.2026 — base f3ef8169d5f9947166967cca8c9a841f78f84a39
+Root causes: (1) pinned additive-delta gates lacked the 2 reviewed PA-02 routes;
+(2) entry denial evaluated after service()/store construction: on hosts without
+DATABASE_URL PostgresAccessStore.from_env() raised AuthStoreUnavailable -> 503
+auth_authority_unavailable instead of 401 invalid_credential. Sandbox DATABASE_URL
+masked the order locally; the VM gates went red.
+
+==============================================================================
+RED reproduction (VM-like: clean venv, auth19 requirements chain, no DATABASE_URL)
+$ env -u DATABASE_URL -u CISSTAT_AUTH_DATABASE_URL python -m unittest tests.unit.test_auth19_pa02_http.HttpDenialUnitTests -v
+FAIL: test_api_key_is_rejected_by_entry_before_any_lookup
+AssertionError: 503 != 401 : {"detail":{"code":"auth_authority_unavailable",...
+FAIL: test_runs_api_key_is_rejected_the_same_way
+AssertionError: 503 != 401 : {"detail":{"code":"auth_authority_unavailable",...
+Ran 2 tests in 0.736s
+FAILED (failures=2)
+
+==============================================================================
+GREEN #1 — auth19 unit gate, VM-like env (clean venv, no DATABASE_URL)
+$ env -u DATABASE_URL -u CISSTAT_AUTH_DATABASE_URL python -m unittest discover -s tests/unit -p 'test_auth19*.py'
+Ran 81 tests in 0.888s
+OK
+
+==============================================================================
+GREEN #2 — auth19 unit gate, sandbox env (DATABASE_URL present)
+$ python -m unittest discover -s tests/unit -p 'test_auth19*.py'
+Ran 81 tests in 0.791s
+OK
+
+==============================================================================
+GREEN #3 — fixed route gates
+$ python scripts/pgv_png_overflow/check_routes.py
+{"status": "ok", "added": ["api:GET:/v1/personal-account/overview", "api:GET:/v1/personal-account/runs", "api:POST:/v1/admin/resources/access-context", "api:POST:/v1/admin/resources/access-preview", "api:POST:/v1/admin/resources/diagnostics", "api:POST:/v1/admin/resources/lifecycle", "api:POST:/v1/documentation/runs/{run_id}/passport-sources/recover"], "removed": [], "existing_route_semantics_preserved": true, ...}
+$ python scripts/admin_resources/check_routes.py
+{"status": "ok", "added": [12 reviewed additions incl. the 2 PA-02 GET routes], "existing_route_semantics_preserved": true}
+
+==============================================================================
+GREEN #4 — parity battery after inventory regeneration + ARP-08 pin update
+$ python scripts/auth06/check_routes.py
+{"status": "ok", "actual_api": 295, "inventory_api": 295, "registry_bindings": 299, "inventory_entries": 689, "added": [], "missing": []}
+$ python scripts/auth00/inventory.py --check
+{"status": "ok", "counts": {..."api": 295...}, "entries": 689}
+$ python scripts/auth06/generate_proxy_routes.py --check
+{"status": "ok", "api_routes": 295}
+$ python scripts/arp08/verify.py --check
+{"passed": true, ..., "route_entries": 689, "vm_accepted": false}
+$ python scripts/auth01/generate.py --check
+AUTH-01 generated OpenAPI/TS parity OK
+$ python -m unittest discover -s tests/unit -p 'test_auth00*.py' / 'test_auth01_registry.py' / 'test_arp08_delivery.py'
+OK (all three suites)
+
+==============================================================================
+GREEN #5 — native PA-02 suite on disposable pgserver cluster
+$ python scripts/pa02/run_local_postgres.py --suite pa02
+Ran 11 tests in 14.839s
+OK
+{"schema_version": "pa02.evidence/1", "scope": "user_read_http_routes", "passed": true, "tests": 11, "skipped": 0, "failures": 0, "errors": 0, "cases": 11}
+
+==============================================================================
+GREEN #6 — full native auth19 chain on disposable pgserver cluster
+$ python scripts/pa02/run_local_postgres.py --suite auth19   # EXIT=0
+AUTH19/ARP06: Ran 62 tests in 43.907s — OK
+PA-00: Ran 14 tests in 11.635s — OK (passed=true, known_gaps DEMO-01/SELECT-02/SELECT-03)
+PA-01: Ran 16 tests in 23.064s — OK (passed=true, cases=16)
+PA-02: Ran 11 tests in 16.162s — OK (passed=true, cases=11)
+

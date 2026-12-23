@@ -7,6 +7,55 @@
   "paths": {},
   "components": {
     "schemas": {
+      "AccessOrigin": {
+        "additionalProperties": false,
+        "properties": {
+          "origin": {
+            "enum": [
+              "personal_trial",
+              "personal_access_period",
+              "campaign_demo",
+              "standard"
+            ],
+            "title": "Origin",
+            "type": "string"
+          },
+          "starts_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Starts At"
+          },
+          "ends_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Ends At"
+          },
+          "source_label": {
+            "title": "Source Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "origin",
+          "source_label"
+        ],
+        "title": "AccessOrigin",
+        "type": "object"
+      },
       "AccessPeriodProjection": {
         "additionalProperties": false,
         "properties": {
@@ -352,6 +401,44 @@
         "title": "AuthMeResponse",
         "type": "object"
       },
+      "AvailabilityEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "open",
+              "resume",
+              "restore",
+              "view"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "allowed",
+              "blocked",
+              "unknown"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "reasons": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          }
+        },
+        "required": [
+          "action",
+          "state"
+        ],
+        "title": "AvailabilityEntry",
+        "type": "object"
+      },
       "BaselineLimits": {
         "additionalProperties": false,
         "description": "Finite policy ceilings, NOT measured capacity/CU pricing (AUTH-14).",
@@ -395,6 +482,70 @@
           "max_models"
         ],
         "title": "BaselineLimits",
+        "type": "object"
+      },
+      "BaselineLimitsBlock": {
+        "additionalProperties": false,
+        "properties": {
+          "max_rows": {
+            "title": "Max Rows",
+            "type": "integer"
+          },
+          "max_folds": {
+            "title": "Max Folds",
+            "type": "integer"
+          },
+          "max_horizon": {
+            "title": "Max Horizon",
+            "type": "integer"
+          },
+          "max_seasonal_period": {
+            "title": "Max Seasonal Period",
+            "type": "integer"
+          },
+          "max_models": {
+            "title": "Max Models",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "max_rows",
+          "max_folds",
+          "max_horizon",
+          "max_seasonal_period",
+          "max_models"
+        ],
+        "title": "BaselineLimitsBlock",
+        "type": "object"
+      },
+      "Bottleneck": {
+        "additionalProperties": false,
+        "properties": {
+          "level": {
+            "enum": [
+              "own",
+              "shared"
+            ],
+            "title": "Level",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Reason"
+          }
+        },
+        "required": [
+          "level"
+        ],
+        "title": "Bottleneck",
         "type": "object"
       },
       "BudgetVersion": {
@@ -580,6 +731,105 @@
           "watermark_exports"
         ],
         "title": "Capabilities",
+        "type": "object"
+      },
+      "CapabilitiesBlock": {
+        "additionalProperties": false,
+        "properties": {
+          "can_run_baseline_models": {
+            "title": "Can Run Baseline Models",
+            "type": "boolean"
+          },
+          "can_tune_models": {
+            "title": "Can Tune Models",
+            "type": "boolean"
+          },
+          "can_train_custom_models": {
+            "title": "Can Train Custom Models",
+            "type": "boolean"
+          },
+          "can_save_history": {
+            "title": "Can Save History",
+            "type": "boolean"
+          },
+          "can_use_api": {
+            "title": "Can Use Api",
+            "type": "boolean"
+          },
+          "can_upload_own_data": {
+            "title": "Can Upload Own Data",
+            "type": "boolean"
+          },
+          "watermark_exports": {
+            "title": "Watermark Exports",
+            "type": "boolean"
+          },
+          "restricted_stage_ids": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Restricted Stage Ids",
+            "type": "array"
+          },
+          "baseline_limits": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BaselineLimitsBlock"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "max_dataset_rows": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Dataset Rows"
+          },
+          "max_api_calls_per_month": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Api Calls Per Month"
+          },
+          "max_analyses_total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Analyses Total"
+          }
+        },
+        "required": [
+          "can_run_baseline_models",
+          "can_tune_models",
+          "can_train_custom_models",
+          "can_save_history",
+          "can_use_api",
+          "can_upload_own_data",
+          "watermark_exports"
+        ],
+        "title": "CapabilitiesBlock",
         "type": "object"
       },
       "DiagnosticAccount": {
@@ -994,6 +1244,21 @@
           "expired_available_micro_cu"
         ],
         "title": "DiagnosticWallet",
+        "type": "object"
+      },
+      "Diagnostics": {
+        "additionalProperties": false,
+        "properties": {
+          "errors": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Errors",
+            "type": "array"
+          }
+        },
+        "title": "Diagnostics",
         "type": "object"
       },
       "DiagnosticsResponse": {
@@ -1861,6 +2126,163 @@
         "title": "LifecycleReceipt",
         "type": "object"
       },
+      "MetricRow": {
+        "additionalProperties": false,
+        "properties": {
+          "metric": {
+            "enum": [
+              "compute_budget_cu",
+              "researches",
+              "concurrent_computations",
+              "dataset_rows",
+              "dataset_file_bytes",
+              "api_calls_month",
+              "demo_requests",
+              "team_seats"
+            ],
+            "title": "Metric",
+            "type": "string"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          },
+          "accounting": {
+            "title": "Accounting",
+            "type": "string"
+          },
+          "issued": {
+            "$ref": "#/components/schemas/MetricValue"
+          },
+          "used": {
+            "$ref": "#/components/schemas/MetricValue"
+          },
+          "available": {
+            "$ref": "#/components/schemas/MetricValue"
+          },
+          "period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Period"
+          },
+          "source_labels": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Source Labels",
+            "type": "array"
+          },
+          "bottleneck": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Bottleneck"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "enforcement": {
+            "default": "server",
+            "enum": [
+              "server",
+              "client_channel"
+            ],
+            "title": "Enforcement",
+            "type": "string"
+          },
+          "reserved": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MetricValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Expires At"
+          }
+        },
+        "required": [
+          "metric",
+          "unit",
+          "accounting",
+          "issued",
+          "used",
+          "available"
+        ],
+        "title": "MetricRow",
+        "type": "object"
+      },
+      "MetricValue": {
+        "additionalProperties": false,
+        "properties": {
+          "state": {
+            "enum": [
+              "finite",
+              "unlimited",
+              "not_applicable",
+              "not_configured",
+              "unavailable"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Value"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Reason"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "title": "MetricValue",
+        "type": "object"
+      },
       "ModelWorkload": {
         "additionalProperties": false,
         "properties": {
@@ -2028,6 +2450,85 @@
         "title": "OperationDefinition",
         "type": "object"
       },
+      "OverviewContext": {
+        "additionalProperties": false,
+        "properties": {
+          "subject_id": {
+            "title": "Subject Id",
+            "type": "string"
+          },
+          "account_id": {
+            "title": "Account Id",
+            "type": "string"
+          },
+          "tenant_id": {
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "account_type": {
+            "enum": [
+              "mono",
+              "multi"
+            ],
+            "title": "Account Type",
+            "type": "string"
+          },
+          "plan": {
+            "title": "Plan",
+            "type": "string"
+          },
+          "membership_role": {
+            "enum": [
+              "owner",
+              "member"
+            ],
+            "title": "Membership Role",
+            "type": "string"
+          },
+          "entitlement_version": {
+            "title": "Entitlement Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "subject_id",
+          "account_id",
+          "tenant_id",
+          "account_type",
+          "plan",
+          "membership_role",
+          "entitlement_version"
+        ],
+        "title": "OverviewContext",
+        "type": "object"
+      },
+      "OverviewState": {
+        "additionalProperties": false,
+        "properties": {
+          "account_active": {
+            "title": "Account Active",
+            "type": "boolean"
+          },
+          "can_operate": {
+            "title": "Can Operate",
+            "type": "boolean"
+          },
+          "reasons": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          }
+        },
+        "required": [
+          "account_active",
+          "can_operate"
+        ],
+        "title": "OverviewState",
+        "type": "object"
+      },
       "PersonalAccessReceipt": {
         "additionalProperties": false,
         "properties": {
@@ -2107,6 +2608,139 @@
           "credited_micro_cu"
         ],
         "title": "PersonalAccessReceipt",
+        "type": "object"
+      },
+      "PersonalAccountOverview": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "personal_account.overview/1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "observed_at": {
+            "title": "Observed At",
+            "type": "string"
+          },
+          "server_now": {
+            "title": "Server Now",
+            "type": "string"
+          },
+          "context": {
+            "$ref": "#/components/schemas/OverviewContext"
+          },
+          "access_origin": {
+            "$ref": "#/components/schemas/AccessOrigin"
+          },
+          "state": {
+            "$ref": "#/components/schemas/OverviewState"
+          },
+          "session": {
+            "$ref": "#/components/schemas/SessionClocks"
+          },
+          "capabilities": {
+            "$ref": "#/components/schemas/CapabilitiesBlock"
+          },
+          "resources": {
+            "items": {
+              "$ref": "#/components/schemas/MetricRow"
+            },
+            "title": "Resources",
+            "type": "array"
+          },
+          "diagnostics": {
+            "$ref": "#/components/schemas/Diagnostics"
+          }
+        },
+        "required": [
+          "schema_version",
+          "observed_at",
+          "server_now",
+          "context",
+          "access_origin",
+          "state",
+          "session",
+          "capabilities",
+          "resources",
+          "diagnostics"
+        ],
+        "title": "PersonalAccountOverview",
+        "type": "object"
+      },
+      "PersonalAccountRuns": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "personal_account.runs/1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "observed_at": {
+            "title": "Observed At",
+            "type": "string"
+          },
+          "server_now": {
+            "title": "Server Now",
+            "type": "string"
+          },
+          "account_id": {
+            "title": "Account Id",
+            "type": "string"
+          },
+          "tenant_id": {
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "history_mode": {
+            "enum": [
+              "saved_history",
+              "current_session_only"
+            ],
+            "title": "History Mode",
+            "type": "string"
+          },
+          "filters": {
+            "$ref": "#/components/schemas/RunsFilters"
+          },
+          "notice": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Notice",
+            "type": "array"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/RunRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "schema_version",
+          "observed_at",
+          "server_now",
+          "account_id",
+          "tenant_id",
+          "history_mode",
+          "filters",
+          "rows"
+        ],
+        "title": "PersonalAccountRuns",
         "type": "object"
       },
       "PersonalPolicy": {
@@ -2421,6 +3055,158 @@
           "expected_version"
         ],
         "title": "RotateKeyBody",
+        "type": "object"
+      },
+      "RunRow": {
+        "additionalProperties": false,
+        "properties": {
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "dataset_name": {
+            "title": "Dataset Name",
+            "type": "string"
+          },
+          "target_column": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Column"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "last_active_at": {
+            "title": "Last Active At",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "paused",
+              "completed",
+              "abandoned"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "author": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Author"
+          },
+          "availability": {
+            "items": {
+              "$ref": "#/components/schemas/AvailabilityEntry"
+            },
+            "title": "Availability",
+            "type": "array"
+          }
+        },
+        "required": [
+          "run_id",
+          "dataset_name",
+          "target_column",
+          "created_at",
+          "last_active_at",
+          "status",
+          "availability"
+        ],
+        "title": "RunRow",
+        "type": "object"
+      },
+      "RunsFilters": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "anyOf": [
+              {
+                "enum": [
+                  "active",
+                  "paused",
+                  "completed",
+                  "abandoned"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          }
+        },
+        "title": "RunsFilters",
+        "type": "object"
+      },
+      "SessionClocks": {
+        "additionalProperties": false,
+        "properties": {
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "issued_at": {
+            "title": "Issued At",
+            "type": "string"
+          },
+          "auth_time": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Auth Time"
+          },
+          "last_seen_at": {
+            "title": "Last Seen At",
+            "type": "string"
+          },
+          "idle_expires_at": {
+            "title": "Idle Expires At",
+            "type": "string"
+          },
+          "absolute_expires_at": {
+            "title": "Absolute Expires At",
+            "type": "string"
+          },
+          "timing_kind": {
+            "enum": [
+              "personal",
+              "demo"
+            ],
+            "title": "Timing Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "issued_at",
+          "auth_time",
+          "last_seen_at",
+          "idle_expires_at",
+          "absolute_expires_at",
+          "timing_kind"
+        ],
+        "title": "SessionClocks",
         "type": "object"
       },
       "StageDefinition": {
@@ -4473,6 +5259,14 @@
         "selector": "none",
         "authority": "external"
       },
+      "account.personal.read": {
+        "operation_id": "account.personal.read",
+        "stage_namespace": "service",
+        "stage": "platform",
+        "capability": null,
+        "selector": "none",
+        "authority": "external"
+      },
       "account.team": {
         "operation_id": "account.team",
         "stage_namespace": "service",
@@ -4693,6 +5487,14 @@
       },
       "api:GET:/v1/logs/telemetry": {
         "operation_id": "observability.get_telemetry_logs",
+        "programmatic_api": false
+      },
+      "api:GET:/v1/personal-account/overview": {
+        "operation_id": "account.personal.read",
+        "programmatic_api": false
+      },
+      "api:GET:/v1/personal-account/runs": {
+        "operation_id": "account.personal.read",
         "programmatic_api": false
       },
       "api:GET:/v1/progress/admin/case-bank/candidates": {

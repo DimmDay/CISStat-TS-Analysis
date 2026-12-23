@@ -42,6 +42,10 @@ def main():
         "page:embedded:/admin/resources",
         # PGV-SVIS passport source recovery: reviewed additive route, no old semantics changed.
         "api:POST:/v1/documentation/runs/{run_id}/passport-sources/recover",
+        # PA-02 (spec_personal_account.md §12/§14, hotfix 23.12.2026): reviewed
+        # additive user service READ routes; existing route semantics unchanged.
+        "api:GET:/v1/personal-account/overview",
+        "api:GET:/v1/personal-account/runs",
     }
     assert set(new) - set(old) == expected
     assert not set(old) - set(new)

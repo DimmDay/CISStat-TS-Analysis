@@ -611,3 +611,269 @@ docs/pa01/delivery.md. Секреты VM не читались; production DSN/�
 использовались; resources/grants/uncertain/holds/документы не менялись.
 Commit/push не выполнялись. PA-01 не объявляет готовыми PA-02–PA-06 и 33 AC
 кабинета; DEMO-01/SELECT-02/03 остаются известными gaps PA-00.
+
+---
+
+## Task ID: PA-02 — API и маршруты — 23.12.2026
+
+База f3ef8169d5f9947166967cca8c9a841f78f84a39 (PA-01 в базе). Изучены
+AGENTS.md, spec_personal_account.md (§12–§14, §4.1–4.2, §18), worklog16,
+код PA-00/PA-01 и контур AUTH-00/01/06/ARP-08. Реализована строка PA-02 §14:
+два новых GET, first-party proxy registration, AUTH00/01 и generated TS;
+no-store, read isolation, pagination. PA-03+ (UI shell, MULTI/demo projection,
+список и возобновление) не выполнялись и не объявлены.
+
+### Результат
+
+- NEW apps/api/routers/personal_account.py (router SafeAuthRoute):
+  GET /v1/personal-account/overview (response_model personal_account.overview/1)
+  и GET /v1/personal-account/runs (personal_account.runs/1). Единый источник
+  DTO — PA-01 contracts; HTTP-дублей нет. Query-параметры status/cursor/limit
+  без FastAPI-ограничений: валидация только в сервисе PA-01, отказы uniform
+  404 invalid_request (limit 1..50/default 20, RUN_STATUSES, cursor ≤512),
+  никогда 422-расщепление. current_session_id — сырое чтение cookie
+  cisstat_session_id без session_pointer/get_or_create (GET не провиженит
+  научную сессию; отсутствие cookie — честный notice PA-01). service() —
+  паттерн accounts/billing: override app.state.personal_account_read_service →
+  PersonalAccountReadService(auth_access_store, run_store=get_research_run_store()).
+  include_router добавлен в самый конец apps/api/main.py: line_shifts=[]
+  для всех существующих entries (проверено каноническим сравнением с HEAD).
+- Карты: access_registry.v1.json — operation account.personal.read
+  (service/platform, authority external, семейство account.team) + ровно
+  2 bindings programmatic_api=false (§12.1: не публичный programmatic API).
+  policy_review.json — policy account.personal.read (observed/target,
+  follow_up AUTH-CERT, threats T01/T02/T06/T11) + 2 reviewed bindings
+  (effects ["read"]) + reviewed_sources дельты. PA-01 wire-модели
+  (PersonalAccountOverview/Runs) добавлены в contract_openapi() — DTO parity
+  AUTH-01. Регенерированы inventory --write (api 295, entries 689,
+  discovery surfaces 615), proxy allowlist --write (295), auth01 generate
+  --write (generated TS + openapi.json: PersonalAccount*DTO, OperationId).
+- ARP-08: pin inventory_entries_sha256 обновлён документированным review —
+  дельта entries ровно 2 новых id, removed=[], общие entries канонически
+  неизменны, line shifts=[]; wire 7/32/40 прежний, verify --check PASS
+  (route_entries 689, vm_accepted=false).
+
+### Проверки
+
+TDD: RED-протокол unit (19 тестов: 12 ошибок отсутствующего роутера/раннера +
+7 отказов отсутствующих bindings/карт) → GREEN без ослабления оракулов.
+Новые unit-контракты (test_auth19_pa02_http.py, 19): поверхность (ровно 2 GET,
+response_model = PA-01 wire, SafeAuthRoute, отсутствие FastAPI-ограничений
+ge/le/min/max), wiring (override/дефолт c run-store factory; AST-отрицание
+session_pointer/get_or_create и обязательного сырого чтения cookie), no API-key
+bypass до любого lookup (401 invalid_credential без БД, no-store/pragma/
+nosniff), карты AUTH-00/01/proxy/TS, runner-контракты strict runner'а.
+Native PostgreSQL + TestClient (test_pa02_http.py, 11 случаев, классы
+Pa02HttpTests/Pa02DemoHttpTests): HTTP-паритет wire с сервисом (body ==
+reader.overview), no-touch/no-side-effects (упорядоченные снимки auth_sessions
+— единственный законный touch даёт fixture-clock service, как в SessionHTTPTests),
+отсутствие DDL (pg_class), uniform 401 authentication_required / 401
+invalid_credential (x-api-key/authorization) / 403 csrf_invalid (чужой Origin),
+ограниченная пагинация 20/50/51 + 404 для limit=0/-3/abc/пусто, cursor=junk,
+status=bogus, account/tenant scoping (чужой run невидим, MEMBER читает общую
+историю), MEMBER-privacy по HTTP (нет lot_id/origin_ref/sponsor/wallet_id/
+limit_units), cookie-указатель read-only (get_session_store запрещён патчем;
+paid: availability open=allowed по указателю; demo: current_session_only —
+cookie выбирает строки своей сессии, без cookie — честный notice
+history_not_included+session_pointer_unknown), no-store на каждом ответе
+включая 404, дефолтный wiring через get_research_run_store (patch).
+
+Гейты: check_routes actual 295/295/299/689 added/missing[]; AUTH-00 --check;
+auth01 --check; proxy --check 295; ARP-08 --check PASS; auth19 unit 80 PASS
+(61 базовых + 19 PA-02); auth00 69 PASS; auth01 26 PASS; auth06 3 PASS;
+auth02–05 71 PASS; arp08 unit 5 PASS; полная цепочка auth19-postgres exit 0:
+AUTH19/ARP06 62 + PA-00 14 + PA-01 16 + PA-02 11, без skips (pgserver
+loopback, disposable cluster, protocols/). Env-уроки: CISSTAT_AUTH_ALLOWED_
+ORIGINS/CSRF_KEY обязательны для HTTP-пругов (SessionHTTPTests-паттерн);
+fixture-clock app.state.auth_session_service обязателен для демо-цепочки
+(ADV-часы self.now vs DB-clock touch ломают триггер auth04_session_immutable
+— RED-протокол сохранён); снимки auth_sessions обязаны быть упорядоченными
+(UPDATE touch меняет физический порядок строк).
+
+### Ограничения
+
+Полный Jest (включая auth06 54) и обе production web-сборки не запускались:
+нет штатного npm ci/Node22 runtime задачи; прямых пинов счётчика роутов в
+затронутых Jest-файлах нет (allowlist читается динамически), но обязательные
+Jest/build-гейты остаются за тимлидом/CI нового SHA. tsc-паритет generated TS
+проверен auth01 --check. Native host-прогоны — не VM-сертификат; Docker/VM/
+commit/push/секреты не затрагивались. ARP-08 vm_accepted=false сохранён;
+production приёмка — после commit/push и зелёного CI.
+
+### Выдача / VM
+
+ZIP только changed/new текущей задачи: scripts/pa02/files.txt (28 файлов),
+manifest PA-02-MANIFEST.json (exact members/sha256_normalized), pack с CRC и
+побайтной сверкой (scripts/pa02/pack_zip.py, arp08 validate_manifest);
+дизайн/риски — docs/pa02/design.md, регламент/команды — docs/pa02/delivery.md,
+фактическая дельта роутов — docs/pa02/route-review.json, сводные статусы —
+scripts/pa02/verification.json. Тимлид: review → explicit staging (git add
+--pathspec-from-file=scripts/pa02/files.txt) → полный local_gates → commit/
+push → обязательные CI нового SHA.
+
+VM: runtime-модули API изменены (новый router-модуль), поэтому после зелёного
+CI — штатный coherent-релиз API/web/renderer по regular_release/
+08_december_2026.md (web/renderer-кода поставка не касается; релиз из одного
+clean committed tree). Синхронизация checkout — по блоку в docs/pa02/
+delivery.md (PA02_APPROVED_SHA, check_committed --target head). Секреты VM не
+читались; production DSN/письма/IdP не использовались; resources/grants/
+uncertain/holds/документы не менялись. Commit/push не выполнялись. PA-02 не
+объявляет готовыми PA-03–PA-06 и 33 AC кабинета; DEMO-01/SELECT-02/03
+остаются известными gaps PA-00.
+
+---
+
+## Task ID: PA-02-HF1 — hotfix красных гейтов VM — 23.12.2026
+
+База поставки f3ef8169d5f9947166967cca8c9a841f78f84a39 (PA-02 overlay).
+Прогон `scripts/local_gates.py` на VM: FAIL `pgv-png-overflow`,
+`admin-resources` (оба — `check_routes.py`) и `auth19` (unittest); «ИТОГ:
+НЕ ПУШТЕ». Исследование и исправление поверх поставки PA-02.
+
+### Root causes
+
+- **Route-гейты.** `pgv_png_overflow/check_routes.py` (база пина
+  98e8018…) и `admin_resources/check_routes.py` (база пина af3c3d9…)
+  разрешают только явно внесённые в их списки добавки inventory;
+  2 маршрута PA-02 в списках отсутствовали → `unexpected_added` и
+  `AssertionError` на `set(new)-set(old)==expected`. Сам parity-шаг
+  (`auth06` actual/inventory/registry/proxy) зелёный: 295/295/299/689.
+- **auth19 (Windows-only, детерминированный дефект порядка).** Обработчики
+  GET PA-02 вычисляли `service(request)` (→ `PersonalAccountReadService`
+  → `PostgresAccessStore.from_env()`) ДО `entry(request)`. На хосте без
+  `DATABASE_URL`/`CISSTAT_AUTH_DATABASE_URL` `from_env()` бросает
+  `AuthStoreUnavailable` → SafeAuthRoute маппит в 503
+  `auth_authority_unavailable` → unit-тесты «API-key отклоняется entry до
+  любого lookup» получали 503 вместо 401. RED-воспроизведение в чистом venv
+  auth19-цепочки без `DATABASE_URL`: `503 != 401` на обоих тестах. В
+  песочнице разработки дефект маскировался заданным `DATABASE_URL` (env-урок:
+  unit-тесты HTTP-денайлов обязаны быть герметичными к DSN-переменным).
+
+### Исправления
+
+- Роутер `apps/api/routers/personal_account.py`: на обоих GET
+  `origin = entry(request)` до `service(request)` — entry-отказ
+  (401 `invalid_credential` по API-ключу / 403 `csrf_invalid` по чужому
+  Origin) отрабатывает до конструирования любых сторов; happy-path
+  семантика прежняя (нативные wire-контракты подтверждены на pgserver).
+- Regression-lock: `test_entry_denial_resolves_before_any_store_construction`
+  (patch `PostgresAccessStore.from_env` → AssertionError; оба маршрута;
+  ожидается 401 + no-store) — PA-02 unit теперь 20, auth19 unit 81.
+- `pgv_png_overflow/check_routes.py`: EXPECTED_ADDITIONS += 2 reviewed
+  PA-02 GET; `admin_resources/check_routes.py`: expected += те же 2.
+  Свойство гейтов сохранено: незапланированные добавки красят.
+- Inventory регенерирован (`inventory.py --write`): инкрементально ровно
+  1 entry — `evidence[0].line` `/runs` 49→54 (сдвиг тела роутера,
+  декораторы на месте); set entries/counts канонически неизменны
+  (api 295, entries 689); отпечатки обновлены ровно по 4 отредактированным
+  источникам. ARP-08 `inventory_entries_sha256` обновлён документированным
+  review (`verify --check` PASS, route_entries 689, vm_accepted=false).
+
+### Проверки
+
+`auth19` unit 81 PASS в обоих окружениях (VM-подобный чистый venv auth19-
+цепочки без `DATABASE_URL` и с ним); `pgv-png-overflow` PASS (7 reviewed
+добавок), `admin-resources` PASS (12); `auth06` parity 295/295/299/689
+added/missing []; `auth00` unit + `inventory --check`; proxy `--check` 295;
+`auth01` `--check` + unit; `arp08` `--check` + unit; нативная PA-02 на
+pgserver 11 PASS; полная цепочка `--suite auth19` exit 0 (AUTH19/ARP06 62 +
+PA-00 14 + PA-01 16 + PA-02 11, без skips). Протоколы:
+`scripts/pa02/protocols/hotfix-evidence.txt`. Runtime-изменений вне
+маршрутов PA-02 нет; ADMIN wire ARP-08 неизменен (7/32/40); generated TS не
+менялся. Никаких новых DDL/ENV.
+
+### Выдача / VM
+
+Состав поставки 33 файла (`scripts/pa02/files.txt`): +3
+(`scripts/pgv_png_overflow/check_routes.py`,
+`scripts/admin_resources/check_routes.py`,
+`scripts/pa02/protocols/hotfix-evidence.txt`). ZIP:
+`cisstat-pa02-hf1-f3ef816.zip` (полный overlay поверх базы f3ef816,
+применяется вместо первичного `cisstat-pa02-f3ef816.zip`; побайтная сверка
+по `PA-02-MANIFEST.json` обновляется pack-скриптом). Документация hotfix:
+`docs/pa02/delivery.md` (раздел Hotfix), `docs/pa02/design.md` (строка
+рисков), `docs/pa02/route-review.json` (hotfix-блок),
+`scripts/pa02/verification.json`, `scripts/local_gates.md` (PA-02-секция).
+VM-команды — по регламенту delivery.md: распаковка в чистую копию базы,
+`git add --pathspec-from-file=scripts/pa02/files.txt`, полный local_gates;
+commit/push/релиз — тимлид; секреты VM не читались; production-ресурсы не
+затрагивались.
+
+---
+
+## Task ID: PA-02-HF2 — повторный красный прогон: верифицировались не те шаги — 23.12.2026
+
+База f3ef8169… (overlay PA-02+HF1). Повторный `local_gates.py` на VM: FAIL
+`pgv-png-overflow` 4.6 c и `admin-resources` 25.9 c, но команды FAILED STEP
+другие: unittest-пятёрка (`test_pgv_png_overflow`, `…_recovery`,
+`…_svis_transport`, `…_route_delta`, `…_modeling_volumes_native`) и
+`scripts/arp04/check_routes.py`. «ИТОГ: НЕ ПУШТЕ». Push не выполнялся;
+исправление поверх поставки PA-02/HF1.
+
+### Root causes
+
+- **Процесс.** `run_gate` в `local_gates.py` останавливает гейт на первом
+  упавшем шаге и печатает только его команду. В HF1 верифицировались
+  `pgv_png_overflow/check_routes.py` и `admin_resources/check_routes.py`,
+  а реально красными были: шаг 1 (unittest) гейта pgv-png-overflow и шаг 5
+  (`arp04/check_routes.py`) гейта admin-resources; шаг 6
+  (`arp05/check_routes.py`) не выполнялся на VM ни в одном прогоне.
+- **pgv-png-overflow step 1.** Синтетический fixture
+  `test_pgv_overflow_route_delta.documents()` нёс 5 добавок против
+  `EXPECTED_ADDITIONS=7` после HF1 → `missing_added` по 2 PA-02 GET
+  (`missing_added = EXPECTED - added`). Детерминированный дефект синхронизации
+  fixture, не поведения роутов.
+- **admin-resources step 5.** `arp04/check_routes.py` пиннит полную дельту
+  inventory от базы 241087c и знал только про access-preview/access-context;
+  2 PA-02 GET в множестве отсутствовали. То же у `arp05/check_routes.py`
+  (база 62f0569, шаг 6) — воспроизведено в песочнице, на VM ещё не доходил.
+
+### Исправления
+
+- `scripts/arp04/check_routes.py`: `PA02_READ` (2 reviewed GET) в
+  reviewed-множество дельты; semantic-пин ровно lifecycle
+  resource/admission сохранён; `b[ADDED]`-пины сохранены.
+- `scripts/arp05/check_routes.py`: то же расширение; «no old route semantics
+  may drift» сохранено (any reclassification красит).
+- `tests/unit/test_pgv_overflow_route_delta.py`: fixture синхронизирован
+  (7 добавок, method выводится из id); unknown/missing/reclassified-ветки
+  по-прежнему красят.
+- `tests/unit/test_arp05_profile.py`: ExactRouteDelta expected
+  `added = sorted([ADDED, *PA02_READ])`, current несёт 3 добавки;
+  extra/missing/changed/removed по-прежнему AssertionError.
+- Inventory: entries канонически НЕ менялись (api 295, entries 689) → ARP-08
+  пин не трогаем (`inventory_entries_sha256` считается по canonical entries;
+  `verify --check` PASS, ADMIN wire 7/32/40). `inventory.py --write` —
+  отпечатки ровно 6 отредактированных reviewed-источников (arp04, arp05,
+  2 fixture-теста, delivery.md, local_gates.md), `--check` PASS. Сweep по
+  всем пинам inventory (`git show …:inventory.json`): arp01/arp08 — не дельты;
+  pgv11/12/13/15 — вне гейтов; admin_resources/pgv_png_overflow — уже HF1.
+
+### Проверки (каждый шаг гейта отдельно)
+
+pgv-png-overflow: step1 unittest 16 PASS; step3 check_routes PASS (7
+reviewed). admin-resources: step1 unittest 71 PASS (11 модулей);
+step3 PASS (12); step4 arp01 --check PASS; step5 arp04 PASS (4);
+step6 arp05 PASS (3); step7 arp08 verify --check PASS (689,
+vm_accepted=false). auth19 unit 81 PASS; auth00 inventory --check PASS;
+check_committed --target index PASS после `git add
+--pathspec-from-file=scripts/pa02/files.txt`. Jest-шаги обоих гейтов в
+песочнице не воспроизводимы (нет npm ci runtime); на VM проходили в обоих
+красных прогонах (гейт падал на другом шаге); HF2 не содержит изменений
+UI/generated TS/API-кода. Протокол:
+`scripts/pa02/protocols/hotfix02-evidence.txt`.
+
+### Выдача / VM
+
+Состав поставки 38 файлов (`scripts/pa02/files.txt`): +5 (arp04/arp05
+check_routes, 2 fixture-теста, hotfix02-протокол). ZIP:
+`cisstat-pa02-hf2-f3ef816.zip` — полный overlay поверх базы f3ef816,
+применяется ВМЕСТО `cisstat-pa02-hf1-f3ef816.zip` (побайтная сверка по
+`PA-02-MANIFEST.json`). Документация: docs/pa02/delivery.md (Hotfix 2),
+route-review.json (hotfix2_2026_12_23), scripts/pa02/verification.json
+(hotfix2-блок), scripts/local_gates.md (Hotfix 2). Урок зафиксирован:
+верифицировать каждый шаг гейта отдельно, а не только команду из сообщения
+падения; при edit reviewed-источников — регенерировать inventory ПОСЛЕ всех
+правок. VM-команды — по регламенту delivery.md; commit/push/релиз — тимлид
+после зелёного полного local_gates; секреты VM не читались; production
+DSN/ресурсы/документы не затрагивались.

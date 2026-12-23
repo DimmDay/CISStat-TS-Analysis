@@ -1,0 +1,196 @@
+{
+ "schema_version": "pa02.delivery_manifest/1",
+ "base": "f3ef8169d5f9947166967cca8c9a841f78f84a39",
+ "files": [
+  {
+   "path": "apps/api/access_registry.py",
+   "bytes": 11684,
+   "sha256_normalized": "7498acd8b8c43d3e660020a20451b28114c149382405643b517d7a881d3df0c4"
+  },
+  {
+   "path": "apps/api/access_registry.v1.json",
+   "bytes": 98090,
+   "sha256_normalized": "f034fca5638bf34026d00eefbc7fdd21ce6826240a2fc73011ec7bb1428b0ab5"
+  },
+  {
+   "path": "apps/api/main.py",
+   "bytes": 24714,
+   "sha256_normalized": "428f6cb39baa7003c835a627da6dec316c63644ae0afdbe0867fd1b636f14c3a"
+  },
+  {
+   "path": "apps/api/routers/personal_account.py",
+   "bytes": 2637,
+   "sha256_normalized": "93e13477c11f4fc93ce8b64c05d755b027229ed0a37a91776c4c59a3063c0b67"
+  },
+  {
+   "path": "docs/arp08/contract-baseline.json",
+   "bytes": 65168,
+   "sha256_normalized": "c2995649ef6438a1f93fa7d35fe693a80dec1d99b00f8be1791298df9c52f99d"
+  },
+  {
+   "path": "docs/auth00/inventory.json",
+   "bytes": 799184,
+   "sha256_normalized": "d3f15055042ffec2538d79373926a189eb12d23e419ead89b728dbcaea8ca265"
+  },
+  {
+   "path": "docs/auth00/inventory.md",
+   "bytes": 152056,
+   "sha256_normalized": "a977d2d7485bf12891f2aa54b090ffd104d8be444a25b27f42550a082aba6094"
+  },
+  {
+   "path": "docs/auth00/policy_review.json",
+   "bytes": 371493,
+   "sha256_normalized": "e92a254b58d9cc93e66bcf43fcc8235de4633287e0d97a7dd8891614ef0e2571"
+  },
+  {
+   "path": "docs/auth01/openapi.json",
+   "bytes": 201611,
+   "sha256_normalized": "b8d0b514e2d0eccf190105905889117f99370b66f77a2bcd708348050f5091eb"
+  },
+  {
+   "path": "docs/pa02/delivery.md",
+   "bytes": 14935,
+   "sha256_normalized": "d07fe5586f129a8d7648b51b3ce342a73b455b49939d7aea7bb1c25354cbc41d"
+  },
+  {
+   "path": "docs/pa02/design.md",
+   "bytes": 10673,
+   "sha256_normalized": "8de1db1e10e70ca1d23c3f2291194e15452bb406fa69a4ace3ddc67ad51af986"
+  },
+  {
+   "path": "docs/pa02/route-review.json",
+   "bytes": 6565,
+   "sha256_normalized": "23d532d545cc33d0da62e0fb5ef171ee97491be0ff4a6784f22b70b47d9aad3b"
+  },
+  {
+   "path": "packages/ui/lib/access-contract.generated.ts",
+   "bytes": 136346,
+   "sha256_normalized": "78aa81c5c299a61b0b5f57f3a5d1d8e4c9a20a44e7aa617b0540f60d0aa8c5ad"
+  },
+  {
+   "path": "packages/ui/server/proxy-routes.generated.json",
+   "bytes": 23807,
+   "sha256_normalized": "7ee7755e9d167c56e67a6bd16e11066e4e89f764f1d1a038438ee24983c0c360"
+  },
+  {
+   "path": "scripts/admin_resources/check_routes.py",
+   "bytes": 2425,
+   "sha256_normalized": "38b767fa0c7d9155938f3c545a1f808de81aac67086f556cbbb1fec3c5c6af71"
+  },
+  {
+   "path": "scripts/arp04/check_routes.py",
+   "bytes": 2073,
+   "sha256_normalized": "d01b198606fe6789c0d6266351c7673c9859d2c6d7ec79ad9a5b9b0ec989654c"
+  },
+  {
+   "path": "scripts/arp05/check_routes.py",
+   "bytes": 1888,
+   "sha256_normalized": "3fa9d5b2ab96291984e5add1e644d7ce482ba71ba3d3d5bd78700591dc1dcfb7"
+  },
+  {
+   "path": "scripts/auth19/verify_postgres.py",
+   "bytes": 1493,
+   "sha256_normalized": "a541fb1b832101103b222cc29f3c2971e0605e2004997b9b6e185598c45ba03c"
+  },
+  {
+   "path": "scripts/local_gates.md",
+   "bytes": 171179,
+   "sha256_normalized": "1c15e990068c2b04c1b0b4395f8f8f0f46e11906d38435056d6ffcf26ed48be2"
+  },
+  {
+   "path": "scripts/local_gates.py",
+   "bytes": 72410,
+   "sha256_normalized": "888b6258c29481168eb4349507a9ff90d141666adb7006402cc50d4144f081b9"
+  },
+  {
+   "path": "scripts/pa02/files.txt",
+   "bytes": 1249,
+   "sha256_normalized": "35896cb9c6f7b3c70ab9624864e2379ff3f54e704719b8aad8b5af6e1cb2eeef"
+  },
+  {
+   "path": "scripts/pa02/pack_zip.py",
+   "bytes": 2538,
+   "sha256_normalized": "ef3d3761bcb6b4ec24ecb1965d93b64248dac2fceb7939596b0ab90858fcd005"
+  },
+  {
+   "path": "scripts/pa02/protocols/auth19-chain-final.txt",
+   "bytes": 39140,
+   "sha256_normalized": "2736c767e2e5ac883fe70166da9490b77725429b58a67b03699de52127bca319"
+  },
+  {
+   "path": "scripts/pa02/protocols/baseline-before.txt",
+   "bytes": 735,
+   "sha256_normalized": "0ea9d27c9f010e7f5117e23d8ae357021a9922f2aa1893b29041ca01405d9191"
+  },
+  {
+   "path": "scripts/pa02/protocols/hotfix-evidence.txt",
+   "bytes": 4072,
+   "sha256_normalized": "5c0f4275530639e34dbbd149c97f2545a77547bdf20658b8633aa3287920c19e"
+  },
+  {
+   "path": "scripts/pa02/protocols/hotfix02-evidence.txt",
+   "bytes": 9613,
+   "sha256_normalized": "1c6c0bd242027c73151ad6ccfcccf04f563283118f23d7e9a3c23e11070ddabd"
+  },
+  {
+   "path": "scripts/pa02/protocols/pa02-native.json",
+   "bytes": 174,
+   "sha256_normalized": "1afcaed786bd2c81e3cec111e7632d52decbf97b6ee64209c4f8172c6e54bf39"
+  },
+  {
+   "path": "scripts/pa02/protocols/red-unit.txt",
+   "bytes": 79815,
+   "sha256_normalized": "94faaaad8f4843c5924aa59e78683f2f1a0f4b1b2b4f6b7ed57a04c73a0e3de8"
+  },
+  {
+   "path": "scripts/pa02/run_local_postgres.py",
+   "bytes": 2001,
+   "sha256_normalized": "cd87989f4a331113e14aeda0e38b6bbb7dee2f6d64ee67c0eae9534dd4d0d9b4"
+  },
+  {
+   "path": "scripts/pa02/verification.json",
+   "bytes": 9175,
+   "sha256_normalized": "44f92d78be2e452805a1022ca29ff5dc8d2072183428ce9c623d376b4f24c706"
+  },
+  {
+   "path": "scripts/pa02/verify_postgres.py",
+   "bytes": 3356,
+   "sha256_normalized": "b31980c33609fcf19e9fac25d3c3eb79c0b85d7adfeaf862c971eca5742dd50c"
+  },
+  {
+   "path": "scripts/pgv_png_overflow/check_routes.py",
+   "bytes": 2599,
+   "sha256_normalized": "14df57770dab9b12a0e79936d71b7e2828b8f2429cbf12af26dcc652b7f033f9"
+  },
+  {
+   "path": "tests/integration/test_pa02_http.py",
+   "bytes": 15471,
+   "sha256_normalized": "4dd771149c48d928c65815196f29de89f23dfa71ff91ca44a7a22d6c8122b13a"
+  },
+  {
+   "path": "tests/unit/test_arp05_profile.py",
+   "bytes": 2393,
+   "sha256_normalized": "cbcef5a9f05caeb6bf55cd51a0741d388699fd849bf8912646f4cf16fed016a9"
+  },
+  {
+   "path": "tests/unit/test_auth19_pa00_baseline.py",
+   "bytes": 5386,
+   "sha256_normalized": "ec5c03529255c494c9202c9abd8bac750d17869d6a622eca42acea1a0d0c60e0"
+  },
+  {
+   "path": "tests/unit/test_auth19_pa02_http.py",
+   "bytes": 14177,
+   "sha256_normalized": "4b936bd5f2485740a7c7b6a6e942023abecfec604010a17b74223ef1f50e52cc"
+  },
+  {
+   "path": "tests/unit/test_pgv_overflow_route_delta.py",
+   "bytes": 2976,
+   "sha256_normalized": "10f1a2b76b112a43996ba6e84f7842eb713172dc3a932c08aacec6629b3c59c1"
+  },
+  {
+   "path": "worklog/worklog16.md",
+   "bytes": 70321,
+   "sha256_normalized": "93ec2327701346c79a6b5e640adc1ffb29e6932b452a0f2f0018e8cffcac17b8"
+  }
+ ]
+}

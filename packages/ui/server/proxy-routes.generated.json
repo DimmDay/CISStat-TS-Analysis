@@ -181,6 +181,14 @@
   },
   {
     "method": "GET",
+    "path": "/v1/personal-account/overview"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/personal-account/runs"
+  },
+  {
+    "method": "GET",
     "path": "/v1/progress/admin/case-bank/candidates"
   },
   {

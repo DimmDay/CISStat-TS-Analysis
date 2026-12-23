@@ -1860,6 +1860,12 @@
    "stage": "platform",
    "authority": "external"
   },
+  "account.personal.read": {
+   "operation_id": "account.personal.read",
+   "stage_namespace": "service",
+   "stage": "platform",
+   "authority": "external"
+  },
   "account.team": {
    "operation_id": "account.team",
    "stage_namespace": "service",
@@ -2066,6 +2072,14 @@
   },
   "api:GET:/v1/logs/telemetry": {
    "operation_id": "observability.get_telemetry_logs",
+   "programmatic_api": false
+  },
+  "api:GET:/v1/personal-account/overview": {
+   "operation_id": "account.personal.read",
+   "programmatic_api": false
+  },
+  "api:GET:/v1/personal-account/runs": {
+   "operation_id": "account.personal.read",
    "programmatic_api": false
   },
   "api:GET:/v1/progress/admin/case-bank/candidates": {

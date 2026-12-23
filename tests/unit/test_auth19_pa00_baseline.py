@@ -61,24 +61,28 @@ class PA00Contracts(unittest.TestCase):
                 self.assertEqual(out.read_text(),'{"passed": true}')
                 build.assert_not_called()
 
-    def test_existing_auth19_runner_includes_pa00_and_pa01_as_required_suites(self):
-        """PA-01 (23.12.2026) extends the same mandatory native chain; the
-        parent runner stays green only when both strict runners exit zero."""
+    def test_existing_auth19_runner_includes_pa00_pa01_and_pa02_as_required_suites(self):
+        """PA-01/PA-02 (23.12.2026) extend the same mandatory native chain; the
+        parent runner stays green only when all strict runners exit zero."""
         from types import SimpleNamespace
         from scripts.auth19 import verify_postgres as parent
         from scripts.pa00 import verify_postgres as pa00
         from scripts.pa01 import verify_postgres as pa01
+        from scripts.pa02 import verify_postgres as pa02
         result=SimpleNamespace(wasSuccessful=lambda:True,testsRun=2,skipped=[])
         for pa00_exit in (0,1,2):
             for pa01_exit in (0,1):
-                with self.subTest(pa00_exit=pa00_exit, pa01_exit=pa01_exit), patch.dict('os.environ',{'CISSTAT_AUTH_TEST_DSN':'unused-unit-placeholder'}), \
-                        patch.object(unittest.defaultTestLoader,'discover',side_effect=lambda *a,**kw: unittest.TestSuite([unittest.FunctionTestCase(lambda:None)])), \
-                        patch.object(unittest,'TextTestRunner') as runner, patch.object(pa00,'main',return_value=pa00_exit) as native00, \
-                        patch.object(pa01,'main',return_value=pa01_exit) as native01:
-                    runner.return_value.run.return_value=result
-                    self.assertEqual(parent.main(),0 if pa00_exit==0 and pa01_exit==0 else 1)
-                    native00.assert_called_once_with([])
-                    native01.assert_called_once_with([])
+                for pa02_exit in (0,1):
+                    with self.subTest(pa00_exit=pa00_exit, pa01_exit=pa01_exit, pa02_exit=pa02_exit), patch.dict('os.environ',{'CISSTAT_AUTH_TEST_DSN':'unused-unit-placeholder'}), \
+                            patch.object(unittest.defaultTestLoader,'discover',side_effect=lambda *a,**kw: unittest.TestSuite([unittest.FunctionTestCase(lambda:None)])), \
+                            patch.object(unittest,'TextTestRunner') as runner, patch.object(pa00,'main',return_value=pa00_exit) as native00, \
+                            patch.object(pa01,'main',return_value=pa01_exit) as native01, \
+                            patch.object(pa02,'main',return_value=pa02_exit) as native02:
+                        runner.return_value.run.return_value=result
+                        self.assertEqual(parent.main(),0 if pa00_exit==0 and pa01_exit==0 and pa02_exit==0 else 1)
+                        native00.assert_called_once_with([])
+                        native01.assert_called_once_with([])
+                        native02.assert_called_once_with([])
 
     def test_runtime_changes_are_absent_from_delivery_scope(self):
         from scripts.pa00.verify_postgres import load_catalog

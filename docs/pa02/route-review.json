@@ -1,0 +1,127 @@
+{
+  "schema_version": "pa02.route_review/1",
+  "base": "f3ef8169d5f9947166967cca8c9a841f78f84a39",
+  "method": "actual ASGI OpenAPI (scripts/auth06/check_routes.py) vs reviewed AUTH-00 inventory, before/after PA-02",
+  "before": {
+    "api": 293,
+    "bindings": 297,
+    "entries": 687,
+    "added": [],
+    "missing": []
+  },
+  "after": {
+    "actual_api": 295,
+    "inventory_api": 295,
+    "registry_bindings": 299,
+    "inventory_entries": 689,
+    "added": [],
+    "missing": []
+  },
+  "added_ids": [
+    "api:GET:/v1/personal-account/overview",
+    "api:GET:/v1/personal-account/runs"
+  ],
+  "removed_ids": [],
+  "line_shifts": [],
+  "semantic_drift_shared_entries": [],
+  "counts_after": {
+    "api": 295,
+    "framework": 8,
+    "internal_operation": 45,
+    "legacy_authority": 1,
+    "legacy_widget": 250,
+    "page": 43,
+    "proxy": 2,
+    "renderer": 4,
+    "static_asset": 1,
+    "storage": 20,
+    "task_alias": 4,
+    "transport": 3,
+    "worker": 13
+  },
+  "policy": "account.personal.read",
+  "operation": {
+    "account.personal.read": {
+      "stage_namespace": "service",
+      "stage": "platform",
+      "authority": "external",
+      "programmatic_api": false
+    }
+  },
+  "admin_wire_unchanged": true,
+  "arp08_after_pin_update": {
+    "wire_paths": 7,
+    "schemas": 32,
+    "sql_files": 40,
+    "route_entries": 689
+  },
+  "hotfix_2026_12_23": {
+    "trigger": "VM local_gates red: pgv-png-overflow, admin-resources, auth19",
+    "changes": [
+      "pgv_png_overflow/check_routes.py EXPECTED_ADDITIONS += 2 reviewed PA-02 GET routes (explicitly reviewed; unrelated additions still fail)",
+      "admin_resources/check_routes.py expected += the same 2 reviewed PA-02 GET routes",
+      "apps/api/routers/personal_account.py: entry(request) evaluated before service(request) on both GET reads — entry denial (401 invalid_credential / 403 csrf_invalid) resolves before any store construction; on hosts without DATABASE_URL the store-first order answered 503 auth_authority_unavailable instead of 401",
+      "tests/unit/test_auth19_pa02_http.py: regression-lock test patches PostgresAccessStore.from_env to raise AssertionError and asserts 401 on both routes (20 PA-02 unit cases, 81 total in auth19 unit gate)"
+    ],
+    "inventory_delta_incremental": {
+      "changed_entries": 1,
+      "changed_entry": "api:GET:/v1/personal-account/runs",
+      "field": "evidence[0].line: 49 -> 54 (router source reorder, decorator preserved)",
+      "added": [],
+      "removed": [],
+      "counts": "canonical unchanged (api 295, entries 689)"
+    },
+    "arp08_pin_update": {
+      "field": "inventory_entries_sha256",
+      "review": "documented; entries set canonically unchanged, fingerprints refreshed for 4 hotfixed sources",
+      "verify_check": "PASS (route_entries 689, vm_accepted=false)"
+    },
+    "verification": {
+      "auth19_unit_no_database_url": "81 PASS (VM-like env, clean venv)",
+      "auth19_unit_with_database_url": "81 PASS",
+      "native_chain_run_local_postgres_suite_auth19": "exit 0: AUTH19/ARP06 62, PA-00 14, PA-01 16, PA-02 11, no skips",
+      "pgv_png_overflow": "PASS (7 reviewed additions)",
+      "admin_resources": "PASS (12 reviewed additions)",
+      "auth06_check_routes": "PASS 295/295/299/689",
+      "proxy_allowlist_check": "PASS 295",
+      "auth01_generate_check": "PASS",
+      "auth00_inventory_check": "PASS",
+      "evidence": "scripts/pa02/protocols/hotfix-evidence.txt"
+    }
+  },
+  "hotfix2_2026_12_23": {
+    "trigger": "Повторный красный прогон local_gates на VM: pgv-png-overflow (step 1 unittest), admin-resources (step 5 arp04/check_routes.py). run_gate останавливает гейт на первом упавшем шаге и печатает только его команду, поэтому в hotfix1 верифицировались не те шаги: реально красным был unittest-шаг pgv-png-overflow, а для admin-resources — arp04/check_routes.py (шаг 5); arp05 (шаг 6) на VM не доходил ни в одном прогоне.",
+    "changes": [
+      "scripts/arp04/check_routes.py: reviewed-дельта от базы 241087c расширена двумя PA-02 GET (PA02_READ); semantic delta по-прежнему пиннит ровно lifecycle resource/admission",
+      "scripts/arp05/check_routes.py: reviewed-дельта от базы 62f0569 расширена теми же двумя PA-02 GET; свойство гейтов сохранено (незапланированные добавки/удаления/реклассификация красят)",
+      "tests/unit/test_pgv_overflow_route_delta.py: synthetic fixture documents() синхронизирован с reviewed-множеством (7 добавок; метод выводится из id), иначе validate_changes даёт missing_added по 2 PA-02 маршрутам",
+      "tests/unit/test_arp05_profile.py: ExactRouteDelta fixture синхронизирован (current несёт 3 reviewed добавки; expected added = sorted([ADDED, *PA02_READ]); все 4 mutate-случая по-прежнему красят)"
+    ],
+    "inventory_delta_incremental": {
+      "changed_entries": 0,
+      "added": [],
+      "removed": [],
+      "counts": "canonical unchanged (api 295, entries 689)",
+      "fingerprints_refreshed": [
+        "scripts/arp04/check_routes.py",
+        "scripts/arp05/check_routes.py",
+        "tests/unit/test_pgv_overflow_route_delta.py",
+        "tests/unit/test_arp05_profile.py"
+      ],
+      "arp08_pin_update": "не требуется: inventory_entries_sha256 считается по canonical entries, entries не менялись; verify --check PASS (route_entries 689, ADMIN wire 7/32/40)"
+    },
+    "verification": {
+      "pgv_png_overflow_step1_unittest": "16 PASS",
+      "pgv_png_overflow_step3_check_routes": "PASS (7 reviewed additions)",
+      "admin_resources_step1_unittest_11_modules": "71 PASS",
+      "admin_resources_step3_admin_resources_check_routes": "PASS (12 reviewed additions)",
+      "admin_resources_step4_arp01_check_contract": "PASS",
+      "admin_resources_step5_arp04_check_routes": "PASS (4 reviewed additions)",
+      "admin_resources_step6_arp05_check_routes": "PASS (3 reviewed additions)",
+      "admin_resources_step7_arp08_verify_check": "PASS (route_entries 689, vm_accepted=false)",
+      "auth19_unit": "81 PASS",
+      "auth00_inventory_check": "PASS",
+      "evidence": "scripts/pa02/protocols/hotfix02-evidence.txt"
+    }
+  }
+}

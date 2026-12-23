@@ -408,3 +408,10 @@ def health_ops():
     except Exception:  # pragma: no cover - диагностика не роняет health
         snapshot["storage_warmup"] = {"state": "<state unavailable>"}
     return JSONResponse(status_code=200, content=snapshot)
+
+
+# PA-02 (spec_personal_account.md §12/§14): user service READ namespace; two
+# GET routes. Appended at the very end of the module so no existing inventory
+# evidence line moves (zero line_shifts in docs/pa02/route-review.json).
+from apps.api.routers import personal_account
+app.include_router(personal_account.router, prefix="/v1/personal-account", tags=["personal-account"])
