@@ -1,0 +1,6 @@
+
+Test Suites: 5 passed, 5 total
+Tests:       34 passed, 34 total
+Snapshots:   0 total
+Time:        41.928 s
+Ran all test suites matching packages/ui/components/pa03-personal-account.test.tsx|packages/ui/lib/personalAccount.test.ts|packages/ui/context/AuthContext.test.tsx|packages/ui/components/pa00-account-baseline.test.tsx|apps/standalone/components/dashboard-pivot.test.tsx.

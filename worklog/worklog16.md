@@ -877,3 +877,103 @@ route-review.json (hotfix2_2026_12_23), scripts/pa02/verification.json
 правок. VM-команды — по регламенту delivery.md; commit/push/релиз — тимлид
 после зелёного полного local_gates; секреты VM не читались; production
 DSN/ресурсы/документы не затрагивались.
+
+---
+
+## Task ID: PA-03 — общий shell и MONO, 23.12.2026
+
+База: `8d18ea5d84560fa743f253febbce0ca4bf77f695` (PA-00/01/02 уже реализованы).
+Работа выполнена в отдельном detached worktree. Старые незавершённые изменения
+в других checkout сохранены. Commit/push и команды на VM не выполнялись.
+
+### Реализация
+
+- Общий `PersonalAccountScreen` для существующих standalone/embedded `/account`.
+  Guest видит безопасную оболочку и три pill-вкладки; проверенный ADMIN —
+  прежний AccountScreen. Standalone «Вход» остаётся `/dashboard`, guest pivot
+  теперь `/account`; embedded guest/user `/account`, ADMIN `/login` top-level.
+  Главное меню «Демо» и login/MFA/return_to whitelist сохранены.
+- Вкладки поддерживают стрелки/Home/End, focus, fragment, reload, Back/Forward.
+  Они не выбирают Account и не создают ресурсы. Default определяется текущим
+  Account и access_origin, личная проба starter остаётся MONO.
+- Личная таблица имеет пять колонок, авторитетные ресурсы и разные состояния
+  finite/unlimited/not_applicable/not_configured/unavailable. micro-CU не
+  преобразуются в JS float; нет тарифных fallback и сложения scopes.
+  Отдельно показаны резерв, общий ограничитель, срок сгорания, channel cap,
+  возможности, серверный timestamp UTC и действующие сроки.
+- Новый typed client использует existing first-party transport, no-store,
+  schema/context fence и abort/generation guard. Старые данные очищаются при
+  ошибке/смене контекста. Часы локальные по server_now + performance.now;
+  polling не добавлен. Legacy DemoLimits в user `/account` не монтируется;
+  ADMIN и остальные страницы сохраняют прежнее поведение.
+- Явный Account select требует подтверждения, блокирует повторные клики,
+  обновляет AUTH и полностью загружает `/account#tab`, очищая кэши анализа.
+  Existing серверный `_clear` уже удаляет старый analysis pointer cookie,
+  не удаляя научные данные. После неопределённого POST автоматического
+  повтора нет. Доступен выбор и другого типа, и второго Account того же типа.
+  Загрузка списка и ошибка не выдаются за отсутствие Account.
+- Приглашения, MONO→MULTI с причиной/ack и прежние team/billing handlers
+  доступны в раскрываемом AccountScreen actions-режиме. Legacy ADMIN default
+  presentation и guards остаются прежними. MULTI/demo projection и история
+  не объявляются завершёнными — это PA-04/05.
+- Credential-less TeamService.select исправлен через существующий
+  `_issue_external`: family/absolute/auth_time/epoch/scopes/MFA сохранены,
+  password branch и defaults login не менялись. SQL rollback обязателен.
+  Исторические PA00 SELECT-02/03 переведены из known gap в успешный invariant
+  с явным reviewed_transitions, не удалены. DEMO-01 touch discrepancy оставлен.
+- AUTH00 policy observed/fingerprints и local_gates coverage актуализированы.
+  Новая бизнес-таблица классифицирована одной точной controls-exclusion PGV;
+  92 scientific sites сохранены. Два existing exclusion-count pins обновлены
+  12→13, coverage unknown-site checks сохранены.
+
+### Проверка маршрутов
+
+Actual ASGI/OpenAPI: 295 API, 299 registry bindings, 689 inventory entries;
+added/missing — пусто. Entries идентичны базе; новые HTTP/Next paths и DTO
+не добавлены. Reviewed изменение реализации select не ослабляет membership,
+origin, CSRF или authority. `/account` guest placeholder существовал и раньше;
+теперь изменено пользовательское представление. OpenAPI/generated TS/proxy
+allowlist и ARP08 entries pin не требуют изменений. См. route-review.json.
+
+### Проверки и evidence
+
+Дизайн/риски: `docs/pa03/design.md`. RED: новый UI client/shell отсутствовал;
+native email/OIDC select давал 503 TypeError; отдельный RED зафиксировал
+отсутствие same-type selector и подмену loading состоянием «не найден».
+GREEN: targeted React/transport/context/baseline/registry — 62 теста.
+
+Native PostgreSQL 16.2 (свежий loopback cluster, синтетические данные):
+66 AUTH19/ARP06, включая 4 PA03, + 14 PA00 + 16 PA01 + 11 PA02 = 107 PASS,
+без skips. Подтверждены password/email/OIDC rotation, family/absolute/auth_time,
+epoch/scopes/MFA, отзыв старой сессии, отказ при чужом origin/Account и rollback.
+
+Обе Next production builds и print-renderer build прошли. Chromium — 16
+сценариев: обе оболочки, light/dark, 320/768/1440, keyboard/history, guest,
+ADMIN, отсутствие неверной таблицы и фонового polling при +65 секунд.
+Browser transport синтетический; SQL authority проверяется native suite.
+
+Финальный полный Jest: 336 suites / 3787 PASS, два прежних skips (один suite),
+failed=0, exit=0. Root runner напечатал предупреждение о принудительном
+завершении worker; новый AUTH/UI subset отдельно проверен с detectOpenHandles:
+34 PASS, чистое завершение. Источник root-warning не приписывается baseline
+без отдельного исследования. Дополнительно native AUTH17 — 17 PASS (включая
+настоящий ADMIN MFA proof при select), unit AUTH17 — 4, AUTH04/05 — 26 PASS.
+
+Выбранные local gates: pgv-png-overflow, admin-resources, pgv16, auth19,
+auth06, auth01, auth00 — все PASS. AUTH00: 69 unit + INDEX parity (615 discovery
+surfaces). Полный набор всех local_gates и отдельный native AUTH06 в этой
+поставке не запускались. Native AUTH19 проверен отдельным fresh-PG runner,
+поэтому общий summary статических gates правильно не учитывает его запуск.
+Структурированные результаты — `scripts/pa03/verification.json`. В `protocols/` сохранены RED, промежуточные
+и финальные журналы. Промежуточный полный Jest выявил второй PGV count pin;
+предварительный AUTH00/inventory прогон был запущен до окончания правок и
+правомерно отказал по fingerprint drift. Финальные проверки выполнены после
+стабилизации исходников, с отдельным GIT_INDEX_FILE; основной staging не менялся.
+
+### Поставка и эксплуатация
+
+Task-only ZIP, `scripts/pa03/files.txt`, `docs/pa03/PA-03-MANIFEST.json`,
+`docs/pa03/delivery.md`, `docs/pa03/vm.md`. Для VM нужен новый согласованный SHA
+после commit/push тимлидом и зелёных CI; coherent API/web/renderer релиз по
+`regular_release/08_december_2026.md`, с baseline, IPC, A/B, drain и acceptance.
+Секреты с VM не читались. VM/CI acceptance и полные PA04/05/06 не заявляются.

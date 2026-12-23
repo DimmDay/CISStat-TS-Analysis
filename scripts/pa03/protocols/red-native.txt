@@ -1,0 +1,52 @@
+test_email_rotation_preserves_mfa_and_family (tests.integration.test_auth19_pa03_select.PA03SelectTests.test_email_rotation_preserves_mfa_and_family) ... Auth operation failed operation=select category=TypeError
+ERROR
+test_external_refusals_and_transaction_rollback (tests.integration.test_auth19_pa03_select.PA03SelectTests.test_external_refusals_and_transaction_rollback) ... Auth operation failed operation=select category=TypeError
+FAIL
+test_oidc_rotation_preserves_family (tests.integration.test_auth19_pa03_select.PA03SelectTests.test_oidc_rotation_preserves_family) ... Auth operation failed operation=select category=TypeError
+ERROR
+test_password_rotation_preserves_family (tests.integration.test_auth19_pa03_select.PA03SelectTests.test_password_rotation_preserves_family) ... ok
+
+======================================================================
+ERROR: test_email_rotation_preserves_mfa_and_family (tests.integration.test_auth19_pa03_select.PA03SelectTests.test_email_rotation_preserves_mfa_and_family)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/pa03-repo/tests/integration/test_auth19_pa03_select.py", line 55, in test_email_rotation_preserves_mfa_and_family
+    self.rotated(self.email_session(),mfa=True)
+  File "/workspace/scratch/ee33d8243e8c/pa03-repo/tests/integration/test_auth19_pa03_select.py", line 38, in rotated
+    selected=self.team.select(issued.token,ORIGIN,target.account_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/ee33d8243e8c/pa03-repo/apps/api/authentication/sessions.py", line 55, in call
+    auth_error(503, "auth_authority_unavailable")
+  File "/workspace/scratch/ee33d8243e8c/pa03-repo/apps/api/authentication/context.py", line 318, in auth_error
+    raise AuthHTTPException(
+apps.api.authentication.context.AuthHTTPException: 503: {'code': 'auth_authority_unavailable', 'message': 'Сервис аутентификации недоступен', 'request_id': ''}
+
+======================================================================
+ERROR: test_oidc_rotation_preserves_family (tests.integration.test_auth19_pa03_select.PA03SelectTests.test_oidc_rotation_preserves_family)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/pa03-repo/tests/integration/test_auth19_pa03_select.py", line 61, in test_oidc_rotation_preserves_family
+    self.rotated(issued)
+  File "/workspace/scratch/ee33d8243e8c/pa03-repo/tests/integration/test_auth19_pa03_select.py", line 38, in rotated
+    selected=self.team.select(issued.token,ORIGIN,target.account_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/ee33d8243e8c/pa03-repo/apps/api/authentication/sessions.py", line 55, in call
+    auth_error(503, "auth_authority_unavailable")
+  File "/workspace/scratch/ee33d8243e8c/pa03-repo/apps/api/authentication/context.py", line 318, in auth_error
+    raise AuthHTTPException(
+apps.api.authentication.context.AuthHTTPException: 503: {'code': 'auth_authority_unavailable', 'message': 'Сервис аутентификации недоступен', 'request_id': ''}
+
+======================================================================
+FAIL: test_external_refusals_and_transaction_rollback (tests.integration.test_auth19_pa03_select.PA03SelectTests.test_external_refusals_and_transaction_rollback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/pa03-repo/tests/integration/test_auth19_pa03_select.py", line 76, in test_external_refusals_and_transaction_rollback
+    self.error(lambda:self.team.select(issued.token,'https://foreign.example',target.account_id),403)
+  File "/workspace/scratch/ee33d8243e8c/pa03-repo/tests/integration/test_auth04_sessions.py", line 66, in error
+    self.assertEqual(result.exception.status_code, status)
+AssertionError: 401 != 403
+
+----------------------------------------------------------------------
+Ran 4 tests in 5.271s
+
+FAILED (failures=1, errors=2)

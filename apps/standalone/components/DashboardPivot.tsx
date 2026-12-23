@@ -2,15 +2,8 @@
 
 // apps/standalone/components/DashboardPivot.tsx
 //
-// AUTH-KABINET-DEMO: пивот маршрута /dashboard — цель надписи «Вход» в
-// ProductHeader. Сценарий тимлида: авторизован → /account («Аккаунт и
-// команда»: биллинг/кошелёк/пополнения), не авторизован →
-// /login?return_to=/account (safeReturnTo уже содержит /account —
-// whitelist не расширяется). fail-closed: при "unavailable" никаких
-// автопереходов — честное сообщение + ручные ссылки; при "loading" —
-// статус. `/dashboard` в RETURNS не добавляется: пивот сразу переправляет,
-// прямой доступ к нему извне login-потока не предусмотрен. Метаданные
-// (noindex) — в app/dashboard/page.tsx (server component).
+// PA03: /dashboard stays the header entry; guest and recognized sessions
+// reach the existing /account role branch. AUTH outages never redirect.
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -22,7 +15,7 @@ export function DashboardPivot() {
   useEffect(() => {
     if (status === "authenticated") router.replace("/account");
     else if (status === "anonymous")
-      router.replace("/login?return_to=/account");
+      router.replace("/account");
   }, [status, router]);
   if (status === "loading")
     return (

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useOptionalAuth } from "../context/AuthContext";
 import { User } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -17,6 +18,7 @@ const NAV_ITEMS = [
 
 export function PortalNavBar() {
   const pathname = usePathname();
+  const auth = useOptionalAuth();
 
   return (
     <div className="flex items-center justify-between border-b border-neutral-200 bg-white px-5 py-2.5">
@@ -39,7 +41,7 @@ export function PortalNavBar() {
         <button type="button" className="text-neutral-500 hover:text-neutral-900">
           РУС / ENG
         </button>
-        <a href="/login" target="_top" aria-label="Вход в личный аккаунт"
+        <a href={auth?.session?.role === "admin" ? "/login" : "/account"} target="_top" aria-label="Вход в личный аккаунт"
           className="flex h-7 w-7 items-center justify-center rounded-full bg-neutral-200 hover:bg-neutral-300"
         >
           <User size={14} aria-hidden="true" />

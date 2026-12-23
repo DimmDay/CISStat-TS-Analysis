@@ -9,7 +9,7 @@ import {useAuth} from '../context/AuthContext';
 import {teamRequest} from '../lib/team';
 import baseline from '../../../tests/fixtures/pa00/admin-ui.json';
 
-jest.mock('../context/AuthContext',()=>({useAuth:jest.fn()}));
+jest.mock('../context/AuthContext',()=>({useAuth:jest.fn(),useOptionalAuth:()=>useAuth()}));
 jest.mock('../lib/team',()=>({teamRequest:jest.fn(),commandKey:()=> 'pa00-disposable-key'}));
 const mockReplace=jest.fn();
 jest.mock('next/navigation',()=>({usePathname:()=> '/',useRouter:()=>({replace:mockReplace})}));
@@ -37,9 +37,9 @@ test('recognized ADMIN pivot remains /account',async()=>{
  await waitFor(()=>expect(mockReplace).toHaveBeenCalledWith(baseline.admin_pivot));
  expect(request).not.toHaveBeenCalled();
 });
-test('anonymous baseline still requires login; PA03 will add the guest shell explicitly',async()=>{
+test('PA03 intentionally routes guest to the account shell',async()=>{
  auth.mockReturnValue({status:'anonymous',session:null});render(<DashboardPivot/>);
- await waitFor(()=>expect(mockReplace).toHaveBeenCalledWith(baseline.anonymous_pivot));
+ await waitFor(()=>expect(mockReplace).toHaveBeenCalledWith("/account"));
 });
 test('AUTH outage does not speculate a redirect or issue account reads',()=>{
  auth.mockReturnValue({status:'unavailable',session:null,refresh:jest.fn()});render(<DashboardPivot/>);

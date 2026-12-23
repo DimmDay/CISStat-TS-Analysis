@@ -1,0 +1,314 @@
+{
+  "task": "PA-03",
+  "base": "8d18ea5d84560fa743f253febbce0ca4bf77f695",
+  "scope": "Only new/changed task files; no deletes",
+  "file_count": 62,
+  "files": [
+    {
+      "path": "apps/api/accounts/team.py",
+      "sha256": "be271726705698eecc47f46f98e41cf4539b4483e94ff532889887ace55f8969",
+      "bytes": 30519
+    },
+    {
+      "path": "apps/api/authentication/sessions.py",
+      "sha256": "8ae766d91dc6b033abe6ded72569cb7cf6eab8f287bdf41f3729a6e854ab5d59",
+      "bytes": 35377
+    },
+    {
+      "path": "apps/embedded/app/account/page.tsx",
+      "sha256": "6dbdb3bf731c5697ddcad206c93dc317f37b3c356f2437e91fd4138e35b51904",
+      "bytes": 366
+    },
+    {
+      "path": "apps/standalone/app/account/page.tsx",
+      "sha256": "6dbdb3bf731c5697ddcad206c93dc317f37b3c356f2437e91fd4138e35b51904",
+      "bytes": 366
+    },
+    {
+      "path": "apps/standalone/components/DashboardPivot.tsx",
+      "sha256": "1104d91fdfe9b7442c29acf4fd5c578a243a116870edc7d25ca8fc3473cdb3d5",
+      "bytes": 1589
+    },
+    {
+      "path": "apps/standalone/components/dashboard-pivot.test.tsx",
+      "sha256": "6bd61b57f6436377fb89317a1938ca8ce1276b9911e058fac8230d37a3795e9c",
+      "bytes": 2804
+    },
+    {
+      "path": "config/visual_registry.json",
+      "sha256": "6bf651dc19ed44dbe13a88d75fb98367f944eb8928eebfba319aa0347043d014",
+      "bytes": 98392
+    },
+    {
+      "path": "docs/auth00/inventory.json",
+      "sha256": "69f3c78d0d7cefcf82bbc43d0cafe93633ee26cfca10f372ebc0d313f2727f5e",
+      "bytes": 800647
+    },
+    {
+      "path": "docs/auth00/inventory.md",
+      "sha256": "15a2ad6bb4c945301ca94ab6ec7a68614b44ca5737b6d4886f94f295ae8fcbf6",
+      "bytes": 152604
+    },
+    {
+      "path": "docs/auth00/policy_review.json",
+      "sha256": "6f659d369f46540c10b04631e44a7d7cbac0e63938a05a7f8439b5057dbf252f",
+      "bytes": 372396
+    },
+    {
+      "path": "docs/pa03/delivery.md",
+      "sha256": "750ac08943f2051655ba2f37895797657442426ae825db022924f05933266408",
+      "bytes": 5839
+    },
+    {
+      "path": "docs/pa03/design.md",
+      "sha256": "400411ebc1b650748862900a815e12ced46cc6004c7d10be57a721c76e7f1fcf",
+      "bytes": 4155
+    },
+    {
+      "path": "docs/pa03/route-review.json",
+      "sha256": "3af39d248e4aa931b2c8917c72a53f959493784388f19fb98d480121283b0aed",
+      "bytes": 1142
+    },
+    {
+      "path": "docs/pa03/vm.md",
+      "sha256": "46ea76d6fc99746a983ec3086875c1aea2a53d158f02c5c6aca63fb1b500ac5f",
+      "bytes": 2880
+    },
+    {
+      "path": "packages/ui/components/AccountScreen.tsx",
+      "sha256": "5c15acc4e8c9b8bb9d8c0c53d6569fee30aa99d404a6ac539b150c1156997f23",
+      "bytes": 20906
+    },
+    {
+      "path": "packages/ui/components/PersonalAccountScreen.tsx",
+      "sha256": "b581e0d61eb8eeaf849eea5a25c006383909bb3181493a5ad0aecdb69e221f18",
+      "bytes": 23390
+    },
+    {
+      "path": "packages/ui/components/PortalNavBar.tsx",
+      "sha256": "79cf42b831fe25a3ebdb0e301c163e409196edf2962acdb0039bef748fc649ce",
+      "bytes": 2036
+    },
+    {
+      "path": "packages/ui/components/pa00-account-baseline.test.tsx",
+      "sha256": "665f61a10244c65727e01a62f3bb4bd6c8d287f6839827379e2f88d90855abc7",
+      "bytes": 3693
+    },
+    {
+      "path": "packages/ui/components/pa03-personal-account.test.tsx",
+      "sha256": "09637defa43168e31c1c096d8e8fbeea4dc10fa62a57a439a3b73bbcb3edfb67",
+      "bytes": 10872
+    },
+    {
+      "path": "packages/ui/context/AuthContext.test.tsx",
+      "sha256": "03946148bc999d85a45231d27ea2a0e131f450ba901e8315dd1b54139b9289f5",
+      "bytes": 5276
+    },
+    {
+      "path": "packages/ui/context/AuthContext.tsx",
+      "sha256": "e511251fb65ea4c8835c38ef6c87ebcae3209796ecec887a5d67b3636cab4766",
+      "bytes": 3455
+    },
+    {
+      "path": "packages/ui/lib/personalAccount.test.ts",
+      "sha256": "c6dd16f9a5e2f2ee7c102c696b5af75d97d070591736cecc77dc5f20d6e4b540",
+      "bytes": 2552
+    },
+    {
+      "path": "packages/ui/lib/personalAccount.ts",
+      "sha256": "7b8714044a010f655e20b7f14adcbdf04e1559d5675b560214848aeaecb9fd79",
+      "bytes": 8988
+    },
+    {
+      "path": "packages/ui/lib/visualExportRegistry.coverage.test.ts",
+      "sha256": "e8d6f3420c204ec1e9e1f07d82a249ca713d7912eabf6ecd7bb005b13158a1a0",
+      "bytes": 21271
+    },
+    {
+      "path": "packages/ui/lib/visualExportRegistry.pgv00fix.test.ts",
+      "sha256": "65569417d6c0824a4e6b7abad3eca7d17f6d0ac104b7addbe4643a64dbf63a43",
+      "bytes": 11422
+    },
+    {
+      "path": "packages/ui/lib/visualExportRegistry.ts",
+      "sha256": "78173eb49041d3dcc002f58a8a88b1f037c8e0f7ce12f2753a86a02f6cc81dff",
+      "bytes": 98551
+    },
+    {
+      "path": "scripts/local_gates.md",
+      "sha256": "7f984dc34c681549321910f057e0d7ca42b30e03258b95ae4c154537a1e0d3f9",
+      "bytes": 172900
+    },
+    {
+      "path": "scripts/local_gates.py",
+      "sha256": "e07b7d43e77b8d8d7cf2990a3a3b4e1cf56543b2bee78394f3624ce693e269f3",
+      "bytes": 72477
+    },
+    {
+      "path": "scripts/pa03/files.txt",
+      "sha256": "8e7b545dec9b4ed893652cd650d2edb5508c3bb520a17cabcc88d752f46f9fe1",
+      "bytes": 2257
+    },
+    {
+      "path": "scripts/pa03/protocols/auth04-05-unit.txt",
+      "sha256": "acbd6bd963bf2cff591144527e5a6064e3cab74aae82a270292e88ba81d3e43e",
+      "bytes": 3863
+    },
+    {
+      "path": "scripts/pa03/protocols/auth17-unit.txt",
+      "sha256": "95a17d2ab13b233d6e0308b11896d02e305f7fac772d8310b73eaaf171f64af1",
+      "bytes": 678
+    },
+    {
+      "path": "scripts/pa03/protocols/browser.json",
+      "sha256": "1dceb0175e438677a1d9ecb79c96b48cb7f2e740bd8a77d8ff63b31596213211",
+      "bytes": 5976
+    },
+    {
+      "path": "scripts/pa03/protocols/browser.txt",
+      "sha256": "8efc12c9324210adc5ca581810950feeb6fd89d3310d87bd7aaae8c535da1410",
+      "bytes": 27
+    },
+    {
+      "path": "scripts/pa03/protocols/build-renderer.txt",
+      "sha256": "eba11f9e5e3d5f8a4b17fa8ca95666ddfbf0a6a40a23bbe6618a452f3414460a",
+      "bytes": 428
+    },
+    {
+      "path": "scripts/pa03/protocols/build-web-final.txt",
+      "sha256": "559c0aaa0e620df529609e2de48ea4b73cfe19f8fcc74817307f72c3e66204f7",
+      "bytes": 6648
+    },
+    {
+      "path": "scripts/pa03/protocols/build-web.txt",
+      "sha256": "2c407d30a0a0c443d5d80bcd9af5063b613ba5fa5c6c5d948a8ab005205330d4",
+      "bytes": 6648
+    },
+    {
+      "path": "scripts/pa03/protocols/gates-pre-final.txt",
+      "sha256": "153f5479d867e4bb0ba43775f10fc1aaae2ddd56d165d5b38090bdffc60cd275",
+      "bytes": 62104
+    },
+    {
+      "path": "scripts/pa03/protocols/gates.txt",
+      "sha256": "09c6375e9d3b35a8287a20816f16a48fb650a558fc46cc068dbd01c30cab2c7b",
+      "bytes": 71893
+    },
+    {
+      "path": "scripts/pa03/protocols/green-native.txt",
+      "sha256": "e9ffe437e7a5903b7cf3adab18a57ec27f6fc1aeb0e388d35c285f828a1139e7",
+      "bytes": 765
+    },
+    {
+      "path": "scripts/pa03/protocols/green-pa03.txt",
+      "sha256": "6ee49cddbcde4a2bb2dc35fa6c3539ff0ffc0bf998cc49cec250db804378d18d",
+      "bytes": 231
+    },
+    {
+      "path": "scripts/pa03/protocols/green-ui.txt",
+      "sha256": "62b9cfb6bacb613910eda8deaaa057642af5fd22b61e34d24414d51333f7eb15",
+      "bytes": 487
+    },
+    {
+      "path": "scripts/pa03/protocols/inventory-write.txt",
+      "sha256": "0b7547b4d72c71b74bfb888a23171d02c71593a4bce67bb88837548515aa88aa",
+      "bytes": 264
+    },
+    {
+      "path": "scripts/pa03/protocols/jest-all.txt",
+      "sha256": "40862cfcdf334c87f0619544ad98854c3b61bdb257c44cc4a2eb0a4ad76bb455",
+      "bytes": 2068
+    },
+    {
+      "path": "scripts/pa03/protocols/jest-pre-final.txt",
+      "sha256": "a5050ab00592e07f8a991aaaaad35559786532c29e1af911b4ebcc715e8fc308",
+      "bytes": 3433
+    },
+    {
+      "path": "scripts/pa03/protocols/jest-summary.json",
+      "sha256": "c6c785863a3198b1a19a75c43dce6bb6f8147faf675202507e406cd185ab9c7c",
+      "bytes": 236
+    },
+    {
+      "path": "scripts/pa03/protocols/native-auth17.txt",
+      "sha256": "a237e3043d4d734c659b78cd4db8bd8fd08dd277b6d5af10247c2391c5ce7e67",
+      "bytes": 3114
+    },
+    {
+      "path": "scripts/pa03/protocols/native-chain.txt",
+      "sha256": "6e921c1937f4c3b6759b03d3fc1a734ab5a50161499c6564bddf04f34352c02e",
+      "bytes": 38708
+    },
+    {
+      "path": "scripts/pa03/protocols/red-native.txt",
+      "sha256": "8b97ebbf5d2e7a265f5d362d621de06ef9421278912744b855c763872f26c534",
+      "bytes": 4214
+    },
+    {
+      "path": "scripts/pa03/protocols/red-selector.txt",
+      "sha256": "e786e0e0a0d2926497092ee29e7832cc7993456f8133a4f773e1cddd30bf6f23",
+      "bytes": 38607
+    },
+    {
+      "path": "scripts/pa03/protocols/red-ui.txt",
+      "sha256": "352e9bc053567c348007367fec7636c7d3fa4fe484f7733d6bf9d4c4502dc80b",
+      "bytes": 711
+    },
+    {
+      "path": "scripts/pa03/protocols/routes.txt",
+      "sha256": "6d242715fb139cfd93b73e59eff05c324db76faa3be33082b294d1b3897989be",
+      "bytes": 138
+    },
+    {
+      "path": "scripts/pa03/protocols/typecheck.txt",
+      "sha256": "60020dbe7f957918319f5a584dd83a6a70348a39ed876e30e1fce29a4e74d635",
+      "bytes": 1267
+    },
+    {
+      "path": "scripts/pa03/protocols/ui-handles.txt",
+      "sha256": "1709f4898b8da930bda9f574c8d5c2988191cea4f1da895ac930c290406ecf5e",
+      "bytes": 379
+    },
+    {
+      "path": "scripts/pa03/run_local_postgres.py",
+      "sha256": "3d3845e40e620e009c7db6dffaffdf1834d5acd3bec8ccf153dd02e9faa30522",
+      "bytes": 1265
+    },
+    {
+      "path": "scripts/pa03/verification.json",
+      "sha256": "fbca009ad94a7e83b95f101f6a4eb4a1f2de4cce3a8c52a28252a55b5dc006a7",
+      "bytes": 2849
+    },
+    {
+      "path": "scripts/pa03/verify_ui.cjs",
+      "sha256": "4f831947b0a90f83741f37227f6f60e140f16490291584c94ec44e5735712f89",
+      "bytes": 11791
+    },
+    {
+      "path": "tests/fixtures/pa00/baseline.json",
+      "sha256": "c38b7eb76e8cbecad06fffc0bdd07eabc9badc6457ac1d1803e2b89516edeefe",
+      "bytes": 7488
+    },
+    {
+      "path": "tests/fixtures/pa03/mono.json",
+      "sha256": "c1c0aab1273501b81e935c6d12651f128096502177914788817a3f172c97cced",
+      "bytes": 6700
+    },
+    {
+      "path": "tests/integration/test_auth19_pa03_select.py",
+      "sha256": "bdb6b1b29b71b603f14d02e8662429715620cf7894014facd33a6e77c414a226",
+      "bytes": 4563
+    },
+    {
+      "path": "tests/integration/test_pa00_baseline.py",
+      "sha256": "aefa78ff938ca971cfb36f43682215ad048709f9564b269b273f98d2c2368fd0",
+      "bytes": 15017
+    },
+    {
+      "path": "worklog/worklog17.md",
+      "sha256": "f0f9b5cf607981d7f950be52f09b47db138eaaf1b4cfba1d9f5aa05af6cb243e",
+      "bytes": 8499
+    }
+  ],
+  "self": "docs/pa03/PA-03-MANIFEST.json is listed in files.txt and omitted from its own hash list to avoid recursion"
+}

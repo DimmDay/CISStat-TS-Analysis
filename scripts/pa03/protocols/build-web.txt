@@ -1,0 +1,130 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> build:all
+> npm run build --workspace=@cisstat/ts-analysis-embedded && npm run build --workspace=@cisstat/ts-analysis-standalone
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @cisstat/ts-analysis-embedded@0.1.0 build
+> next build
+
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+  ▲ Next.js 14.2.35
+
+   Creating an optimized production build ...
+
+warn - Your `content` configuration includes a pattern which looks like it's accidentally matching all of `node_modules` and can cause serious performance issues.
+warn - Pattern: `../../packages/ui/**/*.ts`
+warn - See our documentation for recommendations:
+warn - https://tailwindcss.com/docs/content-configuration#pattern-recommendations
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/21) ...
+   Generating static pages (5/21) 
+   Generating static pages (10/21) 
+   Generating static pages (15/21) 
+ ✓ Generating static pages (21/21)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                              Size     First Load JS
+┌ ○ /                                    651 B           630 kB
+├ ○ /_not-found                          876 B          88.4 kB
+├ ƒ /account                             16.5 kB         108 kB
+├ ƒ /admin                               2.18 kB        93.2 kB
+├ ƒ /admin/demo-campaigns                6.25 kB        97.3 kB
+├ ƒ /admin/logs                          636 B           630 kB
+├ ƒ /admin/progress                      636 B           630 kB
+├ ƒ /admin/resources                     17.6 kB         109 kB
+├ ○ /analytics/ts-analysis               139 B          87.6 kB
+├ ƒ /api/v1/[...path]                    0 B                0 B
+├ ƒ /demo                                5.16 kB        92.7 kB
+├ ○ /eda                                 651 B           630 kB
+├ ○ /forecasting                         651 B           630 kB
+├ ƒ /login                               6.92 kB        97.9 kB
+├ ○ /modeling                            651 B           630 kB
+├ ○ /navigator                           651 B           630 kB
+├ ○ /preprocessing                       651 B           630 kB
+├ ○ /tasks                               651 B           630 kB
+├ ○ /upload                              650 B           630 kB
+└ ○ /validation                          650 B           630 kB
++ First Load JS shared by all            87.5 kB
+  ├ chunks/1dd3208c-3927dffb879af0e3.js  53.6 kB
+  ├ chunks/528-d391856c0d896be1.js       31.9 kB
+  └ other shared chunks (total)          2.01 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @cisstat/ts-analysis-standalone@0.1.0 build
+> next build
+
+  ▲ Next.js 14.2.35
+
+   Creating an optimized production build ...
+
+warn - Your `content` configuration includes a pattern which looks like it's accidentally matching all of `node_modules` and can cause serious performance issues.
+warn - Pattern: `../../packages/ui/**/*.ts`
+warn - See our documentation for recommendations:
+warn - https://tailwindcss.com/docs/content-configuration#pattern-recommendations
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/28) ...
+   Generating static pages (7/28) 
+   Generating static pages (14/28) 
+   Generating static pages (21/28) 
+ ✓ Generating static pages (28/28)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                              Size     First Load JS
+┌ ○ /                                    662 B           630 kB
+├ ○ /_not-found                          876 B          88.4 kB
+├ ƒ /account                             16.5 kB         108 kB
+├ ƒ /admin                               2.18 kB        93.2 kB
+├ ƒ /admin/demo-campaigns                6.25 kB        97.3 kB
+├ ƒ /admin/logs                          638 B           630 kB
+├ ƒ /admin/progress                      637 B           630 kB
+├ ƒ /admin/resources                     17.6 kB         109 kB
+├ ƒ /api/v1/[...path]                    0 B                0 B
+├ ƒ /dashboard                           3.67 kB        94.7 kB
+├ ○ /dashboard/ts-analysis               139 B          87.6 kB
+├ ƒ /demo                                5.16 kB        92.7 kB
+├ ƒ /documentation                       1.14 kB         632 kB
+├ ○ /eda                                 662 B           630 kB
+├ ○ /education                           662 B           630 kB
+├ ○ /forecasting                         662 B           630 kB
+├ ƒ /login                               6.94 kB          98 kB
+├ ○ /modeling                            662 B           630 kB
+├ ○ /navigator                           662 B           630 kB
+├ ○ /preprocessing                       662 B           630 kB
+├ ○ /tasks                               662 B           630 kB
+├ ○ /tasks/causes                        662 B           630 kB
+├ ○ /tasks/decisions                     662 B           630 kB
+├ ○ /tasks/monitoring                    662 B           630 kB
+├ ○ /tasks/scenarios                     662 B           630 kB
+├ ○ /upload                              661 B           630 kB
+└ ○ /validation                          661 B           630 kB
++ First Load JS shared by all            87.5 kB
+  ├ chunks/1dd3208c-3927dffb879af0e3.js  53.6 kB
+  ├ chunks/528-8a04547319ebf2f6.js       31.9 kB
+  └ other shared chunks (total)          2.01 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

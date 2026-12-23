@@ -456,7 +456,8 @@ class SessionService:
         return IssuedSession(token, public_session(row))
 
     def _issue_external(
-        self, c, u, account_id, origin, now, epoch, *, method, auth_time=None, operation=None
+        self, c, u, account_id, origin, now, epoch, *, method, auth_time=None, operation=None,
+        absolute_expires_at=None, family_id=None
     ):
         """AUTH-19 session for a verified external identity: no password
         credential row, no scopes. Fencing stays on identity status/version,
@@ -468,7 +469,7 @@ class SessionService:
             VALUES (%s,%s,%s,%s,%s,NULL,NULL,%s,%s,'[]'::jsonb,%s,%s,%s,%s,%s,%s) RETURNING *""",
             (
                 uuid4(),
-                uuid4(),
+                family_id or uuid4(),
                 token_digest(token),
                 u["subject_id"],
                 account_id,
@@ -478,8 +479,8 @@ class SessionService:
                 min(auth_time, now) if auth_time else now,
                 now,
                 now,
-                now + IDLE,
-                now + ABSOLUTE,
+                min(now + IDLE, absolute_expires_at or now + ABSOLUTE),
+                absolute_expires_at or now + ABSOLUTE,
             ),
         ).fetchone()
         self._audit(

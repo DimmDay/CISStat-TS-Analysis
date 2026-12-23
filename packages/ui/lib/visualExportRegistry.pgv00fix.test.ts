@@ -193,7 +193,8 @@ describe("PGV-00-FIX / F-P0C4: navigator.upload.preview.schema", () => {
     // (packages/ui/components/scientific/) без собственной сцены:
     // не смонтированы ни в один view; <table> внутри -- sr-only
     // текстовые альтернативы; регистрация сцен -- SVIS-05+.
-    expect(VISUAL_RENDER_SITE_EXCLUSIONS.length).toBe(12);
+    // PA03: one exact controls exclusion for the account resource table.
+    expect(VISUAL_RENDER_SITE_EXCLUSIONS.length).toBe(13);
   });
 });
 

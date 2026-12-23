@@ -8,11 +8,18 @@ import {
   useState,
   ReactNode,
 } from "react";
+import { usePathname } from "next/navigation";
 import { DemoLimits } from "../components/DemoLimits";
-import { authMe, authCommand, AuthSession } from "../lib/authClient";
+import {
+  authMe,
+  authCommand,
+  AuthSession,
+  AuthFailure,
+} from "../lib/authClient";
 type State = {
   status: "loading" | "anonymous" | "authenticated" | "unavailable";
   session: AuthSession | null;
+  failure?: { status: number; code: string };
 };
 type Context = State & {
   refresh: () => Promise<AuthSession | null>;
@@ -27,6 +34,7 @@ export function AuthProvider({
   children: ReactNode;
   onExternalSessionChange?: () => void;
 }) {
+  const pathname = usePathname();
   const [state, setState] = useState<State>({
       status: "loading",
       session: null,
@@ -59,7 +67,13 @@ export function AuthProvider({
         return current === generation.current ? session : null;
       } catch (error) {
         if (current === generation.current)
-          setState({ status: "unavailable", session: null });
+          setState({
+            status: "unavailable",
+            session: null,
+            ...(error instanceof AuthFailure
+              ? { failure: { status: error.status, code: error.code } }
+              : {}),
+          });
         throw error;
       }
     },
@@ -85,7 +99,10 @@ export function AuthProvider({
   }, [read]);
   return (
     <AuthContext.Provider value={{ ...state, refresh, logout }}>
-      {state.session?.account_plan === "demo" && <DemoLimits key={state.session.account_id} />}
+      {state.session?.account_plan === "demo" &&
+        (pathname !== "/account" || state.session.role === "admin") && (
+          <DemoLimits key={state.session.account_id} />
+        )}
       {children}
     </AuthContext.Provider>
   );
@@ -94,4 +111,9 @@ export function useAuth() {
   const context = useContext(AuthContext);
   if (!context) throw new Error("AuthProvider required");
   return context;
+}
+
+/** Navigation may also render outside the authenticated analysis shell. */
+export function useOptionalAuth() {
+  return useContext(AuthContext);
 }

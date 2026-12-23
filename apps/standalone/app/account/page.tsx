@@ -1,4 +1,4 @@
-import { AccountScreen } from "@cisstat/ui/components/AccountScreen";
+import { PersonalAccountScreen } from "@cisstat/ui/components/PersonalAccountScreen";
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Аккаунт и команда — CISStat DataTime Lab",
@@ -6,5 +6,5 @@ export const metadata = {
   referrer: "no-referrer",
 };
 export default function Page() {
-  return <AccountScreen />;
+  return <PersonalAccountScreen />;
 }

@@ -1,0 +1,10 @@
+test_email_rotation_preserves_mfa_and_family (tests.integration.test_auth19_pa03_select.PA03SelectTests.test_email_rotation_preserves_mfa_and_family) ... ok
+test_external_refusals_and_transaction_rollback (tests.integration.test_auth19_pa03_select.PA03SelectTests.test_external_refusals_and_transaction_rollback) ... Auth operation failed operation=select category=RuntimeError
+ok
+test_oidc_rotation_preserves_family (tests.integration.test_auth19_pa03_select.PA03SelectTests.test_oidc_rotation_preserves_family) ... ok
+test_password_rotation_preserves_family (tests.integration.test_auth19_pa03_select.PA03SelectTests.test_password_rotation_preserves_family) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.404s
+
+OK

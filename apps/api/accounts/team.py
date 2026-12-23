@@ -653,22 +653,28 @@ class TeamService(SessionService):
             if not self._member(c, aid, actor["subject_id"]):
                 auth_error(404, "account_not_found")
             u = self._identity(c, actor["subject_id"])
-            cred = c.execute(
-                "SELECT * FROM auth_password_credentials WHERE credential_id=%s",
-                (actor["credential_id"],),
-            ).fetchone()
-            issued = self._issue(
-                c,
-                u,
-                cred,
-                aid,
-                actor["origin"],
-                self._now(c),
-                self._epoch(c, actor["subject_id"]),
+            # Passwordless/OIDC sessions have no password credential. Reuse
+            # external issuance without starting a new session family/lifetime.
+            common = dict(
                 auth_time=actor["auth_time"],
                 absolute_expires_at=actor["absolute_expires_at"],
                 family_id=actor["family_id"],
             )
+            if actor["credential_id"] is None:
+                issued = self._issue_external(
+                    c, u, aid, actor["origin"], self._now(c),
+                    self._epoch(c, actor["subject_id"]),
+                    method="account_select", operation="created", **common,
+                )
+            else:
+                cred = c.execute(
+                    "SELECT * FROM auth_password_credentials WHERE credential_id=%s",
+                    (actor["credential_id"],),
+                ).fetchone()
+                issued = self._issue(
+                    c, u, cred, aid, actor["origin"], self._now(c),
+                    self._epoch(c, actor["subject_id"]), **common,
+                )
             proof = c.execute(
                 "SELECT factor_id,verified_at FROM auth_session_mfa WHERE session_id=%s",
                 (actor["session_id"],),

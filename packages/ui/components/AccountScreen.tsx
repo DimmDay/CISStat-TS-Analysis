@@ -5,7 +5,7 @@ import { commandKey, teamRequest, TeamAccount } from "../lib/team";
 import { BillingPanel } from "./BillingPanel";
 import { TopupPanel } from "./TopupPanel";
 import { WalletPanel } from "./WalletPanel";
-export function AccountScreen() {
+export function AccountScreen({presentation = "legacy"}: {presentation?: "legacy" | "actions"} = {}) {
   const auth = useAuth();
   const [account, setAccount] = useState<TeamAccount | null>(null),
     [choices, setChoices] = useState<
@@ -90,7 +90,7 @@ export function AccountScreen() {
     );
   return (
     <section className="mx-auto max-w-4xl space-y-5 p-6 text-neutral-900">
-      <h1 className="text-xl font-semibold">Аккаунт и команда</h1>
+      {presentation === "legacy" && <h1 className="text-xl font-semibold">Аккаунт и команда</h1>}
       <p className="text-sm">
         Ваш ID для приглашения: <code>{auth.session?.subject_id}</code>.
         Подтверждённый email также можно использовать для приглашения.
@@ -105,7 +105,7 @@ export function AccountScreen() {
       >
         Обновить
       </button>
-      <div className="space-y-2">
+      {presentation === "legacy" && <div className="space-y-2">
         <h2>Ваши аккаунты</h2>
         {choices.map((c) => (
           <button
@@ -123,7 +123,7 @@ export function AccountScreen() {
             {c.account_id === account?.account_id ? " · выбран" : " · выбрать"}
           </button>
         ))}
-      </div>
+      </div>}
       <form
         className="space-y-2 rounded border p-3"
         onSubmit={(e) => {

@@ -2,7 +2,7 @@
 //
 // AUTH-KABINET-DEMO (2026-11-15): пивот /dashboard — цель надписи «Вход»
 // ProductHeader. Сценарий тимлида: авторизован → /account, нет →
-// /login?return_to=/account (safeReturnTo уже содержит /account).
+// PA03: гость также → /account (общая оболочка).
 // fail-closed: недоступный сервис — сообщение без автопереходов.
 // Моки: authMe/authCommand (паттерн auth19), next/navigation useRouter.
 import React from "react";
@@ -19,6 +19,7 @@ jest.mock("@cisstat/ui/lib/authClient", () => ({
 const mockReplace = jest.fn();
 jest.mock("next/navigation", () => ({
   useRouter: () => ({ replace: mockReplace }),
+  usePathname: () => "/dashboard",
 }));
 
 const me = authMe as jest.Mock;
@@ -52,11 +53,11 @@ test("authenticated user is redirected to /account", async () => {
   expect(mockReplace).not.toHaveBeenCalledWith("/login?return_to=/account");
 });
 
-test("anonymous visitor is redirected to /login with return_to=/account", async () => {
+test("PA03 anonymous visitor is redirected to the guest shell", async () => {
   me.mockResolvedValue(null);
   renderPivot();
   await waitFor(() =>
-    expect(mockReplace).toHaveBeenCalledWith("/login?return_to=/account"),
+    expect(mockReplace).toHaveBeenCalledWith("/account"),
   );
 });
 
@@ -81,6 +82,6 @@ test("loading waits for authority without speculative redirect", async () => {
   expect(mockReplace).not.toHaveBeenCalled();
   resolve(null);
   await waitFor(() =>
-    expect(mockReplace).toHaveBeenCalledWith("/login?return_to=/account"),
+    expect(mockReplace).toHaveBeenCalledWith("/account"),
   );
 });

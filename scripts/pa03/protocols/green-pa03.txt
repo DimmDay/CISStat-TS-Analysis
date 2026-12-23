@@ -1,0 +1,6 @@
+
+Test Suites: 2 passed, 2 total
+Tests:       16 passed, 16 total
+Snapshots:   0 total
+Time:        9.479 s
+Ran all test suites matching packages/ui/components/pa03-personal-account.test.tsx|packages/ui/lib/personalAccount.test.ts.

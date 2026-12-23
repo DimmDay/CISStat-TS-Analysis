@@ -2441,6 +2441,13 @@
   "exclusions": [
     {
       "targets": [
+        "packages/ui/components/PersonalAccountScreen.tsx"
+      ],
+      "reason_class": "controls",
+      "reason": "PA03: бизнес-таблица ресурсов и сроков личного аккаунта, не научная визуализация или результат исследования. Только этот компонент исключён из scientific render-sites."
+    },
+    {
+      "targets": [
         "packages/ui/components/ResidualDiagnosticsPanel.tsx"
       ],
       "reason_class": "placeholder_soon",

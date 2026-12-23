@@ -1,0 +1,108 @@
+{
+  "task": "PA-03",
+  "date": "2026-12-23",
+  "base": "8d18ea5d84560fa743f253febbce0ca4bf77f695",
+  "implemented": true,
+  "design": "docs/pa03/design.md",
+  "scope": "Shared shell and MONO only; PA04/05/06 remain separate",
+  "routes": {
+    "actual_api": 295,
+    "inventory_entries": 689,
+    "discovery_surfaces": 615,
+    "added": [],
+    "removed": [],
+    "entries_identical_to_base": true,
+    "review": "docs/pa03/route-review.json"
+  },
+  "tdd": {
+    "red": [
+      "red-ui.txt",
+      "red-native.txt",
+      "red-selector.txt"
+    ],
+    "green": [
+      "green-ui.txt",
+      "green-native.txt"
+    ],
+    "note": "The RED native fixture also corrected the expected existing origin-denial status to 401; no origin policy was changed."
+  },
+  "jest": {
+    "success": true,
+    "numPassedTests": 3787,
+    "numFailedTests": 0,
+    "numPendingTests": 2,
+    "numTotalTests": 3789,
+    "numPassedTestSuites": 336,
+    "numPendingTestSuites": 1,
+    "numFailedTestSuites": 0,
+    "numTotalTestSuites": 337
+  },
+  "selected_local_gates": {
+    "pgv-png-overflow": "PASS",
+    "admin-resources": "PASS",
+    "pgv16": "PASS",
+    "auth19": "PASS",
+    "auth06": "PASS",
+    "auth01": "PASS",
+    "auth00": "PASS"
+  },
+  "full_all_local_gates_run": false,
+  "native": {
+    "database": "fresh disposable PostgreSQL 16.2; synthetic fixtures",
+    "auth19_arp06_pa03": 66,
+    "pa00": 14,
+    "pa01": 16,
+    "pa02": 11,
+    "chain_total": 107,
+    "auth17_additional": 17,
+    "skipped": 0,
+    "passed": true,
+    "protocols": [
+      "native-chain.txt",
+      "native-auth17.txt"
+    ]
+  },
+  "additional_units": {
+    "AUTH17": 4,
+    "AUTH04_05": 26
+  },
+  "ui": {
+    "targeted_tests": 62,
+    "detectOpenHandles_tests": 34,
+    "detected_handles": 0,
+    "browser_cases": 16,
+    "shells": [
+      "standalone",
+      "embedded"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "widths": [
+      320,
+      768,
+      1440
+    ],
+    "clock_advance_ms": 65000,
+    "authority": "Synthetic first-party browser responses; real SQL authority separately tested"
+  },
+  "builds": {
+    "embedded": "PASS",
+    "standalone": "PASS",
+    "print-renderer": "PASS"
+  },
+  "warnings": [
+    "Full root Jest printed a worker force-exit warning with exit 0. Targeted new AUTH/UI subset passed detectOpenHandles cleanly; root warning origin not established.",
+    "Two pre-existing Jest skips retained.",
+    "Native AUTH06, PostgreSQL18, full platform local_gates, external CI and VM acceptance not run here."
+  ],
+  "delivery": {
+    "commit_created": false,
+    "push_performed": false,
+    "vm_commands_executed": false,
+    "real_index_staging_changed": false,
+    "auth00_snapshot": "Separate GIT_INDEX_FILE; final INDEX parity PASS; main index has no staged changes",
+    "vm_runbook": "regular_release/08_december_2026.md"
+  }
+}

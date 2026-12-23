@@ -483,8 +483,8 @@
    ]
   },
   "account.personal.read": {
-   "observed": "PA-02 user service READ over the PA-01 no-touch readers: personal opaque auth_session only, x-api-key/authorization rejected before any lookup, origin/fetch-site policy like the account family, SafeAuthRoute uniform error envelope and private,no-store on every response. overview/runs answer the PA-01 wire contracts from one READ ONLY REPEATABLE READ snapshot (server time, no counters, no locks, no DDL); runs is account+tenant scoped keyset paging capped 1..50 (page default 20) with the cursor bound to account/tenant/status and uniform 404 invalid_request on tampering; the science pointer cookie is a raw read-only hint that never provisions a session.",
-   "target": "Same contract consumed by the first-party proxy for the PA-03+ UI; no ADMIN routes, no programmatic API or API-quota accounting, no cross-account reads, no response caching.",
+   "observed": "PA-02 user service READ over the PA-01 no-touch readers: personal opaque auth_session only, x-api-key/authorization rejected before any lookup, origin/fetch-site policy like the account family, SafeAuthRoute uniform error envelope and private,no-store on every response. overview/runs answer the PA-01 wire contracts from one READ ONLY REPEATABLE READ snapshot (server time, no counters, no locks, no DDL); runs is account+tenant scoped keyset paging capped 1..50 (page default 20) with the cursor bound to account/tenant/status and uniform 404 invalid_request on tampering; the science pointer cookie is a raw read-only hint that never provisions a session. PA-03 MONO UI consumes overview through the existing first-party transport with schema/context fencing, no background polling and local monotonic clocks; ADMIN never requests this reader.",
+   "target": "Same no-touch first-party projection for user cabinet; no ADMIN routes, no programmatic API/API-quota accounting, no cross-account reads or response caching.",
    "follow_up": [
     "AUTH-CERT"
    ],
@@ -496,7 +496,7 @@
    ]
   },
   "account.team": {
-   "observed": "AUTH-17 personal opaque session/current membership; OWNER commands with CAS/idempotency/mandatory audit. Recipient target binding and atomic seat admission; Account switch rotates SID without extending lifetime. Seat confirmation is trusted operator only; no browser purchase flag.",
+   "observed": "AUTH-17 personal opaque session/current membership; OWNER commands with CAS/idempotency/mandatory audit. Recipient target binding and atomic seat admission; Account switch rotates SID without extending lifetime. Seat confirmation is trusted operator only; no browser purchase flag. PA-03: passwordless/email/OIDC select reuses credential-less issuance while preserving family, absolute expiry, auth_time, epoch and MFA proof in the same transaction. Both /account pages use a guest-safe three-tab shell for users; ADMIN keeps legacy AccountScreen. Tabs are fragments and never select an Account; explicit confirmed select still uses the same protected POST.",
    "target": "One current Account/tenant, no admin bypass or demo team management; last OWNER/capacity/replay protected; provider saga AUTH-18.",
    "follow_up": [
     "AUTH-18",
@@ -10129,6 +10129,7 @@
   "packages/ui/components/LoginScreen.tsx",
   "packages/ui/components/ModelingWorkflowOverview.tsx",
   "packages/ui/components/PassportDocumentsPanel.tsx",
+  "packages/ui/components/PersonalAccountScreen.tsx",
   "packages/ui/components/PersonalDemoEntry.tsx",
   "packages/ui/components/PersonalProfileEditor.test.tsx",
   "packages/ui/components/PersonalProfileEditor.tsx",
@@ -10195,6 +10196,7 @@
   "packages/ui/components/modeling-data-export.test.tsx",
   "packages/ui/components/modeling-png.test.tsx",
   "packages/ui/components/pa00-account-baseline.test.tsx",
+  "packages/ui/components/pa03-personal-account.test.tsx",
   "packages/ui/components/personal-demo.test.tsx",
   "packages/ui/components/preprocessing-tabs.test.tsx",
   "packages/ui/components/scientific/FigureFrame.test.tsx",
@@ -10240,6 +10242,8 @@
   "packages/ui/lib/mentor.ts",
   "packages/ui/lib/monitoring.ts",
   "packages/ui/lib/passportDocuments.ts",
+  "packages/ui/lib/personalAccount.test.ts",
+  "packages/ui/lib/personalAccount.ts",
   "packages/ui/lib/personalProfile.fixture.ts",
   "packages/ui/lib/personalProfile.test.ts",
   "packages/ui/lib/personalProfile.ts",
@@ -10367,6 +10371,8 @@
   "scripts/pa01/verify_postgres.py",
   "scripts/pa02/run_local_postgres.py",
   "scripts/pa02/verify_postgres.py",
+  "scripts/pa03/run_local_postgres.py",
+  "scripts/pa03/verify_ui.cjs",
   "scripts/personal_demo/manage.py",
   "scripts/personal_demo/migrate.py",
   "scripts/personal_demo/requirements.txt",
@@ -10500,6 +10506,7 @@
   "tests/fixtures/forecast_exports/responses.json",
   "tests/fixtures/pa00/admin-ui.json",
   "tests/fixtures/pa00/baseline.json",
+  "tests/fixtures/pa03/mono.json",
   "tests/fixtures/pgv_png_ssr/upload.chart.series.json",
   "tests/fixtures/pgv_png_ssr/upload.distribution.histogram.json",
   "tests/fixtures/pgv_png_ssr/upload.overview.tech_table.json",
@@ -10519,6 +10526,7 @@
   "tests/integration/test_auth16_lifecycle.py",
   "tests/integration/test_auth17_team.py",
   "tests/integration/test_auth18_saga.py",
+  "tests/integration/test_auth19_pa03_select.py",
   "tests/integration/test_auth21_wallet.py",
   "tests/integration/test_auth22_topups.py",
   "tests/integration/test_pa00_baseline.py",

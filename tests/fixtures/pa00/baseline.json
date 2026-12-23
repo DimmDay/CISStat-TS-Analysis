@@ -102,31 +102,31 @@
       "id": "SELECT-02",
       "area": "select",
       "test_id": "tests.integration.test_pa00_baseline.SelectBaselineTests.test_passwordless_selection_gap",
-      "classification": "known_gap",
+      "classification": "invariant",
       "expected": {
         "credential_id_absent": true,
-        "status": 503,
-        "code": "auth_authority_unavailable",
-        "rollback": true,
-        "original_account": true,
-        "failure_category": "TypeError"
+        "selected": true,
+        "same_absolute": true,
+        "same_family": true,
+        "same_auth_time": true,
+        "old_status": 401
       },
-      "decision": "Known credential-less Account select gap; repair with the PA03 select integration, preserving lifetime/MFA/rollback and adding a successful-path regression."
+      "decision": "PA03 reviewed repair of the aeff374 known gap: keep successful credential-less rotation mandatory. Separate PA03 native tests cover MFA and rollback. Other PA00 observations remain unchanged."
     },
     {
       "id": "SELECT-03",
       "area": "select",
       "test_id": "tests.integration.test_pa00_baseline.SelectBaselineTests.test_oidc_selection_gap",
-      "classification": "known_gap",
+      "classification": "invariant",
       "expected": {
         "credential_id_absent": true,
-        "status": 503,
-        "code": "auth_authority_unavailable",
-        "rollback": true,
-        "original_account": true,
-        "failure_category": "TypeError"
+        "selected": true,
+        "same_absolute": true,
+        "same_family": true,
+        "same_auth_time": true,
+        "old_status": 401
       },
-      "decision": "Known credential-less Account select gap; repair with the PA03 select integration, preserving lifetime/MFA/rollback and adding a successful-path regression."
+      "decision": "PA03 reviewed repair of the aeff374 known gap: keep successful credential-less rotation mandatory. Separate PA03 native tests cover MFA and rollback. Other PA00 observations remain unchanged."
     },
     {
       "id": "HISTORY-01",
@@ -193,6 +193,19 @@
         "same_code": true
       },
       "decision": "New list stays Account/tenant-scoped and must not disclose foreign runs."
+    }
+  ],
+  "reviewed_transitions": [
+    {
+      "task": "PA-03",
+      "base": "8d18ea5d84560fa743f253febbce0ca4bf77f695",
+      "cases": [
+        "SELECT-02",
+        "SELECT-03"
+      ],
+      "from": "credential-less select 503 TypeError / rollback",
+      "to": "successful rotation preserving family, absolute expiry, auth_time; old token revoked",
+      "evidence": "tests/integration/test_auth19_pa03_select.py"
     }
   ]
 }

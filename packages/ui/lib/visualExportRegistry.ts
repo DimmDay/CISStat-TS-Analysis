@@ -1697,6 +1697,11 @@ export const VISUAL_SITE_REGISTRY: VisualSiteRecord[] = [
 
 export const VISUAL_RENDER_SITE_EXCLUSIONS: VisualExclusionRecord[] = [
   {
+    targets: ["packages/ui/components/PersonalAccountScreen.tsx"],
+    reason_class: "controls",
+    reason: "PA03: бизнес-таблица ресурсов и сроков личного аккаунта, не научная визуализация или результат исследования. Только этот компонент исключён из scientific render-sites.",
+  },
+  {
     // PGV-12 (честная коррекция поверхности diagnostics.residuals):
     // standalone панель диагностики существует и протестирована, но в
     // UI v1 НЕ смонтирована -- научных render sites в ней нет; печать

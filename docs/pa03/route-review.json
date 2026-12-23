@@ -1,0 +1,21 @@
+{
+  "task": "PA-03",
+  "base": "8d18ea5d84560fa743f253febbce0ca4bf77f695",
+  "api_before": 295,
+  "api_after": 295,
+  "inventory_before": 689,
+  "inventory_after": 689,
+  "added": [],
+  "removed": [],
+  "entries_identical": true,
+  "new_next_routes": [],
+  "new_dtos": [],
+  "reviewed_existing_implementation_changes": {
+    "/account (both shells)": "Shared guest/user shell with legacy verified ADMIN branch; all private reads/commands retain existing guards. Hash-only tabs.",
+    "/dashboard": "Guest pivots to /account; header URL remains /dashboard.",
+    "embedded entry": "Guest/user /account top-level; recognized ADMIN /login.",
+    "POST /v1/accounts/{account_id}/select": "Fix credential-less issuance, preserve family/absolute/auth_time/epoch/MFA and SQL rollback; same membership/origin/CSRF/authority, unchanged DTO."
+  },
+  "route_policy_review": "Admission metadata describes protected reads/commands; guest placeholder was already allowed. No endpoint guard or route admission was relaxed. Policy observed descriptions updated. ARP08 entries pin stays unchanged.",
+  "actual_evidence": "scripts/pa03/protocols/routes.txt"
+}

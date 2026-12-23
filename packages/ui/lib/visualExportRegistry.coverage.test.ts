@@ -357,7 +357,9 @@ describe("PGV-00: coverage-оракул — unknown scientific site blocks CERT"
     // (packages/ui/components/scientific/) без собственной сцены: не
     // смонтированы ни в один view; <table> внутри -- sr-only текстовые
     // альтернативы доступности. Регистрация сцен -- SVIS-05+.
-    expect(VISUAL_RENDER_SITE_EXCLUSIONS.length).toBe(12);
+    // PA03 adds exactly the personal account business resource table.
+    expect(VISUAL_RENDER_SITE_EXCLUSIONS.length).toBe(13);
+    expect(VISUAL_RENDER_SITE_EXCLUSIONS.filter(e=>e.targets.includes("packages/ui/components/PersonalAccountScreen.tsx"))).toHaveLength(1);
     for (const exclusion of VISUAL_RENDER_SITE_EXCLUSIONS) {
       expect(exclusion.reason).toMatch(/\S/);
       expect(exclusion.reason_class.length).toBeGreaterThan(0);

@@ -1,0 +1,13 @@
+FAIL packages/ui/components/pa03-personal-account.test.tsx
+  ● Test suite failed to run
+
+    [96mpackages/ui/components/pa03-personal-account.test.tsx[0m:[93m5[0m:[93m73[0m - [91merror[0m[90m TS2307: [0mCannot find module '../lib/personalAccount' or its corresponding type declarations.
+
+    [7m5[0m import {personalAccountOverview, formatMetricValue, remainingTime} from '../lib/personalAccount';
+    [7m [0m [91m                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        4.971 s
+Ran all test suites matching packages/ui/components/pa03-personal-account.test.tsx.

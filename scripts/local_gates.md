@@ -1938,3 +1938,26 @@ tests.api.test_modeling_pdf_bridge. Реальный protected adapter + Executi
 HTTP download/replay. Authority SQL заменена явным in-memory test double;
 Chromium/PG/VM certification этим не заявляются. Native renderer corpus
 прежний; новая проверка закрывает последующую API AUTH13 bridge boundary.
+
+
+### PA-03 — общий shell и MONO (23.12.2026)
+
+- `jest`: shared shell в двух реальных page wrappers, ADMIN baseline,
+  guest/keyboard/hash, authoritative transport/context fence, exact CU,
+  countdown без polling, explicit select/uncertain outcome.
+- `auth19-postgres`: existing `test_auth19*.py` discovery включает
+  `test_auth19_pa03_select.py` (4 собственных native cases, без повторного
+  сбора унаследованных fixtures): password/email/OIDC rotation, family,
+  absolute/auth_time/epoch/scopes, MFA proof и rollback. PostgreSQL 16/18 CI
+  остаётся прежним. SELECT-02/03 PA00 переведены в успешные инварианты явным
+  reviewed transition; demo-touch observation не изменён.
+- `auth00`, `auth01`, `auth06`, `admin-resources`, `pgv-png-overflow`:
+  actual route surface и reviewed fingerprints; новых routes/DTO нет.
+- `pgv16` / visual registry coverage: одна точная controls-exclusion бизнес-
+  таблицы кабинета; 92 scientific sites сохранены.
+- Локально свежая disposable БД: `python scripts/pa03/run_local_postgres.py`
+  (требуется dev-only pgserver). Строгий required runner CI остаётся
+  `python scripts/auth19/verify_postgres.py` с disposable DSN.
+- Реальные обе Next оболочки: `node scripts/pa03/verify_ui.cjs` после builds,
+  с `CISSTAT_TEST_CHROMIUM_PATH` (runner сам запускает обе собранные оболочки на loopback). Синтетические
+  first-party ответы не являются проверкой production AUTH/VM.

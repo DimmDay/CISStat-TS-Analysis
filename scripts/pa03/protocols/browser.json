@@ -1,0 +1,327 @@
+{
+  "base": "8d18ea5d84560fa743f253febbce0ca4bf77f695",
+  "passed": true,
+  "cases": [
+    {
+      "shell": "standalone",
+      "width": 320,
+      "theme": "light",
+      "tabs": [
+        {
+          "width": 164,
+          "height": 36
+        },
+        {
+          "width": 164,
+          "height": 36
+        },
+        {
+          "width": 164,
+          "height": 36
+        }
+      ],
+      "contrast": 17.9278402530276,
+      "panel": {
+        "width": 240,
+        "scroll": 240
+      },
+      "mutations": 0
+    },
+    {
+      "shell": "standalone",
+      "width": 320,
+      "theme": "dark",
+      "tabs": [
+        {
+          "width": 164,
+          "height": 36
+        },
+        {
+          "width": 164,
+          "height": 36
+        },
+        {
+          "width": 164,
+          "height": 36
+        }
+      ],
+      "contrast": 17.46208248092058,
+      "panel": {
+        "width": 240,
+        "scroll": 240
+      },
+      "mutations": 0
+    },
+    {
+      "shell": "standalone",
+      "width": 768,
+      "theme": "light",
+      "tabs": [
+        {
+          "width": 164,
+          "height": 36
+        },
+        {
+          "width": 164,
+          "height": 36
+        },
+        {
+          "width": 164,
+          "height": 36
+        }
+      ],
+      "contrast": 17.9278402530276,
+      "panel": {
+        "width": 672,
+        "scroll": 672
+      },
+      "mutations": 0
+    },
+    {
+      "shell": "standalone",
+      "width": 768,
+      "theme": "dark",
+      "tabs": [
+        {
+          "width": 164,
+          "height": 36
+        },
+        {
+          "width": 164,
+          "height": 36
+        },
+        {
+          "width": 164,
+          "height": 36
+        }
+      ],
+      "contrast": 17.46208248092058,
+      "panel": {
+        "width": 672,
+        "scroll": 672
+      },
+      "mutations": 0
+    },
+    {
+      "shell": "standalone",
+      "width": 1440,
+      "theme": "light",
+      "tabs": [
+        {
+          "width": 164,
+          "height": 36
+        },
+        {
+          "width": 164,
+          "height": 36
+        },
+        {
+          "width": 164,
+          "height": 36
+        }
+      ],
+      "contrast": 17.9278402530276,
+      "panel": {
+        "width": 976,
+        "scroll": 976
+      },
+      "mutations": 0
+    },
+    {
+      "shell": "standalone",
+      "width": 1440,
+      "theme": "dark",
+      "tabs": [
+        {
+          "width": 164,
+          "height": 36
+        },
+        {
+          "width": 164,
+          "height": 36
+        },
+        {
+          "width": 164,
+          "height": 36
+        }
+      ],
+      "contrast": 17.46208248092058,
+      "panel": {
+        "width": 976,
+        "scroll": 976
+      },
+      "mutations": 0
+    },
+    {
+      "shell": "embedded",
+      "width": 320,
+      "theme": "light",
+      "tabs": [
+        {
+          "width": 160.171875,
+          "height": 36
+        },
+        {
+          "width": 160.171875,
+          "height": 36
+        },
+        {
+          "width": 160.171875,
+          "height": 36
+        }
+      ],
+      "contrast": 17.9278402530276,
+      "panel": {
+        "width": 256,
+        "scroll": 256
+      },
+      "mutations": 0
+    },
+    {
+      "shell": "embedded",
+      "width": 320,
+      "theme": "dark",
+      "tabs": [
+        {
+          "width": 160.171875,
+          "height": 36
+        },
+        {
+          "width": 160.171875,
+          "height": 36
+        },
+        {
+          "width": 160.171875,
+          "height": 36
+        }
+      ],
+      "contrast": 17.46208248092058,
+      "panel": {
+        "width": 256,
+        "scroll": 256
+      },
+      "mutations": 0
+    },
+    {
+      "shell": "embedded",
+      "width": 768,
+      "theme": "light",
+      "tabs": [
+        {
+          "width": 160.171875,
+          "height": 36
+        },
+        {
+          "width": 160.171875,
+          "height": 36
+        },
+        {
+          "width": 160.171875,
+          "height": 36
+        }
+      ],
+      "contrast": 17.9278402530276,
+      "panel": {
+        "width": 688,
+        "scroll": 688
+      },
+      "mutations": 0
+    },
+    {
+      "shell": "embedded",
+      "width": 768,
+      "theme": "dark",
+      "tabs": [
+        {
+          "width": 160.171875,
+          "height": 36
+        },
+        {
+          "width": 160.171875,
+          "height": 36
+        },
+        {
+          "width": 160.171875,
+          "height": 36
+        }
+      ],
+      "contrast": 17.46208248092058,
+      "panel": {
+        "width": 688,
+        "scroll": 688
+      },
+      "mutations": 0
+    },
+    {
+      "shell": "embedded",
+      "width": 1440,
+      "theme": "light",
+      "tabs": [
+        {
+          "width": 160.171875,
+          "height": 36
+        },
+        {
+          "width": 160.171875,
+          "height": 36
+        },
+        {
+          "width": 160.171875,
+          "height": 36
+        }
+      ],
+      "contrast": 17.9278402530276,
+      "panel": {
+        "width": 976,
+        "scroll": 976
+      },
+      "mutations": 0
+    },
+    {
+      "shell": "embedded",
+      "width": 1440,
+      "theme": "dark",
+      "tabs": [
+        {
+          "width": 160.171875,
+          "height": 36
+        },
+        {
+          "width": 160.171875,
+          "height": 36
+        },
+        {
+          "width": 160.171875,
+          "height": 36
+        }
+      ],
+      "contrast": 17.46208248092058,
+      "panel": {
+        "width": 976,
+        "scroll": 976
+      },
+      "mutations": 0
+    },
+    {
+      "shell": "standalone",
+      "role": "guest",
+      "new_reader_calls": 0
+    },
+    {
+      "shell": "standalone",
+      "role": "admin",
+      "new_reader_calls": 0
+    },
+    {
+      "shell": "embedded",
+      "role": "guest",
+      "new_reader_calls": 0
+    },
+    {
+      "shell": "embedded",
+      "role": "admin",
+      "new_reader_calls": 0
+    }
+  ],
+  "scope": "Real Next builds with synthetic first-party responses; not production AUTH/VM certification"
+}

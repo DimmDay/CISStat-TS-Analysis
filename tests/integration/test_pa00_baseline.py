@@ -176,20 +176,19 @@ class SelectBaselineTests(external_fixture.Auth19SQLTests):
             same_family=selected.session['family_id']==issued.session['family_id'],old_status=status))
 
     def external_gap(self,case,issued):
+        # PA03 reviewed transition: historical TypeError is repaired. Keep the
+        # original case ids so regressions cannot silently drop from the suite.
         target=self.target(issued)
-        before=self.rows('auth_sessions')
-        # Force _personal touch to change idle/last_seen before the failed issue.
-        # Equality after the error therefore proves rollback, not equal clocks.
+        before=next(r for r in self.rows('auth_sessions') if str(r['session_id'])==issued.session['session_id'])
         self.now += timedelta(minutes=1)
-        with self.assertLogs('apps.api.authentication.sessions', level='WARNING') as logs:
-            status,code=denial(lambda:TeamService(self.store,clock=lambda:self.now).select(
-                issued.token,person_fixture.ORIGIN,target.account_id))
-        category=logs.output[-1].rsplit('category=',1)[-1]
-        evidence=self.service.verify(issued.token,touch=False)
-        after=self.rows('auth_sessions')
-        observe(case,dict(credential_id_absent=all(r['credential_id'] is None for r in before if str(r['session_id'])==issued.session['session_id']),
-                status=status,code=code,failure_category=category,rollback=before==after,
-                original_account=evidence.account_id==issued.session['account_id']))
+        selected=TeamService(self.store,clock=lambda:self.now).select(issued.token,person_fixture.ORIGIN,target.account_id)
+        after=next(r for r in self.rows('auth_sessions') if str(r['session_id'])==selected.session['session_id'])
+        status,_=denial(lambda:self.service.verify(issued.token,touch=False))
+        observe(case,dict(credential_id_absent=before['credential_id'] is None and after['credential_id'] is None,
+            selected=after['account_id']==target.account_id,
+            same_absolute=after['absolute_expires_at']==before['absolute_expires_at'],
+            same_family=after['family_id']==before['family_id'],
+            same_auth_time=after['auth_time']==before['auth_time'],old_status=status))
 
     def test_passwordless_selection_gap(self):
         self.begin_email('pa00@example.test')
