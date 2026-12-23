@@ -1,0 +1,35 @@
+ok
+test_runs_keyset_pagination_20_then_rest (tests.integration.test_pa01_readers.RunsTests.test_runs_keyset_pagination_20_then_rest) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (118 утверждений)
+ok
+test_runs_lists_own_account_history_only (tests.integration.test_pa01_readers.RunsTests.test_runs_lists_own_account_history_only) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (118 утверждений)
+ok
+test_runs_member_reads_shared_account_history (tests.integration.test_pa01_readers.RunsTests.test_runs_member_reads_shared_account_history) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (118 утверждений)
+ok
+test_runs_no_touch_and_stable_order (tests.integration.test_pa01_readers.RunsTests.test_runs_no_touch_and_stable_order) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (118 утверждений)
+ok
+test_runs_status_filter_is_server_side (tests.integration.test_pa01_readers.RunsTests.test_runs_status_filter_is_server_side) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (118 утверждений)
+ok
+test_demo_current_session_rows_block_cross_session_restore (tests.integration.test_pa01_readers.DemoRunsTests.test_demo_current_session_rows_block_cross_session_restore) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (118 утверждений)
+ok
+test_demo_without_pointer_honests_current_session_only (tests.integration.test_pa01_readers.DemoRunsTests.test_demo_without_pointer_honests_current_session_only) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (118 утверждений)
+ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 24.430s
+
+OK
+{"schema_version": "pa01.evidence/1", "scope": "user_reading_contracts", "passed": true, "tests": 16, "skipped": 0, "failures": 0, "errors": 0, "cases": 16}
+EXIT 0
+INFO:pgserver:Running commandline:
+['/home/z/.venv/lib/python3.12/site-packages/pgserver/pginstall/bin/pg_ctl', '-D', '/home/z/my-project/auth19-pg-ls7xcdan', '-w', '-m', 'fast', 'stop']
+with kwargs: `{}`
+INFO:pgserver:Successful postgres command ['/home/z/.venv/lib/python3.12/site-packages/pgserver/pginstall/bin/pg_ctl', '-D', '/home/z/my-project/auth19-pg-ls7xcdan', '-w', '-m', 'fast', 'stop'] with kwargs: `{}`
+stdout:
+waiting for server to shut down.... done
+server stopped
+
+---
+stderr:
+
+---
+

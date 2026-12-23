@@ -1,3 +1,37 @@
+# PA-01 — контракты пользовательского чтения (23.12.2026)
+
+База 89006f60c3ec0f7cd5c0c4ae29673b180e70cf89, spec_personal_account.md §14,
+строка PA-01. Сервисный слой DTO `personal_account.overview/1` и
+`personal_account.runs/1`: каталог причин, семантика чисел (micro-CU
+десятичные строки, состояния finite/unlimited/not_applicable/not_configured/
+unavailable), privacy OWNER/MEMBER, no-touch readers (`_load(touch=False,
+lock=False)` → один `read_snapshot()` READ ONLY REPEATABLE READ) и
+account-scoped `list_runs_scoped` в Memory/Postgres stores (фильтр
+owner_account_id/tenant_id и keyset `(last_active_at DESC, run_id DESC)` в
+самом запросе, страница 20, максимум 50).
+
+**Новых HTTP routes нет** — пакет `apps/api/personal_account` не регистрирует
+ни одного роутера (unit-guard в `test_auth19_pa01_contracts.py`); карта
+AUTH-00 entries/policies равна базе, обновлены только reviewed fingerprints.
+
+Существующий `auth19` Linux/Windows подхватывает
+`test_auth19_pa01_contracts.py` (wire/precision/reason/privacy/cursor/unit
+контракты и contracts строгого runner-а). Существующий `auth19-postgres` и CI
+PostgreSQL16/18 обязаны прогонять прежний корпус AUTH19/ARP06, затем strict
+PA-00 и новый strict PA-01 runner: `scripts/pa01/verify_postgres.py` —
+отсутствие DSN, skips, failures, collection drift — не PASS. Описание гейтов
+в `scripts/local_gates.py` обновлено, команды/флаги прежние.
+
+После review/staging: `python scripts/local_gates.py --only auth19,auth00,jest --skip-install`.
+С disposable DSN: `python scripts/local_gates.py --only auth19-postgres --skip-install`.
+Optional local loopback cluster: `python scripts/pa01/run_local_postgres.py --suite pa01`
+(нужен pgserver) либо `--suite auth19` для полной цепочки. Отдельный evidence:
+`python scripts/pa01/run_local_postgres.py --suite pa01 --out pa01-native.json`.
+Runtime-модули изменены (новый пакет + additive метод store), поэтому для
+VM после зелёного CI действует штатный coherent-релиз по
+regular_release/08_december_2026.md; вызываемых поведенческих изменений
+существующих endpoints нет. Jest/builds затронутых UI-файлов нет.
+
 # PA-00 — baseline кабинета (22.12.2026)
 
 База aeff3749815b2b48a6f998d4ed25180068645f7e. PA-00 не реализует кабинет,

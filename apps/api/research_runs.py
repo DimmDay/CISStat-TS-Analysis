@@ -1592,6 +1592,26 @@ class ResearchRunStore:
     def list_runs(self, session_id: Optional[str] = None) -> list[ResearchRun]:  # pragma: no cover
         raise NotImplementedError
 
+    def list_runs_scoped(
+        self,
+        *,
+        account_id: str,
+        tenant_id: str,
+        status: Optional[str] = None,
+        session_id: Optional[str] = None,
+        before: Optional[tuple[str, str]] = None,
+        limit: int = 20,
+    ) -> tuple[list[ResearchRun], bool]:  # pragma: no cover - контракт
+        """PA-01 (spec_personal_account.md §11.1): account/tenant-scoped
+        bounded read for the personal account list. The ownership filter is
+        part of the store query itself -- the generic unbounded list_runs()
+        never backs the cabinet. Keyset order (last_active_at DESC, run_id
+        DESC); `before` -- (last_active_at, run_id) cursor position of the
+        previous page; legacy runs without owner_account_id are never
+        auto-included. Returns (rows, has_more) with rows limited to
+        `limit`; no writes, no DDL."""
+        raise NotImplementedError
+
     def set_run_status(self, run_id: str, status: str) -> None:  # pragma: no cover
         raise NotImplementedError
 
@@ -1677,6 +1697,16 @@ def _ts_from_db(value: Any) -> str:
     if isinstance(value, datetime):
         return value.isoformat()
     return str(value or "")
+
+
+def _scoped_sort_key(run: ResearchRun) -> tuple[datetime, str]:
+    """PA-01 keyset key (last_active_at, run_id); ISO canon §4.1 sorts as a
+    timestamp so Memory parity with the SQL ORDER BY holds."""
+    return (_ts_to_db(run.last_active_at), run.run_id)
+
+
+def _scoped_bound(before: tuple[str, str]) -> tuple[datetime, str]:
+    return (_ts_to_db(before[0]), before[1])
 
 
 def _merge_run_additive(new: ResearchRun, existing: ResearchRun) -> ResearchRun:
@@ -1766,6 +1796,39 @@ class MemoryResearchRunStore(ResearchRunStore):
         if session_id is not None:
             runs = [run for run in runs if run.session_id == session_id]
         return sorted(runs, key=lambda run: run.created_at)
+
+    def list_runs_scoped(
+        self,
+        *,
+        account_id: str,
+        tenant_id: str,
+        status: Optional[str] = None,
+        session_id: Optional[str] = None,
+        before: Optional[tuple[str, str]] = None,
+        limit: int = 20,
+    ) -> tuple[list[ResearchRun], bool]:
+        if not isinstance(limit, int) or isinstance(limit, bool) or not 1 <= limit <= 1000:
+            raise ValueError("scoped list limit must be within 1..1000")
+        if status is not None and status not in RUN_STATUSES:
+            raise ValueError(f"Неизвестный статус запуска: {status!r}")
+        probe = limit + 1
+        bound = _scoped_bound(before) if before is not None else None
+        with self._lock:
+            candidates = [
+                run
+                for run in self._runs.values()
+                if run.owner_account_id == account_id and run.tenant_id == tenant_id
+            ]
+            if status is not None:
+                candidates = [run for run in candidates if run.status == status]
+            if session_id is not None:
+                candidates = [run for run in candidates if run.session_id == session_id]
+            if bound is not None:
+                candidates = [run for run in candidates if _scoped_sort_key(run) < bound]
+            candidates.sort(key=_scoped_sort_key, reverse=True)
+            rows = candidates[:probe]
+        has_more = len(rows) > limit
+        return rows[:limit], has_more
 
     def set_run_status(self, run_id: str, status: str) -> None:
         if status not in RUN_STATUSES:
@@ -2148,6 +2211,45 @@ class PostgresResearchRunStore(ResearchRunStore):
             cur.execute(query, params)
             rows = cur.fetchall()
         return [self._run_from_row(row) for row in rows]
+
+    def list_runs_scoped(
+        self,
+        *,
+        account_id: str,
+        tenant_id: str,
+        status: Optional[str] = None,
+        session_id: Optional[str] = None,
+        before: Optional[tuple[str, str]] = None,
+        limit: int = 20,
+    ) -> tuple[list[ResearchRun], bool]:
+        """PA-01 §11.1: ownership filter and keyset paging live in the SQL
+        statement itself; the generic list of every user is never read and
+        filtered afterwards. Read-only; no DDL, no ownership migration."""
+        if not isinstance(limit, int) or isinstance(limit, bool) or not 1 <= limit <= 1000:
+            raise ValueError("scoped list limit must be within 1..1000")
+        if status is not None and status not in RUN_STATUSES:
+            raise ValueError(f"Неизвестный статус запуска: {status!r}")
+        query = (
+            f"SELECT {self._RUN_COLUMNS} FROM research_runs "
+            "WHERE owner_account_id = %s AND tenant_id = %s"
+        )
+        params: list[Any] = [account_id, tenant_id]
+        if status is not None:
+            query += " AND status = %s"
+            params.append(status)
+        if session_id is not None:
+            query += " AND session_id = %s"
+            params.append(session_id)
+        if before is not None:
+            query += " AND (last_active_at, run_id) < (%s::timestamptz, %s)"
+            params.extend([before[0], before[1]])
+        query += " ORDER BY last_active_at DESC, run_id DESC LIMIT %s"
+        params.append(limit + 1)
+        with self._connect() as conn, conn.cursor() as cur:
+            cur.execute(query, params)
+            rows = cur.fetchall()
+        has_more = len(rows) > limit
+        return [self._run_from_row(row) for row in rows[:limit]], has_more
 
     def set_run_status(self, run_id: str, status: str) -> None:
         if status not in RUN_STATUSES:

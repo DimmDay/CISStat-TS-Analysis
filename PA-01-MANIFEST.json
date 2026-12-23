@@ -1,0 +1,126 @@
+{
+ "schema_version": "pa01.delivery_manifest/1",
+ "base": "89006f60c3ec0f7cd5c0c4ae29673b180e70cf89",
+ "files": [
+  {
+   "path": "apps/api/personal_account/__init__.py",
+   "bytes": 73,
+   "sha256_normalized": "fbe5ee3532ee5a6d4220ed6306be36afb51dced0d021f54df55dc7a379e1f222"
+  },
+  {
+   "path": "apps/api/personal_account/contracts.py",
+   "bytes": 28426,
+   "sha256_normalized": "8e956903a1ebae29f10c496263bef3c59772da92c21feff48e4ba09ea133c079"
+  },
+  {
+   "path": "apps/api/personal_account/readers.py",
+   "bytes": 25075,
+   "sha256_normalized": "a2c367d2b06b12c5577e35b9e0c4c5885561b45cb4a39f72e928a409d59489c0"
+  },
+  {
+   "path": "apps/api/research_runs.py",
+   "bytes": 176206,
+   "sha256_normalized": "ea519c8bec480197946905492ab8c048d7e450caff3292d47d9126e143311c7b"
+  },
+  {
+   "path": "docs/auth00/inventory.json",
+   "bytes": 794648,
+   "sha256_normalized": "653112f9b29b31267b25c9cf822e05d1a61d576bd098c113ba0c4d6ec88628e4"
+  },
+  {
+   "path": "docs/auth00/policy_review.json",
+   "bytes": 368722,
+   "sha256_normalized": "dd7f645bf633c61a3ce241d3685041b0d8bd511266bbe4d6ffa43edbaba10e49"
+  },
+  {
+   "path": "docs/pa01/delivery.md",
+   "bytes": 7270,
+   "sha256_normalized": "771182332cef361f670c124d239599f8044c070250c1a824e6b4067440eba29b"
+  },
+  {
+   "path": "docs/pa01/design.md",
+   "bytes": 7883,
+   "sha256_normalized": "8aa53e6a06d704d63b478412383ca8368c844d5298f5ccf3dd145b41a8f9aec4"
+  },
+  {
+   "path": "scripts/auth19/verify_postgres.py",
+   "bytes": 1369,
+   "sha256_normalized": "c6a7a51ff09b0cd6464110b56c6b9ddbf37493f551b869fa1b2c57c6b59a4eb5"
+  },
+  {
+   "path": "scripts/local_gates.md",
+   "bytes": 164511,
+   "sha256_normalized": "9c507fcf2cc86c81e5de750313b25f7c4806f1f1b69ac79618e3010673d31409"
+  },
+  {
+   "path": "scripts/local_gates.py",
+   "bytes": 72363,
+   "sha256_normalized": "b0b07657e74f332dc2d8f1828889e0214ea5dcaae53a4fbe7697bc330ec10d8a"
+  },
+  {
+   "path": "scripts/pa01/files.txt",
+   "bytes": 781,
+   "sha256_normalized": "330f7b84e77b50bcec99f7494b9ac341be775c5accecd36685f486c7077cf9d4"
+  },
+  {
+   "path": "scripts/pa01/protocols/auth19-chain-final.txt",
+   "bytes": 2529,
+   "sha256_normalized": "24a1dd01178fec3675cd3e56bc9a3aea7f89465893382006feaee29663f1a9d7"
+  },
+  {
+   "path": "scripts/pa01/protocols/green-contracts.txt",
+   "bytes": 27,
+   "sha256_normalized": "7a16b80e4dffd3fb9b5e1c32be1d490924d89857afb9375f06e88a27ef8debce"
+  },
+  {
+   "path": "scripts/pa01/protocols/native.json",
+   "bytes": 175,
+   "sha256_normalized": "8e5f9f69c7fff764c5dcba41d48b84dd4d096be24ce6f140b1cab24638b8be08"
+  },
+  {
+   "path": "scripts/pa01/protocols/native.txt",
+   "bytes": 2750,
+   "sha256_normalized": "020ee1369879f10953312324fb340fdd0923a433b4d554156b29acbd027e4c53"
+  },
+  {
+   "path": "scripts/pa01/protocols/red-contracts.txt",
+   "bytes": 111,
+   "sha256_normalized": "182b93ffce7c7dc5e4dfd1ea1d921a132bba2a896fadde58a23ef9eea45fb300"
+  },
+  {
+   "path": "scripts/pa01/run_local_postgres.py",
+   "bytes": 2001,
+   "sha256_normalized": "8d0219a0ea6b353cb7d594d391a66d13cd99df6839d14b0ba074a516e9de20a5"
+  },
+  {
+   "path": "scripts/pa01/verification.json",
+   "bytes": 3269,
+   "sha256_normalized": "04e22bb5d338f89ca7d9fe2fb62c050ad6f8589c3f8d0ed6cdc296d2044dc2de"
+  },
+  {
+   "path": "scripts/pa01/verify_postgres.py",
+   "bytes": 3367,
+   "sha256_normalized": "8c924090b9112457cf2498b13f474978640dd28c23bba650aaaf3cc4a534372e"
+  },
+  {
+   "path": "tests/integration/test_pa01_readers.py",
+   "bytes": 21848,
+   "sha256_normalized": "2365456c5b8b340adc488f1f6bd349933d2ecc5f69bb0788d9f119814e71dfcf"
+  },
+  {
+   "path": "tests/unit/test_auth19_pa00_baseline.py",
+   "bytes": 5057,
+   "sha256_normalized": "d9e7fed78cf28234726574f5422f1f8ab06ddcb3e0e7f3561c308898b2970037"
+  },
+  {
+   "path": "tests/unit/test_auth19_pa01_contracts.py",
+   "bytes": 27450,
+   "sha256_normalized": "cdf7d8ddb3ed2f3b230c3bb621da95488cab0a28f887ed2b87ed9b7b42f23fd7"
+  },
+  {
+   "path": "worklog/worklog16.md",
+   "bytes": 50745,
+   "sha256_normalized": "9a23628ec3bba15f8bcd5e9efa0a3ffbb3300e75ebf467cc29523f6006ac2df2"
+  }
+ ]
+}

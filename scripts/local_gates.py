@@ -336,11 +336,11 @@ GATES: list[tuple[str, str, str, list[list[str]]]] = [
         [sys.executable, "-m", "pip", "install", "-r", "scripts/auth20/requirements.txt", "-r", "apps/api/requirements.txt"],
         [sys.executable, "scripts/auth20/verify_postgres.py"],
     ]),
-    ("auth19", "auth19.yml contracts", "AUTH-19 OIDC / personal email entry + PA-00 baseline contracts", [
+    ("auth19", "auth19.yml contracts", "AUTH-19 OIDC / personal email entry + PA-00 baseline and PA-01 reading contracts", [
         [sys.executable, "-m", "pip", "install", "-r", "scripts/auth19/requirements.txt"],
         [sys.executable, "-m", "unittest", "discover", "-s", "tests/unit", "-p", "test_auth19*.py", "-v"],
     ]),
-    ("auth19-postgres", "auth19.yml postgres", "AUTH-19 native trial/OIDC/selection/audit + required ARP-06 refusals and PA-00 characterization", [
+    ("auth19-postgres", "auth19.yml postgres", "AUTH-19 native trial/OIDC/selection/audit + required ARP-06 refusals, PA-00 characterization and PA-01 user reading contracts", [
         [sys.executable, "-m", "pip", "install", "-r", "scripts/auth19/requirements.txt", "-r", "apps/api/requirements.txt"],
         [sys.executable, "scripts/auth19/verify_postgres.py"],
     ]),

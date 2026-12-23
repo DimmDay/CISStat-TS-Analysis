@@ -531,3 +531,83 @@ VM: для tests/docs-only PA-00 пересборка образов/release app
 опциональная clean pull/exact SHA/AUTH00 HEAD команда в docs/pa00/delivery.md.
 Никаких production DSN/писем/IdP/VM mutations, provisioning на VM или чтения
 её секретов. Runtime, issued ресурсы, uncertain/holds и документы прежние.
+
+---
+
+## Task ID: PA-01 — Контракты пользовательского чтения — 23.12.2026
+
+База 89006f60c3ec0f7cd5c0c4ae29673b180e70cf89 (синхронизация выполнена,
+демо-спека aeff3749 изучена). Реализована строка PA-01 из §14
+spec_personal_account.md: DTO overview/runs, семантика чисел, каталог причин,
+privacy OWNER/MEMBER, no-touch readers, ограниченный account-scoped store
+query. Это сервисный слой: PA-02 (HTTP routes/proxy/TS) и PA-03+ (UI) не
+выполнялись и не объявлены.
+
+Новый пакет apps/api/personal_account: contracts.py — версии
+personal_account.overview/1 и personal_account.runs/1, закрытый каталог из 20
+причин с безопасными русскими подписями, пять состояний чисел, micro-CU
+только целыми (в wire — десятичные строки; 1 CU = 1 000 000 micro-CU; helpers
+decimal_string/parse/cu_display, 6 знаков, положительный остаток не
+округляется в ноль), allowlist источников §6.3 (плюс план из ACCOUNT_PLANS),
+keyset-курсор pa01.cursor/1 с привязкой к Account/tenant/фильтру, wire-модели
+pydantic extra=forbid. readers.py — PersonalAccountReadService: авторизация
+_load(touch=False, lock=False) + origin check (identity/credential/epoch/
+membership/account/demo-grant/MFA проверки сохранены; PA-00 PERSON-02 как
+основа), затем один read_snapshot() READ ONLY REPEATABLE READ с серверным
+временем; никаких FOR UPDATE/UPDATE/INSERT/DDL, coordinator-методы не
+вызываются; отсутствующие источники — честные not_configured/unavailable с
+причинами, не ноль и не «безлимит». access_origin: campaign_demo /
+personal_access_period / personal_trial / standard; capabilities резолвятся
+тем же вызовом account_capabilities + restrict_capabilities, что RequestContext.
+runs: history_mode saved_history/current_session_only из can_save_history,
+honest availability (allowed/blocked/unknown с причинами; completed→restore
+blocked, demo→межсессионный blocked, указатель сессии/исходник — unknown для
+PA-05), пагинация 20/50, подмена курсора — 404 invalid_request.
+
+research_runs.py: ADD list_runs_scoped (контракт + Memory + Postgres):
+фильтр owner_account_id/tenant_id и keyset (last_active_at DESC, run_id DESC)
+внутри самого запроса, limit+1 probe, legacy runs без owner не присваиваются.
+Общий list_runs() кабинетом не используется (требование §11.1).
+
+TDD: RED зафиксирован протоколом (отсутствие модуля), unit-контракты
+35 PASS (wire/точность за 2^53/каталог/privacy/курсор/page 20/50/runner
+контракты/unit-guard без HTTP-поверхности). Native disposable PostgreSQL
+(pgserver loopback): PA-01 strict 16 PASS без skips — свои/чужие Accounts,
+MEMBER не видит shared чисел/lot/order/sponsor, no-touch байт-в-байт до idle
+deadline (401 invalid_credential), точность 9.5e15 micro-CU decimal string,
+keyset 20→9→50, подмена курсора/фильтра 404, demo current-session-only и
+честные блокировки restore, отсутствие side effects и DDL при повторных
+чтениях. Полная обязательная цепочка auth19-postgres: AUTH19/ARP06 62 PASS +
+PA-00 14 PASS + PA-01 16 PASS, exit 0. Начальная среда песочницы дала 8
+ошибок существующего корпуса из-за отсутствия pywt (apps/api requirements);
+после установки зависимостей корпус зелёный — это среда, не код.
+
+Изменение tests/unit/test_auth19_pa00_baseline.py: оркестрационный контракт
+расширен до PA-00+PA-01 required suites (patch обоих strict runners, parent
+green только при обоих exit 0) — рецензируемое изменение PA-01, fingerprints
+обновлены. Локальная среда: pip-установка pgserver/psycopg/PyWavelets и
+apps/api requirements — только песочница, не поставка.
+
+Проверки: auth19 unit 61 PASS (Linux), auth00 suite 69 PASS, inventory
+--check OK. Actual route check: discovered 613 surfaces, counts
+293 API/687 entries IDENTICHNY базе; дельта entries added=[] removed=[]
+пустая; policies равны — роуты не затронуты (PA-01 не добавляет ни одного
+роутера; unit-guard закрепляет). check_committed HEAD корректно ругается на
+незап-commit-нутые sources; precommit --target index после staging тимлидом.
+
+Обновлены: scripts/local_gates.py (описания auth19/auth19-postgres),
+scripts/local_gates.md (раздел PA-01), docs/auth00/policy_review.json +
+inventory.json (--write, только fingerprints), docs/pa01/design.md,
+docs/pa01/delivery.md, scripts/pa01/{verify_postgres,run_local_postgres}.py,
+scripts/pa01/protocols/ (RED/GREEN/native/chain evidence), worklog. Jest и
+UI-сборки не запускались: UI-файлы не изменялись; сборка API проверена
+импортом apps.api.main (app assembled OK).
+
+VM: вызываемых поведенческих изменений существующих endpoints нет, но
+runtime-модули API изменены (новый пакет + additive store-метод), поэтому
+после зелёного CI — штатный coherent-релиз по
+regular_release/08_december_2026.md; синхронизация checkout — по блоку в
+docs/pa01/delivery.md. Секреты VM не читались; production DSN/письма/IdP не
+использовались; resources/grants/uncertain/holds/документы не менялись.
+Commit/push не выполнялись. PA-01 не объявляет готовыми PA-02–PA-06 и 33 AC
+кабинета; DEMO-01/SELECT-02/03 остаются известными gaps PA-00.

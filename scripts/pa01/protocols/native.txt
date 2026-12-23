@@ -1,0 +1,23 @@
+test_overview_denies_expired_account_with_reason (tests.integration.test_pa01_readers.OverviewTests.test_overview_denies_expired_account_with_reason) ... ok
+test_overview_denies_foreign_origin_and_keeps_session (tests.integration.test_pa01_readers.OverviewTests.test_overview_denies_foreign_origin_and_keeps_session) ... ok
+test_overview_is_no_touch_exactly_to_idle_deadline (tests.integration.test_pa01_readers.OverviewTests.test_overview_is_no_touch_exactly_to_idle_deadline) ... ok
+test_overview_member_projection_hides_owner_and_shared_detail (tests.integration.test_pa01_readers.OverviewTests.test_overview_member_projection_hides_owner_and_shared_detail) ... ok
+test_overview_precision_beyond_js_safe_integer (tests.integration.test_pa01_readers.OverviewTests.test_overview_precision_beyond_js_safe_integer) ... ok
+test_overview_reads_foreign_account_for_its_own_owner (tests.integration.test_pa01_readers.OverviewTests.test_overview_reads_foreign_account_for_its_own_owner) ... ok
+test_overview_wire_no_touch_and_real_numbers (tests.integration.test_pa01_readers.OverviewTests.test_overview_wire_no_touch_and_real_numbers) ... ok
+test_repeated_reads_leave_no_side_effects_or_ddl (tests.integration.test_pa01_readers.OverviewTests.test_repeated_reads_leave_no_side_effects_or_ddl) ... ok
+test_runs_cursor_is_bound_to_account_tenant_and_filter (tests.integration.test_pa01_readers.RunsTests.test_runs_cursor_is_bound_to_account_tenant_and_filter) ... ok
+test_runs_keyset_pagination_20_then_rest (tests.integration.test_pa01_readers.RunsTests.test_runs_keyset_pagination_20_then_rest) ... ok
+test_runs_lists_own_account_history_only (tests.integration.test_pa01_readers.RunsTests.test_runs_lists_own_account_history_only) ... ok
+test_runs_member_reads_shared_account_history (tests.integration.test_pa01_readers.RunsTests.test_runs_member_reads_shared_account_history) ... ok
+test_runs_no_touch_and_stable_order (tests.integration.test_pa01_readers.RunsTests.test_runs_no_touch_and_stable_order) ... ok
+test_runs_status_filter_is_server_side (tests.integration.test_pa01_readers.RunsTests.test_runs_status_filter_is_server_side) ... ok
+test_demo_current_session_rows_block_cross_session_restore (tests.integration.test_pa01_readers.DemoRunsTests.test_demo_current_session_rows_block_cross_session_restore) ... ok
+test_demo_without_pointer_honests_current_session_only (tests.integration.test_pa01_readers.DemoRunsTests.test_demo_without_pointer_honests_current_session_only) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 22.911s
+
+OK
+{"schema_version": "pa01.evidence/1", "scope": "user_reading_contracts", "passed": true, "tests": 16, "skipped": 0, "failures": 0, "errors": 0, "cases": 16}
+EXIT 0

@@ -1,0 +1,10 @@
+{
+  "schema_version": "pa01.evidence/1",
+  "scope": "user_reading_contracts",
+  "passed": true,
+  "tests": 16,
+  "skipped": 0,
+  "failures": 0,
+  "errors": 0,
+  "cases": 16
+}

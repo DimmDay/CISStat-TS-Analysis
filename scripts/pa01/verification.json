@@ -1,0 +1,81 @@
+{
+ "schema_version": "pa01.verification/1",
+ "base": "89006f60c3ec0f7cd5c0c4ae29673b180e70cf89",
+ "scope": "user_reading_contracts_service_layer",
+ "next_stages_not_done": ["PA-02", "PA-03", "PA-04", "PA-05", "PA-06"],
+ "target_features_implemented": "PA-01 only",
+ "tdd": {
+  "red": "protocols/red-contracts.txt (missing apps.api.personal_account.contracts)",
+  "green_auth19_units": 61,
+  "new_pa01_units": 35,
+  "pa00_orchestration_contract_extended": "PA-00+PA-01 required suites"
+ },
+ "native": {
+  "passed": true,
+  "postgres": "16 (pgserver loopback disposable cluster)",
+  "old_auth19_arp06_tests": 62,
+  "pa00_tests": 14,
+  "pa01_tests": 16,
+  "skipped": 0,
+  "failures": 0,
+  "errors": 0,
+  "services": "controlled SMTP/IdP AUTH fixtures; real disposable SQL; real research_runs store",
+  "note": "sandbox initially lacked pywt (apps/api requirements); corpus green after env setup"
+ },
+ "coverage": {
+  "own_foreign_accounts": "overview for owner/member/foreign owner; scoped list hides foreign and legacy runs",
+  "no_touch": "auth_sessions row byte-equal after reads; 401 invalid_credential exactly at idle deadline without touch",
+  "precision": "9.5e15 micro-CU > 2^53 carried as exact decimal string; cu_display never rounds positive remainder to zero",
+  "privacy": "member: no per-source labels, no lot/order/sponsor/limit_units tokens; owner: safe labels only",
+  "pagination": "20 then 9 via keyset cursor; limit 50 single page; limit 51 -> 404 invalid_request",
+  "cursor_binding": "account/tenant/filter mismatch and tampering -> same safe 404",
+  "demo": "current_session_only mode; without pointer honest empty + notice; cross-session restore blocked (history_not_included)",
+  "side_effects": "auth tables/wallet/budgets/reservations/claims/memberships/runs equal after repeated reads; pg_class count unchanged (no DDL)"
+ },
+ "ui": {
+  "touched": false,
+  "jest": "not run: no UI files changed"
+ },
+ "builds": {
+  "api_import": "apps.api.main assembles OK",
+  "personal_account_import": "OK",
+  "docker_images": "coherent release per regular_release/08_december_2026.md after green CI (runtime modules changed)"
+ },
+ "gates": {
+  "auth19_units": "PASS (61)",
+  "auth00_tests": "PASS (69)",
+  "auth00_inventory_check": "PASS",
+  "auth00_index_parity_isolated_precommit": "PASS (613 discovery surfaces; full reviewed inventory/source parity)"
+ },
+ "routes": {
+  "status": "ok",
+  "actual_api": 293,
+  "inventory_api": 293,
+  "inventory_entries": 687,
+  "added": [],
+  "removed": [],
+  "new_http_surface_in_pa01": 0,
+  "unit_guard": "NoHttpRoutesTests asserts no APIRouter/@router/add_api_route in apps/api/personal_account"
+ },
+ "entries_equal_to_base": true,
+ "policies_equal_to_base": true,
+ "route_delta_vs_base": {
+  "added": [],
+  "removed": []
+ },
+ "reviewed_sources_updated": [
+  "docs/pa01/design.md",
+  "docs/pa01/delivery.md",
+  "scripts/pa01/run_local_postgres.py",
+  "scripts/pa01/verify_postgres.py",
+  "tests/integration/test_pa01_readers.py",
+  "tests/unit/test_auth19_pa01_contracts.py"
+ ],
+ "constraints": {
+  "commit_push": "none (teamlead only)",
+  "vm_secrets": "never read",
+  "production_data": "never touched",
+  "demo_touch_policy": "unchanged (PA-00 known gaps remain)",
+  "existing_endpoints_behavior": "unchanged"
+ }
+}

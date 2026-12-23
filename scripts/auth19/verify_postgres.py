@@ -31,9 +31,15 @@ def main():
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     from scripts.pa00.verify_postgres import main as pa00_main
     pa00_result = pa00_main([])
+    from scripts.pa01.verify_postgres import main as pa01_main
+    pa01_result = pa01_main([])
     return (
         0
-        if result.wasSuccessful() and result.testsRun > 0 and not result.skipped and pa00_result == 0
+        if result.wasSuccessful()
+        and result.testsRun > 0
+        and not result.skipped
+        and pa00_result == 0
+        and pa01_result == 0
         else 1
     )
 
