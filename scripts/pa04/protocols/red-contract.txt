@@ -1,0 +1,38 @@
+test_campaign_dates_and_retention_are_bounded (tests.unit.test_auth19_pa04_projection.ProjectionContracts.test_campaign_dates_and_retention_are_bounded) ... ERROR
+test_closed_demo_models_and_no_identity_or_credentials (tests.unit.test_auth19_pa04_projection.ProjectionContracts.test_closed_demo_models_and_no_identity_or_credentials) ... ERROR
+test_trial_budget_with_unlimited_plan_ceiling_is_finite (tests.unit.test_auth19_pa04_projection.ProjectionContracts.test_trial_budget_with_unlimited_plan_ceiling_is_finite) ... ERROR
+
+======================================================================
+ERROR: test_campaign_dates_and_retention_are_bounded (tests.unit.test_auth19_pa04_projection.ProjectionContracts.test_campaign_dates_and_retention_are_bounded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/pa04-repo/tests/unit/test_auth19_pa04_projection.py", line 19, in test_campaign_dates_and_retention_are_bounded
+    self.assertEqual(pc.CampaignDemoProjection(**data).retention_hours,24)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.personal_account.contracts' has no attribute 'CampaignDemoProjection'
+
+======================================================================
+ERROR: test_closed_demo_models_and_no_identity_or_credentials (tests.unit.test_auth19_pa04_projection.ProjectionContracts.test_closed_demo_models_and_no_identity_or_credentials)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/pa04-repo/tests/unit/test_auth19_pa04_projection.py", line 8, in test_closed_demo_models_and_no_identity_or_credentials
+    wire=pc.DemoProjection(personal_trial=pc.PersonalTrialProjection(
+         ^^^^^^^^^^^^^^^^^
+AttributeError: module 'apps.api.personal_account.contracts' has no attribute 'DemoProjection'
+
+======================================================================
+ERROR: test_trial_budget_with_unlimited_plan_ceiling_is_finite (tests.unit.test_auth19_pa04_projection.ProjectionContracts.test_trial_budget_with_unlimited_plan_ceiling_is_finite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/pa04-repo/tests/unit/test_auth19_pa04_projection.py", line 25, in test_trial_budget_with_unlimited_plan_ceiling_is_finite
+    view=pc.analyses_row(limit=None,spent=2,levels=[dict(kind='own',limit_units=10,spent=2,reserved=1),dict(kind='shared',limit_units=1000,spent=994,reserved=0)])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/ee33d8243e8c/pa04-repo/apps/api/personal_account/contracts.py", line 314, in analyses_row
+    issued = metric_value("finite", int(limit))
+                                    ^^^^^^^^^^
+TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.007s
+
+FAILED (errors=3)

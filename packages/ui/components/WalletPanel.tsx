@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { formatMetricValue } from "../lib/personalAccount";
 import { billingRequest } from "../lib/billing";
 import { TeamAccount } from "../lib/team";
 
@@ -44,7 +45,12 @@ type LedgerView = {
     created_at: string;
   }[];
   orders: { order_id: string; state: string; units: number }[];
-  refunds: { refund_id: string; state: string; amount_minor: number; currency: string }[];
+  refunds: {
+    refund_id: string;
+    state: string;
+    amount_minor: number;
+    currency: string;
+  }[];
   disputes: { dispute_id: string; state: string; spent_units: number }[];
 };
 
@@ -78,7 +84,23 @@ function cu(micro: number): string {
   return rest === 0 ? String(whole) : (micro / 1_000_000).toFixed(3);
 }
 
-export function WalletPanel({ account }: { account: TeamAccount }) {
+export function WalletPanel({
+  account,
+  presentation = "legacy",
+}: {
+  account: TeamAccount;
+  presentation?: "legacy" | "details";
+}) {
+  const displayCu = (micro: number) =>
+    presentation === "legacy"
+      ? cu(micro)
+      : Number.isSafeInteger(micro)
+        ? (micro < 0 ? "−" : "") +
+          formatMetricValue(
+            { state: "finite", value: String(Math.abs(micro)) },
+            "micro_cu",
+          )
+        : "Данные недоступны";
   const [wallet, setWallet] = useState<WalletView | null>(null),
     [ledger, setLedger] = useState<LedgerView | null>(null),
     [hidden, setHidden] = useState(false),
@@ -122,7 +144,9 @@ export function WalletPanel({ account }: { account: TeamAccount }) {
   if (!wallet) {
     return error ? (
       <section className="space-y-2 rounded border p-3">
-        <h2>Баланс CU</h2>
+        <h2>
+          {presentation === "details" ? "Источники и журнал CU" : "Баланс CU"}
+        </h2>
         <p role="alert">{error}</p>
       </section>
     ) : null;
@@ -130,7 +154,9 @@ export function WalletPanel({ account }: { account: TeamAccount }) {
   const locked = wallet.spending_blocked_reason === "wallet_locked";
   return (
     <section className="space-y-2 rounded border p-3">
-      <h2>Баланс CU</h2>
+      <h2>
+        {presentation === "details" ? "Источники и журнал CU" : "Баланс CU"}
+      </h2>
       {!wallet.account_active && (
         <p>
           Срок подписки аккаунта истёк. Баланс сохранён; новые вычисления
@@ -139,33 +165,42 @@ export function WalletPanel({ account }: { account: TeamAccount }) {
       )}
       {locked && (
         <p>
-          Баланс CU заблокирован. Баланс сохранён; новые вычисления
-          недоступны до снятия блокировки.
-          {owner && wallet.locked_reason ? ` Причина: ${wallet.locked_reason}.` : ""}
+          Баланс CU заблокирован. Баланс сохранён; новые вычисления недоступны
+          до снятия блокировки.
+          {owner && wallet.locked_reason
+            ? ` Причина: ${wallet.locked_reason}.`
+            : ""}
         </p>
       )}
-      <p>
-        Доступно: <strong>{cu(wallet.available)}</strong> CU
-        {wallet.reserved > 0 && <> · зарезервировано: {cu(wallet.reserved)} CU</>}
-        {wallet.next_expiry && (
-          <>
-            {" "}
-            · ближайшее сгорание части баланса:{" "}
-            {new Date(wallet.next_expiry).toLocaleString("ru-RU")}
-          </>
-        )}
-        .
-      </p>
+      {presentation === "legacy" && (
+        <p>
+          Доступно: <strong>{displayCu(wallet.available)}</strong> CU
+          {wallet.reserved > 0 && (
+            <> · зарезервировано: {displayCu(wallet.reserved)} CU</>
+          )}
+          {wallet.next_expiry && (
+            <>
+              {" "}
+              · ближайшее сгорание части баланса:{" "}
+              {new Date(wallet.next_expiry).toLocaleString("ru-RU")}
+            </>
+          )}
+          .
+        </p>
+      )}
       {owner && wallet.sources ? (
         <>
           <ul>
             {Object.entries(wallet.sources).map(([source, b]) => (
               <li key={source}>
-                {SOURCE_LABELS[source] ?? source}: доступно {cu(b.available)} CU
-                {b.reserved > 0 && <> · в резерве {cu(b.reserved)}</>}
-                {b.refund_pending > 0 && <> · под возвратом {cu(b.refund_pending)}</>}
-                {b.spent > 0 && <> · израсходовано {cu(b.spent)}</>}
-                {b.expired > 0 && <> · сгорело {cu(b.expired)}</>}
+                {SOURCE_LABELS[source] ?? source}: доступно{" "}
+                {displayCu(b.available)} CU
+                {b.reserved > 0 && <> · в резерве {displayCu(b.reserved)}</>}
+                {b.refund_pending > 0 && (
+                  <> · под возвратом {displayCu(b.refund_pending)}</>
+                )}
+                {b.spent > 0 && <> · израсходовано {displayCu(b.spent)}</>}
+                {b.expired > 0 && <> · сгорело {displayCu(b.expired)}</>}
               </li>
             ))}
           </ul>
@@ -179,7 +214,9 @@ export function WalletPanel({ account }: { account: TeamAccount }) {
               onClick={() =>
                 void run(async () => {
                   setLedger(
-                    await billingRequest(`/${account.account_id}/wallet/ledger`),
+                    await billingRequest(
+                      `/${account.account_id}/wallet/ledger`,
+                    ),
                   );
                 })
               }
@@ -194,7 +231,7 @@ export function WalletPanel({ account }: { account: TeamAccount }) {
                 {ledger.orders.map((o) => (
                   <li key={"o" + o.order_id}>
                     Заказ {o.order_id}: {ORDER_STATES[o.state] ?? o.state} ·{" "}
-                    {cu(o.units)} CU
+                    {displayCu(o.units)} CU
                   </li>
                 ))}
                 {ledger.refunds.map((r) => (
@@ -206,14 +243,14 @@ export function WalletPanel({ account }: { account: TeamAccount }) {
                 {ledger.disputes.map((d) => (
                   <li key={"d" + d.dispute_id}>
                     Спор {d.dispute_id}: {DISPUTE_STATES[d.state] ?? d.state} ·
-                    расход {cu(d.spent_units)} CU
+                    расход {displayCu(d.spent_units)} CU
                   </li>
                 ))}
                 {ledger.postings.map((p) => (
                   <li key={p.posting_id}>
                     {new Date(p.created_at).toLocaleString("ru-RU")} · {p.event}{" "}
                     {p.available_delta >= 0 ? "+" : ""}
-                    {cu(p.available_delta)} CU
+                    {displayCu(p.available_delta)} CU
                   </li>
                 ))}
               </ul>

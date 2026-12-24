@@ -977,3 +977,122 @@ Task-only ZIP, `scripts/pa03/files.txt`, `docs/pa03/PA-03-MANIFEST.json`,
 после commit/push тимлидом и зелёных CI; coherent API/web/renderer релиз по
 `regular_release/08_december_2026.md`, с baseline, IPC, A/B, drain и acceptance.
 Секреты с VM не читались. VM/CI acceptance и полные PA04/05/06 не заявляются.
+
+---
+
+## Task ID: PA-04 — MULTI и demo projection, 24.12.2026
+
+База: `e8998026f64b2e9df2c27f6ad6388dd364b739ee`. PA00–03 в базе.
+GitHub plugin подтвердил существующий commit/tree; smart git fetch не получил
+авторизацию. Недостающие существующие Git-объекты прочитаны через GitHub и
+проверены по оригинальным SHA, после чего создан отдельный detached worktree
+с точным HEAD e899802. Новых commits/веток/push не создавалось; старые checkout
+с незавершёнными задачами сохранены.
+
+### Дизайн и реализация
+
+- MULTI переиспользует ResourceOverview: общая таблица, возможности, clocks,
+  confirmed/used/available seats из одного overview snapshot. Ресурсы участников
+  не суммируются; личный бюджет участнику не вводится.
+- Existing AccountScreen handlers работают в actions-режиме: один current
+  detail GET, строгий context fence, дополнительная MEMBER-редукция. OWNER
+  сохраняет invitation/revoke, seat request/cancel, transfer/remove/leave/type
+  с прежними CAS/reason/idempotency/shared ack/fresh login/MFA. ADMIN default
+  presentation и совместная публикация choices/detail сохранены.
+- Коммерческий OWNER MULTI сохраняет sandbox BillingPanel/TopupPanel, источники
+  и ledger WalletPanel. MEMBER/internal/demo/MONO не получают коммерческих
+  действий. Wallet details не повторяет aggregate balance. Micro-CU точны,
+  unsafe numbers старого финансового API не округляются в вымышленное число.
+- Две demo-карточки отражают текущий Account: личный trial по сохранённой записи
+  и собственный campaign grant. Действующая личная проба использует тот же
+  snapshot/budget, новый issued period переводит старую пробу в историю.
+  Никаких обещаний повторной выдачи. Гость использует existing metadata/email
+  entry; просмотр не enroll/enter/resume.
+- Cabinet DemoEntry требует explicit confirmation prepare/enter/resume/leave,
+  предупреждает о замене рабочего доступа/возможной потере browser resume,
+  блокирует double submit и uncertain retry. Успех возвращает /account#demo
+  полной загрузкой документа; existing API очищает прежний analysis pointer.
+- DemoLimits получает тот же snapshot, не монтируя legacy 30-sec cycle. Reader
+  один на context, focus/manual refresh coalesced. После team/financial action
+  обновляется общая сводка; controls остаются смонтированы и одноразовый invite
+  code/quote не теряется при resource refresh. Actor/context change очищает их.
+- Existing GET overview/1 имеет additive optional `demo`: stored trial state/
+  issued/end и own grant/campaign window/retention/cleanup_not_before. Поля
+  читаются в той же READ ONLY REPEATABLE READ no-touch транзакции; без DDL,
+  sweep, выдачи/списания, чужих данных, credentials/aliases/email.
+- Реальные данные выявили int(None) при finite own trial analysis budget и
+  отсутствии plan ceiling. Исправлена только read projection, включая shared-
+  only cap label; policy/coordinator/counters не изменяются. Actual reader bytes
+  — canonical strings; UI принимает их точно и показывает per-item row/file
+  ceilings вместо остатка хранилища.
+- Chromium RED выявил mobile overflow старых OWNER controls (240→310 px) и
+  длинного demo h1 (240→249 px). Actions-only поля ограничены контейнером,
+  пользовательский h1 адаптирован для mobile; legacy ADMIN CSS не меняется.
+
+### Проверка маршрутов и поставка
+
+Actual ASGI/OpenAPI: 295 API / 299 bindings / 689 entries; добавлений/удалений
+нет, entries совпадают с базой. Меняется reviewed DTO existing overview, новые
+HTTP/Next paths и операции не появляются. AUTH01 OpenAPI/TS регенерированы;
+AUTH00 policy observed/fingerprints и local_gates coverage актуализированы.
+Proxy allowlist/admission, ADMIN wire/routes, SQL migrations и ARP08 entries
+pin прежние. Новых scientific render-sites нет; существующий business-table
+exclusion и все scientific coverage checks сохранены.
+
+### TDD и evidence
+
+RED сохранены: отсутствующие demo models/projection, MULTI/demo UI, canonical
+bytes, shared-only cap, responsive overflow, preservation ADMIN legacy timing,
+financial refresh callback. Первые native fixtures уточнены до настоящего
+PersonalDemoSQL signup и верного origin AUTH-CERT harness; эти исправления
+fixture не являются runtime fixes.
+
+Native fresh PostgreSQL 16.2: 71 AUTH19/ARP06/PA03–04 + 14 PA00 + 16 PA01 +
+11 PA02 = 112 PASS, без skips. Включает five PA04 cases: MEMBER privacy,
+no-touch, собственный grant, окно/retention, отдельные участники, настоящая
+личная проба, последующая реальная выдача периода и неизменность trial history.
+Контрактные новые проверки: 4 PASS. Сводные окончательные counts Jest/browser/
+15 selected local gates и пределы проверки — scripts/pa04/verification.json.
+
+Обе Next production builds и renderer проверены. Browser использует настоящие
+собранные страницы/CSS/hydration и синтетические first-party ответы; SQL
+identity/resource authority проверена отдельно native suite. Промежуточные
+прогоны, остановленные для завершающих исправлений, не выдаются за финальный
+PASS. Финальный INDEX parity выполняется с отдельным GIT_INDEX_FILE; основной
+staging остаётся нетронутым.
+
+ZIP — task-only overlay, список scripts/pa04/files.txt, SHA-256 manifest и
+протоколы. Коммит/push — тимлид после review/full local gates и обязательных CI;
+VM — coherent API/web/renderer по regular_release/08_december_2026.md. Новых
+миграций/переменных/выдач ресурсов нет. Секреты/.env с VM не читались.
+PA05 (история/restore/resume исследований), внешний CI и VM acceptance не
+заявляются выполненными этим этапом.
+
+
+Дополнение PA04 по результату реального browser resume: унаследованный PA03
+reloadAccountTab использовал location.assign('/account#tab'), что на том же
+path является same-document fragment navigation и не очищает AppShell/cache.
+Теперь enum-only fragment ставится через history.replaceState, затем вызывается
+реальный location.reload; при входе с другого path остаётся assign. Это
+покрывает и demo commands, и явный Account select. RED — отсутствие нового
+AUTH/overview request после resume; GREEN — повторное чтение с новым SID и
+прежним grant deadline. После этой правки AUTH00 inventory/INDEX parity повторно прошли.
+
+
+### Итоговая проверка PA04
+
+Jest: 3810 PASS, 2 existing skipped, 338 suites PASS; полный запуск завершился
+с code 0 и предупреждением teardown worker. Финальные focused 47 тестов /
+5 suites с --detectOpenHandles прошли без такого предупреждения. Последние
+изменения presentation проверены focused suite, а исправление reload helper —
+последующей production build и реальным browser flow.
+
+Окончательный Chromium: 78 PASS (две оболочки, 320/768/1440, light/dark,
+MONO/guest/ADMIN baseline, MULTI OWNER/MEMBER, trial/campaign/history;
+в том числе два подтверждённых resume с одним POST и новым AUTH/overview).
+Next standalone/embedded и renderer builds PASS. 15 выбранных local gates
+PASS; после последней runtime-правки повторный AUTH00: 69 тестов, inventory и
+INDEX parity PASS. Native 112 PASS / 0 skips и contract 4 PASS, как выше.
+
+Полный platform local_gates, PostgreSQL 18, внешний CI и VM не запускались.
+Детальная сводка с границами проверки — scripts/pa04/verification.json.

@@ -1,0 +1,11 @@
+AssertionError [ERR_ASSERTION]: {"mode":"multi_owner","width":320,"geometry":{"width":240,"scroll":310}}
+    at /workspace/scratch/ee33d8243e8c/pa04-repo/scripts/pa04/verify_ui.cjs:506:13
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:541:9) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "metric": "dataset_file_bytes",
+    "unit": "bytes",
+    "accounting": "upload_channel_limit",
+    "issued": {
+      "state": "finite",
+      "value": "4194304",
+      "reason": null
+    },
+    "used": {
+      "state": "unavailable",
+      "value": null,
+      "reason": "current_dataset_unknown"
+    },
+    "available": {
+      "state": "not_applicable",
+      "value": null,
+      "reason": "per_file_limit"
+    },
+    "period": null,
+    "source_labels": [
+      "Ограничение загрузки в веб-интерфейсе"
+    ],
+    "bottleneck": null,
+    "enforcement": "client_channel"
+  },
+  {
+    "metric": "dataset_rows",
+    "unit": "rows",
+    "accounting": "per_dataset_limit",
+    "issued": {
+      "state": "finite",
+      "value": 50000,
+      "reason": null
+    },
+    "used": {
+      "state": "unavailable",
+      "value": null,
+      "reason": "current_dataset_unknown"
+    },
+    "available": {
+      "state": "not_applicable",
+      "value": null,
+      "reason": "per_dataset_limit"
+    },
+    "period": null,
+    "source_labels": [],
+    "bottleneck": null,
+    "enforcement": "server"
+  }
+]

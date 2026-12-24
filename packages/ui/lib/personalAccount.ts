@@ -56,7 +56,8 @@ function metricValue(x: unknown, micro: boolean): x is MetricValueDTO {
   return x.state === "finite"
     ? micro
       ? typeof x.value === "string" && /^(0|[1-9][0-9]*)$/.test(x.value)
-      : Number.isSafeInteger(x.value) && x.value >= 0
+      : (typeof x.value === "string" && /^(0|[1-9][0-9]*)$/.test(x.value)) ||
+        (Number.isSafeInteger(x.value) && x.value >= 0)
     : x.value == null;
 }
 /** Runtime wire/context fence. Unknown DTO fields are never rendered. */
@@ -176,6 +177,52 @@ export function validateOverview(
   for (const name of metrics.slice(0, 5))
     if (!x.resources.some((r: any) => r.metric === name))
       throw new Error("Неполная таблица ресурсов.");
+  if (x.demo != null) {
+    const d = x.demo,
+      t = d.personal_trial,
+      g = d.campaign;
+    if (
+      !obj(d) ||
+      Object.keys(d).some((k) => !["personal_trial", "campaign"].includes(k)) ||
+      (t != null &&
+        (!obj(t) ||
+          Object.keys(t).some(
+            (k) => !["state", "issued_at", "expires_at"].includes(k),
+          ) ||
+          !["active", "ended", "superseded"].includes(t.state) ||
+          !date(t.issued_at) ||
+          !date(t.expires_at) ||
+          Date.parse(t.issued_at) >= Date.parse(t.expires_at))) ||
+      (g != null &&
+        (!obj(g) ||
+          x.access_origin.origin !== "campaign_demo" ||
+          Object.keys(g).some(
+            (k) =>
+              ![
+                "issued_at",
+                "expires_at",
+                "campaign_starts_at",
+                "campaign_ends_at",
+                "retention_hours",
+                "cleanup_not_before",
+              ].includes(k),
+          ) ||
+          ![
+            "issued_at",
+            "expires_at",
+            "campaign_starts_at",
+            "campaign_ends_at",
+            "cleanup_not_before",
+          ].every((k) => date(g[k])) ||
+          !Number.isSafeInteger(g.retention_hours) ||
+          g.retention_hours < 1 ||
+          g.retention_hours > 720 ||
+          Date.parse(g.issued_at) >= Date.parse(g.expires_at) ||
+          Date.parse(g.campaign_starts_at) >= Date.parse(g.campaign_ends_at) ||
+          Date.parse(g.cleanup_not_before) < Date.parse(g.expires_at)))
+    )
+      throw new Error("Некорректная проекция демо-доступа.");
+  }
   return x as PersonalAccountOverviewDTO;
 }
 export async function personalAccountOverview(
@@ -221,6 +268,26 @@ export function formatMetricValue(v: MetricValueDTO, unit: string): string {
   }
   return String(v.value);
 }
+export function formatAvailable(row: MetricRowDTO) {
+  const perDataset = row.metric === "dataset_rows",
+    perFile = row.metric === "dataset_file_bytes";
+  if (perDataset || perFile) {
+    const v =
+      row.available.state === "finite"
+        ? row.available
+        : row.available.reason === "per_dataset_limit" ||
+            row.available.reason === "per_file_limit"
+          ? row.issued
+          : null;
+    if (v?.state === "finite")
+      return (
+        "До " +
+        formatMetricValue(v, row.unit) +
+        (perDataset ? " в каждом датасете" : " байт на файл")
+      );
+  }
+  return formatMetricValue(row.available, row.unit);
+}
 export function resourceName(row: MetricRowDTO) {
   return {
     compute_budget_cu: "Вычислительный бюджет, CU",
@@ -260,5 +327,11 @@ export function accessFailure(error: unknown): string {
 
 /** Full document navigation clears all in-memory analysis/UI caches. */
 export function reloadAccountTab(tab: AccountTab) {
-  window.location.assign("/account#" + tab);
+  const target = "/account#" + tab;
+  // Assigning a fragment on /account is same-document navigation. Replace
+  // the enum-only fragment first, then really discard all old analysis caches.
+  if (window.location.pathname === "/account") {
+    window.history.replaceState(null, "", target);
+    window.location.reload();
+  } else window.location.assign(target);
 }

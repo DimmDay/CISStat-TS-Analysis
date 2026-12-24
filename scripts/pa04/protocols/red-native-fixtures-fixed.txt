@@ -1,0 +1,104 @@
+test_owner_member_share_resources_without_owner_detail (tests.integration.test_auth19_pa04_projection.MultiProjectionTests.test_owner_member_share_resources_without_owner_detail) ... ERROR
+test_campaign_window_grant_retention_are_own_and_no_touch (tests.integration.test_auth19_pa04_projection.CampaignProjectionTests.test_campaign_window_grant_retention_are_own_and_no_touch) ... ERROR
+test_other_participant_not_projected_and_resume_keeps_terms (tests.integration.test_auth19_pa04_projection.CampaignProjectionTests.test_other_participant_not_projected_and_resume_keeps_terms) ... ERROR
+test_trial_is_record_bound_and_preserves_no_touch (tests.integration.test_auth19_pa04_projection.PersonalTrialProjectionTests.test_trial_is_record_bound_and_preserves_no_touch) ... Auth operation failed operation=overview category=TypeError
+ERROR
+test_new_access_period_keeps_old_trial_historical (tests.integration.test_auth19_pa04_projection.PeriodProjectionTests.test_new_access_period_keeps_old_trial_historical) ... INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.artifact_store:ArtifactRegistry: Postgres backend selected
+INFO:apps.api.report_snapshot:SnapshotRegistry: Postgres backend selected
+INFO:apps.api.document_jobs:DocumentRegistry: Postgres backend selected
+INFO:apps.api.main:Startup: required-режим хранения -- фабрики проверены
+INFO:uvicorn.error:Storage warmup: primed (mode=required)
+INFO:apps.api.main:Startup: durable-слои прогреты (F-CERT-H1)
+INFO:apps.api.workers.bootstrap:Worker credential bootstrap: present
+INFO:apps.api.delivery_worker:Delivery worker: отключён CISSTAT_DELIVERY_WORKER_ENABLED
+INFO:apps.api.document_render_worker:Document render worker: отключён CISSTAT_DOCUMENT_RENDER_WORKER_ENABLED
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/login "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/enroll "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/verify "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/lifecycle "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/lifecycle "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.main:Startup: required-режим хранения -- фабрики проверены
+INFO:uvicorn.error:Storage warmup: primed (mode=required)
+INFO:apps.api.main:Startup: durable-слои прогреты (F-CERT-H1)
+INFO:apps.api.workers.bootstrap:Worker credential bootstrap: present
+INFO:apps.api.delivery_worker:Delivery worker: отключён CISSTAT_DELIVERY_WORKER_ENABLED
+INFO:apps.api.document_render_worker:Document render worker: отключён CISSTAT_DOCUMENT_RENDER_WORKER_ENABLED
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/login "HTTP/1.1 200 OK"
+ERROR
+
+======================================================================
+ERROR: test_owner_member_share_resources_without_owner_detail (tests.integration.test_auth19_pa04_projection.MultiProjectionTests.test_owner_member_share_resources_without_owner_detail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/pa04-repo/tests/integration/test_auth19_pa04_projection.py", line 17, in test_owner_member_share_resources_without_owner_detail
+    self.assertEqual(owner['demo'],{'personal_trial':None,'campaign':None})
+                     ~~~~~^^^^^^^^
+KeyError: 'demo'
+
+======================================================================
+ERROR: test_campaign_window_grant_retention_are_own_and_no_touch (tests.integration.test_auth19_pa04_projection.CampaignProjectionTests.test_campaign_window_grant_retention_are_own_and_no_touch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/pa04-repo/tests/integration/test_auth19_pa04_projection.py", line 32, in test_campaign_window_grant_retention_are_own_and_no_touch
+    demo=view['demo'];grant=before['auth_demo_grants'][0]
+         ~~~~^^^^^^^^
+KeyError: 'demo'
+
+======================================================================
+ERROR: test_other_participant_not_projected_and_resume_keeps_terms (tests.integration.test_auth19_pa04_projection.CampaignProjectionTests.test_other_participant_not_projected_and_resume_keeps_terms)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/pa04-repo/tests/integration/test_auth19_pa04_projection.py", line 47, in test_other_participant_not_projected_and_resume_keeps_terms
+    self.assertEqual(first['demo']['campaign']['expires_at'],other['demo']['campaign']['expires_at'])
+                     ~~~~~^^^^^^^^
+KeyError: 'demo'
+
+======================================================================
+ERROR: test_trial_is_record_bound_and_preserves_no_touch (tests.integration.test_auth19_pa04_projection.PersonalTrialProjectionTests.test_trial_is_record_bound_and_preserves_no_touch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/pa04-repo/tests/integration/test_auth19_pa04_projection.py", line 59, in test_trial_is_record_bound_and_preserves_no_touch
+    view=reader.overview(issued.token,ORIGIN)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/ee33d8243e8c/pa04-repo/apps/api/authentication/sessions.py", line 55, in call
+    auth_error(503, "auth_authority_unavailable")
+  File "/workspace/scratch/ee33d8243e8c/pa04-repo/apps/api/authentication/context.py", line 318, in auth_error
+    raise AuthHTTPException(
+apps.api.authentication.context.AuthHTTPException: 503: {'code': 'auth_authority_unavailable', 'message': 'Сервис аутентификации недоступен', 'request_id': ''}
+
+======================================================================
+ERROR: test_new_access_period_keeps_old_trial_historical (tests.integration.test_auth19_pa04_projection.PeriodProjectionTests.test_new_access_period_keeps_old_trial_historical)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/pa04-repo/tests/integration/test_auth19_pa04_projection.py", line 81, in test_new_access_period_keeps_old_trial_historical
+    self.assertEqual(view['demo']['personal_trial']['state'],'superseded')
+                     ~~~~^^^^^^^^
+KeyError: 'demo'
+
+----------------------------------------------------------------------
+Ran 5 tests in 20.410s
+
+FAILED (errors=5)
+INFO:pgserver:Running commandline:
+['/workspace/scratch/ee33d8243e8c/pa00-deps/pgserver/pginstall/bin/pg_ctl', '-D', '/workspace/scratch/ee33d8243e8c/pa04-pg-mjsnon3n', '-w', '-m', 'fast', 'stop']
+with kwargs: `{}`
+INFO:pgserver:Successful postgres command ['/workspace/scratch/ee33d8243e8c/pa00-deps/pgserver/pginstall/bin/pg_ctl', '-D', '/workspace/scratch/ee33d8243e8c/pa04-pg-mjsnon3n', '-w', '-m', 'fast', 'stop'] with kwargs: `{}`
+stdout:
+waiting for server to shut down.... done
+server stopped
+
+---
+stderr:
+
+---
+

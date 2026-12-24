@@ -1,0 +1,22 @@
+FAIL packages/ui/lib/personalAccount.test.ts (5.731 s)
+  ● PA04 actual reader per-file/per-dataset row semantics stay per item
+
+    Cannot find module '../../../tests/fixtures/pa04/metric_rows.json' from 'packages/ui/lib/personalAccount.test.ts'
+
+      107 | test("PA04 actual reader per-file/per-dataset row semantics stay per item", () => {
+      108 |   const { formatAvailable } = jest.requireActual("./personalAccount");
+    > 109 |   const rows = require("../../../tests/fixtures/pa04/metric_rows.json");
+          |                ^
+      110 |   const wire = copy();
+      111 |   wire.resources = wire.resources.map(
+      112 |     (r: any) => rows.find((next: any) => next.metric === r.metric) ?? r,
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:895:11)
+      at Object.<anonymous> (packages/ui/lib/personalAccount.test.ts:109:16)
+
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       1 failed, 7 passed, 8 total
+Snapshots:   0 total
+Time:        8.757 s
+Ran all test suites matching packages/ui/components/pa04-wallet.test.tsx|packages/ui/lib/personalAccount.test.ts.

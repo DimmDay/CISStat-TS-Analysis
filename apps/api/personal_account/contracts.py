@@ -229,7 +229,7 @@ def _bottleneck_for(levels, own_available):
     if not finite:
         return None
     level, rest = min(finite, key=lambda item: (item[1], item[0].get("kind", "")))
-    if rest >= own_available:
+    if own_available is not None and rest >= own_available:
         return None
     if level.get("kind") == "shared":
         return {"level": "shared", "reason": "limited_by_shared_resource"}
@@ -303,6 +303,12 @@ def cu_row(*, wallet, budget_levels, is_owner, wallet_source_labels=()) -> dict:
 
 
 def analyses_row(*, limit, spent, levels) -> dict:
+    # A starter plan can have no plan-level lifetime ceiling while its saved
+    # trial/period has a finite own budget. Never int(None) or infer a new grant.
+    if limit is None:
+        own = next((level for level in levels if level.get("kind") == "own"), None)
+        if own is not None and own.get("limit_units") is not None:
+            limit = int(own["limit_units"])
     own_rest = None if limit is None else max(0, int(limit) - int(spent))
     finite = [r for r in (_remainder(level) for level in levels) if r is not None]
     if limit is None and not finite:
@@ -311,9 +317,9 @@ def analyses_row(*, limit, spent, levels) -> dict:
         bottleneck = None
     else:
         floor = min([r for r in ([own_rest] if own_rest is not None else []) + finite])
-        issued = metric_value("finite", int(limit))
+        issued = metric_value("unlimited") if limit is None else metric_value("finite", int(limit))
         available = metric_value("finite", int(max(0, floor)))
-        bottleneck = _bottleneck_for(levels, own_rest if own_rest is not None else floor)
+        bottleneck = _bottleneck_for(levels, own_rest)
     return metric_row(
         "researches",
         unit="count",
@@ -691,6 +697,47 @@ class Diagnostics(_Frozen):
         return value
 
 
+def _demo_time(value):
+    parsed = datetime.fromisoformat(value)
+    if parsed.tzinfo is None:
+        raise ValueError("demo timestamp requires an explicit timezone")
+    return parsed
+
+
+class PersonalTrialProjection(_Frozen):
+    state: Literal["active", "ended", "superseded"]
+    issued_at: str
+    expires_at: str
+
+    @model_validator(mode="after")
+    def _dates(self):
+        if _demo_time(self.issued_at) >= _demo_time(self.expires_at):
+            raise ValueError("invalid trial interval")
+        return self
+
+
+class CampaignDemoProjection(_Frozen):
+    issued_at: str
+    expires_at: str
+    campaign_starts_at: str
+    campaign_ends_at: str
+    retention_hours: int = Field(ge=1, le=720, strict=True)
+    cleanup_not_before: str
+
+    @model_validator(mode="after")
+    def _dates(self):
+        if (_demo_time(self.issued_at) >= _demo_time(self.expires_at)
+                or _demo_time(self.campaign_starts_at) >= _demo_time(self.campaign_ends_at)
+                or _demo_time(self.cleanup_not_before) < _demo_time(self.expires_at)):
+            raise ValueError("invalid campaign/grant/retention interval")
+        return self
+
+
+class DemoProjection(_Frozen):
+    personal_trial: Optional[PersonalTrialProjection] = None
+    campaign: Optional[CampaignDemoProjection] = None
+
+
 class PersonalAccountOverview(_Frozen):
     schema_version: Literal["personal_account.overview/1"]
     observed_at: str
@@ -702,6 +749,8 @@ class PersonalAccountOverview(_Frozen):
     capabilities: CapabilitiesBlock
     resources: tuple[MetricRow, ...]
     diagnostics: Diagnostics
+    # PA04 additive projection: current Account only, no source credentials.
+    demo: Optional[DemoProjection] = None
 
 
 class AvailabilityEntry(_Frozen):

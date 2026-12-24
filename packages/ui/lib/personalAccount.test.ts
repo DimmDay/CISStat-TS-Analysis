@@ -70,3 +70,48 @@ test("503 and access refusals expose safe localized reasons only", async () => {
     );
   }
 });
+
+test("PA04 additive projection rejects unsafe dates/state and never grants another origin", () => {
+  for (const demo of [
+    {
+      personal_trial: {
+        state: "again",
+        issued_at: "2026-12-01T00:00:00Z",
+        expires_at: "2026-12-30T00:00:00Z",
+      },
+    },
+    {
+      personal_trial: {
+        state: "active",
+        issued_at: "bad",
+        expires_at: "2026-12-30T00:00:00Z",
+      },
+    },
+    {
+      campaign: {
+        issued_at: "2026-12-01T00:00:00Z",
+        expires_at: "2026-12-30T00:00:00Z",
+        campaign_starts_at: "2026-12-01T00:00:00Z",
+        campaign_ends_at: "2026-12-31T00:00:00Z",
+        retention_hours: 24,
+        cleanup_not_before: "2026-12-31T00:00:00Z",
+      },
+    },
+    { email: "private" },
+  ]) {
+    const wire = { ...copy(), demo };
+    expect(() => validateOverview(wire, session)).toThrow();
+  }
+});
+
+test("PA04 actual reader per-file/per-dataset row semantics stay per item", () => {
+  const { formatAvailable } = jest.requireActual("./personalAccount");
+  const rows = require("../../../tests/fixtures/pa04/metric_rows.json");
+  const wire = copy();
+  wire.resources = wire.resources.map(
+    (r: any) => rows.find((next: any) => next.metric === r.metric) ?? r,
+  );
+  expect(() => validateOverview(wire, session)).not.toThrow();
+  expect(formatAvailable(rows[0])).toBe("До 4194304 байт на файл");
+  expect(formatAvailable(rows[1])).toBe("До 50000 в каждом датасете");
+});

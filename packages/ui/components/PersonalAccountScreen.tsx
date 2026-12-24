@@ -1,5 +1,11 @@
 "use client";
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useCallback,
+  type KeyboardEvent,
+} from "react";
 import { useAuth } from "../context/AuthContext";
 import { AuthFailure, type AuthSession } from "../lib/authClient";
 import {
@@ -7,6 +13,7 @@ import {
   ACCOUNT_TABS,
   personalAccountOverview,
   formatMetricValue,
+  formatAvailable,
   resourceName,
   remainingTime,
   accessFailure,
@@ -16,6 +23,7 @@ import {
 import type { PersonalAccountOverviewDTO } from "../lib/access-contract.generated";
 import { teamRequest } from "../lib/team";
 import { AccountScreen } from "./AccountScreen";
+import { DemoAccountPanel } from "./DemoAccountPanel";
 const labels = {
   mono: "Личный кабинет",
   multi: "Командная работа",
@@ -129,7 +137,9 @@ function UserAccount() {
         tabIndex={0}
         className="min-w-0 space-y-5"
       >
-        <h1 className="text-2xl font-semibold">{headings[tab]}</h1>
+        <h1 className="break-words text-xl font-semibold sm:text-2xl">
+          {headings[tab]}
+        </h1>
         {auth.status === "loading" ? (
           <p role="status">Проверяем личный вход…</p>
         ) : auth.status === "unavailable" ? (
@@ -164,11 +174,10 @@ function UserAccount() {
               Войти
             </a>
             {tab === "demo" && (
-              <p>
-                <a className="underline" href="/demo" target="_top">
-                  Открыть демо
-                </a>
-              </p>
+              <DemoAccountPanel
+                snapshot={null}
+                onPersonal={() => choose("mono")}
+              />
             )}
           </>
         ) : (
@@ -177,6 +186,7 @@ function UserAccount() {
               key={auth.session.account_id}
               session={auth.session}
               tab={tab}
+              onSelectTab={choose}
               onDefault={(value) => {
                 defaultTab.current = value;
                 if (!explicit.current) setTab(value);
@@ -213,75 +223,135 @@ function AccountContent({
   session,
   tab,
   onDefault,
+  onSelectTab,
 }: {
   session: AuthSession;
   tab: AccountTab;
   onDefault: (value: AccountTab) => void;
+  onSelectTab: (value: AccountTab) => void;
 }) {
+  const auth = useAuth();
   const [data, setData] = useState<{
       value: PersonalAccountOverviewDTO;
       anchor: number;
     } | null>(null),
     [error, setError] = useState(""),
     [loading, setLoading] = useState(true),
-    [revision, setRevision] = useState(0);
-  const defaultRef = useRef(onDefault);
+    [mode, setMode] = useState<AccountTab | null>(null);
+  const generation = useRef(0),
+    pending = useRef<{
+      controller: AbortController;
+      work: Promise<void>;
+    } | null>(null),
+    defaultRef = useRef(onDefault);
   defaultRef.current = onDefault;
-  useEffect(() => {
-    const controller = new AbortController();
-    let live = true;
-    setData(null);
-    setError("");
-    setLoading(true);
-    void personalAccountOverview(session, controller.signal)
-      .then((value) => {
-        if (live) {
-          setData({ value, anchor: performance.now() });
-          defaultRef.current(
+  const read = useCallback(
+    (force = false): Promise<void> => {
+      if (pending.current && !force) return pending.current.work;
+      if (pending.current) pending.current.controller.abort();
+      const seq = ++generation.current,
+        controller = new AbortController();
+      setData(null);
+      setError("");
+      setLoading(true);
+      const work = personalAccountOverview(session, controller.signal)
+        .then((value) => {
+          if (seq !== generation.current) return;
+          const current =
             value.access_origin.origin === "campaign_demo"
               ? "demo"
-              : value.context.account_type,
-          );
-        }
-      })
-      .catch((e) => {
-        if (live) setError(accessFailure(e));
-      })
-      .finally(() => {
-        if (live) setLoading(false);
-      });
-    return () => {
-      live = false;
-      controller.abort();
+              : value.context.account_type;
+          setData({ value, anchor: performance.now() });
+          setMode(current);
+          defaultRef.current(current);
+        })
+        .catch((e) => {
+          if (seq === generation.current) {
+            setError(accessFailure(e));
+            if (e instanceof AuthFailure && [401, 403].includes(e.status))
+              setMode(null);
+          }
+        })
+        .finally(() => {
+          if (seq === generation.current) {
+            pending.current = null;
+            setLoading(false);
+          }
+        });
+      pending.current = { controller, work };
+      return work;
+    },
+    [
+      session.subject_id,
+      session.account_id,
+      session.auth_session_id,
+      session.entitlement_version,
+    ],
+  );
+  useEffect(() => {
+    void read();
+    const focus = () => {
+      if (document.visibilityState !== "hidden") void read();
     };
-  }, [
-    session.subject_id,
-    session.account_id,
-    session.auth_session_id,
-    session.entitlement_version,
-    revision,
-  ]);
-  const mode =
-    data?.value.access_origin.origin === "campaign_demo"
-      ? "demo"
-      : session.account_type;
+    window.addEventListener("focus", focus);
+    return () => {
+      generation.current++;
+      pending.current?.controller.abort();
+      pending.current = null;
+      window.removeEventListener("focus", focus);
+    };
+  }, [read]);
+  async function changed() {
+    const current = await auth.refresh();
+    if (
+      current &&
+      current.subject_id === session.subject_id &&
+      current.account_id === session.account_id &&
+      current.auth_session_id === session.auth_session_id &&
+      current.entitlement_version === session.entitlement_version
+    )
+      await read(true);
+  }
   return (
     <>
       <button
         type="button"
         className="rounded border border-neutral-300 px-3 py-2 text-sm"
         disabled={loading}
-        onClick={() => setRevision((n) => n + 1)}
+        onClick={() => void read()}
       >
         Обновить ресурсы
       </button>
       {loading && <p role="status">Читаем ресурсы аккаунта…</p>}
       {error && <p role="alert">{error}</p>}
-      {!loading &&
+      {data &&
+        !loading &&
         !error &&
-        data &&
-        (tab !== mode ? (
-          <AccountChoices key={tab} tab={tab} session={session} />
+        (tab === "demo" ? (
+          <DemoAccountPanel
+            snapshot={data.value}
+            onPersonal={() => onSelectTab("mono")}
+          >
+            <ResourceOverview snapshot={data.value} anchor={data.anchor} />
+          </DemoAccountPanel>
+        ) : tab !== mode ? (
+          mode === "demo" ? (
+            <section className="space-y-2">
+              <p>
+                Для личного или командного аккаунта требуется личный вход.
+                Доступ участника кампании не становится командным аккаунтом.
+              </p>
+              <a
+                className="underline"
+                href="/login?return_to=%2Faccount"
+                target="_top"
+              >
+                Выполнить личный вход
+              </a>
+            </section>
+          ) : (
+            <AccountChoices key={tab} tab={tab} session={session} />
+          )
         ) : (
           <>
             <p>{data.value.access_origin.source_label}</p>
@@ -293,28 +363,24 @@ function AccountContent({
               . Доступ: {data.value.state.can_operate ? "активен" : "ограничен"}
               .
             </p>
+            {mode === "multi" && (
+              <p>
+                Ресурсы общие для выбранной команды. Личные ресурсы участников с
+                бюджетом команды не суммируются.
+              </p>
+            )}
+            {mode === "multi" &&
+              data.value.context.membership_role === "member" && (
+                <p>
+                  При нехватке ресурсов обратитесь к владельцу команды.
+                  Финансовые действия доступны в пределах его прав и условий
+                  доступа.
+                </p>
+              )}
             <p className="text-sm text-neutral-600">
               Обновлено на сервере: {stamp(data.value.observed_at)}
             </p>
-            {mode === "mono" ? (
-              <MonoOverview snapshot={data.value} anchor={data.anchor} />
-            ) : (
-              <p>
-                {mode === "multi"
-                  ? "Ресурсы команды общие для выбранного аккаунта. Управление доступно ниже."
-                  : "Действующие условия демонстрационного доступа доступны на странице демо."}
-              </p>
-            )}
-            {mode === "demo" ? (
-              <a className="underline" href="/demo" target="_top">
-                Открыть демо
-              </a>
-            ) : (
-              <>
-                <OtherAccounts tab={tab} session={session} />
-                <ExistingActions />
-              </>
-            )}
+            <ResourceOverview snapshot={data.value} anchor={data.anchor} />
             <details className="text-sm">
               <summary>Данные для поддержки</summary>
               <p className="break-all">
@@ -324,6 +390,12 @@ function AccountContent({
             </details>
           </>
         ))}
+      {mode && mode !== "demo" && tab === mode && (
+        <div key={session.account_id + ":controls"} className="space-y-4">
+          <OtherAccounts tab={tab} session={session} />
+          <ExistingActions mode={mode} onChanged={changed} />
+        </div>
+      )}
     </>
   );
 }
@@ -347,7 +419,13 @@ function OtherAccounts({
     </details>
   );
 }
-function ExistingActions() {
+function ExistingActions({
+  mode,
+  onChanged,
+}: {
+  mode: AccountTab;
+  onChanged: () => Promise<void>;
+}) {
   const [open, setOpen] = useState(false);
   return (
     <details
@@ -355,13 +433,15 @@ function ExistingActions() {
       className="rounded border border-neutral-200 p-3"
     >
       <summary className="cursor-pointer font-medium">
-        Управление аккаунтом и приглашениями
+        {mode === "multi"
+          ? "Управление командой"
+          : "Управление аккаунтом и приглашениями"}
       </summary>
-      {open && <AccountScreen presentation="actions" />}
+      {open && <AccountScreen presentation="actions" onChanged={onChanged} />}
     </details>
   );
 }
-export function MonoOverview({
+export function ResourceOverview({
   snapshot,
   anchor,
 }: {
@@ -432,16 +512,7 @@ export function MonoOverview({
                   {formatMetricValue(r.used, r.unit)}
                 </td>
                 <td className="border-b border-neutral-200 p-3">
-                  {r.available.state === "finite" && r.metric === "dataset_rows"
-                    ? "До " +
-                      formatMetricValue(r.available, r.unit) +
-                      " в каждом датасете"
-                    : r.available.state === "finite" &&
-                        r.metric === "dataset_file_bytes"
-                      ? "До " +
-                        formatMetricValue(r.available, r.unit) +
-                        " байт на файл"
-                      : formatMetricValue(r.available, r.unit)}
+                  {formatAvailable(r)}
                   {r.bottleneck?.level === "shared" && (
                     <small className="block">Ограничено общим ресурсом</small>
                   )}

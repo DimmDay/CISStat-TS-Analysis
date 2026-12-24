@@ -10,7 +10,7 @@ returns honest per-section states instead of fallback values.
 """
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from apps.api.accounts.entitlements import account_capabilities, account_is_active
 from apps.api.accounts.personal_access import binding as access_binding
@@ -191,50 +191,60 @@ class PersonalAccountReadService(SessionService):
         )
         return levels, missing_shared
 
-    def _access_origin(self, c, account, session_row, now):
+    def _access_projection(self, c, account, session_row, now, demo_policy):
+        """Current-account provenance, never personal profile discovery.
+
+        Policy and grant are read in this same no-touch snapshot. Retention is
+        only a lower bound for cleanup; holds/uncertain work can delay deletion.
+        """
+        demo = {"personal_trial": None, "campaign": None}
         grant_id = session_row.get("demo_grant_id")
         if grant_id:
             grant = c.execute(
-                "SELECT issued_at,expires_at,campaign_id,policy_version FROM auth_demo_grants WHERE grant_id=%s",
-                (grant_id,),
+                "SELECT issued_at,expires_at FROM auth_demo_grants WHERE grant_id=%s AND account_id=%s",
+                (grant_id, account.account_id),
             ).fetchone()
-            campaign = c.execute(
-                "SELECT policy FROM auth_demo_campaigns WHERE campaign_id=%s",
-                (grant["campaign_id"],),
-            ).fetchone()
-            policy = CampaignPolicy.model_validate(campaign["policy"])
-            return {
-                "origin": "campaign_demo",
-                "starts_at": _iso(policy.starts_at),
-                "ends_at": _iso(grant["expires_at"]),
-                "source_label": "Демо-кампания",
+            if grant is None or demo_policy is None:
+                auth_error(503, "auth_authority_unavailable")
+            policy = demo_policy
+            demo["campaign"] = {
+                "issued_at": _iso(grant["issued_at"]),
+                "expires_at": _iso(grant["expires_at"]),
+                "campaign_starts_at": _iso(policy.starts_at),
+                "campaign_ends_at": _iso(policy.ends_at),
+                "retention_hours": policy.retention_hours,
+                "cleanup_not_before": _iso(grant["expires_at"] + timedelta(hours=policy.retention_hours)),
             }
+            return {
+                "origin": "campaign_demo", "starts_at": _iso(policy.starts_at),
+                "ends_at": _iso(grant["expires_at"]), "source_label": "Демо-кампания",
+            }, demo
         active = access_binding(c, account.account_id)
-        if active is not None:
-            return {
-                "origin": "personal_access_period",
-                "starts_at": _iso(active["starts_at"]),
-                "ends_at": _iso(active["ends_at"]),
-                "source_label": "Индивидуальный период доступа",
-            }
+        trial = None
         if self._table_exists(c, "auth_personal_trials"):
             trial = c.execute(
                 "SELECT issued_at,expires_at FROM auth_personal_trials WHERE account_id=%s",
                 (account.account_id,),
             ).fetchone()
-            if trial is not None:
-                return {
-                    "origin": "personal_trial",
-                    "starts_at": _iso(trial["issued_at"]),
-                    "ends_at": _iso(trial["expires_at"]),
-                    "source_label": "Личный пробный период",
-                }
+        if trial is not None:
+            demo["personal_trial"] = {
+                "state": "superseded" if active is not None else "active" if now < trial["expires_at"] else "ended",
+                "issued_at": _iso(trial["issued_at"]), "expires_at": _iso(trial["expires_at"]),
+            }
+        if active is not None:
+            return {
+                "origin": "personal_access_period", "starts_at": _iso(active["starts_at"]),
+                "ends_at": _iso(active["ends_at"]), "source_label": "Индивидуальный период доступа",
+            }, demo
+        if trial is not None and now < trial["expires_at"]:
+            return {
+                "origin": "personal_trial", "starts_at": _iso(trial["issued_at"]),
+                "ends_at": _iso(trial["expires_at"]), "source_label": "Личный пробный период",
+            }, demo
         return {
-            "origin": "standard",
-            "starts_at": None,
-            "ends_at": _iso(account.plan_expires_at),
+            "origin": "standard", "starts_at": None, "ends_at": _iso(account.plan_expires_at),
             "source_label": pc.plan_source_label(account.plan),
-        }
+        }, demo
 
     # ── GET overview projection: personal_account.overview/1 ──
 
@@ -356,6 +366,7 @@ class PersonalAccountReadService(SessionService):
             account_active = account_is_active(account, now=now)
             if not account_active:
                 reasons.append("account_expired")
+            access_origin, demo = self._access_projection(c, account, session_row, now, demo_policy)
             wire = pc.PersonalAccountOverview.model_validate(
                 {
                     "schema_version": pc.OVERVIEW_SCHEMA_VERSION,
@@ -370,7 +381,8 @@ class PersonalAccountReadService(SessionService):
                         "membership_role": member["account_role"],
                         "entitlement_version": int(account.entitlement_version),
                     },
-                    "access_origin": self._access_origin(c, account, session_row, now),
+                    "access_origin": access_origin,
+                    "demo": demo,
                     "state": {
                         "account_active": account_active,
                         "can_operate": account_active,

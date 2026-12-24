@@ -581,6 +581,47 @@
         "title": "BudgetVersion",
         "type": "object"
       },
+      "CampaignDemoProjection": {
+        "additionalProperties": false,
+        "properties": {
+          "issued_at": {
+            "title": "Issued At",
+            "type": "string"
+          },
+          "expires_at": {
+            "title": "Expires At",
+            "type": "string"
+          },
+          "campaign_starts_at": {
+            "title": "Campaign Starts At",
+            "type": "string"
+          },
+          "campaign_ends_at": {
+            "title": "Campaign Ends At",
+            "type": "string"
+          },
+          "retention_hours": {
+            "maximum": 720,
+            "minimum": 1,
+            "title": "Retention Hours",
+            "type": "integer"
+          },
+          "cleanup_not_before": {
+            "title": "Cleanup Not Before",
+            "type": "string"
+          }
+        },
+        "required": [
+          "issued_at",
+          "expires_at",
+          "campaign_starts_at",
+          "campaign_ends_at",
+          "retention_hours",
+          "cleanup_not_before"
+        ],
+        "title": "CampaignDemoProjection",
+        "type": "object"
+      },
       "Capabilities": {
         "description": "Набор возможностей плана. Именно ЭТИ поля проверяются в коде\n(require_capability(\"can_train_models\")), а не PlanName и не Role --\nтак новый тариф с тем же набором прав не требует правки кода.",
         "properties": {
@@ -830,6 +871,35 @@
           "watermark_exports"
         ],
         "title": "CapabilitiesBlock",
+        "type": "object"
+      },
+      "DemoProjection": {
+        "additionalProperties": false,
+        "properties": {
+          "personal_trial": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PersonalTrialProjection"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "campaign": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CampaignDemoProjection"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "title": "DemoProjection",
         "type": "object"
       },
       "DiagnosticAccount": {
@@ -2650,6 +2720,17 @@
           },
           "diagnostics": {
             "$ref": "#/components/schemas/Diagnostics"
+          },
+          "demo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DemoProjection"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
           }
         },
         "required": [
@@ -2771,6 +2852,35 @@
           "concurrency"
         ],
         "title": "PersonalPolicy",
+        "type": "object"
+      },
+      "PersonalTrialProjection": {
+        "additionalProperties": false,
+        "properties": {
+          "state": {
+            "enum": [
+              "active",
+              "ended",
+              "superseded"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "issued_at": {
+            "title": "Issued At",
+            "type": "string"
+          },
+          "expires_at": {
+            "title": "Expires At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "state",
+          "issued_at",
+          "expires_at"
+        ],
+        "title": "PersonalTrialProjection",
         "type": "object"
       },
       "ProfileContextRequest": {

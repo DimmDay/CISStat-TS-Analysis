@@ -1,0 +1,6 @@
+
+Test Suites: 11 passed, 11 total
+Tests:       53 passed, 53 total
+Snapshots:   0 total
+Time:        19.374 s
+Ran all test suites matching packages/ui/components/pa04-projection.test.tsx|packages/ui/components/pa04-wallet.test.tsx|packages/ui/lib/personalAccount.test.ts|packages/ui/components/auth24-wallet.test.tsx|packages/ui/components/auth22-topup.test.tsx|packages/ui/components/auth18-billing.test.tsx|packages/ui/components/auth17-team.test.tsx|packages/ui/components/auth16-demo.test.tsx|packages/ui/components/auth15-demo.test.tsx|packages/ui/components/auth-kabinet-demo.test.tsx|packages/ui/components/personal-demo.test.tsx.

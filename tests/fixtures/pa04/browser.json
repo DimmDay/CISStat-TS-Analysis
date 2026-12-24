@@ -1,0 +1,1420 @@
+{
+  "multi_owner": {
+    "session": {
+      "subject_id": "p",
+      "account_id": "a",
+      "tenant_id": "t",
+      "auth_method": "auth_session",
+      "auth_session_id": "s",
+      "entitlement_version": 3,
+      "account_type": "multi",
+      "account_plan": "starter",
+      "role": "external_user",
+      "membership_role": "owner",
+      "plan_expires_at": "2026-12-30T09:00:00Z",
+      "auth_time": "2026-12-23T09:00:00Z",
+      "mfa_verified_at": null,
+      "capabilities": {
+        "can_run_baseline_models": true,
+        "can_tune_models": false,
+        "can_train_custom_models": false,
+        "can_save_history": false,
+        "can_use_api": false,
+        "can_upload_own_data": true,
+        "watermark_exports": true,
+        "restricted_stage_ids": [
+          "scenario",
+          "causal",
+          "decision",
+          "monitoring"
+        ],
+        "baseline_limits": {
+          "max_rows": 50000,
+          "max_folds": 3,
+          "max_horizon": 24,
+          "max_seasonal_period": 366,
+          "max_models": 3
+        },
+        "max_dataset_rows": 50000,
+        "max_api_calls_per_month": 0,
+        "max_analyses_total": 10,
+        "registry_version": "authz-registry/1",
+        "capabilities_version": 2,
+        "can_train_models": false,
+        "trial_days": 14
+      }
+    },
+    "overview": {
+      "schema_version": "personal_account.overview/1",
+      "observed_at": "2026-12-23T09:00:00Z",
+      "server_now": "2026-12-23T09:00:00Z",
+      "context": {
+        "subject_id": "p",
+        "account_id": "a",
+        "tenant_id": "t",
+        "account_type": "multi",
+        "membership_role": "owner",
+        "entitlement_version": 3,
+        "plan": "starter"
+      },
+      "access_origin": {
+        "origin": "standard",
+        "source_label": "Ресурсы команды",
+        "starts_at": null,
+        "ends_at": null
+      },
+      "state": {
+        "account_active": true,
+        "can_operate": true,
+        "reasons": []
+      },
+      "session": {
+        "session_id": "s",
+        "issued_at": "2026-12-23T09:00:00Z",
+        "auth_time": "2026-12-23T09:00:00Z",
+        "last_seen_at": "2026-12-23T09:00:00Z",
+        "idle_expires_at": "2026-12-23T11:00:00Z",
+        "absolute_expires_at": "2026-12-23T21:00:00Z",
+        "timing_kind": "personal"
+      },
+      "capabilities": {
+        "can_run_baseline_models": true,
+        "can_tune_models": false,
+        "can_train_custom_models": false,
+        "can_save_history": false,
+        "can_use_api": false,
+        "can_upload_own_data": true,
+        "watermark_exports": true,
+        "restricted_stage_ids": [
+          "scenario",
+          "causal",
+          "decision",
+          "monitoring"
+        ],
+        "baseline_limits": {
+          "max_rows": 50000,
+          "max_folds": 3,
+          "max_horizon": 24,
+          "max_seasonal_period": 366,
+          "max_models": 3
+        },
+        "max_dataset_rows": 50000,
+        "max_api_calls_per_month": 0,
+        "max_analyses_total": 10
+      },
+      "resources": [
+        {
+          "metric": "compute_budget_cu",
+          "unit": "micro_cu",
+          "accounting": "wallet_and_budget_scopes",
+          "issued": {
+            "state": "finite",
+            "value": "9007199254740993000001",
+            "reason": null
+          },
+          "used": {
+            "state": "finite",
+            "value": "1",
+            "reason": null
+          },
+          "available": {
+            "state": "finite",
+            "value": "0",
+            "reason": null
+          },
+          "source_labels": [
+            "Личный пробный период"
+          ],
+          "enforcement": "server",
+          "reserved": {
+            "state": "finite",
+            "value": "2",
+            "reason": null
+          },
+          "bottleneck": {
+            "level": "shared",
+            "reason": "limited_by_shared_resource"
+          }
+        },
+        {
+          "metric": "researches",
+          "unit": "count",
+          "accounting": "lifetime_counter",
+          "issued": {
+            "state": "finite",
+            "value": 10,
+            "reason": null
+          },
+          "used": {
+            "state": "finite",
+            "value": 1,
+            "reason": null
+          },
+          "available": {
+            "state": "finite",
+            "value": 9,
+            "reason": null
+          },
+          "source_labels": [
+            "Личный пробный период"
+          ],
+          "enforcement": "server"
+        },
+        {
+          "metric": "concurrent_computations",
+          "unit": "slots",
+          "accounting": "concurrency_budget",
+          "issued": {
+            "state": "finite",
+            "value": 1,
+            "reason": null
+          },
+          "used": {
+            "state": "finite",
+            "value": 0,
+            "reason": null
+          },
+          "available": {
+            "state": "finite",
+            "value": 1,
+            "reason": null
+          },
+          "source_labels": [
+            "Личный пробный период"
+          ],
+          "enforcement": "server"
+        },
+        {
+          "metric": "dataset_rows",
+          "unit": "rows",
+          "accounting": "per_dataset_limit",
+          "issued": {
+            "state": "finite",
+            "value": 50000,
+            "reason": null
+          },
+          "used": {
+            "state": "unavailable",
+            "value": null,
+            "reason": "current_dataset_unknown"
+          },
+          "available": {
+            "state": "not_applicable",
+            "value": null,
+            "reason": "per_dataset_limit"
+          },
+          "period": null,
+          "source_labels": [],
+          "bottleneck": null,
+          "enforcement": "server"
+        },
+        {
+          "metric": "dataset_file_bytes",
+          "unit": "bytes",
+          "accounting": "upload_channel_limit",
+          "issued": {
+            "state": "finite",
+            "value": "4194304",
+            "reason": null
+          },
+          "used": {
+            "state": "unavailable",
+            "value": null,
+            "reason": "current_dataset_unknown"
+          },
+          "available": {
+            "state": "not_applicable",
+            "value": null,
+            "reason": "per_file_limit"
+          },
+          "period": null,
+          "source_labels": [
+            "Ограничение загрузки в веб-интерфейсе"
+          ],
+          "bottleneck": null,
+          "enforcement": "client_channel"
+        },
+        {
+          "metric": "api_calls_month",
+          "unit": "count",
+          "accounting": "monthly_counter",
+          "issued": {
+            "state": "not_applicable",
+            "value": null,
+            "reason": null
+          },
+          "used": {
+            "state": "unavailable",
+            "value": null,
+            "reason": null
+          },
+          "available": {
+            "state": "not_applicable",
+            "value": null,
+            "reason": null
+          },
+          "source_labels": [
+            "Личный пробный период"
+          ],
+          "enforcement": "server"
+        },
+        {
+          "metric": "team_seats",
+          "unit": "seats",
+          "accounting": "memberships",
+          "issued": {
+            "state": "finite",
+            "value": 3
+          },
+          "used": {
+            "state": "finite",
+            "value": 2
+          },
+          "available": {
+            "state": "finite",
+            "value": 1
+          },
+          "source_labels": [
+            "Ресурсы команды"
+          ]
+        }
+      ],
+      "diagnostics": {
+        "errors": []
+      },
+      "demo": {
+        "personal_trial": null,
+        "campaign": null
+      }
+    }
+  },
+  "multi_member": {
+    "session": {
+      "subject_id": "p",
+      "account_id": "a",
+      "tenant_id": "t",
+      "auth_method": "auth_session",
+      "auth_session_id": "s",
+      "entitlement_version": 3,
+      "account_type": "multi",
+      "account_plan": "starter",
+      "role": "external_user",
+      "membership_role": "member",
+      "plan_expires_at": "2026-12-30T09:00:00Z",
+      "auth_time": "2026-12-23T09:00:00Z",
+      "mfa_verified_at": null,
+      "capabilities": {
+        "can_run_baseline_models": true,
+        "can_tune_models": false,
+        "can_train_custom_models": false,
+        "can_save_history": false,
+        "can_use_api": false,
+        "can_upload_own_data": true,
+        "watermark_exports": true,
+        "restricted_stage_ids": [
+          "scenario",
+          "causal",
+          "decision",
+          "monitoring"
+        ],
+        "baseline_limits": {
+          "max_rows": 50000,
+          "max_folds": 3,
+          "max_horizon": 24,
+          "max_seasonal_period": 366,
+          "max_models": 3
+        },
+        "max_dataset_rows": 50000,
+        "max_api_calls_per_month": 0,
+        "max_analyses_total": 10,
+        "registry_version": "authz-registry/1",
+        "capabilities_version": 2,
+        "can_train_models": false,
+        "trial_days": 14
+      }
+    },
+    "overview": {
+      "schema_version": "personal_account.overview/1",
+      "observed_at": "2026-12-23T09:00:00Z",
+      "server_now": "2026-12-23T09:00:00Z",
+      "context": {
+        "subject_id": "p",
+        "account_id": "a",
+        "tenant_id": "t",
+        "account_type": "multi",
+        "membership_role": "member",
+        "entitlement_version": 3,
+        "plan": "starter"
+      },
+      "access_origin": {
+        "origin": "standard",
+        "source_label": "Ресурсы команды",
+        "starts_at": null,
+        "ends_at": null
+      },
+      "state": {
+        "account_active": true,
+        "can_operate": true,
+        "reasons": []
+      },
+      "session": {
+        "session_id": "s",
+        "issued_at": "2026-12-23T09:00:00Z",
+        "auth_time": "2026-12-23T09:00:00Z",
+        "last_seen_at": "2026-12-23T09:00:00Z",
+        "idle_expires_at": "2026-12-23T11:00:00Z",
+        "absolute_expires_at": "2026-12-23T21:00:00Z",
+        "timing_kind": "personal"
+      },
+      "capabilities": {
+        "can_run_baseline_models": true,
+        "can_tune_models": false,
+        "can_train_custom_models": false,
+        "can_save_history": false,
+        "can_use_api": false,
+        "can_upload_own_data": true,
+        "watermark_exports": true,
+        "restricted_stage_ids": [
+          "scenario",
+          "causal",
+          "decision",
+          "monitoring"
+        ],
+        "baseline_limits": {
+          "max_rows": 50000,
+          "max_folds": 3,
+          "max_horizon": 24,
+          "max_seasonal_period": 366,
+          "max_models": 3
+        },
+        "max_dataset_rows": 50000,
+        "max_api_calls_per_month": 0,
+        "max_analyses_total": 10
+      },
+      "resources": [
+        {
+          "metric": "compute_budget_cu",
+          "unit": "micro_cu",
+          "accounting": "wallet_and_budget_scopes",
+          "issued": {
+            "state": "finite",
+            "value": "9007199254740993000001",
+            "reason": null
+          },
+          "used": {
+            "state": "finite",
+            "value": "1",
+            "reason": null
+          },
+          "available": {
+            "state": "finite",
+            "value": "0",
+            "reason": null
+          },
+          "source_labels": [],
+          "enforcement": "server",
+          "reserved": {
+            "state": "finite",
+            "value": "2",
+            "reason": null
+          },
+          "bottleneck": {
+            "level": "shared",
+            "reason": "limited_by_shared_resource"
+          }
+        },
+        {
+          "metric": "researches",
+          "unit": "count",
+          "accounting": "lifetime_counter",
+          "issued": {
+            "state": "finite",
+            "value": 10,
+            "reason": null
+          },
+          "used": {
+            "state": "finite",
+            "value": 1,
+            "reason": null
+          },
+          "available": {
+            "state": "finite",
+            "value": 9,
+            "reason": null
+          },
+          "source_labels": [
+            "Личный пробный период"
+          ],
+          "enforcement": "server"
+        },
+        {
+          "metric": "concurrent_computations",
+          "unit": "slots",
+          "accounting": "concurrency_budget",
+          "issued": {
+            "state": "finite",
+            "value": 1,
+            "reason": null
+          },
+          "used": {
+            "state": "finite",
+            "value": 0,
+            "reason": null
+          },
+          "available": {
+            "state": "finite",
+            "value": 1,
+            "reason": null
+          },
+          "source_labels": [
+            "Личный пробный период"
+          ],
+          "enforcement": "server"
+        },
+        {
+          "metric": "dataset_rows",
+          "unit": "rows",
+          "accounting": "per_dataset_limit",
+          "issued": {
+            "state": "finite",
+            "value": 50000,
+            "reason": null
+          },
+          "used": {
+            "state": "unavailable",
+            "value": null,
+            "reason": "current_dataset_unknown"
+          },
+          "available": {
+            "state": "not_applicable",
+            "value": null,
+            "reason": "per_dataset_limit"
+          },
+          "period": null,
+          "source_labels": [],
+          "bottleneck": null,
+          "enforcement": "server"
+        },
+        {
+          "metric": "dataset_file_bytes",
+          "unit": "bytes",
+          "accounting": "upload_channel_limit",
+          "issued": {
+            "state": "finite",
+            "value": "4194304",
+            "reason": null
+          },
+          "used": {
+            "state": "unavailable",
+            "value": null,
+            "reason": "current_dataset_unknown"
+          },
+          "available": {
+            "state": "not_applicable",
+            "value": null,
+            "reason": "per_file_limit"
+          },
+          "period": null,
+          "source_labels": [
+            "Ограничение загрузки в веб-интерфейсе"
+          ],
+          "bottleneck": null,
+          "enforcement": "client_channel"
+        },
+        {
+          "metric": "api_calls_month",
+          "unit": "count",
+          "accounting": "monthly_counter",
+          "issued": {
+            "state": "not_applicable",
+            "value": null,
+            "reason": null
+          },
+          "used": {
+            "state": "unavailable",
+            "value": null,
+            "reason": null
+          },
+          "available": {
+            "state": "not_applicable",
+            "value": null,
+            "reason": null
+          },
+          "source_labels": [
+            "Личный пробный период"
+          ],
+          "enforcement": "server"
+        },
+        {
+          "metric": "team_seats",
+          "unit": "seats",
+          "accounting": "memberships",
+          "issued": {
+            "state": "finite",
+            "value": 3
+          },
+          "used": {
+            "state": "finite",
+            "value": 2
+          },
+          "available": {
+            "state": "finite",
+            "value": 1
+          },
+          "source_labels": [
+            "Ресурсы команды"
+          ]
+        }
+      ],
+      "diagnostics": {
+        "errors": []
+      },
+      "demo": {
+        "personal_trial": null,
+        "campaign": null
+      }
+    }
+  },
+  "trial": {
+    "session": {
+      "subject_id": "p",
+      "account_id": "a",
+      "tenant_id": "t",
+      "auth_method": "auth_session",
+      "auth_session_id": "s",
+      "entitlement_version": 3,
+      "account_type": "mono",
+      "account_plan": "starter",
+      "role": "external_user",
+      "membership_role": "owner",
+      "plan_expires_at": "2026-12-30T09:00:00Z",
+      "auth_time": "2026-12-23T09:00:00Z",
+      "mfa_verified_at": null,
+      "capabilities": {
+        "can_run_baseline_models": true,
+        "can_tune_models": false,
+        "can_train_custom_models": false,
+        "can_save_history": false,
+        "can_use_api": false,
+        "can_upload_own_data": true,
+        "watermark_exports": true,
+        "restricted_stage_ids": [
+          "scenario",
+          "causal",
+          "decision",
+          "monitoring"
+        ],
+        "baseline_limits": {
+          "max_rows": 50000,
+          "max_folds": 3,
+          "max_horizon": 24,
+          "max_seasonal_period": 366,
+          "max_models": 3
+        },
+        "max_dataset_rows": 50000,
+        "max_api_calls_per_month": 0,
+        "max_analyses_total": 10,
+        "registry_version": "authz-registry/1",
+        "capabilities_version": 2,
+        "can_train_models": false,
+        "trial_days": 14
+      }
+    },
+    "overview": {
+      "schema_version": "personal_account.overview/1",
+      "observed_at": "2026-12-23T09:00:00Z",
+      "server_now": "2026-12-23T09:00:00Z",
+      "context": {
+        "subject_id": "p",
+        "account_id": "a",
+        "tenant_id": "t",
+        "account_type": "mono",
+        "membership_role": "owner",
+        "entitlement_version": 3,
+        "plan": "starter"
+      },
+      "access_origin": {
+        "origin": "personal_trial",
+        "source_label": "Личный пробный период",
+        "starts_at": "2026-12-23T09:00:00Z",
+        "ends_at": "2026-12-30T09:00:00Z"
+      },
+      "state": {
+        "account_active": true,
+        "can_operate": true,
+        "reasons": []
+      },
+      "session": {
+        "session_id": "s",
+        "issued_at": "2026-12-23T09:00:00Z",
+        "auth_time": "2026-12-23T09:00:00Z",
+        "last_seen_at": "2026-12-23T09:00:00Z",
+        "idle_expires_at": "2026-12-23T11:00:00Z",
+        "absolute_expires_at": "2026-12-23T21:00:00Z",
+        "timing_kind": "personal"
+      },
+      "capabilities": {
+        "can_run_baseline_models": true,
+        "can_tune_models": false,
+        "can_train_custom_models": false,
+        "can_save_history": false,
+        "can_use_api": false,
+        "can_upload_own_data": true,
+        "watermark_exports": true,
+        "restricted_stage_ids": [
+          "scenario",
+          "causal",
+          "decision",
+          "monitoring"
+        ],
+        "baseline_limits": {
+          "max_rows": 50000,
+          "max_folds": 3,
+          "max_horizon": 24,
+          "max_seasonal_period": 366,
+          "max_models": 3
+        },
+        "max_dataset_rows": 50000,
+        "max_api_calls_per_month": 0,
+        "max_analyses_total": 10
+      },
+      "resources": [
+        {
+          "metric": "compute_budget_cu",
+          "unit": "micro_cu",
+          "accounting": "wallet_and_budget_scopes",
+          "issued": {
+            "state": "finite",
+            "value": "9007199254740993000001",
+            "reason": null
+          },
+          "used": {
+            "state": "finite",
+            "value": "1",
+            "reason": null
+          },
+          "available": {
+            "state": "finite",
+            "value": "0",
+            "reason": null
+          },
+          "source_labels": [
+            "Личный пробный период"
+          ],
+          "enforcement": "server",
+          "reserved": {
+            "state": "finite",
+            "value": "2",
+            "reason": null
+          },
+          "bottleneck": {
+            "level": "shared",
+            "reason": "limited_by_shared_resource"
+          }
+        },
+        {
+          "metric": "researches",
+          "unit": "count",
+          "accounting": "lifetime_counter",
+          "issued": {
+            "state": "finite",
+            "value": 10,
+            "reason": null
+          },
+          "used": {
+            "state": "finite",
+            "value": 1,
+            "reason": null
+          },
+          "available": {
+            "state": "finite",
+            "value": 9,
+            "reason": null
+          },
+          "source_labels": [
+            "Личный пробный период"
+          ],
+          "enforcement": "server"
+        },
+        {
+          "metric": "concurrent_computations",
+          "unit": "slots",
+          "accounting": "concurrency_budget",
+          "issued": {
+            "state": "finite",
+            "value": 1,
+            "reason": null
+          },
+          "used": {
+            "state": "finite",
+            "value": 0,
+            "reason": null
+          },
+          "available": {
+            "state": "finite",
+            "value": 1,
+            "reason": null
+          },
+          "source_labels": [
+            "Личный пробный период"
+          ],
+          "enforcement": "server"
+        },
+        {
+          "metric": "dataset_rows",
+          "unit": "rows",
+          "accounting": "per_dataset_limit",
+          "issued": {
+            "state": "finite",
+            "value": 50000,
+            "reason": null
+          },
+          "used": {
+            "state": "unavailable",
+            "value": null,
+            "reason": "current_dataset_unknown"
+          },
+          "available": {
+            "state": "not_applicable",
+            "value": null,
+            "reason": "per_dataset_limit"
+          },
+          "period": null,
+          "source_labels": [],
+          "bottleneck": null,
+          "enforcement": "server"
+        },
+        {
+          "metric": "dataset_file_bytes",
+          "unit": "bytes",
+          "accounting": "upload_channel_limit",
+          "issued": {
+            "state": "finite",
+            "value": "4194304",
+            "reason": null
+          },
+          "used": {
+            "state": "unavailable",
+            "value": null,
+            "reason": "current_dataset_unknown"
+          },
+          "available": {
+            "state": "not_applicable",
+            "value": null,
+            "reason": "per_file_limit"
+          },
+          "period": null,
+          "source_labels": [
+            "Ограничение загрузки в веб-интерфейсе"
+          ],
+          "bottleneck": null,
+          "enforcement": "client_channel"
+        },
+        {
+          "metric": "api_calls_month",
+          "unit": "count",
+          "accounting": "monthly_counter",
+          "issued": {
+            "state": "not_applicable",
+            "value": null,
+            "reason": null
+          },
+          "used": {
+            "state": "unavailable",
+            "value": null,
+            "reason": null
+          },
+          "available": {
+            "state": "not_applicable",
+            "value": null,
+            "reason": null
+          },
+          "source_labels": [
+            "Личный пробный период"
+          ],
+          "enforcement": "server"
+        }
+      ],
+      "diagnostics": {
+        "errors": []
+      },
+      "demo": {
+        "personal_trial": {
+          "state": "active",
+          "issued_at": "2026-12-23T09:00:00Z",
+          "expires_at": "2026-12-30T09:00:00Z"
+        },
+        "campaign": null
+      }
+    }
+  },
+  "campaign": {
+    "session": {
+      "subject_id": "p",
+      "account_id": "a",
+      "tenant_id": "t",
+      "auth_method": "auth_session",
+      "auth_session_id": "s",
+      "entitlement_version": 3,
+      "account_type": "mono",
+      "account_plan": "demo",
+      "role": "external_user",
+      "membership_role": "owner",
+      "plan_expires_at": "2026-12-30T09:00:00Z",
+      "auth_time": "2026-12-23T09:00:00Z",
+      "mfa_verified_at": null,
+      "capabilities": {
+        "can_run_baseline_models": true,
+        "can_tune_models": false,
+        "can_train_custom_models": false,
+        "can_save_history": false,
+        "can_use_api": false,
+        "can_upload_own_data": true,
+        "watermark_exports": true,
+        "restricted_stage_ids": [
+          "scenario",
+          "causal",
+          "decision",
+          "monitoring"
+        ],
+        "baseline_limits": {
+          "max_rows": 50000,
+          "max_folds": 3,
+          "max_horizon": 24,
+          "max_seasonal_period": 366,
+          "max_models": 3
+        },
+        "max_dataset_rows": 50000,
+        "max_api_calls_per_month": 0,
+        "max_analyses_total": 10,
+        "registry_version": "authz-registry/1",
+        "capabilities_version": 2,
+        "can_train_models": false,
+        "trial_days": 14
+      }
+    },
+    "overview": {
+      "schema_version": "personal_account.overview/1",
+      "observed_at": "2026-12-23T09:00:00Z",
+      "server_now": "2026-12-23T09:00:00Z",
+      "context": {
+        "subject_id": "p",
+        "account_id": "a",
+        "tenant_id": "t",
+        "account_type": "mono",
+        "membership_role": "owner",
+        "entitlement_version": 3,
+        "plan": "demo"
+      },
+      "access_origin": {
+        "origin": "campaign_demo",
+        "source_label": "Демо-кампания",
+        "starts_at": "2026-12-23T08:00:00Z",
+        "ends_at": "2026-12-23T10:00:00Z"
+      },
+      "state": {
+        "account_active": true,
+        "can_operate": true,
+        "reasons": []
+      },
+      "session": {
+        "session_id": "s",
+        "issued_at": "2026-12-23T09:00:00Z",
+        "auth_time": "2026-12-23T09:00:00Z",
+        "last_seen_at": "2026-12-23T09:00:00Z",
+        "idle_expires_at": "2026-12-23T09:15:00Z",
+        "absolute_expires_at": "2026-12-23T10:00:00Z",
+        "timing_kind": "demo"
+      },
+      "capabilities": {
+        "can_run_baseline_models": true,
+        "can_tune_models": false,
+        "can_train_custom_models": false,
+        "can_save_history": false,
+        "can_use_api": false,
+        "can_upload_own_data": true,
+        "watermark_exports": true,
+        "restricted_stage_ids": [
+          "scenario",
+          "causal",
+          "decision",
+          "monitoring"
+        ],
+        "baseline_limits": {
+          "max_rows": 50000,
+          "max_folds": 3,
+          "max_horizon": 24,
+          "max_seasonal_period": 366,
+          "max_models": 3
+        },
+        "max_dataset_rows": 50000,
+        "max_api_calls_per_month": 0,
+        "max_analyses_total": 10
+      },
+      "resources": [
+        {
+          "metric": "compute_budget_cu",
+          "unit": "micro_cu",
+          "accounting": "wallet_and_budget_scopes",
+          "issued": {
+            "state": "finite",
+            "value": "9007199254740993000001",
+            "reason": null
+          },
+          "used": {
+            "state": "finite",
+            "value": "1",
+            "reason": null
+          },
+          "available": {
+            "state": "finite",
+            "value": "0",
+            "reason": null
+          },
+          "source_labels": [
+            "Личный пробный период"
+          ],
+          "enforcement": "server",
+          "reserved": {
+            "state": "finite",
+            "value": "2",
+            "reason": null
+          },
+          "bottleneck": {
+            "level": "shared",
+            "reason": "limited_by_shared_resource"
+          }
+        },
+        {
+          "metric": "researches",
+          "unit": "count",
+          "accounting": "lifetime_counter",
+          "issued": {
+            "state": "finite",
+            "value": 10,
+            "reason": null
+          },
+          "used": {
+            "state": "finite",
+            "value": 1,
+            "reason": null
+          },
+          "available": {
+            "state": "finite",
+            "value": 9,
+            "reason": null
+          },
+          "source_labels": [
+            "Личный пробный период"
+          ],
+          "enforcement": "server"
+        },
+        {
+          "metric": "concurrent_computations",
+          "unit": "slots",
+          "accounting": "concurrency_budget",
+          "issued": {
+            "state": "finite",
+            "value": 1,
+            "reason": null
+          },
+          "used": {
+            "state": "finite",
+            "value": 0,
+            "reason": null
+          },
+          "available": {
+            "state": "finite",
+            "value": 1,
+            "reason": null
+          },
+          "source_labels": [
+            "Личный пробный период"
+          ],
+          "enforcement": "server"
+        },
+        {
+          "metric": "dataset_rows",
+          "unit": "rows",
+          "accounting": "per_dataset_limit",
+          "issued": {
+            "state": "finite",
+            "value": 50000,
+            "reason": null
+          },
+          "used": {
+            "state": "unavailable",
+            "value": null,
+            "reason": "current_dataset_unknown"
+          },
+          "available": {
+            "state": "not_applicable",
+            "value": null,
+            "reason": "per_dataset_limit"
+          },
+          "period": null,
+          "source_labels": [],
+          "bottleneck": null,
+          "enforcement": "server"
+        },
+        {
+          "metric": "dataset_file_bytes",
+          "unit": "bytes",
+          "accounting": "upload_channel_limit",
+          "issued": {
+            "state": "finite",
+            "value": "4194304",
+            "reason": null
+          },
+          "used": {
+            "state": "unavailable",
+            "value": null,
+            "reason": "current_dataset_unknown"
+          },
+          "available": {
+            "state": "not_applicable",
+            "value": null,
+            "reason": "per_file_limit"
+          },
+          "period": null,
+          "source_labels": [
+            "Ограничение загрузки в веб-интерфейсе"
+          ],
+          "bottleneck": null,
+          "enforcement": "client_channel"
+        },
+        {
+          "metric": "api_calls_month",
+          "unit": "count",
+          "accounting": "monthly_counter",
+          "issued": {
+            "state": "not_applicable",
+            "value": null,
+            "reason": null
+          },
+          "used": {
+            "state": "unavailable",
+            "value": null,
+            "reason": null
+          },
+          "available": {
+            "state": "not_applicable",
+            "value": null,
+            "reason": null
+          },
+          "source_labels": [
+            "Личный пробный период"
+          ],
+          "enforcement": "server"
+        },
+        {
+          "metric": "demo_requests",
+          "unit": "count",
+          "accounting": "demo_counter",
+          "issued": {
+            "state": "finite",
+            "value": 100
+          },
+          "used": {
+            "state": "finite",
+            "value": 1
+          },
+          "available": {
+            "state": "finite",
+            "value": 99
+          },
+          "source_labels": [
+            "Демо-кампания"
+          ]
+        }
+      ],
+      "diagnostics": {
+        "errors": []
+      },
+      "demo": {
+        "personal_trial": null,
+        "campaign": {
+          "issued_at": "2026-12-23T09:00:00Z",
+          "expires_at": "2026-12-23T10:00:00Z",
+          "campaign_starts_at": "2026-12-23T08:00:00Z",
+          "campaign_ends_at": "2026-12-23T20:00:00Z",
+          "retention_hours": 24,
+          "cleanup_not_before": "2026-12-24T10:00:00Z"
+        }
+      }
+    }
+  },
+  "superseded": {
+    "session": {
+      "subject_id": "p",
+      "account_id": "a",
+      "tenant_id": "t",
+      "auth_method": "auth_session",
+      "auth_session_id": "s",
+      "entitlement_version": 3,
+      "account_type": "mono",
+      "account_plan": "starter",
+      "role": "external_user",
+      "membership_role": "owner",
+      "plan_expires_at": "2026-12-30T09:00:00Z",
+      "auth_time": "2026-12-23T09:00:00Z",
+      "mfa_verified_at": null,
+      "capabilities": {
+        "can_run_baseline_models": true,
+        "can_tune_models": false,
+        "can_train_custom_models": false,
+        "can_save_history": false,
+        "can_use_api": false,
+        "can_upload_own_data": true,
+        "watermark_exports": true,
+        "restricted_stage_ids": [
+          "scenario",
+          "causal",
+          "decision",
+          "monitoring"
+        ],
+        "baseline_limits": {
+          "max_rows": 50000,
+          "max_folds": 3,
+          "max_horizon": 24,
+          "max_seasonal_period": 366,
+          "max_models": 3
+        },
+        "max_dataset_rows": 50000,
+        "max_api_calls_per_month": 0,
+        "max_analyses_total": 10,
+        "registry_version": "authz-registry/1",
+        "capabilities_version": 2,
+        "can_train_models": false,
+        "trial_days": 14
+      }
+    },
+    "overview": {
+      "schema_version": "personal_account.overview/1",
+      "observed_at": "2026-12-23T09:00:00Z",
+      "server_now": "2026-12-23T09:00:00Z",
+      "context": {
+        "subject_id": "p",
+        "account_id": "a",
+        "tenant_id": "t",
+        "account_type": "mono",
+        "membership_role": "owner",
+        "entitlement_version": 3,
+        "plan": "starter"
+      },
+      "access_origin": {
+        "origin": "personal_access_period",
+        "source_label": "Индивидуальный период доступа",
+        "starts_at": "2026-12-23T09:00:00Z",
+        "ends_at": "2026-12-30T09:00:00Z"
+      },
+      "state": {
+        "account_active": true,
+        "can_operate": true,
+        "reasons": []
+      },
+      "session": {
+        "session_id": "s",
+        "issued_at": "2026-12-23T09:00:00Z",
+        "auth_time": "2026-12-23T09:00:00Z",
+        "last_seen_at": "2026-12-23T09:00:00Z",
+        "idle_expires_at": "2026-12-23T11:00:00Z",
+        "absolute_expires_at": "2026-12-23T21:00:00Z",
+        "timing_kind": "personal"
+      },
+      "capabilities": {
+        "can_run_baseline_models": true,
+        "can_tune_models": false,
+        "can_train_custom_models": false,
+        "can_save_history": false,
+        "can_use_api": false,
+        "can_upload_own_data": true,
+        "watermark_exports": true,
+        "restricted_stage_ids": [
+          "scenario",
+          "causal",
+          "decision",
+          "monitoring"
+        ],
+        "baseline_limits": {
+          "max_rows": 50000,
+          "max_folds": 3,
+          "max_horizon": 24,
+          "max_seasonal_period": 366,
+          "max_models": 3
+        },
+        "max_dataset_rows": 50000,
+        "max_api_calls_per_month": 0,
+        "max_analyses_total": 10
+      },
+      "resources": [
+        {
+          "metric": "compute_budget_cu",
+          "unit": "micro_cu",
+          "accounting": "wallet_and_budget_scopes",
+          "issued": {
+            "state": "finite",
+            "value": "9007199254740993000001",
+            "reason": null
+          },
+          "used": {
+            "state": "finite",
+            "value": "1",
+            "reason": null
+          },
+          "available": {
+            "state": "finite",
+            "value": "0",
+            "reason": null
+          },
+          "source_labels": [
+            "Личный пробный период"
+          ],
+          "enforcement": "server",
+          "reserved": {
+            "state": "finite",
+            "value": "2",
+            "reason": null
+          },
+          "bottleneck": {
+            "level": "shared",
+            "reason": "limited_by_shared_resource"
+          }
+        },
+        {
+          "metric": "researches",
+          "unit": "count",
+          "accounting": "lifetime_counter",
+          "issued": {
+            "state": "finite",
+            "value": 10,
+            "reason": null
+          },
+          "used": {
+            "state": "finite",
+            "value": 1,
+            "reason": null
+          },
+          "available": {
+            "state": "finite",
+            "value": 9,
+            "reason": null
+          },
+          "source_labels": [
+            "Личный пробный период"
+          ],
+          "enforcement": "server"
+        },
+        {
+          "metric": "concurrent_computations",
+          "unit": "slots",
+          "accounting": "concurrency_budget",
+          "issued": {
+            "state": "finite",
+            "value": 1,
+            "reason": null
+          },
+          "used": {
+            "state": "finite",
+            "value": 0,
+            "reason": null
+          },
+          "available": {
+            "state": "finite",
+            "value": 1,
+            "reason": null
+          },
+          "source_labels": [
+            "Личный пробный период"
+          ],
+          "enforcement": "server"
+        },
+        {
+          "metric": "dataset_rows",
+          "unit": "rows",
+          "accounting": "per_dataset_limit",
+          "issued": {
+            "state": "finite",
+            "value": 50000,
+            "reason": null
+          },
+          "used": {
+            "state": "unavailable",
+            "value": null,
+            "reason": "current_dataset_unknown"
+          },
+          "available": {
+            "state": "not_applicable",
+            "value": null,
+            "reason": "per_dataset_limit"
+          },
+          "period": null,
+          "source_labels": [],
+          "bottleneck": null,
+          "enforcement": "server"
+        },
+        {
+          "metric": "dataset_file_bytes",
+          "unit": "bytes",
+          "accounting": "upload_channel_limit",
+          "issued": {
+            "state": "finite",
+            "value": "4194304",
+            "reason": null
+          },
+          "used": {
+            "state": "unavailable",
+            "value": null,
+            "reason": "current_dataset_unknown"
+          },
+          "available": {
+            "state": "not_applicable",
+            "value": null,
+            "reason": "per_file_limit"
+          },
+          "period": null,
+          "source_labels": [
+            "Ограничение загрузки в веб-интерфейсе"
+          ],
+          "bottleneck": null,
+          "enforcement": "client_channel"
+        },
+        {
+          "metric": "api_calls_month",
+          "unit": "count",
+          "accounting": "monthly_counter",
+          "issued": {
+            "state": "not_applicable",
+            "value": null,
+            "reason": null
+          },
+          "used": {
+            "state": "unavailable",
+            "value": null,
+            "reason": null
+          },
+          "available": {
+            "state": "not_applicable",
+            "value": null,
+            "reason": null
+          },
+          "source_labels": [
+            "Личный пробный период"
+          ],
+          "enforcement": "server"
+        }
+      ],
+      "diagnostics": {
+        "errors": []
+      },
+      "demo": {
+        "personal_trial": {
+          "state": "superseded",
+          "issued_at": "2026-12-23T09:00:00Z",
+          "expires_at": "2026-12-30T09:00:00Z"
+        },
+        "campaign": null
+      }
+    }
+  }
+}

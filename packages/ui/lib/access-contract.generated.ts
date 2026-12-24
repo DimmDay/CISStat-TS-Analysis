@@ -98,6 +98,15 @@ export type BudgetVersionDTO = {
   version: number;
 };
 
+export type CampaignDemoProjectionDTO = {
+  issued_at: string;
+  expires_at: string;
+  campaign_starts_at: string;
+  campaign_ends_at: string;
+  retention_hours: number;
+  cleanup_not_before: string;
+};
+
 export type CapabilitiesDTO = {
   registry_version: "authz-registry/1";
   capabilities_version: 2;
@@ -130,6 +139,11 @@ export type CapabilitiesBlockDTO = {
   max_dataset_rows?: number | null;
   max_api_calls_per_month?: number | null;
   max_analyses_total?: number | null;
+};
+
+export type DemoProjectionDTO = {
+  personal_trial?: PersonalTrialProjectionDTO | null;
+  campaign?: CampaignDemoProjectionDTO | null;
 };
 
 export type DiagnosticAccountDTO = {
@@ -423,6 +437,7 @@ export type PersonalAccountOverviewDTO = {
   capabilities: CapabilitiesBlockDTO;
   resources: Array<MetricRowDTO>;
   diagnostics: DiagnosticsDTO;
+  demo?: DemoProjectionDTO | null;
 };
 
 export type PersonalAccountRunsDTO = {
@@ -442,6 +457,12 @@ export type PersonalPolicyDTO = {
   plan: "starter" | "professional" | "enterprise";
   limits: NumericLimitsDTO;
   concurrency: number;
+};
+
+export type PersonalTrialProjectionDTO = {
+  state: "active" | "ended" | "superseded";
+  issued_at: string;
+  expires_at: string;
 };
 
 export type ProfileContextRequestDTO = {

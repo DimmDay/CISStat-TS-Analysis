@@ -483,7 +483,7 @@
    ]
   },
   "account.personal.read": {
-   "observed": "PA-02 user service READ over the PA-01 no-touch readers: personal opaque auth_session only, x-api-key/authorization rejected before any lookup, origin/fetch-site policy like the account family, SafeAuthRoute uniform error envelope and private,no-store on every response. overview/runs answer the PA-01 wire contracts from one READ ONLY REPEATABLE READ snapshot (server time, no counters, no locks, no DDL); runs is account+tenant scoped keyset paging capped 1..50 (page default 20) with the cursor bound to account/tenant/status and uniform 404 invalid_request on tampering; the science pointer cookie is a raw read-only hint that never provisions a session. PA-03 MONO UI consumes overview through the existing first-party transport with schema/context fencing, no background polling and local monotonic clocks; ADMIN never requests this reader.",
+   "observed": "PA-02 user service READ over the PA-01 no-touch readers: personal opaque auth_session only, x-api-key/authorization rejected before any lookup, origin/fetch-site policy like the account family, SafeAuthRoute uniform error envelope and private,no-store on every response. overview/runs answer the PA-01 wire contracts from one READ ONLY REPEATABLE READ snapshot (server time, no counters, no locks, no DDL); runs is account+tenant scoped keyset paging capped 1..50 (page default 20) with the cursor bound to account/tenant/status and uniform 404 invalid_request on tampering; the science pointer cookie is a raw read-only hint that never provisions a session. PA-03 MONO UI consumes overview through the existing first-party transport with schema/context fencing, no background polling and local monotonic clocks; ADMIN never requests this reader. PA-04 reuses this snapshot for MULTI and two demo cards; additive optional current-account demo projection has stored trial state and own campaign/grant/retention timestamps only. No credentials, campaign identities or other participants are projected. Same repeatable-read/no-touch transaction; canonical decimal string bytes are preserved and per-item limits are not remaining storage. Finite own analysis budgets work without a plan-level ceiling.",
    "target": "Same no-touch first-party projection for user cabinet; no ADMIN routes, no programmatic API/API-quota accounting, no cross-account reads or response caching.",
    "follow_up": [
     "AUTH-CERT"
@@ -496,7 +496,7 @@
    ]
   },
   "account.team": {
-   "observed": "AUTH-17 personal opaque session/current membership; OWNER commands with CAS/idempotency/mandatory audit. Recipient target binding and atomic seat admission; Account switch rotates SID without extending lifetime. Seat confirmation is trusted operator only; no browser purchase flag. PA-03: passwordless/email/OIDC select reuses credential-less issuance while preserving family, absolute expiry, auth_time, epoch and MFA proof in the same transaction. Both /account pages use a guest-safe three-tab shell for users; ADMIN keeps legacy AccountScreen. Tabs are fragments and never select an Account; explicit confirmed select still uses the same protected POST.",
+   "observed": "AUTH-17 personal opaque session/current membership; OWNER commands with CAS/idempotency/mandatory audit. Recipient target binding and atomic seat admission; Account switch rotates SID without extending lifetime. Seat confirmation is trusted operator only; no browser purchase flag. PA-03: passwordless/email/OIDC select reuses credential-less issuance while preserving family, absolute expiry, auth_time, epoch and MFA proof in the same transaction. Both /account pages use a guest-safe three-tab shell for users; ADMIN keeps legacy AccountScreen. Tabs are fragments and never select an Account; explicit confirmed select still uses the same protected POST. PA-04 cabinet actions reuse existing handlers; user detail has an AuthSession context fence and MEMBER reduction, no extra list read. OWNER commercial MULTI retains sandbox billing and wallet source/ledger details without a second aggregate balance. ADMIN default presentation unchanged. Cabinet team and financial action completion refresh the same overview; controls/one-time invite codes stay mounted during resource refresh. Legacy ADMIN choices/detail are still published together after generation checks. The shared select/demo completion helper now forces document reload on /account (fragment replaceState + reload), because fragment assign alone does not clear AppShell caches.",
    "target": "One current Account/tenant, no admin bypass or demo team management; last OWNER/capacity/replay protected; provider saga AUTH-18.",
    "follow_up": [
     "AUTH-18",
@@ -10114,6 +10114,7 @@
   "packages/ui/components/DatasetViewEditor.tsx",
   "packages/ui/components/DbConnectionForm.tsx",
   "packages/ui/components/DecompositionSeriesChart.test.tsx",
+  "packages/ui/components/DemoAccountPanel.tsx",
   "packages/ui/components/DemoCampaignAdmin.tsx",
   "packages/ui/components/DemoEntry.tsx",
   "packages/ui/components/DemoLanding.tsx",
@@ -10197,6 +10198,8 @@
   "packages/ui/components/modeling-png.test.tsx",
   "packages/ui/components/pa00-account-baseline.test.tsx",
   "packages/ui/components/pa03-personal-account.test.tsx",
+  "packages/ui/components/pa04-projection.test.tsx",
+  "packages/ui/components/pa04-wallet.test.tsx",
   "packages/ui/components/personal-demo.test.tsx",
   "packages/ui/components/preprocessing-tabs.test.tsx",
   "packages/ui/components/scientific/FigureFrame.test.tsx",
@@ -10373,6 +10376,8 @@
   "scripts/pa02/verify_postgres.py",
   "scripts/pa03/run_local_postgres.py",
   "scripts/pa03/verify_ui.cjs",
+  "scripts/pa04/run_local_postgres.py",
+  "scripts/pa04/verify_ui.cjs",
   "scripts/personal_demo/manage.py",
   "scripts/personal_demo/migrate.py",
   "scripts/personal_demo/requirements.txt",
@@ -10507,6 +10512,8 @@
   "tests/fixtures/pa00/admin-ui.json",
   "tests/fixtures/pa00/baseline.json",
   "tests/fixtures/pa03/mono.json",
+  "tests/fixtures/pa04/browser.json",
+  "tests/fixtures/pa04/metric_rows.json",
   "tests/fixtures/pgv_png_ssr/upload.chart.series.json",
   "tests/fixtures/pgv_png_ssr/upload.distribution.histogram.json",
   "tests/fixtures/pgv_png_ssr/upload.overview.tech_table.json",
@@ -10527,6 +10534,7 @@
   "tests/integration/test_auth17_team.py",
   "tests/integration/test_auth18_saga.py",
   "tests/integration/test_auth19_pa03_select.py",
+  "tests/integration/test_auth19_pa04_projection.py",
   "tests/integration/test_auth21_wallet.py",
   "tests/integration/test_auth22_topups.py",
   "tests/integration/test_pa00_baseline.py",
@@ -10566,6 +10574,7 @@
   "tests/unit/test_auth19_pa00_baseline.py",
   "tests/unit/test_auth19_pa01_contracts.py",
   "tests/unit/test_auth19_pa02_http.py",
+  "tests/unit/test_auth19_pa04_projection.py",
   "tests/unit/test_auth19_routes.py",
   "tests/unit/test_auth21_wallet.py",
   "tests/unit/test_auth22_topups.py",

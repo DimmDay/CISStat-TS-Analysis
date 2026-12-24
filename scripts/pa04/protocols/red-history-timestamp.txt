@@ -1,0 +1,270 @@
+FAIL packages/ui/components/pa04-projection.test.tsx (12.585 s)
+  ● superseded trial is history and never a second active resource table
+
+    TestingLibraryElementError: Unable to find an element with the text: /^Обновлено на сервере:/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"mx-auto min-w-0 max-w-5xl space-y-5 p-4 text-neutral-900 sm:p-6"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"max-w-full overflow-x-auto pb-2"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"Режим доступа"[39m
+              [33mclass[39m=[32m"inline-grid w-max grid-flow-col auto-cols-fr gap-2"[39m
+              [33mrole[39m=[32m"tablist"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"pa-panel"[39m
+                [33maria-selected[39m=[32m"false"[39m
+                [33mclass[39m=[32m"h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-neutral-100 text-neutral-700 hover:bg-neutral-200"[39m
+                [33mid[39m=[32m"pa-tab-mono"[39m
+                [33mrole[39m=[32m"tab"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mЛичный кабинет[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"pa-panel"[39m
+                [33maria-selected[39m=[32m"false"[39m
+                [33mclass[39m=[32m"h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-neutral-100 text-neutral-700 hover:bg-neutral-200"[39m
+                [33mid[39m=[32m"pa-tab-multi"[39m
+                [33mrole[39m=[32m"tab"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mКомандная работа[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"pa-panel"[39m
+                [33maria-selected[39m=[32m"true"[39m
+                [33mclass[39m=[32m"h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-brand text-white"[39m
+                [33mid[39m=[32m"pa-tab-demo"[39m
+                [33mrole[39m=[32m"tab"[39m
+                [33mtabindex[39m=[32m"0"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mДемо-режим[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-labelledby[39m=[32m"pa-tab-demo"[39m
+            [33mclass[39m=[32m"min-w-0 space-y-5"[39m
+            [33mid[39m=[32m"pa-panel"[39m
+            [33mrole[39m=[32m"tabpanel"[39m
+            [33mtabindex[39m=[32m"0"[39m
+          [36m>[39m
+            [36m<h1[39m
+              [33mclass[39m=[32m"break-words text-xl font-semibold sm:text-2xl"[39m
+            [36m>[39m
+              [0mДемонстрационный доступ[0m
+            [36m</h1>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"rounded border border-neutral-300 px-3 py-2 text-sm"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mОбновить ресурсы[0m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"space-y-5"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"grid min-w-0 gap-4 lg:grid-cols-2"[39m
+              [36m>[39m
+                [36m<section[39m
+                  [33maria-labelledby[39m=[32m"pa-personal-demo"[39m
+                  [33mclass[39m=[32m"min-w-0 space-y-3 rounded-xl border border-neutral-200 bg-white p-4"[39m
+                [36m>[39m
+                  [36m<h2[39m
+                    [33mclass[39m=[32m"text-xl font-semibold"[39m
+                    [33mid[39m=[32m"pa-personal-demo"[39m
+                  [36m>[39m
+                    [0mЛичный пробный MONO[0m
+                  [36m</h2>[39m
+                  [36m<p>[39m
+                    [0mЛичная проба — завершённый источник истории. Сейчас действует новый период доступа.[0m
+                  [36m</p>[39m
+                  [36m<p>[39m
+                    [0mПериод личной пробы: [0m
+                    [0m23.12.2026, 09:00:00 UTC[0m
+                    [0m —[0m
+                    [0m [0m
+                    [0m30.12.2026, 09:00:00 UTC[0m
+                    [0m.[0m
+                  [36m</p>[39m
+                  [36m<p>[39m
+                    [0mТот же личный аккаунт и бюджет, что в «Личном кабинете».[0m
+                    [0mПовторный вход не обнуляет расход и не выдаёт новую пробу.[0m
+                  [36m</p>[39m
+                  [36m<button[39m
+                    [33mclass[39m=[32m"underline"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [0mОткрыть личный кабинет[0m
+                  [36m</button>[39m
+                [36m</section>[39m
+                [36m<section[39m
+                  [33maria-labelledby[39m=[32m"pa-campaign-demo"[39m
+                  [33mclass[39m=[32m"min-w-0 space-y-3 rounded-xl border border-neutral-200 bg-white p-4"[39m
+                [36m>[39m
+                  [36m<h2[39m
+                    [33mclass[39m=[32m"text-xl font-semibold"[39m
+                    [33mid[39m=[32m"pa-campaign-demo"[39m
+                  [36m>[39m
+                    [0mУчастник демо-кампании[0m
+                  [36m</h2>[39m
+                  [36m<p>[39m
+                    [0mАктивный демонстрационный доступ не выбран. Каждый участник кампании работает в отдельном временном аккаунте.[0m
+                  [36m</p>[39m
+                  [36m<details>[39m
+                    [36m<summary[39m
+                      [33mclass[39m=[32m"cursor-pointer"[39m
+                    [36m>[39m
+                      [0mВойти или продолжить демо-кампанию[0m
+                    [36m</summary>[39m
+                    [36m<section[39m
+                      [33maria-label[39m=[32m"Вход в демо-режим"[39m
+                      [33mclass[39m=[32m"mx-auto max-w-lg space-y-4 rounded-xl border border-neutral-200 bg-white p-6 text-neutral-900"[39m
+                    [36m>[39m
+                      [36m<p[39m
+                        [33mclass[39m=[32m"text-sm text-neutral-600"[39m
+                      [36m>[39m
+                        [0mКаждый участник работает в отдельном временном пространстве. Время и лимиты задаёт кампания. Повторный вход сохраняет прежний срок и расход. Постоянная история не включена.[0m
+                      [36m</p>[39m
+                      [36m<form[39m
+                        [33maria-label[39m=[32m"Вход в кампанию организатора"[39m
+                        [33mclass[39m=[32m"space-y-3 border-t border-neutral-200 pt-4"[39m
+                      [36m>[39m
+                        [36m<p[39m
+                          [33mclass[39m=[32m"text-sm font-medium text-neutral-700"[39m
+                        [36m>[39m
+                          [0mВход в кампанию организатора[0m
+                        [36m</p>[39m
+                        [36m<label[39m
+                          [33mclass[39m=[32m"block"[39m
+                        [36m>[39m
+                          [0mЛогин кампании[0m
+                          [36m<input[39m
+                            [33mautocomplete[39m=[32m"username"[39m
+                            [33mclass[39m=[32m"block w-full rounded border p-2"[39m
+                            [33mmaxlength[39m=[32m"128"[39m
+                            [33mrequired[39m=[32m""[39m
+                            [33mvalue[39m=[32m""[39m
+                          [36m/>[39m
+                        [36m</label>[39m
+                        [36m<label[39m
+                          [33mclass[39m=[32m"block"[39m
+                        [36m>[39m
+                          [0mПароль кампании[0m
+                          [36m<input[39m
+                            [33mautocomplete[39m=[32m"current-password"[39m
+                            [33mclass[39m=[32m"block w-full rounded border p-2"[39m
+                            [33mmaxlength[39m=[32m"1024"[39m
+                            [33mrequired[39m=[32m""[39m
+                            [33mtype[39m=[32m"password"[39m
+                            [33mvalue[39m=[32m""[39m
+                          [36m/>[39m
+                        [36m</label>[39m
+                        [36m<label[39m
+                          [33mclass[39m=[32m"block"[39m
+                        [36m>[39m
+                          [0mКод участника (если выдан)[0m
+                          [36m<input[39m
+                            [33mautocomplete[39m=[32m"off"[39m
+                            [33mclass[39m=[32m"block w-full rounded border p-2"[39m
+                            [33mmaxlength[39m=[32m"64"[39m
+                            [33mvalue[39m=[32m""[39m
+                          [36m/>[39m
+                        [36m</label>[39m
+                        [36m<button[39m
+                          [33mclass[39m=[32m"rounded bg-brand px-4 py-2 text-white"[39m
+                        [36m>[39m
+                          [0mВойти в кампанию[0m
+                        [36m</button>[39m
+                      [36m</form>[39m
+                      [36m<button[39m
+                        [33mclass[39m=[32m"underline"[39m
+                      [36m>[39m
+                        [0mПродолжить свой демо-доступ[0m
+                      [36m</button>[39m
+                      [36m<p[39m
+                        [33mclass[39m=[32m"text-sm"[39m
+                      [36m>[39m
+                        [36m<a[39m
+                          [33mclass[39m=[32m"underline"[39m
+                          [33mhref[39m=[32m"/login"[39m
+                        [36m>[39m
+                          [0mЛичный вход[0m
+                        [36m</a>[39m
+                        [0m [0m
+                        [0m·[0m
+                        [0m [0m
+                        [36m<a[39m
+                          [33mclass[39m=[32m"underline"[39m
+                          [33mhref[39m=[32m"/"[39m
+                        [36m>[39m
+                          [0mНа главную[0m
+                        [36m</a>[39m
+                      [36m</p>[39m
+                      [36m<p[39m
+                        [33mclass[39m=[32m"text-xs text-neutral-500"[39m
+                      [36m>[39m
+                        [0mДля общего компьютера завершите вход перед передачей следующему посетителю. Удаление cookie не устанавливает личность человека; общий срок и лимит кампании сохраняются.[0m
+                      [36m</p>[39m
+                    [36m</section>[39m
+                  [36m</details>[39m
+                  [36m<a[39m
+                    [33mclass[39m=[32m"block underline"[39m
+                    [33mhref[39m=[32m"/demo"[39m
+                    [33mtarget[39m=[32m"_top"[39m
+                  [36m>[39m
+                    [0mОткрыть демо[0m
+                  [36m</a>[39m
+                [36m</section>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<footer[39m
+            [33mclass[39m=[32m"space-y-2 border-t border-neutral-200 pt-4 text-sm"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"mr-4 underline"[39m
+              [33mhref[39m=[32m"/login?return_to=%2Faccount"[39m
+              [33mtarget[39m=[32m"_top"[39m
+            [36m>[39m
+              [0mВход и безопасность[0m
+            [36m</a>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"underline"[39m
+            [36m>[39m
+              [0mВыйти[0m
+            [36m</button>[39m
+          [36m</footer>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      330 |   await screen.findByText(/Личная проба — завершённый источник истории/);
+      331 |   expect(screen.queryByRole("table")).not.toBeInTheDocument();
+    > 332 |   expect(screen.getByText(/^Обновлено на сервере:/)).toBeInTheDocument();
+          |                 ^
+      333 |   expect(read).toHaveBeenCalledTimes(1);
+      334 |   expect(demo).not.toHaveBeenCalled();
+      335 | });
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (packages/ui/components/pa04-projection.test.tsx:332:17)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 16 skipped, 17 total
+Snapshots:   0 total
+Time:        13.479 s
+Ran all test suites matching packages/ui/components/pa04-projection.test.tsx with tests matching "superseded trial".

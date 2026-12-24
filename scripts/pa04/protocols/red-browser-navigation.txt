@@ -1,0 +1,4 @@
+page.waitForRequest: Timeout 30000ms exceeded while waiting for event "request"
+    at /workspace/scratch/ee33d8243e8c/pa04-repo/scripts/pa04/verify_ui.cjs:593:33 {
+  name: 'TimeoutError'
+}

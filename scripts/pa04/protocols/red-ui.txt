@@ -1,0 +1,1257 @@
+FAIL packages/ui/components/pa04-projection.test.tsx (17.56 s)
+  ● MULTI shares resource projection and seats in both shells
+
+    Unable to find role="table" and name "Ресурсы аккаунта"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"mx-auto min-w-0 max-w-5xl space-y-5 p-4 text-neutral-900 sm:p-6"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"max-w-full overflow-x-auto pb-2"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"Режим доступа"[39m
+              [33mclass[39m=[32m"inline-grid w-max grid-flow-col auto-cols-fr gap-2"[39m
+              [33mrole[39m=[32m"tablist"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"pa-panel"[39m
+                [33maria-selected[39m=[32m"false"[39m
+                [33mclass[39m=[32m"h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-neutral-100 text-neutral-700 hover:bg-neutral-200"[39m
+                [33mid[39m=[32m"pa-tab-mono"[39m
+                [33mrole[39m=[32m"tab"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mЛичный кабинет[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"pa-panel"[39m
+                [33maria-selected[39m=[32m"true"[39m
+                [33mclass[39m=[32m"h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-brand text-white"[39m
+                [33mid[39m=[32m"pa-tab-multi"[39m
+                [33mrole[39m=[32m"tab"[39m
+                [33mtabindex[39m=[32m"0"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mКомандная работа[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"pa-panel"[39m
+                [33maria-selected[39m=[32m"false"[39m
+                [33mclass[39m=[32m"h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-neutral-100 text-neutral-700 hover:bg-neutral-200"[39m
+                [33mid[39m=[32m"pa-tab-demo"[39m
+                [33mrole[39m=[32m"tab"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mДемо-режим[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-labelledby[39m=[32m"pa-tab-multi"[39m
+            [33mclass[39m=[32m"min-w-0 space-y-5"[39m
+            [33mid[39m=[32m"pa-panel"[39m
+            [33mrole[39m=[32m"tabpanel"[39m
+            [33mtabindex[39m=[32m"0"[39m
+          [36m>[39m
+            [36m<h1[39m
+              [33mclass[39m=[32m"text-2xl font-semibold"[39m
+            [36m>[39m
+              [0mMULTI-доступ[0m
+            [36m</h1>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"rounded border border-neutral-300 px-3 py-2 text-sm"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mОбновить ресурсы[0m
+            [36m</button>[39m
+            [36m<p>[39m
+              [0mРесурсы команды[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm"[39m
+            [36m>[39m
+              [0mТариф: [0m
+              [0mstarter[0m
+              [0m. Роль:[0m
+              [0m [0m
+              [0mвладелец[0m
+              [0m. Доступ: [0m
+              [0mактивен[0m
+              [0m.[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm text-neutral-600"[39m
+            [36m>[39m
+              [0mОбновлено на сервере: [0m
+              [0m23.12.2026, 09:00:00 UTC[0m
+            [36m</p>[39m
+            [36m<p>[39m
+              [0mРесурсы команды общие для выбранного аккаунта. Управление доступно ниже.[0m
+            [36m</p>[39m
+            [36m<details[39m
+              [33mclass[39m=[32m"rounded border border-neutral-200 p-3"[39m
+            [36m>[39m
+              [36m<summary[39m
+                [33mclass[39m=[32m"cursor-pointer font-medium"[39m
+              [36m>[39m
+                [0mДругие аккаунты этого режима[0m
+              [36m</summary>[39m
+            [36m</details>[39m
+            [36m<details[39m
+              [33mclass[39m=[32m"rounded border border-neutral-200 p-3"[39m
+            [36m>[39m
+              [36m<summary[39m
+                [33mclass[39m=[32m"cursor-pointer font-medium"[39m
+              [36m>[39m
+                [0mУправление аккаунтом и приглашениями[0m
+              [36m</summary>[39m
+            [36m</details>[39m
+            [36m<details[39m
+              [33mclass[39m=[32m"text-sm"[39m
+            [36m>[39m
+              [36m<summary>[39m
+                [0mДанные для поддержки[0m
+              [36m</summary>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"break-all"[39m
+              [36m>[39m
+                [0mAccount: [0m
+                [0ma[0m
+                [0m; версия:[0m
+                [0m [0m
+                [0m3[0m
+              [36m</p>[39m
+            [36m</details>[39m
+          [36m</div>[39m
+          [36m<footer[39m
+            [33mclass[39m=[32m"space-y-2 border-t border-neutral-200 pt-4 text-sm"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"mr-4 underline"[39m
+              [33mhref[39m=[32m"/login?return_to=%2Faccount"[39m
+              [33mtarget[39m=[32m"_top"[39m
+            [36m>[39m
+              [0mВход и безопасность[0m
+            [36m</a>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"underline"[39m
+            [36m>[39m
+              [0mВыйти[0m
+            [36m</button>[39m
+          [36m</footer>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      35 | }
+      36 | function openManagement(){const summary=screen.getByText('Управление командой');const details=summary.parentElement as HTMLDetailsElement;details.open=true;fireEvent(details,new Event('toggle'));}
+    > 37 | test.each([Standalone,Embedded])('MULTI shares resource projection and seats in both shells',async Page=>{multi();render(<Page/>);await screen.findByRole('table',{name:'Ресурсы аккаунта'});expect(screen.getByRole('heading',{name:'MULTI-доступ'})).toBeInTheDocument();expect(screen.getByRole('rowheader',{name:/Места команды/})).toBeInTheDocument();expect(read).toHaveBeenCalledTimes(1);expect(team).not.toHaveBeenCalled();});
+         |                                                                                                                                                ^
+      38 | test('OWNER controls keep handlers; MEMBER never gets finance or colleague catalog',async()=>{
+      39 |  multi();const {unmount}=render(<Standalone/>);await screen.findByRole('table');openManagement();await screen.findByText('Тестовая оплата мест');expect(screen.getByText('Кошелёк: details')).toBeInTheDocument();expect(screen.getByText('Покупка CU')).toBeInTheDocument();unmount();
+      40 |  multi('member');render(<Standalone/>);await screen.findByRole('table');openManagement();await screen.findByRole('heading',{name:'Участники'});
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at packages/ui/components/pa04-projection.test.tsx:37:144
+
+  ● MULTI shares resource projection and seats in both shells
+
+    Unable to find role="table" and name "Ресурсы аккаунта"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"mx-auto min-w-0 max-w-5xl space-y-5 p-4 text-neutral-900 sm:p-6"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"max-w-full overflow-x-auto pb-2"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"Режим доступа"[39m
+              [33mclass[39m=[32m"inline-grid w-max grid-flow-col auto-cols-fr gap-2"[39m
+              [33mrole[39m=[32m"tablist"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"pa-panel"[39m
+                [33maria-selected[39m=[32m"false"[39m
+                [33mclass[39m=[32m"h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-neutral-100 text-neutral-700 hover:bg-neutral-200"[39m
+                [33mid[39m=[32m"pa-tab-mono"[39m
+                [33mrole[39m=[32m"tab"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mЛичный кабинет[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"pa-panel"[39m
+                [33maria-selected[39m=[32m"true"[39m
+                [33mclass[39m=[32m"h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-brand text-white"[39m
+                [33mid[39m=[32m"pa-tab-multi"[39m
+                [33mrole[39m=[32m"tab"[39m
+                [33mtabindex[39m=[32m"0"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mКомандная работа[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"pa-panel"[39m
+                [33maria-selected[39m=[32m"false"[39m
+                [33mclass[39m=[32m"h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-neutral-100 text-neutral-700 hover:bg-neutral-200"[39m
+                [33mid[39m=[32m"pa-tab-demo"[39m
+                [33mrole[39m=[32m"tab"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mДемо-режим[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-labelledby[39m=[32m"pa-tab-multi"[39m
+            [33mclass[39m=[32m"min-w-0 space-y-5"[39m
+            [33mid[39m=[32m"pa-panel"[39m
+            [33mrole[39m=[32m"tabpanel"[39m
+            [33mtabindex[39m=[32m"0"[39m
+          [36m>[39m
+            [36m<h1[39m
+              [33mclass[39m=[32m"text-2xl font-semibold"[39m
+            [36m>[39m
+              [0mMULTI-доступ[0m
+            [36m</h1>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"rounded border border-neutral-300 px-3 py-2 text-sm"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mОбновить ресурсы[0m
+            [36m</button>[39m
+            [36m<p>[39m
+              [0mРесурсы команды[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm"[39m
+            [36m>[39m
+              [0mТариф: [0m
+              [0mstarter[0m
+              [0m. Роль:[0m
+              [0m [0m
+              [0mвладелец[0m
+              [0m. Доступ: [0m
+              [0mактивен[0m
+              [0m.[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm text-neutral-600"[39m
+            [36m>[39m
+              [0mОбновлено на сервере: [0m
+              [0m23.12.2026, 09:00:00 UTC[0m
+            [36m</p>[39m
+            [36m<p>[39m
+              [0mРесурсы команды общие для выбранного аккаунта. Управление доступно ниже.[0m
+            [36m</p>[39m
+            [36m<details[39m
+              [33mclass[39m=[32m"rounded border border-neutral-200 p-3"[39m
+            [36m>[39m
+              [36m<summary[39m
+                [33mclass[39m=[32m"cursor-pointer font-medium"[39m
+              [36m>[39m
+                [0mДругие аккаунты этого режима[0m
+              [36m</summary>[39m
+            [36m</details>[39m
+            [36m<details[39m
+              [33mclass[39m=[32m"rounded border border-neutral-200 p-3"[39m
+            [36m>[39m
+              [36m<summary[39m
+                [33mclass[39m=[32m"cursor-pointer font-medium"[39m
+              [36m>[39m
+                [0mУправление аккаунтом и приглашениями[0m
+              [36m</summary>[39m
+            [36m</details>[39m
+            [36m<details[39m
+              [33mclass[39m=[32m"text-sm"[39m
+            [36m>[39m
+              [36m<summary>[39m
+                [0mДанные для поддержки[0m
+              [36m</summary>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"break-all"[39m
+              [36m>[39m
+                [0mAccount: [0m
+                [0ma[0m
+                [0m; версия:[0m
+                [0m [0m
+                [0m3[0m
+              [36m</p>[39m
+            [36m</details>[39m
+          [36m</div>[39m
+          [36m<footer[39m
+            [33mclass[39m=[32m"space-y-2 border-t border-neutral-200 pt-4 text-sm"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"mr-4 underline"[39m
+              [33mhref[39m=[32m"/login?return_to=%2Faccount"[39m
+              [33mtarget[39m=[32m"_top"[39m
+            [36m>[39m
+              [0mВход и безопасность[0m
+            [36m</a>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"underline"[39m
+            [36m>[39m
+              [0mВыйти[0m
+            [36m</button>[39m
+          [36m</footer>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      35 | }
+      36 | function openManagement(){const summary=screen.getByText('Управление командой');const details=summary.parentElement as HTMLDetailsElement;details.open=true;fireEvent(details,new Event('toggle'));}
+    > 37 | test.each([Standalone,Embedded])('MULTI shares resource projection and seats in both shells',async Page=>{multi();render(<Page/>);await screen.findByRole('table',{name:'Ресурсы аккаунта'});expect(screen.getByRole('heading',{name:'MULTI-доступ'})).toBeInTheDocument();expect(screen.getByRole('rowheader',{name:/Места команды/})).toBeInTheDocument();expect(read).toHaveBeenCalledTimes(1);expect(team).not.toHaveBeenCalled();});
+         |                                                                                                                                                ^
+      38 | test('OWNER controls keep handlers; MEMBER never gets finance or colleague catalog',async()=>{
+      39 |  multi();const {unmount}=render(<Standalone/>);await screen.findByRole('table');openManagement();await screen.findByText('Тестовая оплата мест');expect(screen.getByText('Кошелёк: details')).toBeInTheDocument();expect(screen.getByText('Покупка CU')).toBeInTheDocument();unmount();
+      40 |  multi('member');render(<Standalone/>);await screen.findByRole('table');openManagement();await screen.findByRole('heading',{name:'Участники'});
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at packages/ui/components/pa04-projection.test.tsx:37:144
+
+  ● OWNER controls keep handlers; MEMBER never gets finance or colleague catalog
+
+    Unable to find role="table"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"mx-auto min-w-0 max-w-5xl space-y-5 p-4 text-neutral-900 sm:p-6"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"max-w-full overflow-x-auto pb-2"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"Режим доступа"[39m
+              [33mclass[39m=[32m"inline-grid w-max grid-flow-col auto-cols-fr gap-2"[39m
+              [33mrole[39m=[32m"tablist"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"pa-panel"[39m
+                [33maria-selected[39m=[32m"false"[39m
+                [33mclass[39m=[32m"h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-neutral-100 text-neutral-700 hover:bg-neutral-200"[39m
+                [33mid[39m=[32m"pa-tab-mono"[39m
+                [33mrole[39m=[32m"tab"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mЛичный кабинет[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"pa-panel"[39m
+                [33maria-selected[39m=[32m"true"[39m
+                [33mclass[39m=[32m"h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-brand text-white"[39m
+                [33mid[39m=[32m"pa-tab-multi"[39m
+                [33mrole[39m=[32m"tab"[39m
+                [33mtabindex[39m=[32m"0"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mКомандная работа[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"pa-panel"[39m
+                [33maria-selected[39m=[32m"false"[39m
+                [33mclass[39m=[32m"h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-neutral-100 text-neutral-700 hover:bg-neutral-200"[39m
+                [33mid[39m=[32m"pa-tab-demo"[39m
+                [33mrole[39m=[32m"tab"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mДемо-режим[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-labelledby[39m=[32m"pa-tab-multi"[39m
+            [33mclass[39m=[32m"min-w-0 space-y-5"[39m
+            [33mid[39m=[32m"pa-panel"[39m
+            [33mrole[39m=[32m"tabpanel"[39m
+            [33mtabindex[39m=[32m"0"[39m
+          [36m>[39m
+            [36m<h1[39m
+              [33mclass[39m=[32m"text-2xl font-semibold"[39m
+            [36m>[39m
+              [0mMULTI-доступ[0m
+            [36m</h1>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"rounded border border-neutral-300 px-3 py-2 text-sm"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mОбновить ресурсы[0m
+            [36m</button>[39m
+            [36m<p>[39m
+              [0mРесурсы команды[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm"[39m
+            [36m>[39m
+              [0mТариф: [0m
+              [0mstarter[0m
+              [0m. Роль:[0m
+              [0m [0m
+              [0mвладелец[0m
+              [0m. Доступ: [0m
+              [0mактивен[0m
+              [0m.[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm text-neutral-600"[39m
+            [36m>[39m
+              [0mОбновлено на сервере: [0m
+              [0m23.12.2026, 09:00:00 UTC[0m
+            [36m</p>[39m
+            [36m<p>[39m
+              [0mРесурсы команды общие для выбранного аккаунта. Управление доступно ниже.[0m
+            [36m</p>[39m
+            [36m<details[39m
+              [33mclass[39m=[32m"rounded border border-neutral-200 p-3"[39m
+            [36m>[39m
+              [36m<summary[39m
+                [33mclass[39m=[32m"cursor-pointer font-medium"[39m
+              [36m>[39m
+                [0mДругие аккаунты этого режима[0m
+              [36m</summary>[39m
+            [36m</details>[39m
+            [36m<details[39m
+              [33mclass[39m=[32m"rounded border border-neutral-200 p-3"[39m
+            [36m>[39m
+              [36m<summary[39m
+                [33mclass[39m=[32m"cursor-pointer font-medium"[39m
+              [36m>[39m
+                [0mУправление аккаунтом и приглашениями[0m
+              [36m</summary>[39m
+            [36m</details>[39m
+            [36m<details[39m
+              [33mclass[39m=[32m"text-sm"[39m
+            [36m>[39m
+              [36m<summary>[39m
+                [0mДанные для поддержки[0m
+              [36m</summary>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"break-all"[39m
+              [36m>[39m
+                [0mAccount: [0m
+                [0ma[0m
+                [0m; версия:[0m
+                [0m [0m
+                [0m3[0m
+              [36m</p>[39m
+            [36m</details>[39m
+          [36m</div>[39m
+          [36m<footer[39m
+            [33mclass[39m=[32m"space-y-2 border-t border-neutral-200 pt-4 text-sm"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"mr-4 underline"[39m
+              [33mhref[39m=[32m"/login?return_to=%2Faccount"[39m
+              [33mtarget[39m=[32m"_top"[39m
+            [36m>[39m
+              [0mВход и безопасность[0m
+            [36m</a>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"underline"[39m
+            [36m>[39m
+              [0mВыйти[0m
+            [36m</button>[39m
+          [36m</footer>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      37 | test.each([Standalone,Embedded])('MULTI shares resource projection and seats in both shells',async Page=>{multi();render(<Page/>);await screen.findByRole('table',{name:'Ресурсы аккаунта'});expect(screen.getByRole('heading',{name:'MULTI-доступ'})).toBeInTheDocument();expect(screen.getByRole('rowheader',{name:/Места команды/})).toBeInTheDocument();expect(read).toHaveBeenCalledTimes(1);expect(team).not.toHaveBeenCalled();});
+      38 | test('OWNER controls keep handlers; MEMBER never gets finance or colleague catalog',async()=>{
+    > 39 |  multi();const {unmount}=render(<Standalone/>);await screen.findByRole('table');openManagement();await screen.findByText('Тестовая оплата мест');expect(screen.getByText('Кошелёк: details')).toBeInTheDocument();expect(screen.getByText('Покупка CU')).toBeInTheDocument();unmount();
+         |                                                             ^
+      40 |  multi('member');render(<Standalone/>);await screen.findByRole('table');openManagement();await screen.findByRole('heading',{name:'Участники'});
+      41 |  expect(screen.queryByText('Тестовая оплата мест')).not.toBeInTheDocument();expect(screen.queryByText('Покупка CU')).not.toBeInTheDocument();expect(screen.queryByText(/Закрытый коллега/)).not.toBeInTheDocument();expect(screen.queryByRole('button',{name:/Создать приглашение/})).not.toBeInTheDocument();
+      42 | });
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (packages/ui/components/pa04-projection.test.tsx:39:61)
+
+  ● internal MULTI does not acquire commercial controls
+
+    Unable to find role="table"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"mx-auto min-w-0 max-w-5xl space-y-5 p-4 text-neutral-900 sm:p-6"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"max-w-full overflow-x-auto pb-2"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"Режим доступа"[39m
+              [33mclass[39m=[32m"inline-grid w-max grid-flow-col auto-cols-fr gap-2"[39m
+              [33mrole[39m=[32m"tablist"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"pa-panel"[39m
+                [33maria-selected[39m=[32m"false"[39m
+                [33mclass[39m=[32m"h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-neutral-100 text-neutral-700 hover:bg-neutral-200"[39m
+                [33mid[39m=[32m"pa-tab-mono"[39m
+                [33mrole[39m=[32m"tab"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mЛичный кабинет[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"pa-panel"[39m
+                [33maria-selected[39m=[32m"true"[39m
+                [33mclass[39m=[32m"h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-brand text-white"[39m
+                [33mid[39m=[32m"pa-tab-multi"[39m
+                [33mrole[39m=[32m"tab"[39m
+                [33mtabindex[39m=[32m"0"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mКомандная работа[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"pa-panel"[39m
+                [33maria-selected[39m=[32m"false"[39m
+                [33mclass[39m=[32m"h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-neutral-100 text-neutral-700 hover:bg-neutral-200"[39m
+                [33mid[39m=[32m"pa-tab-demo"[39m
+                [33mrole[39m=[32m"tab"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mДемо-режим[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-labelledby[39m=[32m"pa-tab-multi"[39m
+            [33mclass[39m=[32m"min-w-0 space-y-5"[39m
+            [33mid[39m=[32m"pa-panel"[39m
+            [33mrole[39m=[32m"tabpanel"[39m
+            [33mtabindex[39m=[32m"0"[39m
+          [36m>[39m
+            [36m<h1[39m
+              [33mclass[39m=[32m"text-2xl font-semibold"[39m
+            [36m>[39m
+              [0mMULTI-доступ[0m
+            [36m</h1>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"rounded border border-neutral-300 px-3 py-2 text-sm"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mОбновить ресурсы[0m
+            [36m</button>[39m
+            [36m<p>[39m
+              [0mРесурсы команды[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm"[39m
+            [36m>[39m
+              [0mТариф: [0m
+              [0minternal[0m
+              [0m. Роль:[0m
+              [0m [0m
+              [0mвладелец[0m
+              [0m. Доступ: [0m
+              [0mактивен[0m
+              [0m.[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm text-neutral-600"[39m
+            [36m>[39m
+              [0mОбновлено на сервере: [0m
+              [0m23.12.2026, 09:00:00 UTC[0m
+            [36m</p>[39m
+            [36m<p>[39m
+              [0mРесурсы команды общие для выбранного аккаунта. Управление доступно ниже.[0m
+            [36m</p>[39m
+            [36m<details[39m
+              [33mclass[39m=[32m"rounded border border-neutral-200 p-3"[39m
+            [36m>[39m
+              [36m<summary[39m
+                [33mclass[39m=[32m"cursor-pointer font-medium"[39m
+              [36m>[39m
+                [0mДругие аккаунты этого режима[0m
+              [36m</summary>[39m
+            [36m</details>[39m
+            [36m<details[39m
+              [33mclass[39m=[32m"rounded border border-neutral-200 p-3"[39m
+            [36m>[39m
+              [36m<summary[39m
+                [33mclass[39m=[32m"cursor-pointer font-medium"[39m
+              [36m>[39m
+                [0mУправление аккаунтом и приглашениями[0m
+              [36m</summary>[39m
+            [36m</details>[39m
+            [36m<details[39m
+              [33mclass[39m=[32m"text-sm"[39m
+            [36m>[39m
+              [36m<summary>[39m
+                [0mДанные для поддержки[0m
+              [36m</summary>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"break-all"[39m
+              [36m>[39m
+                [0mAccount: [0m
+                [0ma[0m
+                [0m; версия:[0m
+                [0m [0m
+                [0m3[0m
+              [36m</p>[39m
+            [36m</details>[39m
+          [36m</div>[39m
+          [36m<footer[39m
+            [33mclass[39m=[32m"space-y-2 border-t border-neutral-200 pt-4 text-sm"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"mr-4 underline"[39m
+              [33mhref[39m=[32m"/login?return_to=%2Faccount"[39m
+              [33mtarget[39m=[32m"_top"[39m
+            [36m>[39m
+              [0mВход и безопасность[0m
+            [36m</a>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"underline"[39m
+            [36m>[39m
+              [0mВыйти[0m
+            [36m</button>[39m
+          [36m</footer>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      41 |  expect(screen.queryByText('Тестовая оплата мест')).not.toBeInTheDocument();expect(screen.queryByText('Покупка CU')).not.toBeInTheDocument();expect(screen.queryByText(/Закрытый коллега/)).not.toBeInTheDocument();expect(screen.queryByRole('button',{name:/Создать приглашение/})).not.toBeInTheDocument();
+      42 | });
+    > 43 | test('internal MULTI does not acquire commercial controls',async()=>{multi('owner','internal');render(<Standalone/>);await screen.findByRole('table');openManagement();await screen.findByRole('heading',{name:'Участники'});expect(screen.queryByText('Покупка CU')).not.toBeInTheDocument();expect(screen.queryByText('Тестовая оплата мест')).not.toBeInTheDocument();});
+         |                                                                                                                                   ^
+      44 | test('two demo cards use the same trial snapshot, tab clicks do not mutate',async()=>{render(<Standalone/>);await screen.findByRole('table');fireEvent.click(screen.getByRole('tab',{name:'Демо-режим'}));expect(await screen.findByRole('heading',{name:'Личный пробный MONO'})).toBeInTheDocument();expect(screen.getByRole('heading',{name:'Участник демо-кампании'})).toBeInTheDocument();expect(screen.getAllByRole('table')).toHaveLength(1);expect(read).toHaveBeenCalledTimes(1);expect(demo).not.toHaveBeenCalled();expect(screen.getByText(/Тот же личный аккаунт/)).toBeInTheDocument();});
+      45 | function campaign(){
+      46 |  session={...session,account_plan:'demo'};snapshot={...snapshot,context:{...snapshot.context,plan:'demo'},access_origin:{origin:'campaign_demo',source_label:'Демо-кампания',starts_at:'2026-12-23T08:00:00Z',ends_at:'2026-12-23T10:00:00Z'},demo:{personal_trial:null,campaign:{issued_at:'2026-12-23T09:00:00Z',expires_at:'2026-12-23T10:00:00Z',campaign_starts_at:'2026-12-23T08:00:00Z',campaign_ends_at:'2026-12-23T20:00:00Z',retention_hours:24,cleanup_not_before:'2026-12-24T10:00:00Z'}}};
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (packages/ui/components/pa04-projection.test.tsx:43:131)
+
+  ● two demo cards use the same trial snapshot, tab clicks do not mutate
+
+    Unable to find role="heading" and name "Личный пробный MONO"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"mx-auto min-w-0 max-w-5xl space-y-5 p-4 text-neutral-900 sm:p-6"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"max-w-full overflow-x-auto pb-2"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"Режим доступа"[39m
+              [33mclass[39m=[32m"inline-grid w-max grid-flow-col auto-cols-fr gap-2"[39m
+              [33mrole[39m=[32m"tablist"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"pa-panel"[39m
+                [33maria-selected[39m=[32m"false"[39m
+                [33mclass[39m=[32m"h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-neutral-100 text-neutral-700 hover:bg-neutral-200"[39m
+                [33mid[39m=[32m"pa-tab-mono"[39m
+                [33mrole[39m=[32m"tab"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mЛичный кабинет[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"pa-panel"[39m
+                [33maria-selected[39m=[32m"false"[39m
+                [33mclass[39m=[32m"h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-neutral-100 text-neutral-700 hover:bg-neutral-200"[39m
+                [33mid[39m=[32m"pa-tab-multi"[39m
+                [33mrole[39m=[32m"tab"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mКомандная работа[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"pa-panel"[39m
+                [33maria-selected[39m=[32m"true"[39m
+                [33mclass[39m=[32m"h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-brand text-white"[39m
+                [33mid[39m=[32m"pa-tab-demo"[39m
+                [33mrole[39m=[32m"tab"[39m
+                [33mtabindex[39m=[32m"0"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mДемо-режим[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-labelledby[39m=[32m"pa-tab-demo"[39m
+            [33mclass[39m=[32m"min-w-0 space-y-5"[39m
+            [33mid[39m=[32m"pa-panel"[39m
+            [33mrole[39m=[32m"tabpanel"[39m
+            [33mtabindex[39m=[32m"0"[39m
+          [36m>[39m
+            [36m<h1[39m
+              [33mclass[39m=[32m"text-2xl font-semibold"[39m
+            [36m>[39m
+              [0mДемонстрационный доступ[0m
+            [36m</h1>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"rounded border border-neutral-300 px-3 py-2 text-sm"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mОбновить ресурсы[0m
+            [36m</button>[39m
+            [36m<section[39m
+              [33mclass[39m=[32m"space-y-3"[39m
+            [36m>[39m
+              [36m<p>[39m
+                [0mДля этого раздела выберите подходящий рабочий аккаунт. Ресурсы разных аккаунтов не суммируются.[0m
+              [36m</p>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"underline"[39m
+                [33mhref[39m=[32m"/demo"[39m
+                [33mtarget[39m=[32m"_top"[39m
+              [36m>[39m
+                [0mОткрыть демо[0m
+              [36m</a>[39m
+            [36m</section>[39m
+          [36m</div>[39m
+          [36m<footer[39m
+            [33mclass[39m=[32m"space-y-2 border-t border-neutral-200 pt-4 text-sm"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"mr-4 underline"[39m
+              [33mhref[39m=[32m"/login?return_to=%2Faccount"[39m
+              [33mtarget[39m=[32m"_top"[39m
+            [36m>[39m
+              [0mВход и безопасность[0m
+            [36m</a>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"underline"[39m
+            [36m>[39m
+              [0mВыйти[0m
+            [36m</button>[39m
+          [36m</footer>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      42 | });
+      43 | test('internal MULTI does not acquire commercial controls',async()=>{multi('owner','internal');render(<Standalone/>);await screen.findByRole('table');openManagement();await screen.findByRole('heading',{name:'Участники'});expect(screen.queryByText('Покупка CU')).not.toBeInTheDocument();expect(screen.queryByText('Тестовая оплата мест')).not.toBeInTheDocument();});
+    > 44 | test('two demo cards use the same trial snapshot, tab clicks do not mutate',async()=>{render(<Standalone/>);await screen.findByRole('table');fireEvent.click(screen.getByRole('tab',{name:'Демо-режим'}));expect(await screen.findByRole('heading',{name:'Личный пробный MONO'})).toBeInTheDocument();expect(screen.getByRole('heading',{name:'Участник демо-кампании'})).toBeInTheDocument();expect(screen.getAllByRole('table')).toHaveLength(1);expect(read).toHaveBeenCalledTimes(1);expect(demo).not.toHaveBeenCalled();expect(screen.getByText(/Тот же личный аккаунт/)).toBeInTheDocument();});
+         |                                                                                                                                                                                                                               ^
+      45 | function campaign(){
+      46 |  session={...session,account_plan:'demo'};snapshot={...snapshot,context:{...snapshot.context,plan:'demo'},access_origin:{origin:'campaign_demo',source_label:'Демо-кампания',starts_at:'2026-12-23T08:00:00Z',ends_at:'2026-12-23T10:00:00Z'},demo:{personal_trial:null,campaign:{issued_at:'2026-12-23T09:00:00Z',expires_at:'2026-12-23T10:00:00Z',campaign_starts_at:'2026-12-23T08:00:00Z',campaign_ends_at:'2026-12-23T20:00:00Z',retention_hours:24,cleanup_not_before:'2026-12-24T10:00:00Z'}}};
+      47 | }
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (packages/ui/components/pa04-projection.test.tsx:44:223)
+
+  ● campaign uses actual window and cleanup lower bound without demo/me polling
+
+    Unable to find role="table"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"mx-auto min-w-0 max-w-5xl space-y-5 p-4 text-neutral-900 sm:p-6"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"max-w-full overflow-x-auto pb-2"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"Режим доступа"[39m
+              [33mclass[39m=[32m"inline-grid w-max grid-flow-col auto-cols-fr gap-2"[39m
+              [33mrole[39m=[32m"tablist"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"pa-panel"[39m
+                [33maria-selected[39m=[32m"false"[39m
+                [33mclass[39m=[32m"h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-neutral-100 text-neutral-700 hover:bg-neutral-200"[39m
+                [33mid[39m=[32m"pa-tab-mono"[39m
+                [33mrole[39m=[32m"tab"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mЛичный кабинет[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"pa-panel"[39m
+                [33maria-selected[39m=[32m"false"[39m
+                [33mclass[39m=[32m"h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-neutral-100 text-neutral-700 hover:bg-neutral-200"[39m
+                [33mid[39m=[32m"pa-tab-multi"[39m
+                [33mrole[39m=[32m"tab"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mКомандная работа[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"pa-panel"[39m
+                [33maria-selected[39m=[32m"true"[39m
+                [33mclass[39m=[32m"h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-brand text-white"[39m
+                [33mid[39m=[32m"pa-tab-demo"[39m
+                [33mrole[39m=[32m"tab"[39m
+                [33mtabindex[39m=[32m"0"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mДемо-режим[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-labelledby[39m=[32m"pa-tab-demo"[39m
+            [33mclass[39m=[32m"min-w-0 space-y-5"[39m
+            [33mid[39m=[32m"pa-panel"[39m
+            [33mrole[39m=[32m"tabpanel"[39m
+            [33mtabindex[39m=[32m"0"[39m
+          [36m>[39m
+            [36m<h1[39m
+              [33mclass[39m=[32m"text-2xl font-semibold"[39m
+            [36m>[39m
+              [0mДемонстрационный доступ[0m
+            [36m</h1>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"rounded border border-neutral-300 px-3 py-2 text-sm"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mОбновить ресурсы[0m
+            [36m</button>[39m
+            [36m<p>[39m
+              [0mДемо-кампания[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm"[39m
+            [36m>[39m
+              [0mТариф: [0m
+              [0mdemo[0m
+              [0m. Роль:[0m
+              [0m [0m
+              [0mвладелец[0m
+              [0m. Доступ: [0m
+              [0mактивен[0m
+              [0m.[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm text-neutral-600"[39m
+            [36m>[39m
+              [0mОбновлено на сервере: [0m
+              [0m23.12.2026, 09:00:00 UTC[0m
+            [36m</p>[39m
+            [36m<p>[39m
+              [0mДействующие условия демонстрационного доступа доступны на странице демо.[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"underline"[39m
+              [33mhref[39m=[32m"/demo"[39m
+              [33mtarget[39m=[32m"_top"[39m
+            [36m>[39m
+              [0mОткрыть демо[0m
+            [36m</a>[39m
+            [36m<details[39m
+              [33mclass[39m=[32m"text-sm"[39m
+            [36m>[39m
+              [36m<summary>[39m
+                [0mДанные для поддержки[0m
+              [36m</summary>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"break-all"[39m
+              [36m>[39m
+                [0mAccount: [0m
+                [0ma[0m
+                [0m; версия:[0m
+                [0m [0m
+                [0m3[0m
+              [36m</p>[39m
+            [36m</details>[39m
+          [36m</div>[39m
+          [36m<footer[39m
+            [33mclass[39m=[32m"space-y-2 border-t border-neutral-200 pt-4 text-sm"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"mr-4 underline"[39m
+              [33mhref[39m=[32m"/login?return_to=%2Faccount"[39m
+              [33mtarget[39m=[32m"_top"[39m
+            [36m>[39m
+              [0mВход и безопасность[0m
+            [36m</a>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"underline"[39m
+            [36m>[39m
+              [0mВыйти[0m
+            [36m</button>[39m
+          [36m</footer>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      46 |  session={...session,account_plan:'demo'};snapshot={...snapshot,context:{...snapshot.context,plan:'demo'},access_origin:{origin:'campaign_demo',source_label:'Демо-кампания',starts_at:'2026-12-23T08:00:00Z',ends_at:'2026-12-23T10:00:00Z'},demo:{personal_trial:null,campaign:{issued_at:'2026-12-23T09:00:00Z',expires_at:'2026-12-23T10:00:00Z',campaign_starts_at:'2026-12-23T08:00:00Z',campaign_ends_at:'2026-12-23T20:00:00Z',retention_hours:24,cleanup_not_before:'2026-12-24T10:00:00Z'}}};
+      47 | }
+    > 48 | test('campaign uses actual window and cleanup lower bound without demo/me polling',async()=>{campaign();render(<Embedded/>);await screen.findByRole('table');expect(screen.getByRole('heading',{name:'Участник демо-кампании'})).toBeInTheDocument();expect(screen.getByText(/Очистка возможна не ранее/)).toHaveTextContent('24.12.2026');expect(screen.getByText(/retention/i)).toBeInTheDocument();expect(demo).not.toHaveBeenCalled();});
+         |                                                                                                                                          ^
+      49 | test('resume is explicit, confirmed and cannot double submit; returns to same cabinet',async()=>{campaign();render(<Standalone/>);await screen.findByRole('table');fireEvent.click(screen.getByRole('button',{name:'Продолжить свой демо-доступ'}));expect(demo).not.toHaveBeenCalled();const confirm=screen.getByRole('button',{name:'Подтвердить смену доступа'});fireEvent.click(confirm);fireEvent.click(confirm);await waitFor(()=>expect(reloadAccountTab).toHaveBeenCalledWith('demo'));expect(demo.mock.calls).toEqual([['auth/demo/resume','POST']]);});
+      50 | test('successful invitation refresh preserves one-time code and uses current detail only',async()=>{multi();render(<Standalone/>);await screen.findByRole('table');openManagement();await screen.findByRole('heading',{name:'Участники'});fireEvent.change(screen.getByLabelText('Причина действия'),{target:{value:'Причина PA04'}});fireEvent.change(screen.getByLabelText('Получатель'),{target:{value:'new@example.test'}});fireEvent.click(screen.getByRole('button',{name:'Создать приглашение на 24 часа'}));await screen.findByDisplayValue('i17_pa04_disposable');await waitFor(()=>expect(read).toHaveBeenCalledTimes(2));expect(screen.getByDisplayValue('i17_pa04_disposable')).toBeInTheDocument();expect(team.mock.calls.some(c=>c.length===0||c[0]==='')).toBe(false);expect(team.mock.calls.filter(c=>c.length===2)).toHaveLength(1);});
+      51 | test('wire bytes accepts canonical string returned by actual reader',()=>{const wire=base();wire.resources.find(r=>r.metric==='dataset_file_bytes')!.issued.value='4194304' as any;wire.resources.find(r=>r.metric==='dataset_file_bytes')!.available.value='4194304' as any;expect(()=>validateOverview(wire,session as AuthSession)).not.toThrow();});
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (packages/ui/components/pa04-projection.test.tsx:48:138)
+
+  ● resume is explicit, confirmed and cannot double submit; returns to same cabinet
+
+    Unable to find role="table"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"mx-auto min-w-0 max-w-5xl space-y-5 p-4 text-neutral-900 sm:p-6"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"max-w-full overflow-x-auto pb-2"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"Режим доступа"[39m
+              [33mclass[39m=[32m"inline-grid w-max grid-flow-col auto-cols-fr gap-2"[39m
+              [33mrole[39m=[32m"tablist"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"pa-panel"[39m
+                [33maria-selected[39m=[32m"false"[39m
+                [33mclass[39m=[32m"h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-neutral-100 text-neutral-700 hover:bg-neutral-200"[39m
+                [33mid[39m=[32m"pa-tab-mono"[39m
+                [33mrole[39m=[32m"tab"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mЛичный кабинет[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"pa-panel"[39m
+                [33maria-selected[39m=[32m"false"[39m
+                [33mclass[39m=[32m"h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-neutral-100 text-neutral-700 hover:bg-neutral-200"[39m
+                [33mid[39m=[32m"pa-tab-multi"[39m
+                [33mrole[39m=[32m"tab"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mКомандная работа[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"pa-panel"[39m
+                [33maria-selected[39m=[32m"true"[39m
+                [33mclass[39m=[32m"h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-brand text-white"[39m
+                [33mid[39m=[32m"pa-tab-demo"[39m
+                [33mrole[39m=[32m"tab"[39m
+                [33mtabindex[39m=[32m"0"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mДемо-режим[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-labelledby[39m=[32m"pa-tab-demo"[39m
+            [33mclass[39m=[32m"min-w-0 space-y-5"[39m
+            [33mid[39m=[32m"pa-panel"[39m
+            [33mrole[39m=[32m"tabpanel"[39m
+            [33mtabindex[39m=[32m"0"[39m
+          [36m>[39m
+            [36m<h1[39m
+              [33mclass[39m=[32m"text-2xl font-semibold"[39m
+            [36m>[39m
+              [0mДемонстрационный доступ[0m
+            [36m</h1>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"rounded border border-neutral-300 px-3 py-2 text-sm"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mОбновить ресурсы[0m
+            [36m</button>[39m
+            [36m<p>[39m
+              [0mДемо-кампания[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm"[39m
+            [36m>[39m
+              [0mТариф: [0m
+              [0mdemo[0m
+              [0m. Роль:[0m
+              [0m [0m
+              [0mвладелец[0m
+              [0m. Доступ: [0m
+              [0mактивен[0m
+              [0m.[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm text-neutral-600"[39m
+            [36m>[39m
+              [0mОбновлено на сервере: [0m
+              [0m23.12.2026, 09:00:00 UTC[0m
+            [36m</p>[39m
+            [36m<p>[39m
+              [0mДействующие условия демонстрационного доступа доступны на странице демо.[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"underline"[39m
+              [33mhref[39m=[32m"/demo"[39m
+              [33mtarget[39m=[32m"_top"[39m
+            [36m>[39m
+              [0mОткрыть демо[0m
+            [36m</a>[39m
+            [36m<details[39m
+              [33mclass[39m=[32m"text-sm"[39m
+            [36m>[39m
+              [36m<summary>[39m
+                [0mДанные для поддержки[0m
+              [36m</summary>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"break-all"[39m
+              [36m>[39m
+                [0mAccount: [0m
+                [0ma[0m
+                [0m; версия:[0m
+                [0m [0m
+                [0m3[0m
+              [36m</p>[39m
+            [36m</details>[39m
+          [36m</div>[39m
+          [36m<footer[39m
+            [33mclass[39m=[32m"space-y-2 border-t border-neutral-200 pt-4 text-sm"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"mr-4 underline"[39m
+              [33mhref[39m=[32m"/login?return_to=%2Faccount"[39m
+              [33mtarget[39m=[32m"_top"[39m
+            [36m>[39m
+              [0mВход и безопасность[0m
+            [36m</a>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"underline"[39m
+            [36m>[39m
+              [0mВыйти[0m
+            [36m</button>[39m
+          [36m</footer>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      47 | }
+      48 | test('campaign uses actual window and cleanup lower bound without demo/me polling',async()=>{campaign();render(<Embedded/>);await screen.findByRole('table');expect(screen.getByRole('heading',{name:'Участник демо-кампании'})).toBeInTheDocument();expect(screen.getByText(/Очистка возможна не ранее/)).toHaveTextContent('24.12.2026');expect(screen.getByText(/retention/i)).toBeInTheDocument();expect(demo).not.toHaveBeenCalled();});
+    > 49 | test('resume is explicit, confirmed and cannot double submit; returns to same cabinet',async()=>{campaign();render(<Standalone/>);await screen.findByRole('table');fireEvent.click(screen.getByRole('button',{name:'Продолжить свой демо-доступ'}));expect(demo).not.toHaveBeenCalled();const confirm=screen.getByRole('button',{name:'Подтвердить смену доступа'});fireEvent.click(confirm);fireEvent.click(confirm);await waitFor(()=>expect(reloadAccountTab).toHaveBeenCalledWith('demo'));expect(demo.mock.calls).toEqual([['auth/demo/resume','POST']]);});
+         |                                                                                                                                                ^
+      50 | test('successful invitation refresh preserves one-time code and uses current detail only',async()=>{multi();render(<Standalone/>);await screen.findByRole('table');openManagement();await screen.findByRole('heading',{name:'Участники'});fireEvent.change(screen.getByLabelText('Причина действия'),{target:{value:'Причина PA04'}});fireEvent.change(screen.getByLabelText('Получатель'),{target:{value:'new@example.test'}});fireEvent.click(screen.getByRole('button',{name:'Создать приглашение на 24 часа'}));await screen.findByDisplayValue('i17_pa04_disposable');await waitFor(()=>expect(read).toHaveBeenCalledTimes(2));expect(screen.getByDisplayValue('i17_pa04_disposable')).toBeInTheDocument();expect(team.mock.calls.some(c=>c.length===0||c[0]==='')).toBe(false);expect(team.mock.calls.filter(c=>c.length===2)).toHaveLength(1);});
+      51 | test('wire bytes accepts canonical string returned by actual reader',()=>{const wire=base();wire.resources.find(r=>r.metric==='dataset_file_bytes')!.issued.value='4194304' as any;wire.resources.find(r=>r.metric==='dataset_file_bytes')!.available.value='4194304' as any;expect(()=>validateOverview(wire,session as AuthSession)).not.toThrow();});
+      52 |
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (packages/ui/components/pa04-projection.test.tsx:49:144)
+
+  ● successful invitation refresh preserves one-time code and uses current detail only
+
+    Unable to find role="table"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"mx-auto min-w-0 max-w-5xl space-y-5 p-4 text-neutral-900 sm:p-6"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"max-w-full overflow-x-auto pb-2"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"Режим доступа"[39m
+              [33mclass[39m=[32m"inline-grid w-max grid-flow-col auto-cols-fr gap-2"[39m
+              [33mrole[39m=[32m"tablist"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"pa-panel"[39m
+                [33maria-selected[39m=[32m"false"[39m
+                [33mclass[39m=[32m"h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-neutral-100 text-neutral-700 hover:bg-neutral-200"[39m
+                [33mid[39m=[32m"pa-tab-mono"[39m
+                [33mrole[39m=[32m"tab"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mЛичный кабинет[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"pa-panel"[39m
+                [33maria-selected[39m=[32m"true"[39m
+                [33mclass[39m=[32m"h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-brand text-white"[39m
+                [33mid[39m=[32m"pa-tab-multi"[39m
+                [33mrole[39m=[32m"tab"[39m
+                [33mtabindex[39m=[32m"0"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mКомандная работа[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"pa-panel"[39m
+                [33maria-selected[39m=[32m"false"[39m
+                [33mclass[39m=[32m"h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-neutral-100 text-neutral-700 hover:bg-neutral-200"[39m
+                [33mid[39m=[32m"pa-tab-demo"[39m
+                [33mrole[39m=[32m"tab"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mДемо-режим[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-labelledby[39m=[32m"pa-tab-multi"[39m
+            [33mclass[39m=[32m"min-w-0 space-y-5"[39m
+            [33mid[39m=[32m"pa-panel"[39m
+            [33mrole[39m=[32m"tabpanel"[39m
+            [33mtabindex[39m=[32m"0"[39m
+          [36m>[39m
+            [36m<h1[39m
+              [33mclass[39m=[32m"text-2xl font-semibold"[39m
+            [36m>[39m
+              [0mMULTI-доступ[0m
+            [36m</h1>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"rounded border border-neutral-300 px-3 py-2 text-sm"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mОбновить ресурсы[0m
+            [36m</button>[39m
+            [36m<p>[39m
+              [0mРесурсы команды[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm"[39m
+            [36m>[39m
+              [0mТариф: [0m
+              [0mstarter[0m
+              [0m. Роль:[0m
+              [0m [0m
+              [0mвладелец[0m
+              [0m. Доступ: [0m
+              [0mактивен[0m
+              [0m.[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm text-neutral-600"[39m
+            [36m>[39m
+              [0mОбновлено на сервере: [0m
+              [0m23.12.2026, 09:00:00 UTC[0m
+            [36m</p>[39m
+            [36m<p>[39m
+              [0mРесурсы команды общие для выбранного аккаунта. Управление доступно ниже.[0m
+            [36m</p>[39m
+            [36m<details[39m
+              [33mclass[39m=[32m"rounded border border-neutral-200 p-3"[39m
+            [36m>[39m
+              [36m<summary[39m
+                [33mclass[39m=[32m"cursor-pointer font-medium"[39m
+              [36m>[39m
+                [0mДругие аккаунты этого режима[0m
+              [36m</summary>[39m
+            [36m</details>[39m
+            [36m<details[39m
+              [33mclass[39m=[32m"rounded border border-neutral-200 p-3"[39m
+            [36m>[39m
+              [36m<summary[39m
+                [33mclass[39m=[32m"cursor-pointer font-medium"[39m
+              [36m>[39m
+                [0mУправление аккаунтом и приглашениями[0m
+              [36m</summary>[39m
+            [36m</details>[39m
+            [36m<details[39m
+              [33mclass[39m=[32m"text-sm"[39m
+            [36m>[39m
+              [36m<summary>[39m
+                [0mДанные для поддержки[0m
+              [36m</summary>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"break-all"[39m
+              [36m>[39m
+                [0mAccount: [0m
+                [0ma[0m
+                [0m; версия:[0m
+                [0m [0m
+                [0m3[0m
+              [36m</p>[39m
+            [36m</details>[39m
+          [36m</div>[39m
+          [36m<footer[39m
+            [33mclass[39m=[32m"space-y-2 border-t border-neutral-200 pt-4 text-sm"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"mr-4 underline"[39m
+              [33mhref[39m=[32m"/login?return_to=%2Faccount"[39m
+              [33mtarget[39m=[32m"_top"[39m
+            [36m>[39m
+              [0mВход и безопасность[0m
+            [36m</a>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"underline"[39m
+            [36m>[39m
+              [0mВыйти[0m
+            [36m</button>[39m
+          [36m</footer>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      48 | test('campaign uses actual window and cleanup lower bound without demo/me polling',async()=>{campaign();render(<Embedded/>);await screen.findByRole('table');expect(screen.getByRole('heading',{name:'Участник демо-кампании'})).toBeInTheDocument();expect(screen.getByText(/Очистка возможна не ранее/)).toHaveTextContent('24.12.2026');expect(screen.getByText(/retention/i)).toBeInTheDocument();expect(demo).not.toHaveBeenCalled();});
+      49 | test('resume is explicit, confirmed and cannot double submit; returns to same cabinet',async()=>{campaign();render(<Standalone/>);await screen.findByRole('table');fireEvent.click(screen.getByRole('button',{name:'Продолжить свой демо-доступ'}));expect(demo).not.toHaveBeenCalled();const confirm=screen.getByRole('button',{name:'Подтвердить смену доступа'});fireEvent.click(confirm);fireEvent.click(confirm);await waitFor(()=>expect(reloadAccountTab).toHaveBeenCalledWith('demo'));expect(demo.mock.calls).toEqual([['auth/demo/resume','POST']]);});
+    > 50 | test('successful invitation refresh preserves one-time code and uses current detail only',async()=>{multi();render(<Standalone/>);await screen.findByRole('table');openManagement();await screen.findByRole('heading',{name:'Участники'});fireEvent.change(screen.getByLabelText('Причина действия'),{target:{value:'Причина PA04'}});fireEvent.change(screen.getByLabelText('Получатель'),{target:{value:'new@example.test'}});fireEvent.click(screen.getByRole('button',{name:'Создать приглашение на 24 часа'}));await screen.findByDisplayValue('i17_pa04_disposable');await waitFor(()=>expect(read).toHaveBeenCalledTimes(2));expect(screen.getByDisplayValue('i17_pa04_disposable')).toBeInTheDocument();expect(team.mock.calls.some(c=>c.length===0||c[0]==='')).toBe(false);expect(team.mock.calls.filter(c=>c.length===2)).toHaveLength(1);});
+         |                                                                                                                                                ^
+      51 | test('wire bytes accepts canonical string returned by actual reader',()=>{const wire=base();wire.resources.find(r=>r.metric==='dataset_file_bytes')!.issued.value='4194304' as any;wire.resources.find(r=>r.metric==='dataset_file_bytes')!.available.value='4194304' as any;expect(()=>validateOverview(wire,session as AuthSession)).not.toThrow();});
+      52 |
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (packages/ui/components/pa04-projection.test.tsx:50:144)
+
+  ● wire bytes accepts canonical string returned by actual reader
+
+    expect(received).not.toThrow()
+
+    Error name:    "Error"
+    Error message: "Некорректная таблица ресурсов."
+
+          173 |     )
+          174 |   )
+        > 175 |     throw new Error("Некорректная таблица ресурсов.");
+              |           ^
+          176 |   for (const name of metrics.slice(0, 5))
+          177 |     if (!x.resources.some((r: any) => r.metric === name))
+          178 |       throw new Error("Неполная таблица ресурсов.");
+
+      at validateOverview (packages/ui/lib/personalAccount.ts:175:11)
+      at packages/ui/components/pa04-projection.test.tsx:51:297
+      at Object.<anonymous> (node_modules/expect/build/index.js:1824:9)
+      at Object.throwingMatcher [as toThrow] (node_modules/expect/build/index.js:2235:93)
+      at Object.<anonymous> (packages/ui/components/pa04-projection.test.tsx:51:332)
+      at Object.<anonymous> (packages/ui/components/pa04-projection.test.tsx:51:332)
+
+Test Suites: 1 failed, 1 total
+Tests:       9 failed, 9 total
+Snapshots:   0 total
+Time:        18.929 s
+Ran all test suites matching packages/ui/components/pa04-projection.test.tsx.

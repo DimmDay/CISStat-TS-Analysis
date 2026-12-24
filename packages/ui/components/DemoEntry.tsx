@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useState, useRef } from "react";
+import { reloadAccountTab } from "../lib/personalAccount";
 import { demoRequest, publicDemoCredentials } from "../lib/demo";
 
 // packages/ui/components/DemoEntry.tsx
@@ -17,7 +18,26 @@ import { demoRequest, publicDemoCredentials } from "../lib/demo";
 // Успех любого сценария → /upload (как раньше). leave — завершение демо
 // на устройстве.
 
-export function DemoEntry({ campaignOnly = false }: { campaignOnly?: boolean }) {
+export function DemoEntry({
+  campaignOnly = false,
+  cabinet = false,
+  activeCampaign = false,
+}: {
+  campaignOnly?: boolean;
+  cabinet?: boolean;
+  activeCampaign?: boolean;
+}) {
+  const [pending, setPending] = useState<
+      "public" | "form" | "resume" | "leave" | null
+    >(null),
+    [uncertain, setUncertain] = useState(false),
+    lock = useRef(false);
+  function request(action: "public" | "form" | "resume" | "leave") {
+    if (lock.current) return;
+    if (cabinet) setPending(action);
+    else if (action === "leave") void leave();
+    else void enter(action);
+  }
   const [login, setLogin] = useState(""),
     [password, setPassword] = useState("");
   const [code, setCode] = useState("");
@@ -25,6 +45,8 @@ export function DemoEntry({ campaignOnly = false }: { campaignOnly?: boolean }) 
     [error, setError] = useState("");
   const publicPair = publicDemoCredentials();
   async function enter(source: "public" | "form" | "resume") {
+    if (lock.current) return;
+    lock.current = true;
     setBusy(true);
     setError("");
     try {
@@ -32,10 +54,9 @@ export function DemoEntry({ campaignOnly = false }: { campaignOnly?: boolean }) 
         await demoRequest("auth/demo/resume", "POST");
       } else {
         const creds =
-          source === "public"
-            ? publicDemoCredentials()
-            : { login, password };
-        if (!creds) throw new Error("Публичный демо-доступ временно недоступен.");
+          source === "public" ? publicDemoCredentials() : { login, password };
+        if (!creds)
+          throw new Error("Публичный демо-доступ временно недоступен.");
         await demoRequest("auth/demo/prepare", "POST");
         await demoRequest("auth/demo/enter", "POST", {
           login: creds.login,
@@ -44,30 +65,38 @@ export function DemoEntry({ campaignOnly = false }: { campaignOnly?: boolean }) 
         });
       }
       setPassword("");
-      window.location.assign("/upload");
+      if (cabinet) reloadAccountTab("demo");
+      else window.location.assign("/upload");
     } catch (e) {
+      if (cabinet) setUncertain(true);
       setError(
         e instanceof Error ? e.message : "Нет соединения. Повторите попытку.",
       );
     } finally {
+      if (!cabinet) lock.current = false;
       setBusy(false);
     }
   }
   async function leave() {
+    if (lock.current) return;
+    lock.current = true;
     setBusy(true);
     setError("");
     try {
       await demoRequest("auth/demo/leave", "POST");
       setPassword("");
       setLogin("");
+      if (cabinet) reloadAccountTab("demo");
       setError(
         "Демо-вход на устройстве завершён. Следующая выдача учитывается отдельно в лимите кампании.",
       );
     } catch (e) {
+      if (cabinet) setUncertain(true);
       setError(
         e instanceof Error ? e.message : "Нет соединения. Повторите попытку.",
       );
     } finally {
+      if (!cabinet) lock.current = false;
       setBusy(false);
     }
   }
@@ -82,13 +111,17 @@ export function DemoEntry({ campaignOnly = false }: { campaignOnly?: boolean }) 
         Постоянная история не включена.
       </p>
       {(!campaignOnly || publicPair) && (
-      <button
-        className="w-full rounded bg-brand px-4 py-2 text-white disabled:opacity-50"
-        disabled={busy || !publicPair}
-        onClick={() => void enter("public")}
-      >
-        {busy ? "Проверяем доступ…" : campaignOnly ? "Запустить публичную кампанию" : "Запустить демо-режим"}
-      </button>
+        <button
+          className="w-full rounded bg-brand px-4 py-2 text-white disabled:opacity-50"
+          disabled={busy || uncertain || !publicPair}
+          onClick={() => request("public")}
+        >
+          {busy
+            ? "Проверяем доступ…"
+            : campaignOnly
+              ? "Запустить публичную кампанию"
+              : "Запустить демо-режим"}
+        </button>
       )}
       {!publicPair && !campaignOnly && (
         <p className="text-xs text-neutral-500">
@@ -101,7 +134,7 @@ export function DemoEntry({ campaignOnly = false }: { campaignOnly?: boolean }) 
         className="space-y-3 border-t border-neutral-200 pt-4"
         onSubmit={(e) => {
           e.preventDefault();
-          void enter("form");
+          request("form");
         }}
       >
         <p className="text-sm font-medium text-neutral-700">
@@ -142,26 +175,73 @@ export function DemoEntry({ campaignOnly = false }: { campaignOnly?: boolean }) 
         </label>
         <button
           className="rounded bg-brand px-4 py-2 text-white"
-          disabled={busy}
+          disabled={busy || uncertain}
         >
           {busy ? "Проверяем доступ…" : "Войти в кампанию"}
         </button>
       </form>
       <button
         className="underline"
-        disabled={busy}
-        onClick={() => void enter("resume")}
+        disabled={busy || uncertain}
+        onClick={() => request("resume")}
       >
         Продолжить свой демо-доступ
       </button>
-      <button
-        className="block underline"
-        disabled={busy}
-        onClick={() => void leave()}
-      >
-        Завершить демо на этом устройстве
-      </button>
+      {(!cabinet || activeCampaign) && (
+        <>
+          <button
+            className="block underline"
+            disabled={busy || uncertain}
+            onClick={() => request("leave")}
+          >
+            Завершить демо на этом устройстве
+          </button>
+        </>
+      )}
+      {pending && (
+        <div
+          role="group"
+          aria-label="Подтверждение демо-действия"
+          className="space-y-3 rounded border border-neutral-300 p-3"
+        >
+          <p>
+            {pending === "leave"
+              ? "Завершение демо удалит вход на этом устройстве. Возможность продолжения через браузер может быть утрачена; сроки и расход кампании сохраняются."
+              : "Текущий рабочий доступ будет заменён. Открытое исследование останется в прежнем аккаунте. Продолжение демо не продлевает его срок и не сбрасывает расход."}
+          </p>
+          <button
+            className="mr-3 underline"
+            disabled={busy || uncertain}
+            onClick={() => {
+              const action = pending;
+              setPending(null);
+              if (action === "leave") void leave();
+              else void enter(action);
+            }}
+          >
+            {pending === "leave"
+              ? "Подтвердить завершение демо"
+              : "Подтвердить смену доступа"}
+          </button>
+          <button
+            className="underline"
+            disabled={busy}
+            onClick={() => setPending(null)}
+          >
+            Отмена
+          </button>
+        </div>
+      )}
       {error && <p role="alert">{error}</p>}
+      {uncertain && (
+        <p role="alert">
+          Исход команды не подтверждён. Автоматического повтора нет.{" "}
+          <a className="underline" href="/account#demo">
+            Обновить состояние входа
+          </a>{" "}
+          перед следующим действием.
+        </p>
+      )}
       <p className="text-sm">
         <a href="/login" className="underline">
           Личный вход

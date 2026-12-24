@@ -5,7 +5,7 @@ import { commandKey, teamRequest, TeamAccount } from "../lib/team";
 import { BillingPanel } from "./BillingPanel";
 import { TopupPanel } from "./TopupPanel";
 import { WalletPanel } from "./WalletPanel";
-export function AccountScreen({presentation = "legacy"}: {presentation?: "legacy" | "actions"} = {}) {
+export function AccountScreen({presentation="legacy",onChanged}:{presentation?:"legacy"|"actions";onChanged?:()=>Promise<void>}={}) {
   const auth = useAuth();
   const [account, setAccount] = useState<TeamAccount | null>(null),
     [choices, setChoices] = useState<
@@ -25,12 +25,21 @@ export function AccountScreen({presentation = "legacy"}: {presentation?: "legacy
     lock = useRef(false);
   async function reload() {
     const seq = ++generation.current;
-    const list = await teamRequest();
-    const detail = await teamRequest("/" + list.current_account_id);
-    if (seq === generation.current) {
-      setChoices(list.accounts);
-      setAccount(detail);
+    let detail: TeamAccount;
+    let legacyChoices: typeof choices | undefined;
+    if(presentation==="actions"){
+      const viewer=auth.session;
+      if(!viewer)throw new Error("Обновите личный вход.");
+      detail=await teamRequest("/"+viewer.account_id);
+      if(detail.account_id!==viewer.account_id||detail.tenant_id!==viewer.tenant_id||detail.entitlement_version!==viewer.entitlement_version||detail.account_type!==viewer.account_type||detail.plan!==viewer.account_plan)throw new Error("Рабочий аккаунт изменился. Обновите вход.");
+      const owner=viewer.membership_role==="owner"&&detail.can_manage===true;
+      detail={...detail,can_manage:owner,members:owner?detail.members:detail.members.filter(m=>m.subject_id===viewer.subject_id),invitations:owner?detail.invitations:[],seat_requests:owner?detail.seat_requests:[]};
+    }else{
+      const list=await teamRequest();
+      legacyChoices=list.accounts;
+      detail=await teamRequest("/"+list.current_account_id);
     }
+    if(seq===generation.current){if(legacyChoices)setChoices(legacyChoices);setAccount(detail);}
   }
   useEffect(() => {
     if (auth.status === "authenticated") {
@@ -50,6 +59,7 @@ export function AccountScreen({presentation = "legacy"}: {presentation?: "legacy
     try {
       await action();
       await reload();
+      if(onChanged)await onChanged();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Сервис временно недоступен.");
     } finally {
@@ -89,7 +99,7 @@ export function AccountScreen({presentation = "legacy"}: {presentation?: "legacy
       </section>
     );
   return (
-    <section className="mx-auto max-w-4xl space-y-5 p-6 text-neutral-900">
+    <section className={presentation === "actions" ? "min-w-0 max-w-full space-y-5 text-neutral-900 [overflow-wrap:anywhere] [&_input]:ml-0 [&_input]:min-w-0 [&_input]:max-w-full [&_select]:min-w-0 [&_select]:max-w-full [&_button]:max-w-full" : "mx-auto max-w-4xl space-y-5 p-6 text-neutral-900"}>
       {presentation === "legacy" && <h1 className="text-xl font-semibold">Аккаунт и команда</h1>}
       <p className="text-sm">
         Ваш ID для приглашения: <code>{auth.session?.subject_id}</code>.
@@ -101,7 +111,7 @@ export function AccountScreen({presentation = "legacy"}: {presentation?: "legacy
       <button
         className="underline"
         disabled={busy}
-        onClick={() => void run(reload)}
+        onClick={() => void run(presentation === "actions" ? async()=>{} : reload)}
       >
         Обновить
       </button>
@@ -310,13 +320,14 @@ export function AccountScreen({presentation = "legacy"}: {presentation?: "legacy
                       начисляют CU.
                     </p>
                   </div>
-                  {account.plan !== "internal" && (
+                  {account.plan !== "internal" && (presentation === "legacy" || account.plan !== "demo") && (
                     <>
                       <BillingPanel
                         key={
                           account.account_id + ":" + account.entitlement_version
                         }
                         account={account}
+                        onChanged={presentation === "actions" ? onChanged : undefined}
                       />
                       {/* AUTH-24: balance CU for both mono and multi paid
                           accounts; the panel hides itself without a wallet. */}
@@ -328,20 +339,20 @@ export function AccountScreen({presentation = "legacy"}: {presentation?: "legacy
                           account.entitlement_version
                         }
                         account={account}
+                        presentation={presentation === "actions" ? "details" : "legacy"}
                       />
                     </>
                   )}
                   {account.can_manage &&
                     account.account_type === "multi" &&
-                    account.plan !== "internal" && (
+                    account.plan !== "internal" && (presentation === "legacy" || account.plan !== "demo") && (
                       <TopupPanel
                         key={
-                          "topup:" +
-                          account.account_id +
-                          ":" +
-                          account.entitlement_version
+                          "topup:" + account.account_id + ":" + account.entitlement_version
                         }
                         account={account}
+                        exactCu={presentation === "actions"}
+                        onChanged={presentation === "actions" ? onChanged : undefined}
                       />
                     )}
                   <ul>

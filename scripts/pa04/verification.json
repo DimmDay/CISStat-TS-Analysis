@@ -1,0 +1,133 @@
+{
+  "task": "PA-04",
+  "base": "e8998026f64b2e9df2c27f6ad6388dd364b739ee",
+  "date": "2026-12-24",
+  "timezone": "Europe/Moscow",
+  "routes": {
+    "actual_api": 295,
+    "bindings": 299,
+    "inventory_entries": 689,
+    "discovered": 615,
+    "added": [],
+    "removed": [],
+    "entries_identical_to_base": true,
+    "existing_response_change": "GET /v1/personal-account/overview optional demo block; AUTH00 reviewed, AUTH01 generated"
+  },
+  "jest": {
+    "full_regression": {
+      "passed": 3810,
+      "skipped": 2,
+      "suites_passed": 338,
+      "suites_total": 339,
+      "exit_code": 0,
+      "evidence": "protocols/jest-all.txt",
+      "note": "Completed before final presentation and document-reload fixes. Full run printed a worker teardown warning; final focused --detectOpenHandles run passed without that warning."
+    },
+    "final_focused": {
+      "passed": 47,
+      "suites": 5,
+      "exit_code": 0,
+      "detectOpenHandles": true,
+      "evidence": "protocols/green-final-ui.txt",
+      "note": "Final resume helper additionally verified by built-browser flow after the last source change."
+    }
+  },
+  "python": {
+    "new_projection_contracts": 4,
+    "native_postgresql": {
+      "version": "16.2",
+      "passed": 112,
+      "skipped": 0,
+      "breakdown": {
+        "AUTH19_ARP06_PA03_PA04": 71,
+        "PA00": 14,
+        "PA01": 16,
+        "PA02": 11
+      },
+      "pa04_new_cases_included": 5,
+      "evidence": "protocols/native-chain.txt"
+    }
+  },
+  "gates": {
+    "selected_passed": [
+      "pgv-png-overflow",
+      "admin-resources",
+      "pgv16",
+      "personal-demo",
+      "kabinet-demo-cert",
+      "auth24",
+      "auth22",
+      "auth19",
+      "auth18",
+      "auth17",
+      "auth16",
+      "auth15",
+      "auth06",
+      "auth01",
+      "auth00"
+    ],
+    "evidence": "protocols/gates.txt",
+    "after_last_source_change": {
+      "auth00": "PASS: 69 tests, inventory and separate INDEX parity",
+      "evidence": "protocols/gates-auth00-final.txt"
+    }
+  },
+  "builds": {
+    "standalone": "PASS",
+    "embedded": "PASS",
+    "print_renderer": "PASS",
+    "evidence": [
+      "protocols/build-web-final.txt",
+      "protocols/build-renderer.txt"
+    ]
+  },
+  "browser": {
+    "passed": 78,
+    "shells": [
+      "standalone",
+      "embedded"
+    ],
+    "widths": [
+      320,
+      768,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "modes": [
+      "MONO baseline",
+      "guest",
+      "ADMIN baseline",
+      "MULTI OWNER",
+      "MULTI MEMBER",
+      "personal trial",
+      "campaign",
+      "superseded trial"
+    ],
+    "confirmed_resume_flows": 2,
+    "evidence": "protocols/browser.json",
+    "scope": "Real production Next builds/CSS/hydration and synthetic first-party replies. Native PostgreSQL separately verifies resource/identity authority."
+  },
+  "delivery": {
+    "new_routes": false,
+    "migrations": false,
+    "resource_policy_or_counters_changed": false,
+    "admin_routes_changed": false,
+    "default_demo_menu_changed": false,
+    "committed": false,
+    "pushed": false,
+    "vm_executed": false,
+    "pa05_implemented": false
+  },
+  "not_claimed": [
+    "All platform local_gates",
+    "PostgreSQL 18 local execution",
+    "External CI status",
+    "Production IdP/payment integrations",
+    "VM deployment and acceptance",
+    "PA05 research history/resume"
+  ],
+  "protocol_notes": "RED and interrupted/pre-final runs are retained with explicit filenames; only the listed completed runs are acceptance evidence."
+}

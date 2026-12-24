@@ -1,0 +1,6 @@
+
+Test Suites: 5 passed, 5 total
+Tests:       47 passed, 47 total
+Snapshots:   0 total
+Time:        71.697 s
+Ran all test suites matching packages/ui/components/pa04-projection.test.tsx|packages/ui/components/pa04-wallet.test.tsx|packages/ui/lib/personalAccount.test.ts|packages/ui/components/pa00-account-baseline.test.tsx|packages/ui/components/pa03-personal-account.test.tsx.

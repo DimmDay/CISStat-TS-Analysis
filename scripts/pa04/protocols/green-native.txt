@@ -1,0 +1,54 @@
+test_owner_member_share_resources_without_owner_detail (tests.integration.test_auth19_pa04_projection.MultiProjectionTests.test_owner_member_share_resources_without_owner_detail) ... ok
+test_campaign_window_grant_retention_are_own_and_no_touch (tests.integration.test_auth19_pa04_projection.CampaignProjectionTests.test_campaign_window_grant_retention_are_own_and_no_touch) ... ok
+test_other_participant_not_projected_and_resume_keeps_terms (tests.integration.test_auth19_pa04_projection.CampaignProjectionTests.test_other_participant_not_projected_and_resume_keeps_terms) ... ok
+test_trial_is_record_bound_and_preserves_no_touch (tests.integration.test_auth19_pa04_projection.PersonalTrialProjectionTests.test_trial_is_record_bound_and_preserves_no_touch) ... ok
+test_new_access_period_keeps_old_trial_historical (tests.integration.test_auth19_pa04_projection.PeriodProjectionTests.test_new_access_period_keeps_old_trial_historical) ... INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.artifact_store:ArtifactRegistry: Postgres backend selected
+INFO:apps.api.report_snapshot:SnapshotRegistry: Postgres backend selected
+INFO:apps.api.document_jobs:DocumentRegistry: Postgres backend selected
+INFO:apps.api.main:Startup: required-режим хранения -- фабрики проверены
+INFO:uvicorn.error:Storage warmup: primed (mode=required)
+INFO:apps.api.main:Startup: durable-слои прогреты (F-CERT-H1)
+INFO:apps.api.workers.bootstrap:Worker credential bootstrap: present
+INFO:apps.api.delivery_worker:Delivery worker: отключён CISSTAT_DELIVERY_WORKER_ENABLED
+INFO:apps.api.document_render_worker:Document render worker: отключён CISSTAT_DOCUMENT_RENDER_WORKER_ENABLED
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/login "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/enroll "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/verify "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/lifecycle "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/lifecycle "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.main:Startup: required-режим хранения -- фабрики проверены
+INFO:uvicorn.error:Storage warmup: primed (mode=required)
+INFO:apps.api.main:Startup: durable-слои прогреты (F-CERT-H1)
+INFO:apps.api.workers.bootstrap:Worker credential bootstrap: present
+INFO:apps.api.delivery_worker:Delivery worker: отключён CISSTAT_DELIVERY_WORKER_ENABLED
+INFO:apps.api.document_render_worker:Document render worker: отключён CISSTAT_DOCUMENT_RENDER_WORKER_ENABLED
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/login "HTTP/1.1 200 OK"
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 31.201s
+
+OK
+INFO:pgserver:Running commandline:
+['/workspace/scratch/ee33d8243e8c/pa00-deps/pgserver/pginstall/bin/pg_ctl', '-D', '/workspace/scratch/ee33d8243e8c/pa04-pg-hln3bq3s', '-w', '-m', 'fast', 'stop']
+with kwargs: `{}`
+INFO:pgserver:Successful postgres command ['/workspace/scratch/ee33d8243e8c/pa00-deps/pgserver/pginstall/bin/pg_ctl', '-D', '/workspace/scratch/ee33d8243e8c/pa04-pg-hln3bq3s', '-w', '-m', 'fast', 'stop'] with kwargs: `{}`
+stdout:
+waiting for server to shut down.... done
+server stopped
+
+---
+stderr:
+
+---
+

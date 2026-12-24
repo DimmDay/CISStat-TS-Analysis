@@ -1,0 +1,255 @@
+Локальные гейты (база e8998026, AUTH-00 target=INDEX): pgv-png-overflow, admin-resources, pgv16, personal-demo, kabinet-demo-cert, auth24, auth22, auth19, auth18, auth17, auth16, auth15, auth06, auth01, auth00
+
+=== ГЕЙТ pgv-png-overflow (pgv_png_overflow.yml contracts) — Real frozen SVG geometry, bound terminal refusal and durable job navigation
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest tests.unit.test_pgv_png_overflow tests.unit.test_pgv_png_overflow_recovery tests.unit.test_pgv_svis_transport tests.unit.test_pgv_overflow_route_delta tests.unit.test_modeling_volumes_native -v
+test_bound_ack_round_trips_the_real_child_error_protocol (tests.unit.test_pgv_png_overflow.RejectionProof.test_bound_ack_round_trips_the_real_child_error_protocol) ... ok
+test_only_owned_print_call_and_bound_completion_can_settle (tests.unit.test_pgv_png_overflow.RejectionProof.test_only_owned_print_call_and_bound_completion_can_settle) ... ok
+test_only_one_original_request_rejection_is_evidence (tests.unit.test_pgv_png_overflow_recovery.LegacyRefusalEvidence.test_only_one_original_request_rejection_is_evidence) ... ok
+test_empty_or_skipped_cases_are_not_a_pass (tests.unit.test_pgv_png_overflow_recovery.StrictNativeGate.test_empty_or_skipped_cases_are_not_a_pass) ... ok
+test_missing_runtime_is_not_a_pass (tests.unit.test_pgv_png_overflow_recovery.StrictNativeGate.test_missing_runtime_is_not_a_pass) ... Disposable CISSTAT_AUTH_TEST_DSN and real CISSTAT_TEST_CHROMIUM_PATH required; no tests ran.
+Disposable CISSTAT_AUTH_TEST_DSN and real CISSTAT_TEST_CHROMIUM_PATH required; no tests ran.
+Disposable CISSTAT_AUTH_TEST_DSN and real CISSTAT_TEST_CHROMIUM_PATH required; no tests ran.
+ok
+test_explicit_uds_and_legacy_tcp_still_use_normal_admission (tests.unit.test_pgv_svis_transport.PrintTransportAdmission.test_explicit_uds_and_legacy_tcp_still_use_normal_admission) ... ok
+test_foreign_account_is_denied_before_transport_disclosure (tests.unit.test_pgv_svis_transport.PrintTransportAdmission.test_foreign_account_is_denied_before_transport_disclosure) ... ok
+test_missing_or_blank_transport_refuses_before_admission (tests.unit.test_pgv_svis_transport.PrintTransportAdmission.test_missing_or_blank_transport_refuses_before_admission) ... ok
+test_python_document_render_does_not_require_container_transport (tests.unit.test_pgv_svis_transport.PrintTransportAdmission.test_python_document_render_does_not_require_container_transport) ... ok
+test_exact_reviewed_additions_are_accepted (tests.unit.test_pgv_overflow_route_delta.ReviewedRouteDelta.test_exact_reviewed_additions_are_accepted) ... ok
+test_removed_and_reclassified_baseline_route_are_rejected (tests.unit.test_pgv_overflow_route_delta.ReviewedRouteDelta.test_removed_and_reclassified_baseline_route_are_rejected) ... ok
+test_unknown_addition_and_missing_expected_addition_are_rejected (tests.unit.test_pgv_overflow_route_delta.ReviewedRouteDelta.test_unknown_addition_and_missing_expected_addition_are_rejected) ... ok
+test_child_failure_is_not_hidden (tests.unit.test_modeling_volumes_native.ModelingVolumesNative.test_child_failure_is_not_hidden) ... ok
+test_direct_cli_still_requires_explicit_native_browser (tests.unit.test_modeling_volumes_native.ModelingVolumesNative.test_direct_cli_still_requires_explicit_native_browser) ... ok
+test_isolated_script_imports_real_validator_and_accepts_collection (tests.unit.test_modeling_volumes_native.ModelingVolumesNative.test_isolated_script_imports_real_validator_and_accepts_collection) ... ok
+test_validator_refusal_is_not_hidden (tests.unit.test_modeling_volumes_native.ModelingVolumesNative.test_validator_refusal_is_not_hidden) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 6.805s
+
+OK
+    $ node node_modules/jest/bin/jest.js --runInBand --runTestsByPath scripts/pgv_png_overflow/layout.test.tsx scripts/pgv_png_overflow/navigation.test.tsx packages/ui/lib/visualExportRegistry.coverage.test.ts
+
+Test Suites: 3 passed, 3 total
+Tests:       25 passed, 25 total
+Snapshots:   0 total
+Time:        20.94 s
+Ran all test suites within paths "scripts/pgv_png_overflow/layout.test.tsx", "scripts/pgv_png_overflow/navigation.test.tsx", "packages/ui/lib/visualExportRegistry.coverage.test.ts".
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/pgv_png_overflow/check_routes.py
+{"status": "ok", "actual_api": 295, "inventory_api": 295, "registry_bindings": 299, "inventory_entries": 689, "added": [], "missing": []}
+{"status": "ok", "added": ["api:GET:/v1/personal-account/overview", "api:GET:/v1/personal-account/runs", "api:POST:/v1/admin/resources/access-context", "api:POST:/v1/admin/resources/access-preview", "api:POST:/v1/admin/resources/diagnostics", "api:POST:/v1/admin/resources/lifecycle", "api:POST:/v1/documentation/runs/{run_id}/passport-sources/recover"], "removed": [], "existing_route_semantics_preserved": true, "response_change": "optional latest_job metadata per print revision; existing GET"}
+--- pgv-png-overflow: PASS (54.0 c)
+
+=== ГЕЙТ admin-resources (admin_resources.yml contracts) — Named administrator self/email quotas, exact CU, idempotency and reviewed routes
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest tests.unit.test_admin_resources tests.unit.test_admin_resources_gates tests.unit.test_admin_unlimited tests.unit.test_arp00_diagnostics tests.unit.test_arp01_contract tests.unit.test_arp02_diagnostics tests.unit.test_arp03_lifecycle tests.unit.test_arp04_resources tests.unit.test_arp05_profile tests.unit.test_arp07_gate tests.unit.test_arp08_delivery -v
+test_credit_expiry_requires_credit (tests.unit.test_admin_resources.ResourceContracts.test_credit_expiry_requires_credit) ... ok
+test_self_or_normalized_email_exclusive (tests.unit.test_admin_resources.ResourceContracts.test_self_or_normalized_email_exclusive) ... ok
+test_strict_numeric_limits_and_no_client_authority (tests.unit.test_admin_resources.ResourceContracts.test_strict_numeric_limits_and_no_client_authority) ... ok
+test_missing_dsn_fails (tests.unit.test_admin_resources_gates.StrictGate.test_missing_dsn_fails) ... Set CISSTAT_AUTH_TEST_DSN to a disposable PostgreSQL database; no tests ran.
+ok
+test_skips_and_empty_are_not_green (tests.unit.test_admin_resources_gates.StrictGate.test_skips_and_empty_are_not_green) ... Required native suite is empty: test_admin_resources.py; no PASS evidence.
+Required native suite is empty: test_admin_resources.py; no PASS evidence.
+ok
+test_explicit_null_contract_but_never_role_or_usage_assertions (tests.unit.test_admin_unlimited.NullableConcurrency.test_explicit_null_contract_but_never_role_or_usage_assertions) ... ok
+test_finite_restore_below_existing_holds_still_refused (tests.unit.test_admin_unlimited.NullableConcurrency.test_finite_restore_below_existing_holds_still_refused) ... ok
+test_new_hold_is_accounted_under_null_and_full_finite_is_rejected (tests.unit.test_admin_unlimited.NullableConcurrency.test_new_hold_is_accounted_under_null_and_full_finite_is_rejected) ... ok
+test_only_internal_root_not_role_or_shared_chain (tests.unit.test_admin_unlimited.NullableConcurrency.test_only_internal_root_not_role_or_shared_chain) ... ok
+test_null_is_not_a_commercial_cu_or_ordinary_account_bypass (tests.unit.test_admin_unlimited.TrustedNullablePolicy.test_null_is_not_a_commercial_cu_or_ordinary_account_bypass) ... ok
+test_null_never_rewrites_usage_and_finite_25_is_persisted (tests.unit.test_admin_unlimited.TrustedNullablePolicy.test_null_never_rewrites_usage_and_finite_25_is_persisted) ... ok
+test_expiry_is_half_open_and_instants_are_timezone_independent (tests.unit.test_arp00_diagnostics.LifetimeBoundaryTests.test_expiry_is_half_open_and_instants_are_timezone_independent) ... ok
+test_bad_arguments_never_echo_values (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_bad_arguments_never_echo_values) ... ok
+test_driver_error_and_invalid_dsn_do_not_escape (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_driver_error_and_invalid_dsn_do_not_escape) ... ok
+test_no_dsn_is_safe_failure (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_no_dsn_is_safe_failure) ... ok
+test_selection_needed_is_nonzero_but_keeps_safe_candidates (tests.unit.test_arp00_diagnostics.OperatorBoundaryTests.test_selection_needed_is_nonzero_but_keeps_safe_candidates) ... ok
+test_missing_arp00_suite_is_not_masked_by_existing_native_tests (tests.unit.test_arp00_diagnostics.StrictRegressionGateTests.test_missing_arp00_suite_is_not_masked_by_existing_native_tests) ... Required native suite is empty: test_arp00_diagnostics.py; no PASS evidence.
+ok
+test_skipped_arp00_evidence_is_not_a_pass (tests.unit.test_arp00_diagnostics.StrictRegressionGateTests.test_skipped_arp00_evidence_is_not_a_pass) ... ok
+test_edit_policy_is_separate_from_issue_and_rejects_access_side_effect_claims (tests.unit.test_arp01_contract.CommandContractTests.test_edit_policy_is_separate_from_issue_and_rejects_access_side_effect_claims) ... ok
+test_missing_null_zero_and_unlimited_are_not_interchangeable (tests.unit.test_arp01_contract.CommandContractTests.test_missing_null_zero_and_unlimited_are_not_interchangeable) ... ok
+test_monetary_limits_and_source_versions_are_explicit_and_integer (tests.unit.test_arp01_contract.CommandContractTests.test_monetary_limits_and_source_versions_are_explicit_and_integer) ... ok
+test_multi_acknowledgment_is_bound_to_account_and_shared_source_is_explicit (tests.unit.test_arp01_contract.CommandContractTests.test_multi_acknowledgment_is_bound_to_account_and_shared_source_is_explicit) ... ok
+test_no_service_plan_role_features_payment_or_backdating_in_personal_commands (tests.unit.test_arp01_contract.CommandContractTests.test_no_service_plan_role_features_payment_or_backdating_in_personal_commands) ... ok
+test_strict_safe_json_rejects_duplicates_nonfinite_and_bad_versions (tests.unit.test_arp01_contract.CommandContractTests.test_strict_safe_json_rejects_duplicates_nonfinite_and_bad_versions) ... ok
+test_utc_canonicalization_and_fingerprint_are_semantic_not_json_field_order (tests.unit.test_arp01_contract.CommandContractTests.test_utc_canonicalization_and_fingerprint_are_semantic_not_json_field_order) ... ok
+test_funding_source_cannot_assert_grant_or_nonroot_as_sponsor (tests.unit.test_arp01_contract.SerializationBoundaryTests.test_funding_source_cannot_assert_grant_or_nonroot_as_sponsor) ... ok
+test_invalid_construct_does_not_emit_serializer_payload_warning (tests.unit.test_arp01_contract.SerializationBoundaryTests.test_invalid_construct_does_not_emit_serializer_payload_warning) ... ok
+test_missing_arp01_suite_cannot_hide_behind_admin_resources_and_arp00 (tests.unit.test_arp01_contract.StrictNativeCoverageTests.test_missing_arp01_suite_cannot_hide_behind_admin_resources_and_arp00) ... Required native suite is empty: test_arp01_schema_constraints.py; no PASS evidence.
+ok
+test_all_cas_and_target_bindings_are_checked (tests.unit.test_arp01_contract.TransitionContractTests.test_all_cas_and_target_bindings_are_checked) ... ok
+test_contract_objects_are_revalidated_even_after_model_construct (tests.unit.test_arp01_contract.TransitionContractTests.test_contract_objects_are_revalidated_even_after_model_construct) ... ok
+test_multi_affects_whole_account_and_cannot_bypass_ack_using_mono_claim (tests.unit.test_arp01_contract.TransitionContractTests.test_multi_affects_whole_account_and_cannot_bypass_ack_using_mono_claim) ... ok
+test_no_credit_cannot_reuse_expired_trial_and_purchased_balance_is_only_existing_money (tests.unit.test_arp01_contract.TransitionContractTests.test_no_credit_cannot_reuse_expired_trial_and_purchased_balance_is_only_existing_money) ... ok
+test_no_lifecycle_unblock_hidden_in_issue (tests.unit.test_arp01_contract.TransitionContractTests.test_no_lifecycle_unblock_hidden_in_issue) ... ok
+test_period_boundaries_month_rollover_and_no_implicit_sponsor_extension (tests.unit.test_arp01_contract.TransitionContractTests.test_period_boundaries_month_rollover_and_no_implicit_sponsor_extension) ... ok
+test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period (tests.unit.test_arp01_contract.TransitionContractTests.test_shared_source_is_approved_active_finite_sufficient_and_covers_whole_period) ... ok
+test_usage_caps_and_quiescence_preserve_old_holds (tests.unit.test_arp01_contract.TransitionContractTests.test_usage_caps_and_quiescence_preserve_old_holds) ... ok
+test_vm_case_total_twenty_means_ten_more_and_old_cu_never_revive (tests.unit.test_arp01_contract.TransitionContractTests.test_vm_case_total_twenty_means_ten_more_and_old_cu_never_revive) ... ok
+test_exact_expiry_and_offset_equivalence (tests.unit.test_arp02_diagnostics.DiagnosticContracts.test_exact_expiry_and_offset_equivalence) ... ok
+test_existing_identity_reads_keep_lock_by_default (tests.unit.test_arp02_diagnostics.DiagnosticContracts.test_existing_identity_reads_keep_lock_by_default) ... ok
+test_lookup_cannot_claim_actor_lifecycle_or_permission (tests.unit.test_arp02_diagnostics.DiagnosticContracts.test_lookup_cannot_claim_actor_lifecycle_or_permission) ... ok
+test_no_lock_mode_cannot_touch_sessions_or_authorize_mutation (tests.unit.test_arp02_diagnostics.DiagnosticContracts.test_no_lock_mode_cannot_touch_sessions_or_authorize_mutation) ... ok
+test_response_rejects_raw_reason_strings_and_payload (tests.unit.test_arp02_diagnostics.DiagnosticContracts.test_response_rejects_raw_reason_strings_and_payload) ... ok
+test_missing_arp02_native_suite_is_not_masked_by_three_existing_suites (tests.unit.test_arp02_diagnostics.StrictDiagnosticGate.test_missing_arp02_native_suite_is_not_masked_by_three_existing_suites) ... Required native suite is empty: test_arp02_diagnostics.py; no PASS evidence.
+ok
+test_duplicate_keys_nonfinite_and_body_limits_are_rejected_safely (tests.unit.test_arp03_lifecycle.LifecycleContractTests.test_duplicate_keys_nonfinite_and_body_limits_are_rejected_safely) ... ok
+test_multi_ack_is_account_bound (tests.unit.test_arp03_lifecycle.LifecycleContractTests.test_multi_ack_is_account_bound) ... ok
+test_pg_int8_version_bound_is_exact_despite_openapi_float_roundtrip (tests.unit.test_arp03_lifecycle.LifecycleContractTests.test_pg_int8_version_bound_is_exact_despite_openapi_float_roundtrip) ... ok
+test_strict_contract_forbids_general_operator_patch (tests.unit.test_arp03_lifecycle.LifecycleContractTests.test_strict_contract_forbids_general_operator_patch) ... ok
+test_absent_lifecycle_suite_cannot_pass_native_gate (tests.unit.test_arp03_lifecycle.StrictLifecycleGateTests.test_absent_lifecycle_suite_cannot_pass_native_gate) ... Required native suite is empty: test_arp03_lifecycle.py; no PASS evidence.
+ok
+test_programmatic_admin_and_owner_are_not_named_authority (tests.unit.test_arp03_lifecycle.StrictLifecycleGateTests.test_programmatic_admin_and_owner_are_not_named_authority) ... ok
+test_allowed_366_day_window_can_require_fourteen_api_months (tests.unit.test_arp04_resources.CalendarWindowTests.test_allowed_366_day_window_can_require_fourteen_api_months) ... ok
+test_release_rollback_calls_head_probe_and_refuses_unaware_api (tests.unit.test_arp04_resources.DeploymentFenceTests.test_release_rollback_calls_head_probe_and_refuses_unaware_api) ... ok
+test_runtime_activation_refuses_old_baseline_before_production_exec (tests.unit.test_arp04_resources.DeploymentFenceTests.test_runtime_activation_refuses_old_baseline_before_production_exec) ... ok
+test_only_fully_absent_schema_selects_legacy (tests.unit.test_arp04_resources.OptionalSchemaTests.test_only_fully_absent_schema_selects_legacy) ... ok
+test_counter_leg_never_reuses_legacy_cu (tests.unit.test_arp04_resources.PeriodBoundaryTests.test_counter_leg_never_reuses_legacy_cu) ... ok
+test_readonly_probe_does_not_depend_on_running_api_or_dump_env (tests.unit.test_arp04_resources.PeriodBoundaryTests.test_readonly_probe_does_not_depend_on_running_api_or_dump_env) ... ok
+test_rollbacks_and_markers_are_fail_closed (tests.unit.test_arp04_resources.PeriodBoundaryTests.test_rollbacks_and_markers_are_fail_closed) ... ok
+test_head_created_after_preflight_still_blocks_old_image_before_recreate (tests.unit.test_arp04_resources.StoppedPublisherFenceTests.test_head_created_after_preflight_still_blocks_old_image_before_recreate) ... ok
+test_missing_period_suite_cannot_pass_native_gate (tests.unit.test_arp04_resources.StrictPeriodGateTests.test_missing_period_suite_cannot_pass_native_gate) ... Required native suite is empty: test_arp04_resources.py; no PASS evidence.
+ok
+test_route_delta_uses_utf8_under_both_windows_locales (tests.unit.test_arp04_resources.WindowsLocaleRouteTests.test_route_delta_uses_utf8_under_both_windows_locales) ... ok
+test_only_one_read_route_and_no_reclassification (tests.unit.test_arp05_profile.ExactRouteDelta.test_only_one_read_route_and_no_reclassification) ... ok
+test_missing_profile_suite_is_not_pass (tests.unit.test_arp05_profile.StrictProfileGate.test_missing_profile_suite_is_not_pass) ... Required native suite is empty: test_arp05_profile.py; no PASS evidence.
+ok
+test_arp07_suite_is_required_even_if_all_older_suites_pass (tests.unit.test_arp07_gate.NativeEvidenceTests.test_arp07_suite_is_required_even_if_all_older_suites_pass) ... Required native suite is empty: test_arp07_regressions.py; no PASS evidence.
+ok
+test_missing_dsn_does_not_discover_or_run (tests.unit.test_arp07_gate.NativeEvidenceTests.test_missing_dsn_does_not_discover_or_run) ... Set CISSTAT_AUTH_TEST_DSN to a disposable PostgreSQL database; no tests ran.
+ok
+test_negative_control_requires_one_specific_failure_not_a_fixture_error (tests.unit.test_arp07_gate.NativeEvidenceTests.test_negative_control_requires_one_specific_failure_not_a_fixture_error) ... ok
+test_result_requires_success_nonzero_and_no_skips (tests.unit.test_arp07_gate.NativeEvidenceTests.test_result_requires_success_nonzero_and_no_skips) ... ok
+test_v01_loopback_fixture_works_without_pytest_or_other_test_suites (tests.unit.test_arp07_gate.NativeEvidenceTests.test_v01_loopback_fixture_works_without_pytest_or_other_test_suites) ... ok
+test_manifest_rejects_unsafe_missing_duplicates_and_symlinks (tests.unit.test_arp08_delivery.ContractDeliveryTests.test_manifest_rejects_unsafe_missing_duplicates_and_symlinks) ... ok
+test_migration_bytes_names_and_windows_newlines (tests.unit.test_arp08_delivery.ContractDeliveryTests.test_migration_bytes_names_and_windows_newlines) ... ok
+test_missing_ref_is_not_an_empty_contract (tests.unit.test_arp08_delivery.ContractDeliveryTests.test_missing_ref_is_not_an_empty_contract) ... ok
+test_reviewed_route_entry_baseline_matches_delivered_inventory (tests.unit.test_arp08_delivery.ContractDeliveryTests.test_reviewed_route_entry_baseline_matches_delivered_inventory) ... ok
+test_wire_includes_transitive_refs_and_rejects_mutation (tests.unit.test_arp08_delivery.ContractDeliveryTests.test_wire_includes_transitive_refs_and_rejects_mutation) ... ok
+
+----------------------------------------------------------------------
+Ran 71 tests in 6.765s
+
+OK
+{"status": "test-only"}
+{"status": "test-only"}
+    $ node node_modules/jest/bin/jest.js --runInBand --runTestsByPath packages/ui/components/AdminResources.test.tsx packages/ui/components/AccountDiagnostics.test.tsx packages/ui/components/AccountLifecycleControls.test.tsx packages/ui/components/PersonalProfileEditor.test.tsx packages/ui/lib/personalProfile.test.ts packages/ui/server/adminDiagnosticsProxy.test.ts packages/ui/lib/visualExportRegistry.coverage.test.ts
+
+Test Suites: 7 passed, 7 total
+Tests:       62 passed, 62 total
+Snapshots:   0 total
+Time:        18.185 s
+Ran all test suites within paths "packages/ui/components/AdminResources.test.tsx", "packages/ui/components/AccountDiagnostics.test.tsx", "packages/ui/components/AccountLifecycleControls.test.tsx", "packages/ui/components/PersonalProfileEditor.test.tsx", "packages/ui/lib/personalProfile.test.ts", "packages/ui/server/adminDiagnosticsProxy.test.ts", "packages/ui/lib/visualExportRegistry.coverage.test.ts".
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/admin_resources/check_routes.py
+{"status": "ok", "actual_api": 295, "inventory_api": 295, "registry_bindings": 299, "inventory_entries": 689, "added": [], "missing": []}
+{"status": "ok", "added": ["api:GET:/v1/admin/resources/accounts/{account_id}", "api:GET:/v1/personal-account/overview", "api:GET:/v1/personal-account/runs", "api:POST:/v1/admin/resources/access-context", "api:POST:/v1/admin/resources/access-preview", "api:POST:/v1/admin/resources/accounts/{account_id}/allocations", "api:POST:/v1/admin/resources/diagnostics", "api:POST:/v1/admin/resources/lifecycle", "api:POST:/v1/admin/resources/lookup", "api:POST:/v1/documentation/runs/{run_id}/passport-sources/recover", "page:embedded:/admin/resources", "page:standalone:/admin/resources"], "existing_route_semantics_preserved": true}
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/arp01/check_contract.py --check
+ARP-01 schemas/examples: PASS (contract only; no runtime effect)
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/arp04/check_routes.py
+{"status": "ok", "actual_api": 295, "inventory_api": 295, "registry_bindings": 299, "inventory_entries": 689, "added": [], "missing": []}
+{"added": ["api:GET:/v1/personal-account/overview", "api:GET:/v1/personal-account/runs", "api:POST:/v1/admin/resources/access-context", "api:POST:/v1/admin/resources/access-preview"], "removed": [], "reviewed_semantic_changes": [["api:POST:/v1/admin/resources/lifecycle", "admission"], ["api:POST:/v1/admin/resources/lifecycle", "resource"]]}
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/arp05/check_routes.py
+{"status": "ok", "actual_api": 295, "inventory_api": 295, "registry_bindings": 299, "inventory_entries": 689, "added": [], "missing": []}
+{"added": ["api:GET:/v1/personal-account/overview", "api:GET:/v1/personal-account/runs", "api:POST:/v1/admin/resources/access-context"], "removed": [], "existing_route_semantics_preserved": true}
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/arp08/verify.py --check
+{"status": "ok", "actual_api": 295, "inventory_api": 295, "registry_bindings": 299, "inventory_entries": 689, "added": [], "missing": []}
+ARP-01 schemas/examples: PASS (contract only; no runtime effect)
+{"passed": true, "base": "8dc27b8f080cdb3e00d9c6931c6e6a629e00f7f1", "http_routes": 7, "schemas": 32, "sql_files": 40, "route_entries": 689, "vm_accepted": false}
+--- admin-resources: PASS (125.0 c)
+
+=== ГЕЙТ pgv16 (pgv16.yml security/retention/ops/coverage) — PGV-16 honest mandatory delivery audit, SSRF preflight, print-rendition retention, print_renderer ops section and registry coverage gate
+    (установка зависимостей пропущена: --skip-install)
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m pytest tests/api/test_pgv16_security_retention_ops.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/scratch/ee33d8243e8c/pa04-repo
+configfile: pytest.ini
+plugins: typeguard-4.7.0, anyio-4.16.0, platformdirs-4.16.0
+collecting ... collected 22 items
+
+tests/api/test_pgv16_security_retention_ops.py::TestContentDeliveryAuditHonesty::test_owner_content_delivery_records_allowed_mandatory_triple PASSED [  4%]
+tests/api/test_pgv16_security_retention_ops.py::TestContentDeliveryAuditHonesty::test_foreign_content_uniform_404_without_allowed_record PASSED [  9%]
+tests/api/test_pgv16_security_retention_ops.py::TestContentDeliveryAuditHonesty::test_audit_sink_failure_blocks_delivery_fail_closed PASSED [ 13%]
+tests/api/test_pgv16_security_retention_ops.py::TestContentDeliveryAuditHonesty::test_purged_print_rendition_410_with_denied_request PASSED [ 18%]
+tests/api/test_pgv16_security_retention_ops.py::TestContentDeliveryAuditHonesty::test_integrity_mismatch_records_aborted PASSED [ 22%]
+tests/api/test_pgv16_security_retention_ops.py::TestContentDeliveryAuditHonesty::test_preview_foreign_records_denied_uniform_404 PASSED [ 27%]
+tests/api/test_pgv16_security_retention_ops.py::TestContentDeliveryAuditHonesty::test_preview_owner_viewed_recorded_allowed PASSED [ 31%]
+tests/api/test_pgv16_security_retention_ops.py::TestScreenSvgSsrfPreflight::test_external_http_image_href_rejected PASSED [ 36%]
+tests/api/test_pgv16_security_retention_ops.py::TestScreenSvgSsrfPreflight::test_https_and_file_and_blob_and_ftp_rejected PASSED [ 40%]
+tests/api/test_pgv16_security_retention_ops.py::TestScreenSvgSsrfPreflight::test_remote_src_attribute_rejected PASSED [ 45%]
+tests/api/test_pgv16_security_retention_ops.py::TestScreenSvgSsrfPreflight::test_internal_anchor_and_data_uri_are_legal PASSED [ 50%]
+tests/api/test_pgv16_security_retention_ops.py::TestScreenSvgSsrfPreflight::test_http_post_visuals_mutant_killer_422 PASSED [ 54%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRetentionSweep::test_expired_print_rendition_purged_with_report PASSED [ 59%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRetentionSweep::test_fresh_print_rendition_kept PASSED [ 63%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRetentionSweep::test_print_hold_protects_rendition PASSED [ 68%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRetentionSweep::test_basis_artifacts_and_pins_not_touched_by_sweep PASSED [ 72%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRetentionSweep::test_d_document_sweep_regression_unchanged PASSED [ 77%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRetentionSweep::test_list_print_renditions_memory_registry_scoped PASSED [ 81%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRendererOps::test_section_disabled_reports_honest_reason PASSED [ 86%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRendererOps::test_section_probe_ok_facts_only PASSED [ 90%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRendererOps::test_probe_failure_does_not_break_health PASSED [ 95%]
+tests/api/test_pgv16_security_retention_ops.py::TestPrintRendererOps::test_readiness_tcp_parsing_real_socket PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/api/test_pgv16_security_retention_ops.py::TestContentDeliveryAuditHonesty::test_owner_content_delivery_records_allowed_mandatory_triple
+  /workspace/scratch/ee33d8243e8c/pydeps/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+tests/api/test_pgv16_security_retention_ops.py::TestContentDeliveryAuditHonesty::test_owner_content_delivery_records_allowed_mandatory_triple
+  /workspace/scratch/ee33d8243e8c/pydeps/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+tests/api/test_pgv16_security_retention_ops.py: 40 warnings
+  /workspace/scratch/ee33d8243e8c/pa04-repo/app/core/passport.py:281: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+    adf_res = adfuller(analysis_series.dropna(), autolag='AIC')
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 22 passed, 42 warnings in 12.16s =======================
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest tests.unit.test_pgv16_coverage_gate -v
+test_main_exits_nonzero_on_violations (tests.unit.test_pgv16_coverage_gate.CoverageGateEntryTests.test_main_exits_nonzero_on_violations) ... ok
+test_main_exits_zero_on_pristine (tests.unit.test_pgv16_coverage_gate.CoverageGateEntryTests.test_main_exits_zero_on_pristine) ... ok
+test_pristine_repository_passes (tests.unit.test_pgv16_coverage_gate.CoverageGatePristineTests.test_pristine_repository_passes)
+Честный репозиторий: гейт зелёный (не «всегда красный» -- ... ok
+test_duplicate_view_id_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_duplicate_view_id_rejected) ... ok
+test_empty_module_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_empty_module_rejected) ... ok
+test_missing_exclusion_target_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_missing_exclusion_target_rejected) ... ok
+test_missing_registry_version_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_missing_registry_version_rejected) ... ok
+test_missing_site_file_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_missing_site_file_rejected) ... ok
+test_print_limits_parity_honest (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_print_limits_parity_honest)
+Лимиты §7 гейта совпадают со штатным print_limits(). ... ok
+test_print_schema_missing_basis_kind_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_print_schema_missing_basis_kind_rejected)
+Паритет print-схемы: каталог basis-kinds без P02 -- гейт ... ok
+test_registry_version_mismatch_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_registry_version_mismatch_rejected) ... ok
+test_total_sites_mismatch_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_total_sites_mismatch_rejected) ... ok
+test_unknown_export_status_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_unknown_export_status_rejected) ... ok
+test_unknown_reason_class_rejected (tests.unit.test_pgv16_coverage_gate.CoverageGateTamperTests.test_unknown_reason_class_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.251s
+
+OK
+PGV-16 coverage gate: FAIL (1 нарушений)
+  - total_sites: 97 != len(sites) 92
+PGV-16 coverage gate: PASS (/workspace/scratch/ee33d8243e8c/pa04-repo/config/visual_registry.json)
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/pgv16/coverage_gate.py
+PGV-16 coverage gate: PASS (/workspace/scratch/ee33d8243e8c/pa04-repo/config/visual_registry.json)
+--- pgv16: PASS (16.5 c)
+
+=== ГЕЙТ personal-demo (personal_demo.yml contracts) — Personal MONO trial, SMTP and two-column entry contracts
+    (установка зависимостей пропущена: --skip-install)
+    $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests/unit -p test_personal_demo*.py -v
+test_disabled_metadata_honest_without_store (test_personal_demo.PersonalDemoContractTests.test_disabled_metadata_honest_without_store) ... ok
+test_finite_integer_recommendation (test_personal_demo.PersonalDemoContractTests.test_finite_integer_recommendation) ... ok
+test_compose_forwards_secrets_without_values_or_web_exposure (test_personal_demo.SmtpContractTests.test_compose_forwards_secrets_without_values_or_web_exposure) ... ok
+test_smtp_requires_sender_and_valid_port_before_advertising_signup (test_personal_demo.SmtpContractTests.test_smtp_requires_sender_and_valid_port_before_advertising_signup) ... ok
+test_tls_transport_verifies_certificate_and_preserves_unicode (test_personal_demo.SmtpContractTests.test_tls_transport_verifies_certificate_and_preserves_unicode) ... ok
+test_compose_enables_admin_delivery_only_in_api (test_personal_demo_admin.AdminNoticeContractTests.test_compose_enables_admin_delivery_only_in_api) ... ok
+test_disabled_publisher_does_not_touch_authority_or_smtp (test_personal_demo_admin.AdminNoticeContractTests.test_disabled_publisher_does_not_touch_authority_or_smtp) ... ok
+test_invalid_recipient_is_rejected_without_header_injection (test_personal_demo_admin.AdminNoticeContractTests.test_invalid_recipient_is_rejected_without_header_injection) ... ok
+test_notice_contains_actual_limits_and_moscow_time_without_login_proof (test_personal_demo_admin.AdminNoticeContractTests.test_notice_contains_actual_limits_and_moscow_time_without_login_proof) ... ok
+test_notification_failure_does_not_block_audit_or_log_private_error (test_personal_demo_admin.AdminNoticeContractTests.test_notification_failure_does_not_block_audit_or_log_private_error) ... ok
+test_smtp_preserves_stable_notification_message_id (test_personal_demo_admin.AdminNoticeContractTests.test_smtp_preserves_stable_notification_message_id) ... ok
+test_only_issued_session_clears_pointer_for_all_external_login_paths (test_personal_demo_entry_pointer.ExternalEntryPointerTests.test_only_issued_session_clears_pointer_for_all_external_login_paths) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.872s
+
+OK
+    $ node node_modules/jest/bin/jest.js --runInBand --runTestsByPath packages/ui/components/personal-demo.test.tsx packages/ui/components/auth-kabinet-demo.test.tsx

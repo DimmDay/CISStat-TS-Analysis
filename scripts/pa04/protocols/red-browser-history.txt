@@ -1,0 +1,7 @@
+locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByText('Обновлено на сервере:').first() to be visible[22m
+
+    at /workspace/scratch/ee33d8243e8c/pa04-repo/scripts/pa04/verify_ui.cjs:425:16 {
+  name: 'TimeoutError'
+}

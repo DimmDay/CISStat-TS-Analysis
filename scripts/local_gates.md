@@ -1961,3 +1961,27 @@ Chromium/PG/VM certification этим не заявляются. Native renderer
 - Реальные обе Next оболочки: `node scripts/pa03/verify_ui.cjs` после builds,
   с `CISSTAT_TEST_CHROMIUM_PATH` (runner сам запускает обе собранные оболочки на loopback). Синтетические
   first-party ответы не являются проверкой production AUTH/VM.
+
+
+### PA-04 — MULTI и demo projection (24.12.2026)
+
+- `auth19`: additive DemoProjection/PersonalTrialProjection/CampaignDemoProjection
+  contracts, strict dates/privacy and finite own analysis budget under unlimited
+  plan ceiling. Existing missing-DSN/skip fences remain required.
+- `auth19-postgres`: existing `test_auth19*.py` discovery automatically includes
+  `test_auth19_pa04_projection.py` (5 own cases, no inherited duplicates):
+  OWNER/MEMBER resources, campaign window/retention, own participant isolation,
+  real personal trial and superseded trial after a real issued period, no-touch.
+  Existing native chain PA00/01/02 stays mandatory. CI PG16/18 workflow unchanged.
+- `jest`: both real account pages, MULTI finance/privacy, two demo cards,
+  one shared snapshot/focus coalescing, explicit confirmed enter/resume/leave,
+  uncertain POST, one-time invite code across resource refresh, exact wallet/
+  package micro-CU, canonical string bytes and per-item ceilings.
+- `auth01`: reviewed additive optional `demo` on existing overview/1; generated
+  OpenAPI/TS checked. No new URL/operation/proxy binding or SQL migration.
+- `auth00`/`auth06`, `admin-resources`, `pgv-png-overflow`, `pgv16`: actual routes,
+  reviewed source fingerprints, existing route-delta guards/ADMIN wire, visual
+  coverage. `scripts/pa04/verify_ui.cjs` runs real built loopback Next shells with
+  controlled first-party replies; it does not certify external CI or VM.
+- `python scripts/pa04/run_local_postgres.py`: optional fresh-cluster helper
+  (dev-only pgserver). Required CI entry remains auth19/verify_postgres.py.

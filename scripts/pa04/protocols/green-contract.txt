@@ -1,0 +1,9 @@
+test_campaign_dates_and_retention_are_bounded (tests.unit.test_auth19_pa04_projection.ProjectionContracts.test_campaign_dates_and_retention_are_bounded) ... ok
+test_closed_demo_models_and_no_identity_or_credentials (tests.unit.test_auth19_pa04_projection.ProjectionContracts.test_closed_demo_models_and_no_identity_or_credentials) ... ok
+test_only_shared_ceiling_does_not_invent_an_own_grant (tests.unit.test_auth19_pa04_projection.ProjectionContracts.test_only_shared_ceiling_does_not_invent_an_own_grant) ... ok
+test_trial_budget_with_unlimited_plan_ceiling_is_finite (tests.unit.test_auth19_pa04_projection.ProjectionContracts.test_trial_budget_with_unlimited_plan_ceiling_is_finite) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.010s
+
+OK

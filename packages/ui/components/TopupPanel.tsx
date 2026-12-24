@@ -1,4 +1,5 @@
 "use client";
+import { formatMetricValue } from "../lib/personalAccount";
 import { useRef, useState } from "react";
 import { billingRequest, safeCheckout } from "../lib/billing";
 import { commandKey, TeamAccount } from "../lib/team";
@@ -43,11 +44,30 @@ const REFUND_STATES: Record<string, string> = {
   failed: "Возврат не выполнен; CU разблокированы",
   review_required: "Нужна сверка оператора",
 };
-export function TopupPanel({ account }: { account: TeamAccount }) {
+export function TopupPanel({
+  account,
+  exactCu = false,
+  onChanged,
+}: {
+  account: TeamAccount;
+  exactCu?: boolean;
+  onChanged?: () => Promise<void>;
+}) {
+  const cu = (value: number) =>
+    exactCu
+      ? Number.isSafeInteger(value) && value >= 0
+        ? formatMetricValue(
+            { state: "finite", value: String(value) },
+            "micro_cu",
+          )
+        : "Данные недоступны"
+      : (value / 1000000).toFixed(0);
   const [packages, setPackages] = useState<Package[] | null>(null);
   const [orders, setOrders] = useState<Order[]>([]);
   const [quote, setQuote] = useState<Quote | null>(null);
-  const [refunds, setRefunds] = useState<Record<string, { refund_id: string; state: string }>>({});
+  const [refunds, setRefunds] = useState<
+    Record<string, { refund_id: string; state: string }>
+  >({});
   const [busy, setBusy] = useState(false),
     [error, setError] = useState("");
   const lock = useRef(false);
@@ -58,6 +78,7 @@ export function TopupPanel({ account }: { account: TeamAccount }) {
     setError("");
     try {
       await action();
+      if (onChanged) await onChanged();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Пополнение недоступно.");
     } finally {
@@ -106,15 +127,14 @@ export function TopupPanel({ account }: { account: TeamAccount }) {
             })
           }
         >
-          {p.title}: {(p.units / 1000000).toFixed(0)} CU за{" "}
-          {(p.price_minor / 100).toFixed(2)} {p.currency}
+          {p.title}: {cu(p.units)} CU за {(p.price_minor / 100).toFixed(2)}{" "}
+          {p.currency}
         </button>
       ))}
       {quote && (
         <div>
           <p>
-            {quote.snapshot.title}:{" "}
-            {(quote.snapshot.units / 1000000).toFixed(0)} CU к оплате{" "}
+            {quote.snapshot.title}: {cu(quote.snapshot.units)} CU к оплате{" "}
             {(quote.snapshot.amount_minor / 100).toFixed(2)}{" "}
             {quote.snapshot.currency}.
           </p>
@@ -172,7 +192,8 @@ export function TopupPanel({ account }: { account: TeamAccount }) {
                       `/${account.account_id}/topups/${o.order_id}/refunds`,
                       {
                         expected_version: account.entitlement_version,
-                        reason: "OWNER requested self-service refund of the unused purchased lot",
+                        reason:
+                          "OWNER requested self-service refund of the unused purchased lot",
                         idempotency_key: commandKey(),
                       },
                     );
@@ -191,7 +212,9 @@ export function TopupPanel({ account }: { account: TeamAccount }) {
               {refunds[o.order_id] && (
                 <span>
                   {" "}
-                  Возврат: {REFUND_STATES[refunds[o.order_id].state] ?? refunds[o.order_id].state}
+                  Возврат:{" "}
+                  {REFUND_STATES[refunds[o.order_id].state] ??
+                    refunds[o.order_id].state}
                 </span>
               )}
             </>

@@ -1,0 +1,22 @@
+FAIL packages/ui/components/pa04-wallet.test.tsx (6.255 s)
+  ● financial command completion notifies the shared snapshot owner
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      102 |  fireEvent.click(screen.getByRole('button',{name:'Показать пакеты пополнения'}));
+      103 |  await screen.findByText('Пополнение CU ещё не настроено. Обратитесь к оператору.');
+    > 104 |  expect(changed).toHaveBeenCalledTimes(1);
+          |                  ^
+      105 | });
+      106 |
+
+      at Object.<anonymous> (packages/ui/components/pa04-wallet.test.tsx:104:18)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 3 passed, 4 total
+Snapshots:   0 total
+Time:        7.134 s
+Ran all test suites matching packages/ui/components/pa04-wallet.test.tsx.

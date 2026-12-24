@@ -1,0 +1,46 @@
+{
+  "task": "PA-04",
+  "base": "e8998026f64b2e9df2c27f6ad6388dd364b739ee",
+  "api_before": 295,
+  "api_after": 295,
+  "entries_before": 689,
+  "entries_after": 689,
+  "added": [],
+  "removed": [],
+  "next_route_delta": [],
+  "entries_identical": true,
+  "reviewed_response_change": {
+    "route": "GET /v1/personal-account/overview",
+    "schema_version": "personal_account.overview/1",
+    "change": "Additive optional nullable demo block, generated through AUTH01",
+    "personal_trial": [
+      "state (active/ended/superseded)",
+      "issued_at",
+      "expires_at"
+    ],
+    "campaign": [
+      "issued_at",
+      "expires_at",
+      "campaign_starts_at",
+      "campaign_ends_at",
+      "retention_hours",
+      "cleanup_not_before"
+    ],
+    "privacy": "Current Account stored trial or own grant only; no campaign_id/credentials/emails/other participants",
+    "enforcement": "Same identity/epoch/membership/origin/account/grant checks; same no-touch READ ONLY REPEATABLE READ transaction"
+  },
+  "reviewed_implementation_changes": [
+    "Finite saved own analysis budget when plan ceiling is None: projection no longer calls int(None); shared-only ceilings are labelled without inventing own issuance.",
+    "Canonical decimal string bytes accepted exactly; per-item ceilings are not disk remainder.",
+    "Cabinet team controls preserve same commands/CAS/reason/MFA/idempotency and MEMBER reduction; explicit demo commands use existing endpoints after confirmation."
+  ],
+  "unchanged": [
+    "API/Next paths and methods",
+    "Proxy allowlist and operation/admission registry",
+    "ADMIN wire and routes",
+    "SQL migrations and expiry/resource policies",
+    "/demo menu/legacy default behaviour",
+    "ARP08 entries baseline pin"
+  ],
+  "evidence": "scripts/pa04/protocols/routes.txt"
+}

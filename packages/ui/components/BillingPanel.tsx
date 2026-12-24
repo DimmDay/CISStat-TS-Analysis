@@ -19,7 +19,13 @@ type Quote = {
     cycle_ends_at: string;
   };
 };
-export function BillingPanel({ account }: { account: TeamAccount }) {
+export function BillingPanel({
+  account,
+  onChanged,
+}: {
+  account: TeamAccount;
+  onChanged?: () => Promise<void>;
+}) {
   const [quote, setQuote] = useState<Quote | null>(null);
   const [orders, setOrders] = useState<Order[]>([]);
   const [busy, setBusy] = useState(false),
@@ -32,6 +38,7 @@ export function BillingPanel({ account }: { account: TeamAccount }) {
     setError("");
     try {
       await action();
+      if (onChanged) await onChanged();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Оплата недоступна.");
     } finally {
