@@ -1,0 +1,24 @@
+FAIL packages/ui/components/TsAnalysisPreprocessing.test.tsx (54.945 s)
+  ● TsAnalysisPreprocessing — PROGR-17-CERT: закрытие находок R1–R3 (повтор после неудачи, дедупликация, порядок эффектов) › R1: re-reports the SAME picture after an HTTP failure via focus refetch (res.ok reset, marker cleared on !ok)
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 2
+    Received length: 1
+    Received array:  [{"body": {"checks": {"decomposition": "done", "feature_eng": "warning", "missing": "warning", "outliers": "warning", "regularity": "done", "scaling": "warning", "smoothing": "warning", "spectral": "done", "stationarity": "warning", "variance_stab": "warning"}}, "url": "/api/v1/progress/preprocessing-checks"}]
+
+      2182 |     await new Promise((resolve) => setTimeout(resolve, 50));
+      2183 |
+    > 2184 |     expect(postCalls).toHaveLength(2);
+           |                       ^
+      2185 |     expect(postCalls[1].body?.checks).toEqual(EXPECTED_SNAPSHOT);
+      2186 |     for (const call of postCalls) {
+      2187 |       expect(call.url).toBe(
+
+      at Object.<anonymous> (packages/ui/components/TsAnalysisPreprocessing.test.tsx:2184:23)
+
+
+Test Suites: 1 failed, 5 passed, 6 total
+Tests:       1 failed, 123 passed, 124 total
+Snapshots:   0 total
+Time:        62.313 s

@@ -130,6 +130,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import logging
 import os
 import threading
@@ -3290,6 +3291,35 @@ class DatasetFileStore:
             encoding="utf-8",
         )
         return fingerprint
+
+    def source_status(self, fingerprint: str) -> str:
+        """PA05 bounded metadata/stat probe. Never reads dataset bytes, creates
+        directories, or certifies that a later parse/restore will succeed."""
+        if not fingerprint:
+            return "missing"
+        if not re.fullmatch(r"[0-9a-f]{64}", fingerprint):
+            return "unknown"
+        try:
+            meta_path = self.uploads_dir / f"{fingerprint}.meta.json"
+            # Bound metadata read independently of an untrusted/corrupt size.
+            with meta_path.open("rb") as stream:
+                raw = stream.read(65537)
+            if len(raw) > 65536:
+                return "unknown"
+            meta = json.loads(raw)
+            if not isinstance(meta, dict):
+                return "unknown"
+            if meta.get("source") == "builtin_demo":
+                path = Path(meta.get("demo_path") or "")
+                return "available" if path.is_file() else "missing"
+            return "available" if any(
+                p.is_file() and not p.name.endswith(".meta.json")
+                for p in self.uploads_dir.glob(f"{fingerprint}.*")
+            ) else "missing"
+        except FileNotFoundError:
+            return "missing"
+        except (OSError, ValueError, TypeError):
+            return "unknown"
 
     def load(self, fingerprint: str) -> Optional[DatasetSource]:
         """Байты исходного датасета по fingerprint; None -- файла нет

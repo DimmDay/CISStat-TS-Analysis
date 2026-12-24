@@ -27,11 +27,11 @@ def service(request):
     override = getattr(request.app.state, "personal_account_read_service", None)
     if override is not None:
         return override
-    from apps.api.research_runs import get_research_run_store
+    from apps.api.research_runs import get_research_run_store, get_dataset_file_store
 
     return PersonalAccountReadService(
         getattr(request.app.state, "auth_access_store", None),
-        run_store=get_research_run_store(),
+        run_store=get_research_run_store(), source_probe=get_dataset_file_store().source_status,
     )
 
 

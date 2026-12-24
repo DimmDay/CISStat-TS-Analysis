@@ -1,0 +1,134 @@
+{
+  "task": "PA-05",
+  "base": "7d104e6a586a660108e15b6e804c7a8b09ec2b71",
+  "date": "2026-12-24",
+  "timezone": "Europe/Moscow",
+  "routes": {
+    "actual_api": 295,
+    "bindings": 299,
+    "inventory_entries": 689,
+    "entries_identical_to_base": true,
+    "added": [],
+    "removed": [],
+    "existing_changes": [
+      "runs/1 optional working_data",
+      "actual-frame guard before restore writes"
+    ],
+    "evidence": "protocols/routes.txt"
+  },
+  "jest": {
+    "passed": 3823,
+    "skipped": 2,
+    "failed": 0,
+    "suites_passed": 340,
+    "suites_pending": 1,
+    "mode": "Complete repository suite; --ci --runInBand --silent",
+    "evidence": "protocols/jest-final.txt",
+    "new_pa05_cases": 13,
+    "earlier_runs": "Intermediate run found the second scientific exclusion cardinality oracle (fixed) and a timer-sensitive existing preprocessing R1 case. The latter passed in isolated pre-PA05 worktree and final complete run. No preprocessing implementation/test changes were made."
+  },
+  "python": {
+    "new_unit_cases": 5,
+    "contract_and_new_unit_combined_passed": 40,
+    "native_postgresql": {
+      "version": "16.2",
+      "passed": 116,
+      "skipped": 0,
+      "breakdown": {
+        "AUTH19_ARP06_PA03_PA04_PA05": 75,
+        "PA00": 14,
+        "PA01": 16,
+        "PA02": 11
+      },
+      "pa05_new_cases_included": 4,
+      "evidence": "protocols/native-chain.txt",
+      "fixture_cleanup": "Only the rows created by each new PA05 case are deleted; no truncate/global clear. Final chain proves compatibility with following PA01 cases."
+    }
+  },
+  "gates": {
+    "selected_passed": [
+      "admin-resources",
+      "auth00",
+      "auth01",
+      "auth06",
+      "auth09",
+      "auth11",
+      "auth15",
+      "auth16",
+      "auth17",
+      "auth18",
+      "auth19",
+      "auth22",
+      "auth24",
+      "kabinet-demo-cert",
+      "personal-demo",
+      "pgv-png-overflow",
+      "pgv16"
+    ],
+    "evidence": [
+      "protocols/gates-pre-final.txt",
+      "protocols/gates-final.txt"
+    ],
+    "final_rerun": [
+      "admin-resources",
+      "auth00"
+    ],
+    "note": "Earlier map-dependent failures are superseded by final runs after source freeze/inventory regeneration. Full platform local_gates was not run."
+  },
+  "builds": {
+    "standalone": "PASS",
+    "embedded": "PASS",
+    "print_renderer": "PASS",
+    "evidence": [
+      "protocols/build-web.txt",
+      "protocols/build-renderer-final.txt"
+    ]
+  },
+  "browser": {
+    "passed": 60,
+    "shells": [
+      "standalone",
+      "embedded"
+    ],
+    "widths": [
+      320,
+      768,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "modes": [
+      "MONO raw",
+      "MONO current paused",
+      "completed/source missing",
+      "MULTI MEMBER",
+      "campaign current-session-only"
+    ],
+    "command_flows": 8,
+    "commands": "4 raw restore and 4 resume, one forwarded command per flow; local CSRF refusal/proof before forwarding tested",
+    "evidence": "protocols/browser.json",
+    "scope": "Real built account page and navigation/CSRF adapter with controlled first-party replies; destination document intercepted. SQL authority, raw restore and claims verified separately.",
+    "layout": "New panel fits viewport and adds no document overflow. Existing global header/closed-drawer overflow at narrow widths is recorded as baselineDoc; full-platform mobile layout is not certified."
+  },
+  "delivery": {
+    "new_http_routes": false,
+    "migrations": false,
+    "new_claims_or_resource_policy": false,
+    "admin_routes_changed": false,
+    "committed": false,
+    "pushed": false,
+    "vm_executed": false,
+    "pa06_implemented": false
+  },
+  "not_claimed": [
+    "All platform local_gates",
+    "Local PostgreSQL 18 execution",
+    "External CI status",
+    "Live IdP/payment integrations",
+    "Production VM deployment/acceptance",
+    "PA06 full matrix certification"
+  ],
+  "protocol_notes": "RED, pre-final and diagnostic runs remain separate; only final acceptance evidence listed above is PASS."
+}

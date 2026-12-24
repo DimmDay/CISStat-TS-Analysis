@@ -1559,8 +1559,8 @@ def restore_run(request: Request, response: Response, run_id: str) -> RestoreRes
             detail="Исходный файл не читается; загрузите файл повторно (§5.3)",
         ) from exc
 
-    # Предыдущие активные запуски вызывавшей сессии (если браузер уже
-    # вёл другое исследование) -- abandoned, симметрично новой загрузке.
+    from apps.api.scientific import enforce_dataframe
+    enforce_dataframe(request, df)  # PA05: actual raw frame, before all writes.
     old_session_id = request.cookies.get(SESSION_COOKIE_NAME) or ""
     if old_session_id:
         old_session_id = get_or_create_session_id(request, response)

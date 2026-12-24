@@ -1,0 +1,9 @@
+AssertionError [ERR_ASSERTION]: {"kind":"raw","width":320,"overflow":{"client":238,"scroll":960,"parent":240,"doc":1336,"viewport":320}}
+    at /workspace/scratch/ee33d8243e8c/pa05-repo/scripts/pa05/verify_ui.cjs:276:13 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

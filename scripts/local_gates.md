@@ -1985,3 +1985,20 @@ Chromium/PG/VM certification этим не заявляются. Native renderer
   controlled first-party replies; it does not certify external CI or VM.
 - `python scripts/pa04/run_local_postgres.py`: optional fresh-cluster helper
   (dev-only pgserver). Required CI entry remains auth19/verify_postgres.py.
+
+
+### PA-05 — список и возобновление
+
+`auth19` подхватывает `test_auth19_pa05_runs.py`: bounded metadata/stat source
+probe, закрытая availability и реальный DataFrame guard до restore writes.
+`auth19-postgres` (existing discovery/CI) включает PA05 scoped paging/member/
+no-touch, no-history demo isolation и настоящий raw restore того же run без
+нового analysis claim. Отсутствие disposable DSN/skips не являются PASS.
+
+Jest: `pa05-runs.test.tsx`, `personalAccountRuns.test.ts`, existing
+`researchOwnership.test.ts`, PA00–04 и scientific registry coverage. Список —
+business controls с точечным exclusion; scientific coverage не ослабляется.
+Обе web builds обязательны. Chromium `scripts/pa05/verify_ui.cjs` использует
+собранные страницы и синтетические first-party ответы (отдельно от SQL authority).
+Маршруты: existing runs/restore/progress, `check_routes`, AUTH00 source/INDEX
+parity и AUTH01 generated DTO. Новые HTTP paths/операции не требуются.

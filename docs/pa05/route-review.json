@@ -1,0 +1,25 @@
+{
+  "task": "PA-05",
+  "base": "7d104e6a586a660108e15b6e804c7a8b09ec2b71",
+  "actual_api": 295,
+  "bindings": 299,
+  "inventory_entries": 689,
+  "entries_identical": true,
+  "added": [],
+  "removed": [],
+  "next_route_delta": [],
+  "reviewed_existing_changes": {
+    "GET /v1/personal-account/runs": "runs/1 additive optional working_data enum: session_pointer/raw_available/source_missing/unknown; bounded metadata/stat check after scoped query, same identity/epoch/Account/tenant/cursor/no-touch policy. AUTH01 generated OpenAPI/TS.",
+    "POST /v1/progress/runs/{run_id}/restore": "Existing shared enforce_dataframe invoked on actual raw DataFrame before supersede/session/cookie/event writes. Same ownership/capability/CSRF/CAS/event batch/outbox; no extra analysis claim.",
+    "browser": "Existing GET runs/detail/trace/current/report, POST resume/restore. Full document navigation to canonical allowed stage after explicit completion."
+  },
+  "unchanged": [
+    "paths/methods",
+    "operation registry/proxy allowlist",
+    "ADMIN wire/routes",
+    "migration hashes",
+    "resource policies/claims/coordinator",
+    "ARP08 entries baseline pin"
+  ],
+  "evidence": "scripts/pa05/protocols/routes.txt"
+}

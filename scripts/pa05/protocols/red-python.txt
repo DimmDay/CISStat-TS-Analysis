@@ -1,0 +1,58 @@
+test_actual_frame_denied_before_any_working_state_change (tests.unit.test_auth19_pa05_runs.RawRestoreGuardTests.test_actual_frame_denied_before_any_working_state_change) ... ERROR
+test_current_pointer_is_a_hint_and_no_secrets_in_wire (tests.unit.test_auth19_pa05_runs.RunProjectionTests.test_current_pointer_is_a_hint_and_no_secrets_in_wire) ... ERROR
+test_source_availability_preserves_history_and_completed_barriers (tests.unit.test_auth19_pa05_runs.RunProjectionTests.test_source_availability_preserves_history_and_completed_barriers) ... ERROR
+test_invalid_fingerprint_does_not_escape_or_create_directories (tests.unit.test_auth19_pa05_runs.SourceProbeTests.test_invalid_fingerprint_does_not_escape_or_create_directories) ... ERROR
+test_no_dataset_bytes_are_read_and_missing_corrupt_are_distinct (tests.unit.test_auth19_pa05_runs.SourceProbeTests.test_no_dataset_bytes_are_read_and_missing_corrupt_are_distinct) ... ERROR
+
+======================================================================
+ERROR: test_actual_frame_denied_before_any_working_state_change (tests.unit.test_auth19_pa05_runs.RawRestoreGuardTests.test_actual_frame_denied_before_any_working_state_change)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/pa05-repo/tests/unit/test_auth19_pa05_runs.py", line 65, in test_actual_frame_denied_before_any_working_state_change
+    with self.assertRaises(HTTPException) as caught:progress.restore_run.__wrapped__(request,response,'RUN-00000001')
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/ee33d8243e8c/pa05-repo/apps/api/routers/progress.py", line 1585, in restore_run
+    run_source = get_dataset_file_store().load_run_source(run.run_id, run.dataset_fingerprint)
+                                                          ^^^^^^^^^^
+AttributeError: 'types.SimpleNamespace' object has no attribute 'run_id'
+
+======================================================================
+ERROR: test_current_pointer_is_a_hint_and_no_secrets_in_wire (tests.unit.test_auth19_pa05_runs.RunProjectionTests.test_current_pointer_is_a_hint_and_no_secrets_in_wire)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/pa05-repo/tests/unit/test_auth19_pa05_runs.py", line 30, in test_current_pointer_is_a_hint_and_no_secrets_in_wire
+    row=pc.runs_row(RUN,current_session_id=RUN['session_id'],history_allowed=False,source_state='missing')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: runs_row() got an unexpected keyword argument 'source_state'
+
+======================================================================
+ERROR: test_source_availability_preserves_history_and_completed_barriers (tests.unit.test_auth19_pa05_runs.RunProjectionTests.test_source_availability_preserves_history_and_completed_barriers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/pa05-repo/tests/unit/test_auth19_pa05_runs.py", line 21, in test_source_availability_preserves_history_and_completed_barriers
+    row=pc.runs_row(RUN,current_session_id=None,history_allowed=True,source_state=state)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: runs_row() got an unexpected keyword argument 'source_state'
+
+======================================================================
+ERROR: test_invalid_fingerprint_does_not_escape_or_create_directories (tests.unit.test_auth19_pa05_runs.SourceProbeTests.test_invalid_fingerprint_does_not_escape_or_create_directories)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/pa05-repo/tests/unit/test_auth19_pa05_runs.py", line 52, in test_invalid_fingerprint_does_not_escape_or_create_directories
+    self.assertEqual(store.source_status('../../sensitive'),'unknown')
+                     ^^^^^^^^^^^^^^^^^^^
+AttributeError: 'DatasetFileStore' object has no attribute 'source_status'
+
+======================================================================
+ERROR: test_no_dataset_bytes_are_read_and_missing_corrupt_are_distinct (tests.unit.test_auth19_pa05_runs.SourceProbeTests.test_no_dataset_bytes_are_read_and_missing_corrupt_are_distinct)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/pa05-repo/tests/unit/test_auth19_pa05_runs.py", line 43, in test_no_dataset_bytes_are_read_and_missing_corrupt_are_distinct
+    self.assertEqual(store.source_status(fingerprint),'available')
+                     ^^^^^^^^^^^^^^^^^^^
+AttributeError: 'DatasetFileStore' object has no attribute 'source_status'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.023s
+
+FAILED (errors=5)

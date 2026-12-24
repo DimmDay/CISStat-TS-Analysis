@@ -77,6 +77,7 @@ REASON_CODES = {
     "run_completed": "Исследование завершено",
     "session_pointer_unknown": "Текущая рабочая сессия не определена",
     "source_state_unknown": "Доступность исходника не проверена",
+    "source_missing": "Исходный файл отсутствует; загрузите данные повторно",
     "current_dataset_unknown": "Текущий датасет не измерен",
     "per_dataset_limit": "Предел действует на каждый датасет",
     "per_file_limit": "Предел действует на каждый новый файл",
@@ -448,7 +449,7 @@ def seats_row(*, seats, active_members) -> dict:
 # ── Строки сохранённых исследований и курсор (§11.1, §12.3) ──
 
 
-def _availability(run, *, current_session_id, history_allowed) -> list[dict]:
+def _availability(run, *, current_session_id, history_allowed, source_state="unknown") -> list[dict]:
     status = run["status"]
     is_current = (
         current_session_id is not None
@@ -459,6 +460,8 @@ def _availability(run, *, current_session_id, history_allowed) -> list[dict]:
         restore_reasons.append("run_completed")
     if not history_allowed:
         restore_reasons.append("history_not_included")
+    if source_state == "missing":
+        restore_reasons.append("source_missing")
     entries = [
         {
             "action": "open",
@@ -472,8 +475,8 @@ def _availability(run, *, current_session_id, history_allowed) -> list[dict]:
         },
         {
             "action": "restore",
-            "state": "blocked" if restore_reasons else "unknown",
-            "reasons": restore_reasons or ["source_state_unknown"],
+            "state": "blocked" if restore_reasons else "allowed" if source_state == "available" else "unknown",
+            "reasons": restore_reasons or ([] if source_state == "available" else ["source_state_unknown"]),
         },
         {
             "action": "view",
@@ -484,7 +487,7 @@ def _availability(run, *, current_session_id, history_allowed) -> list[dict]:
     return entries
 
 
-def runs_row(run, *, current_session_id, history_allowed) -> dict:
+def runs_row(run, *, current_session_id, history_allowed, source_state="unknown") -> dict:
     """Safe §11.1 row: durable facts plus honest availability. No emails,
     tokens, dataset fingerprints, session identifiers or payloads."""
     return {
@@ -495,8 +498,9 @@ def runs_row(run, *, current_session_id, history_allowed) -> dict:
         "last_active_at": run["last_active_at"],
         "status": run["status"],
         "author": run.get("owner_subject"),
+        "working_data": "session_pointer" if current_session_id and run.get("session_id") == current_session_id else {"available": "raw_available", "missing": "source_missing"}.get(source_state, "unknown"),
         "availability": _availability(
-            run, current_session_id=current_session_id, history_allowed=history_allowed
+            run, current_session_id=current_session_id, history_allowed=history_allowed, source_state=source_state
         ),
     }
 
@@ -767,6 +771,7 @@ class AvailabilityEntry(_Frozen):
 
 
 class RunRow(_Frozen):
+    working_data: Literal["session_pointer", "raw_available", "source_missing", "unknown"] = "unknown"
     run_id: str
     dataset_name: str
     target_column: Optional[str]

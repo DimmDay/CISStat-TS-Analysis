@@ -1697,6 +1697,11 @@ export const VISUAL_SITE_REGISTRY: VisualSiteRecord[] = [
 
 export const VISUAL_RENDER_SITE_EXCLUSIONS: VisualExclusionRecord[] = [
   {
+    targets: ["packages/ui/components/PersonalAccountRuns.tsx"],
+    reason_class: "controls",
+    reason: "PA05: бизнес-список исследований, даты и availability действий кабинета; не научная таблица результатов и не render-site для PNG.",
+  },
+  {
     targets: ["packages/ui/components/PersonalAccountScreen.tsx"],
     reason_class: "controls",
     reason: "PA03: бизнес-таблица ресурсов и сроков личного аккаунта, не научная визуализация или результат исследования. Только этот компонент исключён из scientific render-sites.",

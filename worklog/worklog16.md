@@ -1096,3 +1096,102 @@ INDEX parity PASS. Native 112 PASS / 0 skips и contract 4 PASS, как выше
 
 Полный platform local_gates, PostgreSQL 18, внешний CI и VM не запускались.
 Детальная сводка с границами проверки — scripts/pa04/verification.json.
+
+---
+
+## PA-05 — Список и возобновление, 24.12.2026 (Europe/Moscow)
+
+База: 7d104e6a586a660108e15b6e804c7a8b09ec2b71. Синхронизация через GitHub
+plugin: проверены исходный commit/tree и SHA Git-объектов. Direct git fetch
+не прошёл TLS; импортированы существующие объекты (без создания commit/ref),
+создан изолированный detached worktree. Старые dirty checkout сохранены.
+AGENTS.md и spec_personal_account.md §11–15 изучены. Дизайн/риски — docs/pa05.
+
+### Реализация
+
+Общий PersonalAccountRuns в пользовательском shell переиспользует существующий
+account/tenant SQL list, 20 строк/cursor/status и history_mode. Авторство
+коллеги в MULTI не скрывает общую работу, чужой Account не смешивается. Demo
+без history не получает cross-session restore. GET не создаёт counters,
+leases, trial, claims и не продлевает AUTH. По списку не читаются события и
+датасеты. DatasetFileStore.source_status читает ограниченную metadata и stat;
+нет исходника и unknown различаются. Это snapshot, не final admission.
+
+Новый first-party client проверяет version/account/tenant/filter/rows/cursor,
+поздние ответы отбрасываются, смена auth context перемонтирует дерево. Фильтр
+и refresh сбрасывают cursor. Нет нового polling и автоматических POST при
+монтировании, переключении бейджей или чтении списка.
+
+Read-only detail раскрывается по явному клику; безопасные события/контексты
+без raw payload или credential/session identifiers. Completed — только read.
+Open/resume проверяет действующую рабочую сессию; restoreResearchRun — прежний
+POST, explicit confirm, lock, проверка ответа, без chained resume. Сетевой
+неопределённый результат требует explicit reconciliation (working/run/list),
+не blind retry. Успех показывает raw note, context/revision и отдельный переход
+по STAGE_DEFS+effective restrictions; unknown stage честно ведёт на /upload.
+Полная загрузка документа сбрасывает предыдущие in-memory caches.
+
+В existing raw restore общий enforce_dataframe вызывается сразу после parse,
+до supersede/session/save/cookie/event writes. Preflight и более поздний kernel
+fence сохраняются. Проверяется реальный новый DataFrame, а не размеры старой
+сессии или metadata. run_id, claims, CAS, event batch/outbox и policy прежние.
+Настоящий SQL restore проверен с намеренно неверными saved rows и actual 2 rows;
+новый AnalysisSession принадлежит тому же run, analysis claims неизменны.
+
+Business list получил ровно одно точечное scientific controls exclusion с
+явной причиной и проверкой состава; научные sites не удалялись. ADMIN branch,
+legacy /demo, финансовые права и resource policy не изменяются.
+
+### TDD и verification
+
+RED сохранены: нет component/client, source_status/working_data, отсутствует
+ранний отказ raw guard. Первоначальный unit fixture доведён до настоящего
+ResearchRun до повторного RED (не runtime fix). Выявлен и исправлен missing
+import re. Native helper уточнён до верного имени suite. Строгая production
+сборка выявила implicit-any safe history projection: добавлен явный RunHistory.
+Coverage count обновлён только под новый конкретный business exclusion.
+Промежуточные протоколы не выдаются за итоговый PASS.
+
+Итоговые counts и ограничения дополняются в scripts/pa05/verification.json.
+Полный Jest первый раз выявил существующий 50ms timer-sensitive тест
+TsAnalysisPreprocessing R1; повторная проверка фиксируется отдельно.
+AUTH00 сверяет реальные маршруты и reviewed source/INDEX parity через отдельный
+GIT_INDEX_FILE; основной staging не меняется. Optional working_data runs/1
+сгенерирован AUTH01; migrations и runtime operation registry прежние.
+
+### Поставка
+
+Task-only ZIP, paths/manifest/protocols, worklog и VM. Коммиты/push не создавались,
+VM и secrets/.env не читались и deployment не выполнялся. После local review/
+full gates — commit/push тимлидом, CI нового SHA, VM pull, coherent три образа,
+capture/IPC/A-B/apply/acceptance по regular_release/08_december_2026.md.
+PA06, внешний CI и production acceptance не заявляются этим этапом.
+
+
+### Итог PA05
+
+Полный повтор Jest с --ci --runInBand --silent: 3823 PASS, 2 existing skipped,
+0 FAIL; 340 suites PASS. В новом PA05 UI/client — 13 cases. Предыдущий R1
+предобработки прошёл отдельно в pre-PA05 checkout и в полном финальном повторе;
+код/тест предобработки не изменялись. Второй PGV oracle актуализирован ровно
+под то же новое controls exclusion; никакие scientific sites не удалялись.
+
+Native PostgreSQL 16.2: 75 AUTH19/ARP06/PA03–05 + 14 PA00 + 16 PA01 + 11 PA02
+= 116 PASS, 0 skips. Утечка disposable test rows в первую совместную цепочку
+устранена cleanup только созданных PA05 run_id; полный fresh повтор зелёный.
+Новые unit cases — 5; с PA01 contract regression — 40 PASS. 17 выбранных gates
+PASS по совокупности протоколов; admin-resources и AUTH00 повторены после
+финальной регенерации карты. AUTH00 source/INDEX parity прошли.
+
+Обе Next production builds и renderer PASS. Browser 60 PASS: обе оболочки,
+320/768/1440, light/dark, raw/current/completed/MEMBER/demo. Восемь command
+flows проверяют CSRF, explicit restore, отсутствие chained resume и manual
+allowlisted document navigation. Destination document перехвачен; реальные
+SQL/claim/raw semantics проверены отдельно native. Existing глобальная шапка
+имеет mobile overflow; новая панель помещается и не увеличивает document
+width. Проверка не называется полной сертификацией responsive платформы.
+
+Actual check_routes: 295 API / 299 bindings / 689 entries; entries равны базе.
+Подробная сводка/границы проверки — scripts/pa05/verification.json. Task-only
+ZIP проверен по путям, CRC/байтам и SHA-256 manifest. Main staging не затронут;
+commit/push/CI/VM — дальнейший пайплайн тимлида.

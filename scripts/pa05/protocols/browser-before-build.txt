@@ -1,0 +1,9 @@
+Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id
+    at setupFsCheck (/workspace/scratch/ee33d8243e8c/pa05-repo/node_modules/next/dist/server/lib/router-utils/filesystem.js:151:19)
+    at async initialize (/workspace/scratch/ee33d8243e8c/pa05-repo/node_modules/next/dist/server/lib/router-server.js:64:23)
+    at async Server.<anonymous> (/workspace/scratch/ee33d8243e8c/pa05-repo/node_modules/next/dist/server/lib/start-server.js:249:36)
+Error: Next exited 1
+    at ChildProcess.<anonymous> (/workspace/scratch/ee33d8243e8c/pa05-repo/scripts/pa05/verify_ui.cjs:71:16)
+    at ChildProcess.wrapper (node:events:639:12)
+    at ChildProcess.emit (node:events:514:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:324:12)

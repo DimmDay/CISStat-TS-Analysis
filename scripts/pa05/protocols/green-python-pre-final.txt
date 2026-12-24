@@ -1,0 +1,34 @@
+test_actual_frame_denied_before_any_working_state_change (tests.unit.test_auth19_pa05_runs.RawRestoreGuardTests.test_actual_frame_denied_before_any_working_state_change) ... ok
+test_current_pointer_is_a_hint_and_no_secrets_in_wire (tests.unit.test_auth19_pa05_runs.RunProjectionTests.test_current_pointer_is_a_hint_and_no_secrets_in_wire) ... ok
+test_source_availability_preserves_history_and_completed_barriers (tests.unit.test_auth19_pa05_runs.RunProjectionTests.test_source_availability_preserves_history_and_completed_barriers) ... ok
+test_invalid_fingerprint_does_not_escape_or_create_directories (tests.unit.test_auth19_pa05_runs.SourceProbeTests.test_invalid_fingerprint_does_not_escape_or_create_directories) ... ERROR
+test_no_dataset_bytes_are_read_and_missing_corrupt_are_distinct (tests.unit.test_auth19_pa05_runs.SourceProbeTests.test_no_dataset_bytes_are_read_and_missing_corrupt_are_distinct) ... ERROR
+
+======================================================================
+ERROR: test_invalid_fingerprint_does_not_escape_or_create_directories (tests.unit.test_auth19_pa05_runs.SourceProbeTests.test_invalid_fingerprint_does_not_escape_or_create_directories)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/pa05-repo/tests/unit/test_auth19_pa05_runs.py", line 52, in test_invalid_fingerprint_does_not_escape_or_create_directories
+    self.assertEqual(store.source_status('../../sensitive'),'unknown')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/ee33d8243e8c/pa05-repo/apps/api/research_runs.py", line 3299, in source_status
+    if not re.fullmatch(r"[0-9a-f]{64}", fingerprint):
+           ^^
+NameError: name 're' is not defined. Did you forget to import 're'
+
+======================================================================
+ERROR: test_no_dataset_bytes_are_read_and_missing_corrupt_are_distinct (tests.unit.test_auth19_pa05_runs.SourceProbeTests.test_no_dataset_bytes_are_read_and_missing_corrupt_are_distinct)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/pa05-repo/tests/unit/test_auth19_pa05_runs.py", line 43, in test_no_dataset_bytes_are_read_and_missing_corrupt_are_distinct
+    self.assertEqual(store.source_status(fingerprint),'available')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/ee33d8243e8c/pa05-repo/apps/api/research_runs.py", line 3299, in source_status
+    if not re.fullmatch(r"[0-9a-f]{64}", fingerprint):
+           ^^
+NameError: name 're' is not defined. Did you forget to import 're'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.039s
+
+FAILED (errors=2)

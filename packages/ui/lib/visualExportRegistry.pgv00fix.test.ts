@@ -184,7 +184,7 @@ describe("PGV-00-FIX / F-P0C4: navigator.upload.preview.schema", () => {
     }
   });
 
-  it("группа исключений: 10 после PGV-12 (+standalone diagnostics panel)", () => {
+  it("группа исключений: 14 после PA05 (точечный business history list)", () => {
     // PGV-12: +1 -- ResidualDiagnosticsPanel не смонтирован; печать
     // диагностики -- смонтированная поверхность workflow-обзора.
     // PGV-15: +1 -- пикер/листинг печатных семейств (Passport/Print
@@ -193,8 +193,9 @@ describe("PGV-00-FIX / F-P0C4: navigator.upload.preview.schema", () => {
     // (packages/ui/components/scientific/) без собственной сцены:
     // не смонтированы ни в один view; <table> внутри -- sr-only
     // текстовые альтернативы; регистрация сцен -- SVIS-05+.
-    // PA03: one exact controls exclusion for the account resource table.
-    expect(VISUAL_RENDER_SITE_EXCLUSIONS.length).toBe(13);
+    // PA03 resource table and PA05 operational history list: exact controls targets.
+    expect(VISUAL_RENDER_SITE_EXCLUSIONS.length).toBe(14);
+    expect(VISUAL_RENDER_SITE_EXCLUSIONS.filter(e=>e.targets.includes("packages/ui/components/PersonalAccountRuns.tsx"))).toHaveLength(1);
   });
 });
 

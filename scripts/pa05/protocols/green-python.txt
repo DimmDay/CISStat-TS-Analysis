@@ -1,0 +1,50 @@
+test_actual_frame_denied_before_any_working_state_change (tests.unit.test_auth19_pa05_runs.RawRestoreGuardTests.test_actual_frame_denied_before_any_working_state_change) ... ok
+test_current_pointer_is_a_hint_and_no_secrets_in_wire (tests.unit.test_auth19_pa05_runs.RunProjectionTests.test_current_pointer_is_a_hint_and_no_secrets_in_wire) ... ok
+test_source_availability_preserves_history_and_completed_barriers (tests.unit.test_auth19_pa05_runs.RunProjectionTests.test_source_availability_preserves_history_and_completed_barriers) ... ok
+test_invalid_fingerprint_does_not_escape_or_create_directories (tests.unit.test_auth19_pa05_runs.SourceProbeTests.test_invalid_fingerprint_does_not_escape_or_create_directories) ... ok
+test_no_dataset_bytes_are_read_and_missing_corrupt_are_distinct (tests.unit.test_auth19_pa05_runs.SourceProbeTests.test_no_dataset_bytes_are_read_and_missing_corrupt_are_distinct) ... ok
+test_analysis_chain_minimum_is_effective (tests.unit.test_auth19_pa01_contracts.CounterRowTests.test_analysis_chain_minimum_is_effective) ... ok
+test_analysis_counter_finite_unlimited_and_unmeasured (tests.unit.test_auth19_pa01_contracts.CounterRowTests.test_analysis_counter_finite_unlimited_and_unmeasured) ... ok
+test_api_row_disabled_is_not_included_not_zero_quota (tests.unit.test_auth19_pa01_contracts.CounterRowTests.test_api_row_disabled_is_not_included_not_zero_quota) ... ok
+test_concurrency_states (tests.unit.test_auth19_pa01_contracts.CounterRowTests.test_concurrency_states) ... ok
+test_demo_row_minimum_of_participant_and_campaign (tests.unit.test_auth19_pa01_contracts.CounterRowTests.test_demo_row_minimum_of_participant_and_campaign) ... ok
+test_file_bytes_channel_limit_is_four_mib_not_proxy_ceiling (tests.unit.test_auth19_pa01_contracts.CounterRowTests.test_file_bytes_channel_limit_is_four_mib_not_proxy_ceiling) ... ok
+test_per_dataset_rows_never_subtract_current_rows_from_quota (tests.unit.test_auth19_pa01_contracts.CounterRowTests.test_per_dataset_rows_never_subtract_current_rows_from_quota) ... ok
+test_seats_row_multi_only (tests.unit.test_auth19_pa01_contracts.CounterRowTests.test_seats_row_multi_only) ... ok
+test_effective_available_is_minimum_of_levels_and_precision_is_exact (tests.unit.test_auth19_pa01_contracts.CuRowTests.test_effective_available_is_minimum_of_levels_and_precision_is_exact) ... ok
+test_member_sees_effective_remainder_only_no_shared_numbers (tests.unit.test_auth19_pa01_contracts.CuRowTests.test_member_sees_effective_remainder_only_no_shared_numbers) ... ok
+test_missing_wallet_and_budget_is_not_configured_not_zero (tests.unit.test_auth19_pa01_contracts.CuRowTests.test_missing_wallet_and_budget_is_not_configured_not_zero) ... ok
+test_parent_budget_is_ceiling_not_addition_and_labeled (tests.unit.test_auth19_pa01_contracts.CuRowTests.test_parent_budget_is_ceiling_not_addition_and_labeled) ... ok
+test_wallet_without_cu_budget_reports_configuration_gap (tests.unit.test_auth19_pa01_contracts.CuRowTests.test_wallet_without_cu_budget_reports_configuration_gap) ... ok
+test_personal_account_module_registers_no_http_surface (tests.unit.test_auth19_pa01_contracts.NoHttpRoutesTests.test_personal_account_module_registers_no_http_surface) ... ok
+test_decimal_strings_survive_beyond_js_safe_integer (tests.unit.test_auth19_pa01_contracts.PrecisionTests.test_decimal_strings_survive_beyond_js_safe_integer) ... ok
+test_micro_cu_display_never_rounds_positive_remainder_to_zero (tests.unit.test_auth19_pa01_contracts.PrecisionTests.test_micro_cu_display_never_rounds_positive_remainder_to_zero) ... ok
+test_collection_drift_is_never_a_pass (tests.unit.test_auth19_pa01_contracts.RunnerContractsTests.test_collection_drift_is_never_a_pass) ... /workspace/scratch/ee33d8243e8c/pydeps/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+  _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+PA-01 declared case classes drifted from the runner contract.
+ok
+test_existing_evidence_is_never_reused_or_overwritten (tests.unit.test_auth19_pa01_contracts.RunnerContractsTests.test_existing_evidence_is_never_reused_or_overwritten) ... PA-01 evidence path already exists; choose a fresh file.
+ok
+test_missing_dsn_fails_before_loading_native_tests (tests.unit.test_auth19_pa01_contracts.RunnerContractsTests.test_missing_dsn_fails_before_loading_native_tests) ... PA-01 requires CISSTAT_AUTH_TEST_DSN for disposable PostgreSQL; no tests ran.
+ok
+test_availability_completed_run_blocks_restore (tests.unit.test_auth19_pa01_contracts.RunsRowAndCursorTests.test_availability_completed_run_blocks_restore) ... ok
+test_availability_current_session_pointer_is_derivable (tests.unit.test_auth19_pa01_contracts.RunsRowAndCursorTests.test_availability_current_session_pointer_is_derivable) ... ok
+test_availability_demo_without_history_blocks_cross_session_actions (tests.unit.test_auth19_pa01_contracts.RunsRowAndCursorTests.test_availability_demo_without_history_blocks_cross_session_actions) ... ok
+test_availability_paused_current_session_allows_resume (tests.unit.test_auth19_pa01_contracts.RunsRowAndCursorTests.test_availability_paused_current_session_allows_resume) ... ok
+test_cursor_round_trip_and_binding (tests.unit.test_auth19_pa01_contracts.RunsRowAndCursorTests.test_cursor_round_trip_and_binding) ... ok
+test_cursor_tampering_and_filter_mismatch_are_safe_denials (tests.unit.test_auth19_pa01_contracts.RunsRowAndCursorTests.test_cursor_tampering_and_filter_mismatch_are_safe_denials) ... ok
+test_page_limits_are_bounded_20_default_50_max (tests.unit.test_auth19_pa01_contracts.RunsRowAndCursorTests.test_page_limits_are_bounded_20_default_50_max) ... ok
+test_row_has_only_safe_fields (tests.unit.test_auth19_pa01_contracts.RunsRowAndCursorTests.test_row_has_only_safe_fields) ... ok
+test_metric_row_shape_is_validated (tests.unit.test_auth19_pa01_contracts.ValueStateAndReasonTests.test_metric_row_shape_is_validated) ... ok
+test_metric_value_states_are_closed (tests.unit.test_auth19_pa01_contracts.ValueStateAndReasonTests.test_metric_value_states_are_closed) ... ok
+test_reason_catalog_is_closed_and_core_codes_present (tests.unit.test_auth19_pa01_contracts.ValueStateAndReasonTests.test_reason_catalog_is_closed_and_core_codes_present) ... ok
+test_source_labels_are_the_spec_allowlist (tests.unit.test_auth19_pa01_contracts.ValueStateAndReasonTests.test_source_labels_are_the_spec_allowlist) ... ok
+test_history_mode_and_access_origins_are_closed_enums (tests.unit.test_auth19_pa01_contracts.WireModelsTests.test_history_mode_and_access_origins_are_closed_enums) ... ok
+test_overview_model_rejects_unknown_fields_and_bad_versions (tests.unit.test_auth19_pa01_contracts.WireModelsTests.test_overview_model_rejects_unknown_fields_and_bad_versions) ... ok
+test_overview_session_block_never_carries_credentials (tests.unit.test_auth19_pa01_contracts.WireModelsTests.test_overview_session_block_never_carries_credentials) ... ok
+test_runs_model_validates_history_mode_and_pages (tests.unit.test_auth19_pa01_contracts.WireModelsTests.test_runs_model_validates_history_mode_and_pages) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 1.008s
+
+OK

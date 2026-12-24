@@ -24,6 +24,7 @@ import type { PersonalAccountOverviewDTO } from "../lib/access-contract.generate
 import { teamRequest } from "../lib/team";
 import { AccountScreen } from "./AccountScreen";
 import { DemoAccountPanel } from "./DemoAccountPanel";
+import { PersonalAccountRuns } from "./PersonalAccountRuns";
 const labels = {
   mono: "Личный кабинет",
   multi: "Командная работа",
@@ -390,6 +391,9 @@ function AccountContent({
             </details>
           </>
         ))}
+      {data && !loading && !error && tab === mode && (
+        <PersonalAccountRuns session={session} snapshot={data.value} />
+      )}
       {mode && mode !== "demo" && tab === mode && (
         <div key={session.account_id + ":controls"} className="space-y-4">
           <OtherAccounts tab={tab} session={session} />

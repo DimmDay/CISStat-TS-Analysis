@@ -1,0 +1,24 @@
+FAIL packages/ui/lib/visualExportRegistry.coverage.test.ts (6.173 s)
+  ● PGV-00: coverage-оракул — unknown scientific site blocks CERT › исключения явны: у каждого файла-исключения есть причина и класс
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 13
+    Received: 14
+
+      359 |     // альтернативы доступности. Регистрация сцен -- SVIS-05+.
+      360 |     // PA03 adds exactly the personal account business resource table.
+    > 361 |     expect(VISUAL_RENDER_SITE_EXCLUSIONS.length).toBe(13);
+          |                                                  ^
+      362 |     expect(VISUAL_RENDER_SITE_EXCLUSIONS.filter(e=>e.targets.includes("packages/ui/components/PersonalAccountScreen.tsx"))).toHaveLength(1);
+      363 |     for (const exclusion of VISUAL_RENDER_SITE_EXCLUSIONS) {
+      364 |       expect(exclusion.reason).toMatch(/\S/);
+
+      at Object.<anonymous> (packages/ui/lib/visualExportRegistry.coverage.test.ts:361:50)
+
+
+Test Suites: 1 failed, 6 passed, 7 total
+Tests:       1 failed, 69 passed, 70 total
+Snapshots:   0 total
+Time:        55.468 s
+Ran all test suites matching packages/ui/components/pa05-runs.test.tsx|packages/ui/lib/personalAccountRuns.test.ts|packages/ui/lib/researchOwnership.test.ts|packages/ui/components/pa04-projection.test.tsx|packages/ui/components/pa00-account-baseline.test.tsx|packages/ui/components/pa03-personal-account.test.tsx|packages/ui/lib/visualExportRegistry.coverage.test.ts.

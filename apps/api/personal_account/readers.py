@@ -54,9 +54,19 @@ class PersonalAccountReadService(SessionService):
     existing PostgresAccessStore (authority data and projection share one
     snapshot connection)."""
 
-    def __init__(self, store=None, run_store=None, clock=None):
+    def __init__(self, store=None, run_store=None, clock=None, source_probe=None):
         super().__init__(store or PostgresAccessStore.from_env(), clock)
         self._run_store = run_store
+        self._source_probe = source_probe
+
+    def _source_state(self, run, history_allowed):
+        if not history_allowed or self._source_probe is None:
+            return "unknown"
+        try:
+            state = self._source_probe(run.dataset_fingerprint)
+            return state if state in {"available", "missing", "unknown"} else "unknown"
+        except Exception:
+            return "unknown"  # never expose filesystem/driver diagnostics
 
     # ── authorization: no touch, no row lock (PA-00 PERSON-02) ──
 
@@ -549,6 +559,7 @@ class PersonalAccountReadService(SessionService):
                         run.to_dict(),
                         current_session_id=current_session_id,
                         history_allowed=history_allowed,
+                        source_state=self._source_state(run, history_allowed),
                     )
                     for run in found
                 ]

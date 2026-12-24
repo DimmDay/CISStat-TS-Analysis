@@ -2441,6 +2441,13 @@
   "exclusions": [
     {
       "targets": [
+        "packages/ui/components/PersonalAccountRuns.tsx"
+      ],
+      "reason_class": "controls",
+      "reason": "PA05: бизнес-список исследований, даты и availability действий кабинета; не научная таблица результатов и не render-site для PNG."
+    },
+    {
+      "targets": [
         "packages/ui/components/PersonalAccountScreen.tsx"
       ],
       "reason_class": "controls",

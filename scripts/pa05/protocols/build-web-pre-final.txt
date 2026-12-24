@@ -1,0 +1,50 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> build:all
+> npm run build --workspace=@cisstat/ts-analysis-embedded && npm run build --workspace=@cisstat/ts-analysis-standalone
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @cisstat/ts-analysis-embedded@0.1.0 build
+> next build
+
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+  ▲ Next.js 14.2.35
+
+   Creating an optimized production build ...
+
+warn - Your `content` configuration includes a pattern which looks like it's accidentally matching all of `node_modules` and can cause serious performance issues.
+warn - Pattern: `../../packages/ui/**/*.ts`
+warn - See our documentation for recommendations:
+warn - https://tailwindcss.com/docs/content-configuration#pattern-recommendations
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+Failed to compile.
+
+../../packages/ui/components/PersonalAccountRuns.tsx:599:34
+Type error: Parameter 'e' implicitly has an 'any' type.
+
+[0m [90m 597 |[39m           [33m<[39m[33m/[39m[33mp[39m[33m>[39m[0m
+[0m [90m 598 |[39m           [33m<[39m[33mul[39m[33m>[39m[0m
+[0m[31m[1m>[22m[39m[90m 599 |[39m             {history[33m.[39mevents[33m.[39mmap((e[33m,[39m i) [33m=>[39m ([0m
+[0m [90m     |[39m                                  [31m[1m^[22m[39m[0m
+[0m [90m 600 |[39m               [33m<[39m[33mli[39m className[33m=[39m[32m"break-words text-sm"[39m key[33m=[39m{i}[33m>[39m[0m
+[0m [90m 601 |[39m                 {e[33m.[39mts [33m?[39m stamp(e[33m.[39mts) [33m:[39m [32m"Время неизвестно"[39m} · {e[33m.[39mtype} ·{[32m" "[39m}[0m
+[0m [90m 602 |[39m                 {[33mSTAGE_DEFS[39m[33m.[39mfind((s) [33m=>[39m s[33m.[39mkey [33m===[39m e[33m.[39mstage)[33m?[39m[33m.[39mlabel [33m?[39m[33m?[39m[0m
+Next.js build worker exited with code: 1 and signal: null
+npm error Lifecycle script `build` failed with error:
+npm error code 1
+npm error path /workspace/scratch/ee33d8243e8c/pa05-repo/apps/embedded
+npm error workspace @cisstat/ts-analysis-embedded@0.1.0
+npm error location /workspace/scratch/ee33d8243e8c/pa05-repo/apps/embedded
+npm error command failed
+npm error command sh -c next build
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

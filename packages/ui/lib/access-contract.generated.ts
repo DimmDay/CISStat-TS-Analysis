@@ -512,6 +512,7 @@ export type RotateKeyBodyDTO = {
 };
 
 export type RunRowDTO = {
+  working_data?: "session_pointer" | "raw_available" | "source_missing" | "unknown";
   run_id: string;
   dataset_name: string;
   target_column: string | null;

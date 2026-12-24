@@ -1,0 +1,113 @@
+[
+  {
+    tag: 'DIV',
+    cls: 'flex items-center gap-6',
+    right: 849,
+    width: 825
+  },
+  {
+    tag: 'SPAN',
+    cls: 'text-[20px] leading-none font-normal tracking-tight text-neutral-600 whitespace-nowrap',
+    right: 849,
+    width: 652
+  },
+  {
+    tag: 'DIV',
+    cls: 'flex items-center gap-5 text-[13px] text-neutral-600',
+    right: 1336,
+    width: 487
+  },
+  {
+    tag: 'NAV',
+    cls: 'relative top-[2.4px] flex items-center gap-6 text-[13.5px] mr-5',
+    right: 1181,
+    width: 332
+  },
+  {
+    tag: 'A',
+    cls: 'text-neutral-600 hover:text-neutral-900',
+    right: 1043,
+    width: 103
+  },
+  {
+    tag: 'ASIDE',
+    cls: 'fixed top-0 right-0 h-full w-[40rem] max-w-full bg-white shadow-xl z-50 transform transition-transform duration-200 translate-x-full flex flex-col',
+    right: 640,
+    width: 320
+  },
+  {
+    tag: 'DIV',
+    cls: 'inline-grid w-max grid-flow-col auto-cols-fr gap-2',
+    right: 548,
+    width: 508
+  },
+  {
+    tag: 'BUTTON',
+    cls: 'h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-neutral-100 text-neutral-700 hover:bg-neutral-200',
+    right: 376,
+    width: 164
+  },
+  {
+    tag: 'BUTTON',
+    cls: 'h-9 whitespace-nowrap rounded-full px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 bg-neutral-100 text-neutral-700 hover:bg-neutral-200',
+    right: 548,
+    width: 164
+  },
+  {
+    tag: 'TABLE',
+    cls: 'w-full min-w-[640px] border-collapse text-left text-sm',
+    right: 756,
+    width: 715
+  },
+  { tag: 'THEAD', cls: 'bg-neutral-100', right: 756, width: 715 },
+  { tag: 'TR', cls: '', right: 756, width: 715 },
+  {
+    tag: 'TH',
+    cls: 'border-b border-neutral-200 p-3',
+    right: 405,
+    width: 214
+  },
+  {
+    tag: 'TH',
+    cls: 'border-b border-neutral-200 p-3',
+    right: 538,
+    width: 133
+  },
+  {
+    tag: 'TH',
+    cls: 'border-b border-neutral-200 p-3',
+    right: 655,
+    width: 117
+  },
+  {
+    tag: 'TH',
+    cls: 'border-b border-neutral-200 p-3',
+    right: 756,
+    width: 101
+  },
+  { tag: 'TBODY', cls: '', right: 756, width: 715 },
+  { tag: 'TR', cls: '', right: 756, width: 715 },
+  {
+    tag: 'TD',
+    cls: 'border-b border-neutral-200 p-3',
+    right: 405,
+    width: 214
+  },
+  {
+    tag: 'TD',
+    cls: 'border-b border-neutral-200 p-3',
+    right: 538,
+    width: 133
+  }
+]
+AssertionError [ERR_ASSERTION]: {"kind":"raw","width":320,"overflow":{"client":238,"scroll":960,"parent":240,"doc":1336,"viewport":320}}
+    at /workspace/scratch/ee33d8243e8c/pa05-repo/scripts/pa05/verify_ui.cjs:277:13
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:541:9) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
