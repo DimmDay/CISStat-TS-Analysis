@@ -6,9 +6,10 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch, Mock
 from starlette.requests import Request
-from fastapi import Response
+from fastapi import HTTPException, Response
+import pandas as pd
 from apps.api.personal_account.readers import PersonalAccountReadService
-from apps.api.research_runs import DatasetFileStore
+from apps.api.research_runs import DatasetFileStore, ResearchRun
 from apps.api.session_store import MemorySessionStore
 from apps.api.routers import progress
 from tests.integration.test_pa01_readers import Pa01Fixture, DemoRunsTests
@@ -99,9 +100,23 @@ class Pa05DemoTests(Pa05RunCleanup, DemoRunsTests):
         self.assertEqual(next(a for a in view['rows'][0]['availability'] if a['action']=='restore')['state'],'blocked')
         probe.assert_not_called()
 
+class RawRestoreGuardTests(unittest.TestCase):
+    def test_actual_frame_denied_before_any_working_state_change(self):
+        request=Request({'type':'http','method':'POST','path':'/v1/progress/runs/RUN-00000001/restore','headers':[]})
+        request.state._auth11_admission=SimpleNamespace(caps=SimpleNamespace(max_dataset_rows=2),context=SimpleNamespace(subject_id='s',auth_method='auth_session',tenant_id='t',request_id='test'),operation_id='progress.restore_run')
+        run=ResearchRun(run_id='RUN-00000001',status='paused',dataset_fingerprint='a'*64,dataset_name='a.csv')
+        store=Mock();store.list_events.return_value=[];files=Mock();files.load_run_source.return_value=None;files.load.return_value=SimpleNamespace(data=b'a\n1\n2\n3\n',meta={})
+        with patch.object(progress,'_require_store',return_value=store),patch.object(progress,'_authorized_run',return_value=run),patch.object(progress,'get_dataset_file_store',return_value=files),patch.object(progress,'read_uploaded_file',return_value=(pd.DataFrame({'a':[1,2,3]}),'.csv')),patch.object(progress,'get_session_store') as sessions:
+            response=Response()
+            with self.assertRaises(HTTPException) as caught:progress.restore_run.__wrapped__(request,response,'RUN-00000001')
+            self.assertEqual(caught.exception.status_code,402)
+            self.assertEqual(caught.exception.detail['code'],'dataset_limit_exceeded')
+            store.supersede_active_runs.assert_not_called();store.commit_event_batch.assert_not_called();sessions.assert_not_called()
+            self.assertNotIn('set-cookie',response.headers)
+
 def load_tests(loader,tests,pattern):
     suite=unittest.TestSuite()
-    for cls in (Pa05ScopedTests,Pa05DemoTests):
+    for cls in (Pa05ScopedTests,Pa05DemoTests,RawRestoreGuardTests):
         for name in cls.__dict__:
             if name.startswith('test_'):suite.addTest(cls(name))
     return suite

@@ -2002,3 +2002,20 @@ business controls с точечным exclusion; scientific coverage не осл
 собранные страницы и синтетические first-party ответы (отдельно от SQL authority).
 Маршруты: existing runs/restore/progress, `check_routes`, AUTH00 source/INDEX
 parity и AUTH01 generated DTO. Новые HTTP paths/операции не требуются.
+
+
+### PA05 CI fix — light contracts / native raw guard
+
+AUTH19 contracts устанавливает только scripts/auth19/requirements.txt, как
+Linux/Windows jobs. Unit test_auth19_contract_imports.py проверяет discovery
+в свежем Python-процессе при недоступном научном runtime, даже если локальный
+Python уже содержит scipy. Child только собирает тесты, не запускает их
+рекурсивно. UTF-8/cwd заданы явно для Windows.
+
+RawRestoreGuardTests перенесён в integration/test_auth19_pa05_runs.py и явно
+включён в load_tests. Все assertions раннего 402 до state writes сохранены.
+Native AUTH19 по-прежнему требует apps/api/requirements.txt + AUTH19 deps и
+реальный disposable PostgreSQL; PA05 helper строго требует 5 tests / 0 skips.
+Requirements и workflow matrices не меняются. Точный чистый повтор: создать
+fresh venv без system-site-packages, установить только AUTH19 requirements,
+затем выполнить тот же unittest discover -s tests/unit -p "test_auth19*.py" -v.

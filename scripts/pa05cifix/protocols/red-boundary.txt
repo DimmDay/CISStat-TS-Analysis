@@ -1,0 +1,38 @@
+test_auth19_discovery_without_scientific_runtime (tests.unit.test_auth19_contract_imports.ContractImportBoundaryTests.test_auth19_discovery_without_scientific_runtime) ... FAIL
+
+======================================================================
+FAIL: test_auth19_discovery_without_scientific_runtime (tests.unit.test_auth19_contract_imports.ContractImportBoundaryTests.test_auth19_discovery_without_scientific_runtime)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/pa05fix-repo/tests/unit/test_auth19_contract_imports.py", line 43, in test_auth19_discovery_without_scientific_runtime
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+AssertionError: 1 != 0 : Failed to import test module: test_auth19_pa05_runs
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/scratch/ee33d8243e8c/pa05fix-repo/tests/unit/test_auth19_pa05_runs.py", line 14, in <module>
+    from apps.api.routers import progress
+  File "/workspace/scratch/ee33d8243e8c/pa05fix-repo/apps/api/routers/progress.py", line 148, in <module>
+    from app.core.admin_analytics import (
+  File "/workspace/scratch/ee33d8243e8c/pa05fix-repo/app/core/admin_analytics.py", line 56, in <module>
+    from app.core.node_status import derive_node_statuses, event_to_dict
+  File "/workspace/scratch/ee33d8243e8c/pa05fix-repo/app/core/node_status.py", line 42, in <module>
+    from app.core.pipeline_graph import (
+  File "/workspace/scratch/ee33d8243e8c/pa05fix-repo/app/core/pipeline_graph.py", line 59, in <module>
+    from apps.api.routers.session import PREPROCESSING_CHECK_IDS
+  File "/workspace/scratch/ee33d8243e8c/pa05fix-repo/apps/api/routers/session.py", line 44, in <module>
+    from apps.api.chart_data import MAX_ZOOM_POINTS, build_histogram, build_kde, build_kde_meta, build_scatter_series, build_timeseries_points
+  File "/workspace/scratch/ee33d8243e8c/pa05fix-repo/apps/api/chart_data.py", line 24, in <module>
+    from scipy import stats as scipy_stats
+  File "<string>", line 11, in find_spec
+ModuleNotFoundError: Not installed in AUTH19 contracts: scipy
+
+
+
+----------------------------------------------------------------------
+Ran 1 test in 2.519s
+
+FAILED (failures=1)

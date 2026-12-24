@@ -1195,3 +1195,65 @@ Actual check_routes: 295 API / 299 bindings / 689 entries; entries равны б
 Подробная сводка/границы проверки — scripts/pa05/verification.json. Task-only
 ZIP проверен по путям, CRC/байтам и SHA-256 manifest. Main staging не затронут;
 commit/push/CI/VM — дальнейший пайплайн тимлида.
+
+## PA05 CI fix — 24.12.2026 (Europe/Moscow)
+
+База: acc003cf20a08d5e8e1889af79092f3d9450baec. Изолированный detached worktree;
+GitHub plugin подтвердил original commit/tree, Git objects импортированы и
+проверены по SHA. Новых commit/ref/push не создавалось. Старые dirty worktree
+сохранены. AGENTS.md изучен, дизайн/риски — docs/pa05cifix/design.md.
+
+### Причина
+
+Мой unit test PA05 импортировал routers.progress ради RawRestoreGuardTests.
+Тот тянет scientific session/chart_data и scipy. Локальная полная среда
+скрыла ошибку классификации теста. GitHub AUTH19 contracts ставит только
+scripts/auth19/requirements.txt; Ubuntu/Windows упали на импорте, native
+PostgreSQL 16/18 с apps/api/requirements.txt прошли. Подтверждено через
+GitHub run 51601627586 и jobs, failure excerpt сохранён в ci_failure.json.
+
+### TDD и исправление
+
+Fresh venv Python 3.12.16 только с AUTH19 requirements воспроизвёл RED:
+86 tests / 1 ModuleNotFoundError scipy. Новый import-boundary regression в
+полной локальной среде тоже дал RED на той же цепочке. Затем тяжёлый класс
+перенесён в native module, ненужные imports удалены из unit. Тело класса и
+все assertions не менялись (AST equality отдельно доказана).
+
+Native load_tests дополнен явно, helper count увеличен с 4 до 5. Проверка
+raw DataFrame по-прежнему проверяет 402 dataset_limit_exceeded и отсутствие
+supersede/commit/session/cookie writes, а не заменяется анализом исходника
+или skip. Unit retains 4 lightweight PA05 cases; новая проверка discovery
+срабатывает в свежем Python-процессе без scientific stack. Windows encoding
+и cwd зафиксированы через UTF-8/sys.executable/absolute root. Рекурсивный
+запуск тестов в subprocess отсутствует: child только собирает suite.
+
+GREEN clean minimal: 90 tests, 0 skips; pip check PASS. Scientific packages
+реально отсутствуют, user site выключен. Native PA05: 5 PASS / 0 skips.
+Изменённые Python files скомпилированы. Local gates описания и AUTH00
+reviewed_sources/fingerprints актуализированы. Итоговые gate/routes counts —
+scripts/pa05cifix/verification.json.
+
+### Границы и поставка
+
+Production apps/packages, requirements, workflows/matrices, DDL, routes,
+operation registry, guard/runtime и wire не изменены. Это CI/test-only fix;
+полная JS/образная пересборка и VM deploy не нужны и не заявляются.
+GitHub CI нового SHA, локальные Windows/PG18 и full platform gates не
+заявляются. Пересборка/activation на VM не выполнялись, secrets/.env не читались.
+
+ZIP — task-only overlay, список scripts/pa05cifix/files.txt и SHA-256 manifest;
+worklog — отдельная копия для скачивания. Commit/push после review/local gates
+выполняет тимлид; затем дождаться contracts Linux/Windows и native PG16/18.
+
+
+### Итоговая проверка
+
+AUTH19 contracts: 90 PASS в clean minimal venv, без scientific packages и
+без skips. Local gates auth19/auth01/auth00: PASS; AUTH00 69 tests + inventory
+check + INDEX parity. Actual routes: 295 API / 299 bindings / 689 entries;
+entries идентичны базе, добавлений/удалений нет. Native PA05 5 PASS / 0 skips,
+в том числе перенесённый raw guard; AST assertions идентичны исходным.
+Python compileall и pip check PASS. Новые runtime/requirements/workflow
+изменения отсутствуют, образная/VM пересборка для этого fix не требуется.
+ZIP paths/CRC/байты/SHA-256 manifest проверены; основной staging не тронут.

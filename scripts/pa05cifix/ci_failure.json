@@ -1,0 +1,32 @@
+{
+  "base": "acc003cf20a08d5e8e1889af79092f3d9450baec",
+  "run_id": 51601627586,
+  "url": "https://github.com/DimmDay/CISStat-TS-Analysis/actions/runs/51601627586",
+  "jobs": {
+    "contracts_ubuntu": {
+      "id": 159491570004,
+      "conclusion": "failure"
+    },
+    "contracts_windows": {
+      "id": 159491569998,
+      "conclusion": "failure"
+    },
+    "postgres_16": {
+      "id": 159491570119,
+      "conclusion": "success"
+    },
+    "postgres_18": {
+      "id": 159491569476,
+      "conclusion": "success"
+    }
+  },
+  "ubuntu_failure_excerpt": [
+    "2026-12-24T14:19:54.9571998Z test_auth19_pa05_runs (unittest.loader._FailedTest.test_auth19_pa05_runs) ... ERROR",
+    "2026-12-24T14:19:55.0010052Z ERROR: test_auth19_pa05_runs (unittest.loader._FailedTest.test_auth19_pa05_runs)",
+    "2026-12-24T14:19:55.0012170Z ImportError: Failed to import test module: test_auth19_pa05_runs",
+    "2026-12-24T14:19:55.0029278Z   File \"/home/runner/work/CISStat-TS-Analysis/CISStat-TS-Analysis/tests/unit/test_auth19_pa05_runs.py\", line 14, in <module>",
+    "2026-12-24T14:19:55.0046346Z ModuleNotFoundError: No module named 'scipy'",
+    "2026-12-24T14:19:55.0048133Z Ran 86 tests in 0.612s",
+    "2026-12-24T14:19:55.0048750Z FAILED (errors=1)"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "python": "3.12.16",
+  "venv": true,
+  "user_site_enabled": false,
+  "scientific_present": {
+    "scipy": false,
+    "sklearn": false,
+    "statsmodels": false,
+    "torch": false,
+    "tensorflow": false,
+    "matplotlib": false
+  }
+}

@@ -1,0 +1,10 @@
+test_scoped_bounded_probe_and_member_no_touch (tests.integration.test_auth19_pa05_runs.Pa05ScopedTests.test_scoped_bounded_probe_and_member_no_touch) ... ok
+test_probe_failure_is_unknown_not_empty_or_false_success (tests.integration.test_auth19_pa05_runs.Pa05ScopedTests.test_probe_failure_is_unknown_not_empty_or_false_success) ... ok
+test_real_raw_restore_keeps_run_and_never_issues_analysis_claim (tests.integration.test_auth19_pa05_runs.Pa05ScopedTests.test_real_raw_restore_keeps_run_and_never_issues_analysis_claim) ... ok
+test_no_history_never_probes_sources_or_returns_other_session (tests.integration.test_auth19_pa05_runs.Pa05DemoTests.test_no_history_never_probes_sources_or_returns_other_session) ... ok
+test_actual_frame_denied_before_any_working_state_change (tests.integration.test_auth19_pa05_runs.RawRestoreGuardTests.test_actual_frame_denied_before_any_working_state_change) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 13.966s
+
+OK

@@ -10578,6 +10578,7 @@
   "tests/unit/test_auth17_team.py",
   "tests/unit/test_auth18_provider.py",
   "tests/unit/test_auth19_challenges.py",
+  "tests/unit/test_auth19_contract_imports.py",
   "tests/unit/test_auth19_pa00_baseline.py",
   "tests/unit/test_auth19_pa01_contracts.py",
   "tests/unit/test_auth19_pa02_http.py",

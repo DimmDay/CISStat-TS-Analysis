@@ -1,0 +1,82 @@
+{
+  "task": "PA05 CI fix",
+  "base": "acc003cf20a08d5e8e1889af79092f3d9450baec",
+  "date": "2026-12-24",
+  "timezone": "Europe/Moscow",
+  "root_cause": "Unit PA05 imported progress and transitively scipy; AUTH19 contracts intentionally installs no scientific API runtime. Full local environment masked this test placement error.",
+  "red": {
+    "clean_minimal": {
+      "tests": 86,
+      "errors": 1,
+      "error": "ModuleNotFoundError: scipy",
+      "evidence": "protocols/red-minimal.txt"
+    },
+    "full_environment_import_fence": {
+      "failed": 1,
+      "evidence": "protocols/red-boundary.txt"
+    }
+  },
+  "green": {
+    "clean_auth19_contracts": {
+      "python": "3.12.16",
+      "passed": 90,
+      "skipped": 0,
+      "scientific_packages_installed": false,
+      "user_site_enabled": false,
+      "pip_check": "PASS",
+      "evidence": [
+        "protocols/green-minimal.txt",
+        "protocols/minimal-env.json",
+        "protocols/pip-check.txt"
+      ]
+    },
+    "native_pa05": {
+      "postgresql": "16.2",
+      "passed": 5,
+      "skipped": 0,
+      "raw_prewrite_guard_included": true,
+      "raw_guard_ast_unchanged": true,
+      "evidence": [
+        "protocols/green-native.txt",
+        "protocols/collection-parity.json"
+      ]
+    },
+    "gates": [
+      "auth19",
+      "auth01",
+      "auth00"
+    ],
+    "auth00_unit_tests": 69,
+    "auth00_index_parity": "PASS",
+    "evidence": "protocols/gates.txt",
+    "python_compile": "PASS"
+  },
+  "routes": {
+    "actual_api": 295,
+    "bindings": 299,
+    "inventory_entries": 689,
+    "entries_identical": true,
+    "added": [],
+    "missing": [],
+    "evidence": "protocols/routes.txt"
+  },
+  "scope": {
+    "runtime_apps_packages_changed": false,
+    "requirements_changed": false,
+    "ci_workflow_matrix_changed": false,
+    "migrations_changed": false,
+    "api_wire_changed": false,
+    "raw_guard_assertions_removed": false,
+    "vm_rebuild_required": false
+  },
+  "not_claimed": [
+    "New GitHub CI status before teamlead commit/push",
+    "Local Windows execution",
+    "Local PostgreSQL 18 execution",
+    "Full AUTH19 native chain rerun",
+    "Full platform gates",
+    "UI/Docker rebuilds for this test-only change",
+    "VM deployment"
+  ],
+  "github_baseline": "scripts/pa05cifix/ci_failure.json"
+}

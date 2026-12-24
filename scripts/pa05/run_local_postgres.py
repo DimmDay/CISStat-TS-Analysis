@@ -20,7 +20,7 @@ def main():
             with patch.dict(os.environ,{'CISSTAT_AUTH_TEST_DSN':f'postgresql://postgres@127.0.0.1:{port}/postgres'}):
                 suite=unittest.defaultTestLoader.loadTestsFromName('tests.integration.test_auth19_pa05_runs')
                 result=unittest.TextTestRunner(verbosity=2).run(suite)
-                return 0 if result.testsRun==4 and result.wasSuccessful() and not result.skipped else 1
+                return 0 if result.testsRun==5 and result.wasSuccessful() and not result.skipped else 1
         finally:
             pg_ctl(['-w','-m','fast','stop'],pgdata=data)
 if __name__=='__main__':raise SystemExit(main())
