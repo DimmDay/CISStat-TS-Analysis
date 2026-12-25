@@ -1,0 +1,25 @@
+(node:6) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL apps/standalone/components/product-header-nav-slogan.test.tsx (24.425 s)
+  ● UI-HOME-HEADER-1: меню вправо, слоган, нижнее выравнивание › отступ меню от «РУС / ENG» = mr-5 меню + gap-5 правого контейнера (40px)
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected substring: not "mr-0"
+    Received string:        "relative top-[2.4px] flex items-center gap-6 text-[13.5px] mr-5 max-xl:flex-wrap max-xl:gap-x-4 max-xl:gap-y-3 max-xl:mr-0 max-xl:max-w-full"
+
+      106 |     expect(rightGroup).toHaveClass("gap-5");
+      107 |     // Правый контейнер не «сливает» меню с РУС/ENG меньшим шагом.
+    > 108 |     expect(nav.className).not.toContain("mr-0");
+          |                               ^
+      109 |   });
+      110 |
+      111 |   it("слоган: некликабельный span после бренда, в левой группе, с точным текстом", () => {
+
+      at Object.<anonymous> (apps/standalone/components/product-header-nav-slogan.test.tsx:108:31)
+
+
+Test Suites: 1 failed, 4 passed, 5 total
+Tests:       1 failed, 95 passed, 96 total
+Snapshots:   0 total
+Time:        39.016 s

@@ -5,6 +5,18 @@ const fs = require("node:fs"),
   assert = require("node:assert/strict");
 const { chromium } = require("playwright-core");
 const root = path.resolve(__dirname, "../..");
+const evidencePath =
+  process.env.CISSTAT_PA_EVIDENCE_PATH ||
+  path.join(__dirname, "protocols/browser.json");
+async function wholePage(page) {
+  if (process.env.CISSTAT_PA_STRICT_LAYOUT === "1") {
+    const size = await page.evaluate(() => ({
+      width: innerWidth,
+      scroll: document.documentElement.scrollWidth,
+    }));
+    assert(size.scroll <= size.width + 1, JSON.stringify(size));
+  }
+}
 const mono = JSON.parse(
     fs.readFileSync(path.join(root, "tests/fixtures/pa03/mono.json")),
   ),
@@ -381,6 +393,7 @@ const row = (changes = {}) => ({
                 assert.equal(commands.length, 1);
               }
             }
+            await wholePage(page);
             assert.deepEqual(errors, []);
             cases.push({
               shell,
@@ -394,16 +407,15 @@ const row = (changes = {}) => ({
           }
     }
     const result = {
-      base: "7d104e6a586a660108e15b6e804c7a8b09ec2b71",
+      base:
+        process.env.CISSTAT_PA_BASE_SHA ||
+        "7d104e6a586a660108e15b6e804c7a8b09ec2b71",
       passed: true,
       cases,
       scope:
         "Real built account page and navigation/CSRF adapter with controlled first-party replies; destination document intercepted. SQL authority, raw restore and claims verified separately.",
     };
-    fs.writeFileSync(
-      path.join(__dirname, "protocols/browser.json"),
-      JSON.stringify(result, null, 2) + "\n",
-    );
+    fs.writeFileSync(evidencePath, JSON.stringify(result, null, 2) + "\n");
     console.log(JSON.stringify({ passed: true, cases: cases.length }));
   } finally {
     servers.forEach((s) => s.kill("SIGTERM"));

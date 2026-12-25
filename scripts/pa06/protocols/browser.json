@@ -1,0 +1,20 @@
+{
+  "schema_version": "pa06.browser/1",
+  "base": "e07750cd85a8c222dfaff5768e16ce79e6ef70fb",
+  "passed": true,
+  "whole_document_layout": true,
+  "suites": [
+    {
+      "task": "pa04",
+      "cases": 78,
+      "evidence": "scripts/pa06/protocols/pa04-browser.json"
+    },
+    {
+      "task": "pa05",
+      "cases": 60,
+      "evidence": "scripts/pa06/protocols/pa05-browser.json"
+    }
+  ],
+  "cases": 138,
+  "scope": "Real built pages, synthetic first-party replies; SQL authority tested separately; PA05 destination intercepted."
+}

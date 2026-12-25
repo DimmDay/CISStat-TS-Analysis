@@ -263,6 +263,8 @@ export function ProgressDrawer({ open, onClose }: { open: boolean; onClose: () =
 
       <aside
         id="progress-drawer"
+        aria-hidden={!open}
+        style={{ display: open ? undefined : "none" }}
         aria-label="Прогресс исследования"
         className={`fixed top-0 right-0 h-full w-[40rem] max-w-full bg-white shadow-xl z-50 transform transition-transform duration-200 ${
           open ? "translate-x-0" : "translate-x-full"

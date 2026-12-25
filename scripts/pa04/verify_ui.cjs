@@ -7,6 +7,18 @@ const path = require("node:path");
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright-core");
 const root = path.resolve(__dirname, "../..");
+const evidencePath =
+  process.env.CISSTAT_PA_EVIDENCE_PATH ||
+  path.join(__dirname, "protocols/browser.json");
+async function wholePage(page) {
+  if (process.env.CISSTAT_PA_STRICT_LAYOUT === "1") {
+    const size = await page.evaluate(() => ({
+      width: innerWidth,
+      scroll: document.documentElement.scrollWidth,
+    }));
+    assert(size.scroll <= size.width + 1, JSON.stringify(size));
+  }
+}
 const fixture = JSON.parse(
   fs.readFileSync(path.join(root, "tests/fixtures/pa03/mono.json"), "utf8"),
 );
@@ -15,6 +27,19 @@ const urls = [
   process.env.PA04_EMBEDDED_URL || "http://127.0.0.1:3101",
 ];
 const clone = (x) => JSON.parse(JSON.stringify(x));
+const emptyRuns = (snapshot) => ({
+  schema_version: "personal_account.runs/1",
+  observed_at: snapshot.observed_at,
+  server_now: snapshot.server_now,
+  account_id: snapshot.context.account_id,
+  tenant_id: snapshot.context.tenant_id,
+  history_mode: snapshot.capabilities.can_save_history
+    ? "saved_history"
+    : "current_session_only",
+  filters: { status: null },
+  rows: [],
+  next_cursor: null,
+});
 (async () => {
   assert(
     process.env.CISSTAT_TEST_CHROMIUM_PATH,
@@ -98,6 +123,8 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
             if (p === "/api/v1/auth/me") body = fixture.session;
             else if (p === "/api/v1/personal-account/overview")
               body = fixture.overview;
+            else if (p === "/api/v1/personal-account/runs")
+              body = emptyRuns(fixture.overview);
             else if (p === "/api/v1/session/current")
               body = {
                 has_active_dataset: false,
@@ -137,7 +164,9 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
             theme,
           );
           if (width === 1440 && theme === "light") {
-            await page.clock.install();
+            await page.clock.install({
+              time: new Date("2040-01-01T00:00:00Z"),
+            });
             const before = requests.length;
             await page.clock.runFor(65000);
             assert.equal(
@@ -223,6 +252,13 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
             ).length,
             1,
           );
+          if (width === 1440 && theme === "light") {
+            await page.reload();
+            await page.getByRole("table").waitFor();
+            assert.equal(new URL(page.url()).hash, "#mono");
+            assert(requests.every(([m]) => m === "GET"));
+          }
+          await wholePage(page);
           assert.deepEqual(errors, []);
           cases.push({
             shell: shell ? "embedded" : "standalone",
@@ -238,7 +274,9 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
     // Guest and ADMIN in both actual shells; ADMIN must not read the new API.
     for (const [shell, base] of urls.entries())
       for (const role of ["guest", "admin"]) {
-        const page = await browser.newPage();
+        const page = await browser.newPage({
+          viewport: { width: 1440, height: 1100 },
+        });
         const calls = [];
         await page.route("**/api/v1/**", async (route) => {
           const p = new URL(route.request().url()).pathname;
@@ -339,6 +377,8 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
               if (p === "/api/v1/auth/me") body = current.session;
               else if (p === "/api/v1/personal-account/overview")
                 body = current.overview;
+              else if (p === "/api/v1/personal-account/runs")
+                body = emptyRuns(current.overview);
               else if (p === "/api/v1/session/current")
                 body = {
                   has_active_dataset: false,
@@ -529,6 +569,7 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
               ),
             );
             assert(requests.every(([m]) => m === "GET"));
+            await wholePage(page);
             assert.deepEqual(errors, []);
             cases.push({
               shell: shell ? "embedded" : "standalone",
@@ -554,6 +595,8 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
         if (p === "/api/v1/auth/me") body = current.session;
         else if (p === "/api/v1/personal-account/overview")
           body = current.overview;
+        else if (p === "/api/v1/personal-account/runs")
+          body = emptyRuns(current.overview);
         else if (p === "/api/v1/session/current")
           body = {
             has_active_dataset: false,
@@ -621,16 +664,15 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
     }
 
     const out = {
-      base: "e8998026f64b2e9df2c27f6ad6388dd364b739ee",
+      base:
+        process.env.CISSTAT_PA_BASE_SHA ||
+        "e8998026f64b2e9df2c27f6ad6388dd364b739ee",
       passed: true,
       cases,
       scope:
         "Real Next builds with synthetic first-party responses; not production AUTH/VM certification",
     };
-    fs.writeFileSync(
-      path.join(__dirname, "protocols/browser.json"),
-      JSON.stringify(out, null, 2) + "\n",
-    );
+    fs.writeFileSync(evidencePath, JSON.stringify(out, null, 2) + "\n");
     console.log(JSON.stringify({ passed: true, cases: cases.length }));
   } finally {
     for (const child of servers) child.kill("SIGTERM");

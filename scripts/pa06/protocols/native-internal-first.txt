@@ -1,0 +1,24 @@
+test_internal_mono_scope_is_proven_and_read_is_no_touch (tests.integration.test_auth19_pa06_regression.InternalMonoTests.test_internal_mono_scope_is_proven_and_read_is_no_touch) ... ERROR
+
+======================================================================
+ERROR: test_internal_mono_scope_is_proven_and_read_is_no_touch (tests.integration.test_auth19_pa06_regression.InternalMonoTests.test_internal_mono_scope_is_proven_and_read_is_no_touch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/pa06-repo/tests/integration/test_auth19_pa06_regression.py", line 9, in test_internal_mono_scope_is_proven_and_read_is_no_touch
+    with self.store.transaction() as tx:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/workspace/scratch/ee33d8243e8c/pa06-repo/apps/api/authentication/storage.py", line 97, in transaction
+    with self._connection(readonly) as conn:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/workspace/scratch/ee33d8243e8c/pa06-repo/apps/api/authentication/storage.py", line 81, in _connection
+    raise RepositoryConflict() from None
+apps.api.authentication.errors.RepositoryConflict: auth_storage_constraint_violation
+
+----------------------------------------------------------------------
+Ran 1 test in 3.782s
+
+FAILED (errors=1)

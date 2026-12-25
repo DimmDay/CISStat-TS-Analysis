@@ -2179,7 +2179,7 @@ describe("TsAnalysisPreprocessing — PROGR-17-CERT: закрытие наход
     const before = { ...profileCounts };
     fireFocus();
     await waitForWaveSettled(profileCounts, before);
-    await new Promise((resolve) => setTimeout(resolve, 50));
+    await waitFor(() => expect(postCalls).toHaveLength(2));
 
     expect(postCalls).toHaveLength(2);
     expect(postCalls[1].body?.checks).toEqual(EXPECTED_SNAPSHOT);

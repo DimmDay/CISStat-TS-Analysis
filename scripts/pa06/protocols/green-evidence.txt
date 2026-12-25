@@ -1,0 +1,8 @@
+test_all_acceptance_ids_are_required (tests.unit.test_auth19_pa06_evidence.EvidenceTests.test_all_acceptance_ids_are_required) ... ok
+test_running_skipped_or_partial_evidence_is_not_a_pass (tests.unit.test_auth19_pa06_evidence.EvidenceTests.test_running_skipped_or_partial_evidence_is_not_a_pass) ... ok
+test_unknown_or_unsafe_proof_cannot_claim_coverage (tests.unit.test_auth19_pa06_evidence.EvidenceTests.test_unknown_or_unsafe_proof_cannot_claim_coverage) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.466s
+
+OK

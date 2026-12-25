@@ -1,0 +1,6 @@
+test_internal_mono_scope_is_proven_and_read_is_no_touch (tests.integration.test_auth19_pa06_regression.InternalMonoTests.test_internal_mono_scope_is_proven_and_read_is_no_touch) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 8.030s
+
+OK

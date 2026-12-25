@@ -515,6 +515,10 @@ GATES: list[tuple[str, str, str, list[list[str]]]] = [
         # Keep the final parity fence if sources change during the unit suite.
         [sys.executable, "scripts/auth00/check_committed.py"],
     ]),
+    ("personal-account", "AUTH19 + PA06 acceptance", "PA06 complete acceptance source bindings and shell/history regression", [
+        [sys.executable, "-m", "unittest", "tests.unit.test_auth19_pa06_evidence", "-v"],
+        [sys.executable, "scripts/pa06/verify.py", "--source-only"],
+    ]),
     ("rules", "test_rules.yml", "Validation rules sanity check", [
         [sys.executable, "-c", RULES_CHECK],
     ]),
@@ -542,6 +546,12 @@ GATES: list[tuple[str, str, str, list[list[str]]]] = [
         ["npm", "run", "test:ci"],
         ["npm", "run", "build", "--workspace=@cisstat/print-renderer"],
         ["npm", "run", "typecheck:all"],
+    ]),
+    ("personal-account-browser", "PA06 explicit local Chromium", "Both built shells, themes/keyboard/history/restore and whole-document layout", [
+        # jest/typecheck:all removes .next. Build here so the opt-in gate is
+        # self-contained and cannot accidentally use an earlier build.
+        ["npm", "run", "build:all"],
+        ["node", "scripts/pa06/verify_ui.cjs"],
     ]),
 ]
 
@@ -657,6 +667,7 @@ def main() -> int:
                         help="AUTH-00: index после явного git add (default), head после commit перед push")
     parser.add_argument("--skip-install", action="store_true",
                         help="пропустить npm ci / pip install (повторные локальные прогоны)")
+    parser.add_argument("--with-pa06-browser", action="store_true", help="PA06 real built account pages; explicit CISSTAT_TEST_CHROMIUM_PATH")
     parser.add_argument("--with-svis-sheet-native",action="store_true",help="SVIS-11 real Chromium A4/page-set gate; explicit browser required")
     parser.add_argument("--with-svis-print-native", action="store_true", help="SVIS-10 real Chromium gate (explicit browser required)")
     parser.add_argument("--with-pytest", action="store_true",
@@ -766,6 +777,8 @@ def main() -> int:
         excluded.add("auth21-postgres")
     if not args.with_auth20_postgres:
         excluded.add("auth20-postgres")
+    if not args.with_pa06_browser:
+        excluded.add("personal-account-browser")
     if not args.with_auth19_postgres:
         excluded.add("auth19-postgres")
     if not args.with_auth18_postgres:

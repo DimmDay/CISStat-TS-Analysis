@@ -145,12 +145,12 @@ export function ModuleNav() {
         aria-label="Навигация по модулям анализа"
         className="bg-white"
       >
-        <div className="max-w-[1600px] mx-auto px-6 flex items-center justify-between gap-2 py-2.5">
+        <div className="max-w-[1600px] mx-auto px-6 flex items-center justify-between gap-2 py-2.5 max-xl:flex-wrap">
           {/* ── Строка бейджей: равные ширины ПО МАКСИМАЛЬНОМУ бейджу ──
               inline-grid + grid-flow-col + auto-cols-fr: fr-колонки при
               max-content-ширине контейнера выравниваются по самой
               широкой (см. шапку файла) */}
-          <div className="inline-grid grid-flow-col auto-cols-fr items-stretch gap-2 overflow-visible">
+          <div className="inline-grid grid-flow-col auto-cols-fr items-stretch gap-2 overflow-visible max-xl:grid-flow-row max-xl:grid-cols-2 sm:max-xl:grid-cols-3 lg:max-xl:grid-cols-4 max-xl:w-full max-xl:min-w-0 [&_a]:max-xl:whitespace-normal [&_a]:max-xl:h-auto [&_a]:max-xl:min-h-9 [&_a]:max-xl:min-w-0 [&_a]:max-xl:[overflow-wrap:anywhere]">
             {/* ── Бейдж «О платформе» с hover-аккордеоном ── */}
             <div
               className="relative"

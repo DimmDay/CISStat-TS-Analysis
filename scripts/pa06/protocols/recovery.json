@@ -1,0 +1,9 @@
+{
+  "schema_version": "pa06.environment-recovery/1",
+  "date": "2026-12-25",
+  "retained_gates_passed": 52,
+  "source_fingerprints_verified": 1165,
+  "source_drift": [],
+  "source_reference": "/workspace/scratch/ee33d8243e8c/pgv1314-local-na9hz_ye/evidence/summary.json",
+  "resume": "Only the unfinished personal-account-browser gate; source unchanged. Full default set evidence retained in a continuous log with an explicit recovery marker."
+}

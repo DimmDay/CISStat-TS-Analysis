@@ -158,8 +158,8 @@ export function ProductHeader() {
       {/* UI-HOME-HEADER-1: ряд items-center СОХРАНЁН — логотип, бренд и
           иконки не сдвигаются; нижнее выравнивание текстов — метрический
           сдвиг top-[2.4px] на мелких текстах (см. шапку файла). */}
-      <div className="max-w-[1600px] mx-auto px-6 flex items-center justify-between py-2.5">
-        <div className="flex items-center gap-6">
+      <div className="max-w-[1600px] mx-auto px-6 flex items-center justify-between py-2.5 max-xl:flex-wrap max-xl:gap-y-3">
+        <div className="flex items-center gap-6 max-xl:flex-wrap max-xl:min-w-0 max-xl:max-w-full max-xl:gap-y-2">
           <a
             href="https://datasetup.ru/"
             aria-label="CISStat DataTime Lab — на главную"
@@ -198,15 +198,15 @@ export function ProductHeader() {
               ссылки бренда; кегль/вес как у бренда, серый токен
               text-neutral-600 (тёмная ревизия — платформенным контрактом
               DKT, без dark:-ветвлений). */}
-          <span className="text-[20px] leading-none font-normal tracking-tight text-neutral-600 whitespace-nowrap">
+          <span className="text-[20px] leading-none font-normal tracking-tight text-neutral-600 whitespace-nowrap max-xl:whitespace-normal max-xl:break-words max-xl:min-w-0 max-xl:max-w-full">
             Цифровая научно-исследовательская лаборатория анализа данных
           </span>
         </div>
-        <div className="flex items-center gap-5 text-[13px] text-neutral-600">
+        <div className="flex items-center gap-5 text-[13px] text-neutral-600 max-xl:flex-wrap max-xl:max-w-full max-xl:gap-y-3">
           {/* Меню перемещено вправо (UI-HOME-HEADER-1): перед «РУС / ENG»,
               отступ mr-5 + gap-5 контейнера = 40px. top-[2.4px] — метрический
               сдвиг базовой линии к базовой линии бренда (см. шапку файла). */}
-          <nav className="relative top-[2.4px] flex items-center gap-6 text-[13.5px] mr-5">
+          <nav className="relative top-[2.4px] flex items-center gap-6 text-[13.5px] mr-5 max-xl:flex-wrap max-xl:gap-x-4 max-xl:gap-y-3 max-xl:mr-0 max-xl:max-w-full">
             {NAV_ITEMS.map((item) => (
               <Link key={item.href} href={item.href} className="text-neutral-600 hover:text-neutral-900">
                 {item.label}

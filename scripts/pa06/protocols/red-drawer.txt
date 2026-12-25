@@ -1,0 +1,24 @@
+(node:6) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL packages/ui/components/ProgressDrawer.test.tsx (5.594 s)
+  ● ProgressDrawer › PA06: closed drawer stays in DOM but is hidden from layout and accessibility
+
+    expect(element).not.toBeVisible()
+
+    Received element is visible:
+      <aside aria-label="Прогресс исследования" class="fixed top-0 right-0 h-full w-[40rem] max-w-full bg-white shadow-xl z-50 transform transition-transform duration-200 translate-x-full flex flex-col" id="progress-drawer" />
+
+      80 |     const view = render(<ProgressDrawer open={false} onClose={jest.fn()} />);
+      81 |     const panel = screen.getByLabelText("Прогресс исследования");
+    > 82 |     expect(panel).not.toBeVisible();
+         |                       ^
+      83 |     expect(panel).toHaveAttribute("aria-hidden", "true");
+      84 |     expect(global.fetch).not.toHaveBeenCalled();
+      85 |     view.rerender(<ProgressDrawer open onClose={jest.fn()} />);
+
+      at Object.<anonymous> (packages/ui/components/ProgressDrawer.test.tsx:82:23)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 38 passed, 39 total
+Snapshots:   0 total
+Time:        6.429 s

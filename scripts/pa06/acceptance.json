@@ -1,0 +1,547 @@
+{
+  "schema_version": "pa06.acceptance/1",
+  "base": "e07750cd85a8c222dfaff5768e16ce79e6ef70fb",
+  "cases": [
+    {
+      "id": "AC-01",
+      "title": "Нажать «Вход» без сессии в обеих оболочках",
+      "criterion": "Видны три бейджа, понятный вход; приватных ресурсов/файлов нет",
+      "jest_files": [
+        "packages/ui/components/pa00-account-baseline.test.tsx",
+        "packages/ui/components/pa03-personal-account.test.tsx"
+      ],
+      "native": [],
+      "browser_suites": [
+        "pa04"
+      ]
+    },
+    {
+      "id": "AC-02",
+      "title": "Внешний и внутренний MONO",
+      "criterion": "MONO заголовок, реальные ресурсы и сроки текущего Account",
+      "jest_files": [
+        "packages/ui/components/pa03-personal-account.test.tsx"
+      ],
+      "native": [
+        {
+          "suite": "auth19",
+          "method": "test_overview_wire_no_touch_and_real_numbers"
+        }
+      ],
+      "browser_suites": [
+        "pa04"
+      ],
+      "extra": "native-internal"
+    },
+    {
+      "id": "AC-03",
+      "title": "Активный MULTI",
+      "criterion": "MULTI выбран по умолчанию, ресурсы общие; не присваивается личный MONO",
+      "jest_files": [
+        "packages/ui/components/pa04-projection.test.tsx"
+      ],
+      "native": [],
+      "browser_suites": [
+        "pa04"
+      ]
+    },
+    {
+      "id": "AC-04",
+      "title": "Авторизованный ADMIN и прямые admin/login/MFA-потоки",
+      "criterion": "Старый кабинет/ссылки/guards; новые user API не запрашиваются",
+      "jest_files": [
+        "packages/ui/components/pa00-account-baseline.test.tsx"
+      ],
+      "native": [
+        {
+          "suite": "auth19",
+          "method": "test_named_admin_mfa_and_participant_refusal"
+        }
+      ],
+      "browser_suites": [
+        "pa04"
+      ]
+    },
+    {
+      "id": "AC-05",
+      "title": "Главное меню «Демо»",
+      "criterion": "Адрес, текст и рабочий сценарий прежние",
+      "jest_files": [
+        "packages/ui/components/pa00-account-baseline.test.tsx"
+      ],
+      "native": [],
+      "browser_suites": [
+        "pa04"
+      ]
+    },
+    {
+      "id": "AC-06",
+      "title": "Кликать бейджи, reload, Back/Forward",
+      "criterion": "Только UI-состояние; нет select/enter/выдачи/начислений",
+      "jest_files": [
+        "packages/ui/components/pa03-personal-account.test.tsx"
+      ],
+      "native": [],
+      "browser_suites": [
+        "pa04"
+      ]
+    },
+    {
+      "id": "AC-07",
+      "title": "Явно выбрать Account",
+      "criterion": "Серверный select, auth refresh, старые данные очищены, абсолютный deadline не сброшен",
+      "jest_files": [
+        "packages/ui/components/pa03-personal-account.test.tsx"
+      ],
+      "native": [
+        {
+          "suite": "auth19",
+          "method": "test_password_selection_preserves_absolute"
+        }
+      ],
+      "browser_suites": [
+        "pa04"
+      ]
+    },
+    {
+      "id": "AC-08",
+      "title": "Выбор с password, email/passwordless, OIDC",
+      "criterion": "Все поддержанные сессии сохраняют прежние identity/MFA/expiry guarantees",
+      "jest_files": [],
+      "native": [
+        {
+          "suite": "auth19",
+          "method": "test_email_rotation_preserves_mfa_and_family"
+        },
+        {
+          "suite": "auth19",
+          "method": "test_oidc_rotation_preserves_family"
+        },
+        {
+          "suite": "auth19",
+          "method": "test_password_rotation_preserves_family"
+        }
+      ],
+      "browser_suites": []
+    },
+    {
+      "id": "AC-09",
+      "title": "OWNER/MEMBER одной команды",
+      "criterion": "Ресурсные агрегаты согласованы; MEMBER не получает OWNER ledger и чужие source данные",
+      "jest_files": [
+        "packages/ui/components/pa04-projection.test.tsx",
+        "packages/ui/components/pa04-wallet.test.tsx"
+      ],
+      "native": [
+        {
+          "suite": "auth19",
+          "method": "test_owner_member_share_resources_without_owner_detail"
+        },
+        {
+          "suite": "auth24",
+          "method": "test_owner_read_full_member_usage_only"
+        }
+      ],
+      "browser_suites": [
+        "pa04"
+      ]
+    },
+    {
+      "id": "AC-10",
+      "title": "Parent budget меньше собственного",
+      "criterion": "Доступно равно ограничивающему остатку; бюджеты не складываются",
+      "jest_files": [],
+      "native": [
+        {
+          "suite": "auth12",
+          "method": "test_common_sponsor_across_accounts_and_grant_atomic"
+        }
+      ],
+      "browser_suites": []
+    },
+    {
+      "id": "AC-11",
+      "title": "Есть reserved/uncertain/expired/refund_pending",
+      "criterion": "Отображаются без зачисления обратно; timeout не освобождает удержание",
+      "jest_files": [],
+      "native": [
+        {
+          "suite": "auth12",
+          "method": "test_running_release_forbidden_and_no_lease_refund"
+        },
+        {
+          "suite": "auth24",
+          "method": "test_refund_hold_is_visible_in_projection"
+        }
+      ],
+      "browser_suites": []
+    },
+    {
+      "id": "AC-12",
+      "title": "Повторный login и новый период",
+      "criterion": "Расход/claims/старые lots не сбрасываются; prepared profile не изображается действующей выдачей",
+      "jest_files": [
+        "packages/ui/components/pa04-projection.test.tsx"
+      ],
+      "native": [
+        {
+          "suite": "auth19",
+          "method": "test_new_access_period_keeps_old_trial_historical"
+        },
+        {
+          "suite": "auth24",
+          "method": "test_relogin_never_creates_a_second_wallet"
+        }
+      ],
+      "browser_suites": []
+    },
+    {
+      "id": "AC-13",
+      "title": "Ноль, unlimited, отсутствующий provisioning, 503",
+      "criterion": "Четыре разные UI-ситуации; нет fallback-выдумок",
+      "jest_files": [
+        "packages/ui/components/pa03-personal-account.test.tsx",
+        "packages/ui/lib/personalAccount.test.ts"
+      ],
+      "native": [],
+      "browser_suites": [
+        "pa04"
+      ]
+    },
+    {
+      "id": "AC-14",
+      "title": "Большое micro-CU и 0.000001 CU",
+      "criterion": "Нет потери точности либо ложного нуля; арифметика не через JS float",
+      "jest_files": [
+        "packages/ui/components/pa04-wallet.test.tsx",
+        "packages/ui/lib/personalAccount.test.ts"
+      ],
+      "native": [
+        {
+          "suite": "auth19",
+          "method": "test_overview_precision_beyond_js_safe_integer"
+        }
+      ],
+      "browser_suites": [
+        "pa04"
+      ]
+    },
+    {
+      "id": "AC-15",
+      "title": "Лимит строк, file bytes и DB source",
+      "criterion": "Нет вычитания строк из общей квоты; 4 MiB не заменены 52 MiB; размер файла не назван RAM",
+      "jest_files": [
+        "packages/ui/lib/personalAccount.test.ts"
+      ],
+      "native": [],
+      "browser_suites": []
+    },
+    {
+      "id": "AC-16",
+      "title": "API месяц сменился по UTC",
+      "criterion": "Правильный период и counters; кабинету не приписан расход programmatic API",
+      "jest_files": [],
+      "native": [
+        {
+          "suite": "auth12",
+          "method": "test_utc_month_rollover_keeps_old_postings_and_retry"
+        }
+      ],
+      "browser_suites": []
+    },
+    {
+      "id": "AC-17",
+      "title": "Личная проба и campaign demo",
+      "criterion": "Разные origins, лимиты и history права; один trial-бюджет не показан как два независимых",
+      "jest_files": [
+        "packages/ui/components/pa04-projection.test.tsx"
+      ],
+      "native": [
+        {
+          "suite": "auth19",
+          "method": "test_trial_is_record_bound_and_preserves_no_touch"
+        },
+        {
+          "suite": "auth19",
+          "method": "test_campaign_window_grant_retention_are_own_and_no_touch"
+        }
+      ],
+      "browser_suites": [
+        "pa04"
+      ]
+    },
+    {
+      "id": "AC-18",
+      "title": "Enter/resume/leave кампании",
+      "criterion": "Только по явному действию; resume не сбрасывает issued_at/expiry/usage",
+      "jest_files": [
+        "packages/ui/components/pa04-projection.test.tsx"
+      ],
+      "native": [
+        {
+          "suite": "auth19",
+          "method": "test_demo_resume_preserves_grant_and_absolute_end"
+        }
+      ],
+      "browser_suites": [
+        "pa04"
+      ]
+    },
+    {
+      "id": "AC-19",
+      "title": "Оставить кабинет открытым",
+      "criterion": "Новый reader/polling не меняет last_seen/idle/deadlines/counters и не выполняет DDL/sweep",
+      "jest_files": [
+        "packages/ui/components/pa03-personal-account.test.tsx",
+        "packages/ui/components/pa04-projection.test.tsx"
+      ],
+      "native": [
+        {
+          "suite": "auth19",
+          "method": "test_repeated_reads_leave_no_side_effects_or_ddl"
+        }
+      ],
+      "browser_suites": [
+        "pa04"
+      ]
+    },
+    {
+      "id": "AC-20",
+      "title": "Неверные часы клиента и background tab",
+      "criterion": "Сроки от server snapshot; перед операцией authority повторно проверяется",
+      "jest_files": [
+        "packages/ui/components/pa03-personal-account.test.tsx",
+        "packages/ui/lib/personalAccount.test.ts"
+      ],
+      "native": [
+        {
+          "suite": "auth19",
+          "method": "test_no_touch_and_inclusive_idle_expiry"
+        }
+      ],
+      "browser_suites": [
+        "pa04"
+      ]
+    },
+    {
+      "id": "AC-21",
+      "title": "Истекли idle/absolute/account/grant",
+      "criterion": "Доступ прекращается штатно; разные причины не смешиваются; никакого обхода expiry ради wallet",
+      "jest_files": [
+        "packages/ui/components/pa03-personal-account.test.tsx",
+        "packages/ui/lib/personalAccount.test.ts"
+      ],
+      "native": [
+        {
+          "suite": "auth19",
+          "method": "test_overview_denies_expired_account_with_reason"
+        },
+        {
+          "suite": "auth16",
+          "method": "test_resume_does_not_extend_expiry_or_bypass_expiration"
+        }
+      ],
+      "browser_suites": []
+    },
+    {
+      "id": "AC-22",
+      "title": "Демо issuance и touch",
+      "criterion": "UI показывает фактический deadline; отличие констант зафиксировано, не скрыто статическим текстом",
+      "jest_files": [
+        "packages/ui/components/pa04-projection.test.tsx"
+      ],
+      "native": [
+        {
+          "suite": "auth19",
+          "method": "test_demo_issue_then_touch_gap"
+        }
+      ],
+      "browser_suites": [
+        "pa04"
+      ],
+      "note": "Known baseline DEMO-01 touch discrepancy remains explicit; UI reads actual deadline, no static 15m claim."
+    },
+    {
+      "id": "AC-23",
+      "title": "История другого Account/tenant и подмена cursor/run_id",
+      "criterion": "Нет строк, имён файлов или подтверждения существования чужих объектов",
+      "jest_files": [
+        "packages/ui/components/pa05-runs.test.tsx",
+        "packages/ui/lib/personalAccountRuns.test.ts"
+      ],
+      "native": [
+        {
+          "suite": "auth19",
+          "method": "test_runs_cursor_is_bound_to_account_tenant_and_filter"
+        }
+      ],
+      "browser_suites": [
+        "pa05"
+      ]
+    },
+    {
+      "id": "AC-24",
+      "title": "Большая история",
+      "criterion": "Paging на сервере, 20/50, стабильный порядок; нет полного list_runs всех пользователей",
+      "jest_files": [
+        "packages/ui/components/pa05-runs.test.tsx"
+      ],
+      "native": [
+        {
+          "suite": "auth19",
+          "method": "test_runs_keyset_pagination_20_then_rest"
+        }
+      ],
+      "browser_suites": [
+        "pa05"
+      ]
+    },
+    {
+      "id": "AC-25",
+      "title": "Paused run в текущей сессии",
+      "criterion": "POST resume, тот же run_id, без raw restore и нового analysis claim",
+      "jest_files": [
+        "packages/ui/components/pa05-runs.test.tsx",
+        "packages/ui/lib/personalAccountRuns.test.ts"
+      ],
+      "native": [
+        {
+          "suite": "auth12",
+          "method": "test_restore_cannot_claim_new_analysis"
+        }
+      ],
+      "browser_suites": [
+        "pa05"
+      ]
+    },
+    {
+      "id": "AC-26",
+      "title": "Run после утраты сессии, history разрешена",
+      "criterion": "POST restore, тот же run_id, новая AnalysisSession, raw disclaimer, сохранена трасса",
+      "jest_files": [
+        "packages/ui/components/pa05-runs.test.tsx",
+        "packages/ui/lib/personalAccountRuns.test.ts"
+      ],
+      "native": [
+        {
+          "suite": "auth19",
+          "method": "test_raw_restore_preserves_run_and_ownership"
+        },
+        {
+          "suite": "auth19",
+          "method": "test_real_raw_restore_keeps_run_and_never_issues_analysis_claim"
+        }
+      ],
+      "browser_suites": [
+        "pa05"
+      ]
+    },
+    {
+      "id": "AC-27",
+      "title": "Последний analysis уже потрачен этим run",
+      "criterion": "Само продолжение не расходует новый analysis; допуск расчёта отдельно по действующей policy",
+      "jest_files": [],
+      "native": [
+        {
+          "suite": "auth12",
+          "method": "test_last_analysis_race_and_same_run_once"
+        },
+        {
+          "suite": "auth12",
+          "method": "test_same_run_concurrency_claim_charged_once"
+        }
+      ],
+      "browser_suites": []
+    },
+    {
+      "id": "AC-28",
+      "title": "Source пропал / completed / abandoned",
+      "criterion": "Честные разные состояния; completed не восстановлен, abandoned не заблокирован выдуманным правилом",
+      "jest_files": [
+        "packages/ui/components/pa05-runs.test.tsx",
+        "packages/ui/lib/personalAccountRuns.test.ts"
+      ],
+      "native": [
+        {
+          "suite": "auth19",
+          "method": "test_missing_source_preserves_run_and_pointer"
+        },
+        {
+          "suite": "auth19",
+          "method": "test_completed_and_abandoned_restore"
+        }
+      ],
+      "browser_suites": [
+        "pa05"
+      ]
+    },
+    {
+      "id": "AC-29",
+      "title": "Демо без can_save_history",
+      "criterion": "Нет обхода межсессионного запрета; current-session путь только в пределах прежней политики",
+      "jest_files": [
+        "packages/ui/components/pa05-runs.test.tsx"
+      ],
+      "native": [
+        {
+          "suite": "auth19",
+          "method": "test_demo_current_session_rows_block_cross_session_restore"
+        }
+      ],
+      "browser_suites": [
+        "pa05"
+      ]
+    },
+    {
+      "id": "AC-30",
+      "title": "Двойной клик, потерян ответ POST, stale Account response",
+      "criterion": "Local guard, сверка состояния до повтора; никакой подмены контекста поздним ответом",
+      "jest_files": [
+        "packages/ui/components/pa05-runs.test.tsx",
+        "packages/ui/components/pa03-personal-account.test.tsx",
+        "packages/ui/lib/personalAccountRuns.test.ts"
+      ],
+      "native": [],
+      "browser_suites": [
+        "pa05"
+      ]
+    },
+    {
+      "id": "AC-31",
+      "title": "Очистка после demo expiry",
+      "criterion": "Retention показана как условие очистки, holds/jobs сохраняются; права не продлены retention",
+      "jest_files": [
+        "packages/ui/components/pa04-projection.test.tsx"
+      ],
+      "native": [
+        {
+          "suite": "auth16",
+          "method": "test_cleanup_hold_and_uncertain_keep_data"
+        }
+      ],
+      "browser_suites": []
+    },
+    {
+      "id": "AC-32",
+      "title": "Light/dark, 320/768/1440, клавиатура",
+      "criterion": "Контраст и focus, три бейджа и таблицы доступны, нет overflow всей страницы",
+      "jest_files": [
+        "packages/ui/components/ProgressDrawer.test.tsx",
+        "packages/ui/components/ModuleNav.test.tsx"
+      ],
+      "native": [],
+      "browser_suites": [
+        "pa04"
+      ]
+    },
+    {
+      "id": "AC-33",
+      "title": "Gates и сборки",
+      "criterion": "Actual route check, AUTH00 INDEX parity, AUTH01 DTO/proxy parity; обе Next production builds и renderer build успешны",
+      "jest_files": [],
+      "native": [],
+      "browser_suites": [],
+      "extra": "full-gates-and-builds"
+    }
+  ]
+}

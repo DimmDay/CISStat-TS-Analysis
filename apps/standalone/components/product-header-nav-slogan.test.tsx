@@ -105,7 +105,7 @@ describe("UI-HOME-HEADER-1: меню вправо, слоган, нижнее в
     expect(nav).toHaveClass("mr-5");
     expect(rightGroup).toHaveClass("gap-5");
     // Правый контейнер не «сливает» меню с РУС/ENG меньшим шагом.
-    expect(nav.className).not.toContain("mr-0");
+    expect(nav).not.toHaveClass("mr-0"); // PA06: max-xl override does not change desktop margin.
   });
 
   it("слоган: некликабельный span после бренда, в левой группе, с точным текстом", () => {

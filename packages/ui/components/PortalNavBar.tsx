@@ -21,8 +21,8 @@ export function PortalNavBar() {
   const auth = useOptionalAuth();
 
   return (
-    <div className="flex items-center justify-between border-b border-neutral-200 bg-white px-5 py-2.5">
-      <nav aria-label="Основная навигация" className="flex items-center gap-6 text-[13.5px]">
+    <div className="flex items-center justify-between border-b border-neutral-200 bg-white px-5 py-2.5 max-xl:flex-wrap max-xl:gap-y-3">
+      <nav aria-label="Основная навигация" className="flex items-center gap-6 text-[13.5px] max-xl:flex-wrap max-xl:max-w-full max-xl:gap-x-4 max-xl:gap-y-3">
         {NAV_ITEMS.map((item, i) => {
           const isActive = pathname === item.href || pathname.startsWith(item.href + "/");
           return (

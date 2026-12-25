@@ -1,0 +1,32 @@
+{
+  "schema_version": "pa06.native/1",
+  "passed": true,
+  "complete": true,
+  "suites": [
+    {
+      "suite": "auth19",
+      "exit_code": 0,
+      "evidence": "scripts/pa06/protocols/native-auth19.txt"
+    },
+    {
+      "suite": "auth12",
+      "exit_code": 0,
+      "evidence": "scripts/pa06/protocols/native-auth12.txt"
+    },
+    {
+      "suite": "auth21",
+      "exit_code": 0,
+      "evidence": "scripts/pa06/protocols/native-auth21.txt"
+    },
+    {
+      "suite": "auth24",
+      "exit_code": 0,
+      "evidence": "scripts/pa06/protocols/native-auth24.txt"
+    },
+    {
+      "suite": "auth16",
+      "exit_code": 0,
+      "evidence": "scripts/pa06/protocols/native-auth16.txt"
+    }
+  ]
+}

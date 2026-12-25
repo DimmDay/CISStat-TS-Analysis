@@ -1,0 +1,307 @@
+{
+  "base": "e07750cd85a8c222dfaff5768e16ce79e6ef70fb",
+  "observed_date": "2026-12-25",
+  "scope": "Historical baseline only; not a new working-tree CI run.",
+  "runs": [
+    {
+      "id": 51638337006,
+      "name": "SVIS-10 Shared print presenter",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336990,
+      "name": "PGV PNG overflow and definitive rejection",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638337108,
+      "name": "Administrator self/email resource management",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638337134,
+      "name": "Jest (Linux and Windows)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336838,
+      "name": "PGV canonical backend SSR boundary",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638337101,
+      "name": "SVIS-00 scientific scene inventory",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336907,
+      "name": "F-CERT-H1 storage warmup (AUTH-CERT-H1FIX)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336970,
+      "name": "AUTH-04 opaque sessions",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336919,
+      "name": "AUTH-00 inventory",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336857,
+      "name": "AUTH-23 refund/dispute/chargeback workflow",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638337156,
+      "name": "SVIS-08 Modeling/forecasting sources",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336868,
+      "name": "AUTH-02 durable storage",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638337000,
+      "name": "AUTH-11 Scientific admission and execution guards",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638337078,
+      "name": "PGV fresh-upload PNG regression",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638337233,
+      "name": "Test Validation Rules",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336975,
+      "name": "AUTH-01 access contract",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638337152,
+      "name": "AUTH-06 first-party transport",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638337063,
+      "name": "AUTH-21 source-aware wallet / credit lots",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638337141,
+      "name": "AUTH-13 Worker guard, fencing and reconciliation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336979,
+      "name": "AUTH-15 Campaign authority and isolated demo",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638337110,
+      "name": "AUTH-22 quote/top-up checkout and credit",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638337124,
+      "name": "AUTH-05 MFA bootstrap recovery",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336997,
+      "name": "AUTH-25 payment reconciliation/restore и launch runbook",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638337054,
+      "name": "AUTH-24 wallet permissions/UI и lifecycle",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638337169,
+      "name": "Personal demo registration and resources",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638335971,
+      "name": "SVIS-03 temporal geometry, gaps and panel",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336660,
+      "name": "SVIS-07 EDA/IH/tasks sources",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336711,
+      "name": "AUTH-03 unified context",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336026,
+      "name": "SVIS-01 scientific presentation contract",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336178,
+      "name": "AUTH-12 Atomic ledger and reservations",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336202,
+      "name": "AUTH-10 API keys durable lifecycle",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336518,
+      "name": "AUTH-18 YooKassa quote webhook saga",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336668,
+      "name": "AUTH-14 CU calibration and technical ceilings",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336251,
+      "name": "SVIS-09 Freeze exact accepted source and history compatibility",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336032,
+      "name": "SVIS-05 upload reference source and demo marking",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336110,
+      "name": "AUTH-17 Invitations seats OWNER transfer",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336699,
+      "name": "AUTH-20 audit/operations and migration rollout",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336695,
+      "name": "SVIS-06 validation/preprocessing sources",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336079,
+      "name": "authcert",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336204,
+      "name": "AUTH-08 Account entitlements lifecycle",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336020,
+      "name": "AUTH-07 admin named sessions",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336191,
+      "name": "SVIS-04 common scientific screen primitives",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336223,
+      "name": "SVIS-02 dataset provenance and lifecycle metadata",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336691,
+      "name": "AUTH-KABINET-DEMO Task1-7 certification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336206,
+      "name": "PGV14 page archives and every-page acceptance controls",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336111,
+      "name": "AUTH-16 Demo expiry admission quotas cleanup",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336023,
+      "name": "SVIS-11 A4 scientific sheets",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336107,
+      "name": "PGV13 PGV14 final certification controls",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336037,
+      "name": "AUTH-09 Object ownership and legacy migration",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51638336675,
+      "name": "AUTH-19 OIDC and personal email entry",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ]
+}

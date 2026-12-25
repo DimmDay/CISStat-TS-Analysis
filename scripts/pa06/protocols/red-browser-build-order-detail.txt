@@ -1,0 +1,14 @@
+(node:34) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:102) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id
+    at setupFsCheck (/workspace/scratch/ee33d8243e8c/pa06-repo/node_modules/next/dist/server/lib/router-utils/filesystem.js:151:19)
+    at async initialize (/workspace/scratch/ee33d8243e8c/pa06-repo/node_modules/next/dist/server/lib/router-server.js:64:23)
+    at async Server.<anonymous> (/workspace/scratch/ee33d8243e8c/pa06-repo/node_modules/next/dist/server/lib/start-server.js:249:36)
+Error: Next server exited: standalone 1
+    at ChildProcess.<anonymous> (/workspace/scratch/ee33d8243e8c/pa06-repo/scripts/pa04/verify_ui.cjs:85:16)
+    at Object.onceWrapper (node:events:634:26)
+    at ChildProcess.emit (node:events:519:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:293:12)
+    at Process.callbackTrampoline (node:internal/async_hooks:130:17)

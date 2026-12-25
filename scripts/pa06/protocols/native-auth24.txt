@@ -1,0 +1,54 @@
+test_amount_tamper_goes_to_review_without_credit (test_auth24_wallet.WalletReadFixture.test_amount_tamper_goes_to_review_without_credit) ... ok
+test_audit_fault_rolls_back_credit (test_auth24_wallet.WalletReadFixture.test_audit_fault_rolls_back_credit) ... ok
+test_confirmed_payment_credits_exactly_once (test_auth24_wallet.WalletReadFixture.test_confirmed_payment_credits_exactly_once) ... ok
+test_duplicate_events_and_two_event_ids_credit_once (test_auth24_wallet.WalletReadFixture.test_duplicate_events_and_two_event_ids_credit_once) ... ok
+test_idempotent_confirm_and_key_conflict (test_auth24_wallet.WalletReadFixture.test_idempotent_confirm_and_key_conflict) ... ok
+test_locked_wallet_parks_paid_review_then_operator_credit (test_auth24_wallet.WalletReadFixture.test_locked_wallet_parks_paid_review_then_operator_credit) ... ok
+test_member_cannot_purchase (test_auth24_wallet.WalletReadFixture.test_member_cannot_purchase) ... ok
+test_migration_repeat_check_and_guards (test_auth24_wallet.WalletReadFixture.test_migration_repeat_check_and_guards) ... ok
+test_missing_wallet_blocks_checkout_catalog_still_visible (test_auth24_wallet.WalletReadFixture.test_missing_wallet_blocks_checkout_catalog_still_visible) ... ok
+test_no_candidate_fifteen_minutes_review (test_auth24_wallet.WalletReadFixture.test_no_candidate_fifteen_minutes_review) ... ok
+test_notify_wakeup_alone_never_credits (test_auth24_wallet.WalletReadFixture.test_notify_wakeup_alone_never_credits) ... ok
+test_out_of_order_canceled_after_credited_is_rejected (test_auth24_wallet.WalletReadFixture.test_out_of_order_canceled_after_credited_is_rejected) ... ok
+test_outage_retry_keeps_single_payment_and_lot (test_auth24_wallet.WalletReadFixture.test_outage_retry_keeps_single_payment_and_lot) ... ok
+test_package_disable_does_not_kill_running_orders (test_auth24_wallet.WalletReadFixture.test_package_disable_does_not_kill_running_orders) ... ok
+test_quote_expiry_blocks_new_order_not_the_running_one (test_auth24_wallet.WalletReadFixture.test_quote_expiry_blocks_new_order_not_the_running_one) ... ok
+test_quote_rate_limit (test_auth24_wallet.WalletReadFixture.test_quote_rate_limit) ... ok
+test_reconcile_requires_bound_payment_and_proof (test_auth24_wallet.WalletReadFixture.test_reconcile_requires_bound_payment_and_proof) ... ok
+test_schema_version_recorded (test_auth24_wallet.WalletReadFixture.test_schema_version_recorded) ... ok
+test_amount_tamper_goes_to_review_without_credit (test_auth24_wallet.WalletReadTests.test_amount_tamper_goes_to_review_without_credit) ... ok
+test_audit_fault_rolls_back_credit (test_auth24_wallet.WalletReadTests.test_audit_fault_rolls_back_credit) ... ok
+test_confirmed_payment_credits_exactly_once (test_auth24_wallet.WalletReadTests.test_confirmed_payment_credits_exactly_once) ... ok
+test_cycle_rollover_keeps_purchased_and_spent (test_auth24_wallet.WalletReadTests.test_cycle_rollover_keeps_purchased_and_spent)
+E1 shape at the READ level: a new issuance basis adds a new included ... ok
+test_duplicate_events_and_two_event_ids_credit_once (test_auth24_wallet.WalletReadTests.test_duplicate_events_and_two_event_ids_credit_once) ... ok
+test_expired_plan_refuses_session_but_preserves_lots (test_auth24_wallet.WalletReadTests.test_expired_plan_refuses_session_but_preserves_lots) ... ok
+test_expiry_sweep_preserves_purchased (test_auth24_wallet.WalletReadTests.test_expiry_sweep_preserves_purchased) ... ok
+test_foreign_identity_and_missing_wallet_refusals (test_auth24_wallet.WalletReadTests.test_foreign_identity_and_missing_wallet_refusals) ... ok
+test_idempotent_confirm_and_key_conflict (test_auth24_wallet.WalletReadTests.test_idempotent_confirm_and_key_conflict) ... ok
+test_ledger_is_owner_only_and_safe (test_auth24_wallet.WalletReadTests.test_ledger_is_owner_only_and_safe) ... ok
+test_locked_wallet_parks_paid_review_then_operator_credit (test_auth24_wallet.WalletReadTests.test_locked_wallet_parks_paid_review_then_operator_credit) ... ok
+test_member_cannot_purchase (test_auth24_wallet.WalletReadTests.test_member_cannot_purchase) ... ok
+test_migration_repeat_check_and_guards (test_auth24_wallet.WalletReadTests.test_migration_repeat_check_and_guards) ... ok
+test_missing_wallet_blocks_checkout_catalog_still_visible (test_auth24_wallet.WalletReadTests.test_missing_wallet_blocks_checkout_catalog_still_visible) ... ok
+test_mono_multi_conversion_preserves_wallet (test_auth24_wallet.WalletReadTests.test_mono_multi_conversion_preserves_wallet) ... ok
+test_no_candidate_fifteen_minutes_review (test_auth24_wallet.WalletReadTests.test_no_candidate_fifteen_minutes_review) ... ok
+test_notify_wakeup_alone_never_credits (test_auth24_wallet.WalletReadTests.test_notify_wakeup_alone_never_credits) ... ok
+test_out_of_order_canceled_after_credited_is_rejected (test_auth24_wallet.WalletReadTests.test_out_of_order_canceled_after_credited_is_rejected) ... ok
+test_outage_retry_keeps_single_payment_and_lot (test_auth24_wallet.WalletReadTests.test_outage_retry_keeps_single_payment_and_lot) ... ok
+test_owner_read_full_member_usage_only (test_auth24_wallet.WalletReadTests.test_owner_read_full_member_usage_only) ... ok
+test_owner_transfer_preserves_wallet_and_switches_projection (test_auth24_wallet.WalletReadTests.test_owner_transfer_preserves_wallet_and_switches_projection) ... ok
+test_package_disable_does_not_kill_running_orders (test_auth24_wallet.WalletReadTests.test_package_disable_does_not_kill_running_orders) ... ok
+test_quote_expiry_blocks_new_order_not_the_running_one (test_auth24_wallet.WalletReadTests.test_quote_expiry_blocks_new_order_not_the_running_one) ... ok
+test_quote_rate_limit (test_auth24_wallet.WalletReadTests.test_quote_rate_limit) ... ok
+test_reconcile_requires_bound_payment_and_proof (test_auth24_wallet.WalletReadTests.test_reconcile_requires_bound_payment_and_proof) ... ok
+test_refund_hold_is_visible_in_projection (test_auth24_wallet.WalletReadTests.test_refund_hold_is_visible_in_projection) ... ok
+test_relogin_never_creates_a_second_wallet (test_auth24_wallet.WalletReadTests.test_relogin_never_creates_a_second_wallet) ... ok
+test_schema_version_recorded (test_auth24_wallet.WalletReadTests.test_schema_version_recorded) ... ok
+test_seat_churn_preserves_wallet (test_auth24_wallet.WalletReadTests.test_seat_churn_preserves_wallet) ... ok
+test_wallet_summary_parity_with_wallet_service (test_auth24_wallet.WalletReadTests.test_wallet_summary_parity_with_wallet_service) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 201.927s
+
+OK

@@ -1,0 +1,22 @@
+test_extend_pins_whole_hold_after_late_provisioning (test_auth21_wallet.NoWalletSQLTests.test_extend_pins_whole_hold_after_late_provisioning) ... ok
+test_no_wallet_account_is_untouched (test_auth21_wallet.NoWalletSQLTests.test_no_wallet_account_is_untouched) ... ok
+test_audit_fault_rolls_back_issuance (test_auth21_wallet.WalletSQLTests.test_audit_fault_rolls_back_issuance) ... ok
+test_duplicate_credit_guards (test_auth21_wallet.WalletSQLTests.test_duplicate_credit_guards) ... ok
+test_e1_fefo_included_before_purchased (test_auth21_wallet.WalletSQLTests.test_e1_fefo_included_before_purchased) ... ok
+test_extend_pins_delta_and_settles (test_auth21_wallet.WalletSQLTests.test_extend_pins_delta_and_settles) ... ok
+test_fefo_order_included_promotional_purchased (test_auth21_wallet.WalletSQLTests.test_fefo_order_included_promotional_purchased) ... ok
+test_insufficient_and_concurrent_race_for_last_units (test_auth21_wallet.WalletSQLTests.test_insufficient_and_concurrent_race_for_last_units) ... ok
+test_locked_wallet_blocks_new_reservations (test_auth21_wallet.WalletSQLTests.test_locked_wallet_blocks_new_reservations) ... ok
+test_migration_apply_repeat_checksum_and_guards (test_auth21_wallet.WalletSQLTests.test_migration_apply_repeat_checksum_and_guards) ... ok
+test_refund_hold_excludes_from_fefo_and_races (test_auth21_wallet.WalletSQLTests.test_refund_hold_excludes_from_fefo_and_races) ... ok
+test_release_after_sweep_never_revives (test_auth21_wallet.WalletSQLTests.test_release_after_sweep_never_revives) ... ok
+test_settle_into_swept_lot_uses_pinned (test_auth21_wallet.WalletSQLTests.test_settle_into_swept_lot_uses_pinned) ... ok
+test_summary_shape_and_version (test_auth21_wallet.WalletSQLTests.test_summary_shape_and_version) ... ok
+test_sweep_expires_only_available_and_is_idempotent (test_auth21_wallet.WalletSQLTests.test_sweep_expires_only_available_and_is_idempotent) ... ok
+test_wallet_create_refuses_duplicates_and_demo_plan (test_auth21_wallet.WalletSQLTests.test_wallet_create_refuses_duplicates_and_demo_plan) ... ok
+test_zero_cost_reservations_touch_no_lots (test_auth21_wallet.WalletSQLTests.test_zero_cost_reservations_touch_no_lots) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 59.522s
+
+OK

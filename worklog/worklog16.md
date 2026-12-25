@@ -1257,3 +1257,137 @@ entries идентичны базе, добавлений/удалений не�
 Python compileall и pip check PASS. Новые runtime/requirements/workflow
 изменения отсутствуют, образная/VM пересборка для этого fix не требуется.
 ZIP paths/CRC/байты/SHA-256 manifest проверены; основной staging не тронут.
+
+---
+
+## PA-06 — регрессия и поставка, 25.12.2026 (Europe/Moscow)
+
+База e07750cd85a8c222dfaff5768e16ce79e6ef70fb. Синхронизация через GitHub
+plugin: original commit/tree/blobs проверены по SHA, изолированный detached
+worktree, без новых commit/ref/push. Старые dirty checkout сохранены. Изучены
+AGENTS.md, spec_personal_account.md §15–18 и реализованные PA00–05/CI fix.
+Baseline CI: 50 workflows success; это не new-working-tree CI acceptance.
+
+### Дизайн и реализация
+
+Matrix AC01–33 со source bindings и фактическими Jest/native/browser proofs.
+Строгий verifier не принимает incomplete/missing coverage и неизвестные test
+proofs. Light regression включён в существующий AUTH19 contracts discovery,
+native INTERNAL MONO — в existing AUTH19 PostgreSQL. Отдельного workflow нет.
+
+AC32 потребовал исправления ранее известного ограничения PA05: тест ширины
+panel недостаточен. Адаптированы обе шапки и ModuleNav; labels/hrefs/handlers
+сохранены, desktop classes не удалялись. Закрытая ProgressDrawer display:none
+и aria-hidden при сохранении DOM/state. Body overflow не прячется. Новый
+поведенческий RED показал видимость закрытого aside; после правки GREEN.
+Desktop header margin oracle уточнён до exact base class, чтобы не путать
+mobile max-xl:mr-0 с удалением desktop mr-5.
+
+Existing preprocessing R1 test вместо произвольных 50ms ждёт фактический
+второй POST bounded waitFor. Все assertions сохранены, production pipeline
+не менялся. Browser tools PA04/05 получают output/base параметры и strict
+whole-document mode, поэтому не перезаписывают исторические protocols.
+PA04 mocks дополнены PA05 GET runs (read-only own empty list). Это исправление
+fixture совместимости, не изменение API/прав. Clock skew/reload и существующие
+keyboard/Back/Forward/contrast/no-polling сценарии включены в final browser.
+
+Native runner — fresh отдельные loopback clusters для official AUTH19 (с
+PA00–05), AUTH12, AUTH21, AUTH24 и AUTH16. Added INTERNAL MONO test использует
+настоящие Identity/Account/Session и explicit unlimited policy в DB; отсутствие
+кошелька остаётся not_configured. Fixture уточнена до реального internal_analyst
+role и полной existing migration chain до policy None. Эти ошибки setup не
+являются runtime fixes. Чтение не создаёт counters/claims и не touch AUTH.
+
+### Проверки и поставка
+
+Итоговые counts и статусы записываются после complete full runs в
+scripts/pa06/verification.json. Критерии: вся default local_gates последовательность
+с --with-pa06-browser, Node22 full PGV1314 procedure (renderer/обе web builds/
+typecheck), AUTH00 source/INDEX parity, AUTH01, native resource suites и 138
+browser cases с синтетическими first-party ответами (не SQL authority proof).
+Ранние RED/промежуточные protocols не выдаются за итоговый PASS.
+
+Actual route entries равны базе: 295 API / 299 bindings / 689 entries, новых
+paths/methods/operations нет. API runtime, caps/counters, migrations и wire
+не изменены. Нет новых privileges/самовыдач или обхода can_save_history.
+ADM flows и Демо menu сохранены. DEMO-01 timing discrepancy authority не
+переписывался UI-этапом; сроки читаются фактические.
+
+Task-only ZIP, paths/manifest/hash, matrix и worklog. VM runbook содержит все
+обязательные coherent build/capture/IPC/A-B/candidate/drain/apply/acceptance/
+rollback блоки и дополнительную PA06 UI приёмку. Использовать НОВЫЙ SHA после
+teamlead review/full local gates/commit/push/CI, не базу e07750c. VM/secret
+access/deploy не выполнялись. Production acceptance не заявляется.
+
+### PA06 gate ordering RED
+
+При просмотре полного порядка выявлено: существующий Jest gate завершает
+`typecheck:all`, который удаляет обе .next. Первая полная последовательность
+остановлена оператором во время PGV1314 builds (exit130, отдельный interrupted
+protocol, не PASS). Воспроизведено отдельно: typecheck:clean → browser даёт
+«Could not find a production build», exit1. Исправление: PA06 opt-in browser
+gate сам выполняет build:all непосредственно перед Chromium. Проверки не
+ослаблены; ниже результат НОВОГО полного прогона после повторного freeze и
+AUTH00 regeneration/staging. Ранний interrupted run не подменяет итоговый.
+
+### Независимые проверки до финального полного прогона
+
+- Fresh official native suites, без skips: AUTH19 76 + PA00 14 + PA01 16 +
+  PA02 11 = 117; AUTH12 35; AUTH21 17; AUTH24 48; AUTH16 13. Итого 230
+  выполнений. Этот AUTH19 discovery стартовал до добавления нового internal
+  файла; он не выдаётся за запуск нового case. Дополнительно новая native
+  INTERNAL MONO проверка 1 PASS на fresh PostgreSQL (`native-internal.txt`):
+  всего 231 выполнение. Следующий штатный AUTH19 discovery автоматически
+  включает и `test_auth19_pa06_regression.py`.
+- Minimal AUTH19 venv, без SciPy: 93 PASS, zero skips. Научные импорты не
+  возвращены в лёгкий CI; новая evidence suite автоматически включена в
+  Linux/Windows pattern `test_auth19*.py`.
+- Evidence verifier TDD: 3 PASS; 33 AC source bindings PASS. Drawer RED/GREEN
+  сохранены. Первый layout UI прогон 95 PASS/1 FAIL (старый substring margin
+  oracle), поэтому он не называется финальным GREEN.
+- 138 strict whole-document browser cases проходили до добавления последних
+  clock-skew/reload assertions. Финальная версия повторяется в последнем
+  полном прогоне; соответствующие final browser reports будут перезаписаны
+  только её реальным запуском. Ранний успешный лог сохранён отдельно.
+- Source freeze, explicit temporary INDEX (`pa06.index` вне checkout),
+  AUTH00 INDEX parity PASS; основной Git index пользователя не изменён.
+
+### Обрыв среды и возобновление последнего гейта
+
+После 52 PASS (включая Jest 3824 PASS, 2 SKIP, 0 FAIL, renderer и typecheck)
+executor потерял соединение и стал offline во время последней browser build.
+Процесс завершить не удалось; итоговый browser PASS на этом месте не заявлен.
+После восстановления все файлы/протоколы сохранены. Повторно проверен КАЖДЫЙ
+source fingerprint из последнего успешного PGV1314 summary: drift=[].
+Возобновлён только незавершённый `personal-account-browser` с build:all.
+В непрерывном local-gates.txt явно отмечены обрыв/проверка/возобновление;
+это полный набор default gates + browser в двух процессах на одинаковых
+исходниках, а не новый отдельный прогон всех гейтов после reconnect.
+Две пропущенные Jest-проверки — неизменённая baseline RED evidence suite
+scripts/pgv10cert/test_p10cert_red_evidence.test.ts (describe.skip по умолчанию).
+PA06 пропусков не добавляет; native suites выполнены без skips.
+
+### Итог PA-06 — PASS
+
+Final verifier exit0: AC-01…AC-33 связаны с реально исполненными proofs;
+complete=true/passed=true. Полный набор 53 local gates PASS
+(default + opt-in PA06 browser), с документированным восстановлением только
+последнего гейта после offline и нулевым source drift.
+Jest: 3824 PASS, 2 baseline SKIP, 0 FAIL;
+340 suites PASS, 1 suite pending. Browser: 138 PASS на настоящих
+built Next pages; последние clock-skew/reload assertions также исполнены.
+Native: 230+1 PASS, zero skips.
+Minimal AUTH19: 93 PASS. Node22 full PGV1314 CI procedure PASS; обе production
+Next builds, renderer build и typecheck PASS. Новых CI/VM claims нет.
+
+Actual route entries равны e07750c: delta=[], 295 API / 299 bindings /
+689 entries. AUTH00 inventory/INDEX/source parity, AUTH01 OpenAPI/TS/proxy и
+actual check_routes PASS. Все source fingerprints сохранены. Основной Git
+index не менялся; commit/push/deploy не выполнялись.
+
+Поставка: scripts/pa06/files.txt, docs/pa06/MANIFEST.json (SHA-256 каждого
+файла кроме самого manifest), verification.json, матрица/дизайн/границы среды,
+полные исходные protocols (включая явные RED/промежуточные/обрыв), portable
+копия PGV1314 и полного Jest. ZIP проверен на CRC и побайтовое равенство.
+Отдельно worklog20 и полный VM runbook. Новый SHA и CI — после review тимлидом;
+затем штатный coherent API/web/renderer, не e07750c как целевой релиз.

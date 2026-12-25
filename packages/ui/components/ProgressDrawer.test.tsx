@@ -75,6 +75,19 @@ function mockFetch(trace: Record<string, unknown> = TRACE_RESPONSE) {
 }
 
 describe("ProgressDrawer", () => {
+  it("PA06: closed drawer stays in DOM but is hidden from layout and accessibility", () => {
+    mockFetch();
+    const view = render(<ProgressDrawer open={false} onClose={jest.fn()} />);
+    const panel = screen.getByLabelText("Прогресс исследования");
+    expect(panel).not.toBeVisible();
+    expect(panel).toHaveAttribute("aria-hidden", "true");
+    expect(global.fetch).not.toHaveBeenCalled();
+    view.rerender(<ProgressDrawer open onClose={jest.fn()} />);
+    expect(panel).toBeVisible();
+    expect(panel).toHaveAttribute("aria-hidden", "false");
+    view.rerender(<ProgressDrawer open={false} onClose={jest.fn()} />);
+    expect(panel).not.toBeVisible();
+  });
   beforeEach(() => {
     mockFetch();
     // Дефолт контекста -- как до PROGR-25-B (шапка деградирует к нему

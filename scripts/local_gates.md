@@ -2019,3 +2019,30 @@ Native AUTH19 по-прежнему требует apps/api/requirements.txt + A
 Requirements и workflow matrices не меняются. Точный чистый повтор: создать
 fresh venv без system-site-packages, установить только AUTH19 requirements,
 затем выполнить тот же unittest discover -s tests/unit -p "test_auth19*.py" -v.
+
+
+### PA-06 — полная приёмка личного кабинета
+
+Default gate `personal-account` проверяет 33 AC bindings и строгую проверку
+partial/missing evidence; те же light unit cases автоматически входят в
+existing AUTH19 Linux/Windows discovery (без scientific imports).
+`--with-pa06-browser` добавляет gate после Jest/typecheck:all, затем заново
+выполняет build:all (typecheck:all удаляет .next) и browser: реальные обе оболочки,
+3 widths/2 themes, keyboard/history/roles, explicit resume/restore, строгая
+проверка ширины всего document (старый panel-only допуск не используется).
+Требуются Node22 как CI и explicit CISSTAT_TEST_CHROMIUM_PATH.
+
+Full default local gates с browser: python scripts/local_gates.py --skip-install
+--with-pa06-browser. Источники/карта должны быть reviewed/staged до проверки,
+не изменяться во время прогона. PGV1314 default выполняет полный внутренний
+CI procedure: renderer/pytest/Jest/typography/typecheck/обе web builds.
+Native authority separately: python scripts/pa06/run_native.py создаёт fresh
+loopback PostgreSQL для AUTH19/PA00–05, AUTH12, AUTH21, AUTH24, AUTH16; результат
+без skips, никаких production DSN. Новый native INTERNAL MONO case автоматически
+входит в existing AUTH19 native discovery и имеет отдельный локальный proof.
+
+Финальная проверка после всех запусков: python scripts/pa06/verify.py --check.
+Missing native/browser/full-gates/builds либо неизвестные AC proof отклоняются.
+Browser APIs синтетические и не заменяют real SQL wallet/claims/resource races.
+Matrix/scripts/pa06/acceptance.json и verification.json входят в ZIP вместе с
+protocols/source hashes/worklog и coherent VM runbook. Нового workflow нет.
