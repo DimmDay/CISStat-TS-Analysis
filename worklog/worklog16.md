@@ -1524,3 +1524,76 @@ review не включены для перезаписи. CRC и SHA-256 manifes
 Положительная проверка фактического CRLF: тест материализован из INDEX после
 удаления только временной repro-копии, подтверждено 140 CRLF строк. Все шесть
 GREEN subprocess повторно exit0 на этих байтах; normalized SHA остаётся 9fe….
+
+---
+
+## Task ID: главная - безопасность данных
+
+Дата: 25.12.2026 (Europe/Moscow). База c78f939c5491d8d2a5d332268d30c78d29374baa.
+GitHub read-only sync: исходный commit/tree/blobs сверены SHA; новый отдельный
+worktree badge-repo, прежние worktrees/правки сохранены. AGENTS.md прочитан.
+
+Запрос: обоснованный кодом краткий текст. Уточнение пользователя: около 140
+символов БЕЗ заголовка; заголовок и три отдельные строки описания. Выбран
+текст ровно 140 с двумя переносами (45/46/47 символов); замена переносов на
+пробелы оставляет 140. Три факта — HTTPS browser/site, server ACL, HttpOnly
+blocking cookie reads. Источники Caddyfile/Compose, identity.authorize_run_access,
+authentication._authenticated, firstPartyProxy.responseCookies проверены.
+Новые гарантии отсутствия любых утечек/шифрования хранения не выдумывались.
+
+План: source/security review → RED точного текста и длины → три строки в data
+и whitespace-pre-line в p → targeted UI/proxy/security tests → actual routes/
+AUTH00 parity → renderer/Next builds → browser layout → ZIP/VM.
+
+Риски: смешать durability/LTTB с защитой; обещать абсолютную безопасность;
+выполнить подсчёт вместе с заголовком; схлопнуть переносы HTML или обрезать
+mobile текст. Три строки задаются данными, CSS их сохраняет; на узком экране
+допускается дополнительный перенос слов, без потери содержания. Остальные
+описания, размеры/иконки/заголовки, auth guards/политики/лимиты не менялись.
+
+TDD: первоначальный RED на старом тексте 2 FAIL/3 PASS; промежуточный текст
+под первое требование прошёл 60 checks. После уточнения новый RED 3 FAIL/
+3 PASS (текст, длина без заголовка, три строки). Итоговый targeted Jest:
+61 PASS в четырёх suites (card/HomeCapabilities/homepage/firstPartyProxy).
+Backing security unit: 26 PASS (ownership/password transport), без новых
+security behavior changes. Протоколы сохраняются отдельно по фазам; первые
+результаты не выдаются за итог нового требования.
+
+Исходники: capabilities.ts, HomeCapabilities.tsx, два existing UI test файла.
+Новых API/Next маршрутов, DDL, env или auth операций нет. Local_gates и карта
+не переписываются для презентационной правки; existing Jest автоматически
+подхватывает обновлённые тесты. Actual route check/AUTH00 HEAD parity и
+build/browser результаты добавляются после завершения. VM/секреты не читались,
+commit/push/deploy не выполнялись. Для поставки нужен штатный coherent релиз
+после нового SHA/CI; базовый c78f939 ещё не содержит новую формулировку.
+
+
+Проверка layout выявила, что при viewport1440 текущая трёхколоночная сетка
+оставляет параграфу ~325px: выбранные три строки переносятся дополнительно.
+При полной ширине макета1600 доступно378px. Продукт сохраняет штатные сетку,
+14px кегль и весь текст: не добавлены shrink/nowrap/clamp ради числа строк.
+Требование трёх строк реализовано как три явных строки описания;
+три визуальных строки проверяются на полной ширине макета1600, меньшие
+ширины проверяются на естественный wrap без обрезки. Это ограничение явно
+указано в README/VM-приёмке; первоначальный 1440-wrap протокол сохранён.
+Browser сначала ожидал networkidle (prefetch мешал); readiness уточнена до
+DOMContentLoaded + visible heading + document.fonts.ready. Проверки текста,
+числа строк на полном макете, темы и отсутствия обрезки сохранены.
+
+
+## Итог — PASS
+
+61 targeted UI/proxy tests + 26 backing security unit PASS. Renderer build,
+обе Next production builds и их проверки типов PASS на Node22.24.0.
+Actual routes: 295 API / 299 bindings / 689 entries, added=[]/missing=[].
+AUTH00 HEAD parity PASS, 615 surfaces; docs/auth00 не менялся, local_gates
+также не менялся. Browser built homepage: 10 PASS (320/768/1280/1440/1600 ×
+light/dark), точный текст140, white-space pre-line и отсутствие обрезки.
+При1600 —3визуальных строки; на меньших ширинах естественный wrap.
+Полные broad local gates/CI и live VM security audit не заявляются.
+
+Task-only ZIP, files/manifest с preimage/postimage SHA-256, все протоколы,
+worklog17 и полный VM runbook. Новых DDL/env нет; web/shared UI меняется,
+поэтому после teamlead review/local gates/commit/push/CI новый SHA выпускается
+согласованно API/web/renderer по регулярному регламенту. Агент не коммитил,
+не пушил и не выполнял VM/secret/deploy действий. Основной Git index не менялся.

@@ -1,0 +1,43 @@
+test_admin_dev_cannot_bypass (tests.unit.test_auth09_ownership.AccountObjectTests.test_admin_dev_cannot_bypass) ... Run access: DENY run=RUN-A0900001 action=read subject=04f9484b-97fa-4d52-806c-620689c67f35 via=auth_session reason=account_boundary
+Run access: DENY run=RUN-A0900001 action=read subject=04f9484b-97fa-4d52-806c-620689c67f35 via=auth_session reason=account_boundary
+ok
+test_foreign_tenant_legacy_admin_deny (tests.unit.test_auth09_ownership.AccountObjectTests.test_foreign_tenant_legacy_admin_deny) ... Run access: DENY run=RUN-A0900001 action=read subject=c484859f-8f93-4f71-9aa9-33bdb2ca96c8 via=auth_session reason=foreign_tenant
+ok
+test_legacy_json_and_malformed_binding (tests.unit.test_auth09_ownership.AccountObjectTests.test_legacy_json_and_malformed_binding) ... Run access: DENY run=RUN-A0900001 action=read subject=5df0ae3b-843f-4e6a-b1d2-e01ec2b2d2a8 via=auth_session reason=account_boundary
+Run access: DENY run=RUN-A0900001 action=read subject=5df0ae3b-843f-4e6a-b1d2-e01ec2b2d2a8 via=auth_session reason=account_boundary
+Run access: DENY run=RUN-A0900001 action=read subject=5df0ae3b-843f-4e6a-b1d2-e01ec2b2d2a8 via=auth_session reason=account_boundary
+ok
+test_member_not_author (tests.unit.test_auth09_ownership.AccountObjectTests.test_member_not_author) ... ok
+test_memory_immutable (tests.unit.test_auth09_ownership.AccountObjectTests.test_memory_immutable) ... ok
+test_memory_no_claim (tests.unit.test_auth09_ownership.AccountObjectTests.test_memory_no_claim) ... ok
+test_migration_parity_no_mass_backfill (tests.unit.test_auth09_ownership.AccountObjectTests.test_migration_parity_no_mass_backfill) ... ok
+test_operator_and_native_runner_fail_closed (tests.unit.test_auth09_ownership.AccountObjectTests.test_operator_and_native_runner_fail_closed) ... ok
+test_private_legacy_named_read_only (tests.unit.test_auth09_ownership.AccountObjectTests.test_private_legacy_named_read_only) ... Run access: DENY run=RUN-A0900001 action=read subject=cdefe28b-fb4e-4f16-a251-019690636668 via=auth_session reason=legacy_migration_required
+Run access: DENY run=RUN-A0900001 action=write subject=d02182a0-cfe3-4d32-8447-5860160e50fb via=auth_session reason=legacy_migration_required
+ok
+test_roundtrip (tests.unit.test_auth09_ownership.AccountObjectTests.test_roundtrip) ... ok
+test_same_person_other_account_cannot_use_creator_cookie (tests.unit.test_auth09_ownership.AccountObjectTests.test_same_person_other_account_cannot_use_creator_cookie) ... Run access: DENY run=RUN-A0900001 action=read subject=84d17862-79fe-4bd2-a8f9-01ffeedabca6 via=auth_session reason=account_boundary
+ok
+test_surrogate_unknown_action_and_unauthenticated_deny (tests.unit.test_auth09_ownership.AccountObjectTests.test_surrogate_unknown_action_and_unauthenticated_deny) ... Run access: DENY run=RUN-A0900001 action=read subject=subj-10f1729a23421fc5 via=session_surrogate reason=account_boundary
+Run access: DENY run=RUN-A0900001 action=other subject=2d938160-0c4f-4b7b-a00a-b78223c6ecc7 via=auth_session reason=unknown_action
+Run access: DENY run=RUN-A0900001 action=read subject=2d938160-0c4f-4b7b-a00a-b78223c6ecc7 via=auth_session reason=account_boundary
+ok
+test_argon2id_random_salt_and_verify (tests.unit.test_auth04_password_transport.PasswordTests.test_argon2id_random_salt_and_verify) ... ok
+test_invalid_unicode_is_policy_denial_not_server_error (tests.unit.test_auth04_password_transport.PasswordTests.test_invalid_unicode_is_policy_denial_not_server_error) ... ok
+test_long_password_not_truncated_or_stripped (tests.unit.test_auth04_password_transport.PasswordTests.test_long_password_not_truncated_or_stripped) ... ok
+test_malformed_hash_never_authenticates (tests.unit.test_auth04_password_transport.PasswordTests.test_malformed_hash_never_authenticates) ... ok
+test_no_dummy_password_is_a_real_account (tests.unit.test_auth04_password_transport.PasswordTests.test_no_dummy_password_is_a_real_account) ... ok
+test_policy_length_and_blocklist (tests.unit.test_auth04_password_transport.PasswordTests.test_policy_length_and_blocklist) ... ok
+test_duplicate_auth_cookie_is_invalid (tests.unit.test_auth04_password_transport.TransportTests.test_duplicate_auth_cookie_is_invalid) ... ok
+test_expired_csrf_and_future_issue_are_denied (tests.unit.test_auth04_password_transport.TransportTests.test_expired_csrf_and_future_issue_are_denied) ... ok
+test_invalid_opaque_tokens_rejected_before_db (tests.unit.test_auth04_password_transport.TransportTests.test_invalid_opaque_tokens_rejected_before_db) ... ok
+test_missing_cross_origin_and_cross_site_fail (tests.unit.test_auth04_password_transport.TransportTests.test_missing_cross_origin_and_cross_site_fail) ... ok
+test_no_default_key_or_wildcard_origin (tests.unit.test_auth04_password_transport.TransportTests.test_no_default_key_or_wildcard_origin) ... ok
+test_signature_cookie_header_and_session_binding (tests.unit.test_auth04_password_transport.TransportTests.test_signature_cookie_header_and_session_binding) ... ok
+test_valid_csrf_both_exact_origins (tests.unit.test_auth04_password_transport.TransportTests.test_valid_csrf_both_exact_origins) ... ok
+test_verifier_domain_separated_and_deterministic (tests.unit.test_auth04_password_transport.TransportTests.test_verifier_domain_separated_and_deterministic) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 2.606s
+
+OK

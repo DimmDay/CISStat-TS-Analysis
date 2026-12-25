@@ -1,0 +1,65 @@
+(node:6) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL packages/ui/components/home-capabilities-security-card.test.tsx (6.017 s)
+  ● Главная: карточка «Безопасность данных» › описывает HTTPS, серверную проверку прав и ограничение HttpOnly
+
+    expect(received).toBe(expected) // Object.is equality
+
+    - Expected  - 3
+    + Received  + 1
+
+    - HTTPS шифрует обмен между браузером и сайтом.
+    - Сервер проверяет права доступа к вашим данным.
+    - HttpOnly блокирует чтение cookie из JavaScript.
+    + HTTPS шифрует обмен с сайтом; сервер проверяет права доступа. HttpOnly блокирует чтение cookie сессии из JavaScript.
+
+      18 |
+      19 |   it("описывает HTTPS, серверную проверку прав и ограничение HttpOnly", () => {
+    > 20 |     expect(SECURITY_CARD!.description).toBe(
+         |                                        ^
+      21 |       "HTTPS шифрует обмен между браузером и сайтом.\nСервер проверяет права доступа к вашим данным.\nHttpOnly блокирует чтение cookie из JavaScript."
+      22 |     );
+      23 |   });
+
+      at Object.<anonymous> (packages/ui/components/home-capabilities-security-card.test.tsx:20:40)
+
+  ● Главная: карточка «Безопасность данных» › содержит около 140 символов в описании, без заголовка
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 135
+    Received:    116
+
+      25 |   it("содержит около 140 символов в описании, без заголовка", () => {
+      26 |     const length = Array.from(SECURITY_CARD!.description).length;
+    > 27 |     expect(length).toBeGreaterThanOrEqual(135);
+         |                    ^
+      28 |     expect(length).toBeLessThanOrEqual(140);
+      29 |   });
+      30 |
+
+      at Object.<anonymous> (packages/ui/components/home-capabilities-security-card.test.tsx:27:20)
+
+  ● Главная: карточка «Безопасность данных» › показывает заголовок и три отдельные строки описания
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 3
+    Received length: 1
+    Received array:  ["HTTPS шифрует обмен с сайтом; сервер проверяет права доступа. HttpOnly блокирует чтение cookie сессии из JavaScript."]
+
+      34 |     const description = heading.parentElement!.querySelector("p")!;
+      35 |     expect(description.textContent).toBe(SECURITY_CARD!.description);
+    > 36 |     expect(description.textContent!.split("\n")).toHaveLength(3);
+         |                                                  ^
+      37 |     expect(description).toHaveClass("whitespace-pre-line");
+      38 |   });
+      39 |
+
+      at Object.<anonymous> (packages/ui/components/home-capabilities-security-card.test.tsx:36:50)
+
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 3 passed, 6 total
+Snapshots:   0 total
+Time:        7.132 s
+Ran all test suites within paths "packages/ui/components/home-capabilities-security-card.test.tsx".

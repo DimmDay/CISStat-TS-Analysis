@@ -1,0 +1,42 @@
+(node:6) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL packages/ui/components/home-capabilities-security-card.test.tsx (5.248 s)
+  ● Главная: карточка «Безопасность данных» › описывает HTTPS, серверную проверку прав и ограничение HttpOnly
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "HTTPS шифрует обмен с сайтом; сервер проверяет права доступа. HttpOnly блокирует чтение cookie сессии из JavaScript."
+    Received: "Данные не покидают контур: cookie-сессия в браузере, durable-состояние сессий — в PostgreSQL на бэкенде. Pre-signed и LTTB-сэмплинг для больших файлов."
+
+      16 |
+      17 |   it("описывает HTTPS, серверную проверку прав и ограничение HttpOnly", () => {
+    > 18 |     expect(SECURITY_CARD!.description).toBe(
+         |                                        ^
+      19 |       "HTTPS шифрует обмен с сайтом; сервер проверяет права доступа. HttpOnly блокирует чтение cookie сессии из JavaScript."
+      20 |     );
+      21 |   });
+
+      at Object.<anonymous> (packages/ui/components/home-capabilities-security-card.test.tsx:18:40)
+
+  ● Главная: карточка «Безопасность данных» › укладывается в 140 символов даже с заголовком и разделителем
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 140
+    Received:    172
+
+      23 |   it("укладывается в 140 символов даже с заголовком и разделителем", () => {
+      24 |     const fullText = `${SECURITY_CARD!.title}. ${SECURITY_CARD!.description}`;
+    > 25 |     expect(Array.from(fullText).length).toBeLessThanOrEqual(140);
+         |                                         ^
+      26 |   });
+      27 |
+      28 |   it("устаревшее упоминание Redis удалено из ВСЕХ карточек секции", () => {
+
+      at Object.<anonymous> (packages/ui/components/home-capabilities-security-card.test.tsx:25:41)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 3 passed, 5 total
+Snapshots:   0 total
+Time:        6.266 s
+Ran all test suites within paths "packages/ui/components/home-capabilities-security-card.test.tsx".

@@ -1,0 +1,11 @@
+{
+  "title": "Безопасность данных",
+  "description": "HTTPS шифрует обмен между браузером и сайтом.\nСервер проверяет права доступа к вашим данным.\nHttpOnly блокирует чтение cookie из JavaScript.",
+  "characters_without_title": 140,
+  "line_lengths": [
+    45,
+    46,
+    47
+  ],
+  "base": "c78f939c5491d8d2a5d332268d30c78d29374baa"
+}

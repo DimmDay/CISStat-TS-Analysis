@@ -1,0 +1,22 @@
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"width":114,"theme":"light","whiteSpace":"pre-line","rows":13,"clientWidth":114,"scrollWidth":114,"height":295.75,"lineHeight":"22.75px","font":"__Inter_7829bb, __Inter_Fallback_7829bb, system-ui, sans-serif"}
+{"width":114,"theme":"dark","whiteSpace":"pre-line","rows":13,"clientWidth":114,"scrollWidth":114,"height":295.75,"lineHeight":"22.75px","font":"__Inter_7829bb, __Inter_Fallback_7829bb, system-ui, sans-serif"}
+{"width":216,"theme":"light","whiteSpace":"pre-line","rows":6,"clientWidth":216,"scrollWidth":216,"height":136.5,"lineHeight":"22.75px","font":"__Inter_7829bb, __Inter_Fallback_7829bb, system-ui, sans-serif"}
+{"width":216,"theme":"dark","whiteSpace":"pre-line","rows":6,"clientWidth":216,"scrollWidth":216,"height":136.5,"lineHeight":"22.75px","font":"__Inter_7829bb, __Inter_Fallback_7829bb, system-ui, sans-serif"}
+{"width":271.34375,"theme":"light","whiteSpace":"pre-line","rows":6,"clientWidth":271,"scrollWidth":271,"height":136.5,"lineHeight":"22.75px","font":"__Inter_7829bb, __Inter_Fallback_7829bb, system-ui, sans-serif"}
+{"width":271.34375,"theme":"dark","whiteSpace":"pre-line","rows":6,"clientWidth":271,"scrollWidth":271,"height":136.5,"lineHeight":"22.75px","font":"__Inter_7829bb, __Inter_Fallback_7829bb, system-ui, sans-serif"}
+AssertionError [ERR_ASSERTION]: {"width":324.65625,"theme":"light","whiteSpace":"pre-line","rows":6,"clientWidth":325,"scrollWidth":325,"height":136.5,"lineHeight":"22.75px","font":"__Inter_7829bb, __Inter_Fallback_7829bb, system-ui, sans-serif"}
+
+6 !== 3
+
+    at /workspace/scratch/ee33d8243e8c/badge-repo/docs/home_security_badge/verify_layout.cjs:50:29 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 6,
+  expected: 3,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

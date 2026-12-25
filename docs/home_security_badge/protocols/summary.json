@@ -1,0 +1,32 @@
+{
+  "schema_version": "home.security-copy/1",
+  "base": "c78f939c5491d8d2a5d332268d30c78d29374baa",
+  "passed": true,
+  "characters_without_title": 140,
+  "description_lines": 3,
+  "visual_three_rows_at_viewport": 1600,
+  "ui_tests_passed": 61,
+  "security_unit_passed": 26,
+  "browser_layout_cases": 10,
+  "renderer_build": true,
+  "embedded_build": true,
+  "standalone_build": true,
+  "actual_routes": {
+    "status": "ok",
+    "actual_api": 295,
+    "inventory_api": 295,
+    "registry_bindings": 299,
+    "inventory_entries": 689,
+    "added": [],
+    "missing": []
+  },
+  "auth00_head_parity": true,
+  "route_map_changed": false,
+  "source_paths": [
+    "packages/ui/components/HomeCapabilities.test.tsx",
+    "packages/ui/components/HomeCapabilities.tsx",
+    "packages/ui/components/home-capabilities-security-card.test.tsx",
+    "packages/ui/lib/capabilities.ts"
+  ],
+  "scope": "Code-backed marketing copy and presentation; targeted local checks, no live VM security audit/new GitHub CI/PGV certification."
+}

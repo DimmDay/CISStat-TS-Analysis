@@ -114,7 +114,7 @@ export const CAPABILITY_STATS: CapabilityStat[] = [
 export interface Capability {
   /** Короткий заголовок (1 строка). */
   title: string;
-  /** Описание 1-2 предложениями. */
+  /** Описание; \n задаёт явный перенос строки. */
   description: string;
   /** Пиктограмма из lucide-react. */
   icon: LucideIcon;
@@ -154,11 +154,9 @@ export const CAPABILITIES: Capability[] = [
   {
     title: "Безопасность данных",
     description:
-      // UI-DEVNOTICE-1 (2026-11-09): факт-апдейт — сессии слоя 1 с V2.3
-      // (2026-11-06) живут в PostgreSQL (PostgresSessionStore, миграция
-      // 0022, /health/ops session_backend=postgres); упоминание Redis
-      // устарело. Пин текста — home-capabilities-security-card.test.tsx.
-      "Данные не покидают контур: cookie-сессия в браузере, durable-состояние сессий — в PostgreSQL на бэкенде. Pre-signed и LTTB-сэмплинг для больших файлов.",
+      // HOME-SECURITY-140: only implemented, bounded protection mechanisms.
+      // Caddy TLS, identity.authorize_run_access, auth/proxy HttpOnly cookies.
+      "HTTPS шифрует обмен между браузером и сайтом.\nСервер проверяет права доступа к вашим данным.\nHttpOnly блокирует чтение cookie из JavaScript.",
     icon: Lock,
   },
 ];

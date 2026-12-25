@@ -151,7 +151,7 @@ function CapabilityCard({
         <h3 className="text-sm font-semibold text-neutral-900 leading-snug">
           {title}
         </h3>
-        <p className="mt-1.5 text-sm text-neutral-500 leading-relaxed">
+        <p className="mt-1.5 text-sm text-neutral-500 leading-relaxed whitespace-pre-line">
           {description}
         </p>
       </div>

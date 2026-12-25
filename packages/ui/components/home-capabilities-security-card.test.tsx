@@ -1,31 +1,40 @@
-// packages/ui/components/home-capabilities-security-card.test.tsx
-//
-// Task UI-DEVNOTICE-1 (2026-11-09): карточка «Безопасность данных» —
-// факт-апдейт текста. Сессии слоя 1 с V2.3 (2026-11-06) живут в
-// PostgreSQL (PostgresSessionStore, миграция 0022, /health/ops
-// session_backend=postgres), упоминание «Redis кэширует на бэкенде»
-// устарело и вводило в заблуждение о контуре данных.
-//
-// Корпус дизъюнктен HomeCapabilities.test.tsx (практика синхронного
-// ведения пинов — UI-HOME-BRAND-1): здесь пинится ТОЛЬКО текст/факты
-// карточки, вид секции не затрагивается.
+// Главная страница: подтверждённые механизмы защиты и лимит 140 символов.
+// TLS: deployment/cisstat-stack/Caddyfile; server ACL: apps/api/identity.py;
+// HttpOnly: authentication router + firstPartyProxy responseCookies.
 
 import "@testing-library/jest-dom";
 import { CAPABILITIES } from "../lib/capabilities";
+import { render, screen } from "@testing-library/react";
+import { HomeCapabilities } from "./HomeCapabilities";
 
 const SECURITY_CARD = CAPABILITIES.find(
   (card) => card.title === "Безопасность данных"
 );
 
-describe("UI-DEVNOTICE-1: карточка «Безопасность данных»", () => {
+describe("Главная: карточка «Безопасность данных»", () => {
   it("карточка существует в CAPABILITIES", () => {
     expect(SECURITY_CARD).toBeDefined();
   });
 
-  it("описание = точный новый текст: durable-состояние сессий в PostgreSQL", () => {
+  it("описывает HTTPS, серверную проверку прав и ограничение HttpOnly", () => {
     expect(SECURITY_CARD!.description).toBe(
-      "Данные не покидают контур: cookie-сессия в браузере, durable-состояние сессий — в PostgreSQL на бэкенде. Pre-signed и LTTB-сэмплинг для больших файлов."
+      "HTTPS шифрует обмен между браузером и сайтом.\nСервер проверяет права доступа к вашим данным.\nHttpOnly блокирует чтение cookie из JavaScript."
     );
+  });
+
+  it("содержит около 140 символов в описании, без заголовка", () => {
+    const length = Array.from(SECURITY_CARD!.description).length;
+    expect(length).toBeGreaterThanOrEqual(135);
+    expect(length).toBeLessThanOrEqual(140);
+  });
+
+  it("показывает заголовок и три отдельные строки описания", () => {
+    render(<HomeCapabilities />);
+    const heading = screen.getByRole("heading", { level: 3, name: "Безопасность данных" });
+    const description = heading.parentElement!.querySelector("p")!;
+    expect(description.textContent).toBe(SECURITY_CARD!.description);
+    expect(description.textContent!.split("\n")).toHaveLength(3);
+    expect(description).toHaveClass("whitespace-pre-line");
   });
 
   it("устаревшее упоминание Redis удалено из ВСЕХ карточек секции", () => {

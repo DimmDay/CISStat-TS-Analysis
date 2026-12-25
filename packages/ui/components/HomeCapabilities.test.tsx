@@ -413,7 +413,7 @@ describe("HomeCapabilities", () => {
   it("renders all 6 capability descriptions", () => {
     render(<HomeCapabilities />);
     for (const cap of CAPABILITIES) {
-      expect(screen.getByText(cap.description)).toBeInTheDocument();
+      expect(screen.getByText(cap.description.replace(/\s+/g, " "))).toBeInTheDocument();
     }
   });
 
