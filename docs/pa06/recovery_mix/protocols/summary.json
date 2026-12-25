@@ -1,0 +1,28 @@
+{
+  "schema_version": "pa06.mixed-delivery-repro/1",
+  "passed": true,
+  "user_expected": "9fe901d1db2f7ba02ff1c42efd007936c9992fedc83cc8ca1c3cf694f58c3334",
+  "user_actual": "fcab773c66f8fc46ca4cbdf0508dda3fe609d82bad10730c06107aedd79a0459",
+  "restored_file": "tests/unit/test_auth19_pa06_evidence.py",
+  "inventory_regenerated": false,
+  "inventory_content_unchanged": true,
+  "results": {
+    "red-auth19": 0,
+    "red-auth00": 1,
+    "red-overflow": 1,
+    "red-admin": 1,
+    "red-pgv-routes": 1,
+    "red-locale": 1,
+    "green-auth00": 0,
+    "green-overflow": 0,
+    "green-admin": 0,
+    "green-pgv-routes": 0,
+    "green-locale": 0,
+    "green-auth19": 0
+  },
+  "positive_checkout": "Tracked test removed in disposable worktree and materialized through Git core.autocrlf=true checkout-index; actual CRLF bytes verified.",
+  "worktree": "/workspace/scratch/ee33d8243e8c/pa06-mixed-repro-rzjc3xqv",
+  "pgv_scope": "Exact routes subprocess used by PGV1314, not a new complete certification run.",
+  "crlf_lines_verified": 140,
+  "raw_crlf_source_sha256": "b70c5e8dad1476b62fa5de11cd41ef86e46a40cb40782b7889838c6ff4baac99"
+}

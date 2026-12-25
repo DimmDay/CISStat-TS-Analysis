@@ -1391,3 +1391,136 @@ index не менялся; commit/push/deploy не выполнялись.
 копия PGV1314 и полного Jest. ZIP проверен на CRC и побайтовое равенство.
 Отдельно worklog20 и полный VM runbook. Новый SHA и CI — после review тимлидом;
 затем штатный coherent API/web/renderer, не e07750c как целевой релиз.
+
+---
+
+## Task ID: PA-06 Windows UTF-8 hotfix
+
+Дата: 25.12.2026 (Europe/Moscow).
+
+Контекст: пользователь сообщил о трёх UnicodeDecodeError в AUTH19 Windows
+Python3.12.10/cp1252, test_auth19_pa06_evidence.setUp. Изучены AGENTS.md,
+workflow auth19, PA06 tests/verifier/native writer и существующий AUTH01 подход
+к Windows locale parity. Основной Git index, main, VM и секреты не изменялись.
+
+Baseline — ранее выданный cisstat-pa06-e07750c.zip, SHA-256
+7ed1eb5580f3bda3afe297188ad83bc7cfb2fa18e57b989d16815d5441205292.
+Все затронутые preimage файлы побайтово совпадали с ZIP; новый GitHub SHA не
+задан, синхронизация main не выполнялась. Работа — incremental overlay поверх
+PA06. Другие workspace checkouts и исходные артефакты сохранены.
+
+Причина: Path.read_text() без encoding использовал платформенную кодировку;
+UTF-8 acceptance.json не декодируется cp1252 (0x9d), также есть риск cp1251.
+В test setup и всех чтениях JSON/протоколов PA06 verifier теперь явный UTF-8,
+как и в записи verification.json/native.json. UTF-8-sig для Python AST сохранён.
+Нет errors=ignore/replace, перекодировки матрицы в ANSI или обхода PYTHONUTF8.
+
+TDD: новые три unit regression (всего PA06 6): setup/source-only, чтение и
+запись завершённого отчёта с кириллицей, strict invalid UTF-8. RED: 5 errors.
+Эмулятор сам проверен позитивным контролем при -X utf8: первоначально 1 FAIL,
+после перехвата Path.read_text/write_text/open контроль проходит и на UTF-8
+host. Это моделирование файлового I/O, не настоящий Windows kernel/новый CI.
+Лёгкий AUTH19 corpus minimal venv без SciPy: 96 PASS, zero skips; cp1251 и
+cp1252 также 96 PASS каждая, в том числе с -X utf8. Новые unit автоматически
+в existing GitHub Windows/Linux test_auth19*.py discovery. Workflow не менялся.
+В personal-account gate добавлен обязательный cp1251/cp1252 corpus runner;
+AUTH00 reviewed source/fingerprints обновлены. Старая PA02 passed:false/tests0
+строка — ожидаемый вывод негативного runner test, виден и при успешном suite.
+
+Риски: спрятать ошибку UTF8_MODE окружением или errors=ignore; повредить
+кириллицу при чтении/записи; потерять light dependency boundary; случайно
+поменять runtime/route policy. Защита: строгие UTF-8 encodings, реальный corpus
+под обеими кодировками с контролем эмулятора, minimal venv, baseline diff,
+actual routes/AUTH00 INDEX и AUTH01/AUTH06 паритет.
+
+Итоговые gate statuses и поставка дополняются после завершения запуска.
+Full PA06 53 gates/3824 Jest/138 browser/231 native — исторические результаты
+прошлой поставки, не повторный прогон этого CI-only hotfix. Изменённые Python
+скомпилированы; API/UI, Dockerfiles/Compose и зависимости не менялись; Next/native не повторялись.
+
+
+### Итог — PASS
+
+Все пять связанных local gates прошли: auth19, auth06, auth01, auth00,
+personal-account. AUTH00 69 tests + inventory/INDEX/source parity PASS;
+actual route check 295 API / 299 bindings / 689 entries, delta=[] к PA06,
+policy observations unchanged. AUTH01 OpenAPI/TS/proxy parity PASS.
+PA06 unit 6 PASS, minimal AUTH19 96 PASS, cp1251/cp1252 по 96 PASS, при
+-X utf8 также по 96 PASS; zero skips. Python compile PASS. Реальный новый
+GitHub Windows CI требует следующего commit/push тимлидом, агент этого не делал.
+
+Incremental ZIP содержит только семь изменённых файлов прошлой PA06 поставки
+и новые locale runner, документацию, paths/manifest/protocols/worklog21.
+Каждый прежний preimage зафиксирован SHA-256; все остальные файлы прежнего
+66-file ZIP побайтово неизменны, включая runtime и исторические отчёты.
+ZIP проверен CRC, manifest hashes и побайтовым сравнением с checkout.
+Основной Git index, VM и секреты не затрагивались. Для этой CI-only правки
+пересборка образов VM не требуется. Порядок: review overlay → новые локальные
+гейты → commit/push тимлидом → новый CI. Полная исходная PA06 поставка при
+необходимости выпускается отдельно по ранее выданному coherent VM runbook.
+
+---
+
+## Task ID: PA-06: смешанная поставка
+
+Дата: 25.12.2026 (Europe/Moscow).
+
+Пользователь: локальные pgv-png-overflow, admin-resources, pgv1314cert, auth00,
+personal-account красные; AUTH19 зелёный. Запрошен реальный traceback и
+expected/actual SHA, без предположений о правке карты ради PASS.
+
+Предоставленный AUTH00 лог называет один файл:
+tests/unit/test_auth19_pa06_evidence.py, expected 9fe901d1db2f7ba02ff1c42efd007936c9992fedc83cc8ca1c3cf694f58c3334,
+actual fcab773c66f8fc46ca4cbdf0508dda3fe609d82bad10730c06107aedd79a0459.
+Первый хеш — файл из выданного UTF-8 hotfix; второй — точный файл исходного
+PA06 ZIP. Исследованные архивы сами согласованы со своими картами; текущая
+копия предыдущего hotfix и её 25 файлов побайтово равны сохранённой поставке.
+
+Вывод: WORKTREE содержит новую карту и старый тест. Staging сам по себе
+этого не исправляет; надо восстановить файл 9fe… из hotfix и затем обновить
+INDEX согласованных файлов. Старый файл не имеет windows_text_encoding,
+поэтому новый locale runner не может импортироваться. То же рассогласование
+останавливает независимые actual route checkers. PGV1314 вызывает один из
+них в exact routes subprocess; полный PGV traceback не передан, других
+PGV ошибок не исключаем и новый полный PGV/VM PASS не заявляем.
+
+AGENTS соблюдён: дизайн — hash diagnosis → isolated RED/GREEN → restore
+matching source → source/index/actual-route checks → minimal ZIP/worklog.
+Риск — стереть неизвестные правки или переписать inventory под старый тест.
+Защита — восстановление единственной известной версии, preimage/target SHA,
+неизменная карта, отдельный Git worktree/INDEX, без commit/push/VM/секретов.
+
+В изолированном worktree из базового e07750c и двух прошлых ZIP воссоздана
+точная смесь. RED AUTH00 совпадает с пользовательским логом по обоим SHA;
+AUTH19 старых 93 теста проходит, route-checkers и locale ImportError падают.
+GREEN восстанавливает только тест из hotfix. Git core.autocrlf=true применён
+к реальному checkout-index, а не обходу source hashing. Inventory содержательно
+не меняется; Python тест компилируется обычным запуском обеих suites.
+Подробные результаты сохранены в recovery_mix/protocols/summary.json.
+
+В recovery ZIP один восстанавливаемый исходник плюс доказательства/инструкции.
+Нет новой версии API/UI, правки checker, ослабления тестов или регенерации
+inventory. Пересборка образов VM не требуется. Основной рабочий Git index
+не меняется; временный repro worktree — локальный и изолированный.
+
+
+Итог изолированного RED/GREEN: auth19 старого набора exit0 (93 tests),
+auth00/overflow/admin/pgv-routes/locale exit1. После восстановления только
+теста — все шесть subprocess exit0: AUTH19 96 PASS, locale cp1251/cp1252
+по 96 PASS без skips, actual route parity 295 API / 299 bindings / 689 entries,
+оба reviewed route-delta guards PASS, AUTH00 INDEX parity 615 surfaces PASS.
+Git core.autocrlf=true checkout-index проверен; normalized SHA теста 9fe…,
+байты inventory после нормализации LF совпадают с исходными, --write не было.
+Полные broad suites и полный PGV1314 driver не повторялись: проверены точные
+подпроцессы отказа/общий routes шаг. В README дана команда всех пяти исходно
+красных гейтов и затем штатного полного прогона на пользовательском Windows.
+
+Содержимое основного рабочего дерева из предыдущего hotfix не исправлялось:
+оно уже согласовано. Файл восстановления скопирован из прежнего ZIP с target
+9fe… и известным old preimage fcab…. В поставке только этот восстанавливаемый
+исходник и новые docs/protocols/worklog/manifest/files. Ни inventory, ни policy
+review не включены для перезаписи. CRC и SHA-256 manifest проверены.
+
+Положительная проверка фактического CRLF: тест материализован из INDEX после
+удаления только временной repro-копии, подтверждено 140 CRLF строк. Все шесть
+GREEN subprocess повторно exit0 на этих байтах; normalized SHA остаётся 9fe….

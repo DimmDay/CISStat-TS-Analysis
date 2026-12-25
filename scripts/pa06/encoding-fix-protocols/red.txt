@@ -1,0 +1,104 @@
+test_all_acceptance_ids_are_required (tests.unit.test_auth19_pa06_evidence.EvidenceTests.test_all_acceptance_ids_are_required) ... ok
+test_running_skipped_or_partial_evidence_is_not_a_pass (tests.unit.test_auth19_pa06_evidence.EvidenceTests.test_running_skipped_or_partial_evidence_is_not_a_pass) ... ok
+test_unknown_or_unsafe_proof_cannot_claim_coverage (tests.unit.test_auth19_pa06_evidence.EvidenceTests.test_unknown_or_unsafe_proof_cannot_claim_coverage) ... ok
+test_final_report_reads_and_writes_utf8_under_windows_code_pages (tests.unit.test_auth19_pa06_evidence.WindowsEncodingTests.test_final_report_reads_and_writes_utf8_under_windows_code_pages) ... 
+  test_final_report_reads_and_writes_utf8_under_windows_code_pages (tests.unit.test_auth19_pa06_evidence.WindowsEncodingTests.test_final_report_reads_and_writes_utf8_under_windows_code_pages) (code_page='cp1251') ... ERROR
+  test_final_report_reads_and_writes_utf8_under_windows_code_pages (tests.unit.test_auth19_pa06_evidence.WindowsEncodingTests.test_final_report_reads_and_writes_utf8_under_windows_code_pages) (code_page='cp1252') ... ERROR
+test_invalid_utf8_is_not_replaced_or_ignored (tests.unit.test_auth19_pa06_evidence.WindowsEncodingTests.test_invalid_utf8_is_not_replaced_or_ignored) ... ERROR
+test_unit_setup_and_source_cli_ignore_system_code_page (tests.unit.test_auth19_pa06_evidence.WindowsEncodingTests.test_unit_setup_and_source_cli_ignore_system_code_page) ... 
+  test_unit_setup_and_source_cli_ignore_system_code_page (tests.unit.test_auth19_pa06_evidence.WindowsEncodingTests.test_unit_setup_and_source_cli_ignore_system_code_page) (code_page='cp1251') ... ERROR
+  test_unit_setup_and_source_cli_ignore_system_code_page (tests.unit.test_auth19_pa06_evidence.WindowsEncodingTests.test_unit_setup_and_source_cli_ignore_system_code_page) (code_page='cp1252') ... ERROR
+
+======================================================================
+ERROR: test_final_report_reads_and_writes_utf8_under_windows_code_pages (tests.unit.test_auth19_pa06_evidence.WindowsEncodingTests.test_final_report_reads_and_writes_utf8_under_windows_code_pages) (code_page='cp1251')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/pa06-repo/tests/unit/test_auth19_pa06_evidence.py", line 110, in test_final_report_reads_and_writes_utf8_under_windows_code_pages
+    self.assertEqual(verify.main(), 0)
+                     ^^^^^^^^^^^^^
+  File "/workspace/scratch/ee33d8243e8c/pa06-repo/scripts/pa06/verify.py", line 24, in main
+    rows=validate_matrix(json.loads((ROOT/'scripts/pa06/acceptance.json').read_text()),ROOT)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1028, in read_text
+    return f.read()
+           ^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/encodings/cp1251.py", line 23, in decode
+    return codecs.charmap_decode(input,self.errors,decoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x98 in position 6250: character maps to <undefined>
+
+======================================================================
+ERROR: test_final_report_reads_and_writes_utf8_under_windows_code_pages (tests.unit.test_auth19_pa06_evidence.WindowsEncodingTests.test_final_report_reads_and_writes_utf8_under_windows_code_pages) (code_page='cp1252')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/pa06-repo/tests/unit/test_auth19_pa06_evidence.py", line 110, in test_final_report_reads_and_writes_utf8_under_windows_code_pages
+    self.assertEqual(verify.main(), 0)
+                     ^^^^^^^^^^^^^
+  File "/workspace/scratch/ee33d8243e8c/pa06-repo/scripts/pa06/verify.py", line 24, in main
+    rows=validate_matrix(json.loads((ROOT/'scripts/pa06/acceptance.json').read_text()),ROOT)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1028, in read_text
+    return f.read()
+           ^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/encodings/cp1252.py", line 23, in decode
+    return codecs.charmap_decode(input,self.errors,decoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x9d in position 129: character maps to <undefined>
+
+======================================================================
+ERROR: test_invalid_utf8_is_not_replaced_or_ignored (tests.unit.test_auth19_pa06_evidence.WindowsEncodingTests.test_invalid_utf8_is_not_replaced_or_ignored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/pa06-repo/tests/unit/test_auth19_pa06_evidence.py", line 124, in test_invalid_utf8_is_not_replaced_or_ignored
+    verify.main()
+  File "/workspace/scratch/ee33d8243e8c/pa06-repo/scripts/pa06/verify.py", line 24, in main
+    rows=validate_matrix(json.loads((ROOT/'scripts/pa06/acceptance.json').read_text()),ROOT)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_unit_setup_and_source_cli_ignore_system_code_page (tests.unit.test_auth19_pa06_evidence.WindowsEncodingTests.test_unit_setup_and_source_cli_ignore_system_code_page) (code_page='cp1251')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/pa06-repo/tests/unit/test_auth19_pa06_evidence.py", line 66, in test_unit_setup_and_source_cli_ignore_system_code_page
+    case.setUp()
+  File "/workspace/scratch/ee33d8243e8c/pa06-repo/tests/unit/test_auth19_pa06_evidence.py", line 33, in setUp
+    self.matrix = json.loads((ROOT / "scripts/pa06/acceptance.json").read_text())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1028, in read_text
+    return f.read()
+           ^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/encodings/cp1251.py", line 23, in decode
+    return codecs.charmap_decode(input,self.errors,decoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x98 in position 10541: character maps to <undefined>
+
+======================================================================
+ERROR: test_unit_setup_and_source_cli_ignore_system_code_page (tests.unit.test_auth19_pa06_evidence.WindowsEncodingTests.test_unit_setup_and_source_cli_ignore_system_code_page) (code_page='cp1252')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/pa06-repo/tests/unit/test_auth19_pa06_evidence.py", line 66, in test_unit_setup_and_source_cli_ignore_system_code_page
+    case.setUp()
+  File "/workspace/scratch/ee33d8243e8c/pa06-repo/tests/unit/test_auth19_pa06_evidence.py", line 33, in setUp
+    self.matrix = json.loads((ROOT / "scripts/pa06/acceptance.json").read_text())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1028, in read_text
+    return f.read()
+           ^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/encodings/cp1252.py", line 23, in decode
+    return codecs.charmap_decode(input,self.errors,decoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x9d in position 154: character maps to <undefined>
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.073s
+
+FAILED (errors=5)

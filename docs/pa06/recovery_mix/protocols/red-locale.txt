@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/pa06-mixed-repro-rzjc3xqv/scripts/pa06/windows_locale_check.py", line 12, in <module>
+    from tests.unit.test_auth19_pa06_evidence import windows_text_encoding
+ImportError: cannot import name 'windows_text_encoding' from 'tests.unit.test_auth19_pa06_evidence' (/workspace/scratch/ee33d8243e8c/pa06-mixed-repro-rzjc3xqv/tests/unit/test_auth19_pa06_evidence.py)

@@ -1,0 +1,30 @@
+{
+  "schema_version": "pa06.encoding-fix/1",
+  "date": "2026-12-25",
+  "passed": true,
+  "baseline_zip_sha256": "7ed1eb5580f3bda3afe297188ad83bc7cfb2fa18e57b989d16815d5441205292",
+  "unit_cases": 6,
+  "minimal_auth19": 96,
+  "windows_codepage_corpus": {
+    "cp1251": 96,
+    "cp1252": 96
+  },
+  "utf8_host_mode_codepage_corpus": {
+    "cp1251": 96,
+    "cp1252": 96
+  },
+  "gates_passed": [
+    "auth19",
+    "auth06",
+    "auth01",
+    "auth00",
+    "personal-account"
+  ],
+  "python_compile": true,
+  "scipy_required": false,
+  "route_entries": 689,
+  "route_delta": [],
+  "policy_observations_changed": false,
+  "runtime_files_changed": [],
+  "scope": "New local focused checks and modeled Windows file encodings; new GitHub Windows run/full PA06 browser/native/build not claimed."
+}

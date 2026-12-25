@@ -517,6 +517,7 @@ GATES: list[tuple[str, str, str, list[list[str]]]] = [
     ]),
     ("personal-account", "AUTH19 + PA06 acceptance", "PA06 complete acceptance source bindings and shell/history regression", [
         [sys.executable, "-m", "unittest", "tests.unit.test_auth19_pa06_evidence", "-v"],
+        [sys.executable, "scripts/pa06/windows_locale_check.py"],
         [sys.executable, "scripts/pa06/verify.py", "--source-only"],
     ]),
     ("rules", "test_rules.yml", "Validation rules sanity check", [

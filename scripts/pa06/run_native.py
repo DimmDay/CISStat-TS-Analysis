@@ -19,7 +19,7 @@ def main():
     with (out/('native-'+name+'.txt')).open('w',encoding='utf8') as log:
      result=subprocess.run([sys.executable,f'scripts/{name}/verify_postgres.py'],cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT)
     reports.append({'suite':name,'exit_code':result.returncode,'evidence':f'scripts/pa06/protocols/native-{name}.txt'})
-    (out/'native.json').write_text(json.dumps({'schema_version':'pa06.native/1','passed':all(r['exit_code']==0 for r in reports),'complete':not a.only and len(reports)==len(SUITES),'suites':reports},indent=2)+'\n')
+    (out/'native.json').write_text(json.dumps({'schema_version':'pa06.native/1','passed':all(r['exit_code']==0 for r in reports),'complete':not a.only and len(reports)==len(SUITES),'suites':reports},indent=2)+'\n',encoding='utf-8')
     if result.returncode:return result.returncode
    finally:pg_ctl(['-w','-m','fast','stop'],pgdata=data)
  return 0

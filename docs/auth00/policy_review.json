@@ -10388,6 +10388,7 @@
   "scripts/pa06/run_native.py",
   "scripts/pa06/verify.py",
   "scripts/pa06/verify_ui.cjs",
+  "scripts/pa06/windows_locale_check.py",
   "scripts/personal_demo/manage.py",
   "scripts/personal_demo/migrate.py",
   "scripts/personal_demo/requirements.txt",

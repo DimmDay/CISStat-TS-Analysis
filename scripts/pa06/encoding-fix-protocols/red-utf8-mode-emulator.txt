@@ -1,0 +1,20 @@
+test_all_acceptance_ids_are_required (tests.unit.test_auth19_pa06_evidence.EvidenceTests.test_all_acceptance_ids_are_required) ... ok
+test_running_skipped_or_partial_evidence_is_not_a_pass (tests.unit.test_auth19_pa06_evidence.EvidenceTests.test_running_skipped_or_partial_evidence_is_not_a_pass) ... ok
+test_unknown_or_unsafe_proof_cannot_claim_coverage (tests.unit.test_auth19_pa06_evidence.EvidenceTests.test_unknown_or_unsafe_proof_cannot_claim_coverage) ... ok
+test_final_report_reads_and_writes_utf8_under_windows_code_pages (tests.unit.test_auth19_pa06_evidence.WindowsEncodingTests.test_final_report_reads_and_writes_utf8_under_windows_code_pages) ... ok
+test_invalid_utf8_is_not_replaced_or_ignored (tests.unit.test_auth19_pa06_evidence.WindowsEncodingTests.test_invalid_utf8_is_not_replaced_or_ignored) ... FAIL
+test_unit_setup_and_source_cli_ignore_system_code_page (tests.unit.test_auth19_pa06_evidence.WindowsEncodingTests.test_unit_setup_and_source_cli_ignore_system_code_page) ... ok
+
+======================================================================
+FAIL: test_invalid_utf8_is_not_replaced_or_ignored (tests.unit.test_auth19_pa06_evidence.WindowsEncodingTests.test_invalid_utf8_is_not_replaced_or_ignored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/pa06-repo/tests/unit/test_auth19_pa06_evidence.py", line 124, in test_invalid_utf8_is_not_replaced_or_ignored
+    with self.assertRaises(UnicodeDecodeError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: UnicodeDecodeError not raised
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.376s
+
+FAILED (failures=1)

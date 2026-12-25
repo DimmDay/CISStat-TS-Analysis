@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/ee33d8243e8c/pa06-mixed-repro-rzjc3xqv/scripts/admin_resources/check_routes.py", line 77, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/scratch/ee33d8243e8c/pa06-mixed-repro-rzjc3xqv/scripts/admin_resources/check_routes.py", line 14, in main
+    actual_parity()
+  File "/workspace/scratch/ee33d8243e8c/pa06-mixed-repro-rzjc3xqv/scripts/auth06/check_routes.py", line 15, in main
+    report = check()
+             ^^^^^^^
+  File "/workspace/scratch/ee33d8243e8c/pa06-mixed-repro-rzjc3xqv/scripts/auth00/inventory.py", line 420, in check
+    raise ValueError('Inventory drift: ' + str(DEST / name))
+ValueError: Inventory drift: docs/auth00/inventory.json

@@ -2046,3 +2046,17 @@ Missing native/browser/full-gates/builds либо неизвестные AC proo
 Browser APIs синтетические и не заменяют real SQL wallet/claims/resource races.
 Matrix/scripts/pa06/acceptance.json и verification.json входят в ZIP вместе с
 protocols/source hashes/worklog и coherent VM runbook. Нового workflow нет.
+
+### PA-06 — Windows UTF-8 hotfix
+
+В default personal-account добавлен scripts/pa06/windows_locale_check.py:
+весь лёгкий AUTH19 corpus исполняется с cp1251 и cp1252 по умолчанию для
+Path text I/O. Явные encoding сохраняются; это переносимая эмуляция файловой
+кодировки, не настоящий Windows kernel; контроль работает и при -X utf8
+на хосте. Existing AUTH19 Linux/Windows CI
+автоматически получает три новых unit regression через test_auth19*.py:
+setup/source-only, чтение/запись завершённого evidence, отказ на invalid UTF-8.
+Кодировки файлов PA06 заданы явно; PYTHONUTF8 не используется как обход.
+Новых workflow, API/Next маршрутов, DTO, DDL, runtime или image изменений нет.
+Ревью/staging hotfix: scripts/pa06/encoding-fix-files.txt; протоколы отделены
+от исторической полной приёмки PA06 в encoding-fix-protocols/.
