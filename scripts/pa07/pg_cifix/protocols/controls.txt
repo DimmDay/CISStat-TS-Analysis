@@ -1,0 +1,4 @@
+Append-only journal: BOM/CRLF/prefix/idempotence/invalid/missing PASS
+Negative control 0042_future.sql: EXPECTED FAIL
+Negative control 0041_conflicting_number.sql: EXPECTED FAIL
+Workspace worklog16 appended; original bytes preserved

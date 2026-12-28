@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/workspace/scratch/58687b259a93/CISStat-TS-Analysis/tests/integration/test_arp01_schema_constraints.py", line 30, in test_latest_schema_and_legacy_uniqueness_are_real_not_assumed
+    self.assertEqual(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/case.py", line 885, in assertEqual
+    assertion_func(first, second, msg=msg)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/case.py", line 878, in _baseAssertEqual
+    raise self.failureException(msg)
+AssertionError: 41 != 40 : Re-review/reserve migration number when the chain changes

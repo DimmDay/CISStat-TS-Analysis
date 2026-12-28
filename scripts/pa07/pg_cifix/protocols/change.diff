@@ -1,0 +1,47 @@
+--- a/tests/integration/test_arp01_schema_constraints.py
++++ b/tests/integration/test_arp01_schema_constraints.py
+@@ -1,6 +1,7 @@
+ """ARP-01 migration decision evidence on actual current PostgreSQL schema.
+ 
+-No proposed migration is applied: legacy scope/receipt/lot guards must remain.
++The diagnostic fixture keeps legacy scope/receipt/lot guards. The repository's
++global migration head also includes the reviewed PA-07 research workspace DDL.
+ """
+ 
+ import os
+@@ -23,14 +24,19 @@
+         from pathlib import Path
+ 
+         root = Path(__file__).resolve().parents[2]
+-        numbers = [
+-            int(p.name[:4])
+-            for p in (root / "apps/api/migrations").glob("[0-9][0-9][0-9][0-9]_*.sql")
+-        ]
++        migrations = list(
++            (root / "apps/api/migrations").glob("[0-9][0-9][0-9][0-9]_*.sql")
++        )
++        numbers = [int(p.name[:4]) for p in migrations]
+         self.assertEqual(
+             max(numbers),
+-            40,
++            41,
+             "Re-review/reserve migration number when the chain changes",
++        )
++        self.assertEqual(
++            sorted(p.name for p in migrations if int(p.name[:4]) == 41),
++            ["0041_research_workspaces.sql"],
++            "PA-07 reserves 0041 exclusively for research workspaces",
+         )
+         with self.store.transaction(readonly=True) as tx:
+             c = tx.connection
+--- a/docs/auth00/inventory.json
++++ b/docs/auth00/inventory.json
+@@ -1753,7 +1753,7 @@
+     "tests/integration/authcert_harness.py": "228be1c17193b6d97b09e7ffeb1a87af191b4d7d98403c6f68f1f173923aad17",
+     "tests/integration/test_admin_resources.py": "53768d2fb129c8a64e69df1b1999a321cabf940d10ad184193cf649943156e0a",
+     "tests/integration/test_arp00_diagnostics.py": "4005aa5cf467e6e047b1ca75a16c318dcf937b1970e36d5338f9763f7a51110c",
+-    "tests/integration/test_arp01_schema_constraints.py": "8189017cface9d6260c01414cbcaf1a373c54a58ea28984d1a8286679ffa9a2c",
++    "tests/integration/test_arp01_schema_constraints.py": "dc29ca30e372cbfebb6fac973187c9f13e5ecd8a35e0bed15210c3a59483c0b8",
+     "tests/integration/test_arp02_diagnostics.py": "1613291bea355d92bef0cbdb443306b02c15707eadac170a8761dd1249df6299",
+     "tests/integration/test_arp03_lifecycle.py": "d0dcf39b015496d4bb3d4a8ea26f3fe7e2e9029c63f6d5da18345caab4ff10ef",
+     "tests/integration/test_arp04_resources.py": "b1ce411b252c016e4069fe3230290c6dd1193516cff92b520d7f82d9b4109afc",

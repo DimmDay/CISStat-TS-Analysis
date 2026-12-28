@@ -1,0 +1,11 @@
+2026-12-28T10:05:17.5201958Z test_latest_schema_and_legacy_uniqueness_are_real_not_assumed (test_arp01_schema_constraints.LegacySchemaDecisionTests.test_latest_schema_and_legacy_uniqueness_are_real_not_assumed) ... FAIL
+2026-12-28T10:08:15.8850229Z FAIL: test_latest_schema_and_legacy_uniqueness_are_real_not_assumed (test_arp01_schema_constraints.LegacySchemaDecisionTests.test_latest_schema_and_legacy_uniqueness_are_real_not_assumed)
+2026-12-28T10:08:15.8850983Z ----------------------------------------------------------------------
+2026-12-28T10:08:15.8851336Z Traceback (most recent call last):
+2026-12-28T10:08:15.8860750Z   File "/home/runner/work/CISStat-TS-Analysis/CISStat-TS-Analysis/tests/integration/test_arp01_schema_constraints.py", line 30, in test_latest_schema_and_legacy_uniqueness_are_real_not_assumed
+2026-12-28T10:08:15.8861491Z     self.assertEqual(
+2026-12-28T10:08:15.8861822Z AssertionError: 41 != 40 : Re-review/reserve migration number when the chain changes
+2026-12-28T10:08:15.8862087Z 
+2026-12-28T10:08:15.8862230Z ----------------------------------------------------------------------
+2026-12-28T10:08:15.8862529Z Ran 91 tests in 252.098s
+2026-12-28T10:08:15.8863003Z FAILED (failures=1)

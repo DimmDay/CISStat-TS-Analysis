@@ -1,0 +1,24 @@
+FAIL: test_latest_schema_and_legacy_uniqueness_are_real_not_assumed (test_arp01_schema_constraints.LegacySchemaDecisionTests.test_latest_schema_and_legacy_uniqueness_are_real_not_assumed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/CISStat-TS-Analysis/tests/integration/test_arp01_schema_constraints.py", line 30, in test_latest_schema_and_legacy_uniqueness_are_real_not_assumed
+    numbers = [int(p.name[:4]) for p in migrations]
+AssertionError: 41 != 40 : Re-review/reserve migration number when the chain changes
+
+----------------------------------------------------------------------
+Ran 91 tests in 353.404s
+
+FAILED (failures=1)
+INFO:pgserver:Running commandline:
+['/workspace/scratch/58687b259a93/CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/pgserver/pginstall/bin/pg_ctl', '-D', '/workspace/scratch/58687b259a93/arp07-pg-mi7yv29b', '-w', '-m', 'fast', 'stop']
+with kwargs: `{}`
+INFO:pgserver:Successful postgres command ['/workspace/scratch/58687b259a93/CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/pgserver/pginstall/bin/pg_ctl', '-D', '/workspace/scratch/58687b259a93/arp07-pg-mi7yv29b', '-w', '-m', 'fast', 'stop'] with kwargs: `{}`
+stdout:
+waiting for server to shut down.... done
+server stopped
+
+---
+stderr:
+
+---
+

@@ -1,6 +1,7 @@
 """ARP-01 migration decision evidence on actual current PostgreSQL schema.
 
-No proposed migration is applied: legacy scope/receipt/lot guards must remain.
+The diagnostic fixture keeps legacy scope/receipt/lot guards. The repository's
+global migration head also includes the reviewed PA-07 research workspace DDL.
 """
 
 import os
@@ -23,14 +24,19 @@ class LegacySchemaDecisionTests(unittest.TestCase):
         from pathlib import Path
 
         root = Path(__file__).resolve().parents[2]
-        numbers = [
-            int(p.name[:4])
-            for p in (root / "apps/api/migrations").glob("[0-9][0-9][0-9][0-9]_*.sql")
-        ]
+        migrations = list(
+            (root / "apps/api/migrations").glob("[0-9][0-9][0-9][0-9]_*.sql")
+        )
+        numbers = [int(p.name[:4]) for p in migrations]
         self.assertEqual(
             max(numbers),
-            40,
+            41,
             "Re-review/reserve migration number when the chain changes",
+        )
+        self.assertEqual(
+            sorted(p.name for p in migrations if int(p.name[:4]) == 41),
+            ["0041_research_workspaces.sql"],
+            "PA-07 reserves 0041 exclusively for research workspaces",
         )
         with self.store.transaction(readonly=True) as tx:
             c = tx.connection

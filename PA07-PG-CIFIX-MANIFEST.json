@@ -1,0 +1,120 @@
+{
+  "schema": "cisstat.task-patch/2",
+  "task": "PA-07 native PostgreSQL CI: reviewed migration head 0041",
+  "base_commit": "0569a2afd931e950efff757a4f65f967edf21874",
+  "requires_archive_sha256": "b5ab9ff7fdd3616a900760cc4389725ccb48b8dcfdd82715de444c51190f43ed",
+  "full_replacement_bundle": false,
+  "manifest_excludes_itself": true,
+  "operator_owned_files": {
+    "worklog/worklog16.md": {
+      "included_in_zip": false,
+      "update": "append-only",
+      "helper": "scripts/pa07/pg_cifix/append_worklog.py",
+      "entry": "docs/pa07/pg_cifix/worklog16_entry.md"
+    }
+  },
+  "files": [
+    {
+      "path": "docs/auth00/inventory.json",
+      "previous_sha256": "5930bdcafa255d26e652c268aaa108faa6ab9e89244430e4b4aaa3657ce120c1",
+      "sha256": "201e7cb1771a46c4b7c69314040c06b9db917972090ba31b012b285f898f25f7",
+      "bytes": 811000
+    },
+    {
+      "path": "docs/pa07/pg_cifix/README.md",
+      "previous_sha256": null,
+      "sha256": "8a54ce589269dd975b5cb899e200667c6c5637020da66d76dee22001dd49c7a3",
+      "bytes": 4998
+    },
+    {
+      "path": "docs/pa07/pg_cifix/validation.md",
+      "previous_sha256": null,
+      "sha256": "13b8ebae5eb58bb1ef5977f1d5542d5360b7138480583dc52af3994b6e9ede38",
+      "bytes": 4244
+    },
+    {
+      "path": "docs/pa07/pg_cifix/worklog16_entry.md",
+      "previous_sha256": null,
+      "sha256": "4ef28d2da2c064b6b2c21997476083d5b3df42ea8d2a61deda42cc60bf193570",
+      "bytes": 1401
+    },
+    {
+      "path": "scripts/pa07/pg_cifix/append_worklog.py",
+      "previous_sha256": null,
+      "sha256": "9b00cdd72eaadd6269d038a5a9bdf46c057528cc536975a6e267536d89fd4993",
+      "bytes": 1229
+    },
+    {
+      "path": "scripts/pa07/pg_cifix/files.txt",
+      "previous_sha256": null,
+      "sha256": "46fadd5af18880580f2d18a6a72f0e33dd56e09d32c6cdb53b60c5e39f3a452c",
+      "bytes": 784
+    },
+    {
+      "path": "scripts/pa07/pg_cifix/protocols/auth00-index.txt",
+      "previous_sha256": null,
+      "sha256": "6365c18a0bed2cdfb197ad422b3ba623d92020703d181c59ceb17c20cd0567ec",
+      "bytes": 12469
+    },
+    {
+      "path": "scripts/pa07/pg_cifix/protocols/change.diff",
+      "previous_sha256": null,
+      "sha256": "99144297322dc741b5c3c495be1439fc1a16b2c7ece2aede6dc6867e51d03b95",
+      "bytes": 2442
+    },
+    {
+      "path": "scripts/pa07/pg_cifix/protocols/contracts.txt",
+      "previous_sha256": null,
+      "sha256": "42660c3a5e6c486f3933f627ead8a4ef9675975660ed7d50ea1678d5ff9cd74e",
+      "bytes": 22023
+    },
+    {
+      "path": "scripts/pa07/pg_cifix/protocols/controls.txt",
+      "previous_sha256": null,
+      "sha256": "aa53f0905c2809591e5fba3743b0430695d0516e88f9e8c631e71b40c010d330",
+      "bytes": 233
+    },
+    {
+      "path": "scripts/pa07/pg_cifix/protocols/github-pg16-red.txt",
+      "previous_sha256": null,
+      "sha256": "f2b8e51cd99cde78216dd99f46d6c8ce184c00b372f3e86b7f209751366cb34f",
+      "bytes": 1221
+    },
+    {
+      "path": "scripts/pa07/pg_cifix/protocols/github-pg18-red.txt",
+      "previous_sha256": null,
+      "sha256": "900d5774004f57a9cf8105e8ba870e9fa66d53c0094717028813f264f1e62955",
+      "bytes": 1221
+    },
+    {
+      "path": "scripts/pa07/pg_cifix/protocols/local-pin-red.txt",
+      "previous_sha256": null,
+      "sha256": "441cec84575f8f70ef3e155d3abed8269b5a510025486c45cbc8080db3dab213",
+      "bytes": 711
+    },
+    {
+      "path": "scripts/pa07/pg_cifix/protocols/native-green.txt",
+      "previous_sha256": null,
+      "sha256": "6c3ad38adb681993fb9b511b97d77b81791380cb091188059add40124fbaceec",
+      "bytes": 345324
+    },
+    {
+      "path": "scripts/pa07/pg_cifix/protocols/native-red-summary.txt",
+      "previous_sha256": null,
+      "sha256": "7df53eefc3d222d25674f733053de01296e6b5ac8fce10ba46917c2a61a2d2db",
+      "bytes": 1348
+    },
+    {
+      "path": "scripts/pa07/pg_cifix/protocols/scope.json",
+      "previous_sha256": null,
+      "sha256": "537fc916cdb242d282a7fbfe13e2bfa29e2a511f8666570c1598bdc7103766f1",
+      "bytes": 759
+    },
+    {
+      "path": "tests/integration/test_arp01_schema_constraints.py",
+      "previous_sha256": "8189017cface9d6260c01414cbcaf1a373c54a58ea28984d1a8286679ffa9a2c",
+      "sha256": "dc29ca30e372cbfebb6fac973187c9f13e5ecd8a35e0bed15210c3a59483c0b8",
+      "bytes": 4201
+    }
+  ]
+}

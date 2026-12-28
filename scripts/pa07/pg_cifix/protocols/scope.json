@@ -1,0 +1,19 @@
+{
+  "compared_archive": "cisstat-pa07-cifix-worklog16-178f1c3.zip",
+  "archive_sha256": "b5ab9ff7fdd3616a900760cc4389725ccb48b8dcfdd82715de444c51190f43ed",
+  "inventory_changed_keys": [
+    "source_fingerprints"
+  ],
+  "fingerprint_changes": [
+    "tests/integration/test_arp01_schema_constraints.py"
+  ],
+  "runtime_differences": [],
+  "routes_unchanged": true,
+  "sql0041_sha256": "e73c55600ba37bc0ad2ea699479cc2aee2a163efdf8a0f7897d88468b9ce20bf",
+  "python_compile": "PASS",
+  "github_commit": "0569a2afd931e950efff757a4f65f967edf21874",
+  "github_run": 52271209051,
+  "github_test_preimage_matches": true,
+  "test_preimage_sha256": "8189017cface9d6260c01414cbcaf1a373c54a58ea28984d1a8286679ffa9a2c",
+  "legacy_database_assertions_byte_identical": true
+}
