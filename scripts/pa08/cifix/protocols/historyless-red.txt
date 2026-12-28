@@ -1,0 +1,744 @@
+test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) ... fatal: not a git repository (or any of the parent directories): .git
+
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/access_registry.v1.json') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='docs/auth01/openapi.json') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='packages/ui/lib/access-contract.generated.ts') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='packages/ui/server/proxy-routes.generated.json') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0041_research_workspaces.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0013_doclog7_logs_support.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0031_auth19_email_oidc.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0010_doclog4_documents.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0036_personal_demo.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0003_audit1a_target_source.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0027_auth15_demo.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0015_doclog9_profiles.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0029_auth17_team.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0005_audit6b_delivery_outbox.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0012_doclog6_approvals_archive.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0001_research_runs.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0037_demo_admin_notifications.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0032_auth20_audit_ops.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0028_auth16_demo_lifecycle.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0024_auth10_api_keys.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0022_session_backend_postgres.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0040_admin_personal_access.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0017_pgv9_print_renditions.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0016_pgv2_print_documents.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0006_doclog0_run_ownership.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0026_auth13_workers.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0004_audit8_checkpoint_metadata.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0014_doclog8_monitoring.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0033_auth21_wallet.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0034_auth22_topups.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0007_doclog1_artifacts.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0030_auth18_provider.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0019_auth02_identity_accounts.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0009_doclog3_telemetry_audit.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0039_resource_unlimited.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0002_audit6a_atomic_ledger.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0021_auth05_mfa.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0008_doclog2_snapshots.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0035_auth23_refunds.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0018_pgv9fix_print_rendition_keys.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0025_auth12_reservations.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0038_admin_resources.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0020_auth04_sessions.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0011_doclog5_render_formats.sql') ... ERROR
+fatal: not a git repository (or any of the parent directories): .git
+  test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0023_auth09_account_ownership.sql') ... ERROR
+test_only_two_navigation_pages_are_added (test_auth19_pa08_admin.AdminResearchRoutes.test_only_two_navigation_pages_are_added) ... fatal: not a git repository (or any of the parent directories): .git
+ERROR
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/access_registry.v1.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/access_registry.v1.json']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='docs/auth01/openapi.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:docs/auth01/openapi.json']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='packages/ui/lib/access-contract.generated.ts')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:packages/ui/lib/access-contract.generated.ts']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='packages/ui/server/proxy-routes.generated.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:packages/ui/server/proxy-routes.generated.json']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0041_research_workspaces.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0041_research_workspaces.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0013_doclog7_logs_support.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0013_doclog7_logs_support.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0031_auth19_email_oidc.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0031_auth19_email_oidc.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0010_doclog4_documents.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0010_doclog4_documents.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0036_personal_demo.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0036_personal_demo.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0003_audit1a_target_source.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0003_audit1a_target_source.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0027_auth15_demo.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0027_auth15_demo.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0015_doclog9_profiles.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0015_doclog9_profiles.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0029_auth17_team.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0029_auth17_team.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0005_audit6b_delivery_outbox.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0005_audit6b_delivery_outbox.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0012_doclog6_approvals_archive.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0012_doclog6_approvals_archive.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0001_research_runs.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0001_research_runs.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0037_demo_admin_notifications.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0037_demo_admin_notifications.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0032_auth20_audit_ops.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0032_auth20_audit_ops.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0028_auth16_demo_lifecycle.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0028_auth16_demo_lifecycle.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0024_auth10_api_keys.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0024_auth10_api_keys.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0022_session_backend_postgres.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0022_session_backend_postgres.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0040_admin_personal_access.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0040_admin_personal_access.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0017_pgv9_print_renditions.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0017_pgv9_print_renditions.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0016_pgv2_print_documents.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0016_pgv2_print_documents.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0006_doclog0_run_ownership.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0006_doclog0_run_ownership.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0026_auth13_workers.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0026_auth13_workers.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0004_audit8_checkpoint_metadata.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0004_audit8_checkpoint_metadata.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0014_doclog8_monitoring.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0014_doclog8_monitoring.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0033_auth21_wallet.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0033_auth21_wallet.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0034_auth22_topups.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0034_auth22_topups.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0007_doclog1_artifacts.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0007_doclog1_artifacts.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0030_auth18_provider.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0030_auth18_provider.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0019_auth02_identity_accounts.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0019_auth02_identity_accounts.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0009_doclog3_telemetry_audit.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0009_doclog3_telemetry_audit.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0039_resource_unlimited.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0039_resource_unlimited.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0002_audit6a_atomic_ledger.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0002_audit6a_atomic_ledger.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0021_auth05_mfa.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0021_auth05_mfa.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0008_doclog2_snapshots.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0008_doclog2_snapshots.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0035_auth23_refunds.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0035_auth23_refunds.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0018_pgv9fix_print_rendition_keys.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0018_pgv9fix_print_rendition_keys.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0025_auth12_reservations.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0025_auth12_reservations.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0038_admin_resources.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0038_admin_resources.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0020_auth04_sessions.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0020_auth04_sessions.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0011_doclog5_render_formats.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0011_doclog5_render_formats.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_dto_proxy_registry_and_all_migrations_match_the_base (test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) (path='apps/api/migrations/0023_auth09_account_ownership.sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 33, in test_dto_proxy_registry_and_all_migrations_match_the_base
+    subprocess.check_output(["git","show",BASE+":"+rel],cwd=ROOT).replace(b"\r\n",b"\n"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:apps/api/migrations/0023_auth09_account_ownership.sql']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_only_two_navigation_pages_are_added (test_auth19_pa08_admin.AdminResearchRoutes.test_only_two_navigation_pages_are_added)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/pa08-historyless-red-8kr91ak0/tests/unit/test_auth19_pa08_admin.py", line 13, in test_only_two_navigation_pages_are_added
+    old=json.loads(subprocess.check_output(["git","show",BASE+":docs/auth00/inventory.json"],cwd=ROOT))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'ca0c4c790151f8715ec39af03272108f5d505083:docs/auth00/inventory.json']' returned non-zero exit status 128.
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.157s
+
+FAILED (errors=46)
+
+EXPECTED RED: exact 46 errors reproduced without Git history

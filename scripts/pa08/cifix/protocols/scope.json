@@ -1,0 +1,25 @@
+{
+  "github_failed_commit": "ff2d7fd315456cf5ee86662de1289bc26c9d2400",
+  "github_run": 52307464674,
+  "baseline_origin": "ca0c4c790151f8715ec39af03272108f5d505083",
+  "baseline_files_verified": 45,
+  "baseline_legacy_entries_verified": 692,
+  "baseline_sha256": "939b66aa27bb53294e810c054f2e6d641bacb2365c0b327f80cc270d7d022b4b",
+  "previous_archive_sha256": "9eb09c59c8a0b1a3cbfe7596654dbd5c6a5fb214af2b2b3946b2c6b370c59c92",
+  "inventory_changed_keys": [
+    "source_fingerprints"
+  ],
+  "source_fingerprint_changes": [
+    "docs/pa08/contracts-baseline.json",
+    "tests/unit/test_auth19_pa08_admin.py"
+  ],
+  "reviewed_sources_addition": "docs/pa08/contracts-baseline.json",
+  "runtime_payload_files_compared": 8,
+  "runtime_payload_identical": true,
+  "workflow_identical": true,
+  "new_api_routes": [],
+  "api": 298,
+  "bindings": 302,
+  "inventory_entries": 694,
+  "python_compile": "PASS"
+}

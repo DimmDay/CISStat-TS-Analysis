@@ -1,0 +1,139 @@
+{
+  "schema": "cisstat.task-patch/2",
+  "task": "PA-08 CIFIX history-independent contract tests",
+  "base_commit": "ff2d7fd315456cf5ee86662de1289bc26c9d2400",
+  "requires_archive_sha256": "9eb09c59c8a0b1a3cbfe7596654dbd5c6a5fb214af2b2b3946b2c6b370c59c92",
+  "full_replacement_bundle": false,
+  "manifest_excludes_itself": true,
+  "api_delta": [],
+  "operator_owned_files": {
+    "worklog/worklog16.md": {
+      "included_in_zip": false,
+      "update": "append-only",
+      "helper": "scripts/pa08/cifix/append_worklog.py",
+      "entry": "docs/pa08/cifix/worklog16_entry.md"
+    }
+  },
+  "files": [
+    {
+      "path": "docs/auth00/inventory.json",
+      "previous_pa08_sha256": "a9cf97fa1003893a65e7f6953359c61e1229c87190d69891cb0a00f137650f5f",
+      "sha256": "cb919f15b1de9b203785db29012c33442043833d9dd44fd79cb42c33364a3059",
+      "bytes": 814053
+    },
+    {
+      "path": "docs/auth00/policy_review.json",
+      "previous_pa08_sha256": "bc1c5bedb1e42a89d4ba9cb9d236cc13737314086e235e9cd44e0e48c7907ec4",
+      "sha256": "b18fbf8abbb5e68d90a5f2cadf4e785d5ffcfe1305c1de940abf3a1223ba96cd",
+      "bytes": 379392
+    },
+    {
+      "path": "docs/pa08/cifix/README.md",
+      "previous_pa08_sha256": null,
+      "sha256": "add87a0b3eb41580db10094cc4bc64eb8356a6eb166901673544df36d6fce982",
+      "bytes": 4677
+    },
+    {
+      "path": "docs/pa08/cifix/validation.md",
+      "previous_pa08_sha256": null,
+      "sha256": "3f3f71dfcf8f3802ae180c2ff5b86ebea9ee364328981eaab41b6dd5a8dd2426",
+      "bytes": 5038
+    },
+    {
+      "path": "docs/pa08/cifix/worklog16_entry.md",
+      "previous_pa08_sha256": null,
+      "sha256": "e9bdedac3563e560fdcb20da5e06a8ae5e77a14a93483507f0accedc9495bc59",
+      "bytes": 1691
+    },
+    {
+      "path": "docs/pa08/contracts-baseline.json",
+      "previous_pa08_sha256": null,
+      "sha256": "939b66aa27bb53294e810c054f2e6d641bacb2365c0b327f80cc270d7d022b4b",
+      "bytes": 5788
+    },
+    {
+      "path": "scripts/pa08/cifix/append_worklog.py",
+      "previous_pa08_sha256": null,
+      "sha256": "20020b8c6c2984b5c079d8e5851541b0c2d7f15d2aef2a4a123efa4b2969b003",
+      "bytes": 1235
+    },
+    {
+      "path": "scripts/pa08/cifix/files.txt",
+      "previous_pa08_sha256": null,
+      "sha256": "886f1b9a1a51fa032ee9024a7bb8c8e9634e08e7813ed6e47952971607c76ab4",
+      "bytes": 811
+    },
+    {
+      "path": "scripts/pa08/cifix/protocols/auth00-index.txt",
+      "previous_pa08_sha256": null,
+      "sha256": "f03f79699ec7899d63ee6c06a059248344d547adabbc37971a9af0cfceebe3b4",
+      "bytes": 12469
+    },
+    {
+      "path": "scripts/pa08/cifix/protocols/auth19.txt",
+      "previous_pa08_sha256": null,
+      "sha256": "8f2032998c6bab75e1cbcd559bc33945e1d0c30604f0696184e564dad7419e75",
+      "bytes": 18052
+    },
+    {
+      "path": "scripts/pa08/cifix/protocols/gates.txt",
+      "previous_pa08_sha256": null,
+      "sha256": "379ec1b0c14db96957c687ad9c72be7cdb00bad3ddd52bc195c06012524d3b7b",
+      "bytes": 46414
+    },
+    {
+      "path": "scripts/pa08/cifix/protocols/github-red.txt",
+      "previous_pa08_sha256": null,
+      "sha256": "7506bbc4bfe7c8399edd66423a379afe4c74c03f8354a2bba1205e5ce7d0dc73",
+      "bytes": 19371
+    },
+    {
+      "path": "scripts/pa08/cifix/protocols/historyless-green.txt",
+      "previous_pa08_sha256": null,
+      "sha256": "b0739ea55c05ec5530b19a4cc0eb1f08547e74fdeabb30973155d24acb2f9251",
+      "bytes": 18168
+    },
+    {
+      "path": "scripts/pa08/cifix/protocols/historyless-red.txt",
+      "previous_pa08_sha256": null,
+      "sha256": "6c991e11bc21e06fe70b5478fe306070d39946f9a7098e9701b1442390a74e4d",
+      "bytes": 76272
+    },
+    {
+      "path": "scripts/pa08/cifix/protocols/inventory.txt",
+      "previous_pa08_sha256": null,
+      "sha256": "4f814ab377578e00bdca06d7e36d75b1ef1b30b467c68017281b1593b698b98b",
+      "bytes": 264
+    },
+    {
+      "path": "scripts/pa08/cifix/protocols/journal.txt",
+      "previous_pa08_sha256": null,
+      "sha256": "448c285148634a515f8a0b7a878aeece553c859ae4a273283375a5640ca2bedc",
+      "bytes": 92
+    },
+    {
+      "path": "scripts/pa08/cifix/protocols/scope.json",
+      "previous_pa08_sha256": null,
+      "sha256": "ca60e98c159958abfd62bc48bd2f6dfcceaa8130eee83ff9b801a619eaa19191",
+      "bytes": 900
+    },
+    {
+      "path": "scripts/pa08/cifix/protocols/unit.txt",
+      "previous_pa08_sha256": null,
+      "sha256": "2016d98c17f12ebf59d5f88b0187d5077a7e9a2cb80b245ff2760e7fcfc86b23",
+      "bytes": 1096
+    },
+    {
+      "path": "scripts/pa08/cifix/protocols/windows-parity.txt",
+      "previous_pa08_sha256": null,
+      "sha256": "4cb0e4b6dffb290adb43c0c2773e9b3bd5d29ab3fdf080202ea7cab9a6799a6a",
+      "bytes": 1672
+    },
+    {
+      "path": "tests/unit/test_auth19_pa08_admin.py",
+      "previous_pa08_sha256": "baaaabbb4a748b887bff147aad88d92d54fe98abb67e805223423803b5a5be46",
+      "sha256": "506fdfbec5fc918ae1d1b0347000ef7c32fc4db40727c2cea48d3f6f45b3efa8",
+      "bytes": 7781
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+windows-parity: заблокированы модули (resource) -- import поднимает ImportError, как на windows-2025
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/scratch/58687b259a93/CISStat-TS-Analysis/.venv/bin/python
+cachedir: .pytest_cache
+Fugue tests will be initialized with options:
+rootdir: /workspace/scratch/58687b259a93/CISStat-PA08
+configfile: pytest.ini
+plugins: fugue-0.9.9, typeguard-4.7.0, anyio-4.16.0, platformdirs-4.16.0
+collecting ... collected 6 items
+
+tests/unit/test_auth19_pa08_admin.py::AdminResearchRoutes::test_dto_proxy_registry_and_all_migrations_match_the_base PASSED [ 16%]
+tests/unit/test_auth19_pa08_admin.py::AdminResearchRoutes::test_each_pinned_file_and_migration_set_remain_guarded 
+tests/unit/test_auth19_pa08_admin.py::AdminResearchRoutes::test_each_pinned_file_and_migration_set_remain_guarded PASSED [ 33%]
+tests/unit/test_auth19_pa08_admin.py::AdminResearchRoutes::test_edited_baseline_cannot_silence_drift PASSED [ 50%]
+tests/unit/test_auth19_pa08_admin.py::AdminResearchRoutes::test_only_two_navigation_pages_are_added PASSED [ 66%]
+tests/unit/test_auth19_pa08_admin.py::AdminResearchRoutes::test_source_export_and_crlf_checkout_need_no_git PASSED [ 83%]
+tests/unit/test_auth19_pa08_admin.py::AdminResearchRoutes::test_unknown_removed_reclassified_or_duplicate_route_is_rejected 
+tests/unit/test_auth19_pa08_admin.py::AdminResearchRoutes::test_unknown_removed_reclassified_or_duplicate_route_is_rejected PASSED [100%]
+
+==================== 6 passed, 50 subtests passed in 0.46s =====================
