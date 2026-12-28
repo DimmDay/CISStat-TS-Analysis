@@ -1,3 +1,25 @@
+# PA-09 — удаление исследований без потери результата (28.12.2026)
+
+База production/CI 09712b7080e2599ac6aab159171323b0042558fd. UI fix:
+сохранение таблицы/диалога при same-context overview/auth refresh; видимый
+409/403/unknown внутри подтверждения DELETE; запрет uncertain replay.
+Backend, API/DTO/SQL/права не меняются. Маршруты прежние:298/302/694.
+AUTH00 обновлён по fingerprints/review, route entries прежние.
+
+Jest подхватывает pa05-runs и pa08-admin-research regressions. Native auth19
+автоматически включает test_auth19_pa09_delete.py (23→20→0, ADMIN/MFA/CSRF).
+Отдельно: python scripts/pa09/run_postgres.py (dev pgserver, fresh loopback PG).
+Browser после обеих builds: CISSTAT_TEST_CHROMIUM_PATH на Chromium,
+node scripts/pa09/verify_ui.cjs — 8 синтетических built-page сценариев.
+Targeted gates: auth19, auth06, admin-resources, pgv-png-overflow и auth00;
+полный обычный local_gates/CI регламент сохраняется.
+
+Журнал: python scripts/pa09/append_worklog.py. После review staging:
+git add --pathspec-from-file=scripts/pa09/files.txt, затем
+python scripts/local_gates.py --only auth00 --skip-install --staging-manifest scripts/pa09/files.txt.
+После commit — --auth00-target head. Для VM нужен новый web image, штатный
+coherent release трёх образов по docs/pa09/vm-release.md после CI.
+
 # PA-08 — исследования администратора (28.12.2026)
 
 База ca0c4c790151f8715ec39af03272108f5d505083. Ровно две новые UI-страницы

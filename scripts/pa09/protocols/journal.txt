@@ -1,0 +1,3 @@
+PASS: UTF-8 / BOM / CRLF / no final newline preserved byte-for-byte; idempotent.
+PASS: missing/invalid journal rejected without modification.
+PASS: local worklog16 contains exactly one PA09 entry.

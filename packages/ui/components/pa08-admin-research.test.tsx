@@ -97,3 +97,43 @@ test.each([Standalone,Embedded])("both wrappers require AdminGate and keep the l
   expect(safeReturnTo("/admin/research")).toBe("/admin/research");
   expect(safeReturnTo("//foreign.example/admin/research")).toBe("/");
 });
+
+const deletionRow = {
+  run_id:"RUN-PA09-DELETE",dataset_name:"admin-delete.csv",target_column:"value",status:"paused",
+  author:"p",created_at:"2026-12-24T09:00:00Z",last_active_at:"2026-12-24T09:01:00Z",
+  working_data:"unknown",availability:[{action:"view",state:"allowed",reasons:[]}],
+};
+function deletionPage(rows:any[]) {
+  return {schema_version:"personal_account.runs/1",account_id:session.account_id,tenant_id:session.tenant_id,
+    history_mode:"saved_history",filters:{status:null},rows,next_cursor:null,
+    server_now:overview.server_now,observed_at:overview.observed_at};
+}
+test("same-account focus refresh preserves the delete confirmation", async () => {
+  (runs.personalAccountRuns as jest.Mock).mockResolvedValue(deletionPage([deletionRow]));
+  const {rerender}=render(<AdminResearchScreen />);
+  fireEvent.click(await screen.findByRole("button",{name:"Удалить исследование"}));
+  await screen.findByRole("dialog",{name:"Удаление исследования"});
+  auth.mockReturnValue({status:"authenticated",session:{...session},refresh:jest.fn()});
+  fireEvent(window,new Event("focus"));
+  rerender(<AdminResearchScreen />);
+  await waitFor(()=>expect(read).toHaveBeenCalledTimes(2));
+  await screen.findByRole("table",{name:"Ресурсы аккаунта"});
+  expect(screen.getByRole("dialog",{name:"Удаление исследования"})).toBeInTheDocument();
+  expect(runs.researchWorkspaceCommand).not.toHaveBeenCalled();
+});
+test("a delete completing during same-account refresh still refreshes the list", async () => {
+  let finish!:(v:any)=>void;
+  let remaining=[deletionRow];
+  (runs.personalAccountRuns as jest.Mock).mockImplementation(async()=>deletionPage([...remaining]));
+  (runs.researchWorkspaceCommand as jest.Mock).mockReturnValueOnce(new Promise(r=>finish=r));
+  const {rerender}=render(<AdminResearchScreen />);
+  fireEvent.click(await screen.findByRole("button",{name:"Удалить исследование"}));
+  fireEvent.click(await screen.findByRole("button",{name:"Подтвердить удаление"}));
+  await waitFor(()=>expect(runs.researchWorkspaceCommand).toHaveBeenCalledTimes(1));
+  auth.mockReturnValue({status:"authenticated",session:{...session},refresh:jest.fn()});
+  fireEvent(window,new Event("focus"));rerender(<AdminResearchScreen />);
+  await screen.findByRole("table",{name:"Ресурсы аккаунта"});
+  await act(async()=>{remaining=[];finish({run_id:deletionRow.run_id,deleted:true,quota_refunded:false});});
+  await screen.findByText("Исследований не найдено.");
+  expect(runs.researchWorkspaceCommand).toHaveBeenCalledTimes(1);
+});

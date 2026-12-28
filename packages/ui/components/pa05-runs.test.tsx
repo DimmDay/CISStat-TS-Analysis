@@ -60,6 +60,7 @@ const mount = () =>
   );
 beforeEach(() => {
   jest.clearAllMocks();
+  (runs.researchWorkspaceCommand as jest.Mock).mockReset();
   read.mockResolvedValue(page());
   current.mockResolvedValue({
     run_id: null,
@@ -292,4 +293,68 @@ test("continue saved work is distinct from raw restore and keeps the returned re
   expect(runs.researchWorkspaceCommand).toHaveBeenCalledWith("RUN-00000001", "continue");
   expect(restore).not.toHaveBeenCalled();
   expect(runs.resumePersonalRun).not.toHaveBeenCalled();
+});
+
+test("deleting 23 account runs crosses the 20-row page boundary and reaches empty", async () => {
+  let remaining = Array.from({length:23},(_,i)=>row({run_id:`legacy-page-${i}`}));
+  read.mockImplementation(async () => page(remaining.slice(0,20),{next_cursor:remaining.length>20?"next-page":null}));
+  (runs.researchWorkspaceCommand as jest.Mock).mockImplementation(async (id,kind) => {
+    expect(kind).toBe("delete");remaining=remaining.filter(r=>r.run_id!==id);
+    return {run_id:id,deleted:true,quota_refunded:false};
+  });
+  mount();
+  for(let n=23;n>0;n--){
+    await waitFor(()=>expect(screen.getAllByRole("button",{name:"Удалить исследование"})).toHaveLength(Math.min(n,20)));
+    const deleting = remaining[0].run_id;
+    await screen.findByText(deleting);
+    await waitFor(()=>expect(screen.getAllByRole("button",{name:"Удалить исследование"})[0]).toBeEnabled());
+    fireEvent.click(screen.getAllByRole("button",{name:"Удалить исследование"})[0]);
+    await screen.findByRole("dialog",{name:"Удаление исследования"});
+    fireEvent.click(screen.getByRole("button",{name:"Подтвердить удаление"}));
+    await waitFor(()=>expect(runs.researchWorkspaceCommand).toHaveBeenCalledTimes(24-n));
+    if (remaining.length) await screen.findByText(remaining[0].run_id);
+  }
+  await screen.findByText("Исследований не найдено.");
+});
+
+test("a rejected delete stays in its visible confirmation with the server reason", async () => {
+  read.mockResolvedValue(page(Array.from({length:20},(_,i)=>row({run_id:`legacy-blocked-${i}`}))));
+  const message="Есть выполняющиеся или неподтверждённые задания.";
+  (runs.researchWorkspaceCommand as jest.Mock).mockRejectedValueOnce(Object.assign(new Error(message),{status:409}));
+  mount();await screen.findAllByText("saved.csv");
+  fireEvent.click(screen.getAllByRole("button",{name:"Удалить исследование"})[19]);
+  fireEvent.click(await screen.findByRole("button",{name:"Подтвердить удаление"}));
+  const alert=await screen.findByRole("alert");
+  const dialog=screen.getByRole("dialog",{name:"Удаление исследования"});
+  expect(dialog).toContainElement(alert);
+  expect(alert).toHaveTextContent(message);
+  expect(screen.getAllByText("saved.csv")).toHaveLength(20);
+});
+
+test("deletion is independent of the current dataset probe", async () => {
+  current.mockRejectedValueOnce(new Error("unavailable working pointer"));
+  (runs.researchWorkspaceCommand as jest.Mock).mockResolvedValueOnce({run_id:"RUN-00000001",deleted:true});
+  mount();await screen.findByText("saved.csv");
+  fireEvent.click(screen.getByRole("button",{name:"Удалить исследование"}));
+  await screen.findByRole("dialog",{name:"Удаление исследования"});
+  expect(current).not.toHaveBeenCalled();
+  read.mockResolvedValue(page([]));
+  fireEvent.click(screen.getByRole("button",{name:"Подтвердить удаление"}));
+  await screen.findByText("Исследований не найдено.");
+  expect(runs.researchWorkspaceCommand).toHaveBeenCalledTimes(1);
+});
+test("unknown delete outcome keeps the reason visible and blocks replay until reconciliation", async () => {
+  (runs.researchWorkspaceCommand as jest.Mock).mockRejectedValueOnce(new Error("network lost"));
+  mount();await screen.findByText("saved.csv");
+  fireEvent.click(screen.getByRole("button",{name:"Удалить исследование"}));
+  fireEvent.click(await screen.findByRole("button",{name:"Подтвердить удаление"}));
+  await screen.findByRole("alert");
+  expect(screen.getByRole("dialog",{name:"Удаление исследования"})).toContainElement(screen.getByRole("alert"));
+  expect(screen.getByRole("button",{name:"Подтвердить удаление"})).toBeDisabled();
+  fireEvent.click(screen.getByRole("button",{name:"Подтвердить удаление"}));
+  expect(runs.researchWorkspaceCommand).toHaveBeenCalledTimes(1);
+  read.mockResolvedValue(page([]));
+  fireEvent.click(screen.getByRole("button",{name:"Проверить состояние"}));
+  await screen.findByText("Исследований не найдено.");
+  expect(runs.researchWorkspaceCommand).toHaveBeenCalledTimes(1);
 });

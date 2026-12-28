@@ -26,7 +26,7 @@ export function AdminResearchScreen() {
   );
   const s = auth.session;
   return <AdminResearchAccount
-    key={[s.subject_id,s.account_id,s.tenant_id,s.auth_session_id,s.entitlement_version,s.account_plan,s.membership_role].join(":")}
+    key={[s.subject_id,s.account_id,s.tenant_id,s.auth_session_id,s.entitlement_version,s.account_type,s.account_plan,s.membership_role].join(":")}
     session={s}
   />;
 }
@@ -35,23 +35,25 @@ function AdminResearchAccount({ session }: {session: AuthSession}) {
   const [data,setData] = useState<{value:PersonalAccountOverviewDTO;anchor:number}|null>(null);
   const [loading,setLoading] = useState(true), [error,setError] = useState("");
   const generation = useRef(0);
+  const liveSession = useRef(session);
+  liveSession.current = session;
   const pending = useRef<{controller:AbortController;work:Promise<void>}|null>(null);
   const read = useCallback((force=false):Promise<void> => {
     if (pending.current && !force) return pending.current.work;
     pending.current?.controller.abort();
     const seq=++generation.current, controller=new AbortController();
-    setData(null); setLoading(true); setError("");
-    const work=personalAccountOverview(session,controller.signal)
+    setLoading(true); setError("");
+    const work=personalAccountOverview(liveSession.current,controller.signal)
       .then(value => {
         if(seq===generation.current) setData({value,anchor:performance.now()});
       })
-      .catch(e => { if(seq===generation.current) setError(accessFailure(e)); })
+      .catch(e => { if(seq===generation.current) {setData(null);setError(accessFailure(e));} })
       .finally(() => {
         if(seq===generation.current) {pending.current=null;setLoading(false);}
       });
     pending.current={controller,work};
     return work;
-  },[session]);
+  },[]);
   useEffect(() => {
     void read();
     const focus=() => {if(document.visibilityState!=="hidden") void read();};
@@ -76,12 +78,12 @@ function AdminResearchAccount({ session }: {session: AuthSession}) {
       </header>
       <button className="rounded border border-brand px-3 py-2 text-sm text-brand disabled:opacity-50"
         disabled={loading} onClick={() => void read(true)}>Обновить данные</button>
-      {loading && <p role="status">Читаем состояние аккаунта…</p>}
+      {loading && <p role="status">{data ? "Обновляем состояние аккаунта…" : "Читаем состояние аккаунта…"}</p>}
       {error && <div className="space-y-2">
         <p role="alert">{error}</p>
         <button className="underline" onClick={() => void read(true)}>Повторить</button>
       </div>}
-      {data && !loading && !error && <>
+      {data && !error && <>
         <p>{data.value.access_origin.source_label}</p>
         <p className="text-sm">Тариф: {data.value.context.plan}. Роль: администратор;
           {data.value.context.membership_role==="owner"?" владелец аккаунта":" участник аккаунта"}.

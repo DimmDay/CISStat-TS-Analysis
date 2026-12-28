@@ -77,7 +77,8 @@ export function PersonalAccountRuns({
   const read = useCallback(
     async (signal: AbortSignal) =>
       personalAccountRuns(session, { status, cursor, limit: 20 }, signal),
-    [session, status, cursor],
+    [session.subject_id, session.account_id, session.tenant_id, session.auth_session_id,
+      session.entitlement_version, session.account_type, session.account_plan, session.membership_role, status, cursor],
   );
   useEffect(() => {
     const seq = ++generation.current,
@@ -113,10 +114,16 @@ export function PersonalAccountRuns({
     setError("");
     setReady(null);
     setHistory(null);
+    setNotice("");
     try {
+      // Account-scoped deletion does not replace or inspect the current dataset.
+      if (kind === "delete") {
+        setPending({row, kind, other: false});
+        return;
+      }
       const current = await workingRun(controller.current?.signal);
       if (!live.current) return;
-      if (kind === "restore" || kind === "continue" || kind === "delete") {
+      if (kind === "restore" || kind === "continue") {
         setPending({
           row, kind,
           other: !!current.run_id && current.run_id !== row.run_id,
@@ -189,7 +196,7 @@ export function PersonalAccountRuns({
     uncertainKind.current = kind;
     locked.current = true;
     setBusy(true);
-    setPending(null);
+    if (kind !== "delete") setPending(null);
     setError("");
     try {
       if (kind === "delete") {
@@ -310,11 +317,11 @@ export function PersonalAccountRuns({
   const commandDisabled = disabled || !!uncertain;
   const feedback = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (error || notice || ready || history) {
+    if (!pending && (error || notice || ready || history)) {
       feedback.current?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
       feedback.current?.focus();
     }
-  }, [error, notice, ready, history]);
+  }, [error, notice, ready, history, pending]);
   const restricted = snapshot.capabilities.restricted_stage_ids ?? [];
   return (
     <section
@@ -358,7 +365,7 @@ export function PersonalAccountRuns({
       {loading && <p role="status">Читаем список исследований…</p>}
       <div ref={feedback} tabIndex={-1} className="space-y-2">
         {busy && <p role="status">Проверяем и выполняем действие…</p>}
-        {error && <p role="alert">{error}</p>}
+        {error && !pending && <p role="alert">{error}</p>}
         {notice && <p role="status">{notice}</p>}
       </div>
       {page && (
@@ -566,15 +573,18 @@ export function PersonalAccountRuns({
             : pending.kind === "continue" ? <p>Продолжить из сохранившейся рабочей сессии или последнего сохранённого состояния? Вычисления автоматически не запускаются. Если состояние утрачено, восстановление исходника выбирается отдельно.</p>
             : <p>Восстановить исходный файл исследования? Промежуточные преобразования и вычисления автоматически не пересчитываются.</p>}
           {pending.other && pending.kind !== "delete" && <p className="mt-3">Сейчас открыто другое исследование. Рабочая сессия будет заменена. Сначала сохраните его рабочее состояние; скрытое сохранение и отмена jobs не выполняются.</p>}
+          {pending.kind === "delete" && busy && <p role="status" className="mt-3">Выполняем удаление…</p>}
+          {error && <p role="alert" className="mt-3">{error}</p>}
+          {uncertain && <button type="button" className={button} disabled={busy} onClick={() => void reconcile()}>Проверить состояние</button>}
           <div className="mt-4 flex gap-3">
             <button type="button" className={button} disabled={busy} onClick={() => setPending(null)}>Отмена</button>
-            <button type="button" className={button} disabled={busy} onClick={() => void confirmRestore()}>
+            <button type="button" className={button} disabled={busy || !!uncertain} onClick={() => void confirmRestore()}>
               {pending.kind === "delete" ? "Подтвердить удаление" : pending.kind === "continue" ? "Подтвердить продолжение" : "Подтвердить восстановление"}
             </button>
           </div>
         </ResearchActionDialog>
       )}
-      {uncertain && (
+      {uncertain && !pending && (
         <button
           className={button}
           disabled={busy}

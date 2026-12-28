@@ -211,7 +211,7 @@
    ]
   },
   "ui.admin": {
-   "observed": "AUTH-07: common admin UI in both shells (/admin, /admin/progress, /admin/logs; AdminGate + session-based dashboards, no browser API-key); named session checked via /api/v1/auth/me, final role/MFA enforcement server-side. PA-08 adds /admin/research in both shells behind AdminGate, with the same account/tenant-scoped personal reader, shared resource clocks and PA-07 research actions; /account stays the existing account/team manager for ADMIN. Six navigation cards use a desktop 2x3 grid.",
+   "observed": "AUTH-07: common admin UI in both shells (/admin, /admin/progress, /admin/logs; AdminGate + session-based dashboards, no browser API-key); named session checked via /api/v1/auth/me, final role/MFA enforcement server-side. PA-08 adds /admin/research in both shells behind AdminGate, with the same account/tenant-scoped personal reader, shared resource clocks and PA-07 research actions; /account stays the existing account/team manager for ADMIN. Six navigation cards use a desktop 2x3 grid. PA-09 keeps the research list mounted across same-context overview refresh and equivalent auth/me objects; context-key changes still unmount it. Pending deletion and its outcome survive focus revalidation. DELETE failures remain in the visible confirmation; uncertain results block replay until the existing read-only reconciliation.",
    "target": "Named ADMIN+MFA and common admin UI in both shells; OWNER/analyst cannot elevate by URL.",
    "follow_up": [
     "AUTH-05",
@@ -10462,6 +10462,8 @@
   "scripts/pa07/verify_ui.cjs",
   "scripts/pa08/run_postgres.py",
   "scripts/pa08/verify_ui.cjs",
+  "scripts/pa09/run_postgres.py",
+  "scripts/pa09/verify_ui.cjs",
   "scripts/personal_demo/manage.py",
   "scripts/personal_demo/migrate.py",
   "scripts/personal_demo/requirements.txt",
@@ -10623,6 +10625,7 @@
   "tests/integration/test_auth19_pa06_regression.py",
   "tests/integration/test_auth19_pa07_workspace.py",
   "tests/integration/test_auth19_pa08_admin.py",
+  "tests/integration/test_auth19_pa09_delete.py",
   "tests/integration/test_auth21_wallet.py",
   "tests/integration/test_auth22_topups.py",
   "tests/integration/test_pa00_baseline.py",

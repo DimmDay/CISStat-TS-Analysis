@@ -1,0 +1,167 @@
+test_delete_second_page_then_all_twenty_including_current_run (tests.integration.test_auth19_pa09_delete.AdminDeletePagingTests.test_delete_second_page_then_all_twenty_including_current_run) ... INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.artifact_store:ArtifactRegistry: Postgres backend selected
+INFO:apps.api.report_snapshot:SnapshotRegistry: Postgres backend selected
+INFO:apps.api.document_jobs:DocumentRegistry: Postgres backend selected
+INFO:apps.api.main:Startup: required-режим хранения -- фабрики проверены
+INFO:uvicorn.error:Storage warmup: primed (mode=required)
+INFO:apps.api.main:Startup: durable-слои прогреты (F-CERT-H1)
+INFO:apps.api.workers.bootstrap:Worker credential bootstrap: present
+INFO:apps.api.delivery_worker:Delivery worker: отключён CISSTAT_DELIVERY_WORKER_ENABLED
+INFO:apps.api.document_render_worker:Document render worker: отключён CISSTAT_DOCUMENT_RENDER_WORKER_ENABLED
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/login "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/enroll "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/verify "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-236C7062 action=write subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-236C7062 action=write subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-236C7062 action=write subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-236C7062 action=write subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/internal/upload "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs? "HTTP/1.1 200 OK"
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20&cursor=eyJhY2NvdW50X2lkIjoiMmM0MWEyYmUtNDAxZS00NDU4LTk2MjUtYmExMjg1OGU2MmVhIiwibGEiOiIyMDI2LTEyLTA5VDIwOjQ3OjU3LjE0MjEwMSswMzowMCIsInJpZCI6InBhMDktb2xkLTE4Iiwic2NoZW1hIjoicGEwMS5jdXJzb3IvMSIsInN0YXR1cyI6bnVsbCwidGVuYW50X2lkIjoiNWY5NDI5NzQtYzc3Ny00MWIzLTk0YTctMjNmNGQ1ZWI2ZmE3IiwidiI6MX0 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-236C7062 action=read subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-19 action=read subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-19 action=write subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-19 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-236C7062 action=read subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-20 action=read subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-20 action=write subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-236C7062 action=read subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-21 action=read subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-21 action=write subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-21 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-236C7062 action=read subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-236C7062 action=read subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-236C7062 action=write subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/RUN-236C7062 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-0 action=read subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-0 action=write subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-0 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-1 action=read subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-1 action=write subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-1 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-2 action=read subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-2 action=write subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-2 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-3 action=read subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-3 action=write subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-3 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-4 action=read subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-4 action=write subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-4 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-5 action=read subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-5 action=write subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-5 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-6 action=read subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-6 action=write subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-6 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-7 action=read subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-7 action=write subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-7 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-8 action=read subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-8 action=write subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-8 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-9 action=read subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-9 action=write subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-9 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-10 action=read subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-10 action=write subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-10 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-11 action=read subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-11 action=write subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-11 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-12 action=read subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-12 action=write subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-12 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-13 action=read subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-13 action=write subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-13 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-14 action=read subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-14 action=write subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-14 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-15 action=read subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-15 action=write subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-15 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-16 action=read subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-16 action=write subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-16 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-17 action=read subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-17 action=write subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-17 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-18 action=read subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-18 action=write subject=f68ff46c-ec9b-4479-a889-b1a8a745b087 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-18 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 9.840s
+
+OK
+INFO:pgserver:Running commandline:
+['/workspace/scratch/58687b259a93/CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/pgserver/pginstall/bin/pg_ctl', '-D', '/workspace/scratch/58687b259a93/pa09-pg-xjz5kgm_', '-w', '-m', 'fast', 'stop']
+with kwargs: `{}`
+INFO:pgserver:Successful postgres command ['/workspace/scratch/58687b259a93/CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/pgserver/pginstall/bin/pg_ctl', '-D', '/workspace/scratch/58687b259a93/pa09-pg-xjz5kgm_', '-w', '-m', 'fast', 'stop'] with kwargs: `{}`
+stdout:
+waiting for server to shut down.... done
+server stopped
+
+---
+stderr:
+
+---
+

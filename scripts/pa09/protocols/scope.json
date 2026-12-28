@@ -1,0 +1,21 @@
+{
+  "base": "09712b7080e2599ac6aab159171323b0042558fd",
+  "github_preimages_verified": true,
+  "old_route_entries_equal": true,
+  "new_api_routes": [],
+  "api": 298,
+  "bindings": 302,
+  "inventory_entries": 694,
+  "api_runtime_sql_registry_unchanged": true,
+  "openapi_dto_proxy_arp08_unchanged": true,
+  "source_archives": [
+    {
+      "name": "cisstat-pa08-admin-research-ca0c4c7.zip",
+      "sha256": "9eb09c59c8a0b1a3cbfe7596654dbd5c6a5fb214af2b2b3946b2c6b370c59c92"
+    },
+    {
+      "name": "cisstat-pa08-cifix-shallow-checkout.zip",
+      "sha256": "fedad051af741f4b25f9a2db18ee25bb9e4e2fba4fa2cfb7bbab1134ab3e1231"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "synthetic_first_party": true,
+  "native_authority_separate": true,
+  "cases": [
+    {
+      "shell": "standalone",
+      "width": 320,
+      "theme": "light",
+      "deleted": 23,
+      "protected_conflict": true,
+      "focus_refresh_preserved": true,
+      "passed": true
+    },
+    {
+      "shell": "standalone",
+      "width": 320,
+      "theme": "dark",
+      "deleted": 23,
+      "protected_conflict": true,
+      "focus_refresh_preserved": true,
+      "passed": true
+    },
+    {
+      "shell": "standalone",
+      "width": 1440,
+      "theme": "light",
+      "deleted": 23,
+      "protected_conflict": true,
+      "focus_refresh_preserved": true,
+      "passed": true
+    },
+    {
+      "shell": "standalone",
+      "width": 1440,
+      "theme": "dark",
+      "deleted": 23,
+      "protected_conflict": true,
+      "focus_refresh_preserved": true,
+      "passed": true
+    },
+    {
+      "shell": "embedded",
+      "width": 320,
+      "theme": "light",
+      "deleted": 23,
+      "protected_conflict": true,
+      "focus_refresh_preserved": true,
+      "passed": true
+    },
+    {
+      "shell": "embedded",
+      "width": 320,
+      "theme": "dark",
+      "deleted": 23,
+      "protected_conflict": true,
+      "focus_refresh_preserved": true,
+      "passed": true
+    },
+    {
+      "shell": "embedded",
+      "width": 1440,
+      "theme": "light",
+      "deleted": 23,
+      "protected_conflict": true,
+      "focus_refresh_preserved": true,
+      "passed": true
+    },
+    {
+      "shell": "embedded",
+      "width": 1440,
+      "theme": "dark",
+      "deleted": 23,
+      "protected_conflict": true,
+      "focus_refresh_preserved": true,
+      "passed": true
+    }
+  ]
+}

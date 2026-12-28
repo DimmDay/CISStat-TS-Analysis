@@ -1,0 +1,2 @@
+PASS: new Python sources compile; git diff --check.
+PASS: node --check scripts/pa09/verify_ui.cjs.

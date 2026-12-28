@@ -1,0 +1,1913 @@
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL packages/ui/components/pa08-admin-research.test.tsx (8.385 s)
+  ● same-account focus refresh preserves the delete confirmation
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 2
+    Received number of calls: 3
+
+    Ignored nodes: comments, script, style
+    [36m<html>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<section[39m
+            [33mclass[39m=[32m"mx-auto min-w-0 max-w-5xl space-y-5 p-4 text-neutral-900 sm:p-6"[39m
+          [36m>[39m
+            [36m<header[39m
+              [33mclass[39m=[32m"space-y-2"[39m
+            [36m>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"underline"[39m
+                [33mhref[39m=[32m"/admin"[39m
+              [36m>[39m
+                [0mАдминистрирование[0m
+              [36m</a>[39m
+              [36m<h1[39m
+                [33mclass[39m=[32m"text-xl font-semibold sm:text-2xl"[39m
+              [36m>[39m
+                [0mИсследования админа[0m
+              [36m</h1>[39m
+              [36m<p>[39m
+                [0mРесурсы и исследования текущего рабочего аккаунта, включая исследования его участников.[0m
+              [36m</p>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"break-all text-sm"[39m
+              [36m>[39m
+                [0mРабочий аккаунт: [0m
+                [0ma[0m
+                [0m.[0m
+              [36m</p>[39m
+              [36m<nav[39m
+                [33maria-label[39m=[32m"Действия исследователя"[39m
+                [33mclass[39m=[32m"flex flex-wrap gap-4 text-sm"[39m
+              [36m>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"underline"[39m
+                  [33mhref[39m=[32m"/upload"[39m
+                [36m>[39m
+                  [0mНовое исследование[0m
+                [36m</a>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"underline"[39m
+                  [33mhref[39m=[32m"/account"[39m
+                [36m>[39m
+                  [0mАккаунт и команда[0m
+                [36m</a>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"underline"[39m
+                  [33mhref[39m=[32m"/login?return_to=%2Fadmin%2Fresearch"[39m
+                  [33mtarget[39m=[32m"_top"[39m
+                [36m>[39m
+                  [0mВход и безопасность[0m
+                [36m</a>[39m
+              [36m</nav>[39m
+            [36m</header>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"rounded border border-brand px-3 py-2 text-sm text-brand disabled:opacity-50"[39m
+            [36m>[39m
+              [0mОбновить данные[0m
+            [36m</button>[39m
+            [36m<p>[39m
+              [0mЛичный пробный период[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm"[39m
+            [36m>[39m
+              [0mТариф: [0m
+              [0minternal[0m
+              [0m. Роль: администратор;[0m
+              [0m владелец аккаунта[0m
+              [0m. Доступ: [0m
+              [0mактивен[0m
+              [0m.[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm text-neutral-600"[39m
+            [36m>[39m
+              [0mОбновлено на сервере: [0m
+              [0m23.12.2026, 09:00:00[0m
+              [0m UTC[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"Прокрутка таблицы ресурсов"[39m
+              [33mclass[39m=[32m"max-w-full overflow-x-auto rounded border border-neutral-200"[39m
+              [33mrole[39m=[32m"region"[39m
+              [33mtabindex[39m=[32m"0"[39m
+            [36m>[39m
+              [36m<table[39m
+                [33maria-label[39m=[32m"Ресурсы аккаунта"[39m
+                [33mclass[39m=[32m"w-full min-w-[640px] border-collapse text-left text-sm"[39m
+              [36m>[39m
+                [36m<thead[39m
+                  [33mclass[39m=[32m"bg-neutral-100"[39m
+                [36m>[39m
+                  [36m<tr>[39m
+                    [36m<th[39m
+                      [33mclass[39m=[32m"border-b border-neutral-200 p-3"[39m
+                      [33mscope[39m=[32m"col"[39m
+                    [36m>[39m
+                      [0mРесурс (лимит)[0m
+                    [36m</th>[39m
+                    [36m<th[39m
+                      [33mclass[39m=[32m"border-b border-neutral-200 p-3"[39m
+                      [33mscope[39m=[32m"col"[39m
+                    [36m>[39m
+                      [0mВыдано[0m
+                    [36m</th>[39m
+                    [36m<th[39m
+                      [33mclass[39m=[32m"border-b border-neutral-200 p-3"[39m
+                      [33mscope[39m=[32m"col"[39m
+                    [36m>[39m
+                      [0mИспользовано[0m
+                    [36m</th>[39m
+                    [36m<th[39m
+                      [33mclass[39m=[32m"border-b border-neutral-200 p-3"[39m
+                      [33mscope[39m=[32m"col"[39m
+                    [36m>[39m
+                      [0mДоступно[0m
+                    [36m</th>[39m
+                    [36m<th[39m
+                      [33mclass[39m=[32m"border-b border-neutral-200 p-3"[39m
+                      [33mscope[39m=[32m"col"[39m
+                    [36m>[39m
+                      [0mИсточник[0m
+                    [36m</th>[39m
+                  [36m</tr>[39m
+                [36m</thead>[39m
+                [36m<tbody>[39m
+                  [36m<tr>[39m
+                    [36m<th[39m
+                      [33mclass[39m=[32m"border-b border-neutral-200 p-3 font-medium"[39m
+                      [33mscope[39m=[32m"row"[39m
+                    [36m>[39m
+                      [0mВычислительный бюджет, CU[0m
+                    [36m</th>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"border-b border-neutral-200 p-3"[39m
+                    [36m>[39m
+                      [0m9007199254740993,000001[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"border-b border-neutral-200 p-3"[39m
+                    [36m>[39m
+                      [0m0,000001[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"border-b border-neutral-200 p-3"[39m
+                    [36m>[39m
+                      [0m0[0m
+                      [36m<small[39m
+                        [33mclass[39m=[32m"block"[39m
+                      [36m>[39m
+                        [0mОграничено общим ресурсом[0m
+                      [36m</small>[39m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"border-b border-neutral-200 p-3"[39m
+                    [36m>[39m
+                      [0mЛичный пробный период[0m
+                    [36m</td>[39m
+                  [36m</tr>[39m
+                  [36m<tr>[39m
+                    [36m<th[39m
+                      [33mclass[39m=[32m"border-b border-neutral-200 p-3 font-medium"[39m
+                      [33mscope[39m=[32m"row"[39m
+                    [36m>[39m
+                      [0mНаучные исследования[0m
+                    [36m</th>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"border-b border-neutral-200 p-3"[39m
+                    [36m>[39m
+                      [0m10[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"border-b border-neutral-200 p-3"[39m
+                    [36m>[39m
+                      [0m1[0m
+                    [36m</td>[39m
+                 ...
+
+      117 |   fireEvent(window,new Event("focus"));
+      118 |   rerender(<AdminResearchScreen />);
+    > 119 |   await waitFor(()=>expect(read).toHaveBeenCalledTimes(2));
+          |                                  ^
+      120 |   await screen.findByRole("table",{name:"Ресурсы аккаунта"});
+      121 |   expect(screen.getByRole("dialog",{name:"Удаление исследования"})).toBeInTheDocument();
+      122 |   expect(runs.researchWorkspaceCommand).not.toHaveBeenCalled();
+
+      at packages/ui/components/pa08-admin-research.test.tsx:119:34
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+  ● a delete completing during same-account refresh still refreshes the list
+
+    Unable to find an element with the text: Исследований не найдено.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"mx-auto min-w-0 max-w-5xl space-y-5 p-4 text-neutral-900 sm:p-6"[39m
+        [36m>[39m
+          [36m<header[39m
+            [33mclass[39m=[32m"space-y-2"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"underline"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mАдминистрирование[0m
+            [36m</a>[39m
+            [36m<h1[39m
+              [33mclass[39m=[32m"text-xl font-semibold sm:text-2xl"[39m
+            [36m>[39m
+              [0mИсследования админа[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mРесурсы и исследования текущего рабочего аккаунта, включая исследования его участников.[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"break-all text-sm"[39m
+            [36m>[39m
+              [0mРабочий аккаунт: [0m
+              [0ma[0m
+              [0m.[0m
+            [36m</p>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"Действия исследователя"[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-4 text-sm"[39m
+            [36m>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"underline"[39m
+                [33mhref[39m=[32m"/upload"[39m
+              [36m>[39m
+                [0mНовое исследование[0m
+              [36m</a>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"underline"[39m
+                [33mhref[39m=[32m"/account"[39m
+              [36m>[39m
+                [0mАккаунт и команда[0m
+              [36m</a>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"underline"[39m
+                [33mhref[39m=[32m"/login?return_to=%2Fadmin%2Fresearch"[39m
+                [33mtarget[39m=[32m"_top"[39m
+              [36m>[39m
+                [0mВход и безопасность[0m
+              [36m</a>[39m
+            [36m</nav>[39m
+          [36m</header>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"rounded border border-brand px-3 py-2 text-sm text-brand disabled:opacity-50"[39m
+          [36m>[39m
+            [0mОбновить данные[0m
+          [36m</button>[39m
+          [36m<p>[39m
+            [0mЛичный пробный период[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-sm"[39m
+          [36m>[39m
+            [0mТариф: [0m
+            [0minternal[0m
+            [0m. Роль: администратор;[0m
+            [0m владелец аккаунта[0m
+            [0m. Доступ: [0m
+            [0mактивен[0m
+            [0m.[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-sm text-neutral-600"[39m
+          [36m>[39m
+            [0mОбновлено на сервере: [0m
+            [0m23.12.2026, 09:00:00[0m
+            [0m UTC[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Прокрутка таблицы ресурсов"[39m
+            [33mclass[39m=[32m"max-w-full overflow-x-auto rounded border border-neutral-200"[39m
+            [33mrole[39m=[32m"region"[39m
+            [33mtabindex[39m=[32m"0"[39m
+          [36m>[39m
+            [36m<table[39m
+              [33maria-label[39m=[32m"Ресурсы аккаунта"[39m
+              [33mclass[39m=[32m"w-full min-w-[640px] border-collapse text-left text-sm"[39m
+            [36m>[39m
+              [36m<thead[39m
+                [33mclass[39m=[32m"bg-neutral-100"[39m
+              [36m>[39m
+                [36m<tr>[39m
+                  [36m<th[39m
+                    [33mclass[39m=[32m"border-b border-neutral-200 p-3"[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0mРесурс (лимит)[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mclass[39m=[32m"border-b border-neutral-200 p-3"[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0mВыдано[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mclass[39m=[32m"border-b border-neutral-200 p-3"[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0mИспользовано[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mclass[39m=[32m"border-b border-neutral-200 p-3"[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0mДоступно[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mclass[39m=[32m"border-b border-neutral-200 p-3"[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0mИсточник[0m
+                  [36m</th>[39m
+                [36m</tr>[39m
+              [36m</thead>[39m
+              [36m<tbody>[39m
+                [36m<tr>[39m
+                  [36m<th[39m
+                    [33mclass[39m=[32m"border-b border-neutral-200 p-3 font-medium"[39m
+                    [33mscope[39m=[32m"row"[39m
+                  [36m>[39m
+                    [0mВычислительный бюджет, CU[0m
+                  [36m</th>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"border-b border-neutral-200 p-3"[39m
+                  [36m>[39m
+                    [0m9007199254740993,000001[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"border-b border-neutral-200 p-3"[39m
+                  [36m>[39m
+                    [0m0,000001[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"border-b border-neutral-200 p-3"[39m
+                  [36m>[39m
+                    [0m0[0m
+                    [36m<small[39m
+                      [33mclass[39m=[32m"block"[39m
+                    [36m>[39m
+                      [0mОграничено общим ресурсом[0m
+                    [36m</small>[39m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"border-b border-neutral-200 p-3"[39m
+                  [36m>[39m
+                    [0mЛичный пробный период[0m
+                  [36m</td>[39m
+                [36m</tr>[39m
+                [36m<tr>[39m
+                  [36m<th[39m
+                    [33mclass[39m=[32m"border-b border-neutral-200 p-3 font-medium"[39m
+                    [33mscope[39m=[32m"row"[39m
+                  [36m>[39m
+                    [0mНаучные исследования[0m
+                  [36m</th>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"border-b border-neutral-200 p-3"[39m
+                  [36m>[39m
+                    [0m10[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"border-b border-neutral-200 p-3"[39m
+                  [36m>[39m
+                    [0m1[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"border-b border-neutral-200 p-3"[39m
+                  [36m>[39m
+                    [0m9[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"border-b border-neutral-200 p-3"[39m
+                  [36m>[39m
+                    [0mЛичный пробный период[0m
+                  [36m</td>[39m
+                ...
+
+      135 |   await screen.findByRole("table",{name:"Ресурсы аккаунта"});
+      136 |   await act(async()=>{remaining=[];finish({run_id:deletionRow.run_id,deleted:true,quota_refunded:false});});
+    > 137 |   await screen.findByText("Исследований не найдено.");
+          |                ^
+      138 |   expect(runs.researchWorkspaceCommand).toHaveBeenCalledTimes(1);
+      139 | });
+      140 |
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (packages/ui/components/pa08-admin-research.test.tsx:137:16)
+
+FAIL packages/ui/components/pa05-runs.test.tsx (6.324 s)
+  ● a rejected delete stays in its visible confirmation with the server reason
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "dialog" and name "Удаление исследования"
+
+    Here are the accessible roles:
+
+      region:
+
+      Name "Исследования аккаунта":
+      [36m<section[39m
+        [33maria-label[39m=[32m"Исследования аккаунта"[39m
+        [33mclass[39m=[32m"min-w-0 space-y-3 border-t border-neutral-200 pt-4"[39m
+      [36m/>[39m
+
+      Name "Прокрутка списка исследований":
+      [36m<div[39m
+        [33maria-label[39m=[32m"Прокрутка списка исследований"[39m
+        [33mclass[39m=[32m"max-w-full overflow-x-auto rounded border border-neutral-200"[39m
+        [33mrole[39m=[32m"region"[39m
+        [33mtabindex[39m=[32m"0"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      heading:
+
+      Name "Исследования аккаунта":
+      [36m<h2[39m
+        [33mclass[39m=[32m"text-lg font-semibold"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      paragraph:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"text-sm"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"text-xs text-neutral-600"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      combobox:
+
+      Name "Статус исследования":
+      [36m<select[39m
+        [33maria-label[39m=[32m"Статус исследования"[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      option:
+
+      Name "Все статусы":
+      [36m<option[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "В работе":
+      [36m<option[39m
+        [33mvalue[39m=[32m"active"[39m
+      [36m/>[39m
+
+      Name "Приостановлено":
+      [36m<option[39m
+        [33mvalue[39m=[32m"paused"[39m
+      [36m/>[39m
+
+      Name "Завершено":
+      [36m<option[39m
+        [33mvalue[39m=[32m"completed"[39m
+      [36m/>[39m
+
+      Name "Оставлено":
+      [36m<option[39m
+        [33mvalue[39m=[32m"abandoned"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      button:
+
+      Name "Обновить исследования":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Восстановить из исходного файла":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Только просмотр":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Удалить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Восстановить из исходного файла":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Только просмотр":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Удалить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Восстановить из исходного файла":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Только просмотр":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Удалить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Восстановить из исходного файла":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Только просмотр":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Удалить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Восстановить из исходного файла":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Только просмотр":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Удалить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Восстановить из исходного файла":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Только просмотр":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Удалить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Восстановить из исходного файла":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Только просмотр":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Удалить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Восстановить из исходного файла":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Только просмотр":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Удалить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Восстановить из исходного файла":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Только просмотр":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Удалить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Восстановить из исходного файла":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Только просмотр":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Удалить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Восстановить из исходного файла":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Только просмотр":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Удалить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Восстановить из исходного файла":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Только просмотр":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Удалить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Восстановить из исходного файла":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Только просмотр":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Удалить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Восстановить из исходного файла":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Только просмотр":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Удалить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Восстановить из исходного файла":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Только просмотр":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Удалить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Восстановить из исходного файла":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Только просмотр":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Удалить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Восстановить из исходного файла":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Только просмотр":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Удалить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Восстановить из исходного файла":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Только просмотр":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Удалить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Восстановить из исходного файла":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Только просмотр":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Удалить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Восстановить из исходного файла":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Только просмотр":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      Name "Удалить исследование":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Предыдущая страница":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mdisabled[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "Следующая страница":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mdisabled[39m=[32m""[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      alert:
+
+      Name "":
+      [36m<p[39m
+        [33mrole[39m=[32m"alert"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      table:
+
+      Name "Исследования":
+      [36m<table[39m
+        [33maria-label[39m=[32m"Исследования"[39m
+        [33mclass[39m=[32m"w-full min-w-[960px] border-collapse text-left text-sm"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      rowgroup:
+
+      Name "":
+      [36m<thead[39m
+        [33mclass[39m=[32m"bg-neutral-100"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<tbody />[39m
+
+      --------------------------------------------------
+      row:
+
+      Name "Исследование Цель / этап Даты UTC Статус / автор Рабочие данные Действия":
+      [36m<tr />[39m
+
+      Name "saved.csv legacy-blocked-0 value Этап не определён; уточняется при открытии Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC Приостановлено psx-safe Исходник найден; итоговый допуск проверяется при восстановлении Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<tr />[39m
+
+      Name "saved.csv legacy-blocked-1 value Этап не определён; уточняется при открытии Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC Приостановлено psx-safe Исходник найден; итоговый допуск проверяется при восстановлении Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<tr />[39m
+
+      Name "saved.csv legacy-blocked-2 value Этап не определён; уточняется при открытии Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC Приостановлено psx-safe Исходник найден; итоговый допуск проверяется при восстановлении Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<tr />[39m
+
+      Name "saved.csv legacy-blocked-3 value Этап не определён; уточняется при открытии Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC Приостановлено psx-safe Исходник найден; итоговый допуск проверяется при восстановлении Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<tr />[39m
+
+      Name "saved.csv legacy-blocked-4 value Этап не определён; уточняется при открытии Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC Приостановлено psx-safe Исходник найден; итоговый допуск проверяется при восстановлении Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<tr />[39m
+
+      Name "saved.csv legacy-blocked-5 value Этап не определён; уточняется при открытии Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC Приостановлено psx-safe Исходник найден; итоговый допуск проверяется при восстановлении Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<tr />[39m
+
+      Name "saved.csv legacy-blocked-6 value Этап не определён; уточняется при открытии Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC Приостановлено psx-safe Исходник найден; итоговый допуск проверяется при восстановлении Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<tr />[39m
+
+      Name "saved.csv legacy-blocked-7 value Этап не определён; уточняется при открытии Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC Приостановлено psx-safe Исходник найден; итоговый допуск проверяется при восстановлении Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<tr />[39m
+
+      Name "saved.csv legacy-blocked-8 value Этап не определён; уточняется при открытии Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC Приостановлено psx-safe Исходник найден; итоговый допуск проверяется при восстановлении Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<tr />[39m
+
+      Name "saved.csv legacy-blocked-9 value Этап не определён; уточняется при открытии Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC Приостановлено psx-safe Исходник найден; итоговый допуск проверяется при восстановлении Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<tr />[39m
+
+      Name "saved.csv legacy-blocked-10 value Этап не определён; уточняется при открытии Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC Приостановлено psx-safe Исходник найден; итоговый допуск проверяется при восстановлении Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<tr />[39m
+
+      Name "saved.csv legacy-blocked-11 value Этап не определён; уточняется при открытии Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC Приостановлено psx-safe Исходник найден; итоговый допуск проверяется при восстановлении Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<tr />[39m
+
+      Name "saved.csv legacy-blocked-12 value Этап не определён; уточняется при открытии Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC Приостановлено psx-safe Исходник найден; итоговый допуск проверяется при восстановлении Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<tr />[39m
+
+      Name "saved.csv legacy-blocked-13 value Этап не определён; уточняется при открытии Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC Приостановлено psx-safe Исходник найден; итоговый допуск проверяется при восстановлении Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<tr />[39m
+
+      Name "saved.csv legacy-blocked-14 value Этап не определён; уточняется при открытии Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC Приостановлено psx-safe Исходник найден; итоговый допуск проверяется при восстановлении Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<tr />[39m
+
+      Name "saved.csv legacy-blocked-15 value Этап не определён; уточняется при открытии Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC Приостановлено psx-safe Исходник найден; итоговый допуск проверяется при восстановлении Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<tr />[39m
+
+      Name "saved.csv legacy-blocked-16 value Этап не определён; уточняется при открытии Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC Приостановлено psx-safe Исходник найден; итоговый допуск проверяется при восстановлении Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<tr />[39m
+
+      Name "saved.csv legacy-blocked-17 value Этап не определён; уточняется при открытии Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC Приостановлено psx-safe Исходник найден; итоговый допуск проверяется при восстановлении Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<tr />[39m
+
+      Name "saved.csv legacy-blocked-18 value Этап не определён; уточняется при открытии Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC Приостановлено psx-safe Исходник найден; итоговый допуск проверяется при восстановлении Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<tr />[39m
+
+      Name "saved.csv legacy-blocked-19 value Этап не определён; уточняется при открытии Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC Приостановлено psx-safe Исходник найден; итоговый допуск проверяется при восстановлении Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<tr />[39m
+
+      --------------------------------------------------
+      columnheader:
+
+      Name "Исследование":
+      [36m<th[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+        [33mscope[39m=[32m"col"[39m
+      [36m/>[39m
+
+      Name "Цель / этап":
+      [36m<th[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+        [33mscope[39m=[32m"col"[39m
+      [36m/>[39m
+
+      Name "Даты UTC":
+      [36m<th[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+        [33mscope[39m=[32m"col"[39m
+      [36m/>[39m
+
+      Name "Статус / автор":
+      [36m<th[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+        [33mscope[39m=[32m"col"[39m
+      [36m/>[39m
+
+      Name "Рабочие данные":
+      [36m<th[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+        [33mscope[39m=[32m"col"[39m
+      [36m/>[39m
+
+      Name "Действия":
+      [36m<th[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+        [33mscope[39m=[32m"col"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      rowheader:
+
+      Name "saved.csv legacy-blocked-0":
+      [36m<th[39m
+        [33mclass[39m=[32m"max-w-[240px] break-words border-b p-3 font-medium"[39m
+        [33mscope[39m=[32m"row"[39m
+      [36m/>[39m
+
+      Name "saved.csv legacy-blocked-1":
+      [36m<th[39m
+        [33mclass[39m=[32m"max-w-[240px] break-words border-b p-3 font-medium"[39m
+        [33mscope[39m=[32m"row"[39m
+      [36m/>[39m
+
+      Name "saved.csv legacy-blocked-2":
+      [36m<th[39m
+        [33mclass[39m=[32m"max-w-[240px] break-words border-b p-3 font-medium"[39m
+        [33mscope[39m=[32m"row"[39m
+      [36m/>[39m
+
+      Name "saved.csv legacy-blocked-3":
+      [36m<th[39m
+        [33mclass[39m=[32m"max-w-[240px] break-words border-b p-3 font-medium"[39m
+        [33mscope[39m=[32m"row"[39m
+      [36m/>[39m
+
+      Name "saved.csv legacy-blocked-4":
+      [36m<th[39m
+        [33mclass[39m=[32m"max-w-[240px] break-words border-b p-3 font-medium"[39m
+        [33mscope[39m=[32m"row"[39m
+      [36m/>[39m
+
+      Name "saved.csv legacy-blocked-5":
+      [36m<th[39m
+        [33mclass[39m=[32m"max-w-[240px] break-words border-b p-3 font-medium"[39m
+        [33mscope[39m=[32m"row"[39m
+      [36m/>[39m
+
+      Name "saved.csv legacy-blocked-6":
+      [36m<th[39m
+        [33mclass[39m=[32m"max-w-[240px] break-words border-b p-3 font-medium"[39m
+        [33mscope[39m=[32m"row"[39m
+      [36m/>[39m
+
+      Name "saved.csv legacy-blocked-7":
+      [36m<th[39m
+        [33mclass[39m=[32m"max-w-[240px] break-words border-b p-3 font-medium"[39m
+        [33mscope[39m=[32m"row"[39m
+      [36m/>[39m
+
+      Name "saved.csv legacy-blocked-8":
+      [36m<th[39m
+        [33mclass[39m=[32m"max-w-[240px] break-words border-b p-3 font-medium"[39m
+        [33mscope[39m=[32m"row"[39m
+      [36m/>[39m
+
+      Name "saved.csv legacy-blocked-9":
+      [36m<th[39m
+        [33mclass[39m=[32m"max-w-[240px] break-words border-b p-3 font-medium"[39m
+        [33mscope[39m=[32m"row"[39m
+      [36m/>[39m
+
+      Name "saved.csv legacy-blocked-10":
+      [36m<th[39m
+        [33mclass[39m=[32m"max-w-[240px] break-words border-b p-3 font-medium"[39m
+        [33mscope[39m=[32m"row"[39m
+      [36m/>[39m
+
+      Name "saved.csv legacy-blocked-11":
+      [36m<th[39m
+        [33mclass[39m=[32m"max-w-[240px] break-words border-b p-3 font-medium"[39m
+        [33mscope[39m=[32m"row"[39m
+      [36m/>[39m
+
+      Name "saved.csv legacy-blocked-12":
+      [36m<th[39m
+        [33mclass[39m=[32m"max-w-[240px] break-words border-b p-3 font-medium"[39m
+        [33mscope[39m=[32m"row"[39m
+      [36m/>[39m
+
+      Name "saved.csv legacy-blocked-13":
+      [36m<th[39m
+        [33mclass[39m=[32m"max-w-[240px] break-words border-b p-3 font-medium"[39m
+        [33mscope[39m=[32m"row"[39m
+      [36m/>[39m
+
+      Name "saved.csv legacy-blocked-14":
+      [36m<th[39m
+        [33mclass[39m=[32m"max-w-[240px] break-words border-b p-3 font-medium"[39m
+        [33mscope[39m=[32m"row"[39m
+      [36m/>[39m
+
+      Name "saved.csv legacy-blocked-15":
+      [36m<th[39m
+        [33mclass[39m=[32m"max-w-[240px] break-words border-b p-3 font-medium"[39m
+        [33mscope[39m=[32m"row"[39m
+      [36m/>[39m
+
+      Name "saved.csv legacy-blocked-16":
+      [36m<th[39m
+        [33mclass[39m=[32m"max-w-[240px] break-words border-b p-3 font-medium"[39m
+        [33mscope[39m=[32m"row"[39m
+      [36m/>[39m
+
+      Name "saved.csv legacy-blocked-17":
+      [36m<th[39m
+        [33mclass[39m=[32m"max-w-[240px] break-words border-b p-3 font-medium"[39m
+        [33mscope[39m=[32m"row"[39m
+      [36m/>[39m
+
+      Name "saved.csv legacy-blocked-18":
+      [36m<th[39m
+        [33mclass[39m=[32m"max-w-[240px] break-words border-b p-3 font-medium"[39m
+        [33mscope[39m=[32m"row"[39m
+      [36m/>[39m
+
+      Name "saved.csv legacy-blocked-19":
+      [36m<th[39m
+        [33mclass[39m=[32m"max-w-[240px] break-words border-b p-3 font-medium"[39m
+        [33mscope[39m=[32m"row"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      cell:
+
+      Name "value Этап не определён; уточняется при открытии":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Приостановлено psx-safe":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Исходник найден; итоговый допуск проверяется при восстановлении":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<td[39m
+        [33mclass[39m=[32m"min-w-[220px] space-y-2 border-b p-3"[39m
+      [36m/>[39m
+
+      Name "value Этап не определён; уточняется при открытии":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Приостановлено psx-safe":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Исходник найден; итоговый допуск проверяется при восстановлении":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<td[39m
+        [33mclass[39m=[32m"min-w-[220px] space-y-2 border-b p-3"[39m
+      [36m/>[39m
+
+      Name "value Этап не определён; уточняется при открытии":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Приостановлено psx-safe":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Исходник найден; итоговый допуск проверяется при восстановлении":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<td[39m
+        [33mclass[39m=[32m"min-w-[220px] space-y-2 border-b p-3"[39m
+      [36m/>[39m
+
+      Name "value Этап не определён; уточняется при открытии":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Приостановлено psx-safe":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Исходник найден; итоговый допуск проверяется при восстановлении":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<td[39m
+        [33mclass[39m=[32m"min-w-[220px] space-y-2 border-b p-3"[39m
+      [36m/>[39m
+
+      Name "value Этап не определён; уточняется при открытии":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Приостановлено psx-safe":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Исходник найден; итоговый допуск проверяется при восстановлении":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<td[39m
+        [33mclass[39m=[32m"min-w-[220px] space-y-2 border-b p-3"[39m
+      [36m/>[39m
+
+      Name "value Этап не определён; уточняется при открытии":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Приостановлено psx-safe":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Исходник найден; итоговый допуск проверяется при восстановлении":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<td[39m
+        [33mclass[39m=[32m"min-w-[220px] space-y-2 border-b p-3"[39m
+      [36m/>[39m
+
+      Name "value Этап не определён; уточняется при открытии":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Приостановлено psx-safe":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Исходник найден; итоговый допуск проверяется при восстановлении":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<td[39m
+        [33mclass[39m=[32m"min-w-[220px] space-y-2 border-b p-3"[39m
+      [36m/>[39m
+
+      Name "value Этап не определён; уточняется при открытии":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Приостановлено psx-safe":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Исходник найден; итоговый допуск проверяется при восстановлении":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<td[39m
+        [33mclass[39m=[32m"min-w-[220px] space-y-2 border-b p-3"[39m
+      [36m/>[39m
+
+      Name "value Этап не определён; уточняется при открытии":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Приостановлено psx-safe":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Исходник найден; итоговый допуск проверяется при восстановлении":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<td[39m
+        [33mclass[39m=[32m"min-w-[220px] space-y-2 border-b p-3"[39m
+      [36m/>[39m
+
+      Name "value Этап не определён; уточняется при открытии":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Приостановлено psx-safe":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Исходник найден; итоговый допуск проверяется при восстановлении":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<td[39m
+        [33mclass[39m=[32m"min-w-[220px] space-y-2 border-b p-3"[39m
+      [36m/>[39m
+
+      Name "value Этап не определён; уточняется при открытии":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Приостановлено psx-safe":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Исходник найден; итоговый допуск проверяется при восстановлении":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<td[39m
+        [33mclass[39m=[32m"min-w-[220px] space-y-2 border-b p-3"[39m
+      [36m/>[39m
+
+      Name "value Этап не определён; уточняется при открытии":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Приостановлено psx-safe":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Исходник найден; итоговый допуск проверяется при восстановлении":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<td[39m
+        [33mclass[39m=[32m"min-w-[220px] space-y-2 border-b p-3"[39m
+      [36m/>[39m
+
+      Name "value Этап не определён; уточняется при открытии":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Приостановлено psx-safe":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Исходник найден; итоговый допуск проверяется при восстановлении":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<td[39m
+        [33mclass[39m=[32m"min-w-[220px] space-y-2 border-b p-3"[39m
+      [36m/>[39m
+
+      Name "value Этап не определён; уточняется при открытии":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Приостановлено psx-safe":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Исходник найден; итоговый допуск проверяется при восстановлении":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<td[39m
+        [33mclass[39m=[32m"min-w-[220px] space-y-2 border-b p-3"[39m
+      [36m/>[39m
+
+      Name "value Этап не определён; уточняется при открытии":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Приостановлено psx-safe":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Исходник найден; итоговый допуск проверяется при восстановлении":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<td[39m
+        [33mclass[39m=[32m"min-w-[220px] space-y-2 border-b p-3"[39m
+      [36m/>[39m
+
+      Name "value Этап не определён; уточняется при открытии":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Приостановлено psx-safe":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Исходник найден; итоговый допуск проверяется при восстановлении":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<td[39m
+        [33mclass[39m=[32m"min-w-[220px] space-y-2 border-b p-3"[39m
+      [36m/>[39m
+
+      Name "value Этап не определён; уточняется при открытии":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Приостановлено psx-safe":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Исходник найден; итоговый допуск проверяется при восстановлении":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<td[39m
+        [33mclass[39m=[32m"min-w-[220px] space-y-2 border-b p-3"[39m
+      [36m/>[39m
+
+      Name "value Этап не определён; уточняется при открытии":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Приостановлено psx-safe":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Исходник найден; итоговый допуск проверяется при восстановлении":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<td[39m
+        [33mclass[39m=[32m"min-w-[220px] space-y-2 border-b p-3"[39m
+      [36m/>[39m
+
+      Name "value Этап не определён; уточняется при открытии":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Приостановлено psx-safe":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Исходник найден; итоговый допуск проверяется при восстановлении":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<td[39m
+        [33mclass[39m=[32m"min-w-[220px] space-y-2 border-b p-3"[39m
+      [36m/>[39m
+
+      Name "value Этап не определён; уточняется при открытии":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Создано: 24.12.2026, 09:00:00 UTC Последнее действие: 24.12.2026, 09:01:00 UTC":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Приостановлено psx-safe":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Исходник найден; итоговый допуск проверяется при восстановлении":
+      [36m<td[39m
+        [33mclass[39m=[32m"border-b p-3"[39m
+      [36m/>[39m
+
+      Name "Продолжить исследование Восстановить из исходного файла Только просмотр Удалить исследование":
+      [36m<td[39m
+        [33mclass[39m=[32m"min-w-[220px] space-y-2 border-b p-3"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Исследования аккаунта"[39m
+          [33mclass[39m=[32m"min-w-0 space-y-3 border-t border-neutral-200 pt-4"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"text-lg font-semibold"[39m
+          [36m>[39m
+            [0mИсследования аккаунта[0m
+          [36m</h2>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-sm"[39m
+          [36m>[39m
+            [0mИсследования выбранного аккаунта.[0m
+            [0m [0m
+            [0mПауза не останавливает worker и не возвращает CU. Общий срок хранения run не задан; доступ зависит от действующих прав и наличия исходника.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-wrap items-center gap-3"[39m
+          [36m>[39m
+            [36m<label>[39m
+              [0mСтатус исследования[0m
+              [0m [0m
+              [36m<select[39m
+                [33maria-label[39m=[32m"Статус исследования"[39m
+                [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+              [36m>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m>[39m
+                  [0mВсе статусы[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"active"[39m
+                [36m>[39m
+                  [0mВ работе[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"paused"[39m
+                [36m>[39m
+                  [0mПриостановлено[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"completed"[39m
+                [36m>[39m
+                  [0mЗавершено[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"abandoned"[39m
+                [36m>[39m
+                  [0mОставлено[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+            [36m>[39m
+              [0mОбновить исследования[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"space-y-2"[39m
+            [33mtabindex[39m=[32m"-1"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mrole[39m=[32m"alert"[39m
+            [36m>[39m
+              [0mЕсть выполняющиеся или неподтверждённые задания.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-xs text-neutral-600"[39m
+          [36m>[39m
+            [0mСписок обновлён: [0m
+            [0m24.12.2026, 09:01:00 UTC[0m
+            [0m. Проверка файлов не атомарна с ресурсным snapshot.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Прокрутка списка исследований"[39m
+            [33mclass[39m=[32m"max-w-full overflow-x-auto rounded border border-neutral-200"[39m
+            [33mrole[39m=[32m"region"[39m
+            [33mtabindex[39m=[32m"0"[39m
+          [36m>[39m
+            [36m<table[39m
+              [33maria-label[39m=[32m"Исследования"[39m
+              [33mclass[39m=[32m"w-full min-w-[960px] border-collapse text-left text-sm"[39m
+            [36m>[39m
+              [36m<thead[39m
+                [33mclass[39m=[32m"bg-neutral-100"[39m
+              [36m>[39m
+                [36m<tr>[39m
+                  [36m<th[39m
+                    [33mclass[39m=[32m"border-b p-3"[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0mИсследование[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mclass[39m=[32m"border-b p-3"[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0mЦель / этап[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mclass[39m=[32m"border-b p-3"[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0mДаты UTC[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mclass[39m=[32m"border-b p-3"[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0mСтатус / автор[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mclass[39m=[32m"border-b p-3"[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0mРабочие данные[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mclass[39m=[32m"border-b p-3"[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0mДействия[0m
+                  [36m</th>[39m
+                [36m</tr>[39m
+              [36m</thead>[39m
+              [36m<tbody>[39m
+                [36m<tr>[39m
+                  [36m<th[39m
+                    [33mclass[39m=[32m"max-w-[240px] break-words border-b p-3 font-medium"[39m
+                    [33mscope[39m=[32m"row"[39m
+                  [36m>[39m
+                    [36m<span>[39m
+                      [0msaved.csv[0m
+                    [36m</span>[39m
+                    [36m<small[39m
+                      [33mclass[39m=[32m"block break-all font-normal"[39m
+                    [36m>[39m
+                      [0mlegacy-blocked-0[0m
+                    [36m</small>[39m
+                  [36m</th>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"border-b p-3"[39m
+                  [36m>[39m
+                    [0mvalue[0m
+                    [36m<small[39m
+                      [33mclass[39m=[32m"block"[39m
+                    [36m>[39m
+                      [0mЭтап не определён; уточняется при открытии[0m
+                    [36m</small>[39m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"border-b p-3"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"block"[39m
+                    [36m>[39m
+                      [0mСоздано: [0m
+                      [0m24.12.2026, 09:00:00 UTC[0m
+                    [36m</span>[39m
+                    [0mПоследнее действие: [0m
+                    [0m24.12.2026, 09:01:00 UTC[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"border-b p-3"[39m
+                  [36m>[39m
+                    [0mПриостановлено[0m
+                    [36m<small[39m
+                      [33mclass[39m=[32m"block break-all"[39m
+                    [36m>[39m
+                      [0mpsx-safe[0m
+                    [36m</small>[39m
+                  [36m</td>[39m
+     ...
+
+      325 |   fireEvent.click(await screen.findByRole("button",{name:"Подтвердить удаление"}));
+      326 |   const alert=await screen.findByRole("alert");
+    > 327 |   const dialog=screen.getByRole("dialog",{name:"Удаление исследования"});
+          |                       ^
+      328 |   expect(dialog).toContainElement(alert);
+      329 |   expect(alert).toHaveTextContent(message);
+      330 |   expect(screen.getAllByText("saved.csv")).toHaveLength(20);
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (packages/ui/components/pa05-runs.test.tsx:327:23)
+
+Test Suites: 2 failed, 2 total
+Tests:       3 failed, 23 passed, 26 total
+Snapshots:   0 total
+Time:        15.89 s
+Ran all test suites within paths "packages/ui/components/pa08-admin-research.test.tsx", "packages/ui/components/pa05-runs.test.tsx".
