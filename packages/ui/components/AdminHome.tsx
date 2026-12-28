@@ -12,11 +12,7 @@
 // здесь -- только навигация по разделам, никаких проверок доступа
 // (UI не заменяет backend enforcement; admission -- UI-навигация).
 //
-// ADMIN-BANNER-RESOURCES (10.12.2026): четвёртый баннер «Ресурсы в
-// продакшн» -> /admin/resources. Сетка md:grid-cols-2: 4-й элемент
-// потока SECTIONS занимает (второй ряд, второе место). Дизайн -- общий
-// шаблон карточки ниже; тёмная тема -- .dark-ревизия токенов
-// (globals.css §6.1), одинаково применимая ко всем четырём баннерам.
+// PA-08: six navigation cards, three columns on desktop, one on narrow screens.
 
 const SECTIONS: ReadonlyArray<{
   href: string;
@@ -47,12 +43,22 @@ const SECTIONS: ReadonlyArray<{
     description:
       "Квоты аккаунтов — строки, API-вызовы, исследования, параллельность, promotional CU; безлимитный INTERNAL-аккаунт; применение с основанием и подтверждением receipt.",
   },
+  {
+    href: "/admin/research",
+    title: "Исследования админа",
+    description: "Ресурсы, сроки доступа и сессии, сохранённые исследования текущего рабочего аккаунта и продолжение работы.",
+  },
+  {
+    href: "/account",
+    title: "Аккаунт и команда",
+    description: "Выбор рабочего аккаунта, участники, приглашения и управление командой в пределах ваших прав.",
+  },
 ];
 
 export function AdminHome() {
   return (
     <section
-      className="mx-auto max-w-3xl space-y-4 p-6"
+      className="mx-auto max-w-5xl space-y-4 p-6"
       aria-label="Панель администрирования"
     >
       <header>
@@ -65,7 +71,7 @@ export function AdminHome() {
           запросе.
         </p>
       </header>
-      <ul className="grid gap-3 md:grid-cols-2">
+      <ul className="grid gap-3 md:grid-cols-3">
         {SECTIONS.map((section) => (
           <li key={section.href}>
             <a

@@ -1,0 +1,1 @@
+PASS: worklog16 original prefix unchanged; entry once; BOM/CRLF/idempotence/invalid/missing

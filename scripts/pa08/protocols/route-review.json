@@ -1,0 +1,15 @@
+{
+  "base": "ca0c4c790151f8715ec39af03272108f5d505083",
+  "added": [
+    "page:embedded:/admin/research",
+    "page:standalone:/admin/research"
+  ],
+  "removed": [],
+  "old_entries_byte_semantics_equal": true,
+  "api_routes": 298,
+  "registry_bindings": 302,
+  "inventory_entries": 694,
+  "arp08_previous_inventory_pin": "15ef0bdb0592005b34669fcaa33f5b6de2dd479a4789a847e52021ebc7ca44b4",
+  "arp08_inventory_pin": "fd40d3c700857c6b0ffb53ae005b8d14cdd42fff6f99389eecccd405c031bd02",
+  "arp08_sql_wire_unchanged": true
+}

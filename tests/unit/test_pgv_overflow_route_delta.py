@@ -36,6 +36,7 @@ def documents():
         "api:DELETE:/v1/progress/runs/{run_id}",
         )
     ]
+    additions += [dict(id=f"page:{shell}:/admin/research", kind="page", method="GET", path="/admin/research") for shell in ("standalone", "embedded")]
     return {"entries": [shared]}, {"entries": [copy.deepcopy(shared), *additions]}
 
 

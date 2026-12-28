@@ -1,0 +1,99 @@
+{
+  "passed": true,
+  "synthetic_first_party": true,
+  "native_authority_separate": true,
+  "cases": [
+    {
+      "shell": "standalone",
+      "width": 320,
+      "theme": "light",
+      "passed": true
+    },
+    {
+      "shell": "standalone",
+      "width": 320,
+      "theme": "dark",
+      "passed": true
+    },
+    {
+      "shell": "standalone",
+      "width": 768,
+      "theme": "light",
+      "passed": true
+    },
+    {
+      "shell": "standalone",
+      "width": 768,
+      "theme": "dark",
+      "passed": true
+    },
+    {
+      "shell": "standalone",
+      "width": 1440,
+      "theme": "light",
+      "passed": true
+    },
+    {
+      "shell": "standalone",
+      "width": 1440,
+      "theme": "dark",
+      "passed": true
+    },
+    {
+      "shell": "standalone",
+      "role": "external_user",
+      "passed": true
+    },
+    {
+      "shell": "standalone",
+      "role": "internal_analyst",
+      "passed": true
+    },
+    {
+      "shell": "embedded",
+      "width": 320,
+      "theme": "light",
+      "passed": true
+    },
+    {
+      "shell": "embedded",
+      "width": 320,
+      "theme": "dark",
+      "passed": true
+    },
+    {
+      "shell": "embedded",
+      "width": 768,
+      "theme": "light",
+      "passed": true
+    },
+    {
+      "shell": "embedded",
+      "width": 768,
+      "theme": "dark",
+      "passed": true
+    },
+    {
+      "shell": "embedded",
+      "width": 1440,
+      "theme": "light",
+      "passed": true
+    },
+    {
+      "shell": "embedded",
+      "width": 1440,
+      "theme": "dark",
+      "passed": true
+    },
+    {
+      "shell": "embedded",
+      "role": "external_user",
+      "passed": true
+    },
+    {
+      "shell": "embedded",
+      "role": "internal_analyst",
+      "passed": true
+    }
+  ]
+}

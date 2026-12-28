@@ -1,0 +1,9 @@
+PA-08 final gate summary. Full outputs: gates-initial.txt and gates-recheck.txt.
+The latter supersedes the initial two route-check failures after the ARP08 fingerprint refresh.
+
+--- admin-resources: PASS
+--- auth06: PASS
+--- auth07: PASS
+--- auth19: PASS
+--- personal-account: PASS
+--- pgv-png-overflow: PASS

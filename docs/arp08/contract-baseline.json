@@ -2339,5 +2339,5 @@
     "0040_admin_personal_access.sql": "eea0bdee0074e69fd170c81fc6614cbb36ce5a631324a3166dcf40a714c90c9f",
     "0041_research_workspaces.sql": "e73c55600ba37bc0ad2ea699479cc2aee2a163efdf8a0f7897d88468b9ce20bf"
   },
-  "inventory_entries_sha256": "15ef0bdb0592005b34669fcaa33f5b6de2dd479a4789a847e52021ebc7ca44b4"
+  "inventory_entries_sha256": "fd40d3c700857c6b0ffb53ae005b8d14cdd42fff6f99389eecccd405c031bd02"
 }

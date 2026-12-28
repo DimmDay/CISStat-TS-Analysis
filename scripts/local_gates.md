@@ -1,3 +1,27 @@
+# PA-08 — исследования администратора (28.12.2026)
+
+База ca0c4c790151f8715ec39af03272108f5d505083. Ровно две новые UI-страницы
+/admin/research (standalone/embedded); API остаётся 298, bindings 302,
+entries 694. Closed route-delta lists и ARP08 entries pin обновлены явно;
+SQL/wire/API registry/proxy без изменений. Новых ENV/миграций нет.
+
+Существующий auth19 unit/native автоматически включает test_auth19_pa08_admin.py,
+Jest — pa08-admin-research.test.tsx и обновлённый AdminHome.test.tsx.
+Локальные targeted gates: auth19, auth06, auth07, personal-account,
+admin-resources, pgv-png-overflow и auth00. Общий полный local_gates/CI
+сохраняется. AUTH00 до commit проверяет явно подготовленный INDEX:
+`git add --pathspec-from-file=scripts/pa08/files.txt`, затем
+`python scripts/local_gates.py --only auth00 --skip-install --staging-manifest scripts/pa08/files.txt`.
+
+Дополнительно: `python scripts/pa08/run_postgres.py` (необязательный pgserver,
+только свежий loopback PostgreSQL, 2 обязательных ADMIN/MFA HTTP сценария без skips).
+Браузер: обе Next builds, затем CISSTAT_TEST_CHROMIUM_PATH на локальный Chromium
+и `node scripts/pa08/verify_ui.cjs`. Synthetic first-party browser fixtures не
+заменяют реальный AuthN/SQL тест. Проверки в scripts/pa08/protocols/.
+
+Worklog16 дополняется через `python scripts/pa08/append_worklog.py`.
+VM — согласованный релиз трёх образов по docs/pa08/vm-release.md, после CI.
+
 # PA-07 CIFIX — worklog16 и полный вывод гейтов (28.12.2026)
 
 Журнал проекта ведётся в worklog/worklog16.md. Удалена ошибочная ссылка

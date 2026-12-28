@@ -1,19 +1,4 @@
-// packages/ui/components/AdminHome.test.tsx
-//
-// ADMIN-BANNER-RESOURCES (10.12.2026): четвёртый тематический баннер
-// лендинга /admin. Постановка тимлида: сетка 2x2 -- второй ряд, второе
-// место; дизайн -- по шаблону страницы (те же token-классы, что у трёх
-// существующих баннеров: тёмная тема обеспечивается .dark-ревизией
-// токенов globals.css §6.1 и применяется одинаково к старым и новому
-// баннеру); заголовок «Ресурсы в продакшн»; ссылка /admin/resources.
-//
-// Оракулы на СВОИХ данных: компонент рендерится без сети/сессии
-// (навигация по разделам, AdminGate -- отдельный suite AdminGate.test.tsx).
-//
-// Размещение «второй ряд, второе место»: сетка md:grid-cols-2, поток
-// элементов -- 4-й по порядку SECTIONS занимает ячейку (row 2, col 2).
-// jsdom не выполняет CSS-layout, поэтому оракул -- класс сетки +
-// порядок ссылок; рендер-приёмка на production-сборке в чате/журнале.
+// PA-08: common card design and preserved destinations in a desktop 2x3 grid.
 
 import "@testing-library/jest-dom";
 import { render } from "@testing-library/react";
@@ -24,11 +9,13 @@ const EXPECTED_HREFS = [
   "/admin/progress",
   "/admin/logs",
   "/admin/resources",
+  "/admin/research",
+  "/account",
 ] as const;
 
 function bannerLinks() {
   const links = Array.from(
-    document.querySelectorAll<HTMLAnchorElement>("a[href^='/admin/']"),
+    document.querySelectorAll<HTMLAnchorElement>("ul a[href]"),
   );
   return links.filter((a) => a.getAttribute("href") !== "/admin");
 }
@@ -38,27 +25,26 @@ describe("AdminHome banners", () => {
     render(<AdminHome />);
   });
 
-  test("сетка баннеров -- md:grid-cols-2 (2x2 при четырёх элементах)", () => {
+  test("сетка баннеров -- md:grid-cols-3 (2x3 при шести элементах)", () => {
     const grid = document.querySelector("ul");
     expect(grid).not.toBeNull();
     expect(grid!.className).toContain("grid");
-    expect(grid!.className).toContain("md:grid-cols-2");
+    expect(grid!.className).toContain("md:grid-cols-3");
   });
 
-  test("четыре баннера в порядке сетки 2x2: ресурсы -- второй ряд, второе место", () => {
+  test("шесть баннеров в порядке сетки 2x3: ресурсы -- второй ряд, первое место", () => {
     const links = bannerLinks();
-    expect(links).toHaveLength(4);
+    expect(links).toHaveLength(6);
     expect(links.map((a) => a.getAttribute("href"))).toEqual(
       EXPECTED_HREFS,
     );
-    // 4-й элемент потока при двух колонках = (row 2, col 2) -- последнее
-    // место сетки; он же -- последний <li> списка.
+    // Existing resources keep their fourth position; PA-08 appends two cards.
     const grid = document.querySelector("ul")!;
     const items = Array.from(grid.querySelectorAll(":scope > li"));
-    expect(items).toHaveLength(4);
-    const lastItemLink = items[3].querySelector("a");
-    expect(lastItemLink).not.toBeNull();
-    expect(lastItemLink!.getAttribute("href")).toBe("/admin/resources");
+    expect(items).toHaveLength(6);
+    const resourceItemLink = items[3].querySelector("a");
+    expect(resourceItemLink).not.toBeNull();
+    expect(resourceItemLink!.getAttribute("href")).toBe("/admin/resources");
   });
 
   test("первые три баннера без изменений (href и заголовки)", () => {
@@ -103,10 +89,10 @@ describe("AdminHome banners", () => {
     expect(description).toContain("основанием");
   });
 
-  test("дизайн баннера -- по шаблону: все четыре баннера в одном классе-шаблоне", () => {
+  test("дизайн баннера -- по шаблону: все шесть баннеров в одном классе-шаблоне", () => {
     const links = bannerLinks();
     const classes = links.map((a) => a.className);
-    expect(links).toHaveLength(4);
+    expect(links).toHaveLength(6);
     // Единый шаблон карточки-баннера: обычный шаблон страницы, тёмная
     // тема -- через общие token-классы (bg-white/text-neutral-*/border).
     for (const cls of classes) {

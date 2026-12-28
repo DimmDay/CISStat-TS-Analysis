@@ -1,0 +1,351 @@
+{
+  "schema": "cisstat.task-patch/2",
+  "task": "PA-08 Administrator research cabinet",
+  "base_commit": "ca0c4c790151f8715ec39af03272108f5d505083",
+  "manifest_excludes_itself": true,
+  "api_delta": [],
+  "ui_page_delta": [
+    "page:embedded:/admin/research",
+    "page:standalone:/admin/research"
+  ],
+  "operator_owned_files": {
+    "worklog/worklog16.md": {
+      "included_in_zip": false,
+      "update": "append-only",
+      "helper": "scripts/pa08/append_worklog.py",
+      "entry": "docs/pa08/worklog16_entry.md"
+    }
+  },
+  "files": [
+    {
+      "path": "apps/embedded/app/admin/research/page.tsx",
+      "base_sha256": null,
+      "sha256": "3584dbedc9574d85c2c46dc18263de7db2da0fb880d630539f42d42cfe1a9af7",
+      "bytes": 499
+    },
+    {
+      "path": "apps/standalone/app/admin/research/page.tsx",
+      "base_sha256": null,
+      "sha256": "3584dbedc9574d85c2c46dc18263de7db2da0fb880d630539f42d42cfe1a9af7",
+      "bytes": 499
+    },
+    {
+      "path": "docs/arp08/contract-baseline.json",
+      "base_sha256": "2d0d7100ebed4c5e2ccf2b3b2d569ccc0f4ee5fb9fd44e49a4945fffaf149aaf",
+      "sha256": "21db79ce82ae853bdce10185716ff90ae37621c27f938ca83a966aface311ee9",
+      "bytes": 65272
+    },
+    {
+      "path": "docs/auth00/inventory.json",
+      "base_sha256": "201e7cb1771a46c4b7c69314040c06b9db917972090ba31b012b285f898f25f7",
+      "sha256": "a9cf97fa1003893a65e7f6953359c61e1229c87190d69891cb0a00f137650f5f",
+      "bytes": 813944
+    },
+    {
+      "path": "docs/auth00/inventory.md",
+      "base_sha256": "32e5f94ef06f26851b2a697b4365fd4bfa5098bcd3150383a084f7c4d8597fb8",
+      "sha256": "7141471ec77d046d7c4f01ba1133f321bbc439c8413ce3c9ee481500f91cafbb",
+      "bytes": 156311
+    },
+    {
+      "path": "docs/auth00/policy_review.json",
+      "base_sha256": "aa6fb9e4c7dbe43b3d9cc2ce8bf412a1fb5bc189f3b558334c042500b0610b78",
+      "sha256": "bc1c5bedb1e42a89d4ba9cb9d236cc13737314086e235e9cd44e0e48c7907ec4",
+      "bytes": 379353
+    },
+    {
+      "path": "docs/pa08/README.md",
+      "base_sha256": null,
+      "sha256": "f52adadee6f758f40a85f982ce6f33640545215aa5775911840e5a165db3300f",
+      "bytes": 6427
+    },
+    {
+      "path": "docs/pa08/design.md",
+      "base_sha256": null,
+      "sha256": "14908c35dbd9cff2f8715a16e09f2d9c074b40b040b90ef35f68762fcb66a50c",
+      "bytes": 6293
+    },
+    {
+      "path": "docs/pa08/validation.md",
+      "base_sha256": null,
+      "sha256": "d6edaa197a7a2dd0d7f628d4ef1fddfd3538ce07c5dd9b1fcebacfa5d04488bc",
+      "bytes": 6826
+    },
+    {
+      "path": "docs/pa08/vm-release.md",
+      "base_sha256": null,
+      "sha256": "cd920f40ad25a78908db82f502df0dd993f396ae3624e98493fa106618d63711",
+      "bytes": 23070
+    },
+    {
+      "path": "docs/pa08/worklog16_entry.md",
+      "base_sha256": null,
+      "sha256": "549af8ba800bf1de467746622567c6de3ed321bde3c5bbef817ce821e8562c22",
+      "bytes": 2445
+    },
+    {
+      "path": "packages/ui/components/AdminHome.test.tsx",
+      "base_sha256": "ea03e7cee8e2941bae3b200c61a0305c9c0a3cefc1b670ae217c80d1223da480",
+      "sha256": "2259bdb8ef6f632ca32852ba619fab83abae03730a6948099b2fda1480bbf1fe",
+      "bytes": 4663
+    },
+    {
+      "path": "packages/ui/components/AdminHome.tsx",
+      "base_sha256": "1ababcf10dc275b00096c908e91f06cd3140a70aab92d34731973b92e8fee0f9",
+      "sha256": "8a9be469cc250f68841a8c0a51b9afe0bbebf4a8e94b408486bcc9cb14522599",
+      "bytes": 4296
+    },
+    {
+      "path": "packages/ui/components/AdminResearchScreen.tsx",
+      "base_sha256": null,
+      "sha256": "49c41621824d336adb6a864089714c99ae1db5658448f10d12e75904609c3311",
+      "bytes": 5425
+    },
+    {
+      "path": "packages/ui/components/pa08-admin-research.test.tsx",
+      "base_sha256": null,
+      "sha256": "3b39ec27916f4e92c0cc9c611978e412263740b54a545aafc2b7983a958bf570",
+      "bytes": 6021
+    },
+    {
+      "path": "packages/ui/lib/authClient.ts",
+      "base_sha256": "e6050584ed0f20f9a4f1d94bac4bfc9b99653789269e0a8925083e37058424fb",
+      "sha256": "b649c6f65f8647a0f1a4200665bad8129032dde791370e98927b963a06c5150c",
+      "bytes": 7339
+    },
+    {
+      "path": "scripts/admin_resources/check_routes.py",
+      "base_sha256": "66d932be8df54f0aac15b3ffbf23446d40f038c40eb63f1c34fe2e8f721021ed",
+      "sha256": "196546089011b08ada0fe87c4f088713934719f47b0aff90e03d0d275e449800",
+      "bytes": 2717
+    },
+    {
+      "path": "scripts/arp04/check_routes.py",
+      "base_sha256": "200940b08d8cb7ceabd29a057454870678515f27c7ab5b82747acadefb1f32d7",
+      "sha256": "1dc6fd0fc4e522953fac14ad2f2c9e9869f24f11eaa3be6281b0107b85ea3e37",
+      "bytes": 2365
+    },
+    {
+      "path": "scripts/arp05/check_routes.py",
+      "base_sha256": "fc00972a1c19543639581aa26e6c62098a6304c8f4fe48941cfbd88ef72b76d3",
+      "sha256": "d87b6c2655e0b0001fd2f8dc59bd0ac821e6c541b94ff810eda20ab3864facd7",
+      "bytes": 2180
+    },
+    {
+      "path": "scripts/local_gates.md",
+      "base_sha256": "7c70b7ffcdc152a6aaba712b847229541e8d0c9a2e4c391f21d9849b7ad967cf",
+      "sha256": "a130abb1d8d8688365e0f468cd31f1edce2200e15be138fc49c1f9c8c51ddef9",
+      "bytes": 186290
+    },
+    {
+      "path": "scripts/pa08/append_worklog.py",
+      "base_sha256": null,
+      "sha256": "4cf1b95405249f3c41822b81e7d2a0ef99c191ae19a40559a2c2aa0a9c45d808",
+      "bytes": 1226
+    },
+    {
+      "path": "scripts/pa08/files.txt",
+      "base_sha256": null,
+      "sha256": "146b431f14fbaa64498d11085abffd38db50350834bba9ab1e7959b97d8c785e",
+      "bytes": 2008
+    },
+    {
+      "path": "scripts/pa08/protocols/auth00-index.txt",
+      "base_sha256": null,
+      "sha256": "84d7b96f8c4e02a7029759b80fe0f5415709ba37957943844930c977883ce7b8",
+      "bytes": 12469
+    },
+    {
+      "path": "scripts/pa08/protocols/base-ci.json",
+      "base_sha256": null,
+      "sha256": "151c680f6dfd4a226dd9b9f68006841c151e0a0ba7073ef37a83aa4466dfc4fe",
+      "bytes": 4557
+    },
+    {
+      "path": "scripts/pa08/protocols/browser.json",
+      "base_sha256": null,
+      "sha256": "55627b8b456c343e0aab7c489062a8e7bfdcc3cc0f21a04c66495ecb6c13321f",
+      "bytes": 1756
+    },
+    {
+      "path": "scripts/pa08/protocols/browser.txt",
+      "base_sha256": null,
+      "sha256": "41214518fad3c373af9c4f33444e5c9ccef6b068a1e3c5e5203fa192054ed97f",
+      "bytes": 1318
+    },
+    {
+      "path": "scripts/pa08/protocols/builds.txt",
+      "base_sha256": null,
+      "sha256": "3318c0e1cdb59da4cfcf563db5f96d6dd6f79c78781fd2cb454b572806b2d4ba",
+      "bytes": 14725
+    },
+    {
+      "path": "scripts/pa08/protocols/embedded-admin.png",
+      "base_sha256": null,
+      "sha256": "c5259d39330d8e79299185d832beb614065ea6d9ea1f7987a7544673837151e7",
+      "bytes": 769870
+    },
+    {
+      "path": "scripts/pa08/protocols/embedded-home-dark.png",
+      "base_sha256": null,
+      "sha256": "b62ee5b85237b5f3d36636c05770e16ba96da203db38f011da45065f7d0fb119",
+      "bytes": 86317
+    },
+    {
+      "path": "scripts/pa08/protocols/embedded-home-light.png",
+      "base_sha256": null,
+      "sha256": "b62ee5b85237b5f3d36636c05770e16ba96da203db38f011da45065f7d0fb119",
+      "bytes": 86317
+    },
+    {
+      "path": "scripts/pa08/protocols/gates-initial.txt",
+      "base_sha256": null,
+      "sha256": "572fdf684b4357756fe6d0bd4fc2eebb096c028fd82742d7832bbb9c9630982c",
+      "bytes": 85515
+    },
+    {
+      "path": "scripts/pa08/protocols/gates-recheck.txt",
+      "base_sha256": null,
+      "sha256": "42e0056d2499dfa11191cfc8a0a93166ba0a16dd3e80e85e588a3be188bfbed6",
+      "bytes": 25417
+    },
+    {
+      "path": "scripts/pa08/protocols/gates.txt",
+      "base_sha256": null,
+      "sha256": "21a27446918b508007bd5f0a7d8e8a4156ada59e572ff61ac85c5fe12ace8514",
+      "bytes": 309
+    },
+    {
+      "path": "scripts/pa08/protocols/inventory.txt",
+      "base_sha256": null,
+      "sha256": "4f814ab377578e00bdca06d7e36d75b1ef1b30b467c68017281b1593b698b98b",
+      "bytes": 264
+    },
+    {
+      "path": "scripts/pa08/protocols/jest-all.txt",
+      "base_sha256": null,
+      "sha256": "82d185a1dd3e157e09eee00d66e6f4e9967d723e4b225e305f2ea1fd164b5d71",
+      "bytes": 2500
+    },
+    {
+      "path": "scripts/pa08/protocols/jest-summary.json",
+      "base_sha256": null,
+      "sha256": "535e6df8a3f60deb62b422053ba8c165a39c40d892a049bba0e7df0f80f116d1",
+      "bytes": 182
+    },
+    {
+      "path": "scripts/pa08/protocols/journal.txt",
+      "base_sha256": null,
+      "sha256": "6c4b8b15fb42febcbe6f97dba5311213a5b217d1f11619ddad56b96f57eeeab4",
+      "bytes": 92
+    },
+    {
+      "path": "scripts/pa08/protocols/postgres.txt",
+      "base_sha256": null,
+      "sha256": "e47460db66302eee9a67f2c2cb14d40981aa345149c07890d68ae6d691dbef1f",
+      "bytes": 9561
+    },
+    {
+      "path": "scripts/pa08/protocols/route-review.json",
+      "base_sha256": null,
+      "sha256": "e7b2f15ff301fb8a429e1229e7067b53ae9f8cbd9744e0364d4fb42a01c8ac8d",
+      "bytes": 519
+    },
+    {
+      "path": "scripts/pa08/protocols/routes-green.txt",
+      "base_sha256": null,
+      "sha256": "482b882b07780f42b34b11ec79a6ee524315ccfe944477922132a93a82213f0d",
+      "bytes": 422
+    },
+    {
+      "path": "scripts/pa08/protocols/routes-red.txt",
+      "base_sha256": null,
+      "sha256": "b033ab2e701aa72f43d49717f5f8219519145a6e02f460ad655a382a8e4bb335",
+      "bytes": 1075
+    },
+    {
+      "path": "scripts/pa08/protocols/scope.json",
+      "base_sha256": null,
+      "sha256": "451b9468f5a66db36d7ae66a591f713366f8792335a76391b72d1c1408ae4762",
+      "bytes": 442
+    },
+    {
+      "path": "scripts/pa08/protocols/standalone-admin.png",
+      "base_sha256": null,
+      "sha256": "c95478536e9c18dc86e4bf0299913437f6c9dd4efa9adc93fd9ce29364f443b3",
+      "bytes": 670501
+    },
+    {
+      "path": "scripts/pa08/protocols/standalone-home-dark.png",
+      "base_sha256": null,
+      "sha256": "14c8f38a85f5057d0fef10fc2fbf8133297bc00f24049a58f78b58bab8fd15a5",
+      "bytes": 84757
+    },
+    {
+      "path": "scripts/pa08/protocols/standalone-home-light.png",
+      "base_sha256": null,
+      "sha256": "29ede2664b5e69cf217e7970a46266b42aca7ae5fc63b29af4b18450f7bdff1d",
+      "bytes": 77429
+    },
+    {
+      "path": "scripts/pa08/protocols/ui-green.txt",
+      "base_sha256": null,
+      "sha256": "c5e366b73a0e1bc9627d9ab1869e8b0c77a6dc601e2bcd499e5e224b8f03ec26",
+      "bytes": 562
+    },
+    {
+      "path": "scripts/pa08/protocols/ui-red.txt",
+      "base_sha256": null,
+      "sha256": "eb8573c6afad2b87b96d3b17cb4513130bb34b2902a15d920e9ba594bc71791a",
+      "bytes": 810
+    },
+    {
+      "path": "scripts/pa08/run_postgres.py",
+      "base_sha256": null,
+      "sha256": "24feaa5b80a6334db269d6e717ec605dba5220272251d3b30e9464b366d259d8",
+      "bytes": 1299
+    },
+    {
+      "path": "scripts/pa08/verify_ui.cjs",
+      "base_sha256": null,
+      "sha256": "2608ba00a0ea7f27d44f0cf485ac6dabba9f6e0e234123e13996a3bc43c81ed9",
+      "bytes": 9707
+    },
+    {
+      "path": "scripts/pgv_png_overflow/check_routes.py",
+      "base_sha256": "ff3cada032620cfce95c094ac21e1f9bc4a4192893f73bafdc4b364c70f5879e",
+      "sha256": "8183cfcd2466738fcca1de2a40fce3a9d11885462732cb222d8eeab260a9594f",
+      "bytes": 2915
+    },
+    {
+      "path": "spec_personal_account.md",
+      "base_sha256": "1ce7359fdda08ec88b1fdaf1df0f26e10cefd2a6a1068c74fb5040223c5a9be4",
+      "sha256": "439ea633a62e1a7645b8b8f9afc1d52c351e99ae69b1c267738c66101b4e84b0",
+      "bytes": 108294
+    },
+    {
+      "path": "tests/integration/test_auth19_pa08_admin.py",
+      "base_sha256": null,
+      "sha256": "042d1f54cb46ad6076de404b19a3993f909dd146c5be316d5a29de3c9774d14e",
+      "bytes": 4656
+    },
+    {
+      "path": "tests/unit/test_auth19_pa02_http.py",
+      "base_sha256": "3188f43ffcaf3834fafa73f1bca08078d944f940385d4f9ef32496bcdb15ca1f",
+      "sha256": "9496ca0b1e0829e7f50bd666f7826c8f94069ee71e39cac53dc5a39dc9c5fb5b",
+      "bytes": 14209
+    },
+    {
+      "path": "tests/unit/test_auth19_pa08_admin.py",
+      "base_sha256": null,
+      "sha256": "baaaabbb4a748b887bff147aad88d92d54fe98abb67e805223423803b5a5be46",
+      "bytes": 1683
+    },
+    {
+      "path": "tests/unit/test_pgv_overflow_route_delta.py",
+      "base_sha256": "83d22c31a89c2121db994b399d2b181f80de915d297143b06fbd83b71520a60b",
+      "sha256": "991f7ccdd8509cf864cd356ba6eceea125747d98a6b8ce97bd6463aadb439318",
+      "bytes": 3298
+    }
+  ]
+}

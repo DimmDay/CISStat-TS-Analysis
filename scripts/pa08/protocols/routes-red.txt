@@ -1,0 +1,17 @@
+test_dto_proxy_registry_and_all_migrations_match_the_base (tests.unit.test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) ... ok
+test_only_two_navigation_pages_are_added (tests.unit.test_auth19_pa08_admin.AdminResearchRoutes.test_only_two_navigation_pages_are_added) ... FAIL
+
+======================================================================
+FAIL: test_only_two_navigation_pages_are_added (tests.unit.test_auth19_pa08_admin.AdminResearchRoutes.test_only_two_navigation_pages_are_added)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/CISStat-PA08/tests/unit/test_auth19_pa08_admin.py", line 17, in test_only_two_navigation_pages_are_added
+    self.assertEqual(set(b)-set(a),PAGES)
+AssertionError: Items in the second set but not the first:
+'page:embedded:/admin/research'
+'page:standalone:/admin/research'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.284s
+
+FAILED (failures=1)

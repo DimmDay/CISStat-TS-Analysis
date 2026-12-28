@@ -169,7 +169,7 @@ class RegistryAndMapTests(unittest.TestCase):
             self.assertEqual(entry["policy"], "account.personal.read")
             self.assertEqual(entry["effects"], ["read"])
         self.assertEqual(report["counts"]["api"], 298)
-        self.assertEqual(len(report["entries"]), 692)
+        self.assertEqual(len(report["entries"]), 694)  # PA-08: two reviewed UI pages
 
     def test_policy_review_declares_the_new_policy(self):
         review = load_json("docs/auth00/policy_review.json")

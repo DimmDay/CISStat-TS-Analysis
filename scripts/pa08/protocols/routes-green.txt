@@ -1,0 +1,7 @@
+test_dto_proxy_registry_and_all_migrations_match_the_base (tests.unit.test_auth19_pa08_admin.AdminResearchRoutes.test_dto_proxy_registry_and_all_migrations_match_the_base) ... ok
+test_only_two_navigation_pages_are_added (tests.unit.test_auth19_pa08_admin.AdminResearchRoutes.test_only_two_navigation_pages_are_added) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.242s
+
+OK

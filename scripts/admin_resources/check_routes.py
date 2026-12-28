@@ -49,6 +49,9 @@ def main():
     "api:POST:/v1/progress/runs/{run_id}/workspace",
     "api:POST:/v1/progress/runs/{run_id}/workspace/restore",
     "api:DELETE:/v1/progress/runs/{run_id}",
+    # PA-08: reviewed navigation only, no API additions.
+    "page:standalone:/admin/research",
+    "page:embedded:/admin/research",
     }
     assert set(new) - set(old) == expected
     assert not set(old) - set(new)

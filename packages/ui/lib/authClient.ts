@@ -8,6 +8,7 @@ const RETURNS = new Set([
   "/admin/logs",
   "/admin/demo-campaigns",
   "/admin/resources",
+  "/admin/research",
   "/demo",
   "/account",
   "/upload",

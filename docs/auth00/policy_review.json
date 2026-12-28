@@ -211,7 +211,7 @@
    ]
   },
   "ui.admin": {
-   "observed": "AUTH-07: common admin UI in both shells (/admin, /admin/progress, /admin/logs; AdminGate + session-based dashboards, no browser API-key); named session checked via /api/v1/auth/me, final role/MFA enforcement server-side.",
+   "observed": "AUTH-07: common admin UI in both shells (/admin, /admin/progress, /admin/logs; AdminGate + session-based dashboards, no browser API-key); named session checked via /api/v1/auth/me, final role/MFA enforcement server-side. PA-08 adds /admin/research in both shells behind AdminGate, with the same account/tenant-scoped personal reader, shared resource clocks and PA-07 research actions; /account stays the existing account/team manager for ADMIN. Six navigation cards use a desktop 2x3 grid.",
    "target": "Named ADMIN+MFA and common admin UI in both shells; OWNER/analyst cannot elevate by URL.",
    "follow_up": [
     "AUTH-05",
@@ -483,7 +483,7 @@
    ]
   },
   "account.personal.read": {
-   "observed": "PA-02 user service READ over the PA-01 no-touch readers: personal opaque auth_session only, x-api-key/authorization rejected before any lookup, origin/fetch-site policy like the account family, SafeAuthRoute uniform error envelope and private,no-store on every response. overview/runs answer the PA-01 wire contracts from one READ ONLY REPEATABLE READ snapshot (server time, no counters, no locks, no DDL); runs is account+tenant scoped keyset paging capped 1..50 (page default 20) with the cursor bound to account/tenant/status and uniform 404 invalid_request on tampering; the science pointer cookie is a raw read-only hint that never provisions a session. PA-03 MONO UI consumes overview through the existing first-party transport with schema/context fencing, no background polling and local monotonic clocks; ADMIN never requests this reader. PA-04 reuses this snapshot for MULTI and two demo cards; additive optional current-account demo projection has stored trial state and own campaign/grant/retention timestamps only. No credentials, campaign identities or other participants are projected. Same repeatable-read/no-touch transaction; canonical decimal string bytes are preserved and per-item limits are not remaining storage. Finite own analysis budgets work without a plan-level ceiling. PA05 mounts the existing account/tenant-scoped list in the user cabinet, filters and 20-row cursor pages. Optional working_data is a bounded metadata/stat source probe after scoped selection (no dataset bytes or global/event reads); absent/unknown differ, filesystem evidence is non-atomic and final authority remains the existing command. Current science cookie is only a hint; explicit open/resume rechecks live working context. Raw restore requires explicit confirmation, no chained resume or automatic uncertain retry; full-document allowlisted navigation clears analysis caches. Current-session-only demo never probes cross-session sources.",
+   "observed": "PA-02 user service READ over the PA-01 no-touch readers: personal opaque auth_session only, x-api-key/authorization rejected before any lookup, origin/fetch-site policy like the account family, SafeAuthRoute uniform error envelope and private,no-store on every response. overview/runs answer the PA-01 wire contracts from one READ ONLY REPEATABLE READ snapshot (server time, no counters, no locks, no DDL); runs is account+tenant scoped keyset paging capped 1..50 (page default 20) with the cursor bound to account/tenant/status and uniform 404 invalid_request on tampering; the science pointer cookie is a raw read-only hint that never provisions a session. PA-03 MONO UI consumes overview through the existing first-party transport with schema/context fencing, no background polling and local monotonic clocks; PA-08 named ADMIN also consumes this same current-Account projection at /admin/research; role/MFA remain SessionService authority and no cross-Account admin query is added. PA-04 reuses this snapshot for MULTI and two demo cards; additive optional current-account demo projection has stored trial state and own campaign/grant/retention timestamps only. No credentials, campaign identities or other participants are projected. Same repeatable-read/no-touch transaction; canonical decimal string bytes are preserved and per-item limits are not remaining storage. Finite own analysis budgets work without a plan-level ceiling. PA05 mounts the existing account/tenant-scoped list in the user cabinet, filters and 20-row cursor pages. Optional working_data is a bounded metadata/stat source probe after scoped selection (no dataset bytes or global/event reads); absent/unknown differ, filesystem evidence is non-atomic and final authority remains the existing command. Current science cookie is only a hint; explicit open/resume rechecks live working context. Raw restore requires explicit confirmation, no chained resume or automatic uncertain retry; full-document allowlisted navigation clears analysis caches. Current-session-only demo never probes cross-session sources.",
    "target": "Same no-touch first-party projection for user cabinet; no ADMIN routes, no programmatic API/API-quota accounting, no cross-account reads or response caching.",
    "follow_up": [
     "AUTH-CERT"
@@ -8755,6 +8755,28 @@
    "canonical_operation": "apps.api.routers.progress:delete_research_run",
    "admission": "AUTH-11 current Account/object/capability + CSRF; per-run lock; idle worker guard; DELETE owner or author; no quota refund",
    "stage_namespace": "service"
+  },
+  "page:standalone:/admin/research": {
+   "policy": "ui.admin",
+   "stage": "admin/research",
+   "resource": "Current Account research cabinet UI",
+   "effects": [
+    "navigation"
+   ],
+   "canonical_operation": "ui:standalone:/admin/research",
+   "admission": "AdminGate named ADMIN navigation; API verifies live session/MFA and current Account/tenant on every read or command",
+   "stage_namespace": "service"
+  },
+  "page:embedded:/admin/research": {
+   "policy": "ui.admin",
+   "stage": "admin/research",
+   "resource": "Current Account research cabinet UI",
+   "effects": [
+    "navigation"
+   ],
+   "canonical_operation": "ui:embedded:/admin/research",
+   "admission": "AdminGate named ADMIN navigation; API verifies live session/MFA and current Account/tenant on every read or command",
+   "stage_namespace": "service"
   }
  },
  "extra_surfaces": [
@@ -9954,6 +9976,7 @@
   "apps/api/migrations/0038_admin_resources.sql",
   "apps/api/migrations/0039_resource_unlimited.sql",
   "apps/api/migrations/0040_admin_personal_access.sql",
+  "apps/api/migrations/0041_research_workspaces.sql",
   "apps/api/model_execution.py",
   "apps/api/model_jobs.py",
   "apps/api/modeling_collections.py",
@@ -10091,6 +10114,9 @@
   "docs/pa01/design.md",
   "docs/pa02/delivery.md",
   "docs/pa02/design.md",
+  "docs/pa07/cifix/README.md",
+  "docs/pa07/design.md",
+  "docs/pa07/vm-release.md",
   "docs/pgv1314_case_inventory_fix.md",
   "docs/pgv1314_cert_vm_2026-11-24.md",
   "docs/pgv1314_ci_parity_fix.md",
@@ -10141,6 +10167,7 @@
   "packages/ui/components/AccountLifecycleControls.test.tsx",
   "packages/ui/components/AccountLifecycleControls.tsx",
   "packages/ui/components/AccountScreen.tsx",
+  "packages/ui/components/AdminResearchScreen.tsx",
   "packages/ui/components/AdminResources.test.tsx",
   "packages/ui/components/AdminResources.tsx",
   "packages/ui/components/BacktestComparisonChart.tsx",
@@ -10194,6 +10221,7 @@
   "packages/ui/components/PrintProfileSelect.tsx",
   "packages/ui/components/ProgressCheckpointBar.tsx",
   "packages/ui/components/ProgressDrawer.tsx",
+  "packages/ui/components/ResearchActionDialog.tsx",
   "packages/ui/components/ResidualDiagnosticsPanel.tsx",
   "packages/ui/components/RulesManagementPanel.tsx",
   "packages/ui/components/TimeSeriesLineChart.test.tsx",
@@ -10238,6 +10266,7 @@
   "packages/ui/components/pa04-projection.test.tsx",
   "packages/ui/components/pa04-wallet.test.tsx",
   "packages/ui/components/pa05-runs.test.tsx",
+  "packages/ui/components/pa08-admin-research.test.tsx",
   "packages/ui/components/personal-demo.test.tsx",
   "packages/ui/components/preprocessing-tabs.test.tsx",
   "packages/ui/components/scientific/FigureFrame.test.tsx",
@@ -10293,6 +10322,7 @@
   "packages/ui/lib/plans.ts",
   "packages/ui/lib/preprocessingScenes.ts",
   "packages/ui/lib/researchOwnership.ts",
+  "packages/ui/lib/researchRunId.ts",
   "packages/ui/lib/scientificDatasetMeta.test.ts",
   "packages/ui/lib/scientificEdaSource.test.ts",
   "packages/ui/lib/scientificEdaSource.ts",
@@ -10425,6 +10455,12 @@
   "scripts/pa06/verify.py",
   "scripts/pa06/verify_ui.cjs",
   "scripts/pa06/windows_locale_check.py",
+  "scripts/pa07/cifix/append_worklog.py",
+  "scripts/pa07/migrate_vm.py",
+  "scripts/pa07/run_postgres.py",
+  "scripts/pa07/verify_ui.cjs",
+  "scripts/pa08/run_postgres.py",
+  "scripts/pa08/verify_ui.cjs",
   "scripts/personal_demo/manage.py",
   "scripts/personal_demo/migrate.py",
   "scripts/personal_demo/requirements.txt",
@@ -10584,6 +10620,8 @@
   "tests/integration/test_auth19_pa04_projection.py",
   "tests/integration/test_auth19_pa05_runs.py",
   "tests/integration/test_auth19_pa06_regression.py",
+  "tests/integration/test_auth19_pa07_workspace.py",
+  "tests/integration/test_auth19_pa08_admin.py",
   "tests/integration/test_auth21_wallet.py",
   "tests/integration/test_auth22_topups.py",
   "tests/integration/test_pa00_baseline.py",
@@ -10627,6 +10665,9 @@
   "tests/unit/test_auth19_pa04_projection.py",
   "tests/unit/test_auth19_pa05_runs.py",
   "tests/unit/test_auth19_pa06_evidence.py",
+  "tests/unit/test_auth19_pa07_cifix.py",
+  "tests/unit/test_auth19_pa07_workspace.py",
+  "tests/unit/test_auth19_pa08_admin.py",
   "tests/unit/test_auth19_routes.py",
   "tests/unit/test_auth21_wallet.py",
   "tests/unit/test_auth22_topups.py",
@@ -10673,19 +10714,6 @@
   "tests/unit/test_svis09_print_identity.py",
   "tests/unit/test_svis10_print_bridge.py",
   "tests/unit/test_svis11_science_sheet.py",
-  "validation/engine.py",
-  "apps/api/migrations/0041_research_workspaces.sql",
-  "scripts/pa07/run_postgres.py",
-  "scripts/pa07/migrate_vm.py",
-  "scripts/pa07/verify_ui.cjs",
-  "docs/pa07/design.md",
-  "docs/pa07/vm-release.md",
-  "tests/unit/test_auth19_pa07_workspace.py",
-  "tests/integration/test_auth19_pa07_workspace.py",
-  "packages/ui/components/ResearchActionDialog.tsx",
-  "packages/ui/lib/researchRunId.ts",
-  "scripts/pa07/cifix/append_worklog.py",
-  "docs/pa07/cifix/README.md",
-  "tests/unit/test_auth19_pa07_cifix.py"
+  "validation/engine.py"
  ]
 }

@@ -1,0 +1,15 @@
+{
+  "base": "ca0c4c790151f8715ec39af03272108f5d505083",
+  "api_runtime_and_ddl_files_unchanged": true,
+  "shared_account_components_and_libraries_unchanged": true,
+  "files_compared": 326,
+  "previous_entries_identical": true,
+  "new_ui_entries": [
+    "page:embedded:/admin/research",
+    "page:standalone:/admin/research"
+  ],
+  "api": 298,
+  "bindings": 302,
+  "inventory_entries": 694,
+  "scope": "PA08 UI and reviewed navigation only"
+}

@@ -8,7 +8,7 @@
     "internal_operation": 45,
     "legacy_authority": 1,
     "legacy_widget": 250,
-    "page": 43,
+    "page": 45,
     "proxy": 2,
     "renderer": 4,
     "static_asset": 1,
@@ -227,7 +227,7 @@
       ]
     },
     "ui.admin": {
-      "observed": "AUTH-07: common admin UI in both shells (/admin, /admin/progress, /admin/logs; AdminGate + session-based dashboards, no browser API-key); named session checked via /api/v1/auth/me, final role/MFA enforcement server-side.",
+      "observed": "AUTH-07: common admin UI in both shells (/admin, /admin/progress, /admin/logs; AdminGate + session-based dashboards, no browser API-key); named session checked via /api/v1/auth/me, final role/MFA enforcement server-side. PA-08 adds /admin/research in both shells behind AdminGate, with the same account/tenant-scoped personal reader, shared resource clocks and PA-07 research actions; /account stays the existing account/team manager for ADMIN. Six navigation cards use a desktop 2x3 grid.",
       "target": "Named ADMIN+MFA and common admin UI in both shells; OWNER/analyst cannot elevate by URL.",
       "follow_up": [
         "AUTH-05",
@@ -499,7 +499,7 @@
       ]
     },
     "account.personal.read": {
-      "observed": "PA-02 user service READ over the PA-01 no-touch readers: personal opaque auth_session only, x-api-key/authorization rejected before any lookup, origin/fetch-site policy like the account family, SafeAuthRoute uniform error envelope and private,no-store on every response. overview/runs answer the PA-01 wire contracts from one READ ONLY REPEATABLE READ snapshot (server time, no counters, no locks, no DDL); runs is account+tenant scoped keyset paging capped 1..50 (page default 20) with the cursor bound to account/tenant/status and uniform 404 invalid_request on tampering; the science pointer cookie is a raw read-only hint that never provisions a session. PA-03 MONO UI consumes overview through the existing first-party transport with schema/context fencing, no background polling and local monotonic clocks; ADMIN never requests this reader. PA-04 reuses this snapshot for MULTI and two demo cards; additive optional current-account demo projection has stored trial state and own campaign/grant/retention timestamps only. No credentials, campaign identities or other participants are projected. Same repeatable-read/no-touch transaction; canonical decimal string bytes are preserved and per-item limits are not remaining storage. Finite own analysis budgets work without a plan-level ceiling. PA05 mounts the existing account/tenant-scoped list in the user cabinet, filters and 20-row cursor pages. Optional working_data is a bounded metadata/stat source probe after scoped selection (no dataset bytes or global/event reads); absent/unknown differ, filesystem evidence is non-atomic and final authority remains the existing command. Current science cookie is only a hint; explicit open/resume rechecks live working context. Raw restore requires explicit confirmation, no chained resume or automatic uncertain retry; full-document allowlisted navigation clears analysis caches. Current-session-only demo never probes cross-session sources.",
+      "observed": "PA-02 user service READ over the PA-01 no-touch readers: personal opaque auth_session only, x-api-key/authorization rejected before any lookup, origin/fetch-site policy like the account family, SafeAuthRoute uniform error envelope and private,no-store on every response. overview/runs answer the PA-01 wire contracts from one READ ONLY REPEATABLE READ snapshot (server time, no counters, no locks, no DDL); runs is account+tenant scoped keyset paging capped 1..50 (page default 20) with the cursor bound to account/tenant/status and uniform 404 invalid_request on tampering; the science pointer cookie is a raw read-only hint that never provisions a session. PA-03 MONO UI consumes overview through the existing first-party transport with schema/context fencing, no background polling and local monotonic clocks; PA-08 named ADMIN also consumes this same current-Account projection at /admin/research; role/MFA remain SessionService authority and no cross-Account admin query is added. PA-04 reuses this snapshot for MULTI and two demo cards; additive optional current-account demo projection has stored trial state and own campaign/grant/retention timestamps only. No credentials, campaign identities or other participants are projected. Same repeatable-read/no-touch transaction; canonical decimal string bytes are preserved and per-item limits are not remaining storage. Finite own analysis budgets work without a plan-level ceiling. PA05 mounts the existing account/tenant-scoped list in the user cabinet, filters and 20-row cursor pages. Optional working_data is a bounded metadata/stat source probe after scoped selection (no dataset bytes or global/event reads); absent/unknown differ, filesystem evidence is non-atomic and final authority remains the existing command. Current science cookie is only a hint; explicit open/resume rechecks live working context. Raw restore requires explicit confirmation, no chained resume or automatic uncertain retry; full-document allowlisted navigation clears analysis caches. Current-session-only demo never probes cross-session sources.",
       "target": "Same no-touch first-party projection for user cabinet; no ADMIN routes, no programmatic API/API-quota accounting, no cross-account reads or response caching.",
       "follow_up": [
         "AUTH-CERT"
@@ -1122,6 +1122,7 @@
     "apps/embedded/app/admin/logs/page.tsx": "f0d27b4c204f5ab9b919872542c7c0015fa841ac2430ab43af35002fcdbceba7",
     "apps/embedded/app/admin/page.tsx": "f9627f14db2aa31acf6bd2aaf02efb1fb6cc7ee2a7a04990aa5e1f6073773375",
     "apps/embedded/app/admin/progress/page.tsx": "a59f7174c6d00b67e1aaa83158d5f691cb7d97489e499acad04fbbb06449df6e",
+    "apps/embedded/app/admin/research/page.tsx": "3584dbedc9574d85c2c46dc18263de7db2da0fb880d630539f42d42cfe1a9af7",
     "apps/embedded/app/admin/resources/page.tsx": "e902d4d3d0852c6ff451dc9bbfc240efa525c73b06cdd15fb2ec4c140b66037c",
     "apps/embedded/app/analytics/ts-analysis/page.tsx": "62a8b7a0cf8387f971d8e190b992967b1648bb4461a41a4a5e00b367258046ab",
     "apps/embedded/app/api/v1/[...path]/route.ts": "ae286b95fb2ba083f7350ccfdc92607475b5f5d37fe651b2fc55880d37b9e0b6",
@@ -1174,6 +1175,7 @@
     "apps/standalone/app/admin/logs/page.tsx": "f2fd61c5f02449ed54c606f56dce77f5fda5c5f22bf945fdcc4278802e98a0fc",
     "apps/standalone/app/admin/page.tsx": "4ba64edca81d46fe03b022bc8d17f61c6c1dbd6fe217465a85005d8f84f9c39a",
     "apps/standalone/app/admin/progress/page.tsx": "be94616f98ed6388b535a9464b1d033ddb94cbde7840c11e743ba26deb89b249",
+    "apps/standalone/app/admin/research/page.tsx": "3584dbedc9574d85c2c46dc18263de7db2da0fb880d630539f42d42cfe1a9af7",
     "apps/standalone/app/admin/resources/page.tsx": "e902d4d3d0852c6ff451dc9bbfc240efa525c73b06cdd15fb2ec4c140b66037c",
     "apps/standalone/app/api/v1/[...path]/route.ts": "ae286b95fb2ba083f7350ccfdc92607475b5f5d37fe651b2fc55880d37b9e0b6",
     "apps/standalone/app/dashboard/page.tsx": "806d8cb0ef7d6c94a2abf360e90031f2f21f3fa2fcac2b77472de5adf069736d",
@@ -1233,7 +1235,7 @@
     "docs/arp04_resources.md": "81517630d1cb96327350185fbe49cb24d8144238146186ebcb2c88b18cd86c51",
     "docs/arp04_resources_vm.md": "bf1b4157774766338690ee2976964c4a3ec252f51962263e1d133a5f4513f76d",
     "docs/arp06/login_refusals.md": "b230842a69cf671c2d104acc57da71f1ed0bb2ab30f10055f0a1611223214cb1",
-    "docs/arp08/contract-baseline.json": "2d0d7100ebed4c5e2ccf2b3b2d569ccc0f4ee5fb9fd44e49a4945fffaf149aaf",
+    "docs/arp08/contract-baseline.json": "21db79ce82ae853bdce10185716ff90ae37621c27f938ca83a966aface311ee9",
     "docs/auth00/operation_variants.md": "82743622e1cfac71938ede0c6e13178566fe9104678a10a7b2e42cd797d56632",
     "docs/auth00/threat_model.md": "e0a6c25975ee152e270d91263139cff0e5042495c24a120c251762e6c22bca13",
     "docs/auth01/design.md": "809f3ad18292bccdf806b17251753c3dbed48c2a581a47dc38570d25c02346dc",
@@ -1320,6 +1322,7 @@
     "packages/ui/components/AccountLifecycleControls.test.tsx": "215cd6c884d0243c4b5dae7d4d4dddfcea1e5c4a58da6a701a4dafdd0d3a4478",
     "packages/ui/components/AccountLifecycleControls.tsx": "962e8f0bc878ade1b9d8470ad07ca4e496fc29d762eefbe145d401ff5f3da243",
     "packages/ui/components/AccountScreen.tsx": "f44e5e02c82b13467295ea86c7ac74631d380da837d487e798c0c72e096e50a1",
+    "packages/ui/components/AdminResearchScreen.tsx": "49c41621824d336adb6a864089714c99ae1db5658448f10d12e75904609c3311",
     "packages/ui/components/AdminResources.test.tsx": "9ca86c8f2c86bd586332e9c3b20f71c259312cf5ad75bdecdd69fccf006ad6e4",
     "packages/ui/components/AdminResources.tsx": "52475667f5fbaa2ae517c001564c1f23067bfce087440e3225c4be5763d2318e",
     "packages/ui/components/BacktestComparisonChart.tsx": "197c643f9b24a9fa0c124500305eec4c908acc117bd2946790b7698374f8e14f",
@@ -1418,6 +1421,7 @@
     "packages/ui/components/pa04-projection.test.tsx": "757edfb4265f844f32410f379c0f0c545d4d83ec3312d3e20aef0e7d4b4179c5",
     "packages/ui/components/pa04-wallet.test.tsx": "58cf97f9161114819522bdf482b87857147038d4eaf4b059cab9f3a11bf1ebb8",
     "packages/ui/components/pa05-runs.test.tsx": "4321ee6785f1509e50bfd045ac3a5e1c705d950f8b24789aab92569e8340b4f6",
+    "packages/ui/components/pa08-admin-research.test.tsx": "3b39ec27916f4e92c0cc9c611978e412263740b54a545aafc2b7983a958bf570",
     "packages/ui/components/personal-demo.test.tsx": "be722bd32cba3f604817897f3188f3dae4aba489c880bc3508c914e2673b1bee",
     "packages/ui/components/preprocessing-tabs.test.tsx": "36664dc6e2d17120aa05a7a38c13f154037affc6f982d92dbeed55048c05583d",
     "packages/ui/components/scientific/FigureFrame.test.tsx": "7307844e8706fc897d3a37f38f007ec31ce50a9a3998eaab8261560f8bc92742",
@@ -1448,7 +1452,7 @@
     "packages/ui/lib/adminLogs.ts": "f3c0eec849064c87e4cb82d5813113de4e11d9abb69d9caf39fb57fb91c69c59",
     "packages/ui/lib/adminResources.ts": "43e8c27a6ac00adb238fcc6a4654a16e0ea91a2cb301aa7aa1cb9458fcfc8b3d",
     "packages/ui/lib/apiClient.ts": "66d5def66d841c17846486834ba7af032f42543300277e8dc78efbe097f605f2",
-    "packages/ui/lib/authClient.ts": "e6050584ed0f20f9a4f1d94bac4bfc9b99653789269e0a8925083e37058424fb",
+    "packages/ui/lib/authClient.ts": "b649c6f65f8647a0f1a4200665bad8129032dde791370e98927b963a06c5150c",
     "packages/ui/lib/billing.ts": "2073ca5312f31f76c6c7310a7fbaf6b4c85f53a0d7248facd901d3d4057cbde3",
     "packages/ui/lib/browserTransport.ts": "a94d267277e8af475ab27860f319adaf79f338ef2a39d81e71d777b5ca50c07e",
     "packages/ui/lib/demo-cert.test.ts": "87d4d561e85900d6b5d7a8aedbf60fb686fbd3f278b324f48149fd0e86476f96",
@@ -1516,16 +1520,16 @@
     "packages/ui/server/firstPartyProxy.test.ts": "2fd5003c24bcdaf3b163672eb6ace39492c891eee8ee255f312bd0cc428ba64c",
     "packages/ui/server/firstPartyProxy.ts": "e9cf5ebadf8bd96bccb5111dd2b1b9f7093e4db5957ce81555879ea313c4db89",
     "packages/ui/server/proxy-routes.generated.json": "89bb9775255ee4748d716d87326c25f8608e4bd215b1627fde8552018c2653f9",
-    "scripts/admin_resources/check_routes.py": "66d932be8df54f0aac15b3ffbf23446d40f038c40eb63f1c34fe2e8f721021ed",
+    "scripts/admin_resources/check_routes.py": "196546089011b08ada0fe87c4f088713934719f47b0aff90e03d0d275e449800",
     "scripts/admin_resources/verify_postgres.py": "b4986806b96ac1b1374e847956cc0b4fe2c173151d9d540bcbeee0a903739864",
     "scripts/arp00/inspect_account.py": "fb22c1bc045d90e26a5de7faab17698858e42bfd19693c806fbbca7e0a23ea02",
     "scripts/arp01/check_contract.py": "5c61324c4a565a9cd7b1b79aa56ce7aed6fcc4941c64766d9786cc91db63bdd8",
     "scripts/arp03/run_native.py": "c1ff2b58b63e7c08b70a2f447de20372a622b0dd8e06a9e68269fd05c7f9b39c",
-    "scripts/arp04/check_routes.py": "200940b08d8cb7ceabd29a057454870678515f27c7ab5b82747acadefb1f32d7",
+    "scripts/arp04/check_routes.py": "1dc6fd0fc4e522953fac14ad2f2c9e9869f24f11eaa3be6281b0107b85ea3e37",
     "scripts/arp04/enable_runtime.py": "23fd58aa8fb3a6cc8f18b195f45058e1cdfa9ed5f62240dda9ce19c697009f16",
     "scripts/arp04/migrate_vm.py": "1dd06c6c80d7e9f170d1dc43fd5a3045d73e3dbeb6b878fd44110b4287254fe3",
     "scripts/arp04/runtime_compat.py": "23bf61c30b5362e0122ff4b646cdc97027052dc04db09028aaac9c61e9f01468",
-    "scripts/arp05/check_routes.py": "fc00972a1c19543639581aa26e6c62098a6304c8f4fe48941cfbd88ef72b76d3",
+    "scripts/arp05/check_routes.py": "d87b6c2655e0b0001fd2f8dc59bd0ac821e6c541b94ff810eda20ab3864facd7",
     "scripts/arp07/page_set_fixture.py": "f96f20f0fdf59722e0e27e703686aec124f18821c77f45318fdf952f41a80cfe",
     "scripts/arp07/run_local_postgres.py": "9613b5b83215658768bbf2b599f4d84e747cdd080dfb992a3a6c7cc17e1f6dda",
     "scripts/arp08/verify.py": "d9ee9b4396f56c5838cf84e5b7ba740bbc208dcc1b7a6f9b2cf5f1e181e0b3fe",
@@ -1576,7 +1580,7 @@
     "scripts/forecast_exports/verify.py": "aaf7978c9d929b7897887b821be6d932201ddfe391dd43799e1c21eee012229b",
     "scripts/forecast_exports/verify_native.py": "7537e0e15372cad8c7b2b744ad1eb972b5c1e3dd935f6487d06f57d9145cc9d4",
     "scripts/forecast_exports/verify_ssr.cjs": "ec01dcee987666039f004c4e429e62446e4955c13a8e9c87184e117ffb961e98",
-    "scripts/local_gates.md": "7c70b7ffcdc152a6aaba712b847229541e8d0c9a2e4c391f21d9849b7ad967cf",
+    "scripts/local_gates.md": "a130abb1d8d8688365e0f468cd31f1edce2200e15be138fc49c1f9c8c51ddef9",
     "scripts/local_gates.py": "b090440be971d262b408678badd324c01bae7cf52063084beb750e205377f704",
     "scripts/modeling_png/chromium.cjs": "ceacb8cc0ef049ac429759f033d280c7216ab0163a89b0e3bdae420eabad78c4",
     "scripts/modeling_png/layout.test.tsx": "ffaa0811336e9ffd3900a6e92ef6a92a509ce663ed524645bcc237c3f553fb57",
@@ -1611,6 +1615,8 @@
     "scripts/pa07/migrate_vm.py": "94438f303c37d9a67128b249d17b9e2f4dec6c38861c50d57b0316e805d2cb17",
     "scripts/pa07/run_postgres.py": "87f04187b6a6bcbcfcdcb15c54e86e10ff3329d85db7b622ca222ec386c92506",
     "scripts/pa07/verify_ui.cjs": "bcd32d96888a5d6b64126d5c5d301983141ea3ed602e7a2dd1a9fbebb2837b47",
+    "scripts/pa08/run_postgres.py": "24feaa5b80a6334db269d6e717ec605dba5220272251d3b30e9464b366d259d8",
+    "scripts/pa08/verify_ui.cjs": "2608ba00a0ea7f27d44f0cf485ac6dabba9f6e0e234123e13996a3bc43c81ed9",
     "scripts/personal_demo/manage.py": "959b0b0eff2709835c4790fc1960ef8c544d81555a1e8c13530428b6eabcddba",
     "scripts/personal_demo/migrate.py": "43dc907ac5cf03629891a9f28d99271181e30ae9c1e54fea67e40692a31544f2",
     "scripts/personal_demo/requirements.txt": "308192db4c425a3dd616a762632f3e01d4ca97efa7973b63b4fb99cb4e0a1d40",
@@ -1675,7 +1681,7 @@
     "scripts/pgv_png_fix/requirements.txt": "0a5a0b4c84a3655b1b8fa93e5e7b902c92d997987ecc187ee727b639f34eae82",
     "scripts/pgv_png_fix/verify_postgres.py": "00b8ea12612db038772a46b742865fcddf1dcb11cfa5c64eda1da1f19e397575",
     "scripts/pgv_png_ops/worker_ops.py": "626f21b5185e1f3f2005b300308e599f30f1152345f036d343bb655efe557118",
-    "scripts/pgv_png_overflow/check_routes.py": "ff3cada032620cfce95c094ac21e1f9bc4a4192893f73bafdc4b364c70f5879e",
+    "scripts/pgv_png_overflow/check_routes.py": "8183cfcd2466738fcca1de2a40fce3a9d11885462732cb222d8eeab260a9594f",
     "scripts/pgv_png_overflow/chromium.cjs": "9f11bc4fef76ac1774090bd629bd54d8c832004ed10e3c24b27f5972d26b9986",
     "scripts/pgv_png_overflow/host_renderer.cjs": "1ebbe54f7282038044d167ff98fe3aeb569ca716c758ca8ff4d17f6692409ba5",
     "scripts/pgv_png_overflow/layout.test.tsx": "cdf339abee4e6187057c7d9b29cacdba629a4d2df2ae3e8e93935adaccc9b063",
@@ -1771,6 +1777,7 @@
     "tests/integration/test_auth19_pa05_runs.py": "0c29597e6721e2b9a771be5690fab40003e93561b4b1ab5f022bfe74c60a1e57",
     "tests/integration/test_auth19_pa06_regression.py": "a4e01c8c91b943cd28280f72048928ff823174f9e7e0c165ef2b9420b762db25",
     "tests/integration/test_auth19_pa07_workspace.py": "d733ad079b1af66536c302fb3c93db741a085d84071ec3c0e80d4e270ca06167",
+    "tests/integration/test_auth19_pa08_admin.py": "042d1f54cb46ad6076de404b19a3993f909dd146c5be316d5a29de3c9774d14e",
     "tests/integration/test_auth21_wallet.py": "fa6dba45a6671319b6bd6a5b2bb7a9eb32187e733e52abfc2f7b462fd241e34b",
     "tests/integration/test_auth22_topups.py": "6eb0d942c92ca7e2292fce6e1061fe8bccad425ce0004a0dd5be257bef241146",
     "tests/integration/test_pa00_baseline.py": "aefa78ff938ca971cfb36f43682215ad048709f9564b269b273f98d2c2368fd0",
@@ -1810,12 +1817,13 @@
     "tests/unit/test_auth19_contract_imports.py": "925ceaf1b74ceab1f0eb11849557c5529830ec4970dda590e594d148b1c4e91b",
     "tests/unit/test_auth19_pa00_baseline.py": "ec5c03529255c494c9202c9abd8bac750d17869d6a622eca42acea1a0d0c60e0",
     "tests/unit/test_auth19_pa01_contracts.py": "cdf7d8ddb3ed2f3b230c3bb621da95488cab0a28f887ed2b87ed9b7b42f23fd7",
-    "tests/unit/test_auth19_pa02_http.py": "3188f43ffcaf3834fafa73f1bca08078d944f940385d4f9ef32496bcdb15ca1f",
+    "tests/unit/test_auth19_pa02_http.py": "9496ca0b1e0829e7f50bd666f7826c8f94069ee71e39cac53dc5a39dc9c5fb5b",
     "tests/unit/test_auth19_pa04_projection.py": "08a6640e2e2338924b890afb7fed4f2c114562eb518bbd42ac44e4781a4a9bad",
     "tests/unit/test_auth19_pa05_runs.py": "199d19cb8efd7861c8e0c16293ba2d94134c3b07a5c84e488d53d74a041b21ec",
     "tests/unit/test_auth19_pa06_evidence.py": "9fe901d1db2f7ba02ff1c42efd007936c9992fedc83cc8ca1c3cf694f58c3334",
     "tests/unit/test_auth19_pa07_cifix.py": "c8c4ac59799a05704b2a9e089bdc39c5ac725d02ce0c771ccc1c1a41e412d83f",
     "tests/unit/test_auth19_pa07_workspace.py": "f73a532c54b9eb77f95da181792a3abc51edd986f28afaf780cc2b2a79424577",
+    "tests/unit/test_auth19_pa08_admin.py": "baaaabbb4a748b887bff147aad88d92d54fe98abb67e805223423803b5a5be46",
     "tests/unit/test_auth19_routes.py": "eb18cb64553c8592ed099bee4354a9e6dfe38dc27b6de8007cb2fb88162a12e6",
     "tests/unit/test_auth21_wallet.py": "eef0620ccd380956cb8da08a36ff12285b3e0a385a3c703d414c77f02e445788",
     "tests/unit/test_auth22_topups.py": "aa69a82257f0d819c75872e6d3a19f05370df9f557b3bc6ed287094527a043d2",
@@ -1844,7 +1852,7 @@
     "tests/unit/test_pgv13_ocr_pipeline.py": "3fb3b1a1d4c6ba45de7b385c6b986cbae9bbd9dbc11cc8b66781f31bfa2ee929",
     "tests/unit/test_pgv13_release.py": "294c4bc20736d35113f1afea4d7017ddf4995e54c48ab5351fc3efaf37feb17d",
     "tests/unit/test_pgv14_accept.py": "d9430c6e39374d5bdd453a5008699b62cd1ff407e56a4f4b868be8c212e30cf0",
-    "tests/unit/test_pgv_overflow_route_delta.py": "83d22c31a89c2121db994b399d2b181f80de915d297143b06fbd83b71520a60b",
+    "tests/unit/test_pgv_overflow_route_delta.py": "991f7ccdd8509cf864cd356ba6eceea125747d98a6b8ce97bd6463aadb439318",
     "tests/unit/test_pgv_png_gates.py": "0f8871e845eda200a43afd88ed12b37609e73b19c00084222e9d5a5f75e077a0",
     "tests/unit/test_pgv_png_ops.py": "4ec91a3e66f351399b3c6b1ee06781fc72ac6fbc71f8f3193b8733d976a33e10",
     "tests/unit/test_pgv_png_overflow.py": "dc0bde58f480807e457a9fc23c7dc117c9c1cba5bfa9a5d49b8f81f13cb0b160",
@@ -20637,6 +20645,31 @@
       "stage_namespace": "service"
     },
     {
+      "id": "page:embedded:/admin/research",
+      "kind": "page",
+      "method": "GET",
+      "path": "/admin/research",
+      "operation": "ui:embedded:/admin/research",
+      "redirects": [],
+      "evidence": [
+        {
+          "source": "apps/embedded/app/admin/research/page.tsx",
+          "line": 1,
+          "symbol": "Page"
+        }
+      ],
+      "discovery": "automatic",
+      "policy": "ui.admin",
+      "stage": "admin/research",
+      "resource": "Current Account research cabinet UI",
+      "effects": [
+        "navigation"
+      ],
+      "canonical_operation": "ui:embedded:/admin/research",
+      "admission": "AdminGate named ADMIN navigation; API verifies live session/MFA and current Account/tenant on every read or command",
+      "stage_namespace": "service"
+    },
+    {
       "id": "page:embedded:/admin/resources",
       "kind": "page",
       "method": "GET",
@@ -21088,6 +21121,31 @@
       ],
       "canonical_operation": "ui:standalone:/admin/progress",
       "admission": "UI does not replace backend enforcement",
+      "stage_namespace": "service"
+    },
+    {
+      "id": "page:standalone:/admin/research",
+      "kind": "page",
+      "method": "GET",
+      "path": "/admin/research",
+      "operation": "ui:standalone:/admin/research",
+      "redirects": [],
+      "evidence": [
+        {
+          "source": "apps/standalone/app/admin/research/page.tsx",
+          "line": 1,
+          "symbol": "Page"
+        }
+      ],
+      "discovery": "automatic",
+      "policy": "ui.admin",
+      "stage": "admin/research",
+      "resource": "Current Account research cabinet UI",
+      "effects": [
+        "navigation"
+      ],
+      "canonical_operation": "ui:standalone:/admin/research",
+      "admission": "AdminGate named ADMIN navigation; API verifies live session/MFA and current Account/tenant on every read or command",
       "stage_namespace": "service"
     },
     {
