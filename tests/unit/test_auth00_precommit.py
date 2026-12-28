@@ -302,5 +302,32 @@ class PrecommitTests(unittest.TestCase):
         )
 
 
+    def test_missing_reviewed_file_is_worktree_failure_not_staging_advice(self):
+        name = "docs/required-review.md"
+        self.fixture.put(name, "required reviewed content\n")
+        self.fixture.edit_review(lambda r: r["reviewed_sources"].append(name))
+        self.refresh()
+        self.stage()
+        (self.root / name).unlink()
+        result = self.run_check()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("WORKTREE inventory check failed", result.stderr)
+        self.assertIn("required-review.md", result.stderr)
+        self.assertIn("git add alone cannot repair", result.stderr)
+        self.assertNotIn("INDEX may be stale", result.stderr)
+
+    def test_missing_index_source_is_labelled_index_failure(self):
+        name = "docs/required-review.md"
+        self.fixture.put(name, "required reviewed content\n")
+        self.fixture.edit_review(lambda r: r["reviewed_sources"].append(name))
+        self.refresh()
+        self.stage()
+        self.git("rm", "--cached", name)
+        result = self.run_check()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("INDEX inventory check failed", result.stderr)
+        self.assertIn("required-review.md", result.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

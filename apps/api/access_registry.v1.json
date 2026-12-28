@@ -1963,6 +1963,30 @@
    "capability": null,
    "selector": "none",
    "authority": "functional"
+  },
+  "platform.save_research_workspace": {
+   "operation_id": "platform.save_research_workspace",
+   "stage_namespace": "service",
+   "stage": "platform",
+   "capability": "can_save_history",
+   "selector": "none",
+   "authority": "functional"
+  },
+  "platform.restore_research_workspace": {
+   "operation_id": "platform.restore_research_workspace",
+   "stage_namespace": "service",
+   "stage": "platform",
+   "capability": "can_save_history",
+   "selector": "none",
+   "authority": "functional"
+  },
+  "platform.delete_research_run": {
+   "operation_id": "platform.delete_research_run",
+   "stage_namespace": "service",
+   "stage": "platform",
+   "capability": null,
+   "selector": "none",
+   "authority": "functional"
   }
  },
  "bindings": {
@@ -3160,6 +3184,18 @@
   },
   "api:POST:/v1/admin/resources/access-context": {
    "operation_id": "account.resources.admin",
+   "programmatic_api": false
+  },
+  "api:POST:/v1/progress/runs/{run_id}/workspace": {
+   "operation_id": "platform.save_research_workspace",
+   "programmatic_api": false
+  },
+  "api:POST:/v1/progress/runs/{run_id}/workspace/restore": {
+   "operation_id": "platform.restore_research_workspace",
+   "programmatic_api": false
+  },
+  "api:DELETE:/v1/progress/runs/{run_id}": {
+   "operation_id": "platform.delete_research_run",
    "programmatic_api": false
   }
  }

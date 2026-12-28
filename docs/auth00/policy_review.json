@@ -94,7 +94,7 @@
    ]
   },
   "run.object": {
-   "observed": "AUTH-03 shared context subject projection + existing authorize_run_access owner/tenant/unresolved continuity; incompatible credentials/research owner rejected before object gate. Legacy ADMIN object bypass remains AUTH-09. AUTH-09: explicit Account/tenant boundary before ADMIN/dev/creator cookie; owner_subject provenance. Named legacy write requires migration.",
+   "observed": "AUTH-03 shared context subject projection + existing authorize_run_access owner/tenant/unresolved continuity; incompatible credentials/research owner rejected before object gate. Legacy ADMIN object bypass remains AUTH-09. AUTH-09: explicit Account/tenant boundary before ADMIN/dev/creator cookie; owner_subject provenance. Named legacy write requires migration. PA-07: explicit typed durable workspaces; run-locked save/restore/delete, immutable tombstone and stale-pointer/worker publication fences. OWNER or author deletion; no source/ledger purge or quota refund.",
    "target": "Authenticated account context + current tenant/object permission; uniform 404; controlled legacy migration.",
    "follow_up": [
     "AUTH-03",
@@ -7706,13 +7706,13 @@
   "storage:run.restore": {
    "policy": "storage.internal",
    "stage": "platform",
-   "resource": "stored original upload + inherited ownership",
+   "resource": "raw file restore; typed durable research workspace; immutable logical-deletion receipt",
    "effects": [
     "file_read",
     "session_write"
    ],
    "canonical_operation": "storage:run.restore",
-   "admission": "not a standalone authorization boundary; caller must authorize",
+   "admission": "not a standalone authorization boundary; caller must authorize; PA-07 per-run lock, current history capability for workspace, actual DataFrame limits, idle workers, OWNER/author delete and no resurrection",
    "stage_namespace": "service"
   },
   "task_alias:/tasks/causes": {
@@ -8719,6 +8719,42 @@
    ],
    "canonical_operation": "apps/api/document_render_worker.py:self._loop",
    "admission": "recheck revoke/grant/reservation + fencing before execution and publication"
+  },
+  "api:POST:/v1/progress/runs/{run_id}/workspace": {
+   "policy": "scientific.operation",
+   "stage": "platform",
+   "resource": "account-owned research/workspace/tombstone",
+   "effects": [
+    "read",
+    "workspace_write"
+   ],
+   "canonical_operation": "apps.api.routers.progress:save_research_workspace",
+   "admission": "AUTH-11 current Account/object/capability + CSRF; per-run lock; idle worker guard; DELETE owner or author; no quota refund",
+   "stage_namespace": "service"
+  },
+  "api:POST:/v1/progress/runs/{run_id}/workspace/restore": {
+   "policy": "scientific.operation",
+   "stage": "platform",
+   "resource": "account-owned research/workspace/tombstone",
+   "effects": [
+    "read",
+    "workspace_write"
+   ],
+   "canonical_operation": "apps.api.routers.progress:restore_research_workspace",
+   "admission": "AUTH-11 current Account/object/capability + CSRF; per-run lock; idle worker guard; DELETE owner or author; no quota refund",
+   "stage_namespace": "service"
+  },
+  "api:DELETE:/v1/progress/runs/{run_id}": {
+   "policy": "scientific.operation",
+   "stage": "platform",
+   "resource": "account-owned research/workspace/tombstone",
+   "effects": [
+    "logical_delete",
+    "session_revoke"
+   ],
+   "canonical_operation": "apps.api.routers.progress:delete_research_run",
+   "admission": "AUTH-11 current Account/object/capability + CSRF; per-run lock; idle worker guard; DELETE owner or author; no quota refund",
+   "stage_namespace": "service"
   }
  },
  "extra_surfaces": [
@@ -10637,6 +10673,19 @@
   "tests/unit/test_svis09_print_identity.py",
   "tests/unit/test_svis10_print_bridge.py",
   "tests/unit/test_svis11_science_sheet.py",
-  "validation/engine.py"
+  "validation/engine.py",
+  "apps/api/migrations/0041_research_workspaces.sql",
+  "scripts/pa07/run_postgres.py",
+  "scripts/pa07/migrate_vm.py",
+  "scripts/pa07/verify_ui.cjs",
+  "docs/pa07/design.md",
+  "docs/pa07/vm-release.md",
+  "tests/unit/test_auth19_pa07_workspace.py",
+  "tests/integration/test_auth19_pa07_workspace.py",
+  "packages/ui/components/ResearchActionDialog.tsx",
+  "packages/ui/lib/researchRunId.ts",
+  "scripts/pa07/cifix/append_worklog.py",
+  "docs/pa07/cifix/README.md",
+  "tests/unit/test_auth19_pa07_cifix.py"
  ]
 }

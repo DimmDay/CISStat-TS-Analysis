@@ -1,3 +1,57 @@
+# PA-07 CIFIX — worklog16 и полный вывод гейтов (28.12.2026)
+
+Журнал проекта ведётся в worklog/worklog16.md. Удалена ошибочная ссылка
+на worklog17 из reviewed_sources; операторский журнал не является входом
+AUTH00 runtime/source policy. Проверки runtime/guard/catalog источников,
+exact route delta, proxy и INDEX сохранены. AUTH11:173 прежних +3 новых
+guarded routes; дополнительно пиннятся capabilities и browser-only binding.
+
+Каждый gate сохраняет UTF-8 stdout/stderr и exit code в
+logs/local_gates/<gate>.log. Ранее отдельный журнал создавался только для
+AUTH00. Для missing reviewed source теперь явно различаются WORKTREE и INDEX;
+ошибка WORKTREE не сопровождается предложением исправить её staging.
+
+Перед commit: после review явно использовать manifest PA07, а не auth26:
+`git add --pathspec-from-file=scripts/pa07/files.txt`, затем
+`python scripts/local_gates.py --only auth00 --skip-install --staging-manifest scripts/pa07/files.txt`.
+Опция меняет только подсказку; автоматического staging нет. После commit
+проверяется --auth00-target head. Полный порядок в docs/pa07/cifix/README.md.
+
+CIFIX не меняет runtime/API/DDL PA07, новых VM-пересборок сам по себе не требует.
+Для исходной PA07 остаётся штатный coherent release после полного зелёного CI.
+
+# PA-07 — исследования кабинета (28.12.2026)
+
+Добавлены workspace save/restore и логическое удаление, spec_personal_account.md
+§11.5. Ровно3 новых API: POST /v1/progress/runs/{run_id}/workspace,
+POST /v1/progress/runs/{run_id}/workspace/restore, DELETE /v1/progress/runs/{run_id}.
+AUTH00/01/policy/proxy и точные closed route-delta gates обновлены явно.
+Миграция0041 добавочная; новые ENV не нужны. Runtime marker research.workspace/1
+проверяется штатным release до/после stop и при rollback.
+
+Существующий auth19 unit автоматически включает test_auth19_pa07_workspace.py;
+существующий auth19-postgres/CI16/18 автоматически включает одноимённый native
+модуль через discover (strict load_tests). Новых имён гейтов и workflow нет.
+Jest автоматически включает регрессии pa05-runs и ProgressCheckpointBar.
+
+Дополнительно локально, в disposable среде:
+`python scripts/pa07/run_postgres.py` (нужен pgserver;15+ native SQL/HTTP,
+без пропусков). Browser runner: `node scripts/pa07/verify_ui.cjs` после обеих
+Next builds; задать CISSTAT_TEST_CHROMIUM_PATH на локальный Chromium и
+CISSTAT_PA_STRICT_LAYOUT=1.84 сценария, реальные built pages с синтетическими
+first-party ответами; эта проверка не заменяет native SQL/AuthN.
+
+Гейты: auth19, auth09, auth13, auth00, auth01, auth06, admin-resources,
+pgv-png-overflow и jest; обе Next production builds и renderer build.
+Полный default local_gates/CI по регламенту тимлида сохраняется.
+До локального commit проверять AUTH00 INDEX, после — HEAD; не объявлять
+неизменённый HEAD эквивалентом ещё не закоммиченного изменения.
+
+VM: только coherent release API/web/renderer, docs/pa07/vm-release.md.
+После drain/stop перед apply выполнить scripts/pa07/migrate_vm.py из runbook.
+После первого workspace/tombstone rollback на старый API блокируется.
+Физический purge/возврат квот/сброс uncertain в эту поставку не входят.
+
 # PA-02 — API и маршруты (23.12.2026)
 
 База f3ef8169d5f9947166967cca8c9a841f78f84a39, spec_personal_account.md §14,

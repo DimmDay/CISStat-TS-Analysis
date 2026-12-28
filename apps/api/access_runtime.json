@@ -1,5 +1,6 @@
 {
   "contracts": [
-    "arp.personal_access/1"
+    "arp.personal_access/1",
+    "research.workspace/1"
   ]
 }

@@ -202,6 +202,17 @@ export function ProgressCheckpointBar({
           Сохранить точку
         </button>
 
+        <button type="button" disabled={!actionsAvailable || busy}
+          className="rounded-full border border-brand px-3 py-1 text-xs font-medium text-brand hover:bg-brand/5 disabled:cursor-not-allowed disabled:opacity-50"
+          onClick={async () => {
+            setConfirmation(null);
+            const result = await post("/workspace");
+            if (result?.mode === "workspace" && result.run_id === runId) {
+              setConfirmation("Рабочее состояние сохранено: данные, настройки и сохранённые результаты расчётов.");
+              onChanged();
+            }
+          }}>Сохранить исследование</button>
+
         {/* §6.2 макет: «[Наставник →]» -- слот справа в полосе действий;
             третий элемент триады §6.3, рендерится всегда; открытая секция
             живёт в родителе (ProgressDrawer). */}

@@ -1,0 +1,3 @@
+auth00 INDEX-parity: ok (618 discovery surfaces; full reviewed inventory/source parity)
+
+Main index unchanged: True

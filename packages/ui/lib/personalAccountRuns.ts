@@ -9,8 +9,8 @@ export const RUN_STATUSES = {
   completed: "Завершено",
   abandoned: "Оставлено",
 } as const;
-export const runId = (x: unknown): x is string =>
-  typeof x === "string" && /^RUN-[0-9A-Z]{8}$/.test(x);
+import { runId } from "./researchRunId";
+export { runId } from "./researchRunId";
 const obj = (x: any) => x && typeof x === "object" && !Array.isArray(x);
 const date = (x: any) =>
   typeof x === "string" && Number.isFinite(Date.parse(x));
@@ -214,4 +214,22 @@ export function navigateResearch(
   restricted: readonly string[],
 ) {
   window.location.assign(researchDestination(stage, restricted));
+}
+
+/** All commands use the first-party CSRF transport. Uncertain writes are never replayed. */
+export async function researchWorkspaceCommand(id: string, command: "save" | "continue" | "delete") {
+  if (!runId(id)) throw new Error("Некорректный ID исследования");
+  const suffix = command === "save" ? "/workspace" : command === "continue" ? "/workspace/restore" : "";
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 30000);
+  try {
+    const response = await apiFetch(`/api/v1/progress/runs/${id}${suffix}`, {
+      method: command === "delete" ? "DELETE" : "POST", cache: "no-store", signal: controller.signal,
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw Object.assign(new Error(typeof result.detail === "string" ? result.detail : `Действие недоступно (${response.status})`), { status: response.status });
+    if (result.run_id !== id || (command === "delete" ? result.deleted !== true : result.mode !== "workspace"))
+      throw new Error("Исход команды неизвестен");
+    return result;
+  } finally { clearTimeout(timer); }
 }

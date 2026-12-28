@@ -1,0 +1,10 @@
+jest-haste-map: Haste module naming collision: jupyterlab-plotly
+  The following files share their name; please adjust your hasteImpl:
+    * <rootDir>/.venv/share/jupyter/labextensions/jupyterlab-plotly/package.json
+    * <rootDir>/.venv/lib/python3.12/site-packages/plotly/labextension/package.json
+
+
+Test Suites: 4 passed, 4 total
+Tests:       37 passed, 37 total
+Snapshots:   0 total
+Time:        11.16 s

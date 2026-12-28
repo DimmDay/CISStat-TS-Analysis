@@ -6,6 +6,7 @@ import fixture from "../../../tests/fixtures/pa03/mono.json";
 jest.mock("../lib/personalAccountRuns", () => ({
   ...jest.requireActual("../lib/personalAccountRuns"),
   personalAccountRuns: jest.fn(),
+  researchWorkspaceCommand: jest.fn(),
   workingRun: jest.fn(),
   resumePersonalRun: jest.fn(),
   navigateResearch: jest.fn(),
@@ -244,4 +245,51 @@ test("late list after unmount never renders old account data", async () => {
   resolve(page());
   await Promise.resolve();
   expect(screen.queryByText("saved.csv")).not.toBeInTheDocument();
+});
+
+test("legacy server-owned IDs keep both initial buttons enabled", async () => {
+  read.mockResolvedValue(page([row({run_id: "pa01-legacy-account-run"})]));
+  mount();
+  await screen.findByText("saved.csv");
+  expect(screen.getByRole("button", {name: "Восстановить из исходного файла"})).toBeEnabled();
+  expect(screen.getByRole("button", {name: "Только просмотр"})).toBeEnabled();
+});
+
+test("long list opens a visible focused confirmation and cancellation unlocks rows", async () => {
+  read.mockResolvedValue(page(Array.from({length: 15}, (_, i) => row({run_id: `RUN-${String(i).padStart(8, "0")}`}))));
+  mount();
+  await screen.findAllByText("saved.csv");
+  fireEvent.click(screen.getAllByRole("button", {name: "Восстановить из исходного файла"})[0]);
+  const dialog = await screen.findByRole("dialog", {name: "Подтверждение восстановления"});
+  expect(dialog).toContainElement(document.activeElement as HTMLElement);
+  fireEvent.click(screen.getByRole("button", {name: "Отмена"}));
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  expect(screen.getAllByRole("button", {name: "Только просмотр"})[14]).toBeEnabled();
+});
+
+test("delete is explicit, confirmed, refreshes the list and never restores", async () => {
+  (runs.researchWorkspaceCommand as jest.Mock).mockResolvedValue({run_id: "RUN-00000001", deleted: true});
+  mount();
+  await screen.findByText("saved.csv");
+  fireEvent.click(screen.getByRole("button", {name: "Удалить исследование"}));
+  await screen.findByRole("dialog", {name: "Удаление исследования"});
+  expect(runs.researchWorkspaceCommand).not.toHaveBeenCalled();
+  read.mockResolvedValue(page([]));
+  fireEvent.click(screen.getByRole("button", {name: "Подтвердить удаление"}));
+  await screen.findByText("Исследований не найдено.");
+  expect(runs.researchWorkspaceCommand).toHaveBeenCalledWith("RUN-00000001", "delete");
+  expect(restore).not.toHaveBeenCalled();
+});
+
+test("continue saved work is distinct from raw restore and keeps the returned revision", async () => {
+  (runs.researchWorkspaceCommand as jest.Mock).mockResolvedValue({run_id: "RUN-00000001", status: "active", mode: "workspace", data_revision: 7, last_active_stage: "modeling"});
+  mount();
+  await screen.findByText("saved.csv");
+  fireEvent.click(screen.getByRole("button", {name: "Продолжить исследование"}));
+  await screen.findByRole("button", {name: "Подтвердить продолжение"});
+  fireEvent.click(screen.getByRole("button", {name: "Подтвердить продолжение"}));
+  await screen.findByRole("button", {name: "Перейти к исследованию"});
+  expect(runs.researchWorkspaceCommand).toHaveBeenCalledWith("RUN-00000001", "continue");
+  expect(restore).not.toHaveBeenCalled();
+  expect(runs.resumePersonalRun).not.toHaveBeenCalled();
 });

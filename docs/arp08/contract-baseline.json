@@ -2336,7 +2336,8 @@
     "0037_demo_admin_notifications.sql": "b02d3f7132b7eff687d2f4536f4c087db725c2bb55a0be44113f0aca164d07ee",
     "0038_admin_resources.sql": "1fb26211fcc7842a633d686decbd74bfab3694fd38251221510ffa0e78eb2f29",
     "0039_resource_unlimited.sql": "b12308c0a3368ac925bb28a63ab1d4e949b410cc941e9443b3bf630a6adf45c0",
-    "0040_admin_personal_access.sql": "eea0bdee0074e69fd170c81fc6614cbb36ce5a631324a3166dcf40a714c90c9f"
+    "0040_admin_personal_access.sql": "eea0bdee0074e69fd170c81fc6614cbb36ce5a631324a3166dcf40a714c90c9f",
+    "0041_research_workspaces.sql": "e73c55600ba37bc0ad2ea699479cc2aee2a163efdf8a0f7897d88468b9ce20bf"
   },
-  "inventory_entries_sha256": "e76a7d941a374df63475084bacf05e8ea7049dd7bde8159bb2bd333c12d476eb"
+  "inventory_entries_sha256": "15ef0bdb0592005b34669fcaa33f5b6de2dd479a4789a847e52021ebc7ca44b4"
 }

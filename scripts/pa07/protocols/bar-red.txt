@@ -1,0 +1,109 @@
+jest-haste-map: Haste module naming collision: jupyterlab-plotly
+  The following files share their name; please adjust your hasteImpl:
+    * <rootDir>/.venv/share/jupyter/labextensions/jupyterlab-plotly/package.json
+    * <rootDir>/.venv/lib/python3.12/site-packages/plotly/labextension/package.json
+
+FAIL packages/ui/components/ProgressCheckpointBar.test.tsx
+  ● saves the full research state separately from an event checkpoint
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Сохранить исследование"
+
+    Here are the accessible roles:
+
+      group:
+
+      Name "Действия исследования":
+      [36m<div[39m
+        [33maria-label[39m=[32m"Действия исследования"[39m
+        [33mclass[39m=[32m"border-b border-neutral-100 px-4 py-2"[39m
+        [33mrole[39m=[32m"group"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      button:
+
+      Name "Пауза":
+      [36m<button[39m
+        [33mclass[39m=[32m"rounded-full border border-brand px-3 py-1 text-xs font-medium text-brand hover:bg-brand/5 disabled:cursor-not-allowed disabled:border-neutral-200 disabled:text-neutral-400"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Сохранить точку":
+      [36m<button[39m
+        [33mclass[39m=[32m"rounded-full border border-brand px-3 py-1 text-xs font-medium text-brand hover:bg-brand/5 disabled:cursor-not-allowed disabled:border-neutral-200 disabled:text-neutral-400"[39m
+        [33mdisabled[39m=[32m""[39m
+        [33mtitle[39m=[32m"Нечего фиксировать: в трассе ещё нет событий"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Наставник →":
+      [36m<button[39m
+        [33maria-controls[39m=[32m"mentor-panel"[39m
+        [33maria-expanded[39m=[32m"false"[39m
+        [33mclass[39m=[32m"ml-auto rounded-full border px-3 py-1 text-xs font-medium hover:bg-brand/5 border-brand text-brand"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"Действия исследования"[39m
+          [33mclass[39m=[32m"border-b border-neutral-100 px-4 py-2"[39m
+          [33mrole[39m=[32m"group"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-2"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium bg-green-50 text-green-700"[39m
+            [36m>[39m
+              [0mВ работе[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"rounded-full border border-brand px-3 py-1 text-xs font-medium text-brand hover:bg-brand/5 disabled:cursor-not-allowed disabled:border-neutral-200 disabled:text-neutral-400"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mПауза[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"rounded-full border border-brand px-3 py-1 text-xs font-medium text-brand hover:bg-brand/5 disabled:cursor-not-allowed disabled:border-neutral-200 disabled:text-neutral-400"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtitle[39m=[32m"Нечего фиксировать: в трассе ещё нет событий"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mСохранить точку[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-controls[39m=[32m"mentor-panel"[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33mclass[39m=[32m"ml-auto rounded-full border px-3 py-1 text-xs font-medium hover:bg-brand/5 border-brand text-brand"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mНаставник →[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      285 |   const calls = mockFetch({ "/workspace": () => ({ run_id: RUN_ID, mode: "workspace", saved_at: "2026-12-28T10:00:00Z" }) });
+      286 |   render(<ProgressCheckpointBar runId={RUN_ID} status="active" lastEvent={null} checkpoints={[]} onChanged={jest.fn()} />);
+    > 287 |   fireEvent.click(screen.getByRole("button", {name: "Сохранить исследование"}));
+          |                          ^
+      288 |   await screen.findByText(/Рабочее состояние сохранено/);
+      289 | });
+      290 |
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (packages/ui/components/ProgressCheckpointBar.test.tsx:287:26)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 17 passed, 18 total
+Snapshots:   0 total
+Time:        4.661 s

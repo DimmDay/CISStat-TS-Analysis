@@ -2613,3 +2613,65 @@ def get_case_bank_candidates(
             "max_sanity_warnings": max_sanity_warnings,
         },
     )
+
+# PA-07: explicit user commands; the existing ScientificRoute applies AUTH-11,
+# CSRF, effective capabilities and run ownership before the command executes.
+def _workspace_error(operation):
+    from apps.api.research_workspace import WorkspaceConflict
+    try:
+        return operation()
+    except WorkspaceConflict as exc:
+        raise HTTPException(409, str(exc)) from None
+
+
+@router.post('/runs/{run_id}/workspace')
+@_durable_ops
+def save_research_workspace(request: Request, response: Response, run_id: str) -> dict:
+    from apps.api.research_workspace import save_current
+    _authorized_run(request, response, run_id, action='write')
+    saved_at = _workspace_error(lambda: save_current(
+        _require_store(), get_session_store(), run_id,
+        request.cookies.get(SESSION_COOKIE_NAME) or '',
+    ))
+    return {'run_id': run_id, 'saved_at': saved_at, 'mode': 'workspace'}
+
+
+@router.post('/runs/{run_id}/workspace/restore')
+@_durable_ops
+def restore_research_workspace(request: Request, response: Response, run_id: str) -> dict:
+    from apps.api.research_workspace import restore_workspace
+    from apps.api.scientific import enforce_dataframe
+    _authorized_run(request, response, run_id, action='write')
+    session = _workspace_error(lambda: restore_workspace(
+        _require_store(), get_session_store(), run_id,
+        validate=lambda state: enforce_dataframe(request, state.dataframe),
+    ))
+    response.set_cookie(SESSION_COOKIE_NAME, session.session_id, httponly=True,
+        secure=bool(os.environ.get('ALLOWED_ORIGINS')),
+        samesite='none' if os.environ.get('ALLOWED_ORIGINS') else 'lax',
+        max_age=SESSION_TTL_SECONDS)
+    return {'run_id': run_id, 'status': 'active', 'mode': 'workspace',
+        'last_active_stage': session.last_active_stage,
+        'context_id': session.current_context_id(), 'data_revision': session.data_revision}
+
+
+@router.delete('/runs/{run_id}')
+@_durable_ops
+def delete_research_run(request: Request, response: Response, run_id: str) -> dict:
+    from apps.api.authentication.context import resolve_request_context
+    from apps.api.research_workspace import delete_research
+    run = _authorized_run(request, response, run_id, action='write')
+    context = resolve_request_context(request)
+    if context.auth_method != 'auth_session' or context.account_id != run.owner_account_id:
+        raise HTTPException(404, _RUN_NOT_FOUND_DETAIL)
+    if context.membership_role != 'owner' and context.subject_id != run.owner_subject:
+        raise HTTPException(403, 'Удаление доступно владельцу аккаунта или автору исследования.')
+    _workspace_error(lambda: delete_research(
+        _require_store(), get_session_store(), run_id, context.subject_id,
+    ))
+    # The tombstone closes every old cookie, not just this browser pointer.
+    if request.cookies.get(SESSION_COOKIE_NAME) == run.session_id:
+        response.delete_cookie(SESSION_COOKIE_NAME, httponly=True,
+            secure=bool(os.environ.get('ALLOWED_ORIGINS')),
+            samesite='none' if os.environ.get('ALLOWED_ORIGINS') else 'lax')
+    return {'run_id': run_id, 'deleted': True, 'quota_refunded': False}

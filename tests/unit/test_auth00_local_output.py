@@ -193,5 +193,38 @@ class LocalOutputTests(unittest.TestCase):
             self.assertFalse((mod.ROOT / "logs/local_gates/auth00.log").exists())
 
 
+    def test_every_gate_saves_utf8_stdout_stderr_and_original_exit_code(self):
+        mod = runner()
+        with tempfile.TemporaryDirectory() as tmp:
+            mod.ROOT = Path(tmp)
+            failed = {}
+            command = [sys.executable, "-c", "import sys; print('Полный вывод'); print('Ошибка',file=sys.stderr); sys.exit(9)"]
+            with redirect_stdout(io.StringIO()):
+                ok, _ = mod.run_gate("auth11", [command], True, failed)
+            self.assertFalse(ok)
+            path = mod.ROOT / "logs/local_gates/auth11.log"
+            self.assertTrue(path.is_file())
+            log = path.read_text(encoding="utf-8")
+            for text in ("Полный вывод", "Ошибка", "exit 9"):
+                self.assertIn(text, log)
+            self.assertEqual(failed["auth11"]["log"], path)
+
+    def test_explicit_delivery_manifest_replaces_legacy_staging_hint(self):
+        mod = runner()
+        with tempfile.TemporaryDirectory() as tmp:
+            mod.ROOT = Path(tmp)
+            checker = mod.ROOT / "scripts/auth00/check_committed.py"
+            checker.parent.mkdir(parents=True)
+            checker.write_text("print('INDEX mismatch'); raise SystemExit(1)\n", encoding="utf-8")
+            manifest = "scripts/pa07/files.txt"
+            (mod.ROOT / manifest).parent.mkdir(parents=True)
+            (mod.ROOT / manifest).write_text("source.py\n", encoding="utf-8")
+            mod.GATES = [("auth00", "fixture", "fixture", [[sys.executable,"scripts/auth00/check_committed.py"]])]
+            with patch.object(sys,"argv",["local_gates.py","--only","auth00","--skip-install","--staging-manifest",manifest]), redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(mod.main(),1)
+            self.assertIn("git add --pathspec-from-file="+manifest,out.getvalue())
+            self.assertNotIn("scripts/auth10/files.txt",out.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()

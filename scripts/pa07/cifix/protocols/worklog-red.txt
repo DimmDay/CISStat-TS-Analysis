@@ -1,0 +1,19 @@
+test_auth19_pa07_cifix (unittest.loader._FailedTest.test_auth19_pa07_cifix) ... ERROR
+
+======================================================================
+ERROR: test_auth19_pa07_cifix (unittest.loader._FailedTest.test_auth19_pa07_cifix)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_auth19_pa07_cifix
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/58687b259a93/CISStat-TS-Analysis/tests/unit/test_auth19_pa07_cifix.py", line 7, in <module>
+    from scripts.pa07.cifix.append_worklog import append_worklog, MARKER
+ModuleNotFoundError: No module named 'scripts.pa07.cifix.append_worklog'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

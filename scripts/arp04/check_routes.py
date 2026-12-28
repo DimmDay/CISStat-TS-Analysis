@@ -18,6 +18,9 @@ CHANGED = "api:POST:/v1/admin/resources/lifecycle"
 PA02_READ = (
     "api:GET:/v1/personal-account/overview",
     "api:GET:/v1/personal-account/runs",
+    "api:POST:/v1/progress/runs/{run_id}/workspace",
+    "api:POST:/v1/progress/runs/{run_id}/workspace/restore",
+    "api:DELETE:/v1/progress/runs/{run_id}",
 )
 FIELDS = (
     "policy",

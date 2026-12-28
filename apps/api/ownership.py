@@ -34,6 +34,10 @@ def session_pointer(request):
                 session = None
             if session is not None and session.run_id:
                 run = get_research_run_store().get_run(session.run_id)
+                if run is None and session.owner_account_id is not None:
+                    raise HTTPException(404, "Запуск не найден")
+                if run is not None and run.session_id != session.session_id and session.owner_account_id is not None:
+                    raise HTTPException(409, "Рабочая сессия заменена. Откройте исследование из личного кабинета.")
                 if (
                     run is not None
                     and (

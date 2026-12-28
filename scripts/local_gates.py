@@ -606,13 +606,10 @@ def _logged_command(command: list[str], log) -> int:
 def run_gate(name: str, commands: list[list[str]], skip_install: bool,
              failures: dict | None = None) -> tuple[bool, float]:
     started = time.monotonic()
-    log = None
-    log_path = None
-    if name == "auth00":
-        log_path = ROOT / "logs/local_gates/auth00.log"
-        log_path.parent.mkdir(parents=True, exist_ok=True)
-        log = log_path.open("w", encoding="utf-8", newline="\n")
-        print("    AUTH-00 full log: " + str(log_path), flush=True)
+    log_path = ROOT / "logs/local_gates" / (name + ".log")
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    log = log_path.open("w", encoding="utf-8", newline="\n")
+    print("    Full gate log: " + str(log_path), flush=True)
     try:
         for original in commands:
             command = list(original)
@@ -666,6 +663,8 @@ def main() -> int:
                         help="запустить только выбранные гейты (" + all_gate_names + ")")
     parser.add_argument("--auth00-target", choices=("index", "head"), default="index",
                         help="AUTH-00: index после явного git add (default), head после commit перед push")
+    parser.add_argument("--staging-manifest", action="append", default=None, metavar="PATH",
+                        help="явный manifest текущей поставки для ручного git add; автоматического staging нет")
     parser.add_argument("--skip-install", action="store_true",
                         help="пропустить npm ci / pip install (повторные локальные прогоны)")
     parser.add_argument("--with-pa06-browser", action="store_true", help="PA06 real built account pages; explicit CISSTAT_TEST_CHROMIUM_PATH")
@@ -735,6 +734,11 @@ def main() -> int:
     parser.add_argument("--list", action="store_true", help="показать гейты и выйти")
     args = parser.parse_args()
 
+    if args.staging_manifest:
+        for name in args.staging_manifest:
+            path = Path(name)
+            if path.is_absolute() or ".." in path.parts or not (ROOT / path).is_file():
+                parser.error("staging manifest must be an existing repository-relative file: " + name)
     excluded = set()
     if not args.with_svis_sheet_native:
         excluded.add("svis-sheet-native")
@@ -868,7 +872,7 @@ def main() -> int:
                 print("  Одного staging недостаточно; не перегенерируйте inventory только ради PASS.")
             else:
                 print("  До commit: просмотрите изменения и явно подготовьте INDEX:")
-                for manifest in staging_manifests():
+                for manifest in (args.staging_manifest or staging_manifests()):
                     print("    git add --pathspec-from-file=" + manifest)
                 print("  После commit проверяйте HEAD: --auth00-target head. Автоматического staging нет.")
             print("    python scripts/local_gates.py --only auth00 --skip-install")

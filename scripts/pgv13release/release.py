@@ -362,6 +362,8 @@ def preflight(args,rollback=False):
     heads=head_count(probe,command)
     selected=old['images']['api'] if rollback else m['images']['api']
     require_compatible(heads,image_supported(selected) if heads else False)
+    from scripts.arp04.runtime_compat import require_workspace_compatible
+    require_workspace_compatible(probe,selected,command)
     if rollback:
         for image in old['images'].values():require(command(['docker','image','inspect','--format','{{.Id}}',image])==image,'Rollback image missing')
     else:
@@ -414,6 +416,8 @@ def switch(args,rollback=False):
         heads=head_count(probe,command)
         selected=old['images']['api'] if rollback else m['images']['api']
         require_compatible(heads,image_supported(selected) if heads else False)
+        from scripts.arp04.runtime_compat import require_workspace_compatible
+        require_workspace_compatible(probe,selected,command)
         journal['phase']='renderer';write(b/'operation.json',journal)
         command(rc+['up','-d','--no-deps','--no-build','--pull','never','--force-recreate','print-renderer'])
         journal['phase']='api_web';write(b/'operation.json',journal)

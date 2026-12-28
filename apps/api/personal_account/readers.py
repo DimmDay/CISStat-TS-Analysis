@@ -563,6 +563,11 @@ class PersonalAccountReadService(SessionService):
                     )
                     for run in found
                 ]
+        if history_allowed:
+            from apps.api.research_workspace import workspace_info
+            for row in rows:
+                saved_at = workspace_info(self._run_store, row['run_id']).get('saved_at')
+                row['workspace_saved_at'] = saved_at.isoformat() if hasattr(saved_at, 'isoformat') else saved_at
         next_cursor = None
         if has_more and rows:
             next_cursor = pc.encode_cursor(

@@ -1,0 +1,13 @@
+{
+  "base": "178f1c3021b6ce0e7ef4ac4a1872eb43e47b106f",
+  "added": [
+    "api:DELETE:/v1/progress/runs/{run_id}",
+    "api:POST:/v1/progress/runs/{run_id}/workspace",
+    "api:POST:/v1/progress/runs/{run_id}/workspace/restore"
+  ],
+  "removed": [],
+  "existing_api_or_page_semantic_changes": [],
+  "reviewed_storage_change": "storage:run.restore: workspace/tombstone boundary",
+  "api_routes": 298,
+  "entries": 692
+}

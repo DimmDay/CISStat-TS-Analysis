@@ -19,6 +19,9 @@ EXPECTED_ADDITIONS = frozenset(
         # additive user service READ routes; existing route semantics unchanged.
         "api:GET:/v1/personal-account/overview",
         "api:GET:/v1/personal-account/runs",
+        "api:POST:/v1/progress/runs/{run_id}/workspace",
+        "api:POST:/v1/progress/runs/{run_id}/workspace/restore",
+        "api:DELETE:/v1/progress/runs/{run_id}",
     }
 )
 SEMANTIC_FIELDS = (

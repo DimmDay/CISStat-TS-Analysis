@@ -1,0 +1,1435 @@
+{
+  "base": "178f1c3021b6ce0e7ef4ac4a1872eb43e47b106f",
+  "passed": true,
+  "cases": [
+    {
+      "shell": "standalone",
+      "width": 320,
+      "theme": "light",
+      "kind": "raw",
+      "commands": 0,
+      "overflow": {
+        "client": 238,
+        "scroll": 960,
+        "parent": 240,
+        "doc": 320,
+        "baselineDoc": 320,
+        "viewport": 320,
+        "left": 40,
+        "right": 280
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 320,
+      "theme": "light",
+      "kind": "current",
+      "commands": 0,
+      "overflow": {
+        "client": 238,
+        "scroll": 960,
+        "parent": 240,
+        "doc": 320,
+        "baselineDoc": 320,
+        "viewport": 320,
+        "left": 40,
+        "right": 280
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 320,
+      "theme": "light",
+      "kind": "completed",
+      "commands": 0,
+      "overflow": {
+        "client": 238,
+        "scroll": 960,
+        "parent": 240,
+        "doc": 320,
+        "baselineDoc": 320,
+        "viewport": 320,
+        "left": 40,
+        "right": 280
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 320,
+      "theme": "light",
+      "kind": "member",
+      "commands": 0,
+      "overflow": {
+        "client": 238,
+        "scroll": 960,
+        "parent": 240,
+        "doc": 320,
+        "baselineDoc": 320,
+        "viewport": 320,
+        "left": 40,
+        "right": 280
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 320,
+      "theme": "light",
+      "kind": "demo",
+      "commands": 0,
+      "overflow": {
+        "client": 238,
+        "scroll": 960,
+        "parent": 240,
+        "doc": 320,
+        "baselineDoc": 320,
+        "viewport": 320,
+        "left": 40,
+        "right": 280
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 320,
+      "theme": "light",
+      "kind": "workspace",
+      "commands": 0,
+      "overflow": {
+        "client": 238,
+        "scroll": 960,
+        "parent": 240,
+        "doc": 320,
+        "baselineDoc": 320,
+        "viewport": 320,
+        "left": 40,
+        "right": 280
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 320,
+      "theme": "light",
+      "kind": "delete",
+      "commands": 0,
+      "overflow": {
+        "client": 238,
+        "scroll": 960,
+        "parent": 240,
+        "doc": 320,
+        "baselineDoc": 320,
+        "viewport": 320,
+        "left": 40,
+        "right": 280
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 320,
+      "theme": "dark",
+      "kind": "raw",
+      "commands": 1,
+      "overflow": {
+        "client": 238,
+        "scroll": 960,
+        "parent": 240,
+        "doc": 320,
+        "baselineDoc": 320,
+        "viewport": 320,
+        "left": 40,
+        "right": 280
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 320,
+      "theme": "dark",
+      "kind": "current",
+      "commands": 1,
+      "overflow": {
+        "client": 238,
+        "scroll": 960,
+        "parent": 240,
+        "doc": 320,
+        "baselineDoc": 320,
+        "viewport": 320,
+        "left": 40,
+        "right": 280
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 320,
+      "theme": "dark",
+      "kind": "completed",
+      "commands": 0,
+      "overflow": {
+        "client": 238,
+        "scroll": 960,
+        "parent": 240,
+        "doc": 320,
+        "baselineDoc": 320,
+        "viewport": 320,
+        "left": 40,
+        "right": 280
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 320,
+      "theme": "dark",
+      "kind": "member",
+      "commands": 1,
+      "overflow": {
+        "client": 238,
+        "scroll": 960,
+        "parent": 240,
+        "doc": 320,
+        "baselineDoc": 320,
+        "viewport": 320,
+        "left": 40,
+        "right": 280
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 320,
+      "theme": "dark",
+      "kind": "demo",
+      "commands": 1,
+      "overflow": {
+        "client": 238,
+        "scroll": 960,
+        "parent": 240,
+        "doc": 320,
+        "baselineDoc": 320,
+        "viewport": 320,
+        "left": 40,
+        "right": 280
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 320,
+      "theme": "dark",
+      "kind": "workspace",
+      "commands": 1,
+      "overflow": {
+        "client": 238,
+        "scroll": 960,
+        "parent": 240,
+        "doc": 320,
+        "baselineDoc": 320,
+        "viewport": 320,
+        "left": 40,
+        "right": 280
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 320,
+      "theme": "dark",
+      "kind": "delete",
+      "commands": 1,
+      "overflow": {
+        "client": 238,
+        "scroll": 960,
+        "parent": 240,
+        "doc": 320,
+        "baselineDoc": 320,
+        "viewport": 320,
+        "left": 40,
+        "right": 280
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 768,
+      "theme": "light",
+      "kind": "raw",
+      "commands": 0,
+      "overflow": {
+        "client": 670,
+        "scroll": 960,
+        "parent": 672,
+        "doc": 768,
+        "baselineDoc": 768,
+        "viewport": 768,
+        "left": 48,
+        "right": 720
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 768,
+      "theme": "light",
+      "kind": "current",
+      "commands": 0,
+      "overflow": {
+        "client": 670,
+        "scroll": 960,
+        "parent": 672,
+        "doc": 768,
+        "baselineDoc": 768,
+        "viewport": 768,
+        "left": 48,
+        "right": 720
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 768,
+      "theme": "light",
+      "kind": "completed",
+      "commands": 0,
+      "overflow": {
+        "client": 670,
+        "scroll": 960,
+        "parent": 672,
+        "doc": 768,
+        "baselineDoc": 768,
+        "viewport": 768,
+        "left": 48,
+        "right": 720
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 768,
+      "theme": "light",
+      "kind": "member",
+      "commands": 0,
+      "overflow": {
+        "client": 670,
+        "scroll": 960,
+        "parent": 672,
+        "doc": 768,
+        "baselineDoc": 768,
+        "viewport": 768,
+        "left": 48,
+        "right": 720
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 768,
+      "theme": "light",
+      "kind": "demo",
+      "commands": 0,
+      "overflow": {
+        "client": 670,
+        "scroll": 960,
+        "parent": 672,
+        "doc": 768,
+        "baselineDoc": 768,
+        "viewport": 768,
+        "left": 48,
+        "right": 720
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 768,
+      "theme": "light",
+      "kind": "workspace",
+      "commands": 0,
+      "overflow": {
+        "client": 670,
+        "scroll": 960,
+        "parent": 672,
+        "doc": 768,
+        "baselineDoc": 768,
+        "viewport": 768,
+        "left": 48,
+        "right": 720
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 768,
+      "theme": "light",
+      "kind": "delete",
+      "commands": 0,
+      "overflow": {
+        "client": 670,
+        "scroll": 960,
+        "parent": 672,
+        "doc": 768,
+        "baselineDoc": 768,
+        "viewport": 768,
+        "left": 48,
+        "right": 720
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 768,
+      "theme": "dark",
+      "kind": "raw",
+      "commands": 0,
+      "overflow": {
+        "client": 670,
+        "scroll": 960,
+        "parent": 672,
+        "doc": 768,
+        "baselineDoc": 768,
+        "viewport": 768,
+        "left": 48,
+        "right": 720
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 768,
+      "theme": "dark",
+      "kind": "current",
+      "commands": 0,
+      "overflow": {
+        "client": 670,
+        "scroll": 960,
+        "parent": 672,
+        "doc": 768,
+        "baselineDoc": 768,
+        "viewport": 768,
+        "left": 48,
+        "right": 720
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 768,
+      "theme": "dark",
+      "kind": "completed",
+      "commands": 0,
+      "overflow": {
+        "client": 670,
+        "scroll": 960,
+        "parent": 672,
+        "doc": 768,
+        "baselineDoc": 768,
+        "viewport": 768,
+        "left": 48,
+        "right": 720
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 768,
+      "theme": "dark",
+      "kind": "member",
+      "commands": 0,
+      "overflow": {
+        "client": 670,
+        "scroll": 960,
+        "parent": 672,
+        "doc": 768,
+        "baselineDoc": 768,
+        "viewport": 768,
+        "left": 48,
+        "right": 720
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 768,
+      "theme": "dark",
+      "kind": "demo",
+      "commands": 0,
+      "overflow": {
+        "client": 670,
+        "scroll": 960,
+        "parent": 672,
+        "doc": 768,
+        "baselineDoc": 768,
+        "viewport": 768,
+        "left": 48,
+        "right": 720
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 768,
+      "theme": "dark",
+      "kind": "workspace",
+      "commands": 0,
+      "overflow": {
+        "client": 670,
+        "scroll": 960,
+        "parent": 672,
+        "doc": 768,
+        "baselineDoc": 768,
+        "viewport": 768,
+        "left": 48,
+        "right": 720
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 768,
+      "theme": "dark",
+      "kind": "delete",
+      "commands": 0,
+      "overflow": {
+        "client": 670,
+        "scroll": 960,
+        "parent": 672,
+        "doc": 768,
+        "baselineDoc": 768,
+        "viewport": 768,
+        "left": 48,
+        "right": 720
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 1440,
+      "theme": "light",
+      "kind": "raw",
+      "commands": 0,
+      "overflow": {
+        "client": 974,
+        "scroll": 974,
+        "parent": 976,
+        "doc": 1440,
+        "baselineDoc": 1440,
+        "viewport": 1440,
+        "left": 232,
+        "right": 1208
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 1440,
+      "theme": "light",
+      "kind": "current",
+      "commands": 0,
+      "overflow": {
+        "client": 974,
+        "scroll": 974,
+        "parent": 976,
+        "doc": 1440,
+        "baselineDoc": 1440,
+        "viewport": 1440,
+        "left": 232,
+        "right": 1208
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 1440,
+      "theme": "light",
+      "kind": "completed",
+      "commands": 0,
+      "overflow": {
+        "client": 974,
+        "scroll": 974,
+        "parent": 976,
+        "doc": 1440,
+        "baselineDoc": 1440,
+        "viewport": 1440,
+        "left": 232,
+        "right": 1208
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 1440,
+      "theme": "light",
+      "kind": "member",
+      "commands": 0,
+      "overflow": {
+        "client": 974,
+        "scroll": 974,
+        "parent": 976,
+        "doc": 1440,
+        "baselineDoc": 1440,
+        "viewport": 1440,
+        "left": 232,
+        "right": 1208
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 1440,
+      "theme": "light",
+      "kind": "demo",
+      "commands": 0,
+      "overflow": {
+        "client": 974,
+        "scroll": 974,
+        "parent": 976,
+        "doc": 1440,
+        "baselineDoc": 1440,
+        "viewport": 1440,
+        "left": 232,
+        "right": 1208
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 1440,
+      "theme": "light",
+      "kind": "workspace",
+      "commands": 0,
+      "overflow": {
+        "client": 974,
+        "scroll": 974,
+        "parent": 976,
+        "doc": 1440,
+        "baselineDoc": 1440,
+        "viewport": 1440,
+        "left": 232,
+        "right": 1208
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 1440,
+      "theme": "light",
+      "kind": "delete",
+      "commands": 0,
+      "overflow": {
+        "client": 974,
+        "scroll": 974,
+        "parent": 976,
+        "doc": 1440,
+        "baselineDoc": 1440,
+        "viewport": 1440,
+        "left": 232,
+        "right": 1208
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 1440,
+      "theme": "dark",
+      "kind": "raw",
+      "commands": 0,
+      "overflow": {
+        "client": 974,
+        "scroll": 974,
+        "parent": 976,
+        "doc": 1440,
+        "baselineDoc": 1440,
+        "viewport": 1440,
+        "left": 232,
+        "right": 1208
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 1440,
+      "theme": "dark",
+      "kind": "current",
+      "commands": 0,
+      "overflow": {
+        "client": 974,
+        "scroll": 974,
+        "parent": 976,
+        "doc": 1440,
+        "baselineDoc": 1440,
+        "viewport": 1440,
+        "left": 232,
+        "right": 1208
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 1440,
+      "theme": "dark",
+      "kind": "completed",
+      "commands": 0,
+      "overflow": {
+        "client": 974,
+        "scroll": 974,
+        "parent": 976,
+        "doc": 1440,
+        "baselineDoc": 1440,
+        "viewport": 1440,
+        "left": 232,
+        "right": 1208
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 1440,
+      "theme": "dark",
+      "kind": "member",
+      "commands": 0,
+      "overflow": {
+        "client": 974,
+        "scroll": 974,
+        "parent": 976,
+        "doc": 1440,
+        "baselineDoc": 1440,
+        "viewport": 1440,
+        "left": 232,
+        "right": 1208
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 1440,
+      "theme": "dark",
+      "kind": "demo",
+      "commands": 0,
+      "overflow": {
+        "client": 974,
+        "scroll": 974,
+        "parent": 976,
+        "doc": 1440,
+        "baselineDoc": 1440,
+        "viewport": 1440,
+        "left": 232,
+        "right": 1208
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 1440,
+      "theme": "dark",
+      "kind": "workspace",
+      "commands": 0,
+      "overflow": {
+        "client": 974,
+        "scroll": 974,
+        "parent": 976,
+        "doc": 1440,
+        "baselineDoc": 1440,
+        "viewport": 1440,
+        "left": 232,
+        "right": 1208
+      }
+    },
+    {
+      "shell": "standalone",
+      "width": 1440,
+      "theme": "dark",
+      "kind": "delete",
+      "commands": 0,
+      "overflow": {
+        "client": 974,
+        "scroll": 974,
+        "parent": 976,
+        "doc": 1440,
+        "baselineDoc": 1440,
+        "viewport": 1440,
+        "left": 232,
+        "right": 1208
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 320,
+      "theme": "light",
+      "kind": "raw",
+      "commands": 0,
+      "overflow": {
+        "client": 254,
+        "scroll": 960,
+        "parent": 256,
+        "doc": 320,
+        "baselineDoc": 320,
+        "viewport": 320,
+        "left": 32,
+        "right": 288
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 320,
+      "theme": "light",
+      "kind": "current",
+      "commands": 0,
+      "overflow": {
+        "client": 254,
+        "scroll": 960,
+        "parent": 256,
+        "doc": 320,
+        "baselineDoc": 320,
+        "viewport": 320,
+        "left": 32,
+        "right": 288
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 320,
+      "theme": "light",
+      "kind": "completed",
+      "commands": 0,
+      "overflow": {
+        "client": 254,
+        "scroll": 960,
+        "parent": 256,
+        "doc": 320,
+        "baselineDoc": 320,
+        "viewport": 320,
+        "left": 32,
+        "right": 288
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 320,
+      "theme": "light",
+      "kind": "member",
+      "commands": 0,
+      "overflow": {
+        "client": 254,
+        "scroll": 960,
+        "parent": 256,
+        "doc": 320,
+        "baselineDoc": 320,
+        "viewport": 320,
+        "left": 32,
+        "right": 288
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 320,
+      "theme": "light",
+      "kind": "demo",
+      "commands": 0,
+      "overflow": {
+        "client": 254,
+        "scroll": 960,
+        "parent": 256,
+        "doc": 320,
+        "baselineDoc": 320,
+        "viewport": 320,
+        "left": 32,
+        "right": 288
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 320,
+      "theme": "light",
+      "kind": "workspace",
+      "commands": 0,
+      "overflow": {
+        "client": 254,
+        "scroll": 960,
+        "parent": 256,
+        "doc": 320,
+        "baselineDoc": 320,
+        "viewport": 320,
+        "left": 32,
+        "right": 288
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 320,
+      "theme": "light",
+      "kind": "delete",
+      "commands": 0,
+      "overflow": {
+        "client": 254,
+        "scroll": 960,
+        "parent": 256,
+        "doc": 320,
+        "baselineDoc": 320,
+        "viewport": 320,
+        "left": 32,
+        "right": 288
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 320,
+      "theme": "dark",
+      "kind": "raw",
+      "commands": 1,
+      "overflow": {
+        "client": 254,
+        "scroll": 960,
+        "parent": 256,
+        "doc": 320,
+        "baselineDoc": 320,
+        "viewport": 320,
+        "left": 32,
+        "right": 288
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 320,
+      "theme": "dark",
+      "kind": "current",
+      "commands": 1,
+      "overflow": {
+        "client": 254,
+        "scroll": 960,
+        "parent": 256,
+        "doc": 320,
+        "baselineDoc": 320,
+        "viewport": 320,
+        "left": 32,
+        "right": 288
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 320,
+      "theme": "dark",
+      "kind": "completed",
+      "commands": 0,
+      "overflow": {
+        "client": 254,
+        "scroll": 960,
+        "parent": 256,
+        "doc": 320,
+        "baselineDoc": 320,
+        "viewport": 320,
+        "left": 32,
+        "right": 288
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 320,
+      "theme": "dark",
+      "kind": "member",
+      "commands": 1,
+      "overflow": {
+        "client": 254,
+        "scroll": 960,
+        "parent": 256,
+        "doc": 320,
+        "baselineDoc": 320,
+        "viewport": 320,
+        "left": 32,
+        "right": 288
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 320,
+      "theme": "dark",
+      "kind": "demo",
+      "commands": 1,
+      "overflow": {
+        "client": 254,
+        "scroll": 960,
+        "parent": 256,
+        "doc": 320,
+        "baselineDoc": 320,
+        "viewport": 320,
+        "left": 32,
+        "right": 288
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 320,
+      "theme": "dark",
+      "kind": "workspace",
+      "commands": 1,
+      "overflow": {
+        "client": 254,
+        "scroll": 960,
+        "parent": 256,
+        "doc": 320,
+        "baselineDoc": 320,
+        "viewport": 320,
+        "left": 32,
+        "right": 288
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 320,
+      "theme": "dark",
+      "kind": "delete",
+      "commands": 1,
+      "overflow": {
+        "client": 254,
+        "scroll": 960,
+        "parent": 256,
+        "doc": 320,
+        "baselineDoc": 320,
+        "viewport": 320,
+        "left": 32,
+        "right": 288
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 768,
+      "theme": "light",
+      "kind": "raw",
+      "commands": 0,
+      "overflow": {
+        "client": 686,
+        "scroll": 960,
+        "parent": 688,
+        "doc": 768,
+        "baselineDoc": 768,
+        "viewport": 768,
+        "left": 40,
+        "right": 728
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 768,
+      "theme": "light",
+      "kind": "current",
+      "commands": 0,
+      "overflow": {
+        "client": 686,
+        "scroll": 960,
+        "parent": 688,
+        "doc": 768,
+        "baselineDoc": 768,
+        "viewport": 768,
+        "left": 40,
+        "right": 728
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 768,
+      "theme": "light",
+      "kind": "completed",
+      "commands": 0,
+      "overflow": {
+        "client": 686,
+        "scroll": 960,
+        "parent": 688,
+        "doc": 768,
+        "baselineDoc": 768,
+        "viewport": 768,
+        "left": 40,
+        "right": 728
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 768,
+      "theme": "light",
+      "kind": "member",
+      "commands": 0,
+      "overflow": {
+        "client": 686,
+        "scroll": 960,
+        "parent": 688,
+        "doc": 768,
+        "baselineDoc": 768,
+        "viewport": 768,
+        "left": 40,
+        "right": 728
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 768,
+      "theme": "light",
+      "kind": "demo",
+      "commands": 0,
+      "overflow": {
+        "client": 686,
+        "scroll": 960,
+        "parent": 688,
+        "doc": 768,
+        "baselineDoc": 768,
+        "viewport": 768,
+        "left": 40,
+        "right": 728
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 768,
+      "theme": "light",
+      "kind": "workspace",
+      "commands": 0,
+      "overflow": {
+        "client": 686,
+        "scroll": 960,
+        "parent": 688,
+        "doc": 768,
+        "baselineDoc": 768,
+        "viewport": 768,
+        "left": 40,
+        "right": 728
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 768,
+      "theme": "light",
+      "kind": "delete",
+      "commands": 0,
+      "overflow": {
+        "client": 686,
+        "scroll": 960,
+        "parent": 688,
+        "doc": 768,
+        "baselineDoc": 768,
+        "viewport": 768,
+        "left": 40,
+        "right": 728
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 768,
+      "theme": "dark",
+      "kind": "raw",
+      "commands": 0,
+      "overflow": {
+        "client": 686,
+        "scroll": 960,
+        "parent": 688,
+        "doc": 768,
+        "baselineDoc": 768,
+        "viewport": 768,
+        "left": 40,
+        "right": 728
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 768,
+      "theme": "dark",
+      "kind": "current",
+      "commands": 0,
+      "overflow": {
+        "client": 686,
+        "scroll": 960,
+        "parent": 688,
+        "doc": 768,
+        "baselineDoc": 768,
+        "viewport": 768,
+        "left": 40,
+        "right": 728
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 768,
+      "theme": "dark",
+      "kind": "completed",
+      "commands": 0,
+      "overflow": {
+        "client": 686,
+        "scroll": 960,
+        "parent": 688,
+        "doc": 768,
+        "baselineDoc": 768,
+        "viewport": 768,
+        "left": 40,
+        "right": 728
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 768,
+      "theme": "dark",
+      "kind": "member",
+      "commands": 0,
+      "overflow": {
+        "client": 686,
+        "scroll": 960,
+        "parent": 688,
+        "doc": 768,
+        "baselineDoc": 768,
+        "viewport": 768,
+        "left": 40,
+        "right": 728
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 768,
+      "theme": "dark",
+      "kind": "demo",
+      "commands": 0,
+      "overflow": {
+        "client": 686,
+        "scroll": 960,
+        "parent": 688,
+        "doc": 768,
+        "baselineDoc": 768,
+        "viewport": 768,
+        "left": 40,
+        "right": 728
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 768,
+      "theme": "dark",
+      "kind": "workspace",
+      "commands": 0,
+      "overflow": {
+        "client": 686,
+        "scroll": 960,
+        "parent": 688,
+        "doc": 768,
+        "baselineDoc": 768,
+        "viewport": 768,
+        "left": 40,
+        "right": 728
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 768,
+      "theme": "dark",
+      "kind": "delete",
+      "commands": 0,
+      "overflow": {
+        "client": 686,
+        "scroll": 960,
+        "parent": 688,
+        "doc": 768,
+        "baselineDoc": 768,
+        "viewport": 768,
+        "left": 40,
+        "right": 728
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 1440,
+      "theme": "light",
+      "kind": "raw",
+      "commands": 0,
+      "overflow": {
+        "client": 974,
+        "scroll": 974,
+        "parent": 976,
+        "doc": 1440,
+        "baselineDoc": 1440,
+        "viewport": 1440,
+        "left": 232,
+        "right": 1208
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 1440,
+      "theme": "light",
+      "kind": "current",
+      "commands": 0,
+      "overflow": {
+        "client": 974,
+        "scroll": 974,
+        "parent": 976,
+        "doc": 1440,
+        "baselineDoc": 1440,
+        "viewport": 1440,
+        "left": 232,
+        "right": 1208
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 1440,
+      "theme": "light",
+      "kind": "completed",
+      "commands": 0,
+      "overflow": {
+        "client": 974,
+        "scroll": 974,
+        "parent": 976,
+        "doc": 1440,
+        "baselineDoc": 1440,
+        "viewport": 1440,
+        "left": 232,
+        "right": 1208
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 1440,
+      "theme": "light",
+      "kind": "member",
+      "commands": 0,
+      "overflow": {
+        "client": 974,
+        "scroll": 974,
+        "parent": 976,
+        "doc": 1440,
+        "baselineDoc": 1440,
+        "viewport": 1440,
+        "left": 232,
+        "right": 1208
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 1440,
+      "theme": "light",
+      "kind": "demo",
+      "commands": 0,
+      "overflow": {
+        "client": 974,
+        "scroll": 974,
+        "parent": 976,
+        "doc": 1440,
+        "baselineDoc": 1440,
+        "viewport": 1440,
+        "left": 232,
+        "right": 1208
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 1440,
+      "theme": "light",
+      "kind": "workspace",
+      "commands": 0,
+      "overflow": {
+        "client": 974,
+        "scroll": 974,
+        "parent": 976,
+        "doc": 1440,
+        "baselineDoc": 1440,
+        "viewport": 1440,
+        "left": 232,
+        "right": 1208
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 1440,
+      "theme": "light",
+      "kind": "delete",
+      "commands": 0,
+      "overflow": {
+        "client": 974,
+        "scroll": 974,
+        "parent": 976,
+        "doc": 1440,
+        "baselineDoc": 1440,
+        "viewport": 1440,
+        "left": 232,
+        "right": 1208
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 1440,
+      "theme": "dark",
+      "kind": "raw",
+      "commands": 0,
+      "overflow": {
+        "client": 974,
+        "scroll": 974,
+        "parent": 976,
+        "doc": 1440,
+        "baselineDoc": 1440,
+        "viewport": 1440,
+        "left": 232,
+        "right": 1208
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 1440,
+      "theme": "dark",
+      "kind": "current",
+      "commands": 0,
+      "overflow": {
+        "client": 974,
+        "scroll": 974,
+        "parent": 976,
+        "doc": 1440,
+        "baselineDoc": 1440,
+        "viewport": 1440,
+        "left": 232,
+        "right": 1208
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 1440,
+      "theme": "dark",
+      "kind": "completed",
+      "commands": 0,
+      "overflow": {
+        "client": 974,
+        "scroll": 974,
+        "parent": 976,
+        "doc": 1440,
+        "baselineDoc": 1440,
+        "viewport": 1440,
+        "left": 232,
+        "right": 1208
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 1440,
+      "theme": "dark",
+      "kind": "member",
+      "commands": 0,
+      "overflow": {
+        "client": 974,
+        "scroll": 974,
+        "parent": 976,
+        "doc": 1440,
+        "baselineDoc": 1440,
+        "viewport": 1440,
+        "left": 232,
+        "right": 1208
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 1440,
+      "theme": "dark",
+      "kind": "demo",
+      "commands": 0,
+      "overflow": {
+        "client": 974,
+        "scroll": 974,
+        "parent": 976,
+        "doc": 1440,
+        "baselineDoc": 1440,
+        "viewport": 1440,
+        "left": 232,
+        "right": 1208
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 1440,
+      "theme": "dark",
+      "kind": "workspace",
+      "commands": 0,
+      "overflow": {
+        "client": 974,
+        "scroll": 974,
+        "parent": 976,
+        "doc": 1440,
+        "baselineDoc": 1440,
+        "viewport": 1440,
+        "left": 232,
+        "right": 1208
+      }
+    },
+    {
+      "shell": "embedded",
+      "width": 1440,
+      "theme": "dark",
+      "kind": "delete",
+      "commands": 0,
+      "overflow": {
+        "client": 974,
+        "scroll": 974,
+        "parent": 976,
+        "doc": 1440,
+        "baselineDoc": 1440,
+        "viewport": 1440,
+        "left": 232,
+        "right": 1208
+      }
+    }
+  ],
+  "scope": "Real built account page and navigation/CSRF adapter with controlled first-party replies; destination document intercepted. SQL authority, raw restore and claims verified separately."
+}

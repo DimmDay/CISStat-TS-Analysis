@@ -139,10 +139,13 @@ def _drift_details(collector, root):
 def _checked_inventory(collector, root, snapshot):
     try:
         return collector.check(root)
-    except ValueError as exc:
+    except (ValueError, OSError, SyntaxError) as exc:
         message = str(exc)
         if message.startswith("Inventory drift:"):
-            message += "\n" + "\n".join(_drift_details(collector, root))
+            try:
+                message += "\n" + "\n".join(_drift_details(collector, root))
+            except (OSError, ValueError, SyntaxError) as detail_error:
+                message += "\nCannot rediscover reviewed sources: " + str(detail_error)
         raise InventorySnapshotError(snapshot, message) from exc
 
 

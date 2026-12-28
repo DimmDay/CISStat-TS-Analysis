@@ -1,5 +1,9 @@
 [
   {
+    "method": "DELETE",
+    "path": "/v1/progress/runs/{run_id}"
+  },
+  {
     "method": "GET",
     "path": "/health"
   },
@@ -902,6 +906,14 @@
   {
     "method": "POST",
     "path": "/v1/progress/runs/{run_id}/resume"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/progress/runs/{run_id}/workspace"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/progress/runs/{run_id}/workspace/restore"
   },
   {
     "method": "POST",

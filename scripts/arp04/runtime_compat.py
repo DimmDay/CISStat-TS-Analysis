@@ -13,7 +13,7 @@ CONTRACT = "arp.personal_access/1"
 MARKER = "/usr/local/share/cisstat/access-contracts.json"
 
 
-def image_supported(image):
+def image_supported(image, contract=CONTRACT):
     if not isinstance(image, str) or not re.fullmatch(r"sha256:[0-9a-f]{64}", image):
         return False
     p = subprocess.run(
@@ -42,7 +42,7 @@ def image_supported(image):
         return (
             isinstance(data, dict)
             and isinstance(data.get("contracts"), list)
-            and CONTRACT in data["contracts"]
+            and contract in data["contracts"]
         )
     except (ValueError, TypeError, KeyError):
         return False
@@ -92,3 +92,25 @@ def head_count(compose, command):
     if type(n) is not int or n < 0:
         raise ValueError("Invalid period compatibility probe")
     return n
+
+
+WORKSPACE_PROBE = """import json
+from apps.api.authentication.storage import PostgresAccessStore
+with PostgresAccessStore.from_env().transaction(readonly=True) as tx:
+ c=tx.connection
+ present=c.execute("SELECT to_regclass('research_run_workspaces') AS present").fetchone()['present']
+ n=c.execute('SELECT count(*) AS n FROM research_run_workspaces').fetchone()['n'] if present else 0
+ print(json.dumps({'research_workspaces':n}))
+"""
+
+
+def require_workspace_compatible(compose, image, command):
+    raw = command(compose + ['run','--rm','--no-deps','--pull','never','-T','--entrypoint','python','api','-c',WORKSPACE_PROBE])
+    try:
+        count = json.loads(raw)['research_workspaces']
+    except (ValueError,TypeError,KeyError):
+        raise ValueError('Research workspace compatibility probe failed') from None
+    if type(count) is not int or count < 0:
+        raise ValueError('Invalid research workspace compatibility probe')
+    if count and not image_supported(image, contract='research.workspace/1'):
+        raise ValueError('Saved/deleted research forbids workspace-unaware API images')

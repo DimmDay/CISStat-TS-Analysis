@@ -1,0 +1,30 @@
+{
+  "base": "178f1c3021b6ce0e7ef4ac4a1872eb43e47b106f",
+  "runtime_and_shared_ui_compared": [
+    "apps/api/access_registry.v1.json",
+    "apps/api/access_runtime.json",
+    "apps/api/migrations/0041_research_workspaces.sql",
+    "apps/api/ownership.py",
+    "apps/api/personal_account/contracts.py",
+    "apps/api/personal_account/readers.py",
+    "apps/api/research_runs.py",
+    "apps/api/research_workspace.py",
+    "apps/api/routers/progress.py",
+    "apps/api/workers/authority.py",
+    "packages/ui/components/PersonalAccountRuns.tsx",
+    "packages/ui/components/ProgressCheckpointBar.test.tsx",
+    "packages/ui/components/ProgressCheckpointBar.tsx",
+    "packages/ui/components/ResearchActionDialog.tsx",
+    "packages/ui/components/pa05-runs.test.tsx",
+    "packages/ui/lib/access-contract.generated.ts",
+    "packages/ui/lib/personalAccountRuns.ts",
+    "packages/ui/lib/researchOwnership.ts",
+    "packages/ui/lib/researchRunId.ts",
+    "packages/ui/server/proxy-routes.generated.json"
+  ],
+  "changed_runtime_or_ui": [],
+  "added_api_routes": [],
+  "removed_api_routes": [],
+  "operator_worklog": "worklog/worklog16.md",
+  "operator_worklog_shipped_as_replacement": false
+}

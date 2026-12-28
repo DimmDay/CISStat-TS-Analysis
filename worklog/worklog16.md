@@ -1597,3 +1597,45 @@ worklog17 и полный VM runbook. Новых DDL/env нет; web/shared UI �
 поэтому после teamlead review/local gates/commit/push/CI новый SHA выпускается
 согласованно API/web/renderer по регулярному регламенту. Агент не коммитил,
 не пушил и не выполнял VM/secret/deploy действий. Основной Git index не менялся.
+
+---
+
+## Task ID: PA-07 - Three new browser-only API commands: POST workspace, POST workspace/restore, and DELETE run (28.12.2026)
+
+База178f1c3021b6ce0e7ef4ac4a1872eb43e47b106f. Задача: жизненный цикл
+исследований личного кабинета по разбору spec_personal_account.md.
+
+Реализованы продолжение последней рабочей сессии либо durable workspace,
+явное сохранение в кабинете/«Прогресс», логическое удаление с подтверждением,
+безопасные legacy ID, видимые модальные подтверждения/история, отсутствие
+автоповтора неопределённых записей. Существующий raw restore оставлен отдельным.
+
+Новые3 browser-only API-команды: POST workspace, POST workspace/restore,
+DELETE run. AUTH11/CSRF/Account/capability и OWNER/автор для удаления;
+проверяется фактический DataFrame, нет новых claims/compute.
+Workspace JSON сохраняет типы/float/преобразования/настройки/результаты сессии,
+не зависит от TTL. Старое утраченное состояние не реконструируется.
+Queued/running/uncertain и незавершённые session jobs блокируют операции.
+Ledger+outbox и переключение run выполняются одной транзакцией под run-lock.
+
+Добавлена0041 без изменения прежних SQL: workspace/tombstone и DB-guards
+от resurrection/правки квитанции. Shared source files, финансовый учёт,
+аудит и документы с собственной retention не удаляются. Это логическое
+удаление, не физический purge. Сессия удаляется best-effort, доступ закрыт
+авторитетным tombstone даже при отказе cache.
+
+Регистры/DTO/proxy и точные route-delta gates обновлены для3 добавлений.
+Regular release проверяет research.workspace/1 до и после stop; старый
+несовместимый rollback после первой workspace/tombstone записи запрещён.
+Runbook: docs/pa07/vm-release.md; миграция через scripts/pa07/migrate_vm.py.
+
+TDD: первоначальный lifecycle suite RED (отсутствовал research_workspace),
+затем8 основных сценариев GREEN; кнопка полного сохранения в «Прогресс»
+RED по отсутствию, затем GREEN. Добавлены native HTTP/SQL/конкурентные
+и UI регрессии. Все фактические результаты и пределы проверки —
+docs/pa07/validation.md и scripts/pa07/protocols/.
+
+Подготовлен task-only ZIP с manifest/preimage/postimageSHA-256 и CRC/byte
+проверкой. Главный Git index не менялся; commit/push/deploy не выполнялись.
+Секреты VM не читались. Маршруты затронуты явно, считать delta=[] нельзя.
+Полный default CI/VM/PNG certification не подменяются локальными проверками.

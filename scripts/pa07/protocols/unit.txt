@@ -1,0 +1,7 @@
+{"passed": false, "error_type": "ValueError", "detail": "Drain jobs and assert --quiesced before publisher/service interruption", "pgv13_certified": false}
+{"passed": false, "error_type": "ValueError", "detail": "Drain jobs and assert --quiesced before publisher/service interruption", "pgv13_certified": false}
+----------------------------------------------------------------------
+Ran 25 tests in 0.046s
+
+OK
+{"passed": true}

@@ -1,0 +1,5 @@
+    $ C:\Users\User\CISStat-TS-Analysis\.venv\Scripts\python.exe scripts/auth00/check_committed.py --target index
+auth00 INDEX-parity: FAIL
+[Errno 2] No such file or directory: 'C:\\Users\\User\\CISStat-TS-Analysis\\worklog\\worklog17.md'
+INDEX may be stale or partially staged. Review the delivery manifests, explicitly git add all matching sources/maps, then retry. No automatic staging or commit was performed.
+    FAILED STEP (exit 1): C:\Users\User\CISStat-TS-Analysis\.venv\Scripts\python.exe scripts/auth00/check_committed.py --target index

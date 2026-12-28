@@ -17,7 +17,9 @@ import {
   runId,
   runReasons,
   RUN_STATUSES,
+  researchWorkspaceCommand,
 } from "../lib/personalAccountRuns";
+import { ResearchActionDialog } from "./ResearchActionDialog";
 import { STAGE_DEFS } from "../lib/stages";
 const stamp = (value: string) =>
   new Date(value).toLocaleString("ru-RU", { timeZone: "UTC" }) + " UTC";
@@ -29,8 +31,8 @@ const dataLabels = {
   unknown: "Состояние данных неизвестно",
 };
 const button =
-  "rounded border border-neutral-300 px-3 py-2 text-sm disabled:opacity-50";
-type Action = "open" | "resume" | "restore";
+  "cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50";
+type Action = "open" | "resume" | "restore" | "continue" | "delete";
 export function PersonalAccountRuns({
   session,
   snapshot,
@@ -45,7 +47,7 @@ export function PersonalAccountRuns({
     [loading, setLoading] = useState(true),
     [error, setError] = useState("");
   const [busy, setBusy] = useState(false),
-    [pending, setPending] = useState<{ row: RunRowDTO; other: boolean } | null>(
+    [pending, setPending] = useState<{ row: RunRowDTO; other: boolean; kind: "restore" | "continue" | "delete" } | null>(
       null,
     ),
     [ready, setReady] = useState<{
@@ -58,6 +60,7 @@ export function PersonalAccountRuns({
     [history, setHistory] = useState<Awaited<
       ReturnType<typeof readRunHistory>
     > | null>(null);
+  const uncertainKind = useRef<string>("restore");
   const live = useRef(true),
     generation = useRef(0),
     locked = useRef(false),
@@ -113,9 +116,9 @@ export function PersonalAccountRuns({
     try {
       const current = await workingRun(controller.current?.signal);
       if (!live.current) return;
-      if (kind === "restore") {
+      if (kind === "restore" || kind === "continue" || kind === "delete") {
         setPending({
-          row,
+          row, kind,
           other: !!current.run_id && current.run_id !== row.run_id,
         });
         return;
@@ -134,6 +137,7 @@ export function PersonalAccountRuns({
           throw new Error("Статус исследования изменился. Обновите список.");
       }
       if (kind === "resume") {
+        uncertainKind.current = "resume";
         try {
           await resumePersonalRun(row.run_id);
         } catch (e) {
@@ -158,6 +162,7 @@ export function PersonalAccountRuns({
   }
   function commandError(e: unknown, row: RunRowDTO) {
     const code = (e as any)?.status;
+    if (code === 409 && e instanceof Error) { setError(e.message); return; }
     if ([401, 403, 404, 409, 402, 429].includes(code))
       setError(
         (
@@ -180,17 +185,25 @@ export function PersonalAccountRuns({
   }
   async function confirmRestore() {
     if (!pending || locked.current) return;
-    const row = pending.row;
+    const row = pending.row, kind = pending.kind;
+    uncertainKind.current = kind;
     locked.current = true;
     setBusy(true);
     setPending(null);
     setError("");
     try {
-      const result: any = await restoreResearchRun(row.run_id);
+      if (kind === "delete") {
+        await researchWorkspaceCommand(row.run_id, "delete");
+        if (live.current) { refresh(); setNotice("Исследование удалено из рабочего контура. Учёт расхода сохранён."); }
+        return;
+      }
+      const result: any = kind === "continue"
+        ? await researchWorkspaceCommand(row.run_id, "continue")
+        : await restoreResearchRun(row.run_id);
       if (
         result?.run_id !== row.run_id ||
         result?.status !== "active" ||
-        result?.mode !== "raw"
+        result?.mode !== (kind === "continue" ? "workspace" : "raw")
       )
         throw new Error("Неизвестный результат восстановления");
       if (live.current)
@@ -199,7 +212,7 @@ export function PersonalAccountRuns({
             typeof result.last_active_stage === "string"
               ? result.last_active_stage
               : null,
-          raw: true,
+          raw: kind === "restore",
           context: result.context_id ?? null,
           dataRevision: result.data_revision ?? null,
         });
@@ -216,6 +229,16 @@ export function PersonalAccountRuns({
     setBusy(true);
     setError("");
     try {
+      if (uncertainKind.current === "delete" || uncertainKind.current === "save") {
+        await personalAccountRuns(session, {status: null, cursor: null, limit: 20});
+        if (live.current) {
+          setUncertain(null); refresh();
+          setNotice(uncertainKind.current === "delete"
+            ? "Список перечитан. Проверьте доступность исследования; удаление автоматически не повторялось."
+            : "Список перечитан. Проверьте время последнего сохранения перед новой явной попыткой.");
+        }
+        return;
+      }
       const [current, updated, detail] = await Promise.all([
         workingRun(),
         personalAccountRuns(session, { status: null, cursor: null, limit: 20 }),
@@ -271,7 +294,27 @@ export function PersonalAccountRuns({
       if (live.current) setBusy(false);
     }
   }
-  const disabled = busy || loading || !!pending || !!uncertain || !!ready;
+  const [notice, setNotice] = useState("");
+  async function save(row: RunRowDTO) {
+    if (locked.current) return;
+    locked.current = true; uncertainKind.current = "save"; setBusy(true); setError(""); setNotice("");
+    try {
+      await researchWorkspaceCommand(row.run_id, "save");
+      if (live.current) { refresh(); setNotice("Рабочее состояние сохранено: данные, настройки и сохранённые результаты расчётов."); }
+    } catch (e) { if (live.current) commandError(e, row); }
+    finally { locked.current = false; if (live.current) setBusy(false); }
+  }
+  // Confirmation and ready panels are visible dialogs; they do not strand a
+  // disabled table below a long list. Loading/real commands alone block rows.
+  const disabled = busy || loading;
+  const commandDisabled = disabled || !!uncertain;
+  const feedback = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (error || notice || ready || history) {
+      feedback.current?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
+      feedback.current?.focus();
+    }
+  }, [error, notice, ready, history]);
   const restricted = snapshot.capabilities.restricted_stage_ids ?? [];
   return (
     <section
@@ -313,7 +356,11 @@ export function PersonalAccountRuns({
         </button>
       </div>
       {loading && <p role="status">Читаем список исследований…</p>}
-      {error && <p role="alert">{error}</p>}
+      <div ref={feedback} tabIndex={-1} className="space-y-2">
+        {busy && <p role="status">Проверяем и выполняем действие…</p>}
+        {error && <p role="alert">{error}</p>}
+        {notice && <p role="status">{notice}</p>}
+      </div>
       {page && (
         <>
           <p className="text-xs text-neutral-600">
@@ -408,12 +455,13 @@ export function PersonalAccountRuns({
                         </td>
                         <td className="border-b p-3">
                           {dataLabels[row.working_data ?? "unknown"]}
+                          {row.workspace_saved_at && <small className="block">Рабочее состояние сохранено: {stamp(row.workspace_saved_at)}</small>}
                         </td>
                         <td className="min-w-[220px] space-y-2 border-b p-3">
                           {open && (
                             <button
                               className={button}
-                              disabled={disabled || !idOk}
+                              disabled={commandDisabled || !idOk}
                               onClick={() => void action(row, "open")}
                             >
                               Открыть
@@ -422,16 +470,24 @@ export function PersonalAccountRuns({
                           {resume && (
                             <button
                               className={button}
-                              disabled={disabled || !idOk}
+                              disabled={commandDisabled || !idOk}
                               onClick={() => void action(row, "resume")}
                             >
                               Продолжить
                             </button>
                           )}
+                          {page.history_mode === "saved_history" && row.status !== "completed" && !open && !resume && (
+                            <button type="button" className={button} disabled={commandDisabled || !idOk}
+                              onClick={() => void action(row, "continue")}>Продолжить исследование</button>
+                          )}
+                          {page.history_mode === "saved_history" && (open || resume) && (
+                            <button type="button" className={button} disabled={commandDisabled || !idOk}
+                              onClick={() => void save(row)}>Сохранить исследование</button>
+                          )}
                           {restore && !open && !resume && (
                             <button
                               className={button}
-                              disabled={disabled || !idOk}
+                              disabled={commandDisabled || !idOk}
                               onClick={() => void action(row, "restore")}
                             >
                               Восстановить из исходного файла
@@ -445,6 +501,10 @@ export function PersonalAccountRuns({
                             >
                               Только просмотр
                             </button>
+                          )}
+                          {(snapshot.context.membership_role === "owner" || row.author === session.subject_id) && (
+                            <button type="button" className={button} disabled={commandDisabled || !idOk}
+                              onClick={() => void action(row, "delete")}>Удалить исследование</button>
                           )}
                           {!idOk && (
                             <p>
@@ -499,37 +559,20 @@ export function PersonalAccountRuns({
         </>
       )}
       {pending && (
-        <div
-          role="group"
-          aria-label="Подтверждение восстановления"
-          className="space-y-3 rounded border border-neutral-300 p-3"
-        >
-          <p>
-            Восстановить исходный файл исследования {pending.row.run_id}?
-            Промежуточные преобразования и вычисления автоматически не
-            пересчитываются.
-          </p>
-          {pending.other && (
-            <p>
-              Сейчас открыто другое исследование. Рабочая сессия будет заменена;
-              скрытое сохранение и отмена jobs не выполняются.
-            </p>
-          )}
-          <button
-            className={button}
-            disabled={busy}
-            onClick={() => void confirmRestore()}
-          >
-            Подтвердить восстановление
-          </button>{" "}
-          <button
-            className={button}
-            disabled={busy}
-            onClick={() => setPending(null)}
-          >
-            Отмена
-          </button>
-        </div>
+        <ResearchActionDialog title={pending.kind === "delete" ? "Удаление исследования" : pending.kind === "continue" ? "Продолжение исследования" : "Подтверждение восстановления"}
+          onCancel={() => { if (!busy) setPending(null); }}>
+          <p className="mb-3 break-all">Исследование {pending.row.run_id}</p>
+          {pending.kind === "delete" ? <p>Удалить исследование из рабочего контура? Оно исчезнет из списка; открыть или продолжить его будет нельзя. Учёт расхода и аудит сохранятся, квота и CU не возвращаются. Общий исходник и документы других исследований не удаляются.</p>
+            : pending.kind === "continue" ? <p>Продолжить из сохранившейся рабочей сессии или последнего сохранённого состояния? Вычисления автоматически не запускаются. Если состояние утрачено, восстановление исходника выбирается отдельно.</p>
+            : <p>Восстановить исходный файл исследования? Промежуточные преобразования и вычисления автоматически не пересчитываются.</p>}
+          {pending.other && pending.kind !== "delete" && <p className="mt-3">Сейчас открыто другое исследование. Рабочая сессия будет заменена. Сначала сохраните его рабочее состояние; скрытое сохранение и отмена jobs не выполняются.</p>}
+          <div className="mt-4 flex gap-3">
+            <button type="button" className={button} disabled={busy} onClick={() => setPending(null)}>Отмена</button>
+            <button type="button" className={button} disabled={busy} onClick={() => void confirmRestore()}>
+              {pending.kind === "delete" ? "Подтвердить удаление" : pending.kind === "continue" ? "Подтвердить продолжение" : "Подтвердить восстановление"}
+            </button>
+          </div>
+        </ResearchActionDialog>
       )}
       {uncertain && (
         <button
@@ -541,6 +584,7 @@ export function PersonalAccountRuns({
         </button>
       )}
       {ready && (
+        <ResearchActionDialog title="Исследование готово" onCancel={() => setReady(null)}>
         <div
           role="status"
           className="space-y-2 rounded border border-neutral-300 p-3"
@@ -571,9 +615,10 @@ export function PersonalAccountRuns({
           <button className={button} onClick={refresh}>
             Вернуться к списку
           </button>
-        </div>
+        </div></ResearchActionDialog>
       )}
       {history && (
+        <ResearchActionDialog title="Просмотр истории" onCancel={() => setHistory(null)}>
         <div
           role="region"
           aria-label="История исследования"
@@ -622,7 +667,7 @@ export function PersonalAccountRuns({
           <button className={button} onClick={() => setHistory(null)}>
             Закрыть историю
           </button>
-        </div>
+        </div></ResearchActionDialog>
       )}
     </section>
   );

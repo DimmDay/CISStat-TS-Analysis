@@ -1511,6 +1511,8 @@ END $$
     """,
 )
 
+MIGRATION_STATEMENTS_0041 = ((Path(__file__).parent / "migrations" / "0041_research_workspaces.sql").read_text(encoding="utf-8"),)
+
 MIGRATION_STATEMENTS: tuple[str, ...] = (
     MIGRATION_STATEMENTS_0001 + MIGRATION_STATEMENTS_0002
     + MIGRATION_STATEMENTS_0003 + MIGRATION_STATEMENTS_0004
@@ -1522,7 +1524,7 @@ MIGRATION_STATEMENTS: tuple[str, ...] = (
     + MIGRATION_STATEMENTS_0015 + MIGRATION_STATEMENTS_0016
     + MIGRATION_STATEMENTS_0017 + MIGRATION_STATEMENTS_0018
     + MIGRATION_STATEMENTS_0022
-    + MIGRATION_STATEMENTS_0023
+    + MIGRATION_STATEMENTS_0023 + MIGRATION_STATEMENTS_0041
 )
 
 # Каталог файлов-дублей ops-контура (эквивалентность источников DDL
@@ -1550,6 +1552,7 @@ MIGRATION_FILES: tuple[tuple[str, tuple[str, ...]], ...] = (
     # индекс expires_at; файл-дубль 0022_session_backend_postgres.sql.
     ("0022_session_backend_postgres.sql", MIGRATION_STATEMENTS_0022),
     ("0023_auth09_account_ownership.sql", MIGRATION_STATEMENTS_0023),
+    ("0041_research_workspaces.sql", MIGRATION_STATEMENTS_0041),
 )
 
 
@@ -1767,6 +1770,7 @@ class MemoryResearchRunStore(ResearchRunStore):
 
     def __init__(self) -> None:
         self._runs: dict[str, ResearchRun] = {}
+        self._workspace_records: dict[str, dict] = {}
         self._events: dict[str, list[TraceEvent]] = {}
         self._checkpoints: dict[str, list[ResearchCheckpoint]] = {}
         self._observations: list[MentorObservation] = []
@@ -1780,6 +1784,9 @@ class MemoryResearchRunStore(ResearchRunStore):
 
     def upsert_run(self, run: ResearchRun) -> None:
         with self._lock:
+            if self._workspace_records.get(run.run_id, {}).get('deleted_at'):
+                from apps.api.research_workspace import WorkspaceConflict
+                raise WorkspaceConflict('Исследование удалено.')
             existing = self._runs.get(run.run_id)
             # COALESCE-семантика аддитивных полей (паритет SQL-миграции):
             # upsert без новых значений не стирает контекст/ревизию.
@@ -1789,11 +1796,11 @@ class MemoryResearchRunStore(ResearchRunStore):
 
     def get_run(self, run_id: str) -> Optional[ResearchRun]:
         with self._lock:
-            return self._runs.get(run_id)
+            return None if self._workspace_records.get(run_id, {}).get("deleted_at") else self._runs.get(run_id)
 
     def list_runs(self, session_id: Optional[str] = None) -> list[ResearchRun]:
         with self._lock:
-            runs = list(self._runs.values())
+            runs = [r for r in self._runs.values() if not self._workspace_records.get(r.run_id, {}).get("deleted_at")]
         if session_id is not None:
             runs = [run for run in runs if run.session_id == session_id]
         return sorted(runs, key=lambda run: run.created_at)
@@ -1819,6 +1826,7 @@ class MemoryResearchRunStore(ResearchRunStore):
                 run
                 for run in self._runs.values()
                 if run.owner_account_id == account_id and run.tenant_id == tenant_id
+                and not self._workspace_records.get(run.run_id, {}).get("deleted_at")
             ]
             if status is not None:
                 candidates = [run for run in candidates if run.status == status]
@@ -1912,6 +1920,9 @@ class MemoryResearchRunStore(ResearchRunStore):
             run_id, batch.events, context_id=batch.run.context_id
         )
         with self._lock:
+            if self._workspace_records.get(run_id, {}).get('deleted_at'):
+                from apps.api.research_workspace import WorkspaceConflict
+                raise WorkspaceConflict('Исследование удалено.')
             # 1. Идемпотентность: повтор ключа -> прежний receipt без записи;
             #    тот же ключ с другим телом -- конфликт без записи (план §7 п.4).
             if batch.idempotency_key:
@@ -2195,17 +2206,17 @@ class PostgresResearchRunStore(ResearchRunStore):
     def get_run(self, run_id: str) -> Optional[ResearchRun]:
         with self._connect() as conn, conn.cursor() as cur:
             cur.execute(
-                f"SELECT {self._RUN_COLUMNS} FROM research_runs WHERE run_id = %s",
+                f"SELECT {self._RUN_COLUMNS} FROM research_runs WHERE run_id = %s AND NOT EXISTS (SELECT 1 FROM research_run_workspaces w WHERE w.run_id=research_runs.run_id AND w.deleted_at IS NOT NULL)",
                 (run_id,),
             )
             row = cur.fetchone()
         return self._run_from_row(row) if row else None
 
     def list_runs(self, session_id: Optional[str] = None) -> list[ResearchRun]:
-        query = f"SELECT {self._RUN_COLUMNS} FROM research_runs"
+        query = f"SELECT {self._RUN_COLUMNS} FROM research_runs WHERE NOT EXISTS (SELECT 1 FROM research_run_workspaces w WHERE w.run_id=research_runs.run_id AND w.deleted_at IS NOT NULL)"
         params: tuple[Any, ...] = ()
         if session_id is not None:
-            query += " WHERE session_id = %s"
+            query += " AND session_id = %s"
             params = (session_id,)
         query += " ORDER BY created_at"
         with self._connect() as conn, conn.cursor() as cur:
@@ -2232,7 +2243,7 @@ class PostgresResearchRunStore(ResearchRunStore):
             raise ValueError(f"Неизвестный статус запуска: {status!r}")
         query = (
             f"SELECT {self._RUN_COLUMNS} FROM research_runs "
-            "WHERE owner_account_id = %s AND tenant_id = %s"
+            "WHERE owner_account_id = %s AND tenant_id = %s AND NOT EXISTS (SELECT 1 FROM research_run_workspaces w WHERE w.run_id=research_runs.run_id AND w.deleted_at IS NOT NULL)"
         )
         params: list[Any] = [account_id, tenant_id]
         if status is not None:

@@ -31,6 +31,9 @@ def documents():
         # scripts/pgv_png_overflow/check_routes.py EXPECTED_ADDITIONS.
         "api:GET:/v1/personal-account/overview",
         "api:GET:/v1/personal-account/runs",
+        "api:POST:/v1/progress/runs/{run_id}/workspace",
+        "api:POST:/v1/progress/runs/{run_id}/workspace/restore",
+        "api:DELETE:/v1/progress/runs/{run_id}",
         )
     ]
     return {"entries": [shared]}, {"entries": [copy.deepcopy(shared), *additions]}

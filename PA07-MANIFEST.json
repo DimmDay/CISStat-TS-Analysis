@@ -1,0 +1,697 @@
+{
+  "schema": "cisstat.task-patch/2",
+  "task": "PA-07 CIFIX: worklog16, AUTH11 coverage and gate diagnostics",
+  "base_commit": "178f1c3021b6ce0e7ef4ac4a1872eb43e47b106f",
+  "supersedes_archive_sha256": "d803725bc76e442069f7a4d2678e948b9b4ab548171f43f4e2f065949407e72f",
+  "full_replacement_bundle": true,
+  "manifest_excludes_itself": true,
+  "operator_owned_files": {
+    "worklog/worklog16.md": {
+      "included_in_zip": false,
+      "update": "append-only",
+      "helper": "scripts/pa07/cifix/append_worklog.py",
+      "entry": "docs/pa07/cifix/worklog16_entry.md"
+    }
+  },
+  "files": [
+    {
+      "path": "apps/api/access_registry.v1.json",
+      "base_sha256": "f034fca5638bf34026d00eefbc7fdd21ce6826240a2fc73011ec7bb1428b0ab5",
+      "previous_pa07_sha256": "090ce81885d43e5cc6e9bddbcc3270f311e28358e6d4bae49d556ece355e075c",
+      "sha256": "090ce81885d43e5cc6e9bddbcc3270f311e28358e6d4bae49d556ece355e075c",
+      "bytes": 99237
+    },
+    {
+      "path": "apps/api/access_runtime.json",
+      "base_sha256": "b70b49b507f3dbb925627fe44e8e28528c06c262a0a55120649e63e3586d0f63",
+      "previous_pa07_sha256": "bd53461c9f76976b8f72472e3e4cb23aeb74ce3abf387204299593f03158753c",
+      "sha256": "bd53461c9f76976b8f72472e3e4cb23aeb74ce3abf387204299593f03158753c",
+      "bytes": 81
+    },
+    {
+      "path": "apps/api/migrations/0041_research_workspaces.sql",
+      "base_sha256": null,
+      "previous_pa07_sha256": "e73c55600ba37bc0ad2ea699479cc2aee2a163efdf8a0f7897d88468b9ce20bf",
+      "sha256": "e73c55600ba37bc0ad2ea699479cc2aee2a163efdf8a0f7897d88468b9ce20bf",
+      "bytes": 1547
+    },
+    {
+      "path": "apps/api/ownership.py",
+      "base_sha256": "96b0d9c5d361534c889682c9ecb834dc3bde7db7eb756cac2ca786711c75dfba",
+      "previous_pa07_sha256": "36d73be236d2410a9eb8ce79d198930c09b62e60655bbffd75e26998e83dff6b",
+      "sha256": "36d73be236d2410a9eb8ce79d198930c09b62e60655bbffd75e26998e83dff6b",
+      "bytes": 3053
+    },
+    {
+      "path": "apps/api/personal_account/contracts.py",
+      "base_sha256": "2a19a5a3e5b4b734f2e4aa9110ec12505c06bd71f77e80977a7dcd60637f1c7f",
+      "previous_pa07_sha256": "37bc8099f1a290c367c60863664f007334f020d6ed56b8fef219c759215639c2",
+      "sha256": "37bc8099f1a290c367c60863664f007334f020d6ed56b8fef219c759215639c2",
+      "bytes": 30984
+    },
+    {
+      "path": "apps/api/personal_account/readers.py",
+      "base_sha256": "46b097f6e73591cf0756d060e2240fffb14ef7779dabc6f36220df6c0776d43f",
+      "previous_pa07_sha256": "ca7a600d2e9068ac9cb5e4223bd2aeb468945afc2809426602c932c0a9e081c5",
+      "sha256": "ca7a600d2e9068ac9cb5e4223bd2aeb468945afc2809426602c932c0a9e081c5",
+      "bytes": 26958
+    },
+    {
+      "path": "apps/api/research_runs.py",
+      "base_sha256": "0af738fb201c36f878def9ac38221ab3d023d2028d4cfa894e511937a01218b5",
+      "previous_pa07_sha256": "bb38f93e97e4b0a45d06ac84b6631d2f3629f2cb7de47bf101cb1ee0a64b7294",
+      "sha256": "bb38f93e97e4b0a45d06ac84b6631d2f3629f2cb7de47bf101cb1ee0a64b7294",
+      "bytes": 178866
+    },
+    {
+      "path": "apps/api/research_workspace.py",
+      "base_sha256": null,
+      "previous_pa07_sha256": "f347faabf5a07a33ff20602195adb7e7cf975a484d412384fcad8044a6429b5f",
+      "sha256": "f347faabf5a07a33ff20602195adb7e7cf975a484d412384fcad8044a6429b5f",
+      "bytes": 13912
+    },
+    {
+      "path": "apps/api/routers/progress.py",
+      "base_sha256": "515452e522dba8809092c45397b98e5959478562fed2e197fb7f276f69b51894",
+      "previous_pa07_sha256": "237a906035091de6ccf21ed1eae5eccc87975314fdf2ab3bee0dcb6093cde749",
+      "sha256": "237a906035091de6ccf21ed1eae5eccc87975314fdf2ab3bee0dcb6093cde749",
+      "bytes": 141396
+    },
+    {
+      "path": "apps/api/workers/authority.py",
+      "base_sha256": "9952ebca732006e3f4d9e8153e7a389643942f3e1f292d4703fa46d2b7f3ef35",
+      "previous_pa07_sha256": "6099511570073982b96455ad6f3915a163d66fb5b1f01e629548c6674334f6cf",
+      "sha256": "6099511570073982b96455ad6f3915a163d66fb5b1f01e629548c6674334f6cf",
+      "bytes": 36041
+    },
+    {
+      "path": "docs/arp08/contract-baseline.json",
+      "base_sha256": "c2995649ef6438a1f93fa7d35fe693a80dec1d99b00f8be1791298df9c52f99d",
+      "previous_pa07_sha256": "2d0d7100ebed4c5e2ccf2b3b2d569ccc0f4ee5fb9fd44e49a4945fffaf149aaf",
+      "sha256": "2d0d7100ebed4c5e2ccf2b3b2d569ccc0f4ee5fb9fd44e49a4945fffaf149aaf",
+      "bytes": 65272
+    },
+    {
+      "path": "docs/auth00/inventory.json",
+      "base_sha256": "1052ec52f4d65aca8506ed2373de3b28db4356c01a2ca40e9ede29ddf8f4c21d",
+      "previous_pa07_sha256": "df5f70481ddfe466c2c104627171dc85713d7e97c55b7579329e11341d147ab8",
+      "sha256": "5930bdcafa255d26e652c268aaa108faa6ab9e89244430e4b4aaa3657ce120c1",
+      "bytes": 811000
+    },
+    {
+      "path": "docs/auth00/inventory.md",
+      "base_sha256": "5feef0bbe59dca7f39c27dfb3e053d2e8220954118c9dafdd4c955628d0f3b1c",
+      "previous_pa07_sha256": "32e5f94ef06f26851b2a697b4365fd4bfa5098bcd3150383a084f7c4d8597fb8",
+      "sha256": "32e5f94ef06f26851b2a697b4365fd4bfa5098bcd3150383a084f7c4d8597fb8",
+      "bytes": 155529
+    },
+    {
+      "path": "docs/auth00/policy_review.json",
+      "base_sha256": "9674389a5962a540f73e2a6fb95805025c4ee5157e6f5b50ae3025ed72194517",
+      "previous_pa07_sha256": "4d46f9505eee2749694c4625ccf65707108cf9f02c9e9bbd7ae00fc23edab7ae",
+      "sha256": "aa6fb9e4c7dbe43b3d9cc2ce8bf412a1fb5bc189f3b558334c042500b0610b78",
+      "bytes": 377847
+    },
+    {
+      "path": "docs/auth01/openapi.json",
+      "base_sha256": "209fb535eb38dd40bc26fc6cc6a75c74b3aa96f42b64c3ef9fdccefcbc827606",
+      "previous_pa07_sha256": "eea5c07eaf8e2dbcf77d3e9f63303ba8c7bc24fb882859bc6093c034a2f054a9",
+      "sha256": "eea5c07eaf8e2dbcf77d3e9f63303ba8c7bc24fb882859bc6093c034a2f054a9",
+      "bytes": 206282
+    },
+    {
+      "path": "docs/pa07/cifix/README.md",
+      "base_sha256": null,
+      "previous_pa07_sha256": null,
+      "sha256": "050e3364a09b5ea2fbeb8115a1d4ca86b93fff70d24a1d750587eb24e8620a34",
+      "bytes": 5181
+    },
+    {
+      "path": "docs/pa07/cifix/scope.json",
+      "base_sha256": null,
+      "previous_pa07_sha256": null,
+      "sha256": "4b53cfb20478ddc7ba07849dd73038c65e1426154e80b110f679c15e7b4e4db8",
+      "bytes": 1188
+    },
+    {
+      "path": "docs/pa07/cifix/validation.md",
+      "base_sha256": null,
+      "previous_pa07_sha256": null,
+      "sha256": "fb32cafe2df652d08b924d547aee2ca947d273c97dadc21241f0467c89e51cbf",
+      "bytes": 4914
+    },
+    {
+      "path": "docs/pa07/cifix/worklog16_entry.md",
+      "base_sha256": null,
+      "previous_pa07_sha256": null,
+      "sha256": "a8b26fcb11a97fb41d12ccc8dfa186a3b317a70e22a7141777a33e37f9c9c449",
+      "bytes": 1715
+    },
+    {
+      "path": "docs/pa07/design.md",
+      "base_sha256": null,
+      "previous_pa07_sha256": "6cbe1c4d8633b61cee636c453c6587132958a79eade137f30f56f5aedf1ec4fd",
+      "sha256": "6cbe1c4d8633b61cee636c453c6587132958a79eade137f30f56f5aedf1ec4fd",
+      "bytes": 5992
+    },
+    {
+      "path": "docs/pa07/route-review.json",
+      "base_sha256": null,
+      "previous_pa07_sha256": "e15590d800a0bcc5cdadbecbd1f1c8dbd033760c21cf015f05f74cc1e65dc027",
+      "sha256": "e15590d800a0bcc5cdadbecbd1f1c8dbd033760c21cf015f05f74cc1e65dc027",
+      "bytes": 418
+    },
+    {
+      "path": "docs/pa07/validation.md",
+      "base_sha256": null,
+      "previous_pa07_sha256": "fdb3bfc7597181310a8929e94a50bb0e45f5bdc23d63e2e4c42d6f3eb76fdee0",
+      "sha256": "fdb3bfc7597181310a8929e94a50bb0e45f5bdc23d63e2e4c42d6f3eb76fdee0",
+      "bytes": 3788
+    },
+    {
+      "path": "docs/pa07/vm-release.md",
+      "base_sha256": null,
+      "previous_pa07_sha256": "99b44d5338bdfe235b86770cc86ce138e66742573bd2fdeb914ffd400af5fea3",
+      "sha256": "99b44d5338bdfe235b86770cc86ce138e66742573bd2fdeb914ffd400af5fea3",
+      "bytes": 22681
+    },
+    {
+      "path": "packages/ui/components/PersonalAccountRuns.tsx",
+      "base_sha256": "608e2183d6d6af9a795640923df4e28e054bafa783c34dbc8a45365ac535abbf",
+      "previous_pa07_sha256": "4f30d4260e6d8f50369f403671b661a2d3040f0c64956f3efc3df6a50c4c4b60",
+      "sha256": "4f30d4260e6d8f50369f403671b661a2d3040f0c64956f3efc3df6a50c4c4b60",
+      "bytes": 30418
+    },
+    {
+      "path": "packages/ui/components/ProgressCheckpointBar.test.tsx",
+      "base_sha256": "f27aaa86dcd32297909f2499129334b3c1f992cbd21af3974b552759baed43ac",
+      "previous_pa07_sha256": "b53d278a8b8f8dc70319723a9b96094ed5332d5c8472756b8f5f044fc53e580b",
+      "sha256": "b53d278a8b8f8dc70319723a9b96094ed5332d5c8472756b8f5f044fc53e580b",
+      "bytes": 13537
+    },
+    {
+      "path": "packages/ui/components/ProgressCheckpointBar.tsx",
+      "base_sha256": "0ddd476d6154c4b549379cade3c0dd428057b3a2e5ae0dce4789b68b894f05ca",
+      "previous_pa07_sha256": "5a5e9fe2e56fa07c586b434f69854447f8cba539531fde5ca5099d2fa7183a93",
+      "sha256": "5a5e9fe2e56fa07c586b434f69854447f8cba539531fde5ca5099d2fa7183a93",
+      "bytes": 15799
+    },
+    {
+      "path": "packages/ui/components/ResearchActionDialog.tsx",
+      "base_sha256": null,
+      "previous_pa07_sha256": "c66d7f3d50ef1a0c3615a4da92897478e9c0958991a534d6884b6976cfd1c39f",
+      "sha256": "c66d7f3d50ef1a0c3615a4da92897478e9c0958991a534d6884b6976cfd1c39f",
+      "bytes": 1110
+    },
+    {
+      "path": "packages/ui/components/pa05-runs.test.tsx",
+      "base_sha256": "9f8e205078e8e688772ffa787d92fcecdc9a14af61d1d7d0e44f38f99a069975",
+      "previous_pa07_sha256": "4321ee6785f1509e50bfd045ac3a5e1c705d950f8b24789aab92569e8340b4f6",
+      "sha256": "4321ee6785f1509e50bfd045ac3a5e1c705d950f8b24789aab92569e8340b4f6",
+      "bytes": 11822
+    },
+    {
+      "path": "packages/ui/lib/access-contract.generated.ts",
+      "base_sha256": "6b2ef4918ed8abf632fc7b57c49d418e4f7ec04fa063291855eeba8d4a6f8e16",
+      "previous_pa07_sha256": "0f715e938a73ebeb9b5342d4e406c637783e9c92637272f93e0ee35831c2ba0d",
+      "sha256": "0f715e938a73ebeb9b5342d4e406c637783e9c92637272f93e0ee35831c2ba0d",
+      "bytes": 138334
+    },
+    {
+      "path": "packages/ui/lib/personalAccountRuns.ts",
+      "base_sha256": "968dee56d564eee8399bea3de744bc00a94258f92a0da9cf2bc1febf3c58309c",
+      "previous_pa07_sha256": "3f133da742c0bcb20b845bab67acdd4963a0d7e58fe77707f579ddcc75033a5c",
+      "sha256": "3f133da742c0bcb20b845bab67acdd4963a0d7e58fe77707f579ddcc75033a5c",
+      "bytes": 9578
+    },
+    {
+      "path": "packages/ui/lib/researchOwnership.ts",
+      "base_sha256": "d9dd7044425c03ff91a8ab143323f4f6f65a51b86a0ee716c4b00af60307e27f",
+      "previous_pa07_sha256": "c32ec3ca0f14a3ba1e8f28eff79466ea732aeeb9926611c529a49f3d6edfbd42",
+      "sha256": "c32ec3ca0f14a3ba1e8f28eff79466ea732aeeb9926611c529a49f3d6edfbd42",
+      "bytes": 743
+    },
+    {
+      "path": "packages/ui/lib/researchRunId.ts",
+      "base_sha256": null,
+      "previous_pa07_sha256": "f64fbd86b8f9477b867b9d82c28a2c2ebafd8e3245a8d6ff66ca2b581fd3ea2c",
+      "sha256": "f64fbd86b8f9477b867b9d82c28a2c2ebafd8e3245a8d6ff66ca2b581fd3ea2c",
+      "bytes": 273
+    },
+    {
+      "path": "packages/ui/server/proxy-routes.generated.json",
+      "base_sha256": "7ee7755e9d167c56e67a6bd16e11066e4e89f764f1d1a038438ee24983c0c360",
+      "previous_pa07_sha256": "89bb9775255ee4748d716d87326c25f8608e4bd215b1627fde8552018c2653f9",
+      "sha256": "89bb9775255ee4748d716d87326c25f8608e4bd215b1627fde8552018c2653f9",
+      "bytes": 24053
+    },
+    {
+      "path": "scripts/admin_resources/check_routes.py",
+      "base_sha256": "38b767fa0c7d9155938f3c545a1f808de81aac67086f556cbbb1fec3c5c6af71",
+      "previous_pa07_sha256": "66d932be8df54f0aac15b3ffbf23446d40f038c40eb63f1c34fe2e8f721021ed",
+      "sha256": "66d932be8df54f0aac15b3ffbf23446d40f038c40eb63f1c34fe2e8f721021ed",
+      "bytes": 2584
+    },
+    {
+      "path": "scripts/arp04/check_routes.py",
+      "base_sha256": "d01b198606fe6789c0d6266351c7673c9859d2c6d7ec79ad9a5b9b0ec989654c",
+      "previous_pa07_sha256": "200940b08d8cb7ceabd29a057454870678515f27c7ab5b82747acadefb1f32d7",
+      "sha256": "200940b08d8cb7ceabd29a057454870678515f27c7ab5b82747acadefb1f32d7",
+      "bytes": 2232
+    },
+    {
+      "path": "scripts/arp04/runtime_compat.py",
+      "base_sha256": "414b95507b910d6ad36c01f77b22a7557e43eee894651830fff240f44d59fc8f",
+      "previous_pa07_sha256": "23bf61c30b5362e0122ff4b646cdc97027052dc04db09028aaac9c61e9f01468",
+      "sha256": "23bf61c30b5362e0122ff4b646cdc97027052dc04db09028aaac9c61e9f01468",
+      "bytes": 4099
+    },
+    {
+      "path": "scripts/arp05/check_routes.py",
+      "base_sha256": "3fa9d5b2ab96291984e5add1e644d7ce482ba71ba3d3d5bd78700591dc1dcfb7",
+      "previous_pa07_sha256": "fc00972a1c19543639581aa26e6c62098a6304c8f4fe48941cfbd88ef72b76d3",
+      "sha256": "fc00972a1c19543639581aa26e6c62098a6304c8f4fe48941cfbd88ef72b76d3",
+      "bytes": 2047
+    },
+    {
+      "path": "scripts/auth00/check_committed.py",
+      "base_sha256": "a3c0acb8c3e51d9c68459fc0e16bbd92b53658ea534e2655c11938ed4106f02e",
+      "previous_pa07_sha256": null,
+      "sha256": "5a436287c35d22a4bbb658ab5d61b83a30075e2adc76d05b6073b17fa6f7cea0",
+      "bytes": 9032
+    },
+    {
+      "path": "scripts/local_gates.md",
+      "base_sha256": "6e964b1d6102c8f8486679afc537eca008c9ed2dcadfedc8d39e5d5aaa5dceec",
+      "previous_pa07_sha256": "8c05e4c2f805a34fa76f027d51fadcaa1bb8cdd6aee287969eaa47b5f38b27d4",
+      "sha256": "7c70b7ffcdc152a6aaba712b847229541e8d0c9a2e4c391f21d9849b7ad967cf",
+      "bytes": 184493
+    },
+    {
+      "path": "scripts/local_gates.py",
+      "base_sha256": "6d4e971f8558c1e3e582dd248b6ddeef40edc4e09910e2247ca5e6acbbd3d7f0",
+      "previous_pa07_sha256": null,
+      "sha256": "b090440be971d262b408678badd324c01bae7cf52063084beb750e205377f704",
+      "bytes": 74162
+    },
+    {
+      "path": "scripts/pa07/cifix/append_worklog.py",
+      "base_sha256": null,
+      "previous_pa07_sha256": null,
+      "sha256": "0ae4caa3edb7185a6c1f3f64a9210ec7c511b03231ab2e135d05ec3af69df887",
+      "bytes": 1223
+    },
+    {
+      "path": "scripts/pa07/cifix/protocols/arp08.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": null,
+      "sha256": "af80294bc377f21b8fc845782e206dbe716284912b38691ab122fac55cc557ca",
+      "bytes": 553
+    },
+    {
+      "path": "scripts/pa07/cifix/protocols/auth00-index-gate.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": null,
+      "sha256": "1d7f06df16e7abf1a854f8910a965ce48aad8cfca946b2af8bec3ae1bbd77c5e",
+      "bytes": 12470
+    },
+    {
+      "path": "scripts/pa07/cifix/protocols/auth00-unit.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": null,
+      "sha256": "30d2f2ce6a20ab86f470990e0f7df86c027896178595fa0e89e589175d14609e",
+      "bytes": 11107
+    },
+    {
+      "path": "scripts/pa07/cifix/protocols/auth11-red.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": null,
+      "sha256": "73e002b3512c302555ae4f214b491fa704401d952a9f3cef24e53da323b4bc50",
+      "bytes": 2437
+    },
+    {
+      "path": "scripts/pa07/cifix/protocols/cifix-unit.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": null,
+      "sha256": "bcba189b0dbcbb1a6f838df229f5bde7cd59640ecb8b69b64bd93958e2b66366",
+      "bytes": 644
+    },
+    {
+      "path": "scripts/pa07/cifix/protocols/diagnostics-green.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": null,
+      "sha256": "e9442d2b9eb914a81fbf8b61c492572945b11c6d37584e363841461b3e91a555",
+      "bytes": 6510
+    },
+    {
+      "path": "scripts/pa07/cifix/protocols/diagnostics-red.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": null,
+      "sha256": "f0c2387a0c051de27dbdac0fb58dc453794923561c0635f4c6fd978391d9fbd6",
+      "bytes": 6391
+    },
+    {
+      "path": "scripts/pa07/cifix/protocols/gates.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": null,
+      "sha256": "0f268a9c80167955fb2328dfaee330724d8933df152f89c4adb0c9455ed64afa",
+      "bytes": 84022
+    },
+    {
+      "path": "scripts/pa07/cifix/protocols/pgv-controls.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": null,
+      "sha256": "08e552f1748706ac684b07e64019b0e9d0edc06dd46774970699ab1d642b093c",
+      "bytes": 6115
+    },
+    {
+      "path": "scripts/pa07/cifix/protocols/pgv-full.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": null,
+      "sha256": "9a7a28135e47d3e62aa77470adcf26165416ac5f64c455f5d882ebf46b8de90c",
+      "bytes": 523
+    },
+    {
+      "path": "scripts/pa07/cifix/protocols/pgv/jest.json",
+      "base_sha256": null,
+      "previous_pa07_sha256": null,
+      "sha256": "94a5cdef0da0332b7b4bcfb294f439a69fde64378ab74bfd02becf6ffec04377",
+      "bytes": 324199
+    },
+    {
+      "path": "scripts/pa07/cifix/protocols/pgv/pytest.xml",
+      "base_sha256": null,
+      "previous_pa07_sha256": null,
+      "sha256": "1cbfe5c5544f32d8d44c6a0239d2bc3191219ff613ec4625568d9e7b67fcad2d",
+      "bytes": 50693
+    },
+    {
+      "path": "scripts/pa07/cifix/protocols/pgv/summary.json",
+      "base_sha256": null,
+      "previous_pa07_sha256": null,
+      "sha256": "b8479303b3f7a94935febaa7376cb6ae92e91a778dda74d829c57442ba3857c4",
+      "bytes": 137842
+    },
+    {
+      "path": "scripts/pa07/cifix/protocols/user-auth00.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": null,
+      "sha256": "8302d05d32d8a8a9c08bd475d4107be083e806b79118a85e48696b6e4678a038",
+      "bytes": 548
+    },
+    {
+      "path": "scripts/pa07/cifix/protocols/worklog-green.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": null,
+      "sha256": "61ed211562d260716bc34344da7826a4f9143f1477aa4afa045d89b6f145a907",
+      "bytes": 456
+    },
+    {
+      "path": "scripts/pa07/cifix/protocols/worklog-red.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": null,
+      "sha256": "e370653d26aed2c17d96362eaeb7929935cfc8db6c0718d74618b676433bfc46",
+      "bytes": 1002
+    },
+    {
+      "path": "scripts/pa07/files.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": "66c9e3236fdc0373faa3f3199c6ddd26c35e3f518d64596597b56a3dcb5c4933",
+      "sha256": "8439eaf82ba29d5b23d7d7326131fa17b9a6fe541234b622ef4b0cc20bb3a716",
+      "bytes": 3632
+    },
+    {
+      "path": "scripts/pa07/migrate_vm.py",
+      "base_sha256": null,
+      "previous_pa07_sha256": "94438f303c37d9a67128b249d17b9e2f4dec6c38861c50d57b0316e805d2cb17",
+      "sha256": "94438f303c37d9a67128b249d17b9e2f4dec6c38861c50d57b0316e805d2cb17",
+      "bytes": 1737
+    },
+    {
+      "path": "scripts/pa07/protocols/arp08.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": "af80294bc377f21b8fc845782e206dbe716284912b38691ab122fac55cc557ca",
+      "sha256": "af80294bc377f21b8fc845782e206dbe716284912b38691ab122fac55cc557ca",
+      "bytes": 553
+    },
+    {
+      "path": "scripts/pa07/protocols/auth00-index.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": "51946ed2ba703f0fa29856d547528f660be5657a377e9b3bffa9828c28665c04",
+      "sha256": "51946ed2ba703f0fa29856d547528f660be5657a377e9b3bffa9828c28665c04",
+      "bytes": 116
+    },
+    {
+      "path": "scripts/pa07/protocols/auth00-unit.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": "82bf6b9edd1f77281442158488ee22a7057e10d61e66937625f8267cdc876a28",
+      "sha256": "82bf6b9edd1f77281442158488ee22a7057e10d61e66937625f8267cdc876a28",
+      "bytes": 9465
+    },
+    {
+      "path": "scripts/pa07/protocols/auth19-postgres.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": "f18395ca9f48a8f2ca32cfea1a65f6a3c7111c76bb9d3610f52c0f8fb6e78f7d",
+      "sha256": "f18395ca9f48a8f2ca32cfea1a65f6a3c7111c76bb9d3610f52c0f8fb6e78f7d",
+      "bytes": 72326
+    },
+    {
+      "path": "scripts/pa07/protocols/auth19-unit.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": "08942d855eea83eaa2e9beb286ee0db8604b56b920bd5e2fffed74a2f7d50d40",
+      "sha256": "08942d855eea83eaa2e9beb286ee0db8604b56b920bd5e2fffed74a2f7d50d40",
+      "bytes": 16432
+    },
+    {
+      "path": "scripts/pa07/protocols/bar-red.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": "d9b43c62ffa14d2e62f9ff29a425d0af719ba23d4a70adc0a80e051d6cae0120",
+      "sha256": "d9b43c62ffa14d2e62f9ff29a425d0af719ba23d4a70adc0a80e051d6cae0120",
+      "bytes": 5492
+    },
+    {
+      "path": "scripts/pa07/protocols/browser.json",
+      "base_sha256": null,
+      "previous_pa07_sha256": "eb273adf44f9d0f62be6d5c26ac993be5ee0517d811d8174234c1febb60e9c59",
+      "sha256": "eb273adf44f9d0f62be6d5c26ac993be5ee0517d811d8174234c1febb60e9c59",
+      "bytes": 29082
+    },
+    {
+      "path": "scripts/pa07/protocols/browser.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": "84817cbc280216a4521cb24fe5c2fdeca912b7d9d6e9643c7609601020115dfa",
+      "sha256": "84817cbc280216a4521cb24fe5c2fdeca912b7d9d6e9643c7609601020115dfa",
+      "bytes": 551
+    },
+    {
+      "path": "scripts/pa07/protocols/embedded-build.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": "0df883f252ff6fb1bcf750c2ecba2cfc6f42d481240263a7d00f944337f7d2c9",
+      "sha256": "0df883f252ff6fb1bcf750c2ecba2cfc6f42d481240263a7d00f944337f7d2c9",
+      "bytes": 3210
+    },
+    {
+      "path": "scripts/pa07/protocols/embedded-node22-build.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": "df3745b96ab4f551a8866fa720b6caef4c886e080acdb96d785baf3a4c1a4ea9",
+      "sha256": "df3745b96ab4f551a8866fa720b6caef4c886e080acdb96d785baf3a4c1a4ea9",
+      "bytes": 6659
+    },
+    {
+      "path": "scripts/pa07/protocols/gates-final.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": "3d5e7127d827eb317cad7141dc7c3c29e2c143c3a944a7c320fa389d46c6edbf",
+      "sha256": "3d5e7127d827eb317cad7141dc7c3c29e2c143c3a944a7c320fa389d46c6edbf",
+      "bytes": 66292
+    },
+    {
+      "path": "scripts/pa07/protocols/jest-all.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": "10db5e7ee30eb84261b59025d9b4210d7c9eb2d11e456ef78dd0df957c30eb1c",
+      "sha256": "10db5e7ee30eb84261b59025d9b4210d7c9eb2d11e456ef78dd0df957c30eb1c",
+      "bytes": 1301
+    },
+    {
+      "path": "scripts/pa07/protocols/jest-node22.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": "6524cecfe8365ebb4f7439026a67797b0b8a3102831c03a77cc714bacf087c73",
+      "sha256": "6524cecfe8365ebb4f7439026a67797b0b8a3102831c03a77cc714bacf087c73",
+      "bytes": 583
+    },
+    {
+      "path": "scripts/pa07/protocols/jest.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": "668f8fa12273eeef2d01b3c110f74a7881affd71134c24b626f74bff2a444355",
+      "sha256": "668f8fa12273eeef2d01b3c110f74a7881affd71134c24b626f74bff2a444355",
+      "bytes": 408
+    },
+    {
+      "path": "scripts/pa07/protocols/local-gates.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": "c1f20edc4547846f8f726120f974ca5924ada8f13ee9b3651ebd9cb928a75807",
+      "sha256": "c1f20edc4547846f8f726120f974ca5924ada8f13ee9b3651ebd9cb928a75807",
+      "bytes": 66359
+    },
+    {
+      "path": "scripts/pa07/protocols/pgv-gate-final.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": "c3d6ae48a653a583c7cac5e4cedd165a87f59948bf70d9b9e0023fa882b473a9",
+      "sha256": "c3d6ae48a653a583c7cac5e4cedd165a87f59948bf70d9b9e0023fa882b473a9",
+      "bytes": 5894
+    },
+    {
+      "path": "scripts/pa07/protocols/postgres.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": "4c72e7c891b98a2d381be864d2c350ef1c7dd6381f675da34f2f17323ccbb25a",
+      "sha256": "4c72e7c891b98a2d381be864d2c350ef1c7dd6381f675da34f2f17323ccbb25a",
+      "bytes": 6258
+    },
+    {
+      "path": "scripts/pa07/protocols/renderer-build.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": "eba11f9e5e3d5f8a4b17fa8ca95666ddfbf0a6a40a23bbe6618a452f3414460a",
+      "sha256": "eba11f9e5e3d5f8a4b17fa8ca95666ddfbf0a6a40a23bbe6618a452f3414460a",
+      "bytes": 428
+    },
+    {
+      "path": "scripts/pa07/protocols/research-regression.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": "3cd6f1a291174aa45e06f99f38df86a70ee6ec4fed21d82a0ebc595507f12707",
+      "sha256": "3cd6f1a291174aa45e06f99f38df86a70ee6ec4fed21d82a0ebc595507f12707",
+      "bytes": 1144
+    },
+    {
+      "path": "scripts/pa07/protocols/routes.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": "6f58c7650ff31f8a5c3bf0c6144281f49a8eb7e8782918554027b0babba5a577",
+      "sha256": "6f58c7650ff31f8a5c3bf0c6144281f49a8eb7e8782918554027b0babba5a577",
+      "bytes": 325
+    },
+    {
+      "path": "scripts/pa07/protocols/standalone-build.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": "bfdfc36aeb48158b968c15c7c3125595b1b0da32ceed2f3221f00469fc935745",
+      "sha256": "bfdfc36aeb48158b968c15c7c3125595b1b0da32ceed2f3221f00469fc935745",
+      "bytes": 3686
+    },
+    {
+      "path": "scripts/pa07/protocols/standalone-node22-build.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": "d3b525c61900b15b4af2309f318a03a93444214b0e4640900f8fd0865eb32664",
+      "sha256": "d3b525c61900b15b4af2309f318a03a93444214b0e4640900f8fd0865eb32664",
+      "bytes": 6791
+    },
+    {
+      "path": "scripts/pa07/protocols/unit.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": "6ea14174bdee588753d2d1808c0230e37a7c92c5e77d687e655a9bf2c4d947ae",
+      "sha256": "6ea14174bdee588753d2d1808c0230e37a7c92c5e77d687e655a9bf2c4d947ae",
+      "bytes": 427
+    },
+    {
+      "path": "scripts/pa07/protocols/workspace-unit.txt",
+      "base_sha256": null,
+      "previous_pa07_sha256": "c3e82d483ab68c39082b8c715f72eb7afae984b5eed20ef28053d01785a4ddae",
+      "sha256": "c3e82d483ab68c39082b8c715f72eb7afae984b5eed20ef28053d01785a4ddae",
+      "bytes": 98
+    },
+    {
+      "path": "scripts/pa07/run_postgres.py",
+      "base_sha256": null,
+      "previous_pa07_sha256": "87f04187b6a6bcbcfcdcb15c54e86e10ff3329d85db7b622ca222ec386c92506",
+      "sha256": "87f04187b6a6bcbcfcdcb15c54e86e10ff3329d85db7b622ca222ec386c92506",
+      "bytes": 1304
+    },
+    {
+      "path": "scripts/pa07/verify_ui.cjs",
+      "base_sha256": null,
+      "previous_pa07_sha256": "bcd32d96888a5d6b64126d5c5d301983141ea3ed602e7a2dd1a9fbebb2837b47",
+      "sha256": "bcd32d96888a5d6b64126d5c5d301983141ea3ed602e7a2dd1a9fbebb2837b47",
+      "bytes": 18852
+    },
+    {
+      "path": "scripts/pgv13release/release.py",
+      "base_sha256": "b2e32b55d00bd9f5ee83890c9541c368ffc0f612f9255b17a814e63af88329ef",
+      "previous_pa07_sha256": "94614d68e884e0f8f515e3a5f870f39acc1a712674a68cd00518b7feecd90065",
+      "sha256": "94614d68e884e0f8f515e3a5f870f39acc1a712674a68cd00518b7feecd90065",
+      "bytes": 33145
+    },
+    {
+      "path": "scripts/pgv_png_overflow/check_routes.py",
+      "base_sha256": "14df57770dab9b12a0e79936d71b7e2828b8f2429cbf12af26dcc652b7f033f9",
+      "previous_pa07_sha256": "ff3cada032620cfce95c094ac21e1f9bc4a4192893f73bafdc4b364c70f5879e",
+      "sha256": "ff3cada032620cfce95c094ac21e1f9bc4a4192893f73bafdc4b364c70f5879e",
+      "bytes": 2770
+    },
+    {
+      "path": "spec_personal_account.md",
+      "base_sha256": "ec5f69ce6e9702833e89316bb1a900fe45a33c0605547d510d3e7fef0b34fbbe",
+      "previous_pa07_sha256": "1ce7359fdda08ec88b1fdaf1df0f26e10cefd2a6a1068c74fb5040223c5a9be4",
+      "sha256": "1ce7359fdda08ec88b1fdaf1df0f26e10cefd2a6a1068c74fb5040223c5a9be4",
+      "bytes": 105930
+    },
+    {
+      "path": "tests/integration/test_auth19_pa07_workspace.py",
+      "base_sha256": null,
+      "previous_pa07_sha256": "d733ad079b1af66536c302fb3c93db741a085d84071ec3c0e80d4e270ca06167",
+      "sha256": "d733ad079b1af66536c302fb3c93db741a085d84071ec3c0e80d4e270ca06167",
+      "bytes": 9684
+    },
+    {
+      "path": "tests/unit/test_auth00_local_output.py",
+      "base_sha256": "d1126bdb8c0f089f9b91b6e404209a5191b9586e8c8d4c37a44c31640a49d9cf",
+      "previous_pa07_sha256": null,
+      "sha256": "589a8975190d441bc6f31875c93fede4e56f46f08970a156f6228eb7358ed515",
+      "bytes": 10518
+    },
+    {
+      "path": "tests/unit/test_auth00_precommit.py",
+      "base_sha256": "b80a8d2b9c145bf7dcfb1afb4b65170b29f8a1520b3546ca3b86671286cd76be",
+      "previous_pa07_sha256": null,
+      "sha256": "4ea4d39ca146ebed5276aa7148d490a90f68d8c9770c85339bb8d30c243a5ed8",
+      "bytes": 13973
+    },
+    {
+      "path": "tests/unit/test_auth11_scientific.py",
+      "base_sha256": "0136d5c7d3c261ed6a410d0b0412a28c1f994978511079358fa9f02185749b84",
+      "previous_pa07_sha256": null,
+      "sha256": "902b5919043729537b0a7a4b59d1f9cc537593c853864afd112bec22d449fd9c",
+      "bytes": 9812
+    },
+    {
+      "path": "tests/unit/test_auth19_pa02_http.py",
+      "base_sha256": "4b936bd5f2485740a7c7b6a6e942023abecfec604010a17b74223ef1f50e52cc",
+      "previous_pa07_sha256": "3188f43ffcaf3834fafa73f1bca08078d944f940385d4f9ef32496bcdb15ca1f",
+      "sha256": "3188f43ffcaf3834fafa73f1bca08078d944f940385d4f9ef32496bcdb15ca1f",
+      "bytes": 14177
+    },
+    {
+      "path": "tests/unit/test_auth19_pa07_cifix.py",
+      "base_sha256": null,
+      "previous_pa07_sha256": null,
+      "sha256": "c8c4ac59799a05704b2a9e089bdc39c5ac725d02ce0c771ccc1c1a41e412d83f",
+      "bytes": 2156
+    },
+    {
+      "path": "tests/unit/test_auth19_pa07_workspace.py",
+      "base_sha256": null,
+      "previous_pa07_sha256": "f73a532c54b9eb77f95da181792a3abc51edd986f28afaf780cc2b2a79424577",
+      "sha256": "f73a532c54b9eb77f95da181792a3abc51edd986f28afaf780cc2b2a79424577",
+      "bytes": 7421
+    },
+    {
+      "path": "tests/unit/test_pgv13_release.py",
+      "base_sha256": "014db917e0470577654654590ee58a79c4f6855693532bc0aa5a7ca2371fe0fa",
+      "previous_pa07_sha256": "294c4bc20736d35113f1afea4d7017ddf4995e54c48ab5351fc3efaf37feb17d",
+      "sha256": "294c4bc20736d35113f1afea4d7017ddf4995e54c48ab5351fc3efaf37feb17d",
+      "bytes": 12344
+    },
+    {
+      "path": "tests/unit/test_pgv_overflow_route_delta.py",
+      "base_sha256": "10f1a2b76b112a43996ba6e84f7842eb713172dc3a932c08aacec6629b3c59c1",
+      "previous_pa07_sha256": "83d22c31a89c2121db994b399d2b181f80de915d297143b06fbd83b71520a60b",
+      "sha256": "83d22c31a89c2121db994b399d2b181f80de915d297143b06fbd83b71520a60b",
+      "bytes": 3147
+    }
+  ]
+}

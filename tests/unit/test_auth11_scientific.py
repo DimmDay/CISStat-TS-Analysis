@@ -124,7 +124,18 @@ class ScientificUnitTests(unittest.TestCase):
             for key, binding in REGISTRY.bindings.items()
             if key.startswith("api:") and guarded_operation(binding.operation_id)
         }
-        self.assertEqual(len(guarded), 173)
+        # PA-07 adds exactly three browser-only commands behind the same guard.
+        pa07 = {
+            "api:POST:/v1/progress/runs/{run_id}/workspace": "can_save_history",
+            "api:POST:/v1/progress/runs/{run_id}/workspace/restore": "can_save_history",
+            "api:DELETE:/v1/progress/runs/{run_id}": None,
+        }
+        self.assertEqual(len(guarded - pa07.keys()), 173)
+        self.assertTrue(pa07.keys() <= guarded)
+        for entry, capability in pa07.items():
+            binding = REGISTRY.bindings[entry]
+            self.assertFalse(binding.programmatic_api, entry)
+            self.assertEqual(REGISTRY.operations[binding.operation_id].capability, capability)
         for key in guarded:
             self.assertIn("scientific_guard", entries[key]["dependencies"], key)
 

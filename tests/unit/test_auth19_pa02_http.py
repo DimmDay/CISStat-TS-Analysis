@@ -168,8 +168,8 @@ class RegistryAndMapTests(unittest.TestCase):
             self.assertEqual(entry["kind"], "api")
             self.assertEqual(entry["policy"], "account.personal.read")
             self.assertEqual(entry["effects"], ["read"])
-        self.assertEqual(report["counts"]["api"], 295)
-        self.assertEqual(len(report["entries"]), 689)
+        self.assertEqual(report["counts"]["api"], 298)
+        self.assertEqual(len(report["entries"]), 692)
 
     def test_policy_review_declares_the_new_policy(self):
         review = load_json("docs/auth00/policy_review.json")
@@ -183,7 +183,7 @@ class RegistryAndMapTests(unittest.TestCase):
         pairs = {(item["method"], item["path"]) for item in allowlist}
         self.assertIn(("GET", "/v1/personal-account/overview"), pairs)
         self.assertIn(("GET", "/v1/personal-account/runs"), pairs)
-        self.assertEqual(len(allowlist), 295)
+        self.assertEqual(len(allowlist), 298)
 
     def test_generated_ts_and_openapi_carry_dtos_and_operation(self):
         generated = (ROOT / "packages/ui/lib/access-contract.generated.ts").read_text(

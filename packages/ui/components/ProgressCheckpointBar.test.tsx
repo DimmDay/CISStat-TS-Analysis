@@ -280,3 +280,10 @@ describe("ProgressCheckpointBar", () => {
     expect(onToggleMentor).toHaveBeenCalledTimes(1);
   });
 });
+
+it("saves the full research state separately from an event checkpoint", async () => {
+  mockFetch({ "/workspace": () => Promise.resolve({ok: true, json: async () => ({ run_id: RUN_ID, mode: "workspace", saved_at: "2026-12-28T10:00:00Z" })}) });
+  render(<ProgressCheckpointBar runId={RUN_ID} status="active" lastEvent={null} checkpoints={[]} onChanged={jest.fn()} />);
+  fireEvent.click(screen.getByRole("button", {name: "Сохранить исследование"}));
+  await screen.findByText(/Рабочее состояние сохранено/);
+});

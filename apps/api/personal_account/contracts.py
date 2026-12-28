@@ -771,6 +771,7 @@ class AvailabilityEntry(_Frozen):
 
 
 class RunRow(_Frozen):
+    workspace_saved_at: Optional[str] = None
     working_data: Literal["session_pointer", "raw_available", "source_missing", "unknown"] = "unknown"
     run_id: str
     dataset_name: str

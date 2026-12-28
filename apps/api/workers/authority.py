@@ -159,6 +159,13 @@ class WorkerAuthority:
             or str(run.get("tenant_id")) != str(row["tenant_id"])
         ):
             auth_error(404, "scientific_object_not_found")
+        # PA-07: admission and publication hold the run's SHARE lock, so a
+        # concurrent delete cannot pass its idle check and admit a late job.
+        deleted = c.execute("SELECT 1 FROM research_run_workspaces WHERE run_id=%s AND deleted_at IS NOT NULL", (row["run_id"],)).fetchone()
+        if deleted:
+            auth_error(404, "scientific_object_not_found")
+        if row["kind"] == "modeling" and row["session_id"] and run.get("session_id") != row["session_id"]:
+            auth_error(409, "worker_fenced")
         if row["context_id"] and run.get("context_id") != row["context_id"]:
             auth_error(409, "worker_fenced")
         if row["session_id"] and row["kind"] in ("modeling", "delivery"):

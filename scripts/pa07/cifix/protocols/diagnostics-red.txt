@@ -1,0 +1,76 @@
+test_every_gate_saves_utf8_stdout_stderr_and_original_exit_code (tests.unit.test_auth00_local_output.LocalOutputTests.test_every_gate_saves_utf8_stdout_stderr_and_original_exit_code) ... Ошибка
+Полный вывод
+FAIL
+test_explicit_delivery_manifest_replaces_legacy_staging_hint (tests.unit.test_auth00_local_output.LocalOutputTests.test_explicit_delivery_manifest_replaces_legacy_staging_hint) ... usage: local_gates.py [-h] [--only a,b,c] [--auth00-target {index,head}]
+                      [--skip-install] [--with-pa06-browser]
+                      [--with-svis-sheet-native] [--with-svis-print-native]
+                      [--with-pytest] [--with-auth02-postgres]
+                      [--with-auth03-postgres] [--with-auth06-postgres]
+                      [--with-auth05-postgres] [--with-auth04-postgres]
+                      [--with-pgv-png-overflow-native]
+                      [--with-admin-resources-postgres]
+                      [--with-pgv-png-ssr-postgres] [--with-pgv-png-postgres]
+                      [--with-personal-demo-postgres]
+                      [--with-authcert-postgres] [--with-warmup-postgres]
+                      [--with-auth25-postgres] [--with-auth24-postgres]
+                      [--with-auth23-postgres] [--with-auth22-postgres]
+                      [--with-auth21-postgres] [--with-auth20-postgres]
+                      [--with-auth19-postgres] [--with-auth18-postgres]
+                      [--with-auth17-postgres] [--with-auth16-postgres]
+                      [--with-auth15-postgres] [--with-auth14-postgres]
+                      [--with-auth13-postgres] [--with-auth12-postgres]
+                      [--with-auth11-postgres] [--with-auth10-postgres]
+                      [--with-auth09-postgres] [--with-auth08-postgres]
+                      [--with-session-postgres] [--fail-fast]
+                      [--jest-workers N] [--list]
+local_gates.py: error: unrecognized arguments: --staging-manifest scripts/pa07/files.txt
+ERROR
+test_missing_reviewed_file_is_worktree_failure_not_staging_advice (tests.unit.test_auth00_precommit.PrecommitTests.test_missing_reviewed_file_is_worktree_failure_not_staging_advice) ... FAIL
+test_missing_index_source_is_labelled_index_failure (tests.unit.test_auth00_precommit.PrecommitTests.test_missing_index_source_is_labelled_index_failure) ... FAIL
+
+======================================================================
+ERROR: test_explicit_delivery_manifest_replaces_legacy_staging_hint (tests.unit.test_auth00_local_output.LocalOutputTests.test_explicit_delivery_manifest_replaces_legacy_staging_hint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/CISStat-TS-Analysis/tests/unit/test_auth00_local_output.py", line 224, in test_explicit_delivery_manifest_replaces_legacy_staging_hint
+    self.assertEqual(mod.main(),1)
+                     ^^^^^^^^^^
+  File "/workspace/scratch/58687b259a93/CISStat-TS-Analysis/scripts/local_gates.py", line 736, in main
+    args = parser.parse_args()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/argparse.py", line 1908, in parse_args
+    self.error(msg)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/argparse.py", line 2650, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/argparse.py", line 2637, in exit
+    _sys.exit(status)
+SystemExit: 2
+
+======================================================================
+FAIL: test_every_gate_saves_utf8_stdout_stderr_and_original_exit_code (tests.unit.test_auth00_local_output.LocalOutputTests.test_every_gate_saves_utf8_stdout_stderr_and_original_exit_code)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/CISStat-TS-Analysis/tests/unit/test_auth00_local_output.py", line 206, in test_every_gate_saves_utf8_stdout_stderr_and_original_exit_code
+    self.assertTrue(path.is_file())
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_missing_reviewed_file_is_worktree_failure_not_staging_advice (tests.unit.test_auth00_precommit.PrecommitTests.test_missing_reviewed_file_is_worktree_failure_not_staging_advice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/CISStat-TS-Analysis/tests/unit/test_auth00_precommit.py", line 314, in test_missing_reviewed_file_is_worktree_failure_not_staging_advice
+    self.assertIn("WORKTREE inventory check failed", result.stderr)
+AssertionError: 'WORKTREE inventory check failed' not found in "auth00 INDEX-parity: FAIL\n[Errno 2] No such file or directory: '/workspace/scratch/58687b259a93/CISStat-TS-Analysis/tmpo78yw_0k/repo с пробелами/docs/required-review.md'\nINDEX may be stale or partially staged. Review the delivery manifests, explicitly git add all matching sources/maps, then retry. No automatic staging or commit was performed.\n"
+
+======================================================================
+FAIL: test_missing_index_source_is_labelled_index_failure (tests.unit.test_auth00_precommit.PrecommitTests.test_missing_index_source_is_labelled_index_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/CISStat-TS-Analysis/tests/unit/test_auth00_precommit.py", line 328, in test_missing_index_source_is_labelled_index_failure
+    self.assertIn("INDEX inventory check failed", result.stderr)
+AssertionError: 'INDEX inventory check failed' not found in "auth00 INDEX-parity: FAIL\n[Errno 2] No such file or directory: '/workspace/scratch/58687b259a93/CISStat-TS-Analysis/tmpz_oqno6i/repo с пробелами/auth00-index-parity-42z832nz/docs/required-review.md'\nINDEX may be stale or partially staged. Review the delivery manifests, explicitly git add all matching sources/maps, then retry. No automatic staging or commit was performed.\n"
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.649s
+
+FAILED (failures=3, errors=1)
