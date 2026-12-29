@@ -112,6 +112,11 @@ class RequestContext:
 
 
 _MESSAGES = {
+    'operation_changed': 'Операция изменилась или уже удалена',
+    'operation_schema_not_ready': 'Требуется миграция удаления операций 0042',
+    'operation_not_found': 'Операция в выбранном аккаунте не найдена',
+    'operation_service_managed': 'Служебная доставка управляется автоматически',
+    'invalid_operation_removal': 'Некорректная команда удаления операции',
     "login_account_missing": "Для подтверждённой учётной записи нет привязанного аккаунта",
     "login_membership_revoked": "Участие в аккаунте отозвано; обратитесь к владельцу или администратору",
     "login_accounts_unavailable": "Нет доступного аккаунта для входа; обратитесь к владельцу или администратору",

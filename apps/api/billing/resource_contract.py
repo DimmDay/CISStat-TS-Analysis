@@ -38,3 +38,9 @@ class Allocation(Body):
         if self.credit_expires_at is not None and not self.credit_micro_cu:
             raise ValueError("expiry requires positive credit")
         return self
+
+
+class OperationRemoval(Body):
+    expected_fence: int = Field(ge=1, le=9007199254740991, strict=True)
+    idempotency_key: str = Field(min_length=1, max_length=128, repr=False)
+    reason: str = Field(min_length=1, max_length=256, pattern=r'\S')

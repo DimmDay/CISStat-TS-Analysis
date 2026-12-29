@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { AdminOperationList } from "./AdminOperationList";
 import { PersonalProfileEditor } from "./PersonalProfileEditor";
 import { AccountLifecycleControls } from "./AccountLifecycleControls";
 import { AccountDiagnostics } from "./AccountDiagnostics";
@@ -120,7 +121,7 @@ export function AdminResources() {
       return null;
     }
     const v = await resourcesRequest<ResourceView>(
-      "/accounts/" + encodeURIComponent(result.selected_account_id),
+      "/accounts/" + encodeURIComponent(result.selected_account_id) + (()=>{const run=new URLSearchParams(window.location.search).get("run_id");return run?"?run_id="+encodeURIComponent(run):"";})(),
     );
     if (ticket !== generation.current) return null;
     if (v.account.account_id !== result.selected_account_id)
@@ -621,18 +622,8 @@ export function AdminResources() {
               {s.kind} · {s.status} · срок {diagnosticTime(s.ends_at)}
             </p>
           ))}
-          {view.jobs.length > 0 && (
-            <div>
-              <h2>Незавершённые операции</h2>
-              {view.jobs.map((j) => (
-                <p key={j.worker_id}>
-                  {j.kind} · {j.state} · {j.external_id}
-                  {j.state === "uncertain" &&
-                    ". Остановка исполнителя ещё не подтверждена; резерв сохраняется."}
-                </p>
-              ))}
-            </div>
-          )}
+          <AdminOperationList key={view.account.account_id} view={view}
+            refresh={async () => { await load(view.account.account_id); }} />
         </>
       )}
     </section>

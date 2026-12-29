@@ -34,6 +34,9 @@ def documents():
         "api:POST:/v1/progress/runs/{run_id}/workspace",
         "api:POST:/v1/progress/runs/{run_id}/workspace/restore",
         "api:DELETE:/v1/progress/runs/{run_id}",
+        # PA-11 account-bound operation read/removal; the baseline stays exact.
+        "api:GET:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}",
+        "api:DELETE:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}",
         )
     ]
     additions += [dict(id=f"page:{shell}:/admin/research", kind="page", method="GET", path="/admin/research") for shell in ("standalone", "embedded")]

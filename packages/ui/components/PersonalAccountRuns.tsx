@@ -623,6 +623,7 @@ export function PersonalAccountRuns({
           {pending.other && pending.kind !== "delete" && <p className="mt-3">Сейчас открыто другое исследование. Рабочая сессия будет заменена. Сначала сохраните его рабочее состояние; скрытое сохранение и отмена jobs не выполняются.</p>}
           {pending.kind === "delete" && busy && <p role="status" className="mt-3">Выполняем удаление…</p>}
           {error && <p role="alert" className="mt-3">{error}</p>}
+          {error && pending.kind === "delete" && session.role === "admin" && <p className="mt-3"><a className="underline" href={"/admin/resources?run_id=" + encodeURIComponent(pending.row.run_id)}>Проверить незавершённые операции исследования</a></p>}
           {uncertain && <button type="button" className={button} disabled={busy} onClick={() => void reconcile()}>Проверить состояние</button>}
           <div className="mt-4 flex gap-3">
             <button type="button" className={button} disabled={busy} onClick={closePending}>{deleteReceipt ? "Закрыть" : "Отмена"}</button>

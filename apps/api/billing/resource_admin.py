@@ -168,7 +168,7 @@ class ResourceAdminService(DemoService):
                 )
         return rows
 
-    def _view(self, c, row):
+    def _view(self, c, row, run_id=None):
         a = Account(**row)
         now = self._now(c)
         period = utc_month(now)
@@ -193,10 +193,8 @@ class ResourceAdminService(DemoService):
             "SELECT COALESCE(sum(CASE WHEN expires_at IS NULL OR expires_at>%s THEN available ELSE 0 END),0) AS available,COALESCE(sum(reserved),0) AS reserved FROM auth_wallet_lots WHERE account_id=%s",
             (now, a.account_id),
         ).fetchone()
-        jobs = c.execute(
-            "SELECT worker_id,external_id,kind,state,error_code FROM auth_worker_jobs WHERE account_id=%s AND state IN ('queued','running','uncertain') ORDER BY created_at,worker_id LIMIT 50",
-            (a.account_id,),
-        ).fetchall()
+        from apps.api.billing.operation_admin import operations_view
+        operations = operations_view(c, a.account_id, run_id)
         return dict(
             account=self._public(row),
             api_period=period,
@@ -245,19 +243,16 @@ class ResourceAdminService(DemoService):
                 available_micro_cu=str(totals["available"]),
                 reserved_micro_cu=str(totals["reserved"]),
             ),
-            jobs=[
-                {k: str(v) if isinstance(v, UUID) else v for k, v in job.items()}
-                for job in jobs
-            ],
+            **operations,
         )
 
     @boundary
-    def show(self, token, origin, aid):
+    def show(self, token, origin, aid, run_id=None):
         with self._tx() as tx:
             c = tx.connection
             _check_schema(c)
             self._admin(c, token, origin)
-            return self._view(c, self._target(c, aid))
+            return self._view(c, self._target(c, aid), run_id)
 
     @staticmethod
     def _set_budget(c, policy, sid, metric, period, limit, reason):

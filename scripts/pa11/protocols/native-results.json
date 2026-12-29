@@ -1,0 +1,27 @@
+{
+  "schema_version": "pa11.native-reruns/1",
+  "initial_full": {
+    "file": "native-full.txt",
+    "tests": 97,
+    "passed": false,
+    "failed_cases": [
+      "test_arp01_schema_constraints.LegacySchemaDecisionTests.test_latest_schema_and_legacy_uniqueness_are_real_not_assumed"
+    ]
+  },
+  "reruns": [
+    {
+      "file": "native-schema.txt",
+      "tests": 2,
+      "passed": true
+    },
+    {
+      "file": "acceptance.txt",
+      "tests": 7,
+      "passed": true
+    }
+  ],
+  "unique_cases": 98,
+  "all_latest_case_results_passed": true,
+  "single_clean_full_run": false,
+  "note": "Initial full run: 96/97 passed; old migration-head assertion expected 0041. Reserved 0042 was reviewed; both schema tests passed on rerun. Final operation acceptance: 7/7, including named audit rollback and genuine stop after research deletion."
+}

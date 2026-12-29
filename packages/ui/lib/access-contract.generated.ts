@@ -3949,6 +3949,14 @@ export const ACCESS_REGISTRY: AccessRegistryDTO = {
     "api:DELETE:/v1/progress/runs/{run_id}": {
       "operation_id": "platform.delete_research_run",
       "programmatic_api": false
+    },
+    "api:GET:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}": {
+      "operation_id": "account.resources.admin",
+      "programmatic_api": false
+    },
+    "api:DELETE:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}": {
+      "operation_id": "account.resources.admin",
+      "programmatic_api": false
     }
   }
 };

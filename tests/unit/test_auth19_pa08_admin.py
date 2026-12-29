@@ -15,6 +15,17 @@ BASELINE = "docs/pa08/contracts-baseline.json"
 # Reviewed once against BASE. Never derive the expected digest from current files.
 BASELINE_SHA256 = "939b66aa27bb53294e810c054f2e6d641bacb2365c0b327f80cc270d7d022b4b"
 PAGES = {f"page:{shell}:/admin/research" for shell in ("standalone", "embedded")}
+EXTENSION = "docs/pa11/contract-extension.json"
+EXTENSION_SHA256 = "518ccceac3c6306f678be7662ec1b6d2a2d5c5d5118db0d7f9058f6a0e478f9a"
+
+
+def reviewed_extension():
+    raw=(ROOT/EXTENSION).read_bytes()
+    if lf_digest(raw)!=EXTENSION_SHA256:
+        raise AssertionError("PA-11 reviewed extension changed")
+    return json.loads(raw)
+
+
 FIXED_CONTRACTS = {
     "apps/api/access_registry.v1.json",
     "docs/auth01/openapi.json",
@@ -50,7 +61,9 @@ class AdminResearchRoutes(unittest.TestCase):
         by_id = {entry["id"]: entry for entry in new["entries"]}
         self.assertEqual(len(by_id), len(new["entries"]), "Duplicate inventory IDs")
         self.assertTrue(PAGES <= set(by_id))
-        legacy = {key: entry for key, entry in by_id.items() if key not in PAGES}
+        extension=reviewed_extension()
+        for key,entry in extension['entries'].items(): self.assertEqual(by_id.get(key),entry)
+        legacy = {key: entry for key, entry in by_id.items() if key not in PAGES and key not in extension['entries']}
         self.assertEqual(len(legacy), baseline["legacy_entries_count"])
         self.assertEqual(canonical_digest(legacy), baseline["legacy_entries_sha256"],
                          "Legacy inventory entries changed")
@@ -60,10 +73,10 @@ class AdminResearchRoutes(unittest.TestCase):
             self.assertEqual(by_id[key]["path"], "/admin/research")
             self.assertEqual(by_id[key]["effects"], ["navigation"])
             self.assertEqual(by_id[key]["policy"], "ui.admin")
-        self.assertEqual(new["counts"]["api"], baseline["api_routes"])
+        self.assertEqual(new["counts"]["api"], baseline["api_routes"]+2)
 
     def test_dto_proxy_registry_and_all_migrations_match_the_base(self):
-        expected = reviewed_baseline()["files_lf_sha256"]
+        expected = {**reviewed_baseline()["files_lf_sha256"],**reviewed_extension()["files_lf_sha256"]}
         migrations = {
             p.relative_to(ROOT).as_posix()
             for p in (ROOT / "apps/api/migrations").glob("*.sql")
@@ -76,7 +89,7 @@ class AdminResearchRoutes(unittest.TestCase):
 
     def export(self, target):
         """Only the pinned sources, no .git; expected values stay in the fixture."""
-        paths = {BASELINE, "docs/auth00/inventory.json", *reviewed_baseline()["files_lf_sha256"]}
+        paths = {BASELINE, EXTENSION, "docs/auth00/inventory.json", *reviewed_baseline()["files_lf_sha256"], *reviewed_extension()["files_lf_sha256"]}
         for rel in paths:
             dest = target / rel
             dest.parent.mkdir(parents=True, exist_ok=True)

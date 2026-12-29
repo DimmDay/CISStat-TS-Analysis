@@ -11,7 +11,7 @@
 
 | Вид | Число |
 |---|---:|
-| api | 298 |
+| api | 300 |
 | framework | 8 |
 | internal_operation | 45 |
 | legacy_authority | 1 |
@@ -20,7 +20,7 @@
 | proxy | 2 |
 | renderer | 4 |
 | static_asset | 1 |
-| storage | 20 |
+| storage | 21 |
 | task_alias | 4 |
 | transport | 3 |
 | worker | 13 |
@@ -87,6 +87,7 @@
 
 | ID / метод и путь | Operation / stage | Policy / resource | Источник |
 |---|---|---|---|
+| api:DELETE:/v1/admin/resources/accounts/{account_id}/operations/{worker_id} | apps.api.routers.admin_resources:remove_operation / service:platform | admin.resources / Account-bound computation removal and immutable receipt; unproven holds retained | apps/api/routers/admin_resources.py:128 |
 | api:DELETE:/v1/progress/runs/{run_id} | apps.api.routers.progress:delete_research_run / service:platform | scientific.operation / account-owned research/workspace/tombstone | apps/api/routers/progress.py:2658 |
 | api:GET:/health | apps.api.main:health / service:platform | public.metadata / request metadata | apps/api/main.py:301 |
 | api:GET:/health/ops | apps.api.main:health_ops / service:platform | ops.diagnostics / safe ops projection | apps/api/main.py:306 |
@@ -95,6 +96,7 @@
 | api:GET:/v1/admin/demo-campaigns | apps.api.routers.demo:campaigns / service:platform | demo.admin / campaign policy | apps/api/routers/demo.py:153 |
 | api:GET:/v1/admin/demo-campaigns/{campaign_id}/usage | apps.api.routers.demo:usage / service:platform | demo.admin / campaign policy | apps/api/routers/demo.py:242 |
 | api:GET:/v1/admin/resources/accounts/{account_id} | apps.api.routers.admin_resources:show / service:platform | admin.resources / Account resource policy/budgets/credit | apps/api/routers/admin_resources.py:60 |
+| api:GET:/v1/admin/resources/accounts/{account_id}/operations/{worker_id} | apps.api.routers.admin_resources:read_operation / service:platform | admin.resources / Account-bound computation removal and immutable receipt; unproven holds retained | apps/api/routers/admin_resources.py:122 |
 | api:GET:/v1/api-keys | apps.api.routers.api_keys:list_api_keys / service:platform | auth.api_keys / own API keys in current session Account | apps/api/routers/api_keys.py:33 |
 | api:GET:/v1/auth/csrf | apps.api.routers.authentication:csrf / service:platform | auth.entry / self authentication session | apps/api/routers/authentication.py:136 |
 | api:GET:/v1/auth/demo/limits | apps.api.routers.demo:limits / service:platform | demo.entry / private demo grant | apps/api/routers/demo.py:269 |
@@ -792,6 +794,7 @@
 | demo.lifecycle.schema | demo.lifecycle.schema / service:platform | demo.entry / private demo authority | apps/api/authentication/demo_lifecycle_migrations.py:18 |
 | storage:admin.resources.0038 | storage:admin.resources.0038 / service:platform | admin.resources / Account resource allocation | apps/api/migrations/0038_admin_resources.sql:1 |
 | storage:admin.resources.0039 | storage:admin.resources.0039 / service:platform | admin.resources / Account resource allocation | apps/api/migrations/0039_resource_unlimited.sql:1 |
+| storage:admin.resources.0042 | storage:admin.resources.0042 / service:platform | admin.resources / Immutable worker removal tombstones and command receipts; financial history retained | apps/api/migrations/0042_admin_worker_deletions.sql:1 |
 | storage:artifacts | storage:artifacts / service:storage | storage.internal / snapshot/artifact/rendition bytes | apps/api/artifact_store.py:321 |
 | storage:auth.accounts | auth.repository.account / service:platform | auth.storage / Account/tenant/membership/versions | apps/api/accounts/repository.py:6 |
 | storage:auth.billing | storage:auth.billing / service:platform | billing.provider / durable provider authority / immutable quote / included allocation | apps/api/billing/subscription_migrations.py:20 |

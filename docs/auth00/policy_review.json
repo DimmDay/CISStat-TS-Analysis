@@ -8777,6 +8777,39 @@
    "canonical_operation": "ui:embedded:/admin/research",
    "admission": "AdminGate named ADMIN navigation; API verifies live session/MFA and current Account/tenant on every read or command",
    "stage_namespace": "service"
+  },
+  "api:GET:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}": {
+   "policy": "admin.resources",
+   "stage": "platform",
+   "stage_namespace": "service",
+   "resource": "Account-bound computation removal and immutable receipt; unproven holds retained",
+   "effects": [
+    "read"
+   ],
+   "canonical_operation": "api:GET:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}",
+   "admission": "named personal ADMIN auth_session + MFA; DELETE fresh MFA/Origin/CSRF/worker fence CAS/idempotency/reason/immutable audit; no signed stop proof bypass"
+  },
+  "api:DELETE:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}": {
+   "policy": "admin.resources",
+   "stage": "platform",
+   "stage_namespace": "service",
+   "resource": "Account-bound computation removal and immutable receipt; unproven holds retained",
+   "effects": [
+    "write"
+   ],
+   "canonical_operation": "api:DELETE:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}",
+   "admission": "named personal ADMIN auth_session + MFA; DELETE fresh MFA/Origin/CSRF/worker fence CAS/idempotency/reason/immutable audit; no signed stop proof bypass"
+  },
+  "storage:admin.resources.0042": {
+   "policy": "admin.resources",
+   "stage": "platform",
+   "stage_namespace": "service",
+   "resource": "Immutable worker removal tombstones and command receipts; financial history retained",
+   "effects": [
+    "write"
+   ],
+   "canonical_operation": "storage:admin.resources.0042",
+   "admission": "Trusted transaction, named ADMIN/MFA, mandatory audit and immutable receipt; explicit migration CLI"
   }
  },
  "extra_surfaces": [
@@ -9860,6 +9893,20 @@
      "symbol": "migrate"
     }
    ]
+  },
+  {
+   "id": "storage:admin.resources.0042",
+   "kind": "storage",
+   "method": "INTERNAL",
+   "path": "Explicit additive immutable administrative computation removal",
+   "operation": "storage:admin.resources.0042",
+   "evidence": [
+    {
+     "source": "apps/api/migrations/0042_admin_worker_deletions.sql",
+     "line": 1,
+     "symbol": "0042_admin_worker_deletions"
+    }
+   ]
   }
  ],
  "reviewed_sources": [
@@ -10719,6 +10766,9 @@
   "tests/unit/test_svis09_print_identity.py",
   "tests/unit/test_svis10_print_bridge.py",
   "tests/unit/test_svis11_science_sheet.py",
-  "validation/engine.py"
+  "validation/engine.py",
+  "apps/api/billing/operation_admin.py",
+  "apps/api/billing/operation_migrations.py",
+  "packages/ui/components/AdminOperationList.tsx"
  ]
 }

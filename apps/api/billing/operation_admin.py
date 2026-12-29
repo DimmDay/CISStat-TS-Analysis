@@ -1,0 +1,106 @@
+"""Administrative removal fences computation; it never certifies process death."""
+import json
+from uuid import uuid4, UUID
+from apps.api.authentication.context import auth_error
+from apps.api.authentication.sessions import boundary
+from apps.api.billing.resource_admin import ResourceAdminService, _check_schema, digest
+from apps.api.billing.operation_migrations import schema_ready
+from apps.api.workers.authority import WorkerAuthority
+from apps.api.security_audit import build_audit_record
+
+
+def require_schema(c):
+    if not schema_ready(c): auth_error(503, 'operation_schema_not_ready')
+
+
+def operation_view(c, account_id, worker_id):
+    row=c.execute('''SELECT j.worker_id,j.external_id,j.run_id,j.kind,j.state,j.fence,j.error_code,
+        d.deleted_at,d.reason,d.command_id,
+        r.state AS reservation_state,
+        CASE WHEN r.state IN ('pending','running') THEN r.held_cu ELSE 0 END AS retained_micro_cu
+        FROM auth_worker_jobs j LEFT JOIN auth_worker_operation_deletions d USING(worker_id)
+        LEFT JOIN auth_reservations r ON r.reservation_id=j.reservation_id
+        WHERE j.worker_id=%s AND j.account_id=%s''',(worker_id,account_id)).fetchone()
+    if not row: auth_error(404,'operation_not_found')
+    result={k:str(v) if isinstance(v,UUID) else v.isoformat() if hasattr(v,'isoformat') else v for k,v in row.items()}
+    result['deleted']=row['deleted_at'] is not None
+    result['retained_micro_cu']=str(row['retained_micro_cu'] or 0)
+    result['hold_retained']=row['reservation_state'] in ('pending','running')
+    result['can_delete']=not result['deleted'] and row['kind'] in ('modeling','render') and row['state'] in ('queued','running','uncertain')
+    return result
+
+
+def operations_view(c, account_id, run_id=None):
+    ready=schema_ready(c)
+    exclusion='AND NOT EXISTS(SELECT 1 FROM auth_worker_operation_deletions d WHERE d.worker_id=j.worker_id)' if ready else ''
+    query="FROM auth_worker_jobs j WHERE j.account_id=%s AND j.state IN ('queued','running','uncertain') "+exclusion
+    params=(account_id,)
+    if run_id is not None:
+        query+=' AND j.run_id=%s';params+=(run_id,)
+    count=c.execute('SELECT count(*) AS n '+query,params).fetchone()['n']
+    ids=c.execute('SELECT j.worker_id '+query+' ORDER BY j.created_at,j.worker_id LIMIT 50',params).fetchall()
+    if ready:
+        jobs=[operation_view(c,account_id,r['worker_id']) for r in ids]
+        total=c.execute('SELECT count(*) AS n FROM auth_worker_operation_deletions WHERE account_id=%s',(account_id,)).fetchone()['n']
+        archived=c.execute('SELECT worker_id FROM auth_worker_operation_deletions WHERE account_id=%s ORDER BY deleted_at DESC,worker_id LIMIT 50',(account_id,)).fetchall()
+        history=[operation_view(c,account_id,r['worker_id']) for r in archived]
+    else:
+        jobs=[{**dict(c.execute('SELECT worker_id,external_id,run_id,kind,state,fence,error_code FROM auth_worker_jobs WHERE worker_id=%s',(r['worker_id'],)).fetchone()),'can_delete':False} for r in ids]
+        jobs=[{k:str(v) if isinstance(v,UUID) else v for k,v in row.items()} for row in jobs]
+        history=[];total=0
+    return dict(jobs=jobs,jobs_total=count,deleted_operations=history,deleted_operations_total=total,operation_deletion_ready=ready)
+
+
+class OperationAdminService(ResourceAdminService):
+    @boundary
+    def read(self, token, origin, aid, wid):
+        with self._tx() as tx:
+            c=tx.connection; _check_schema(c)
+            actor=self._admin(c,token,origin)
+            if self._identity(c,actor['subject_id'])['kind']!='person': auth_error(403,'admin_role_required')
+            self._target(c,aid);require_schema(c)
+            return operation_view(c,aid,wid)
+
+    @boundary
+    def remove(self, token, origin, aid, wid, body):
+        with self._tx() as tx:
+            c=tx.connection;_check_schema(c)
+            hint=self._admin(c,token,origin,lock=False)
+            for account in sorted({UUID(str(aid)),hint['account_id']},key=str):
+                c.execute('SELECT account_id FROM auth_accounts WHERE account_id=%s FOR UPDATE',(account,)).fetchone()
+            actor=self._admin(c,token,origin,mutation=True)
+            if self._identity(c,actor['subject_id'])['kind']!='person': auth_error(403,'admin_role_required')
+            target=self._target(c,aid,lock=True);require_schema(c)
+            key=digest(['admin.operation.remove/1',body.idempotency_key])
+            payload=digest([str(aid),str(wid),body.model_dump(mode='json')])
+            old=c.execute('SELECT payload_digest,response FROM auth_resource_commands WHERE account_id=%s AND actor_id=%s AND key_digest=%s',(aid,actor['subject_id'],key)).fetchone()
+            if old:
+                if old['payload_digest']!=payload: auth_error(409,'idempotency_conflict')
+                return old['response']
+            job=c.execute('SELECT * FROM auth_worker_jobs WHERE worker_id=%s AND account_id=%s FOR UPDATE',(wid,aid)).fetchone()
+            if not job: auth_error(404,'operation_not_found')
+            if job['kind'] not in ('modeling','render'): auth_error(409,'operation_service_managed')
+            if job['fence']!=body.expected_fence or job['state'] not in ('queued','running','uncertain') or c.execute('SELECT 1 FROM auth_worker_operation_deletions WHERE worker_id=%s',(wid,)).fetchone():
+                auth_error(409,'operation_changed')
+            now=self._now(c); command=uuid4(); authority=WorkerAuthority(self.store,key='')
+            # Locked queued state is the existing no-start/checkpoint boundary.
+            # Running/uncertain are NEVER settled here, even after lease expiry.
+            if job['state']=='queued':
+                authority._settle(c,job,job['accrued_cu'])
+                from apps.api.billing.wallet import settle_reservation, release_reservation
+                settle_reservation(c,aid,job['reservation_id'],job['accrued_cu'],now)
+                release_reservation(c,aid,job['reservation_id'],now)
+            state='cancelled' if job['state']=='queued' else 'uncertain'
+            c.execute('UPDATE auth_worker_jobs SET state=%s,fence=fence+1,error_code=%s WHERE worker_id=%s',(state,'admin_removed',wid))
+            table='document_jobs' if job['kind']=='render' else 'analysis_sessions'
+            if c.execute('SELECT to_regclass(%s) AS relation',(table,)).fetchone()['relation']:
+                authority._terminal_projection(c,job,'admin_removed')
+            reservation=c.execute('SELECT state,held_cu FROM auth_reservations WHERE reservation_id=%s',(job['reservation_id'],)).fetchone()
+            held=bool(reservation and reservation['state'] in ('pending','running'))
+            receipt=dict(deleted=True,worker_id=str(wid),account_id=str(aid),command_id=str(command),fence=job['fence']+1,hold_retained=held,retained_micro_cu=str(reservation['held_cu'] if held else 0),deleted_at=now.isoformat())
+            c.execute('INSERT INTO auth_resource_commands VALUES(%s,%s,%s,%s,%s,%s::jsonb,%s)',(command,aid,actor['subject_id'],key,payload,json.dumps(receipt),now))
+            c.execute('''INSERT INTO auth_worker_operation_deletions(worker_id,account_id,command_id,deleted_by,deleted_at,reason,prior_state,fence_before,fence_after,hold_retained,retained_micro_cu)
+                VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)''',(wid,aid,command,actor['subject_id'],now,body.reason,job['state'],job['fence'],job['fence']+1,held,int(receipt['retained_micro_cu'])))
+            record=build_audit_record('auth_worker_changed','allowed',actor_subject=str(actor['subject_id']),actor_via='auth_session',tenant_id=str(target['tenant_id']),resource_kind='worker_operation',resource_id=str(wid),policy_basis='PA-11 named ADMIN/MFA',details={'transition':'admin_removed','command_id':str(command),'reason':body.reason,'hold_retained':held,'fence':job['fence']+1})
+            c.execute('INSERT INTO auth_audit_outbox(audit_id,payload) VALUES(%s,%s::jsonb)',(record['audit_id'],json.dumps(record)))
+            return receipt

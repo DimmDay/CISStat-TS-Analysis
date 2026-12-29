@@ -118,18 +118,19 @@ def _session_matches(run, session):
             and session.dataset is not None and session.dataframe is not None)
 
 
-def _idle(session):
+def _idle(session, ignored_ids=()):
     if session is None: return
     for family in ('model_jobs', 'tuning_jobs'):
         jobs = session.modeling_artifacts.get(family) or {}
         if any(j.get('status') in ('queued', 'pending', 'running', 'in_progress', 'cancelling', 'uncertain')
-               for j in jobs.values() if isinstance(j, dict)):
+               for key,j in jobs.items() if isinstance(j, dict) and key not in ignored_ids):
             raise WorkspaceConflict('Есть выполняющиеся или неподтверждённые задания. Дождитесь их завершения.')
 
 
 class WorkspaceTransaction:
     def __init__(self, store, run, cursor=None):
         self.store, self.run, self.cursor = store, run, cursor
+        self.archived_worker_ids = set()
 
     def load(self):
         if self.cursor is None:
@@ -209,16 +210,25 @@ def run_guard(store, run_id):
         # Worker admission takes FOR SHARE on this same row. A concurrent new
         # job must observe the tombstone before it can commit its reservation.
         cur.execute("SELECT to_regclass('auth_worker_jobs')")
+        ignored=set()
         if cur.fetchone()[0]:
-            cur.execute("SELECT 1 FROM auth_worker_jobs WHERE run_id=%s AND kind<>'delivery' AND state IN ('queued','running','uncertain') LIMIT 1", (run_id,))
+            from apps.api.billing.operation_migrations import schema_ready
+            ready=schema_ready(conn)
+            exclusion="AND NOT EXISTS(SELECT 1 FROM auth_worker_operation_deletions d WHERE d.worker_id=j.worker_id AND d.account_id=j.account_id AND j.state='uncertain' AND j.fence>=d.fence_after)" if ready else ''
+            cur.execute("SELECT 1 FROM auth_worker_jobs j WHERE run_id=%s AND kind<>'delivery' AND state IN ('queued','running','uncertain') "+exclusion+" LIMIT 1", (run_id,))
             if cur.fetchone(): raise WorkspaceConflict('Есть выполняющиеся или неподтверждённые задания.')
-        yield WorkspaceTransaction(store, store._run_from_row(row), cur)
+            if ready:
+                cur.execute("SELECT j.external_id FROM auth_worker_jobs j JOIN auth_worker_operation_deletions d USING(worker_id) JOIN research_runs r ON r.run_id=j.run_id WHERE j.run_id=%s AND j.account_id=d.account_id AND j.account_id::text=r.owner_account_id::text AND j.fence>=d.fence_after AND j.kind='modeling'",(run_id,))
+                ignored={r[0] for r in cur.fetchall()}
+        tx=WorkspaceTransaction(store, store._run_from_row(row), cur)
+        tx.archived_worker_ids=ignored
+        yield tx
 
 
 def _current_state(tx, sessions):
     session = sessions.get(tx.run.session_id) if tx.run.session_id else None
     if not _session_matches(tx.run, session): return None
-    _idle(session)
+    _idle(session, tx.archived_worker_ids)
     return session
 
 

@@ -24,6 +24,9 @@ PA02_READ = (
     # PA-08: reviewed navigation only, no API additions.
     "page:standalone:/admin/research",
     "page:embedded:/admin/research",
+    # PA-11: reviewed account-bound administrative computation removal.
+    "api:GET:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}",
+    "api:DELETE:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}",
 )
 FIELDS = (
     "policy",

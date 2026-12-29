@@ -59,6 +59,23 @@
                 "format": "uuid",
                 "title": "Account Id"
               }
+            },
+            {
+              "name": "run_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 128
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Run Id"
+              }
             }
           ],
           "responses": {
@@ -306,6 +323,118 @@
                   "schema": {
                     "$ref": "#/components/schemas/ProfileContextResponse"
                   }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          },
+          "x-cisstat-operation-id": "account.resources.admin"
+        }
+      },
+      "/v1/admin/resources/accounts/{account_id}/operations/{worker_id}": {
+        "get": {
+          "tags": [
+            "admin-resources"
+          ],
+          "summary": "Read Operation",
+          "operationId": "read_operation_v1_admin_resources_accounts__account_id__operations__worker_id__get",
+          "parameters": [
+            {
+              "name": "account_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "format": "uuid",
+                "title": "Account Id"
+              }
+            },
+            {
+              "name": "worker_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "format": "uuid",
+                "title": "Worker Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          },
+          "x-cisstat-operation-id": "account.resources.admin"
+        },
+        "delete": {
+          "tags": [
+            "admin-resources"
+          ],
+          "summary": "Remove Operation",
+          "operationId": "remove_operation_v1_admin_resources_accounts__account_id__operations__worker_id__delete",
+          "parameters": [
+            {
+              "name": "account_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "format": "uuid",
+                "title": "Account Id"
+              }
+            },
+            {
+              "name": "worker_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "format": "uuid",
+                "title": "Worker Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationRemoval"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {}
                 }
               }
             },
@@ -2293,6 +2422,37 @@
         ],
         "title": "FundingBudgetView",
         "type": "object"
+      },
+      "OperationRemoval": {
+        "properties": {
+          "expected_fence": {
+            "type": "integer",
+            "maximum": 9007199254740991.0,
+            "minimum": 1.0,
+            "title": "Expected Fence"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Idempotency Key"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_fence",
+          "idempotency_key",
+          "reason"
+        ],
+        "title": "OperationRemoval"
       }
     }
   },
@@ -2337,7 +2497,9 @@
     "0038_admin_resources.sql": "1fb26211fcc7842a633d686decbd74bfab3694fd38251221510ffa0e78eb2f29",
     "0039_resource_unlimited.sql": "b12308c0a3368ac925bb28a63ab1d4e949b410cc941e9443b3bf630a6adf45c0",
     "0040_admin_personal_access.sql": "eea0bdee0074e69fd170c81fc6614cbb36ce5a631324a3166dcf40a714c90c9f",
-    "0041_research_workspaces.sql": "e73c55600ba37bc0ad2ea699479cc2aee2a163efdf8a0f7897d88468b9ce20bf"
+    "0041_research_workspaces.sql": "e73c55600ba37bc0ad2ea699479cc2aee2a163efdf8a0f7897d88468b9ce20bf",
+    "0042_admin_worker_deletions.sql": "06ddf12cc8b2bfe42b27d867dd91946f604c4ebe8839f73abd96b4f89dc36f3f"
   },
-  "inventory_entries_sha256": "fd40d3c700857c6b0ffb53ae005b8d14cdd42fff6f99389eecccd405c031bd02"
+  "inventory_entries_sha256": "636371c2a925023dce34f3d93e7819448221154de2d607fe9accf2060ae5e577",
+  "pa11_base": "024c26d47038325e4256810009863e825cd2a820"
 }

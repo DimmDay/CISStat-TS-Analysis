@@ -45,12 +45,23 @@ export type ResourceView = {
     available_micro_cu: string;
     reserved_micro_cu: string;
   };
+  operation_deletion_ready?: boolean;
+  jobs_total?: number;
+  deleted_operations_total?: number;
+  deleted_operations?: ResourceView["jobs"];
   jobs: {
     worker_id: string;
     external_id: string;
     kind: string;
     state: string;
     error_code: string | null;
+    run_id?: string | null;
+    fence?: number;
+    can_delete?: boolean;
+    hold_retained?: boolean;
+    retained_micro_cu?: string;
+    deleted_at?: string | null;
+    reason?: string;
   }[];
 };
 export class ResourceFailure extends Error {
@@ -66,6 +77,10 @@ export class ResourceFailure extends Error {
   }
 }
 const messages: Record<string, string> = {
+  operation_schema_not_ready: "Миграция удаления операций ещё не применена. Требуется миграция 0042.",
+  operation_changed: "Операция изменилась или уже удалена. Перечитайте состояние перед новым подтверждением.",
+  operation_not_found: "Операция в выбранном аккаунте не найдена.",
+  operation_service_managed: "Служебная доставка управляется автоматически и сохраняет аудит.",
   funding_context_too_large:
     "Источник содержит слишком много бюджетных периодов. Требуется проверка эксплуатации; выдача не выполнена.",
   funding_capacity_not_finite:
@@ -150,6 +165,7 @@ const messages: Record<string, string> = {
 export async function resourcesRequest<T>(
   path: string,
   body?: unknown,
+  method?: "DELETE",
 ): Promise<T> {
   const headers: Record<string, string> = {};
   if (body !== undefined) {
@@ -159,7 +175,7 @@ export async function resourcesRequest<T>(
   let response: Response;
   try {
     response = await apiFetch("/api/v1/admin/resources" + path, {
-      method: body === undefined ? "GET" : "POST",
+      method: method ?? (body === undefined ? "GET" : "POST"),
       credentials: "same-origin",
       cache: "no-store",
       redirect: "error",

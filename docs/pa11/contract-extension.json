@@ -1,0 +1,110 @@
+{
+  "schema": "pa11.reviewed-extension/1",
+  "base_commit": "024c26d47038325e4256810009863e825cd2a820",
+  "entries": {
+    "api:DELETE:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}": {
+      "kind": "api",
+      "method": "DELETE",
+      "path": "/v1/admin/resources/accounts/{account_id}/operations/{worker_id}",
+      "operation": "apps.api.routers.admin_resources:remove_operation",
+      "evidence": [
+        {
+          "source": "apps/api/routers/admin_resources.py",
+          "line": 128,
+          "symbol": "remove_operation"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 280,
+          "symbol": "include_router"
+        }
+      ],
+      "dependencies": [
+        "named_resource_admin"
+      ],
+      "direct_guard_mentions": [
+        "OperationAdminService(getattr(request.app.state, 'auth_access_store', None)).remove",
+        "auth_cookie",
+        "auth_error"
+      ],
+      "id": "api:DELETE:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}",
+      "discovery": "automatic",
+      "policy": "admin.resources",
+      "stage": "platform",
+      "stage_namespace": "service",
+      "resource": "Account-bound computation removal and immutable receipt; unproven holds retained",
+      "effects": [
+        "write"
+      ],
+      "canonical_operation": "api:DELETE:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}",
+      "admission": "named personal ADMIN auth_session + MFA; DELETE fresh MFA/Origin/CSRF/worker fence CAS/idempotency/reason/immutable audit; no signed stop proof bypass"
+    },
+    "api:GET:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}": {
+      "kind": "api",
+      "method": "GET",
+      "path": "/v1/admin/resources/accounts/{account_id}/operations/{worker_id}",
+      "operation": "apps.api.routers.admin_resources:read_operation",
+      "evidence": [
+        {
+          "source": "apps/api/routers/admin_resources.py",
+          "line": 122,
+          "symbol": "read_operation"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 280,
+          "symbol": "include_router"
+        }
+      ],
+      "dependencies": [
+        "named_resource_admin"
+      ],
+      "direct_guard_mentions": [
+        "OperationAdminService(getattr(request.app.state, 'auth_access_store', None)).read",
+        "auth_cookie"
+      ],
+      "id": "api:GET:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}",
+      "discovery": "automatic",
+      "policy": "admin.resources",
+      "stage": "platform",
+      "stage_namespace": "service",
+      "resource": "Account-bound computation removal and immutable receipt; unproven holds retained",
+      "effects": [
+        "read"
+      ],
+      "canonical_operation": "api:GET:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}",
+      "admission": "named personal ADMIN auth_session + MFA; DELETE fresh MFA/Origin/CSRF/worker fence CAS/idempotency/reason/immutable audit; no signed stop proof bypass"
+    },
+    "storage:admin.resources.0042": {
+      "id": "storage:admin.resources.0042",
+      "kind": "storage",
+      "method": "INTERNAL",
+      "path": "Explicit additive immutable administrative computation removal",
+      "operation": "storage:admin.resources.0042",
+      "evidence": [
+        {
+          "source": "apps/api/migrations/0042_admin_worker_deletions.sql",
+          "line": 1,
+          "symbol": "0042_admin_worker_deletions"
+        }
+      ],
+      "discovery": "manual-reviewed",
+      "policy": "admin.resources",
+      "stage": "platform",
+      "stage_namespace": "service",
+      "resource": "Immutable worker removal tombstones and command receipts; financial history retained",
+      "effects": [
+        "write"
+      ],
+      "canonical_operation": "storage:admin.resources.0042",
+      "admission": "Trusted transaction, named ADMIN/MFA, mandatory audit and immutable receipt; explicit migration CLI"
+    }
+  },
+  "files_lf_sha256": {
+    "apps/api/access_registry.v1.json": "d3dbdc7711b9126dd19633def83d3827d08f3006791c83473608029057fdb8c5",
+    "docs/auth01/openapi.json": "73fed4e2e36fb3755c6ad06f084e876430af6d3e4b6bab5c89da4a5eefb6f205",
+    "packages/ui/lib/access-contract.generated.ts": "cb6de6455abdf8bef9e05a73f4b6423f8722177b6f0664f8f59ebb40dc6b971d",
+    "packages/ui/server/proxy-routes.generated.json": "cba73c401ed96fc5b13435ff600fd90d2c12cd3151f514557c4cd62267af90ea",
+    "apps/api/migrations/0042_admin_worker_deletions.sql": "06ddf12cc8b2bfe42b27d867dd91946f604c4ebe8839f73abd96b4f89dc36f3f"
+  }
+}

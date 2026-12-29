@@ -1,6 +1,10 @@
 [
   {
     "method": "DELETE",
+    "path": "/v1/admin/resources/accounts/{account_id}/operations/{worker_id}"
+  },
+  {
+    "method": "DELETE",
     "path": "/v1/progress/runs/{run_id}"
   },
   {
@@ -30,6 +34,10 @@
   {
     "method": "GET",
     "path": "/v1/admin/resources/accounts/{account_id}"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/admin/resources/accounts/{account_id}/operations/{worker_id}"
   },
   {
     "method": "GET",
