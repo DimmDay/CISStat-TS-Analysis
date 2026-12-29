@@ -300,6 +300,12 @@ class Auth19SQLTests(previous.SessionSQLTests):
         self.assertNotIn("e1_", str(rows))
         self.assertTrue(self.delivery.letters[0]["to"] == "trial@example.ru")
         self.assertIn("email_challenge=", self.delivery.letters[0]["body"])
+        # The subject travels through the real start() → delivery path
+        # (DataTime Lab branding, AUTH-19 entry-mail contract).
+        self.assertEqual(
+            self.delivery.letters[0]["subject"],
+            "Подтверждение входа в CISStat DataTime Lab",
+        )
 
     def test_trial_consume_creates_identity_mono_starter_owner(self):
         self.begin_email("trial2@example.ru")

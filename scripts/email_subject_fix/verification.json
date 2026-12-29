@@ -1,0 +1,53 @@
+{
+ "task": "email_subject_fix",
+ "date": "2026-12-29",
+ "base": "07f2fa7c8563e8e5b6474f6ab676fb687ea635db",
+ "change": "apps/api/authentication/email_challenges.py::_subject_line, ветка trial_login",
+ "before": "Подтверждение входа в CISStat TS Analysis",
+ "after": "Подтверждение входа в CISStat DataTime Lab",
+ "out_of_scope": "Тема email_bind («Подтверждение email в CISStat TS Analysis») не изменена, закреплена пином",
+ "tdd": {
+  "red_unit": {"protocol": "protocols/red-unit.txt", "tests": 3, "failures": 2, "note": "точный заголовок + отсутствие старого бренда; пин email_bind прошёл"},
+  "red_native": {"protocol": "protocols/red-native.txt", "tests": 52, "failures": 1, "note": "disposable PostgreSQL; assertion через реальный путь start() → FakeDelivery"},
+  "green_unit_auth19": {"protocol": "protocols/green-unit-auth19.txt", "tests": 118, "result": "OK"},
+  "green_native_subject": {"protocol": "protocols/green-native-subject.txt", "tests": 52, "skips": 0, "result": "OK"},
+  "green_native_auth19_full": {"protocol": "protocols/green-native-auth19-full.txt", "result": "exit 0", "suites": {"auth19_arp06": 100, "pa00": 14, "pa01": 16, "pa02": 11}, "skips": 0},
+  "green_unit_auth00": {"protocol": "protocols/green-unit-auth00.txt", "tests": 73, "result": "OK"}
+ },
+ "routes": {
+  "actual_check_routes": {"protocol": "protocols/check-routes-actual.txt", "api": 298, "bindings": 302, "entries": 694, "added": [], "missing": []},
+  "route_delta_pins": {"pgv_png_overflow": "PASS", "admin_resources": "PASS", "arp04": "PASS", "arp05": "PASS", "fixture_test_pgv_overflow_route_delta": "OK", "protocols": "protocols/route-delta-*.txt"},
+  "auth01_dto_check": {"result": "PASS", "protocol": "protocols/auth01-dto-check.txt"},
+  "auth06_proxy_check": {"result": "PASS", "api_routes": 298, "protocol": "protocols/auth06-proxy-check.txt"}
+ },
+ "auth00_inventory": {
+  "write": {"protocol": "protocols/inventory-write.txt", "fingerprints_changed": ["apps/api/authentication/email_challenges.py", "tests/unit/test_auth19_challenges.py"], "fingerprints_added": [], "fingerprints_removed": [], "counts_identical": true, "entries_identical": true, "entries_total": 694},
+  "check": "PASS после --write",
+  "index_parity": {"protocol": "protocols/index-parity.txt", "target": "index", "git_index_file": "временный, реальный INDEX сохранён", "result": "ok", "discovery_surfaces": 620}
+ },
+ "build": {
+  "api_import": {"protocol": "protocols/build-import.txt", "result": "apps.api.main импортирован, app assembled, routes 302"},
+  "next_builds": "не применимы: UI-файлы задачей не затронуты",
+  "docker_build": "недоступен: Docker engine в песочнице отсутствует; полная сборка образа — штатный шаг тимлида/CI"
+ },
+ "worklog": {
+  "path": "worklog/worklog16.md",
+  "method": "append-only helper scripts/email_subject_fix/append_worklog.py, маркер EMAILSUBJECT-BRAND-20261229",
+  "appended": true,
+  "existing_content_preserved": true,
+  "zip_carries_helper_only": true
+ },
+ "local_gates": {
+  "changed": false,
+  "reason": "нового гейта задача не требует; затронутые сюиты уже включены в существующие гейты auth19/auth00/auth19-postgres discovery-паттернами"
+ },
+ "boundaries": {
+  "commit_push": false,
+  "vm_actions": false,
+  "vm_secrets": false,
+  "production_email_or_dsn": false,
+  "sandbox_env_only_installs": ["pgserver", "psycopg[binary]==3.3.6", "pydantic==2.14.1", "fastapi==0.129.0", "PyWavelets", "pandera", "scipy", "pandas", "cryptography", "httpx==0.28.1"],
+  "env_note": "fastapi==0.129.0 — резолюция пинов apps/api/requirements.txt (starlette>=0.40.0,<1.0.0); класс известного пробела PA-01, установка только в песочницу"
+ },
+ "result": "PASS"
+}

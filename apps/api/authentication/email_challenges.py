@@ -125,7 +125,7 @@ class EmailChallengeService(SessionService):
 
     def _subject_line(self, purpose):
         return (
-            "Подтверждение входа в CISStat TS Analysis"
+            "Подтверждение входа в CISStat DataTime Lab"
             if purpose == "trial_login"
             else "Подтверждение email в CISStat TS Analysis"
         )

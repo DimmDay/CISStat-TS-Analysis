@@ -1,0 +1,1063 @@
+Fresh disposable PostgreSQL; TCP loopback; no production DB.
+test_admin_password_is_not_full_mfa_session (test_auth19_email_oidc.Auth19SQLTests.test_admin_password_is_not_full_mfa_session) ... ok
+test_checksums_of_previous_auth_migrations_unchanged (test_auth19_email_oidc.Auth19SQLTests.test_checksums_of_previous_auth_migrations_unchanged) ... ok
+test_chosen_or_missing_sid_is_not_used_on_login (test_auth19_email_oidc.Auth19SQLTests.test_chosen_or_missing_sid_is_not_used_on_login) ... ok
+test_concurrent_touch_logout_cannot_resurrect_sid (test_auth19_email_oidc.Auth19SQLTests.test_concurrent_touch_logout_cannot_resurrect_sid) ... ok
+test_connection_outage_is_safe_503 (test_auth19_email_oidc.Auth19SQLTests.test_connection_outage_is_safe_503) ... Auth operation failed operation=verify category=AuthStoreUnavailable
+ok
+test_credential_revoke_invalidates_sessions_and_password (test_auth19_email_oidc.Auth19SQLTests.test_credential_revoke_invalidates_sessions_and_password) ... ok
+test_direct_role_change_invalidates_session_version (test_auth19_email_oidc.Auth19SQLTests.test_direct_role_change_invalidates_session_version) ... ok
+test_durable_throttle_limits_attempts (test_auth19_email_oidc.Auth19SQLTests.test_durable_throttle_limits_attempts) ... ok
+test_email_bind_consume_by_foreign_session_rejected (test_auth19_email_oidc.Auth19SQLTests.test_email_bind_consume_by_foreign_session_rejected) ... ok
+test_email_bind_requires_session_and_is_idempotent (test_auth19_email_oidc.Auth19SQLTests.test_email_bind_requires_session_and_is_idempotent) ... ok
+test_existing_postgres_audit_sink_deduplicates_after_lost_ack (test_auth19_email_oidc.Auth19SQLTests.test_existing_postgres_audit_sink_deduplicates_after_lost_ack) ... Auth operation failed operation=publish_pending category=RuntimeError
+ok
+test_family_revoke_does_not_affect_other_login (test_auth19_email_oidc.Auth19SQLTests.test_family_revoke_does_not_affect_other_login) ... ok
+test_fixation_login_always_rotates_and_revokes_old (test_auth19_email_oidc.Auth19SQLTests.test_fixation_login_always_rotates_and_revokes_old) ... ok
+test_foreign_or_missing_account_not_adopted (test_auth19_email_oidc.Auth19SQLTests.test_foreign_or_missing_account_not_adopted) ... ok
+test_foreign_session_id_cannot_be_revoked (test_auth19_email_oidc.Auth19SQLTests.test_foreign_session_id_cannot_be_revoked) ... ok
+test_fresh_python_process_observes_persisted_session (test_auth19_email_oidc.Auth19SQLTests.test_fresh_python_process_observes_persisted_session) ... ok
+test_hash_only_persistence_and_safe_public_list (test_auth19_email_oidc.Auth19SQLTests.test_hash_only_persistence_and_safe_public_list) ... ok
+test_idle_touch_does_not_move_absolute_expiry (test_auth19_email_oidc.Auth19SQLTests.test_idle_touch_does_not_move_absolute_expiry) ... ok
+test_inclusive_idle_expiry (test_auth19_email_oidc.Auth19SQLTests.test_inclusive_idle_expiry) ... ok
+test_issued_limits_idle_120m_absolute_12h (test_auth19_email_oidc.Auth19SQLTests.test_issued_limits_idle_120m_absolute_12h) ... ok
+test_logout_idempotent_and_replay_rejected (test_auth19_email_oidc.Auth19SQLTests.test_logout_idempotent_and_replay_rejected) ... ok
+test_member_revoke_and_account_close_checked_online (test_auth19_email_oidc.Auth19SQLTests.test_member_revoke_and_account_close_checked_online) ... ok
+test_migration_repeat_and_guards (test_auth19_email_oidc.Auth19SQLTests.test_migration_repeat_and_guards) ... ok
+test_multi_account_trial_login_requires_selection (test_auth19_email_oidc.Auth19SQLTests.test_multi_account_trial_login_requires_selection) ... ok
+test_oidc_admin_requires_local_mfa_path (test_auth19_email_oidc.Auth19SQLTests.test_oidc_admin_requires_local_mfa_path) ... ok
+test_oidc_disabled_without_config (test_auth19_email_oidc.Auth19SQLTests.test_oidc_disabled_without_config) ... ok
+test_oidc_id_token_contract_drift (test_auth19_email_oidc.Auth19SQLTests.test_oidc_id_token_contract_drift) ... ok
+test_oidc_link_flow_idempotent_and_conflict (test_auth19_email_oidc.Auth19SQLTests.test_oidc_link_flow_idempotent_and_conflict) ... ok
+test_oidc_login_happy_path_and_rotation (test_auth19_email_oidc.Auth19SQLTests.test_oidc_login_happy_path_and_rotation) ... ok
+test_oidc_state_hash_only_and_replay (test_auth19_email_oidc.Auth19SQLTests.test_oidc_state_hash_only_and_replay) ... ok
+test_oidc_unknown_binding_no_merge_even_with_known_email (test_auth19_email_oidc.Auth19SQLTests.test_oidc_unknown_binding_no_merge_even_with_known_email) ... ok
+test_outbox_failure_rolls_back_issue_and_revoke (test_auth19_email_oidc.Auth19SQLTests.test_outbox_failure_rolls_back_issue_and_revoke) ... Auth operation failed operation=revoke category=RuntimeError
+Auth operation failed operation=login category=RuntimeError
+ok
+test_outbox_replay_preserves_ids_across_partial_delivery_failure (test_auth19_email_oidc.Auth19SQLTests.test_outbox_replay_preserves_ids_across_partial_delivery_failure) ... ok
+test_password_change_during_verification_never_issues_stale_session (test_auth19_email_oidc.Auth19SQLTests.test_password_change_during_verification_never_issues_stale_session) ... ok
+test_password_change_revokes_all_and_rejects_old_password (test_auth19_email_oidc.Auth19SQLTests.test_password_change_revokes_all_and_rejects_old_password) ... ok
+test_revoke_all_is_subject_scoped_and_terminal (test_auth19_email_oidc.Auth19SQLTests.test_revoke_all_is_subject_scoped_and_terminal) ... ok
+test_revoke_one_does_not_revoke_other (test_auth19_email_oidc.Auth19SQLTests.test_revoke_one_does_not_revoke_other) ... ok
+test_revoked_member_loses_session_without_harming_owner (test_auth19_email_oidc.Auth19SQLTests.test_revoked_member_loses_session_without_harming_owner) ... ok
+test_same_identity_two_accounts_keep_server_bindings (test_auth19_email_oidc.Auth19SQLTests.test_same_identity_two_accounts_keep_server_bindings) ... ok
+test_schema_checksum_drift_denies_session_resolution (test_auth19_email_oidc.Auth19SQLTests.test_schema_checksum_drift_denies_session_resolution) ... Auth operation failed operation=verify category=AuthSchemaNotReady
+ok
+test_schema_outage_never_falls_back_or_exposes_driver_error (test_auth19_email_oidc.Auth19SQLTests.test_schema_outage_never_falls_back_or_exposes_driver_error) ... Auth operation failed operation=logout category=AuthSchemaNotReady
+ok
+test_session_security_fields_cannot_be_rebound_or_unrevoked (test_auth19_email_oidc.Auth19SQLTests.test_session_security_fields_cannot_be_rebound_or_unrevoked) ... ok
+test_suspend_then_reactivate_does_not_resurrect (test_auth19_email_oidc.Auth19SQLTests.test_suspend_then_reactivate_does_not_resurrect) ... ok
+test_trial_code_path_wrong_code_attempts_and_replay (test_auth19_email_oidc.Auth19SQLTests.test_trial_code_path_wrong_code_attempts_and_replay) ... ok
+test_trial_consume_creates_identity_mono_starter_owner (test_auth19_email_oidc.Auth19SQLTests.test_trial_consume_creates_identity_mono_starter_owner) ... ok
+test_trial_expiry_origin_and_delivery_failure (test_auth19_email_oidc.Auth19SQLTests.test_trial_expiry_origin_and_delivery_failure) ... ok
+test_trial_plan_days_policy (test_auth19_email_oidc.Auth19SQLTests.test_trial_plan_days_policy) ... ok
+test_trial_rate_limits (test_auth19_email_oidc.Auth19SQLTests.test_trial_rate_limits) ... ok
+test_trial_replay_and_second_login_same_identity (test_auth19_email_oidc.Auth19SQLTests.test_trial_replay_and_second_login_same_identity) ... ok
+test_trial_start_uniform_and_hash_only (test_auth19_email_oidc.Auth19SQLTests.test_trial_start_uniform_and_hash_only) ... ok
+test_wrong_and_unknown_login_same_error (test_auth19_email_oidc.Auth19SQLTests.test_wrong_and_unknown_login_same_error) ... ok
+test_wrong_current_password_does_not_mutate (test_auth19_email_oidc.Auth19SQLTests.test_wrong_current_password_does_not_mutate) ... ok
+test_email_rotation_preserves_mfa_and_family (test_auth19_pa03_select.PA03SelectTests.test_email_rotation_preserves_mfa_and_family) ... ok
+test_external_refusals_and_transaction_rollback (test_auth19_pa03_select.PA03SelectTests.test_external_refusals_and_transaction_rollback) ... Auth operation failed operation=select category=RuntimeError
+ok
+test_oidc_rotation_preserves_family (test_auth19_pa03_select.PA03SelectTests.test_oidc_rotation_preserves_family) ... ok
+test_password_rotation_preserves_family (test_auth19_pa03_select.PA03SelectTests.test_password_rotation_preserves_family) ... ok
+test_owner_member_share_resources_without_owner_detail (test_auth19_pa04_projection.MultiProjectionTests.test_owner_member_share_resources_without_owner_detail) ... ok
+test_campaign_window_grant_retention_are_own_and_no_touch (test_auth19_pa04_projection.CampaignProjectionTests.test_campaign_window_grant_retention_are_own_and_no_touch) ... ok
+test_other_participant_not_projected_and_resume_keeps_terms (test_auth19_pa04_projection.CampaignProjectionTests.test_other_participant_not_projected_and_resume_keeps_terms) ... ok
+test_trial_is_record_bound_and_preserves_no_touch (test_auth19_pa04_projection.PersonalTrialProjectionTests.test_trial_is_record_bound_and_preserves_no_touch) ... ok
+test_new_access_period_keeps_old_trial_historical (test_auth19_pa04_projection.PeriodProjectionTests.test_new_access_period_keeps_old_trial_historical) ... INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.artifact_store:ArtifactRegistry: Postgres backend selected
+INFO:apps.api.report_snapshot:SnapshotRegistry: Postgres backend selected
+INFO:apps.api.document_jobs:DocumentRegistry: Postgres backend selected
+INFO:apps.api.main:Startup: required-режим хранения -- фабрики проверены
+INFO:uvicorn.error:Storage warmup: primed (mode=required)
+INFO:apps.api.main:Startup: durable-слои прогреты (F-CERT-H1)
+INFO:apps.api.workers.bootstrap:Worker credential bootstrap: present
+INFO:apps.api.delivery_worker:Delivery worker: отключён CISSTAT_DELIVERY_WORKER_ENABLED
+INFO:apps.api.document_render_worker:Document render worker: отключён CISSTAT_DOCUMENT_RENDER_WORKER_ENABLED
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/login "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/enroll "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/verify "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/lifecycle "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/lifecycle "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.main:Startup: required-режим хранения -- фабрики проверены
+INFO:uvicorn.error:Storage warmup: primed (mode=required)
+INFO:apps.api.main:Startup: durable-слои прогреты (F-CERT-H1)
+INFO:apps.api.workers.bootstrap:Worker credential bootstrap: present
+INFO:apps.api.delivery_worker:Delivery worker: отключён CISSTAT_DELIVERY_WORKER_ENABLED
+INFO:apps.api.document_render_worker:Document render worker: отключён CISSTAT_DOCUMENT_RENDER_WORKER_ENABLED
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/login "HTTP/1.1 200 OK"
+ok
+test_scoped_bounded_probe_and_member_no_touch (test_auth19_pa05_runs.Pa05ScopedTests.test_scoped_bounded_probe_and_member_no_touch) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_probe_failure_is_unknown_not_empty_or_false_success (test_auth19_pa05_runs.Pa05ScopedTests.test_probe_failure_is_unknown_not_empty_or_false_success) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_real_raw_restore_keeps_run_and_never_issues_analysis_claim (test_auth19_pa05_runs.Pa05ScopedTests.test_real_raw_restore_keeps_run_and_never_issues_analysis_claim) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_no_history_never_probes_sources_or_returns_other_session (test_auth19_pa05_runs.Pa05DemoTests.test_no_history_never_probes_sources_or_returns_other_session) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_actual_frame_denied_before_any_working_state_change (test_auth19_pa05_runs.RawRestoreGuardTests.test_actual_frame_denied_before_any_working_state_change) ... ok
+test_internal_mono_scope_is_proven_and_read_is_no_touch (test_auth19_pa06_regression.InternalMonoTests.test_internal_mono_scope_is_proven_and_read_is_no_touch) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_active_authority_job_blocks_deletion_even_without_session_job_hint (test_auth19_pa07_workspace.NativeWorkspaceTests.test_active_authority_job_blocks_deletion_even_without_session_job_hint) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_busy_research_rejects_save_resume_and_delete (test_auth19_pa07_workspace.NativeWorkspaceTests.test_busy_research_rejects_save_resume_and_delete) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_delete_blocks_every_read_and_resurrection (test_auth19_pa07_workspace.NativeWorkspaceTests.test_delete_blocks_every_read_and_resurrection) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_existing_research_can_continue_from_retained_session (test_auth19_pa07_workspace.NativeWorkspaceTests.test_existing_research_can_continue_from_retained_session) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_failed_session_write_rolls_back_run_ledger_and_workspace (test_auth19_pa07_workspace.NativeWorkspaceTests.test_failed_session_write_rolls_back_run_ledger_and_workspace) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_lossless_frame_and_all_serialized_work_survive (test_auth19_pa07_workspace.NativeWorkspaceTests.test_lossless_frame_and_all_serialized_work_survive) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_missing_and_stale_state_do_not_silently_restore_raw (test_auth19_pa07_workspace.NativeWorkspaceTests.test_missing_and_stale_state_do_not_silently_restore_raw) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_restore_guard_runs_before_session_or_run_changes (test_auth19_pa07_workspace.NativeWorkspaceTests.test_restore_guard_runs_before_session_or_run_changes) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_run_lock_serializes_concurrent_writes_and_tombstone_is_authoritative (test_auth19_pa07_workspace.NativeWorkspaceTests.test_run_lock_serializes_concurrent_writes_and_tombstone_is_authoritative) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_save_survives_session_expiry_and_rotates_cookie_identity_only (test_auth19_pa07_workspace.NativeWorkspaceTests.test_save_survives_session_expiry_and_rotates_cookie_identity_only) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_tombstone_survives_repeat_migration_and_cannot_be_removed (test_auth19_pa07_workspace.NativeWorkspaceTests.test_tombstone_survives_repeat_migration_and_cannot_be_removed) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_wrong_session_cannot_save_and_completed_cannot_resume (test_auth19_pa07_workspace.NativeWorkspaceTests.test_wrong_session_cannot_save_and_completed_cannot_resume) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_save_expire_continue_keeps_run_and_never_issues_a_new_claim (test_auth19_pa07_workspace.WorkspaceHTTPTests.test_save_expire_continue_keeps_run_and_never_issues_a_new_claim) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.session_store:DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=40843 options=-csearch_path=auth09_38a3e4d6c6e14db4b6e42224463ecd3d:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+INFO:httpx:HTTP Request: POST https://ownership.example/v1/session/demo "HTTP/1.1 200 OK"
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-0B0DD424 action=read subject=62abfd73-f9ab-44c3-ac76-8e875882c6cb via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-0B0DD424 action=read subject=62abfd73-f9ab-44c3-ac76-8e875882c6cb via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-0B0DD424 action=write subject=62abfd73-f9ab-44c3-ac76-8e875882c6cb via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://ownership.example/v1/progress/runs/RUN-0B0DD424/workspace "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-0B0DD424 action=read subject=62abfd73-f9ab-44c3-ac76-8e875882c6cb via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-0B0DD424 action=write subject=62abfd73-f9ab-44c3-ac76-8e875882c6cb via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://ownership.example/v1/progress/runs/RUN-0B0DD424/workspace/restore "HTTP/1.1 200 OK"
+ok
+test_delete_closes_named_and_stale_cookie_reads (test_auth19_pa07_workspace.WorkspaceHTTPTests.test_delete_closes_named_and_stale_cookie_reads) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.session_store:DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=40843 options=-csearch_path=auth09_1b1dff22f1c64938a47e4829c4e85718:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+INFO:httpx:HTTP Request: POST https://ownership.example/v1/session/demo "HTTP/1.1 200 OK"
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-DA054C73 action=read subject=1f14d7c1-6c7e-41fa-a0d6-59143a596103 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-DA054C73 action=read subject=1f14d7c1-6c7e-41fa-a0d6-59143a596103 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-DA054C73 action=write subject=1f14d7c1-6c7e-41fa-a0d6-59143a596103 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://ownership.example/v1/progress/runs/RUN-DA054C73 "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/progress/runs/RUN-DA054C73 "HTTP/1.1 404 Not Found"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/progress/runs/RUN-DA054C73/report "HTTP/1.1 404 Not Found"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://ownership.example/v1/progress/runs/RUN-DA054C73/workspace/restore "HTTP/1.1 404 Not Found"
+ok
+test_other_account_denied_for_every_workspace_mutation (test_auth19_pa07_workspace.WorkspaceHTTPTests.test_other_account_denied_for_every_workspace_mutation) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.session_store:DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=40843 options=-csearch_path=auth09_37ae6bfb15b04cba8714f98ef0135c84:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+INFO:httpx:HTTP Request: POST https://ownership.example/v1/session/demo "HTTP/1.1 200 OK"
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-587128C7 action=read subject=632cf690-965e-4b12-bb3e-64327e501532 via=auth_session reason=account_boundary
+INFO:httpx:HTTP Request: POST https://ownership.example/v1/progress/runs/RUN-587128C7/workspace "HTTP/1.1 404 Not Found"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-587128C7 action=read subject=632cf690-965e-4b12-bb3e-64327e501532 via=auth_session reason=account_boundary
+INFO:httpx:HTTP Request: POST https://ownership.example/v1/progress/runs/RUN-587128C7/workspace/restore "HTTP/1.1 404 Not Found"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-587128C7 action=read subject=632cf690-965e-4b12-bb3e-64327e501532 via=auth_session reason=account_boundary
+INFO:httpx:HTTP Request: DELETE https://ownership.example/v1/progress/runs/RUN-587128C7 "HTTP/1.1 404 Not Found"
+ok
+test_member_cannot_delete_a_colleagues_research (test_auth19_pa07_workspace.WorkspaceHTTPTests.test_member_cannot_delete_a_colleagues_research) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.session_store:DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=40843 options=-csearch_path=auth09_aee2048435554daca6b4aab17e441174:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+INFO:httpx:HTTP Request: POST https://ownership.example/v1/session/demo "HTTP/1.1 200 OK"
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-6DC840C1 action=read subject=9cb57a5c-de3a-4d72-afef-9d89c6241d7f via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-6DC840C1 action=read subject=9cb57a5c-de3a-4d72-afef-9d89c6241d7f via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-6DC840C1 action=write subject=9cb57a5c-de3a-4d72-afef-9d89c6241d7f via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://ownership.example/v1/progress/runs/RUN-6DC840C1 "HTTP/1.1 403 Forbidden"
+ok
+test_commands_require_csrf_before_any_state_change (test_auth19_pa07_workspace.WorkspaceHTTPTests.test_commands_require_csrf_before_any_state_change) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.session_store:DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=40843 options=-csearch_path=auth09_215e3b1c3fef47dcad2658d730247eb1:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+INFO:httpx:HTTP Request: POST https://ownership.example/v1/session/demo "HTTP/1.1 200 OK"
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://ownership.example/v1/progress/runs/RUN-3B367C99/workspace "HTTP/1.1 403 Forbidden"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://ownership.example/v1/progress/runs/RUN-3B367C99/workspace/restore "HTTP/1.1 403 Forbidden"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: DELETE https://ownership.example/v1/progress/runs/RUN-3B367C99 "HTTP/1.1 403 Forbidden"
+ok
+test_old_session_cannot_admit_a_job_after_workspace_switch (test_auth19_pa07_workspace.WorkspaceWorkerTests.test_old_session_cannot_admit_a_job_after_workspace_switch) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.session_store:DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=40843 options=-csearch_path=auth09_f7a65700380e438395c503c49139fea3:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+INFO:httpx:HTTP Request: POST https://ownership.example/v1/session/demo "HTTP/1.1 200 OK"
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_deleted_run_cannot_admit_a_late_job_or_reserve_budget (test_auth19_pa07_workspace.WorkspaceWorkerTests.test_deleted_run_cannot_admit_a_late_job_or_reserve_budget) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.session_store:DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=40843 options=-csearch_path=auth09_0bfc06f0a85949c58b823a56cf6da6f0:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+INFO:httpx:HTTP Request: POST https://ownership.example/v1/session/demo "HTTP/1.1 200 OK"
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_real_queued_job_blocks_delete_and_workspace_switch (test_auth19_pa07_workspace.WorkspaceWorkerTests.test_real_queued_job_blocks_delete_and_workspace_switch) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.session_store:DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=40843 options=-csearch_path=auth09_e438531ca4254971b6b7b7675e6b03d5:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+INFO:httpx:HTTP Request: POST https://ownership.example/v1/session/demo "HTTP/1.1 200 OK"
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_admin_can_save_continue_and_delete_own_research_with_csrf (test_auth19_pa08_admin.AdminResearchHTTPTests.test_admin_can_save_continue_and_delete_own_research_with_csrf) ... INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.artifact_store:ArtifactRegistry: Postgres backend selected
+INFO:apps.api.report_snapshot:SnapshotRegistry: Postgres backend selected
+INFO:apps.api.document_jobs:DocumentRegistry: Postgres backend selected
+INFO:apps.api.main:Startup: required-режим хранения -- фабрики проверены
+INFO:uvicorn.error:Storage warmup: primed (mode=required)
+INFO:apps.api.main:Startup: durable-слои прогреты (F-CERT-H1)
+INFO:apps.api.workers.bootstrap:Worker credential bootstrap: present
+INFO:apps.api.delivery_worker:Delivery worker: отключён CISSTAT_DELIVERY_WORKER_ENABLED
+INFO:apps.api.document_render_worker:Document render worker: отключён CISSTAT_DOCUMENT_RENDER_WORKER_ENABLED
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/login "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/enroll "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/verify "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:111]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[113:125]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[127:135]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[139:1946]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F5655900 action=write subject=481bade3-547a-4f4b-a2d9-4f5f77e12717 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F5655900 action=write subject=481bade3-547a-4f4b-a2d9-4f5f77e12717 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F5655900 action=write subject=481bade3-547a-4f4b-a2d9-4f5f77e12717 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F5655900 action=write subject=481bade3-547a-4f4b-a2d9-4f5f77e12717 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/internal/upload "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F5655900 action=read subject=481bade3-547a-4f4b-a2d9-4f5f77e12717 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F5655900 action=read subject=481bade3-547a-4f4b-a2d9-4f5f77e12717 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F5655900 action=write subject=481bade3-547a-4f4b-a2d9-4f5f77e12717 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/progress/runs/RUN-F5655900/workspace "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F5655900 action=read subject=481bade3-547a-4f4b-a2d9-4f5f77e12717 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F5655900 action=read subject=481bade3-547a-4f4b-a2d9-4f5f77e12717 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F5655900 action=write subject=481bade3-547a-4f4b-a2d9-4f5f77e12717 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/progress/runs/RUN-F5655900/workspace/restore "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/RUN-F5655900 "HTTP/1.1 403 Forbidden"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F5655900 action=read subject=481bade3-547a-4f4b-a2d9-4f5f77e12717 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F5655900 action=read subject=481bade3-547a-4f4b-a2d9-4f5f77e12717 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-F5655900 action=write subject=481bade3-547a-4f4b-a2d9-4f5f77e12717 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/RUN-F5655900 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/progress/runs/RUN-F5655900/workspace/restore "HTTP/1.1 404 Not Found"
+ok
+test_internal_admin_reads_only_current_account_without_spend (test_auth19_pa08_admin.AdminResearchHTTPTests.test_internal_admin_reads_only_current_account_without_spend) ... INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.artifact_store:ArtifactRegistry: Postgres backend selected
+INFO:apps.api.report_snapshot:SnapshotRegistry: Postgres backend selected
+INFO:apps.api.document_jobs:DocumentRegistry: Postgres backend selected
+INFO:apps.api.main:Startup: required-режим хранения -- фабрики проверены
+INFO:uvicorn.error:Storage warmup: primed (mode=required)
+INFO:apps.api.main:Startup: durable-слои прогреты (F-CERT-H1)
+INFO:apps.api.workers.bootstrap:Worker credential bootstrap: present
+INFO:apps.api.delivery_worker:Delivery worker: отключён CISSTAT_DELIVERY_WORKER_ENABLED
+INFO:apps.api.document_render_worker:Document render worker: отключён CISSTAT_DOCUMENT_RENDER_WORKER_ENABLED
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/login "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/enroll "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/verify "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:107]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[109:121]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[123:131]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[135:1942]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+INFO:apps.api.identity:Run access: ALLOW run=RUN-447D3E84 action=write subject=3cc9a8c4-9bfa-478d-802f-fdee055ecbe5 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-447D3E84 action=write subject=3cc9a8c4-9bfa-478d-802f-fdee055ecbe5 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-447D3E84 action=write subject=3cc9a8c4-9bfa-478d-802f-fdee055ecbe5 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-447D3E84 action=write subject=3cc9a8c4-9bfa-478d-802f-fdee055ecbe5 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/internal/upload "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs "HTTP/1.1 200 OK"
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/overview "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-447D3E84 action=read subject=3cc9a8c4-9bfa-478d-802f-fdee055ecbe5 via=auth_session reason=account_member
+WARNING:apps.api.identity:Run access: DENY run=pa08-foreign-4d978d522c244534bdb874c89363d6dd action=read subject=3cc9a8c4-9bfa-478d-802f-fdee055ecbe5 via=auth_session reason=account_boundary
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/progress/runs/pa08-foreign-4d978d522c244534bdb874c89363d6dd/workspace "HTTP/1.1 404 Not Found"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-447D3E84 action=read subject=3cc9a8c4-9bfa-478d-802f-fdee055ecbe5 via=auth_session reason=account_member
+WARNING:apps.api.identity:Run access: DENY run=pa08-foreign-4d978d522c244534bdb874c89363d6dd action=read subject=3cc9a8c4-9bfa-478d-802f-fdee055ecbe5 via=auth_session reason=account_boundary
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/progress/runs/pa08-foreign-4d978d522c244534bdb874c89363d6dd/workspace/restore "HTTP/1.1 404 Not Found"
+ok
+test_delete_second_page_then_all_twenty_including_current_run (test_auth19_pa09_delete.AdminDeletePagingTests.test_delete_second_page_then_all_twenty_including_current_run) ... INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.artifact_store:ArtifactRegistry: Postgres backend selected
+INFO:apps.api.report_snapshot:SnapshotRegistry: Postgres backend selected
+INFO:apps.api.document_jobs:DocumentRegistry: Postgres backend selected
+INFO:apps.api.main:Startup: required-режим хранения -- фабрики проверены
+INFO:uvicorn.error:Storage warmup: primed (mode=required)
+INFO:apps.api.main:Startup: durable-слои прогреты (F-CERT-H1)
+INFO:apps.api.workers.bootstrap:Worker credential bootstrap: present
+INFO:apps.api.delivery_worker:Delivery worker: отключён CISSTAT_DELIVERY_WORKER_ENABLED
+INFO:apps.api.document_render_worker:Document render worker: отключён CISSTAT_DOCUMENT_RENDER_WORKER_ENABLED
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/login "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/enroll "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/verify "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:108]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[110:122]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[124:132]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[136:1943]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+INFO:apps.api.identity:Run access: ALLOW run=RUN-07DE8176 action=write subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-07DE8176 action=write subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-07DE8176 action=write subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-07DE8176 action=write subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/internal/upload "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs? "HTTP/1.1 200 OK"
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20&cursor=eyJhY2NvdW50X2lkIjoiYjg3NGVmOTgtYjEzYi00ZjY1LTg2NzgtOWY2NGMyMWEyNWNhIiwibGEiOiIyMDI2LTEyLTEwVDEzOjM4OjA3Ljg5MDI1MCswMDowMCIsInJpZCI6InBhMDktb2xkLTE4Iiwic2NoZW1hIjoicGEwMS5jdXJzb3IvMSIsInN0YXR1cyI6bnVsbCwidGVuYW50X2lkIjoiZTg1N2U4ZTYtNzYwNy00Zjk0LThkMTctYjdkZjFiOTM0MmI2IiwidiI6MX0 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-07DE8176 action=read subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-19 action=read subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-19 action=write subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-19 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-07DE8176 action=read subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-20 action=read subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-20 action=write subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-07DE8176 action=read subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-21 action=read subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-21 action=write subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-21 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-07DE8176 action=read subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-07DE8176 action=read subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-07DE8176 action=write subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/RUN-07DE8176 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-0 action=read subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-0 action=write subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-0 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-1 action=read subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-1 action=write subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-1 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-2 action=read subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-2 action=write subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-2 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-3 action=read subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-3 action=write subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-3 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-4 action=read subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-4 action=write subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-4 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-5 action=read subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-5 action=write subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-5 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-6 action=read subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-6 action=write subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-6 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-7 action=read subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-7 action=write subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-7 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-8 action=read subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-8 action=write subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-8 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-9 action=read subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-9 action=write subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-9 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-10 action=read subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-10 action=write subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-10 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-11 action=read subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-11 action=write subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-11 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-12 action=read subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-12 action=write subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-12 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-13 action=read subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-13 action=write subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-13 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-14 action=read subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-14 action=write subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-14 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-15 action=read subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-15 action=write subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-15 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-16 action=read subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-16 action=write subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-16 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-17 action=read subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-17 action=write subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-17 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-18 action=read subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=pa09-old-18 action=write subject=5e7ee15e-c737-4def-bb32-ed0d8be950c7 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/progress/runs/pa09-old-18 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+ok
+test_email_valid_token_and_otp_show_expiry_bad_proofs_do_not (test_arp06_login.EntryRefusalHTTPTests.test_email_valid_token_and_otp_show_expiry_bad_proofs_do_not) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/email/start "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/email/consume "HTTP/1.1 401 Unauthorized"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/email/consume "HTTP/1.1 403 Forbidden"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/email/consume "HTTP/1.1 403 Forbidden"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/email/consume "HTTP/1.1 401 Unauthorized"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/email/consume "HTTP/1.1 403 Forbidden"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/email/consume "HTTP/1.1 401 Unauthorized"
+ok
+test_external_selection_rechecks_bound_expiry_and_never_explains_foreign_uuid (test_arp06_login.EntryRefusalHTTPTests.test_external_selection_rechecks_bound_expiry_and_never_explains_foreign_uuid) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/email/start "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/email/consume "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/email/consume "HTTP/1.1 403 Forbidden"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/email/consume "HTTP/1.1 403 Forbidden"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/email/consume "HTTP/1.1 403 Forbidden"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/email/consume "HTTP/1.1 401 Unauthorized"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/email/consume "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/email/consume "HTTP/1.1 401 Unauthorized"
+INFO:httpx:HTTP Request: GET https://idp.example.test/.well-known/openid-configuration "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://idp.example.test/.well-known/openid-configuration "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://idp.example.test/token "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://idp.example.test/jwks "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/oidc/callback "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/oidc/callback "HTTP/1.1 403 Forbidden"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/oidc/callback "HTTP/1.1 403 Forbidden"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/oidc/callback "HTTP/1.1 403 Forbidden"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/oidc/callback "HTTP/1.1 401 Unauthorized"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/oidc/callback "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/oidc/callback "HTTP/1.1 401 Unauthorized"
+ok
+test_inactive_identity_and_csrf_do_not_disclose_account_state (test_arp06_login.EntryRefusalHTTPTests.test_inactive_identity_and_csrf_do_not_disclose_account_state) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/login "HTTP/1.1 403 Forbidden"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/login "HTTP/1.1 403 Forbidden"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/email/start "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/login "HTTP/1.1 401 Unauthorized"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/email/consume "HTTP/1.1 401 Unauthorized"
+INFO:httpx:HTTP Request: GET https://idp.example.test/.well-known/openid-configuration "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://idp.example.test/.well-known/openid-configuration "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://idp.example.test/token "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://idp.example.test/jwks "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/oidc/callback "HTTP/1.1 401 Unauthorized"
+ok
+test_invalid_password_credential_identity_and_foreign_uuid_stay_uniform (test_arp06_login.EntryRefusalHTTPTests.test_invalid_password_credential_identity_and_foreign_uuid_stay_uniform) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/login "HTTP/1.1 401 Unauthorized"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/login "HTTP/1.1 401 Unauthorized"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/login "HTTP/1.1 403 Forbidden"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/login "HTTP/1.1 403 Forbidden"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/login "HTTP/1.1 401 Unauthorized"
+ok
+test_mixed_blockers_and_active_multiple_choices_are_distinct (test_arp06_login.EntryRefusalHTTPTests.test_mixed_blockers_and_active_multiple_choices_are_distinct) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/login "HTTP/1.1 403 Forbidden"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/login "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/login "HTTP/1.1 200 OK"
+ok
+test_no_membership_and_own_revoked_membership_are_explained (test_arp06_login.EntryRefusalHTTPTests.test_no_membership_and_own_revoked_membership_are_explained) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/login "HTTP/1.1 403 Forbidden"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/login "HTTP/1.1 403 Forbidden"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/login "HTTP/1.1 403 Forbidden"
+ok
+test_oidc_signature_and_subject_binding_precede_account_reasons (test_arp06_login.EntryRefusalHTTPTests.test_oidc_signature_and_subject_binding_precede_account_reasons) ... INFO:httpx:HTTP Request: GET https://idp.example.test/.well-known/openid-configuration "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://idp.example.test/.well-known/openid-configuration "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://idp.example.test/token "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://idp.example.test/jwks "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/oidc/callback "HTTP/1.1 403 Forbidden"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/oidc/callback "HTTP/1.1 401 Unauthorized"
+INFO:httpx:HTTP Request: GET https://idp.example.test/.well-known/openid-configuration "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://idp.example.test/.well-known/openid-configuration "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://idp.example.test/token "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://idp.example.test/jwks "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/oidc/callback "HTTP/1.1 401 Unauthorized"
+INFO:httpx:HTTP Request: GET https://idp.example.test/.well-known/openid-configuration "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://idp.example.test/.well-known/openid-configuration "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://idp.example.test/token "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://idp.example.test/jwks "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/oidc/callback "HTTP/1.1 401 Unauthorized"
+ok
+test_password_implicit_and_explicit_expiry_suspension_closure (test_arp06_login.EntryRefusalHTTPTests.test_password_implicit_and_explicit_expiry_suspension_closure) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/login "HTTP/1.1 403 Forbidden"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/login "HTTP/1.1 403 Forbidden"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/login "HTTP/1.1 403 Forbidden"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/login "HTTP/1.1 403 Forbidden"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/login "HTTP/1.1 403 Forbidden"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: POST https://standalone.example/v1/auth/login "HTTP/1.1 403 Forbidden"
+ok
+test_active_account_expired_grant_can_login_but_cannot_upload (test_arp06_login.TrialRefusalHTTPTests.test_active_account_expired_grant_can_login_but_cannot_upload) ... INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.artifact_store:ArtifactRegistry: Postgres backend selected
+INFO:apps.api.report_snapshot:SnapshotRegistry: Postgres backend selected
+INFO:apps.api.document_jobs:DocumentRegistry: Postgres backend selected
+INFO:apps.api.main:Startup: required-режим хранения -- фабрики проверены
+INFO:uvicorn.error:Storage warmup: primed (mode=required)
+INFO:apps.api.main:Startup: durable-слои прогреты (F-CERT-H1)
+INFO:apps.api.workers.bootstrap:Worker credential bootstrap: present
+INFO:apps.api.delivery_worker:Delivery worker: отключён CISSTAT_DELIVERY_WORKER_ENABLED
+INFO:apps.api.document_render_worker:Document render worker: отключён CISSTAT_DOCUMENT_RENDER_WORKER_ENABLED
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/login "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:python_multipart.multipart:Calling on_part_begin with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[36:55]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[57:102]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_header_field with data[104:116]
+DEBUG:python_multipart.multipart:Calling on_header_value with data[118:126]
+DEBUG:python_multipart.multipart:Calling on_header_end with no data
+DEBUG:python_multipart.multipart:Calling on_headers_finished with no data
+DEBUG:python_multipart.multipart:Calling on_part_data with data[130:180]
+DEBUG:python_multipart.multipart:Calling on_part_end with no data
+DEBUG:python_multipart.multipart:Calling on_end with no data
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/internal/upload "HTTP/1.1 403 Forbidden"
+ok
+test_repeated_verified_email_never_renews_expired_trial_or_credits (test_arp06_login.TrialRefusalHTTPTests.test_repeated_verified_email_never_renews_expired_trial_or_credits) ... INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.artifact_store:ArtifactRegistry: Postgres backend selected
+INFO:apps.api.report_snapshot:SnapshotRegistry: Postgres backend selected
+INFO:apps.api.document_jobs:DocumentRegistry: Postgres backend selected
+INFO:apps.api.main:Startup: required-режим хранения -- фабрики проверены
+INFO:uvicorn.error:Storage warmup: primed (mode=required)
+INFO:apps.api.main:Startup: durable-слои прогреты (F-CERT-H1)
+INFO:apps.api.workers.bootstrap:Worker credential bootstrap: present
+INFO:apps.api.delivery_worker:Delivery worker: отключён CISSTAT_DELIVERY_WORKER_ENABLED
+INFO:apps.api.document_render_worker:Document render worker: отключён CISSTAT_DOCUMENT_RENDER_WORKER_ENABLED
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/email/start "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/email/start "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/email/consume "HTTP/1.1 403 Forbidden"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/email/consume "HTTP/1.1 403 Forbidden"
+ok
+
+----------------------------------------------------------------------
+Ran 100 tests in 73.289s
+
+OK
+test_expired_account_wallet_denial (tests.integration.test_pa00_baseline.PersonBaselineTests.test_expired_account_wallet_denial) ... ok
+test_issue_touch_and_absolute_cap (tests.integration.test_pa00_baseline.PersonBaselineTests.test_issue_touch_and_absolute_cap) ... ok
+test_no_touch_and_inclusive_idle_expiry (tests.integration.test_pa00_baseline.PersonBaselineTests.test_no_touch_and_inclusive_idle_expiry) ... ok
+test_demo_issue_then_touch_gap (tests.integration.test_pa00_baseline.DemoBaselineTests.test_demo_issue_then_touch_gap) ... ok
+test_demo_resume_preserves_grant_and_absolute_end (tests.integration.test_pa00_baseline.DemoBaselineTests.test_demo_resume_preserves_grant_and_absolute_end) ... ok
+test_named_admin_mfa_and_participant_refusal (tests.integration.test_pa00_baseline.DemoBaselineTests.test_named_admin_mfa_and_participant_refusal) ... ok
+test_oidc_selection_gap (tests.integration.test_pa00_baseline.SelectBaselineTests.test_oidc_selection_gap) ... INFO:httpx:HTTP Request: GET https://idp.example.test/.well-known/openid-configuration "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://idp.example.test/.well-known/openid-configuration "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://idp.example.test/token "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://idp.example.test/jwks "HTTP/1.1 200 OK"
+ok
+test_password_selection_preserves_absolute (tests.integration.test_pa00_baseline.SelectBaselineTests.test_password_selection_preserves_absolute) ... ok
+test_passwordless_selection_gap (tests.integration.test_pa00_baseline.SelectBaselineTests.test_passwordless_selection_gap) ... ok
+test_completed_and_abandoned_restore (tests.integration.test_pa00_baseline.HistoryBaselineTests.test_completed_and_abandoned_restore) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.session_store:DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=40843 options=-csearch_path=auth09_cb9ab6981eb24e44926a1cd35af4b6cf:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+INFO:httpx:HTTP Request: POST https://ownership.example/v1/session/demo "HTTP/1.1 200 OK"
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B07765EF action=read subject=9d1716a4-bafc-4b01-8fa2-0224dd70f007 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B07765EF action=read subject=9d1716a4-bafc-4b01-8fa2-0224dd70f007 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B07765EF action=write subject=9d1716a4-bafc-4b01-8fa2-0224dd70f007 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://ownership.example/v1/progress/runs/RUN-B07765EF/restore "HTTP/1.1 409 Conflict"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B07765EF action=read subject=9d1716a4-bafc-4b01-8fa2-0224dd70f007 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B07765EF action=read subject=9d1716a4-bafc-4b01-8fa2-0224dd70f007 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B07765EF action=write subject=9d1716a4-bafc-4b01-8fa2-0224dd70f007 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B07765EF action=read subject=9d1716a4-bafc-4b01-8fa2-0224dd70f007 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B07765EF action=read subject=9d1716a4-bafc-4b01-8fa2-0224dd70f007 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://ownership.example/v1/progress/runs/RUN-B07765EF/restore "HTTP/1.1 200 OK"
+ok
+test_current_session_only_history (tests.integration.test_pa00_baseline.HistoryBaselineTests.test_current_session_only_history) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.session_store:DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=40843 options=-csearch_path=auth09_efa11554b1474be8bab2d45ff4ad9a7c:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+INFO:httpx:HTTP Request: POST https://ownership.example/v1/session/demo "HTTP/1.1 200 OK"
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-5FA05717 action=read subject=23a42a54-a8c1-4d17-bf12-aa2324822591 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-5FA05717 action=read subject=23a42a54-a8c1-4d17-bf12-aa2324822591 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-5FA05717 action=read subject=23a42a54-a8c1-4d17-bf12-aa2324822591 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/progress/runs/RUN-5FA05717 "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-5FA05717 action=read subject=23a42a54-a8c1-4d17-bf12-aa2324822591 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-5FA05717 action=read subject=23a42a54-a8c1-4d17-bf12-aa2324822591 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://ownership.example/v1/progress/runs/RUN-5FA05717/restore "HTTP/1.1 402 Payment Required"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-5FA05717 action=read subject=23a42a54-a8c1-4d17-bf12-aa2324822591 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-5FA05717 action=read subject=23a42a54-a8c1-4d17-bf12-aa2324822591 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/progress/runs/RUN-5FA05717 "HTTP/1.1 402 Payment Required"
+ok
+test_foreign_account_and_missing_run_are_uniform (tests.integration.test_pa00_baseline.HistoryBaselineTests.test_foreign_account_and_missing_run_are_uniform) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.session_store:DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=40843 options=-csearch_path=auth09_b0c97a2c0649403ca32b4c056b4eec84:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+INFO:httpx:HTTP Request: POST https://ownership.example/v1/session/demo "HTTP/1.1 200 OK"
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.identity:Run access: DENY run=RUN-83D3E668 action=read subject=ca51da46-22d2-4f46-ac70-cc0c67c98e3a via=auth_session reason=account_boundary
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/progress/runs/RUN-83D3E668 "HTTP/1.1 404 Not Found"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/progress/runs/RUN-00000000 "HTTP/1.1 404 Not Found"
+ok
+test_missing_source_preserves_run_and_pointer (tests.integration.test_pa00_baseline.HistoryBaselineTests.test_missing_source_preserves_run_and_pointer) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.session_store:DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=40843 options=-csearch_path=auth09_d2dc908009a445ef95ebd8492068cf8a:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+INFO:httpx:HTTP Request: POST https://ownership.example/v1/session/demo "HTTP/1.1 200 OK"
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4657DF89 action=read subject=03fc36eb-d52b-4e28-90b2-8e98b90d036d via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4657DF89 action=read subject=03fc36eb-d52b-4e28-90b2-8e98b90d036d via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-4657DF89 action=write subject=03fc36eb-d52b-4e28-90b2-8e98b90d036d via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://ownership.example/v1/progress/runs/RUN-4657DF89/restore "HTTP/1.1 409 Conflict"
+ok
+test_raw_restore_preserves_run_and_ownership (tests.integration.test_pa00_baseline.HistoryBaselineTests.test_raw_restore_preserves_run_and_ownership) ... DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+WARNING:apps.api.session_store:DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=40843 options=-csearch_path=auth09_d4df181df93e410cae604fb41342daf2:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+INFO:httpx:HTTP Request: POST https://ownership.example/v1/session/demo "HTTP/1.1 200 OK"
+INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://ownership.example/v1/auth/csrf "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2454B90E action=read subject=dce9da22-bb50-4658-a954-a1a59d993c6f via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2454B90E action=read subject=dce9da22-bb50-4658-a954-a1a59d993c6f via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2454B90E action=write subject=dce9da22-bb50-4658-a954-a1a59d993c6f via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2454B90E action=read subject=dce9da22-bb50-4658-a954-a1a59d993c6f via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-2454B90E action=read subject=dce9da22-bb50-4658-a954-a1a59d993c6f via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://ownership.example/v1/progress/runs/RUN-2454B90E/restore "HTTP/1.1 200 OK"
+ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 11.747s
+
+OK
+{"schema_version": "pa00.evidence/1", "base": "aeff3749815b2b48a6f998d4ed25180068645f7e", "scope": "characterization_only", "passed": true, "tests": 14, "skipped": 0, "failures": 0, "errors": 0, "known_gaps": ["DEMO-01"], "target_features_implemented": false}
+test_overview_denies_expired_account_with_reason (tests.integration.test_pa01_readers.OverviewTests.test_overview_denies_expired_account_with_reason) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_overview_denies_foreign_origin_and_keeps_session (tests.integration.test_pa01_readers.OverviewTests.test_overview_denies_foreign_origin_and_keeps_session) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_overview_is_no_touch_exactly_to_idle_deadline (tests.integration.test_pa01_readers.OverviewTests.test_overview_is_no_touch_exactly_to_idle_deadline) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_overview_member_projection_hides_owner_and_shared_detail (tests.integration.test_pa01_readers.OverviewTests.test_overview_member_projection_hides_owner_and_shared_detail) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_overview_precision_beyond_js_safe_integer (tests.integration.test_pa01_readers.OverviewTests.test_overview_precision_beyond_js_safe_integer) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_overview_reads_foreign_account_for_its_own_owner (tests.integration.test_pa01_readers.OverviewTests.test_overview_reads_foreign_account_for_its_own_owner) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_overview_wire_no_touch_and_real_numbers (tests.integration.test_pa01_readers.OverviewTests.test_overview_wire_no_touch_and_real_numbers) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_repeated_reads_leave_no_side_effects_or_ddl (tests.integration.test_pa01_readers.OverviewTests.test_repeated_reads_leave_no_side_effects_or_ddl) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_runs_cursor_is_bound_to_account_tenant_and_filter (tests.integration.test_pa01_readers.RunsTests.test_runs_cursor_is_bound_to_account_tenant_and_filter) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_runs_keyset_pagination_20_then_rest (tests.integration.test_pa01_readers.RunsTests.test_runs_keyset_pagination_20_then_rest) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_runs_lists_own_account_history_only (tests.integration.test_pa01_readers.RunsTests.test_runs_lists_own_account_history_only) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_runs_member_reads_shared_account_history (tests.integration.test_pa01_readers.RunsTests.test_runs_member_reads_shared_account_history) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_runs_no_touch_and_stable_order (tests.integration.test_pa01_readers.RunsTests.test_runs_no_touch_and_stable_order) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_runs_status_filter_is_server_side (tests.integration.test_pa01_readers.RunsTests.test_runs_status_filter_is_server_side) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_demo_current_session_rows_block_cross_session_restore (tests.integration.test_pa01_readers.DemoRunsTests.test_demo_current_session_rows_block_cross_session_restore) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+test_demo_without_pointer_honests_current_session_only (tests.integration.test_pa01_readers.DemoRunsTests.test_demo_without_pointer_honests_current_session_only) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 22.181s
+
+OK
+{"schema_version": "pa01.evidence/1", "scope": "user_reading_contracts", "passed": true, "tests": 16, "skipped": 0, "failures": 0, "errors": 0, "cases": 16}
+test_every_response_carries_no_store_family_headers (tests.integration.test_pa02_http.Pa02HttpTests.test_every_response_carries_no_store_family_headers) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/personal-account/overview "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/personal-account/runs "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/personal-account/runs?limit=999 "HTTP/1.1 404 Not Found"
+ok
+test_overview_denials_are_uniform_and_fail_closed (tests.integration.test_pa02_http.Pa02HttpTests.test_overview_denials_are_uniform_and_fail_closed) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/personal-account/overview "HTTP/1.1 401 Unauthorized"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/personal-account/overview "HTTP/1.1 401 Unauthorized"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/personal-account/overview "HTTP/1.1 401 Unauthorized"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/personal-account/overview "HTTP/1.1 403 Forbidden"
+ok
+test_overview_http_matches_service_wire_and_hides_credentials (tests.integration.test_pa02_http.Pa02HttpTests.test_overview_http_matches_service_wire_and_hides_credentials) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/personal-account/overview "HTTP/1.1 200 OK"
+ok
+test_runs_default_wiring_uses_access_store_and_run_factory (tests.integration.test_pa02_http.Pa02HttpTests.test_runs_default_wiring_uses_access_store_and_run_factory) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/personal-account/runs?limit=1 "HTTP/1.1 200 OK"
+ok
+test_runs_http_pagination_is_bounded_and_uniform_on_bad_input (tests.integration.test_pa02_http.Pa02HttpTests.test_runs_http_pagination_is_bounded_and_uniform_on_bad_input) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/personal-account/runs?limit=20 "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/personal-account/runs?limit=20&cursor=eyJhY2NvdW50X2lkIjoiYzNiOWM1NjYtNGU3ZC00YTk1LWJhZDMtOWQ5ZDExMTA3YTI4IiwibGEiOiIyMDI2LTEyLTI5VDEzOjExOjU4Ljc1MDQzOCswMDowMCIsInJpZCI6InBhMDEtMTA4ZTE0YTdlYS0wMDAyNy1maWxsLTE3Iiwic2NoZW1hIjoicGEwMS5jdXJzb3IvMSIsInN0YXR1cyI6bnVsbCwidGVuYW50X2lkIjoiMWFkZTJlNjAtNzBlYS00NTM5LTk1NmYtNmEyNDUyODZkMjZjIiwidiI6MX0 "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/personal-account/runs?limit=51 "HTTP/1.1 404 Not Found"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/personal-account/runs?limit=0 "HTTP/1.1 404 Not Found"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/personal-account/runs?limit=-3 "HTTP/1.1 404 Not Found"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/personal-account/runs?limit=abc "HTTP/1.1 404 Not Found"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/personal-account/runs?limit= "HTTP/1.1 404 Not Found"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/personal-account/runs?cursor=junk "HTTP/1.1 404 Not Found"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/personal-account/runs?status=bogus "HTTP/1.1 404 Not Found"
+ok
+test_runs_http_stays_account_scoped_and_never_unbounded (tests.integration.test_pa02_http.Pa02HttpTests.test_runs_http_stays_account_scoped_and_never_unbounded) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/personal-account/runs "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/personal-account/runs "HTTP/1.1 200 OK"
+ok
+test_runs_member_projection_over_http_hides_shared_funding_detail (tests.integration.test_pa02_http.Pa02HttpTests.test_runs_member_projection_over_http_hides_shared_funding_detail) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/personal-account/overview "HTTP/1.1 200 OK"
+ok
+test_runs_no_side_effects_and_stable_order_over_http (tests.integration.test_pa02_http.Pa02HttpTests.test_runs_no_side_effects_and_stable_order_over_http) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/personal-account/runs?limit=50 "HTTP/1.1 200 OK"
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/personal-account/runs?limit=50 "HTTP/1.1 200 OK"
+ok
+test_science_pointer_cookie_is_a_read_only_hint (tests.integration.test_pa02_http.Pa02HttpTests.test_science_pointer_cookie_is_a_read_only_hint) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/personal-account/runs "HTTP/1.1 200 OK"
+ok
+test_demo_pointer_cookie_selects_current_session_rows_only (tests.integration.test_pa02_http.Pa02DemoHttpTests.test_demo_pointer_cookie_selects_current_session_rows_only) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/personal-account/runs?limit=1 "HTTP/1.1 200 OK"
+ok
+test_demo_without_pointer_cookie_reports_honest_notice (tests.integration.test_pa02_http.Pa02DemoHttpTests.test_demo_without_pointer_cookie_reports_honest_notice) ... INFO:apps.api.research_runs:Research runs: схема Postgres готова (119 утверждений)
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:httpx:HTTP Request: GET https://standalone.example/v1/personal-account/runs "HTTP/1.1 200 OK"
+ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 15.784s
+
+OK
+{"schema_version": "pa02.evidence/1", "scope": "user_read_http_routes", "passed": true, "tests": 11, "skipped": 0, "failures": 0, "errors": 0, "cases": 11}
+INFO:pgserver:Running commandline:
+['/home/z/.venv/lib/python3.12/site-packages/pgserver/pginstall/bin/pg_ctl', '-D', '/home/z/my-project/emailsubject-pg-b_7kp8n6', '-w', '-m', 'fast', 'stop']
+with kwargs: `{}`
+INFO:pgserver:Successful postgres command ['/home/z/.venv/lib/python3.12/site-packages/pgserver/pginstall/bin/pg_ctl', '-D', '/home/z/my-project/emailsubject-pg-b_7kp8n6', '-w', '-m', 'fast', 'stop'] with kwargs: `{}`
+stdout:
+waiting for server to shut down.... done
+server stopped
+
+---
+stderr:
+
+---
+

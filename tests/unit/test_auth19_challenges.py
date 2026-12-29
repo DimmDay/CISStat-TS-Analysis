@@ -348,5 +348,36 @@ class DeliveryConfigTests(unittest.TestCase):
             delivery.send("user@example.ru", "Тема", "Тело письма")
 
 
+class EmailSubjectLineTests(unittest.TestCase):
+    """AUTH-19 entry-mail subject contract: DataTime Lab branding.
+
+    The trial-login subject («Вход по email») is a user-visible contract of
+    the letter from admin@datasetup.ru. The email_bind subject is outside
+    this task's scope and is pinned as-is to catch accidental drift.
+    """
+
+    def service(self):
+        from apps.api.authentication.email_challenges import EmailChallengeService
+
+        return EmailChallengeService(store=None)
+
+    def test_trial_login_subject_is_data_time_lab(self):
+        self.assertEqual(
+            self.service()._subject_line("trial_login"),
+            "Подтверждение входа в CISStat DataTime Lab",
+        )
+
+    def test_trial_login_subject_has_no_legacy_brand(self):
+        subject = self.service()._subject_line("trial_login")
+        self.assertNotIn("TS Analysis", subject)
+        self.assertIn("DataTime Lab", subject)
+
+    def test_email_bind_subject_unchanged_by_this_task(self):
+        self.assertEqual(
+            self.service()._subject_line("email_bind"),
+            "Подтверждение email в CISStat TS Analysis",
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

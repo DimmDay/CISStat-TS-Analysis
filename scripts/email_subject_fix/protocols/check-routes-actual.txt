@@ -1,0 +1,2 @@
+INFO:numexpr.utils:NumExpr defaulting to 2 threads.
+{"status": "ok", "actual_api": 298, "inventory_api": 298, "registry_bindings": 302, "inventory_entries": 694, "added": [], "missing": []}

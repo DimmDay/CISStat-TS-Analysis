@@ -1,0 +1,2 @@
+INFO:numexpr.utils:NumExpr defaulting to 2 threads.
+apps.api.main import OK; app assembled; app.routes: 302

@@ -1,0 +1,29 @@
+test_email_bind_subject_unchanged_by_this_task (tests.unit.test_auth19_challenges.EmailSubjectLineTests.test_email_bind_subject_unchanged_by_this_task) ... ok
+test_trial_login_subject_has_no_legacy_brand (tests.unit.test_auth19_challenges.EmailSubjectLineTests.test_trial_login_subject_has_no_legacy_brand) ... FAIL
+test_trial_login_subject_is_data_time_lab (tests.unit.test_auth19_challenges.EmailSubjectLineTests.test_trial_login_subject_is_data_time_lab) ... FAIL
+
+======================================================================
+FAIL: test_trial_login_subject_has_no_legacy_brand (tests.unit.test_auth19_challenges.EmailSubjectLineTests.test_trial_login_subject_has_no_legacy_brand)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/z/my-project/CISStat-TS-Analysis/tests/unit/test_auth19_challenges.py", line 372, in test_trial_login_subject_has_no_legacy_brand
+    self.assertNotIn("TS Analysis", subject)
+AssertionError: 'TS Analysis' unexpectedly found in 'Подтверждение входа в CISStat TS Analysis'
+
+======================================================================
+FAIL: test_trial_login_subject_is_data_time_lab (tests.unit.test_auth19_challenges.EmailSubjectLineTests.test_trial_login_subject_is_data_time_lab)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/z/my-project/CISStat-TS-Analysis/tests/unit/test_auth19_challenges.py", line 365, in test_trial_login_subject_is_data_time_lab
+    self.assertEqual(
+AssertionError: 'Подтверждение входа в CISStat TS Analysis' != 'Подтверждение входа в CISStat DataTime Lab'
+- Подтверждение входа в CISStat TS Analysis
+?                                ^^^^ ^^^^^
++ Подтверждение входа в CISStat DataTime Lab
+?                               ++++ ^^^^^ ^
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.028s
+
+FAILED (failures=2)

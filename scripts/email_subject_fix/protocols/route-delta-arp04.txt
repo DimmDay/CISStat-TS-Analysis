@@ -1,0 +1,3 @@
+INFO:numexpr.utils:NumExpr defaulting to 2 threads.
+{"status": "ok", "actual_api": 298, "inventory_api": 298, "registry_bindings": 302, "inventory_entries": 694, "added": [], "missing": []}
+{"added": ["api:DELETE:/v1/progress/runs/{run_id}", "api:GET:/v1/personal-account/overview", "api:GET:/v1/personal-account/runs", "api:POST:/v1/admin/resources/access-context", "api:POST:/v1/admin/resources/access-preview", "api:POST:/v1/progress/runs/{run_id}/workspace", "api:POST:/v1/progress/runs/{run_id}/workspace/restore", "page:embedded:/admin/research", "page:standalone:/admin/research"], "removed": [], "reviewed_semantic_changes": [["api:POST:/v1/admin/resources/lifecycle", "admission"], ["api:POST:/v1/admin/resources/lifecycle", "resource"]]}

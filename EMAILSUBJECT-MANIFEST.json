@@ -1,0 +1,146 @@
+{
+ "schema_version": "emailsubject.delivery_manifest/1",
+ "base": "07f2fa7c8563e8e5b6474f6ab676fb687ea635db",
+ "files": [
+  {
+   "path": "apps/api/authentication/email_challenges.py",
+   "bytes": 15875,
+   "sha256_normalized": "4e43ecb0140a8712087ebe96bed816d6fd01afa1f83a2329c53e147f9698d34b"
+  },
+  {
+   "path": "docs/auth00/inventory.json",
+   "bytes": 815191,
+   "sha256_normalized": "be3e6c1b7035048b1014ae88ce5c9082b1dcc31b5b9e427bdc78c419b8cdac2b"
+  },
+  {
+   "path": "docs/email_subject_fix/delivery.md",
+   "bytes": 4842,
+   "sha256_normalized": "e7f943f5a1f6469f3769f6da002d87cfc69cb8d4024f23f37822a1ebb6f96cb0"
+  },
+  {
+   "path": "docs/email_subject_fix/design.md",
+   "bytes": 4232,
+   "sha256_normalized": "dfa4cffcdfa77a33c4fed77fe9cdfb544ce34884d71ca54bce9df7cd0597bb67"
+  },
+  {
+   "path": "docs/email_subject_fix/worklog16_entry.md",
+   "bytes": 4741,
+   "sha256_normalized": "ff2e123d872f5139f11e558d30009f756d649884fbac94afc9c779df7c45776c"
+  },
+  {
+   "path": "scripts/email_subject_fix/append_worklog.py",
+   "bytes": 1514,
+   "sha256_normalized": "1d58ed380ce3811d38038517f435ddad7b5e1570053cf11d81f5d98fd63df8bb"
+  },
+  {
+   "path": "scripts/email_subject_fix/files.txt",
+   "bytes": 1405,
+   "sha256_normalized": "731a20a4200e4495d1c6c9ddf9fe6b3fb3c5955dcf70d8f2206b4eeb5974fc78"
+  },
+  {
+   "path": "scripts/email_subject_fix/pack_zip.py",
+   "bytes": 2499,
+   "sha256_normalized": "2003e5f2938dd22156ceab33ae7d31bc2091b4a632178f90482b118f233b5128"
+  },
+  {
+   "path": "scripts/email_subject_fix/protocols/auth01-dto-check.txt",
+   "bytes": 39,
+   "sha256_normalized": "698de6fefce20d79f6f3d6c12d1071fffee478f8502bc79fb0775e4eee5d1636"
+  },
+  {
+   "path": "scripts/email_subject_fix/protocols/auth06-proxy-check.txt",
+   "bytes": 36,
+   "sha256_normalized": "4f1c2c4e89dc7cbf3c8537da767e5edb685294c5eb3c7a80e06cfc1d44f7beba"
+  },
+  {
+   "path": "scripts/email_subject_fix/protocols/build-import.txt",
+   "bytes": 108,
+   "sha256_normalized": "7933db7bce78f18332188b2b26cc89c31e3da658ccc3e8934d2e42f54e2513fe"
+  },
+  {
+   "path": "scripts/email_subject_fix/protocols/check-routes-actual.txt",
+   "bytes": 190,
+   "sha256_normalized": "0b73023602a91f3776ae9c050adfc03e9682a85a6801d23ca2fec2264e152b9c"
+  },
+  {
+   "path": "scripts/email_subject_fix/protocols/green-native-auth19-full.txt",
+   "bytes": 105333,
+   "sha256_normalized": "0b85ebf0c008351a0345643a06f232df21b9fd876c5b3bdaac73c0c2b1e681ae"
+  },
+  {
+   "path": "scripts/email_subject_fix/protocols/green-native-subject.txt",
+   "bytes": 8807,
+   "sha256_normalized": "2078236b8afa7a50dd6a86e3667351c4f23009f1e1a3c96e43934bea9cd2a019"
+  },
+  {
+   "path": "scripts/email_subject_fix/protocols/green-unit-auth00.txt",
+   "bytes": 11107,
+   "sha256_normalized": "26ba8c3aaae149fc757bc8053636f83fa8ed9da3ec75c28161655ae191b3ce48"
+  },
+  {
+   "path": "scripts/email_subject_fix/protocols/green-unit-auth19.txt",
+   "bytes": 18482,
+   "sha256_normalized": "7a84608f401d154dfdb267b906b2a25b1bddaa176fbd7a8a16e2edb9b6010a58"
+  },
+  {
+   "path": "scripts/email_subject_fix/protocols/index-parity.txt",
+   "bytes": 88,
+   "sha256_normalized": "2249ebe1625d72c9bd22ec0625bf33d80e026af503ba7c444169bef3ee491830"
+  },
+  {
+   "path": "scripts/email_subject_fix/protocols/inventory-write.txt",
+   "bytes": 264,
+   "sha256_normalized": "4f814ab377578e00bdca06d7e36d75b1ef1b30b467c68017281b1593b698b98b"
+  },
+  {
+   "path": "scripts/email_subject_fix/protocols/red-native.txt",
+   "bytes": 9676,
+   "sha256_normalized": "937e9271df91bfc3080a82d70ed752b74089677c05c2c2ef871128389e012de4"
+  },
+  {
+   "path": "scripts/email_subject_fix/protocols/red-unit.txt",
+   "bytes": 2070,
+   "sha256_normalized": "ef9c741a05fc34f3a2f64e28a97400d98d6f44614b001f50889dfe91d531af3d"
+  },
+  {
+   "path": "scripts/email_subject_fix/protocols/route-delta-admin_resources.txt",
+   "bytes": 1032,
+   "sha256_normalized": "ca986cac4a57a5a92445c4c4b4f498f018ead2f0d7e56e1e185e66d4d43548d9"
+  },
+  {
+   "path": "scripts/email_subject_fix/protocols/route-delta-arp04.txt",
+   "bytes": 748,
+   "sha256_normalized": "7c5e620899bf2d2ccc0b7ca96dfe65dd757b498f94556cd75850d37aff226c67"
+  },
+  {
+   "path": "scripts/email_subject_fix/protocols/route-delta-arp05.txt",
+   "bytes": 601,
+   "sha256_normalized": "d587081daa2b6c92eaeab4e77a6f05b71677e69542e38ab09d85aa17eedbac47"
+  },
+  {
+   "path": "scripts/email_subject_fix/protocols/route-delta-pgv_png_overflow.txt",
+   "bytes": 903,
+   "sha256_normalized": "9e04974f259864547a17b8dc11393f643112498adda463790bfc5af8861a7283"
+  },
+  {
+   "path": "scripts/email_subject_fix/run_local_postgres.py",
+   "bytes": 2304,
+   "sha256_normalized": "d5b19dfa60c09583160fa050dff21efbb38db39756e317ea573613a2fe38e2b5"
+  },
+  {
+   "path": "scripts/email_subject_fix/verification.json",
+   "bytes": 4106,
+   "sha256_normalized": "2c7f3dc080684f7d5d10bc3b132fbedc170b0aa6e6419f34bc9bb73240aae96b"
+  },
+  {
+   "path": "tests/integration/test_auth19_email_oidc.py",
+   "bytes": 28483,
+   "sha256_normalized": "b671e206eeeed2679075fa78f3af2e57bdd98a71cf3dc89419659d57f3730a1e"
+  },
+  {
+   "path": "tests/unit/test_auth19_challenges.py",
+   "bytes": 15525,
+   "sha256_normalized": "4edd7ea94a2f3b1023b151a9cabbd0514e3042b48f9be8748774fa0344df723e"
+  }
+ ]
+}

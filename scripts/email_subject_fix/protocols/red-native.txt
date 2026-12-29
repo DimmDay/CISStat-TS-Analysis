@@ -1,0 +1,77 @@
+Fresh disposable PostgreSQL; TCP loopback; no production DB.
+test_admin_password_is_not_full_mfa_session (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_admin_password_is_not_full_mfa_session) ... ok
+test_checksums_of_previous_auth_migrations_unchanged (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_checksums_of_previous_auth_migrations_unchanged) ... ok
+test_chosen_or_missing_sid_is_not_used_on_login (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_chosen_or_missing_sid_is_not_used_on_login) ... ok
+test_concurrent_touch_logout_cannot_resurrect_sid (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_concurrent_touch_logout_cannot_resurrect_sid) ... ok
+test_connection_outage_is_safe_503 (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_connection_outage_is_safe_503) ... Auth operation failed operation=verify category=AuthStoreUnavailable
+ok
+test_credential_revoke_invalidates_sessions_and_password (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_credential_revoke_invalidates_sessions_and_password) ... ok
+test_direct_role_change_invalidates_session_version (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_direct_role_change_invalidates_session_version) ... ok
+test_durable_throttle_limits_attempts (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_durable_throttle_limits_attempts) ... ok
+test_email_bind_consume_by_foreign_session_rejected (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_email_bind_consume_by_foreign_session_rejected) ... ok
+test_email_bind_requires_session_and_is_idempotent (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_email_bind_requires_session_and_is_idempotent) ... ok
+test_existing_postgres_audit_sink_deduplicates_after_lost_ack (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_existing_postgres_audit_sink_deduplicates_after_lost_ack) ... Auth operation failed operation=publish_pending category=RuntimeError
+ok
+test_family_revoke_does_not_affect_other_login (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_family_revoke_does_not_affect_other_login) ... ok
+test_fixation_login_always_rotates_and_revokes_old (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_fixation_login_always_rotates_and_revokes_old) ... ok
+test_foreign_or_missing_account_not_adopted (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_foreign_or_missing_account_not_adopted) ... ok
+test_foreign_session_id_cannot_be_revoked (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_foreign_session_id_cannot_be_revoked) ... ok
+test_fresh_python_process_observes_persisted_session (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_fresh_python_process_observes_persisted_session) ... ok
+test_hash_only_persistence_and_safe_public_list (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_hash_only_persistence_and_safe_public_list) ... ok
+test_idle_touch_does_not_move_absolute_expiry (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_idle_touch_does_not_move_absolute_expiry) ... ok
+test_inclusive_idle_expiry (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_inclusive_idle_expiry) ... ok
+test_issued_limits_idle_120m_absolute_12h (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_issued_limits_idle_120m_absolute_12h) ... ok
+test_logout_idempotent_and_replay_rejected (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_logout_idempotent_and_replay_rejected) ... ok
+test_member_revoke_and_account_close_checked_online (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_member_revoke_and_account_close_checked_online) ... ok
+test_migration_repeat_and_guards (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_migration_repeat_and_guards) ... ok
+test_multi_account_trial_login_requires_selection (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_multi_account_trial_login_requires_selection) ... ok
+test_oidc_admin_requires_local_mfa_path (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_oidc_admin_requires_local_mfa_path) ... ok
+test_oidc_disabled_without_config (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_oidc_disabled_without_config) ... ok
+test_oidc_id_token_contract_drift (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_oidc_id_token_contract_drift) ... ok
+test_oidc_link_flow_idempotent_and_conflict (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_oidc_link_flow_idempotent_and_conflict) ... ok
+test_oidc_login_happy_path_and_rotation (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_oidc_login_happy_path_and_rotation) ... ok
+test_oidc_state_hash_only_and_replay (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_oidc_state_hash_only_and_replay) ... ok
+test_oidc_unknown_binding_no_merge_even_with_known_email (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_oidc_unknown_binding_no_merge_even_with_known_email) ... ok
+test_outbox_failure_rolls_back_issue_and_revoke (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_outbox_failure_rolls_back_issue_and_revoke) ... Auth operation failed operation=revoke category=RuntimeError
+Auth operation failed operation=login category=RuntimeError
+ok
+test_outbox_replay_preserves_ids_across_partial_delivery_failure (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_outbox_replay_preserves_ids_across_partial_delivery_failure) ... ok
+test_password_change_during_verification_never_issues_stale_session (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_password_change_during_verification_never_issues_stale_session) ... ok
+test_password_change_revokes_all_and_rejects_old_password (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_password_change_revokes_all_and_rejects_old_password) ... ok
+test_revoke_all_is_subject_scoped_and_terminal (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_revoke_all_is_subject_scoped_and_terminal) ... ok
+test_revoke_one_does_not_revoke_other (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_revoke_one_does_not_revoke_other) ... ok
+test_revoked_member_loses_session_without_harming_owner (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_revoked_member_loses_session_without_harming_owner) ... ok
+test_same_identity_two_accounts_keep_server_bindings (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_same_identity_two_accounts_keep_server_bindings) ... ok
+test_schema_checksum_drift_denies_session_resolution (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_schema_checksum_drift_denies_session_resolution) ... Auth operation failed operation=verify category=AuthSchemaNotReady
+ok
+test_schema_outage_never_falls_back_or_exposes_driver_error (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_schema_outage_never_falls_back_or_exposes_driver_error) ... Auth operation failed operation=logout category=AuthSchemaNotReady
+ok
+test_session_security_fields_cannot_be_rebound_or_unrevoked (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_session_security_fields_cannot_be_rebound_or_unrevoked) ... ok
+test_suspend_then_reactivate_does_not_resurrect (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_suspend_then_reactivate_does_not_resurrect) ... ok
+test_trial_code_path_wrong_code_attempts_and_replay (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_trial_code_path_wrong_code_attempts_and_replay) ... ok
+test_trial_consume_creates_identity_mono_starter_owner (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_trial_consume_creates_identity_mono_starter_owner) ... ok
+test_trial_expiry_origin_and_delivery_failure (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_trial_expiry_origin_and_delivery_failure) ... ok
+test_trial_plan_days_policy (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_trial_plan_days_policy) ... ok
+test_trial_rate_limits (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_trial_rate_limits) ... ok
+test_trial_replay_and_second_login_same_identity (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_trial_replay_and_second_login_same_identity) ... ok
+test_trial_start_uniform_and_hash_only (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_trial_start_uniform_and_hash_only) ... FAIL
+test_wrong_and_unknown_login_same_error (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_wrong_and_unknown_login_same_error) ... ok
+test_wrong_current_password_does_not_mutate (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_wrong_current_password_does_not_mutate) ... ok
+
+======================================================================
+FAIL: test_trial_start_uniform_and_hash_only (tests.integration.test_auth19_email_oidc.Auth19SQLTests.test_trial_start_uniform_and_hash_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/z/my-project/CISStat-TS-Analysis/tests/integration/test_auth19_email_oidc.py", line 305, in test_trial_start_uniform_and_hash_only
+    self.assertEqual(
+AssertionError: 'Подтверждение входа в CISStat TS Analysis' != 'Подтверждение входа в CISStat DataTime Lab'
+- Подтверждение входа в CISStat TS Analysis
+?                                ^^^^ ^^^^^
++ Подтверждение входа в CISStat DataTime Lab
+?                               ++++ ^^^^^ ^
+
+
+----------------------------------------------------------------------
+Ran 52 tests in 28.760s
+
+FAILED (failures=1)
