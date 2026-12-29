@@ -1,0 +1,2 @@
+PASS: node --check PA07/08/09/10 browser runners.
+PASS: append helper Python compile; git diff --check.

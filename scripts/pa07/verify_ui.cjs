@@ -332,6 +332,8 @@ const row = (changes = {}) => ({
                 assert.equal(commands.length,0);
                 await dialog.getByRole("button",{name:deleting ? "Подтвердить удаление" : "Подтвердить продолжение"}).click();
                 if (deleting) {
+                  await dialog.getByText("Исследование удалено. Список обновлён.",{exact:true}).waitFor();
+                  await dialog.getByRole("button",{name:"Закрыть",exact:true}).click();
                   await page.getByText(r.run_id,{exact:true}).waitFor({state:"detached"});
                   assert.equal(commands.length,1);
                 } else {

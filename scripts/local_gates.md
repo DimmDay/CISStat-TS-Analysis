@@ -1,3 +1,28 @@
+# PA-10 — подтверждение удаления и обновления списка (29.12.2026)
+
+База a936b7fd2438f6352787fffad7a64a9ab5afc407. DELETE200 подтверждает
+серверную запись; диалог остаётся до явного закрытия и различает проверку
+списка, успех, ошибку и stale read. Проверить список — только GET; принятый
+DELETE из этого диалога не повторяется. 20 — размер страницы, не лимит удаления.
+Runtime API/DTO/SQL/guards не меняются, route delta пуст (298/302/694).
+
+Jest подхватывает новые регрессии pa05-runs. После обеих Next builds:
+CISSTAT_TEST_CHROMIUM_PATH на локальный Chromium, node scripts/pa10/verify_ui.cjs.
+8 сценариев на двух оболочках, 320/1440, light/dark: 23→0, заполнение страницы,
+видимая квитанция, failed/stale перечитывание без повторного DELETE, genuine409.
+Это browser fixtures; отдельно реальные PostgreSQL tests:
+python scripts/pa09/run_postgres.py и python scripts/pa07/run_postgres.py.
+Новых обязательных зависимостей/CI jobs нет. Сохраняется полный обычный регламент.
+Targeted gates: auth19, auth06, admin-resources, pgv-png-overflow и auth00.
+
+Журнал дополняется python scripts/pa10/append_worklog.py. После review:
+git add --pathspec-from-file=scripts/pa10/files.txt, затем
+python scripts/local_gates.py --only auth00 --skip-install --staging-manifest scripts/pa10/files.txt.
+После commit — --auth00-target head. Для VM нужен новый web image;
+coherent API/web/renderer release после зелёного CI: docs/pa10/vm-release.md.
+Worker uncertain/holds не сбрасываются. Исследование с таким заданием
+по-прежнему получает409; этот релиз не является recovery задания.
+
 # PA-09 — удаление исследований без потери результата (28.12.2026)
 
 База production/CI 09712b7080e2599ac6aab159171323b0042558fd. UI fix:

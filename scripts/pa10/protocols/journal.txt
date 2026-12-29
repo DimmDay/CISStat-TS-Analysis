@@ -1,0 +1,2 @@
+PASS: original journal prefix preserved byte-for-byte; exactly one PA10 marker.
+PASS: UTF-8/BOM/CRLF/no-final-newline/idempotency; invalid/missing rejected unchanged.

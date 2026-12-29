@@ -67,6 +67,8 @@ try{
      assert(overviews>before);await page.waitForTimeout(150);
      assert(await dialog.isVisible(),'refresh must retain the in-flight dialog');releaseDelete();
     }
+    await dialog.getByText('Исследование удалено. Список обновлён.',{exact:true}).waitFor();
+    await dialog.getByRole('button',{name:'Закрыть',exact:true}).click();
     await page.getByText(victim,{exact:true}).waitFor({state:'detached'});
     if(rows.length)await page.getByText(rows[0].run_id,{exact:true}).waitFor();
    }

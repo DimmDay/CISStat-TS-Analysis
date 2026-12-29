@@ -101,6 +101,8 @@ const baseRow={
      await page.getByRole("dialog",{name:"Исследование готово"}).waitFor({state:"detached"});
      await page.getByRole("button",{name:"Удалить исследование",exact:true}).first().click();
      await page.getByRole("button",{name:"Подтвердить удаление",exact:true}).click();
+     await page.getByRole("dialog",{name:"Удаление исследования"}).getByText("Исследование удалено. Список обновлён.",{exact:true}).waitFor();
+     await page.getByRole("dialog",{name:"Удаление исследования"}).getByRole("button",{name:"Закрыть",exact:true}).click();
      await page.getByText(baseRow.run_id,{exact:true}).waitFor({state:"detached"});
      assert.equal(commands.length,2);
     }

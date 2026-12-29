@@ -1,0 +1,8 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Test Suites: 4 passed, 4 total
+Tests:       63 passed, 63 total
+Snapshots:   0 total
+Time:        28.05 s
+Ran all test suites within paths "packages/ui/components/pa05-runs.test.tsx", "packages/ui/components/pa08-admin-research.test.tsx", "packages/ui/components/pa03-personal-account.test.tsx", "packages/ui/components/pa04-projection.test.tsx".

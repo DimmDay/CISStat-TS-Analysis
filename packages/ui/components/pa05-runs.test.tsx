@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { PersonalAccountRuns } from "./PersonalAccountRuns";
 import * as runs from "../lib/personalAccountRuns";
 import { restoreResearchRun } from "../lib/researchOwnership";
@@ -60,6 +60,7 @@ const mount = () =>
   );
 beforeEach(() => {
   jest.clearAllMocks();
+  read.mockReset();
   (runs.researchWorkspaceCommand as jest.Mock).mockReset();
   read.mockResolvedValue(page());
   current.mockResolvedValue({
@@ -312,10 +313,12 @@ test("deleting 23 account runs crosses the 20-row page boundary and reaches empt
     await screen.findByRole("dialog",{name:"Удаление исследования"});
     fireEvent.click(screen.getByRole("button",{name:"Подтвердить удаление"}));
     await waitFor(()=>expect(runs.researchWorkspaceCommand).toHaveBeenCalledTimes(24-n));
+    await screen.findByText("Исследование удалено. Список обновлён.");
+    fireEvent.click(screen.getByRole("button",{name:"Закрыть"}));
     if (remaining.length) await screen.findByText(remaining[0].run_id);
   }
   await screen.findByText("Исследований не найдено.");
-});
+},30000);
 
 test("a rejected delete stays in its visible confirmation with the server reason", async () => {
   read.mockResolvedValue(page(Array.from({length:20},(_,i)=>row({run_id:`legacy-blocked-${i}`}))));
@@ -356,5 +359,52 @@ test("unknown delete outcome keeps the reason visible and blocks replay until re
   read.mockResolvedValue(page([]));
   fireEvent.click(screen.getByRole("button",{name:"Проверить состояние"}));
   await screen.findByText("Исследований не найдено.");
+  expect(runs.researchWorkspaceCommand).toHaveBeenCalledTimes(1);
+});
+
+test("accepted deletion stays visible until its fresh list has arrived", async () => {
+  let finish!: (value: any) => void;
+  read.mockResolvedValueOnce(page()).mockImplementationOnce(() => new Promise(r => finish=r));
+  (runs.researchWorkspaceCommand as jest.Mock).mockResolvedValueOnce({run_id:"RUN-00000001",deleted:true});
+  mount();await screen.findByText("saved.csv");
+  fireEvent.click(screen.getByRole("button",{name:"Удалить исследование"}));
+  fireEvent.click(await screen.findByRole("button",{name:"Подтвердить удаление"}));
+  await waitFor(()=>expect(read).toHaveBeenCalledTimes(2));
+  expect(screen.getByRole("dialog",{name:"Удаление исследования"})).toHaveTextContent("Сервер подтвердил удаление");
+  expect(screen.queryByRole("button",{name:"Подтвердить удаление"})).not.toBeInTheDocument();
+  await act(async()=>finish(page([])));
+  await screen.findByText("Исследование удалено. Список обновлён.");
+  fireEvent.click(screen.getByRole("button",{name:"Закрыть"}));
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+});
+
+test("failed refresh cannot silently dismiss an accepted delete or repeat the write", async () => {
+  read.mockResolvedValueOnce(page()).mockRejectedValueOnce(new Error("offline"));
+  (runs.researchWorkspaceCommand as jest.Mock).mockResolvedValueOnce({run_id:"RUN-00000001",deleted:true});
+  mount();await screen.findByText("saved.csv");
+  fireEvent.click(screen.getByRole("button",{name:"Удалить исследование"}));
+  fireEvent.click(await screen.findByRole("button",{name:"Подтвердить удаление"}));
+  const alert=await screen.findByRole("alert");
+  expect(screen.getByRole("dialog",{name:"Удаление исследования"})).toContainElement(alert);
+  expect(alert).toHaveTextContent("список не удалось обновить");
+  expect(screen.queryByRole("button",{name:"Подтвердить удаление"})).not.toBeInTheDocument();
+  read.mockResolvedValueOnce(page([]));
+  fireEvent.click(screen.getByRole("button",{name:"Проверить список"}));
+  await screen.findByText("Исследование удалено. Список обновлён.");
+  expect(runs.researchWorkspaceCommand).toHaveBeenCalledTimes(1);
+});
+
+test("stale listing after acknowledgement is an explicit discrepancy, never another DELETE", async () => {
+  (runs.researchWorkspaceCommand as jest.Mock).mockResolvedValueOnce({run_id:"RUN-00000001",deleted:true});
+  mount();await screen.findByText("saved.csv");
+  fireEvent.click(screen.getByRole("button",{name:"Удалить исследование"}));
+  fireEvent.click(await screen.findByRole("button",{name:"Подтвердить удаление"}));
+  const alert=await screen.findByRole("alert");
+  expect(screen.getByRole("dialog",{name:"Удаление исследования"})).toContainElement(alert);
+  expect(alert).toHaveTextContent("запись ещё присутствует");
+  expect(screen.queryByRole("button",{name:"Подтвердить удаление"})).not.toBeInTheDocument();
+  read.mockResolvedValueOnce(page([]));
+  fireEvent.click(screen.getByRole("button",{name:"Проверить список"}));
+  await screen.findByText("Исследование удалено. Список обновлён.");
   expect(runs.researchWorkspaceCommand).toHaveBeenCalledTimes(1);
 });

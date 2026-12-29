@@ -1,0 +1,654 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL packages/ui/components/pa05-runs.test.tsx (16.539 s)
+  ● deleting 23 account runs crosses the 20-row page boundary and reaches empty
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      296 | });
+      297 |
+    > 298 | test("deleting 23 account runs crosses the 20-row page boundary and reaches empty", async () => {
+          | ^
+      299 |   let remaining = Array.from({length:23},(_,i)=>row({run_id:`legacy-page-${i}`}));
+      300 |   read.mockImplementation(async () => page(remaining.slice(0,20),{next_cursor:remaining.length>20?"next-page":null}));
+      301 |   (runs.researchWorkspaceCommand as jest.Mock).mockImplementation(async (id,kind) => {
+
+      at Object.<anonymous> (packages/ui/components/pa05-runs.test.tsx:298:1)
+
+  ● accepted deletion stays visible until its fresh list has arrived
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "dialog" and name "Удаление исследования"
+
+    Here are the accessible roles:
+
+      region:
+
+      Name "Исследования аккаунта":
+      [36m<section[39m
+        [33maria-label[39m=[32m"Исследования аккаунта"[39m
+        [33mclass[39m=[32m"min-w-0 space-y-3 border-t border-neutral-200 pt-4"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      heading:
+
+      Name "Исследования аккаунта":
+      [36m<h2[39m
+        [33mclass[39m=[32m"text-lg font-semibold"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      paragraph:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"text-sm"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      combobox:
+
+      Name "Статус исследования":
+      [36m<select[39m
+        [33maria-label[39m=[32m"Статус исследования"[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mdisabled[39m=[32m""[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      option:
+
+      Name "Все статусы":
+      [36m<option[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "В работе":
+      [36m<option[39m
+        [33mvalue[39m=[32m"active"[39m
+      [36m/>[39m
+
+      Name "Приостановлено":
+      [36m<option[39m
+        [33mvalue[39m=[32m"paused"[39m
+      [36m/>[39m
+
+      Name "Завершено":
+      [36m<option[39m
+        [33mvalue[39m=[32m"completed"[39m
+      [36m/>[39m
+
+      Name "Оставлено":
+      [36m<option[39m
+        [33mvalue[39m=[32m"abandoned"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      button:
+
+      Name "Обновить исследования":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+        [33mdisabled[39m=[32m""[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      status:
+
+      Name "":
+      [36m<p[39m
+        [33mrole[39m=[32m"status"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mrole[39m=[32m"status"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Исследования аккаунта"[39m
+          [33mclass[39m=[32m"min-w-0 space-y-3 border-t border-neutral-200 pt-4"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"text-lg font-semibold"[39m
+          [36m>[39m
+            [0mИсследования аккаунта[0m
+          [36m</h2>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-sm"[39m
+          [36m>[39m
+            [0mИсследования выбранного аккаунта.[0m
+            [0m [0m
+            [0mПауза не останавливает worker и не возвращает CU. Общий срок хранения run не задан; доступ зависит от действующих прав и наличия исходника.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-wrap items-center gap-3"[39m
+          [36m>[39m
+            [36m<label>[39m
+              [0mСтатус исследования[0m
+              [0m [0m
+              [36m<select[39m
+                [33maria-label[39m=[32m"Статус исследования"[39m
+                [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+                [33mdisabled[39m=[32m""[39m
+              [36m>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m>[39m
+                  [0mВсе статусы[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"active"[39m
+                [36m>[39m
+                  [0mВ работе[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"paused"[39m
+                [36m>[39m
+                  [0mПриостановлено[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"completed"[39m
+                [36m>[39m
+                  [0mЗавершено[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"abandoned"[39m
+                [36m>[39m
+                  [0mОставлено[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+              [33mdisabled[39m=[32m""[39m
+            [36m>[39m
+              [0mОбновить исследования[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mrole[39m=[32m"status"[39m
+          [36m>[39m
+            [0mЧитаем список исследований…[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"space-y-2"[39m
+            [33mtabindex[39m=[32m"-1"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m>[39m
+              [0mИсследование удалено из рабочего контура. Учёт расхода сохранён.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      368 |   fireEvent.click(await screen.findByRole("button",{name:"Подтвердить удаление"}));
+      369 |   await waitFor(()=>expect(read).toHaveBeenCalledTimes(2));
+    > 370 |   expect(screen.getByRole("dialog",{name:"Удаление исследования"})).toHaveTextContent("Сервер подтвердил удаление");
+          |                 ^
+      371 |   expect(screen.queryByRole("button",{name:"Подтвердить удаление"})).not.toBeInTheDocument();
+      372 |   await act(async()=>finish(page([])));
+      373 |   await screen.findByText("Исследование удалено. Список обновлён.");
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (packages/ui/components/pa05-runs.test.tsx:370:17)
+
+  ● failed refresh cannot silently dismiss an accepted delete or repeat the write
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "dialog" and name "Удаление исследования"
+
+    Here are the accessible roles:
+
+      region:
+
+      Name "Исследования аккаунта":
+      [36m<section[39m
+        [33maria-label[39m=[32m"Исследования аккаунта"[39m
+        [33mclass[39m=[32m"min-w-0 space-y-3 border-t border-neutral-200 pt-4"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      heading:
+
+      Name "Исследования аккаунта":
+      [36m<h2[39m
+        [33mclass[39m=[32m"text-lg font-semibold"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      paragraph:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"text-sm"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      combobox:
+
+      Name "Статус исследования":
+      [36m<select[39m
+        [33maria-label[39m=[32m"Статус исследования"[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      option:
+
+      Name "Все статусы":
+      [36m<option[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "В работе":
+      [36m<option[39m
+        [33mvalue[39m=[32m"active"[39m
+      [36m/>[39m
+
+      Name "Приостановлено":
+      [36m<option[39m
+        [33mvalue[39m=[32m"paused"[39m
+      [36m/>[39m
+
+      Name "Завершено":
+      [36m<option[39m
+        [33mvalue[39m=[32m"completed"[39m
+      [36m/>[39m
+
+      Name "Оставлено":
+      [36m<option[39m
+        [33mvalue[39m=[32m"abandoned"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      button:
+
+      Name "Обновить исследования":
+      [36m<button[39m
+        [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      alert:
+
+      Name "":
+      [36m<p[39m
+        [33mrole[39m=[32m"alert"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      status:
+
+      Name "":
+      [36m<p[39m
+        [33mrole[39m=[32m"status"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Исследования аккаунта"[39m
+          [33mclass[39m=[32m"min-w-0 space-y-3 border-t border-neutral-200 pt-4"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"text-lg font-semibold"[39m
+          [36m>[39m
+            [0mИсследования аккаунта[0m
+          [36m</h2>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-sm"[39m
+          [36m>[39m
+            [0mИсследования выбранного аккаунта.[0m
+            [0m [0m
+            [0mПауза не останавливает worker и не возвращает CU. Общий срок хранения run не задан; доступ зависит от действующих прав и наличия исходника.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-wrap items-center gap-3"[39m
+          [36m>[39m
+            [36m<label>[39m
+              [0mСтатус исследования[0m
+              [0m [0m
+              [36m<select[39m
+                [33maria-label[39m=[32m"Статус исследования"[39m
+                [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+              [36m>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m>[39m
+                  [0mВсе статусы[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"active"[39m
+                [36m>[39m
+                  [0mВ работе[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"paused"[39m
+                [36m>[39m
+                  [0mПриостановлено[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"completed"[39m
+                [36m>[39m
+                  [0mЗавершено[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"abandoned"[39m
+                [36m>[39m
+                  [0mОставлено[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+            [36m>[39m
+              [0mОбновить исследования[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"space-y-2"[39m
+            [33mtabindex[39m=[32m"-1"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mrole[39m=[32m"alert"[39m
+            [36m>[39m
+              [0mДанные кабинета временно недоступны. Повторите попытку.[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m>[39m
+              [0mИсследование удалено из рабочего контура. Учёт расхода сохранён.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      383 |   fireEvent.click(await screen.findByRole("button",{name:"Подтвердить удаление"}));
+      384 |   const alert=await screen.findByRole("alert");
+    > 385 |   expect(screen.getByRole("dialog",{name:"Удаление исследования"})).toContainElement(alert);
+          |                 ^
+      386 |   expect(alert).toHaveTextContent("список не удалось обновить");
+      387 |   expect(screen.queryByRole("button",{name:"Подтвердить удаление"})).not.toBeInTheDocument();
+      388 |   read.mockResolvedValueOnce(page([]));
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (packages/ui/components/pa05-runs.test.tsx:385:17)
+
+  ● stale listing after acknowledgement is an explicit discrepancy, never another DELETE
+
+    Unable to find role="alert"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Исследования аккаунта"[39m
+          [33mclass[39m=[32m"min-w-0 space-y-3 border-t border-neutral-200 pt-4"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"text-lg font-semibold"[39m
+          [36m>[39m
+            [0mИсследования аккаунта[0m
+          [36m</h2>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-sm"[39m
+          [36m>[39m
+            [0mИсследования выбранного аккаунта.[0m
+            [0m [0m
+            [0mПауза не останавливает worker и не возвращает CU. Общий срок хранения run не задан; доступ зависит от действующих прав и наличия исходника.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-wrap items-center gap-3"[39m
+          [36m>[39m
+            [36m<label>[39m
+              [0mСтатус исследования[0m
+              [0m [0m
+              [36m<select[39m
+                [33maria-label[39m=[32m"Статус исследования"[39m
+                [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+              [36m>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m>[39m
+                  [0mВсе статусы[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"active"[39m
+                [36m>[39m
+                  [0mВ работе[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"paused"[39m
+                [36m>[39m
+                  [0mПриостановлено[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"completed"[39m
+                [36m>[39m
+                  [0mЗавершено[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"abandoned"[39m
+                [36m>[39m
+                  [0mОставлено[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+            [36m>[39m
+              [0mОбновить исследования[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"space-y-2"[39m
+            [33mtabindex[39m=[32m"-1"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m>[39m
+              [0mИсследование удалено из рабочего контура. Учёт расхода сохранён.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-xs text-neutral-600"[39m
+          [36m>[39m
+            [0mСписок обновлён: [0m
+            [0m24.12.2026, 09:01:00 UTC[0m
+            [0m. Проверка файлов не атомарна с ресурсным snapshot.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Прокрутка списка исследований"[39m
+            [33mclass[39m=[32m"max-w-full overflow-x-auto rounded border border-neutral-200"[39m
+            [33mrole[39m=[32m"region"[39m
+            [33mtabindex[39m=[32m"0"[39m
+          [36m>[39m
+            [36m<table[39m
+              [33maria-label[39m=[32m"Исследования"[39m
+              [33mclass[39m=[32m"w-full min-w-[960px] border-collapse text-left text-sm"[39m
+            [36m>[39m
+              [36m<thead[39m
+                [33mclass[39m=[32m"bg-neutral-100"[39m
+              [36m>[39m
+                [36m<tr>[39m
+                  [36m<th[39m
+                    [33mclass[39m=[32m"border-b p-3"[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0mИсследование[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mclass[39m=[32m"border-b p-3"[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0mЦель / этап[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mclass[39m=[32m"border-b p-3"[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0mДаты UTC[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mclass[39m=[32m"border-b p-3"[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0mСтатус / автор[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mclass[39m=[32m"border-b p-3"[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0mРабочие данные[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mclass[39m=[32m"border-b p-3"[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0mДействия[0m
+                  [36m</th>[39m
+                [36m</tr>[39m
+              [36m</thead>[39m
+              [36m<tbody>[39m
+                [36m<tr>[39m
+                  [36m<th[39m
+                    [33mclass[39m=[32m"max-w-[240px] break-words border-b p-3 font-medium"[39m
+                    [33mscope[39m=[32m"row"[39m
+                  [36m>[39m
+                    [36m<span>[39m
+                      [0msaved.csv[0m
+                    [36m</span>[39m
+                    [36m<small[39m
+                      [33mclass[39m=[32m"block break-all font-normal"[39m
+                    [36m>[39m
+                      [0mRUN-00000001[0m
+                    [36m</small>[39m
+                  [36m</th>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"border-b p-3"[39m
+                  [36m>[39m
+                    [0mvalue[0m
+                    [36m<small[39m
+                      [33mclass[39m=[32m"block"[39m
+                    [36m>[39m
+                      [0mЭтап не определён; уточняется при открытии[0m
+                    [36m</small>[39m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"border-b p-3"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"block"[39m
+                    [36m>[39m
+                      [0mСоздано: [0m
+                      [0m24.12.2026, 09:00:00 UTC[0m
+                    [36m</span>[39m
+                    [0mПоследнее действие: [0m
+                    [0m24.12.2026, 09:01:00 UTC[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"border-b p-3"[39m
+                  [36m>[39m
+                    [0mПриостановлено[0m
+                    [36m<small[39m
+                      [33mclass[39m=[32m"block break-all"[39m
+                    [36m>[39m
+                      [0mpsx-safe[0m
+                    [36m</small>[39m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"border-b p-3"[39m
+                  [36m>[39m
+                    [0mИсходник найден; итоговый допуск проверяется при восстановлении[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"min-w-[220px] space-y-2 border-b p-3"[39m
+                  [36m>[39m
+                    [36m<button[39m
+                      [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [0mПродолжить исследование[0m
+                    [36m</button>[39m
+                    [36m<button[39m
+                      [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+                    [36m>[39m
+                      [0mВосстановить из исходного файла[0m
+                    [36m</button>[39m
+                    [36m<button[39m
+                      [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+                    [36m>[39m
+                      [0mТолько просмотр[0m
+                    [36m</button>[39m
+                    [36m<button[39m
+                      [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [0mУдалить исследование[0m
+                    [36m</button>[39m
+                  [36m</td>[39m
+                [36m</tr>[39m
+              [36m</tbody>[39m
+            [36m</table>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-wrap gap-3"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+              [33mdisabled[39m=[32m""[39m
+            [36m>[39m
+              [0mПредыдущая страница[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"cursor-pointer rounded border border-brand bg-white px-3 py-2 text-sm text-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50"[39m
+              [33mdisabled[39m=[32m""[39m
+            [36m>[39m
+              [0mСледующая страница[0m
+            [36m</button>[39m
+            [36m<span>[39m
+              [0mСтраница [0m
+              [0m1[0m
+              [0m, до 20 строк[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      397 |   fireEvent.click(screen.getByRole("button",{name:"Удалить исследование"}));
+      398 |   fireEvent.click(await screen.findByRole("button",{name:"Подтвердить удаление"}));
+    > 399 |   const alert=await screen.findByRole("alert");
+          |                            ^
+      400 |   expect(screen.getByRole("dialog",{name:"Удаление исследования"})).toContainElement(alert);
+      401 |   expect(alert).toHaveTextContent("запись ещё присутствует");
+      402 |   expect(screen.queryByRole("button",{name:"Подтвердить удаление"})).not.toBeInTheDocument();
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (packages/ui/components/pa05-runs.test.tsx:399:28)
+
+Test Suites: 1 failed, 1 total
+Tests:       4 failed, 14 passed, 18 total
+Snapshots:   0 total
+Time:        17.471 s
+Ran all test suites within paths "packages/ui/components/pa05-runs.test.tsx".

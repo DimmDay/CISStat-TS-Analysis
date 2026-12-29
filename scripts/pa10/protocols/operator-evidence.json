@@ -1,0 +1,30 @@
+{
+  "source": "operator read-only VM diagnostics supplied in chat",
+  "observed_at_date": "2026-12-29",
+  "production_revision_reported": "a936b7fd2438f6352787fffad7a64a9ab5afc407",
+  "failed_delete": {
+    "attempts": 3,
+    "http_status": 409,
+    "tombstone": false,
+    "blocking_workers": [
+      {
+        "kind": "render",
+        "state": "uncertain",
+        "count": 1
+      }
+    ]
+  },
+  "successful_deletes": {
+    "count": 3,
+    "http_status": 200,
+    "tombstones_confirmed": 3,
+    "blocking_workers": []
+  },
+  "remaining_in_account": 19,
+  "private_browser_ui_not_accessed": true,
+  "cloud_browser_observations": [
+    "ChunkLoadError: chunk 833-1debf99dc584373d.js",
+    "After one reload: HTTP 500 nginx/1.14.2"
+  ],
+  "does_not_prove": "All remaining studies are deletable, or that the production browser ran the same frontend assets as the new checkout."
+}

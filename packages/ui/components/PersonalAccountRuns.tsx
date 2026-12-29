@@ -61,6 +61,8 @@ export function PersonalAccountRuns({
       ReturnType<typeof readRunHistory>
     > | null>(null);
   const uncertainKind = useRef<string>("restore");
+  const [deleteReceipt, setDeleteReceipt] = useState<"accepted" | "confirmed" | null>(null);
+  const acceptedDeletion = useRef<RunRowDTO | null>(null);
   const live = useRef(true),
     generation = useRef(0),
     locked = useRef(false),
@@ -90,11 +92,25 @@ export function PersonalAccountRuns({
     setError("");
     void read(c.signal)
       .then((p) => {
-        if (live.current && seq === generation.current) setPage(p);
+        if (live.current && seq === generation.current) {
+          setPage(p);
+          const deleted = acceptedDeletion.current;
+          if (deleted) {
+            if (p.rows.some(row => row.run_id === deleted.run_id)) {
+              setPage(null);
+              setError("Сервер подтвердил удаление, но запись ещё присутствует в полученном списке. Повторное удаление не отправлялось. Проверьте список ещё раз.");
+            } else {
+              setDeleteReceipt("confirmed");
+              setNotice(`Исследование ${deleted.run_id} удалено из рабочего контура. Учёт расхода сохранён.`);
+            }
+          }
+        }
       })
       .catch((e) => {
         if (live.current && seq === generation.current)
-          setError(accessFailure(e));
+          setError(acceptedDeletion.current
+            ? "Удаление подтверждено сервером, но список не удалось обновить. Повторное удаление не отправлялось. " + accessFailure(e)
+            : accessFailure(e));
       })
       .finally(() => {
         if (live.current && seq === generation.current) setLoading(false);
@@ -106,6 +122,22 @@ export function PersonalAccountRuns({
     setRevision((n) => n + 1);
     setPending(null);
     setReady(null);
+    acceptedDeletion.current = null;
+    setDeleteReceipt(null);
+  };
+  const checkDeletion = () => {
+    // Invalidate a read started before the successful write, synchronously.
+    controller.current?.abort();
+    generation.current++;
+    setDeleteReceipt("accepted");
+    setCursors([null]);
+    setRevision(n => n + 1);
+  };
+  const closePending = () => {
+    if (busy) return;
+    setPending(null);
+    acceptedDeletion.current = null;
+    setDeleteReceipt(null);
   };
   async function action(row: RunRowDTO, kind: Action) {
     if (locked.current || !runId(row.run_id)) return;
@@ -115,6 +147,8 @@ export function PersonalAccountRuns({
     setReady(null);
     setHistory(null);
     setNotice("");
+    acceptedDeletion.current = null;
+    setDeleteReceipt(null);
     try {
       // Account-scoped deletion does not replace or inspect the current dataset.
       if (kind === "delete") {
@@ -191,7 +225,7 @@ export function PersonalAccountRuns({
     }
   }
   async function confirmRestore() {
-    if (!pending || locked.current) return;
+    if (!pending || locked.current || deleteReceipt) return;
     const row = pending.row, kind = pending.kind;
     uncertainKind.current = kind;
     locked.current = true;
@@ -201,7 +235,10 @@ export function PersonalAccountRuns({
     try {
       if (kind === "delete") {
         await researchWorkspaceCommand(row.run_id, "delete");
-        if (live.current) { refresh(); setNotice("Исследование удалено из рабочего контура. Учёт расхода сохранён."); }
+        if (live.current) {
+          acceptedDeletion.current = row;
+          checkDeletion();
+        }
         return;
       }
       const result: any = kind === "continue"
@@ -371,6 +408,8 @@ export function PersonalAccountRuns({
       {page && (
         <>
           <p className="text-xs text-neutral-600">
+            Показано на странице: {page.rows.length}.
+            {page.next_cursor && " Есть следующая страница. Удалённые строки могут заменяться следующими исследованиями."}{" "}
             Список обновлён: {stamp(page.observed_at)}. Проверка файлов не
             атомарна с ресурсным snapshot.
           </p>
@@ -567,9 +606,18 @@ export function PersonalAccountRuns({
       )}
       {pending && (
         <ResearchActionDialog title={pending.kind === "delete" ? "Удаление исследования" : pending.kind === "continue" ? "Продолжение исследования" : "Подтверждение восстановления"}
-          onCancel={() => { if (!busy) setPending(null); }}>
+          onCancel={closePending}>
           <p className="mb-3 break-all">Исследование {pending.row.run_id}</p>
-          {pending.kind === "delete" ? <p>Удалить исследование из рабочего контура? Оно исчезнет из списка; открыть или продолжить его будет нельзя. Учёт расхода и аудит сохранятся, квота и CU не возвращаются. Общий исходник и документы других исследований не удаляются.</p>
+          {deleteReceipt ? <>
+            <p role="status">{deleteReceipt === "confirmed"
+              ? "Исследование удалено. Список обновлён."
+              : "Сервер подтвердил удаление. Проверяем обновлённый список."}</p>
+            <p className="mt-3">Учёт расхода и аудит сохранены; квота и CU не возвращаются.</p>
+            {deleteReceipt === "confirmed" && page && <p className="mt-3">
+              Показано на странице: {page.rows.length}.
+              {page.next_cursor && " Есть следующая страница. Место удалённой строки могло занять следующее исследование."}
+            </p>}
+          </> : pending.kind === "delete" ? <p>Удалить исследование из рабочего контура? Оно исчезнет из списка; открыть или продолжить его будет нельзя. Учёт расхода и аудит сохранятся, квота и CU не возвращаются. Общий исходник и документы других исследований не удаляются.</p>
             : pending.kind === "continue" ? <p>Продолжить из сохранившейся рабочей сессии или последнего сохранённого состояния? Вычисления автоматически не запускаются. Если состояние утрачено, восстановление исходника выбирается отдельно.</p>
             : <p>Восстановить исходный файл исследования? Промежуточные преобразования и вычисления автоматически не пересчитываются.</p>}
           {pending.other && pending.kind !== "delete" && <p className="mt-3">Сейчас открыто другое исследование. Рабочая сессия будет заменена. Сначала сохраните его рабочее состояние; скрытое сохранение и отмена jobs не выполняются.</p>}
@@ -577,10 +625,12 @@ export function PersonalAccountRuns({
           {error && <p role="alert" className="mt-3">{error}</p>}
           {uncertain && <button type="button" className={button} disabled={busy} onClick={() => void reconcile()}>Проверить состояние</button>}
           <div className="mt-4 flex gap-3">
-            <button type="button" className={button} disabled={busy} onClick={() => setPending(null)}>Отмена</button>
+            <button type="button" className={button} disabled={busy} onClick={closePending}>{deleteReceipt ? "Закрыть" : "Отмена"}</button>
+            {deleteReceipt ? deleteReceipt === "accepted" && <button type="button" className={button}
+              disabled={busy || loading} onClick={checkDeletion}>Проверить список</button> :
             <button type="button" className={button} disabled={busy || !!uncertain} onClick={() => void confirmRestore()}>
               {pending.kind === "delete" ? "Подтвердить удаление" : pending.kind === "continue" ? "Подтвердить продолжение" : "Подтвердить восстановление"}
-            </button>
+            </button>}
           </div>
         </ResearchActionDialog>
       )}

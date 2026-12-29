@@ -1,0 +1,10 @@
+{
+  "base": "a936b7fd2438f6352787fffad7a64a9ab5afc407",
+  "base_tree": "14e7d9f46353b694d74d9c5fe7c15de0ee7e8951",
+  "exact_git_checkout": true,
+  "api_delta": [],
+  "entries_identical": true,
+  "counts_identical": true,
+  "api_sql_runtime_unchanged": true,
+  "proxy_dto_arp08_unchanged": true
+}

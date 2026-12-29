@@ -1,0 +1,36 @@
+test_active_authority_job_blocks_deletion_even_without_session_job_hint (tests.integration.test_auth19_pa07_workspace.NativeWorkspaceTests.test_active_authority_job_blocks_deletion_even_without_session_job_hint) ... ok
+test_busy_research_rejects_save_resume_and_delete (tests.integration.test_auth19_pa07_workspace.NativeWorkspaceTests.test_busy_research_rejects_save_resume_and_delete) ... ok
+test_delete_blocks_every_read_and_resurrection (tests.integration.test_auth19_pa07_workspace.NativeWorkspaceTests.test_delete_blocks_every_read_and_resurrection) ... ok
+test_existing_research_can_continue_from_retained_session (tests.integration.test_auth19_pa07_workspace.NativeWorkspaceTests.test_existing_research_can_continue_from_retained_session) ... ok
+test_failed_session_write_rolls_back_run_ledger_and_workspace (tests.integration.test_auth19_pa07_workspace.NativeWorkspaceTests.test_failed_session_write_rolls_back_run_ledger_and_workspace) ... ok
+test_lossless_frame_and_all_serialized_work_survive (tests.integration.test_auth19_pa07_workspace.NativeWorkspaceTests.test_lossless_frame_and_all_serialized_work_survive) ... ok
+test_missing_and_stale_state_do_not_silently_restore_raw (tests.integration.test_auth19_pa07_workspace.NativeWorkspaceTests.test_missing_and_stale_state_do_not_silently_restore_raw) ... ok
+test_restore_guard_runs_before_session_or_run_changes (tests.integration.test_auth19_pa07_workspace.NativeWorkspaceTests.test_restore_guard_runs_before_session_or_run_changes) ... ok
+test_run_lock_serializes_concurrent_writes_and_tombstone_is_authoritative (tests.integration.test_auth19_pa07_workspace.NativeWorkspaceTests.test_run_lock_serializes_concurrent_writes_and_tombstone_is_authoritative) ... ok
+test_save_survives_session_expiry_and_rotates_cookie_identity_only (tests.integration.test_auth19_pa07_workspace.NativeWorkspaceTests.test_save_survives_session_expiry_and_rotates_cookie_identity_only) ... ok
+test_tombstone_survives_repeat_migration_and_cannot_be_removed (tests.integration.test_auth19_pa07_workspace.NativeWorkspaceTests.test_tombstone_survives_repeat_migration_and_cannot_be_removed) ... ok
+test_wrong_session_cannot_save_and_completed_cannot_resume (tests.integration.test_auth19_pa07_workspace.NativeWorkspaceTests.test_wrong_session_cannot_save_and_completed_cannot_resume) ... ok
+test_save_expire_continue_keeps_run_and_never_issues_a_new_claim (tests.integration.test_auth19_pa07_workspace.WorkspaceHTTPTests.test_save_expire_continue_keeps_run_and_never_issues_a_new_claim) ... DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=37063 options=-csearch_path=auth09_ebf90312cea442f9a959ff70d9d91848:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+ok
+test_delete_closes_named_and_stale_cookie_reads (tests.integration.test_auth19_pa07_workspace.WorkspaceHTTPTests.test_delete_closes_named_and_stale_cookie_reads) ... DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=37063 options=-csearch_path=auth09_b81418e0f34044eb81b58782bca9ecde:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+ok
+test_other_account_denied_for_every_workspace_mutation (tests.integration.test_auth19_pa07_workspace.WorkspaceHTTPTests.test_other_account_denied_for_every_workspace_mutation) ... DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=37063 options=-csearch_path=auth09_6ea36a80f03f4b6bb1cdf70cb78b0857:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+Run access: DENY run=RUN-2AF7E7F9 action=read subject=cef1684a-2399-4ca0-a6ed-b7cf616259cb via=auth_session reason=account_boundary
+Run access: DENY run=RUN-2AF7E7F9 action=read subject=cef1684a-2399-4ca0-a6ed-b7cf616259cb via=auth_session reason=account_boundary
+Run access: DENY run=RUN-2AF7E7F9 action=read subject=cef1684a-2399-4ca0-a6ed-b7cf616259cb via=auth_session reason=account_boundary
+ok
+test_member_cannot_delete_a_colleagues_research (tests.integration.test_auth19_pa07_workspace.WorkspaceHTTPTests.test_member_cannot_delete_a_colleagues_research) ... DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=37063 options=-csearch_path=auth09_75842683907f44d286c8d9d991849696:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+ok
+test_commands_require_csrf_before_any_state_change (tests.integration.test_auth19_pa07_workspace.WorkspaceHTTPTests.test_commands_require_csrf_before_any_state_change) ... DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=37063 options=-csearch_path=auth09_13e3a8329be54c37be03b8be048c2286:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+ok
+test_old_session_cannot_admit_a_job_after_workspace_switch (tests.integration.test_auth19_pa07_workspace.WorkspaceWorkerTests.test_old_session_cannot_admit_a_job_after_workspace_switch) ... DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=37063 options=-csearch_path=auth09_55708d9617f745148bfa17d2b89ccf23:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+ok
+test_deleted_run_cannot_admit_a_late_job_or_reserve_budget (tests.integration.test_auth19_pa07_workspace.WorkspaceWorkerTests.test_deleted_run_cannot_admit_a_late_job_or_reserve_budget) ... DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=37063 options=-csearch_path=auth09_893d608261a4405bb71cbcc0361a7059:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+ok
+test_real_queued_job_blocks_delete_and_workspace_switch (tests.integration.test_auth19_pa07_workspace.WorkspaceWorkerTests.test_real_queued_job_blocks_delete_and_workspace_switch) ... DATABASE_URL scheme 'user=postgres dbname=postgres host=127.0.0.1 port=37063 options=-csearch_path=auth09_239b84e1d34246079981fbb12b3a71c4:' не является Postgres DSN -- для auto-выбора session backend игнорируется
+ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 48.545s
+
+OK
