@@ -1,0 +1,41 @@
+test_pending_schema_must_be_applied_and_verified_before_services_start (tests.unit.test_pgv13_release.OperationSchemaReleaseTests.test_pending_schema_must_be_applied_and_verified_before_services_start) ... ok
+test_schema_refusal_prevents_every_service_up (tests.unit.test_pgv13_release.OperationSchemaReleaseTests.test_schema_refusal_prevents_every_service_up) ... ok
+test_all_dockerfiles_stamp_final_runtime_revision_and_tree (tests.unit.test_pgv13_release.ReleaseTests.test_all_dockerfiles_stamp_final_runtime_revision_and_tree) ... ok
+test_apply_and_rollback_require_explicit_quiesced_assertion (tests.unit.test_pgv13_release.ReleaseTests.test_apply_and_rollback_require_explicit_quiesced_assertion) ... {"passed": false, "error_type": "ValueError", "detail": "Drain jobs and assert --quiesced before publisher/service interruption", "pgv13_certified": false}
+{"passed": false, "error_type": "ValueError", "detail": "Drain jobs and assert --quiesced before publisher/service interruption", "pgv13_certified": false}
+ok
+test_baseline_snapshot_removes_platform_secrets_and_preserves_uds (tests.unit.test_pgv13_release.ReleaseTests.test_baseline_snapshot_removes_platform_secrets_and_preserves_uds) ... ok
+test_candidate_and_production_use_distinct_private_volumes (tests.unit.test_pgv13_release.ReleaseTests.test_candidate_and_production_use_distinct_private_volumes) ... ok
+test_descriptor_requires_three_immutable_images_one_source (tests.unit.test_pgv13_release.ReleaseTests.test_descriptor_requires_three_immutable_images_one_source) ... ok
+test_dirty_build_stops_before_docker_without_claiming_built (tests.unit.test_pgv13_release.ReleaseTests.test_dirty_build_stops_before_docker_without_claiming_built) ... ok
+test_explicit_ab_uses_new_image_without_querying_running_renderer (tests.unit.test_pgv13_release.ReleaseTests.test_explicit_ab_uses_new_image_without_querying_running_renderer) ... ok
+test_explicit_ab_wrong_labels_invalidate_stale_report_before_arms (tests.unit.test_pgv13_release.ReleaseTests.test_explicit_ab_wrong_labels_invalidate_stale_report_before_arms) ... ok
+test_generated_configs_keep_ipc_hardening_and_all_three_ids (tests.unit.test_pgv13_release.ReleaseTests.test_generated_configs_keep_ipc_hardening_and_all_three_ids) ... ok
+test_labels_and_inside_image_marker_must_match_descriptor (tests.unit.test_pgv13_release.ReleaseTests.test_labels_and_inside_image_marker_must_match_descriptor) ... ok
+test_new_ab_is_pinned_to_new_image_revision_tree_and_capacity (tests.unit.test_pgv13_release.ReleaseTests.test_new_ab_is_pinned_to_new_image_revision_tree_and_capacity) ... ok
+test_partial_switch_missing_service_requires_own_operation_journal (tests.unit.test_pgv13_release.ReleaseTests.test_partial_switch_missing_service_requires_own_operation_journal) ... ok
+test_readonly_check_never_recreates_or_stops_services (tests.unit.test_pgv13_release.ReleaseTests.test_readonly_check_never_recreates_or_stops_services) ... ok
+test_rollback_preserves_legacy_baseline_instead_of_inventing_ipc (tests.unit.test_pgv13_release.ReleaseTests.test_rollback_preserves_legacy_baseline_instead_of_inventing_ipc) ... ok
+test_stale_baseline_never_overwrites_an_unrelated_deployment (tests.unit.test_pgv13_release.ReleaseTests.test_stale_baseline_never_overwrites_an_unrelated_deployment) ... ok
+test_switch_order_and_failure_keep_an_explicit_partial_operation (tests.unit.test_pgv13_release.ReleaseTests.test_switch_order_and_failure_keep_an_explicit_partial_operation) ... ok
+test_allowed_366_day_window_can_require_fourteen_api_months (tests.unit.test_arp04_resources.CalendarWindowTests.test_allowed_366_day_window_can_require_fourteen_api_months) ... ok
+test_release_rollback_calls_head_probe_and_refuses_unaware_api (tests.unit.test_arp04_resources.DeploymentFenceTests.test_release_rollback_calls_head_probe_and_refuses_unaware_api) ... ok
+test_runtime_activation_refuses_old_baseline_before_production_exec (tests.unit.test_arp04_resources.DeploymentFenceTests.test_runtime_activation_refuses_old_baseline_before_production_exec) ... ok
+test_only_fully_absent_schema_selects_legacy (tests.unit.test_arp04_resources.OptionalSchemaTests.test_only_fully_absent_schema_selects_legacy) ... ok
+test_counter_leg_never_reuses_legacy_cu (tests.unit.test_arp04_resources.PeriodBoundaryTests.test_counter_leg_never_reuses_legacy_cu) ... ok
+test_readonly_probe_does_not_depend_on_running_api_or_dump_env (tests.unit.test_arp04_resources.PeriodBoundaryTests.test_readonly_probe_does_not_depend_on_running_api_or_dump_env) ... ok
+test_rollbacks_and_markers_are_fail_closed (tests.unit.test_arp04_resources.PeriodBoundaryTests.test_rollbacks_and_markers_are_fail_closed) ... ok
+test_head_created_after_preflight_still_blocks_old_image_before_recreate (tests.unit.test_arp04_resources.StoppedPublisherFenceTests.test_head_created_after_preflight_still_blocks_old_image_before_recreate) ... ok
+test_missing_period_suite_cannot_pass_native_gate (tests.unit.test_arp04_resources.StrictPeriodGateTests.test_missing_period_suite_cannot_pass_native_gate) ... Required native suite is empty: test_arp03_lifecycle.py; no PASS evidence.
+ok
+test_route_delta_uses_utf8_under_both_windows_locales (tests.unit.test_arp04_resources.WindowsLocaleRouteTests.test_route_delta_uses_utf8_under_both_windows_locales) ... DEBUG:clickhouse_connect.driver.ctypes:Successfully imported ClickHouse Connect C data optimizations
+DEBUG:clickhouse_connect.json_impl:Using python library for writing JSON byte strings
+ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 4.515s
+
+OK
+{"passed": true}
+{"status": "test-only"}
+{"status": "test-only"}

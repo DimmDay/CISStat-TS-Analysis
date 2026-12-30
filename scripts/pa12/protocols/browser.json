@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "built_shells": true,
+  "fixture_http": true,
+  "native_backend_proof": "native-green.txt",
+  "research_deep_link": true,
+  "missing_schema_context_visible": true,
+  "cases": [
+    {
+      "shell": "standalone",
+      "width": 320,
+      "theme": "light",
+      "delete_attempts": 4,
+      "archived": 3,
+      "passed": true
+    },
+    {
+      "shell": "standalone",
+      "width": 320,
+      "theme": "dark",
+      "delete_attempts": 4,
+      "archived": 3,
+      "passed": true
+    },
+    {
+      "shell": "standalone",
+      "width": 1440,
+      "theme": "light",
+      "delete_attempts": 4,
+      "archived": 3,
+      "passed": true
+    },
+    {
+      "shell": "standalone",
+      "width": 1440,
+      "theme": "dark",
+      "delete_attempts": 4,
+      "archived": 3,
+      "passed": true
+    },
+    {
+      "shell": "embedded",
+      "width": 320,
+      "theme": "light",
+      "delete_attempts": 4,
+      "archived": 3,
+      "passed": true
+    },
+    {
+      "shell": "embedded",
+      "width": 320,
+      "theme": "dark",
+      "delete_attempts": 4,
+      "archived": 3,
+      "passed": true
+    },
+    {
+      "shell": "embedded",
+      "width": 1440,
+      "theme": "light",
+      "delete_attempts": 4,
+      "archived": 3,
+      "passed": true
+    },
+    {
+      "shell": "embedded",
+      "width": 1440,
+      "theme": "dark",
+      "delete_attempts": 4,
+      "archived": 3,
+      "passed": true
+    }
+  ]
+}

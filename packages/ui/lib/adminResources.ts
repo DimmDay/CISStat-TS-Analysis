@@ -46,6 +46,7 @@ export type ResourceView = {
     reserved_micro_cu: string;
   };
   operation_deletion_ready?: boolean;
+  operation_schema?: {ready:boolean;code:string;contract:string};
   jobs_total?: number;
   deleted_operations_total?: number;
   deleted_operations?: ResourceView["jobs"];
@@ -56,6 +57,14 @@ export type ResourceView = {
     state: string;
     error_code: string | null;
     run_id?: string | null;
+    created_at?: string | null;
+    deadline?: string | null;
+    lease_until?: string | null;
+    retained_slots?: number;
+    blocks_research_deletion?: boolean;
+    context_available?: boolean;
+    research?: {run_id:string;dataset_name:string;target_column:string|null;status:string;created_at?:string;deleted:boolean}|null;
+    operation?: {title:string;format:string|null;model_id:string|null;view_id:string|null;stage:string|null;profile:string|null;document_version:number|null};
     fence?: number;
     can_delete?: boolean;
     hold_retained?: boolean;

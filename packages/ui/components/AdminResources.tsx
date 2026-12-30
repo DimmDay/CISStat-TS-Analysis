@@ -328,7 +328,7 @@ export function AdminResources() {
           Найти пользователя
         </button>
       </div>
-      {label && <p>{label}</p>}
+      {label && <p className="break-all">{label}</p>}
       {accounts.length > 1 && (
         <label>
           Аккаунт
@@ -360,7 +360,7 @@ export function AdminResources() {
         .filter((a) => a.account_id === selectedId)
         .map((a) => (
           <div key={a.account_id}>
-            <p>
+            <p className="break-all">
               Аккаунт {a.account_id} · {a.account_type.toUpperCase()} · {a.plan}{" "}
               · {a.status}. Срок: {diagnosticTime(a.plan_expires_at)}.
             </p>

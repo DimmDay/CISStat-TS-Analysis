@@ -1,0 +1,223 @@
+{
+  "task": "PA-12",
+  "base_commit": "be41261c9e9db19e0b37776808ad669c51dc9ed1",
+  "base_tree": "e74e574034be1e6f2dec846624599a89b70a224d",
+  "journal_policy": "Run python scripts/pa12/append_worklog.py; existing worklog/worklog16.md is not replaced by this ZIP.",
+  "files": [
+    {
+      "path": "apps/api/billing/operation_admin.py",
+      "bytes": 8456,
+      "sha256": "e2ef515b449b37dc6841a20a3e41ee52b1695854604835fef1471f00be2b4ca4"
+    },
+    {
+      "path": "apps/api/billing/operation_context.py",
+      "bytes": 4558,
+      "sha256": "d3c04cb01d2971cc235786be75806c50da4576aadd25ded7eccf1e486b277ee9"
+    },
+    {
+      "path": "apps/api/billing/operation_migrations.py",
+      "bytes": 3344,
+      "sha256": "99add4b10f08dafdab997ff166d1c4ca61a4e19a0ffa28abed6422e5cfe86b4b"
+    },
+    {
+      "path": "docs/arp08/contract-baseline.json",
+      "bytes": 70008,
+      "sha256": "f8509d9a04baf7454153cfb17dbfffd78a5033c249bfeac8ff7d12b2a8db0530"
+    },
+    {
+      "path": "docs/auth00/inventory.json",
+      "bytes": 820164,
+      "sha256": "6664c0920c6b4e1f1a06379461c34272f3869e33f722177a6a1370ac003e88f7"
+    },
+    {
+      "path": "docs/auth00/inventory.md",
+      "bytes": 158132,
+      "sha256": "c46006a26441925124a72e9355d01cf051bc23af015a42103fceb2b4ea17478e"
+    },
+    {
+      "path": "docs/auth00/policy_review.json",
+      "bytes": 382933,
+      "sha256": "a7bf60b079493626bdf50b6dbec59658c333928b317c9048ece8ede13b138c2a"
+    },
+    {
+      "path": "docs/pa12/README.md",
+      "bytes": 3681,
+      "sha256": "89e3b7e1c0363688f3e7adefaf0c699cbb5e5b6f9cb0a67b1ee7fd94c905c841"
+    },
+    {
+      "path": "docs/pa12/contract-extension.json",
+      "bytes": 2464,
+      "sha256": "77739149c3ae59346f1e7adc280bacf54f18614dc3afea61285ac65f77413a5e"
+    },
+    {
+      "path": "docs/pa12/design.md",
+      "bytes": 4791,
+      "sha256": "f8e02afc7d72dfaacc6ceee3c8de74ac833a7bf8257a2baa274c69d97724310f"
+    },
+    {
+      "path": "docs/pa12/validation.md",
+      "bytes": 5242,
+      "sha256": "95cabca5a71d6c55795f49e978cda30d6b8c1a9e34f416e209247d6626757b09"
+    },
+    {
+      "path": "docs/pa12/vm-release.md",
+      "bytes": 27006,
+      "sha256": "455e3d283a6587670bbaaf0d8d3b9438ca81c83d4e2ef10fb710ff4fa2e59097"
+    },
+    {
+      "path": "docs/pa12/worklog16_entry.md",
+      "bytes": 2429,
+      "sha256": "0925339a6cdcf45af7ef544da649cf7b53390970288fd6d9d60d610e752c5897"
+    },
+    {
+      "path": "packages/ui/components/AdminOperationList.test.tsx",
+      "bytes": 7062,
+      "sha256": "015cd3b07e8d9aa29f406de9c25d6d0e20d5e2d546290b97eaea76f8c8c8ebb4"
+    },
+    {
+      "path": "packages/ui/components/AdminOperationList.tsx",
+      "bytes": 13262,
+      "sha256": "6262fd8b7eb7829aefb3065fab3c66bb9b35db4b3e3b5bb54730eaf368e7dfa0"
+    },
+    {
+      "path": "packages/ui/components/AdminResources.tsx",
+      "bytes": 23278,
+      "sha256": "eb1a7c3e92bd710d4cf6a777f167740cb9c31640b0a6ceec265883b0aef4f529"
+    },
+    {
+      "path": "packages/ui/lib/adminResources.ts",
+      "bytes": 13425,
+      "sha256": "76d6a715fe3fe0bfe69526a7aa382ab696b2448cc91d49f5a21e80bdfbf9396e"
+    },
+    {
+      "path": "regular_release/08_december_2026.md",
+      "bytes": 38498,
+      "sha256": "15a4f1d47fd054ba3eac4bda7f1b414a145cbc15dede38a7e006d1e9272d26dd"
+    },
+    {
+      "path": "scripts/pa12/append_worklog.py",
+      "bytes": 1229,
+      "sha256": "f2688585e2b3484514ab2633219051399218d56b07d89a1bed0994c6982e1ef1"
+    },
+    {
+      "path": "scripts/pa12/files.txt",
+      "bytes": 1497,
+      "sha256": "9fefd9f906a6119cfd668e8f76f8751d0a14471017bd74a239ec4a54ec57f5b1"
+    },
+    {
+      "path": "scripts/pa12/migrate_vm.py",
+      "bytes": 1644,
+      "sha256": "5fad9faa02ff8b4b0c46df6c487774c560b6f440fbd91f2291f75750a6b58b18"
+    },
+    {
+      "path": "scripts/pa12/operation_schema.py",
+      "bytes": 1901,
+      "sha256": "ac2de7abd19bb39eb363946abbb2b2bfff08fd758e103ca2c8f83b2ebf8a8c2e"
+    },
+    {
+      "path": "scripts/pa12/protocols/browser.json",
+      "bytes": 1444,
+      "sha256": "ee0759ba50ba78b77ed438ead87087e54d286ec3da25eaad45e3c58002d7a276"
+    },
+    {
+      "path": "scripts/pa12/protocols/browser.txt",
+      "bytes": 1473,
+      "sha256": "66bd33e90249b8c0e7d2e65cdd56b2131be8302ae8cbb99c7507b7a9ad90ec93"
+    },
+    {
+      "path": "scripts/pa12/protocols/builds.txt",
+      "bytes": 14535,
+      "sha256": "4909e685e95f79b92200e6e3e2702f244542024ee4a682edd6e6e65a2ae47286"
+    },
+    {
+      "path": "scripts/pa12/protocols/contracts-green.txt",
+      "bytes": 6985,
+      "sha256": "7dfb4e99f911f3d11cd9ccb9a7412c53bd5779ee4324b28708b5e7511ae2cac0"
+    },
+    {
+      "path": "scripts/pa12/protocols/gates.txt",
+      "bytes": 133212,
+      "sha256": "8b6c08016ab94a9200159f7779d3c9e4a152e7234a7279bb2f3702bcbb88751d"
+    },
+    {
+      "path": "scripts/pa12/protocols/jest.txt",
+      "bytes": 5594,
+      "sha256": "b45d1f738e76fb76f78ef3f1fd9424dd2cc47a31cd5c1d7ba6df41b6e8cd309c"
+    },
+    {
+      "path": "scripts/pa12/protocols/native-full.txt",
+      "bytes": 429457,
+      "sha256": "99a91aa531490d791d62b0355ea7f885a86d5456abcf123117bc87c702f5ad52"
+    },
+    {
+      "path": "scripts/pa12/protocols/native-green.txt",
+      "bytes": 85110,
+      "sha256": "8b695e6d67562bda6f67e6eeee482e170f97addec5733e72bf6aecc4c66b7fcb"
+    },
+    {
+      "path": "scripts/pa12/protocols/native-red.txt",
+      "bytes": 72216,
+      "sha256": "553c1d59e3f33cd76ca09bc88e151881145ae3b2d1c7be300954f5db77c7cc87"
+    },
+    {
+      "path": "scripts/pa12/protocols/release-green.txt",
+      "bytes": 5655,
+      "sha256": "58e413b6920eb01d2e884ca775cf6814ca7390afd2f6c2f25e3d5eb8cbf8ebf4"
+    },
+    {
+      "path": "scripts/pa12/protocols/release-red.txt",
+      "bytes": 1676,
+      "sha256": "99f78c34c9b44bc0b37788c64184daa1bc66b1f158b668f0fcd4a069d809db5a"
+    },
+    {
+      "path": "scripts/pa12/protocols/source-pin.json",
+      "bytes": 315,
+      "sha256": "92fe109c77cd603627a17fa7fa5a947848614f43697d55323eab1280b7f7ff28"
+    },
+    {
+      "path": "scripts/pa12/protocols/summary.json",
+      "bytes": 1235,
+      "sha256": "0319e11ce7af96eafecad866122876fd35887d5018e9eeb98ea4c223132deb0e"
+    },
+    {
+      "path": "scripts/pa12/protocols/ui-green.txt",
+      "bytes": 424,
+      "sha256": "3f6420383e8f1fe7ac5fb268de2b250354eac004631fc04486867fc19e2e83b8"
+    },
+    {
+      "path": "scripts/pa12/protocols/ui-red.txt",
+      "bytes": 5798,
+      "sha256": "fc40d45323cb8d056a0d40ca2bb461908a2ac3276e24ff60775c9b33c07d5d66"
+    },
+    {
+      "path": "scripts/pa12/run_postgres.py",
+      "bytes": 1932,
+      "sha256": "5acb0a9e9d6e5021be038b505803c763499f8dabe3fb44d434a778d8483b6602"
+    },
+    {
+      "path": "scripts/pa12/verify_ui.cjs",
+      "bytes": 11382,
+      "sha256": "abf123835c3c4d6114c45d7c33e801ff65d4d400375ff3be975b81de25db2769"
+    },
+    {
+      "path": "scripts/pgv13release/release.py",
+      "bytes": 33681,
+      "sha256": "65973d09af4d905e2e2a61c409a1b549663c93b2bc8b897b827b0c5c1f386f15"
+    },
+    {
+      "path": "tests/integration/test_admin_operations.py",
+      "bytes": 16627,
+      "sha256": "0841d256416736dcd70f1dcbe1608b411904d292b2ac0beb334b23cfdd31eefc"
+    },
+    {
+      "path": "tests/unit/test_auth19_pa08_admin.py",
+      "bytes": 8895,
+      "sha256": "5e1e3e9128f10a5b0029eba9ef65e7fd427eeeef42ee4d6b825e2ae4907cefa1"
+    },
+    {
+      "path": "tests/unit/test_pgv13_release.py",
+      "bytes": 16576,
+      "sha256": "5e520d2d2c2ee420e79bddf9c8aa39ac71628d5abb4dd60bb960a4af346e8dbd"
+    }
+  ]
+}

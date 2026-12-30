@@ -26,6 +26,16 @@ def reviewed_extension():
     return json.loads(raw)
 
 
+PA12_EXTENSION = "docs/pa12/contract-extension.json"
+PA12_SHA256 = "77739149c3ae59346f1e7adc280bacf54f18614dc3afea61285ac65f77413a5e"
+
+
+def reviewed_pa12():
+    raw=(ROOT/PA12_EXTENSION).read_bytes()
+    if lf_digest(raw)!=PA12_SHA256: raise AssertionError("PA-12 reviewed extension changed")
+    return json.loads(raw)
+
+
 FIXED_CONTRACTS = {
     "apps/api/access_registry.v1.json",
     "docs/auth01/openapi.json",
@@ -64,6 +74,9 @@ class AdminResearchRoutes(unittest.TestCase):
         extension=reviewed_extension()
         for key,entry in extension['entries'].items(): self.assertEqual(by_id.get(key),entry)
         legacy = {key: entry for key, entry in by_id.items() if key not in PAGES and key not in extension['entries']}
+        for key,delta in reviewed_pa12()['replaced_entries'].items():
+            self.assertEqual(legacy.get(key),delta['after'])
+            legacy[key]=delta['before']
         self.assertEqual(len(legacy), baseline["legacy_entries_count"])
         self.assertEqual(canonical_digest(legacy), baseline["legacy_entries_sha256"],
                          "Legacy inventory entries changed")
@@ -89,7 +102,7 @@ class AdminResearchRoutes(unittest.TestCase):
 
     def export(self, target):
         """Only the pinned sources, no .git; expected values stay in the fixture."""
-        paths = {BASELINE, EXTENSION, "docs/auth00/inventory.json", *reviewed_baseline()["files_lf_sha256"], *reviewed_extension()["files_lf_sha256"]}
+        paths = {BASELINE, EXTENSION, PA12_EXTENSION, "docs/auth00/inventory.json", *reviewed_baseline()["files_lf_sha256"], *reviewed_extension()["files_lf_sha256"]}
         for rel in paths:
             dest = target / rel
             dest.parent.mkdir(parents=True, exist_ok=True)

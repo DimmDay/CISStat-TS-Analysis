@@ -378,7 +378,9 @@ def preflight(args,rollback=False):
         volume=json.loads(command(['docker','volume','inspect','--format','{{json .Labels}}',m['volume']]))
         require(volume.get('io.cisstat.release.id')==m['release_id'],'Production IPC volume was not prepared by this release')
         check_ipc_volume(m,m['volume'])
-    return {'passed':True,'rollback':rollback,'images':old['images'] if rollback else m['images'],'pgv13_certified':False}
+        from scripts.pa12.operation_schema import probe as operation_schema_probe
+        operation_schema=operation_schema_probe(newsc,command)
+    return {'passed':True,'rollback':rollback,'images':old['images'] if rollback else m['images'],'pgv13_certified':False,**({'operation_schema':operation_schema} if not rollback else {})}
 
 
 def prepare(args):
@@ -418,6 +420,11 @@ def switch(args,rollback=False):
         require_compatible(heads,image_supported(selected) if heads else False)
         from scripts.arp04.runtime_compat import require_workspace_compatible
         require_workspace_compatible(probe,selected,command)
+        if not rollback:
+            journal['phase']='operation_schema';write(b/'operation.json',journal)
+            from scripts.pa12.operation_schema import probe as operation_schema_probe
+            journal['operation_schema']=operation_schema_probe(sc,command,apply=True)
+            write(b/'operation.json',journal)
         journal['phase']='renderer';write(b/'operation.json',journal)
         command(rc+['up','-d','--no-deps','--no-build','--pull','never','--force-recreate','print-renderer'])
         journal['phase']='api_web';write(b/'operation.json',journal)

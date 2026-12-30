@@ -28,7 +28,7 @@ it('reconciles an unknown outcome with GET and never repeats DELETE automaticall
 });
 it('does not present durable delivery as a deletable computation',()=>{
  render(<AdminOperationList view={{...view,jobs:[{...job,kind:'delivery',can_delete:false}]}} refresh={jest.fn()}/>);
- expect(screen.queryByRole('button',{name:'Удалить операцию'})).not.toBeInTheDocument();expect(screen.getByText(/Служебная доставка/)).toBeInTheDocument();
+ expect(screen.queryByRole('button',{name:'Удалить операцию'})).not.toBeInTheDocument();expect(screen.getByText(/Служебная доставка.*управляется автоматически/)).toBeInTheDocument();
 });
 it('keeps the run filter and shows a read failure outside a dialog',async()=>{
  window.history.replaceState(null,'','/?run_id=RUN-1');
@@ -54,4 +54,15 @@ it('does not restore an old URL after the operations section unmounts',async()=>
  rendered.unmount();window.history.replaceState(null,'','/another-page');
  await act(async()=>{reject(new Error('offline'));});
  expect(window.location.pathname).toBe('/another-page');window.history.replaceState(null,'','/');
+});
+it('identifies an operation by purpose, dataset and creation time even before migration',async()=>{
+ const described={...view,operation_deletion_ready:false,operation_schema:{ready:false,code:'migration_not_applied',contract:'admin.operation-removal/1'},jobs:[{...job,can_delete:false,created_at:'2026-12-30T09:00:00Z',deadline:'2026-12-30T09:15:00Z',lease_until:null,retained_slots:1,research:{run_id:'RUN-1',dataset_name:'sales-2026.csv',target_column:'revenue',status:'paused',deleted:false},operation:{title:'Формирование документа PNG · Техническая информация',format:'png',view_id:'upload.overview.tech_table',model_id:null,stage:'Загрузка',profile:'a4-portrait',document_version:2}}]} as unknown as ResourceView;
+ render(<AdminOperationList view={described} refresh={jest.fn()}/>);
+ expect(screen.getByText('sales-2026.csv')).toBeInTheDocument();expect(screen.getByText(/Формирование документа PNG/)).toBeInTheDocument();
+ expect(screen.getAllByText(/30.12.2026/).length).toBeGreaterThan(0);expect(screen.getByRole('alert')).toHaveTextContent('не применена');
+ expect(screen.getByRole('button',{name:'Удалить операцию'})).toBeDisabled();
+});
+it('distinguishes a disabled guard from an unapplied migration',()=>{
+ render(<AdminOperationList view={{...view,operation_deletion_ready:false,operation_schema:{ready:false,code:'guard_disabled',contract:'admin.operation-removal/1'}} as ResourceView} refresh={jest.fn()}/>);
+ expect(screen.getByRole('alert')).toHaveTextContent('Защитный триггер');expect(screen.getByRole('alert')).not.toHaveTextContent('не применена');
 });

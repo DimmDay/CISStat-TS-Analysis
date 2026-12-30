@@ -671,7 +671,7 @@
   },
   "ops.renderer_release": {
    "observed": "OS/Docker operator CLI only: clean committed HEAD fence, matching image ID/revision/tree/inside-image markers, explicit new-image A/B and native candidate/recreate, private IPC layouts. Capture/check do not recreate services; apply/rollback require quiesced publishers, pinned baseline and record partial operations without DB or volume reset. Native Docker acceptance remains operator work.",
-   "target": "No HTTP/user authority granted. Preserve renderer hardening, prior IPC topology/images and durable AUTH-13/identity/financial state across service changes. Never reuse old-image sandbox evidence for a new image or treat up as readiness.",
+   "target": "No HTTP/user authority granted. Preserve renderer hardening, prior IPC topology/images and durable AUTH-13/identity/financial state across service changes. Never reuse old-image sandbox evidence for a new image or treat up as readiness. PA-12: read-only operation-schema preflight; after publisher stop, apply the reviewed missing 0042 through the pinned new API image and verify ready before service recreation. Partial/corrupt schemas refuse; rollback performs no DDL.",
    "follow_up": [
     "AUTH-00",
     "AUTH-13",
@@ -8430,15 +8430,16 @@
    "policy": "ops.renderer_release",
    "stage": "platform",
    "stage_namespace": "service",
-   "resource": "api/web/renderer images and dedicated IPC volumes",
+   "resource": "api/web/renderer images, dedicated IPC volumes and reviewed additive operation-deletion schema 0042",
    "effects": [
     "image_build",
     "service_recreate",
     "ipc_lifecycle",
-    "baseline_restore"
+    "baseline_restore",
+    "reviewed_additive_schema_migration"
    ],
    "canonical_operation": "pgv13.release.operator",
-   "admission": "privileged host operator; immutable source/image/evidence/config checks; quiesced publisher assertion on apply/rollback; no DB/credential/financial writer"
+   "admission": "privileged host operator; immutable source/image/evidence/config checks; quiesced apply/rollback; apply installs and verifies reviewed 0042 through pinned new API after publishers stop; no financial/credential writer or guard/checksum overwrite"
   },
   "internal_operation:pgv13.document_acceptance": {
    "policy": "ops.document_acceptance",
@@ -10769,6 +10770,10 @@
   "validation/engine.py",
   "apps/api/billing/operation_admin.py",
   "apps/api/billing/operation_migrations.py",
-  "packages/ui/components/AdminOperationList.tsx"
+  "packages/ui/components/AdminOperationList.tsx",
+  "apps/api/billing/operation_context.py",
+  "scripts/pa12/operation_schema.py",
+  "scripts/pa12/migrate_vm.py",
+  "docs/pa12/design.md"
  ]
 }

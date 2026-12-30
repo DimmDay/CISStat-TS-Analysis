@@ -11,15 +11,29 @@ CHECKSUM = hashlib.sha256(SQL_TEXT.encode()).hexdigest()
 def scalar(row, key):
     return row[key] if isinstance(row, dict) else row[0]
 
-def schema_ready(c):
+def readiness(c):
+    def result(code):
+        return {'contract':'admin.operation-removal/1','ready':code=='ready','code':code}
     row=c.execute("SELECT to_regclass('auth_schema_versions')").fetchone()
-    if not row or not scalar(row,'to_regclass'): return False
+    if not row or not scalar(row,'to_regclass'):return result('auth_schema_missing')
     row=c.execute('SELECT checksum FROM auth_schema_versions WHERE version=%s',(VERSION,)).fetchone()
-    if not row or scalar(row,'checksum')!=CHECKSUM: return False
-    row=c.execute("SELECT to_regclass('auth_worker_operation_deletions')").fetchone()
-    if not row or not scalar(row,'to_regclass'): return False
+    table=c.execute("SELECT to_regclass('auth_worker_operation_deletions')").fetchone()
+    exists=bool(table and scalar(table,'to_regclass'))
+    if not row:
+        fn=c.execute("SELECT to_regprocedure('auth_worker_operation_deletion_guard()')").fetchone()
+        return result('unregistered_schema' if exists or (fn and scalar(fn,'to_regprocedure')) else 'migration_not_applied')
+    if scalar(row,'checksum')!=CHECKSUM:return result('checksum_mismatch')
+    if not exists:return result('table_missing')
     row=c.execute("SELECT count(*) AS n FROM pg_trigger WHERE NOT tgisinternal AND tgrelid='auth_worker_operation_deletions'::regclass AND tgname='auth_worker_operation_deletion_guard' AND tgenabled IN ('O','A')").fetchone()
-    return scalar(row,'n')==1
+    if scalar(row,'n')!=1:return result('guard_disabled')
+    required={'worker_id','account_id','command_id','deleted_by','deleted_at','reason','prior_state','fence_before','fence_after','hold_retained','retained_micro_cu'}
+    rows=c.execute("SELECT attname FROM pg_attribute WHERE attrelid='auth_worker_operation_deletions'::regclass AND attnum>0 AND NOT attisdropped").fetchall()
+    if not required<={scalar(r,'attname') for r in rows}:return result('columns_missing')
+    return result('ready')
+
+
+def schema_ready(c):
+    return readiness(c)['ready']
 
 def check_schema(c):
     if not schema_ready(c): raise AuthSchemaNotReady()

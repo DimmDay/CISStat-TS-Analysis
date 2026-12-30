@@ -166,3 +166,68 @@ class AdminOperationTests(unittest.TestCase):
             self.assertEqual(self.dep.rows('auth_worker_operation_deletions'),[])
             current=next(j for j in self.dep.rows('auth_worker_jobs') if j['worker_id']==job['worker_id'])
             self.assertEqual(current['state'],'queued');self.assertEqual(current['fence'],job['fence'])
+
+    def test_context_identifies_render_and_missing_schema_has_exact_reason(self):
+        from apps.api.billing.operation_migrations import VERSION,apply_migration
+        with self.dep.http() as c:
+            aid,job=self.prepare(c)
+            with self.dep.store.transaction() as tx:
+                tx.connection.execute('DROP TABLE auth_worker_operation_deletions')
+                tx.connection.execute('DROP FUNCTION auth_worker_operation_deletion_guard()')
+                tx.connection.execute('DELETE FROM auth_schema_versions WHERE version=%s',(VERSION,))
+            view=self.f.view(c,aid)
+            self.assertFalse(view['operation_deletion_ready'])
+            self.assertEqual(view['operation_schema']['code'],'migration_not_applied')
+            item=next(j for j in view['jobs'] if j['worker_id']==str(job['worker_id']))
+            self.assertEqual(item['research']['dataset_name'],'cert-monthly.csv')
+            self.assertEqual(item['operation']['format'],'png')
+            self.assertIn('Техническая информация',item['operation']['title'])
+            self.assertEqual(item['operation']['view_id'],'upload.overview.tech_table')
+            self.assertTrue(item['created_at']);self.assertFalse(item['can_delete'])
+            before=self.finance()
+            import io,json,contextlib
+            from scripts.pa12.operation_schema import PROBE
+            def probe(apply):
+                output=io.StringIO()
+                with contextlib.redirect_stdout(output):exec(PROBE.replace('__APPLY__','True' if apply else 'False'),{})
+                return json.loads(output.getvalue())
+            self.assertEqual(probe(False)['code'],'migration_not_applied');self.assertEqual(before,self.finance())
+            self.assertTrue(probe(True)['ready']);self.assertEqual(before,self.finance())
+            self.assertFalse(probe(True)['migration_applied'])
+            view=self.f.view(c,aid);self.assertTrue(view['operation_schema']['ready'])
+            item=next(j for j in view['jobs'] if j['worker_id']==str(job['worker_id']))
+            self.assertTrue(item['can_delete']);self.assertEqual(self.delete(c,aid,job).status_code,200)
+            self.assertEqual(self.f.view(c,aid)['jobs'],[])
+            self.assertTrue(self.dep.rows('auth_worker_operation_deletions'))
+
+    def test_disabled_guard_is_not_reported_as_missing_migration(self):
+        with self.dep.http() as c:
+            aid,job=self.prepare(c)
+            with self.dep.store.transaction() as tx:tx.connection.execute('ALTER TABLE auth_worker_operation_deletions DISABLE TRIGGER auth_worker_operation_deletion_guard')
+            v=self.f.view(c,aid)
+            self.assertEqual(v['operation_schema']['code'],'guard_disabled')
+            self.assertFalse(v['operation_deletion_ready'])
+            self.assertEqual(self.delete(c,aid,job).status_code,503)
+
+    def test_context_never_borrows_another_accounts_research_or_raw_descriptor(self):
+        import json
+        with self.dep.http() as c:
+            aid,job=self.prepare(c)
+            _,other=self.dep.personal_user('context-other-'+uuid4().hex)
+            wid=uuid4()
+            with self.dep.store.transaction() as tx:
+                tx.connection.execute("INSERT INTO auth_worker_jobs(worker_id,kind,external_id,account_id,tenant_id,delegation,descriptor,input_digest,run_id,state,deadline,created_at) VALUES(%s,'delivery',%s,%s,%s,'{}',%s::jsonb,%s,%s,'queued',%s,%s)",(wid,'legacy-other-'+uuid4().hex,other.account_id,other.tenant_id,json.dumps({'provider_token':'DO-NOT-EXPOSE','model_id':'foreign-secret'}),'0'*64,job['run_id'],job['deadline'],job['created_at']))
+            v=self.f.view(c,str(other.account_id));item=next(j for j in v['jobs'] if j['worker_id']==str(wid))
+            self.assertIsNone(item['research']);self.assertFalse(item['context_available'])
+            self.assertNotIn('DO-NOT-EXPOSE',json.dumps(v));self.assertNotIn('cert-monthly.csv',json.dumps(v));self.assertNotIn('foreign-secret',json.dumps(v))
+
+    def test_readiness_distinguishes_checksum_mismatch_without_rewriting_history(self):
+        from apps.api.billing.operation_migrations import VERSION,apply_migration
+        from apps.api.authentication.errors import AuthSchemaNotReady
+        with self.dep.http() as c:
+            aid,job=self.prepare(c);before=self.finance()
+            with self.dep.store.transaction() as tx:tx.connection.execute('UPDATE auth_schema_versions SET checksum=%s WHERE version=%s',('0'*64,VERSION))
+            self.assertEqual(self.f.view(c,aid)['operation_schema']['code'],'checksum_mismatch')
+            with self.assertRaises(AuthSchemaNotReady):
+                with self.dep.store.transaction() as tx:apply_migration(tx.connection)
+            self.assertEqual(before,self.finance())

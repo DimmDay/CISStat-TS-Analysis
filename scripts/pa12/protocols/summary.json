@@ -1,0 +1,59 @@
+{
+  "task": "PA-12",
+  "base_commit": "be41261c9e9db19e0b37776808ad669c51dc9ed1",
+  "base_tree": "e74e574034be1e6f2dec846624599a89b70a224d",
+  "date": "2026-12-30",
+  "native_postgres_full": {
+    "passed": 102,
+    "skipped": 0
+  },
+  "native_operations_final": {
+    "passed": 11,
+    "skipped": 0
+  },
+  "release_and_contract_tests": {
+    "passed": 36
+  },
+  "ui_component_tests": {
+    "passed": 23
+  },
+  "browser": {
+    "passed": 8,
+    "fixture_http": true,
+    "built_shells": true
+  },
+  "builds": [
+    "embedded",
+    "standalone"
+  ],
+  "selected_gates": [
+    "pgv-png-overflow",
+    "admin-resources",
+    "pgv14",
+    "auth19",
+    "auth06",
+    "auth01",
+    "auth00",
+    "personal-account",
+    "jest"
+  ],
+  "selected_gates_passed": true,
+  "jest": {
+    "passed": 3860,
+    "failed": 0,
+    "pending_baseline": 2,
+    "passed_suites": 342
+  },
+  "all_gates_run": false,
+  "github_ci_run": false,
+  "production_changed": false,
+  "native_docker_switch_run": false,
+  "invariants": {
+    "real_indices_unchanged": 4,
+    "sql_unchanged": 42,
+    "frozen_pa08_pa11_unchanged": true,
+    "generated_api_proxy_contracts_unchanged": true,
+    "original_worklog_prefix_preserved": true,
+    "git_diff_check": true
+  }
+}

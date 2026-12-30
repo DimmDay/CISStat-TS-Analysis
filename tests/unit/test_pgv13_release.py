@@ -131,7 +131,9 @@ class ReleaseTests(unittest.TestCase):
             def execute(argv,**kw):
                 calls.append(argv)
                 if 'up' in argv:raise ValueError('controlled up failure')
-                if 'run' in argv:return '{"period_heads":0,"research_workspaces":0}'
+                if 'run' in argv:
+                    if 'operation_migrations' in argv[-1]:return '{"contract":"admin.operation-removal/1","ready":true,"code":"ready"}'
+                    return '{"period_heads":0,"research_workspaces":0}'
                 return ''
             with patch.object(R,'bundle_load',return_value=(Path(d),m)),patch.object(R,'load_baseline',return_value=old),patch.object(R,'command',side_effect=execute):
                 with self.assertRaises(ValueError):R.switch(args)
@@ -139,8 +141,9 @@ class ReleaseTests(unittest.TestCase):
             self.assertIn('run',calls[1]);self.assertIn('--no-deps',calls[1])
             self.assertIn('readonly=True',calls[1][-1])
             self.assertIn('research_workspaces',calls[2][-1])
-            self.assertEqual(calls[3][-1],'print-renderer')
-            self.assertIn('--no-build',calls[3]);self.assertIn('never',calls[3])
+            self.assertIn('operation_migrations',calls[3][-1])
+            self.assertEqual(calls[4][-1],'print-renderer')
+            self.assertIn('--no-build',calls[4]);self.assertIn('never',calls[4])
             self.assertFalse(any('down' in c or 'rm' in c for c in calls))
             state=json.loads((Path(d)/'operation.json').read_text())
             self.assertTrue(state['mutation_started'] and state['failed'])
@@ -187,3 +190,53 @@ class ReleaseTests(unittest.TestCase):
 
 
 if __name__=='__main__':unittest.main()
+
+
+class OperationSchemaReleaseTests(unittest.TestCase):
+    def test_pending_schema_must_be_applied_and_verified_before_services_start(self):
+        m=manifest();old={'stack_project':'stack','renderer_project':'renderer','stack_files':['base.yml'],'images':{k:'sha256:'+'9'*64 for k in R.ROLES}}
+        with tempfile.TemporaryDirectory() as d:
+            calls=[]
+            def run(args,**kw):
+                calls.append(args)
+                if 'run' in args:
+                    if 'operation_migrations' in args[-1]:return json.dumps({'contract':'admin.operation-removal/1','ready':True,'code':'ready','migration_applied':True})
+                    return '{"period_heads":0,"research_workspaces":0}'
+                return ''
+            with patch.object(R,'bundle_load',return_value=(Path(d),m)),patch.object(R,'load_baseline',return_value=old),patch.object(R,'command',side_effect=run),patch.object(R,'current_state',return_value=(m['images'],{},{})):
+                result=R.switch(type('Args',(),{'bundle':Path(d)})())
+            migration=[i for i,c in enumerate(calls) if 'run' in c and 'operation_migrations' in c[-1]]
+            self.assertEqual(len(migration),1)
+            first_up=next(i for i,c in enumerate(calls) if 'up' in c)
+            self.assertLess(migration[0],first_up);self.assertEqual(calls[0][-3:],['stop','web','api'])
+            self.assertTrue(result['operation_schema']['ready'])
+
+    def test_schema_refusal_prevents_every_service_up(self):
+        m=manifest();old={'stack_project':'stack','renderer_project':'renderer','stack_files':['base.yml'],'images':m['images']}
+        with tempfile.TemporaryDirectory() as d:
+            calls=[]
+            def run(args,**kw):
+                calls.append(args)
+                if 'run' in args:
+                    if 'operation_migrations' in args[-1]:return '{"contract":"admin.operation-removal/1","ready":false,"code":"checksum_mismatch"}'
+                    return '{"period_heads":0,"research_workspaces":0}'
+                return ''
+            with patch.object(R,'bundle_load',return_value=(Path(d),m)),patch.object(R,'load_baseline',return_value=old),patch.object(R,'command',side_effect=run):
+                with self.assertRaises(ValueError):R.switch(type('Args',(),{'bundle':Path(d)})())
+            self.assertFalse(any('up' in c for c in calls))
+            state=json.loads((Path(d)/'operation.json').read_text());self.assertTrue(state['failed']);self.assertEqual(state['phase'],'operation_schema')
+
+    def test_rollback_never_applies_operation_schema(self):
+        m=manifest();old={'stack_project':'stack','renderer_project':'renderer','stack_files':['base.yml'],'images':{k:'sha256:'+'9'*64 for k in R.ROLES}}
+        with tempfile.TemporaryDirectory() as d:
+            def run(args,**kw):return '{"period_heads":0,"research_workspaces":0}' if 'run' in args else ''
+            with patch.object(R,'bundle_load',return_value=(Path(d),m)),patch.object(R,'load_baseline',return_value=old),patch.object(R,'command',side_effect=run),patch.object(R,'current_state',return_value=(old['images'],{},{})),patch('scripts.pa12.operation_schema.probe',side_effect=AssertionError('rollback must not invoke new DDL')):
+                self.assertEqual(R.switch(type('Args',(),{'bundle':Path(d)})(),rollback=True)['phase'],'started')
+
+    def test_probe_rejects_malformed_or_corrupt_schema_status(self):
+        from scripts.pa12.operation_schema import probe
+        base={'contract':'admin.operation-removal/1','ready':False,'code':'migration_not_applied'}
+        self.assertEqual(probe(['compose'],lambda _:json.dumps(base))['code'],'migration_not_applied')
+        for data in [{},{**base,'contract':'untrusted'},{**base,'ready':True},{**base,'code':'guard_disabled'},{**base,'ready':0}]:
+            with self.subTest(data=data),self.assertRaises(ValueError):probe(['compose'],lambda _:json.dumps(data))
+        with self.assertRaises(ValueError):probe(['compose'],lambda _:json.dumps(base),apply=True)

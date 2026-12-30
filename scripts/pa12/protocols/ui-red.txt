@@ -1,0 +1,101 @@
+(node:7) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL packages/ui/components/AdminOperationList.test.tsx
+  ● identifies an operation by purpose, dataset and creation time even before migration
+
+    TestingLibraryElementError: Unable to find an element with the text: sales-2026.csv. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Операции аккаунта"[39m
+          [33mclass[39m=[32m"space-y-3 min-w-0"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"text-lg font-semibold"[39m
+          [36m>[39m
+            [0mНезавершённые операции[0m
+          [36m</h2>[39m
+          [36m<p>[39m
+            [0mПоказано [0m
+            [0m1[0m
+            [0m из [0m
+            [0m1[0m
+            [0m операций[0m
+            [0m аккаунта[0m
+            [0m. Максимум 50 операций за один запрос. Исследование блокируют его расчётные операции.[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0mУдаление снимает операцию из рабочего контура и запрещает публикацию её результата. Неподтверждённые удержания и аудит сохраняются до подтверждения остановки исполнителя.[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mrole[39m=[32m"alert"[39m
+          [36m>[39m
+            [0mДля удаления операций требуется миграция 0042.[0m
+          [36m</p>[39m
+          [36m<ul[39m
+            [33mclass[39m=[32m"space-y-3"[39m
+          [36m>[39m
+            [36m<li[39m
+              [33mclass[39m=[32m"rounded border p-3 break-all"[39m
+            [36m>[39m
+              [36m<p>[39m
+                [0mrender[0m
+                [0m · [0m
+                [0muncertain[0m
+                [0m · [0m
+                [0mdocument-1[0m
+              [36m</p>[39m
+              [36m<p>[39m
+                [0mИсследование: [0m
+                [0mRUN-1[0m
+                [0m · Операция: [0m
+                [0mworker-1[0m
+              [36m</p>[39m
+              [36m<p>[39m
+                [0mОстановка исполнителя ещё не подтверждена; резерв сохраняется.[0m
+              [36m</p>[39m
+            [36m</li>[39m
+          [36m</ul>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      59 |  const described={...view,operation_deletion_ready:false,operation_schema:{ready:false,code:'migration_not_applied',contract:'admin.operation-removal/1'},jobs:[{...job,can_delete:false,created_at:'2026-12-30T09:00:00Z',deadline:'2026-12-30T09:15:00Z',lease_until:null,retained_slots:1,research:{run_id:'RUN-1',dataset_name:'sales-2026.csv',target_column:'revenue',status:'paused',deleted:false},operation:{title:'Формирование документа PNG · Техническая информация',format:'png',view_id:'upload.overview.tech_table',model_id:null,stage:'Загрузка',profile:'a4-portrait',document_version:2}}]} as unknown as ResourceView;
+      60 |  render(<AdminOperationList view={described} refresh={jest.fn()}/>);
+    > 61 |  expect(screen.getByText('sales-2026.csv')).toBeInTheDocument();expect(screen.getByText(/Формирование документа PNG/)).toBeInTheDocument();
+         |                ^
+      62 |  expect(screen.getByText(/30.12.2026/)).toBeInTheDocument();expect(screen.getByRole('alert')).toHaveTextContent('не применена');
+      63 |  expect(screen.queryByRole('button',{name:'Удалить операцию'})).not.toBeInTheDocument();
+      64 | });
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (packages/ui/components/AdminOperationList.test.tsx:61:16)
+
+  ● distinguishes a disabled guard from an unapplied migration
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      Защитный триггер
+    Received:
+      Для удаления операций требуется миграция 0042.
+
+      65 | it('distinguishes a disabled guard from an unapplied migration',()=>{
+      66 |  render(<AdminOperationList view={{...view,operation_deletion_ready:false,operation_schema:{ready:false,code:'guard_disabled',contract:'admin.operation-removal/1'}} as ResourceView} refresh={jest.fn()}/>);
+    > 67 |  expect(screen.getByRole('alert')).toHaveTextContent('Защитный триггер');expect(screen.getByRole('alert')).not.toHaveTextContent('не применена');
+         |                                    ^
+      68 | });
+      69 |
+
+      at Object.<anonymous> (packages/ui/components/AdminOperationList.test.tsx:67:36)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 7 passed, 9 total
+Snapshots:   0 total
+Time:        5.729 s
+Ran all test suites matching packages/ui/components/AdminOperationList.test.tsx.

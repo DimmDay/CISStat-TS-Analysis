@@ -2500,6 +2500,7 @@
     "0041_research_workspaces.sql": "e73c55600ba37bc0ad2ea699479cc2aee2a163efdf8a0f7897d88468b9ce20bf",
     "0042_admin_worker_deletions.sql": "06ddf12cc8b2bfe42b27d867dd91946f604c4ebe8839f73abd96b4f89dc36f3f"
   },
-  "inventory_entries_sha256": "636371c2a925023dce34f3d93e7819448221154de2d607fe9accf2060ae5e577",
-  "pa11_base": "024c26d47038325e4256810009863e825cd2a820"
+  "inventory_entries_sha256": "a3e5800c72942f7108a89c98ef1527c51c208dae561a3a4bdc9d189ccdc430b6",
+  "pa11_base": "024c26d47038325e4256810009863e825cd2a820",
+  "pa12_base": "be41261c9e9db19e0b37776808ad669c51dc9ed1"
 }

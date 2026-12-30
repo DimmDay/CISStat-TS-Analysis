@@ -1,0 +1,12 @@
+{
+  "commit": "be41261c9e9db19e0b37776808ad669c51dc9ed1",
+  "tree": "e74e574034be1e6f2dec846624599a89b70a224d",
+  "isolated_worktree": true,
+  "new_commit_created": false,
+  "vm_diagnostic": {
+    "migration_record": false,
+    "checksum_matches": false,
+    "table_exists": false,
+    "guard_enabled": false
+  }
+}

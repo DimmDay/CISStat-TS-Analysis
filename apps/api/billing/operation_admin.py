@@ -4,7 +4,8 @@ from uuid import uuid4, UUID
 from apps.api.authentication.context import auth_error
 from apps.api.authentication.sessions import boundary
 from apps.api.billing.resource_admin import ResourceAdminService, _check_schema, digest
-from apps.api.billing.operation_migrations import schema_ready
+from apps.api.billing.operation_migrations import schema_ready, readiness
+from apps.api.billing.operation_context import context
 from apps.api.workers.authority import WorkerAuthority
 from apps.api.security_audit import build_audit_record
 
@@ -13,42 +14,40 @@ def require_schema(c):
     if not schema_ready(c): auth_error(503, 'operation_schema_not_ready')
 
 
-def operation_view(c, account_id, worker_id):
-    row=c.execute('''SELECT j.worker_id,j.external_id,j.run_id,j.kind,j.state,j.fence,j.error_code,
-        d.deleted_at,d.reason,d.command_id,
-        r.state AS reservation_state,
-        CASE WHEN r.state IN ('pending','running') THEN r.held_cu ELSE 0 END AS retained_micro_cu
-        FROM auth_worker_jobs j LEFT JOIN auth_worker_operation_deletions d USING(worker_id)
-        LEFT JOIN auth_reservations r ON r.reservation_id=j.reservation_id
-        WHERE j.worker_id=%s AND j.account_id=%s''',(worker_id,account_id)).fetchone()
-    if not row: auth_error(404,'operation_not_found')
-    result={k:str(v) if isinstance(v,UUID) else v.isoformat() if hasattr(v,'isoformat') else v for k,v in row.items()}
+def operation_view(c, account_id, worker_id, *, ready=None):
+    if ready is None:ready=schema_ready(c)
+    archived="d.deleted_at,d.reason,d.command_id" if ready else "NULL AS deleted_at,NULL AS reason,NULL AS command_id"
+    join=" LEFT JOIN auth_worker_operation_deletions d USING(worker_id)" if ready else ''
+    row=c.execute('SELECT j.*,'+archived+",r.state AS reservation_state,CASE WHEN r.state IN ('pending','running') THEN r.held_cu ELSE 0 END AS retained_micro_cu FROM auth_worker_jobs j"+join+' LEFT JOIN auth_reservations r ON r.reservation_id=j.reservation_id WHERE j.worker_id=%s AND j.account_id=%s',(worker_id,account_id)).fetchone()
+    if not row:auth_error(404,'operation_not_found')
+    public=('worker_id','external_id','run_id','kind','state','fence','error_code','created_at','deadline','lease_until','deleted_at','reason','command_id','reservation_state')
+    result={k:str(row[k]) if isinstance(row[k],UUID) else row[k].isoformat() if hasattr(row[k],'isoformat') else row[k] for k in public}
     result['deleted']=row['deleted_at'] is not None
-    result['retained_micro_cu']=str(row['retained_micro_cu'] or 0)
     result['hold_retained']=row['reservation_state'] in ('pending','running')
-    result['can_delete']=not result['deleted'] and row['kind'] in ('modeling','render') and row['state'] in ('queued','running','uncertain')
+    result['retained_micro_cu']=str(row['retained_micro_cu'] or 0)
+    slots=c.execute("SELECT COALESCE(max(units),0) AS n FROM auth_reservation_allocations WHERE reservation_id=%s AND metric='concurrency'",(row['reservation_id'],)).fetchone()['n'] if row['reservation_id'] and result['hold_retained'] else 0
+    result['retained_slots']=int(slots)
+    result['can_delete']=ready and not result['deleted'] and row['kind'] in ('modeling','render') and row['state'] in ('queued','running','uncertain')
+    result.update(context(c,row))
+    if result['deleted']:result['blocks_research_deletion']=False
     return result
 
 
 def operations_view(c, account_id, run_id=None):
-    ready=schema_ready(c)
+    schema=readiness(c);ready=schema['ready']
     exclusion='AND NOT EXISTS(SELECT 1 FROM auth_worker_operation_deletions d WHERE d.worker_id=j.worker_id)' if ready else ''
     query="FROM auth_worker_jobs j WHERE j.account_id=%s AND j.state IN ('queued','running','uncertain') "+exclusion
     params=(account_id,)
-    if run_id is not None:
-        query+=' AND j.run_id=%s';params+=(run_id,)
+    if run_id is not None:query+=' AND j.run_id=%s';params+=(run_id,)
     count=c.execute('SELECT count(*) AS n '+query,params).fetchone()['n']
     ids=c.execute('SELECT j.worker_id '+query+' ORDER BY j.created_at,j.worker_id LIMIT 50',params).fetchall()
+    jobs=[operation_view(c,account_id,r['worker_id'],ready=ready) for r in ids]
+    history=[];total=0
     if ready:
-        jobs=[operation_view(c,account_id,r['worker_id']) for r in ids]
         total=c.execute('SELECT count(*) AS n FROM auth_worker_operation_deletions WHERE account_id=%s',(account_id,)).fetchone()['n']
         archived=c.execute('SELECT worker_id FROM auth_worker_operation_deletions WHERE account_id=%s ORDER BY deleted_at DESC,worker_id LIMIT 50',(account_id,)).fetchall()
-        history=[operation_view(c,account_id,r['worker_id']) for r in archived]
-    else:
-        jobs=[{**dict(c.execute('SELECT worker_id,external_id,run_id,kind,state,fence,error_code FROM auth_worker_jobs WHERE worker_id=%s',(r['worker_id'],)).fetchone()),'can_delete':False} for r in ids]
-        jobs=[{k:str(v) if isinstance(v,UUID) else v for k,v in row.items()} for row in jobs]
-        history=[];total=0
-    return dict(jobs=jobs,jobs_total=count,deleted_operations=history,deleted_operations_total=total,operation_deletion_ready=ready)
+        history=[operation_view(c,account_id,r['worker_id'],ready=True) for r in archived]
+    return dict(jobs=jobs,jobs_total=count,deleted_operations=history,deleted_operations_total=total,operation_deletion_ready=ready,operation_schema=schema)
 
 
 class OperationAdminService(ResourceAdminService):

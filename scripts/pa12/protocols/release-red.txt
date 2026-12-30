@@ -1,0 +1,23 @@
+test_pending_schema_must_be_applied_and_verified_before_services_start (tests.unit.test_pgv13_release.OperationSchemaReleaseTests.test_pending_schema_must_be_applied_and_verified_before_services_start) ... FAIL
+test_schema_refusal_prevents_every_service_up (tests.unit.test_pgv13_release.OperationSchemaReleaseTests.test_schema_refusal_prevents_every_service_up) ... FAIL
+
+======================================================================
+FAIL: test_pending_schema_must_be_applied_and_verified_before_services_start (tests.unit.test_pgv13_release.OperationSchemaReleaseTests.test_pending_schema_must_be_applied_and_verified_before_services_start)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/CISStat-PA12/tests/unit/test_pgv13_release.py", line 206, in test_pending_schema_must_be_applied_and_verified_before_services_start
+    self.assertEqual(len(migration),1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_schema_refusal_prevents_every_service_up (tests.unit.test_pgv13_release.OperationSchemaReleaseTests.test_schema_refusal_prevents_every_service_up)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/CISStat-PA12/tests/unit/test_pgv13_release.py", line 223, in test_schema_refusal_prevents_every_service_up
+    self.assertFalse(any('up' in c for c in calls))
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.009s
+
+FAILED (failures=2)
