@@ -1,7 +1,7 @@
 """ARP-01 migration decision evidence on actual current PostgreSQL schema.
 
 The diagnostic fixture keeps legacy scope/receipt/lot guards. The repository's
-global migration head includes PA-07 workspaces and PA-11 worker removals.
+global migration head includes PA-07 workspaces, PA-11 removals and PA-13 decisions.
 """
 
 import os
@@ -30,7 +30,7 @@ class LegacySchemaDecisionTests(unittest.TestCase):
         numbers = [int(p.name[:4]) for p in migrations]
         self.assertEqual(
             max(numbers),
-            42,
+            43,
             "Re-review/reserve migration number when the chain changes",
         )
         self.assertEqual(
@@ -42,6 +42,11 @@ class LegacySchemaDecisionTests(unittest.TestCase):
             sorted(p.name for p in migrations if int(p.name[:4]) == 42),
             ["0042_admin_worker_deletions.sql"],
             "PA-11 reserves 0042 exclusively for immutable worker removals",
+        )
+        self.assertEqual(
+            sorted(p.name for p in migrations if int(p.name[:4]) == 43),
+            ["0043_admin_hold_decisions.sql"],
+            "PA-13 reserves 0043 exclusively for immutable hold decisions",
         )
         with self.store.transaction(readonly=True) as tx:
             c = tx.connection

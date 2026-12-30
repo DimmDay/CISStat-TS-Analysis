@@ -37,6 +37,8 @@ def documents():
         # PA-11 account-bound operation read/removal; the baseline stays exact.
         "api:GET:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}",
         "api:DELETE:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}",
+        # PA-13: explicitly reviewed administrative hold decision.
+        "api:POST:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}/hold-decision",
         )
     ]
     additions += [dict(id=f"page:{shell}:/admin/research", kind="page", method="GET", path="/admin/research") for shell in ("standalone", "embedded")]
@@ -44,6 +46,21 @@ def documents():
 
 
 class ReviewedRouteDelta(unittest.TestCase):
+    def test_pa13_hold_decision_is_mandatory_and_its_path_is_exact(self):
+        route = "api:POST:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}/hold-decision"
+        base, current = documents()
+        for change in ("missing", "renamed"):
+            mutated = copy.deepcopy(current)
+            entry = next(e for e in mutated["entries"] if e["id"] == route)
+            if change == "missing":
+                mutated["entries"].remove(entry)
+            else:
+                entry["id"] = route + "-unreviewed"
+                entry["path"] += "-unreviewed"
+            with self.subTest(change=change), self.assertRaises(AssertionError) as failure:
+                validate_changes(base, mutated)
+            self.assertIn(route, str(failure.exception))
+
     def test_exact_reviewed_additions_are_accepted(self):
         base, current = documents()
         self.assertEqual(

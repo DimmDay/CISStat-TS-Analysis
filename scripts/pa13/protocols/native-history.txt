@@ -1,0 +1,184 @@
+test_retained_queue_is_not_limited_to_latest_fifty_deletions (tests.integration.test_admin_hold_decisions.AdminHoldTests.test_retained_queue_is_not_limited_to_latest_fifty_deletions) ... INFO:apps.api.session_store:SessionStore: PostgresSessionStore initialized (durable)
+INFO:apps.api.research_runs:ResearchRunStore: Postgres backend selected
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:apps.api.artifact_store:ArtifactRegistry: Postgres backend selected
+INFO:apps.api.report_snapshot:SnapshotRegistry: Postgres backend selected
+INFO:apps.api.document_jobs:DocumentRegistry: Postgres backend selected
+INFO:apps.api.main:Startup: required-режим хранения -- фабрики проверены
+INFO:uvicorn.error:Storage warmup: primed (mode=required)
+INFO:apps.api.main:Startup: durable-слои прогреты (F-CERT-H1)
+INFO:apps.api.workers.bootstrap:Worker credential bootstrap: present
+INFO:apps.api.delivery_worker:Delivery worker: отключён CISSTAT_DELIVERY_WORKER_ENABLED
+INFO:apps.api.document_render_worker:Document render worker: отключён CISSTAT_DOCUMENT_RENDER_WORKER_ENABLED
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/login "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/enroll "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/auth/mfa/verify "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/lookup "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B71A290B action=write subject=d50b5b34-92c2-41b3-8144-2199cf7fd846 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B71A290B action=write subject=d50b5b34-92c2-41b3-8144-2199cf7fd846 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B71A290B action=write subject=d50b5b34-92c2-41b3-8144-2199cf7fd846 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B71A290B action=write subject=d50b5b34-92c2-41b3-8144-2199cf7fd846 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/internal/upload "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B71A290B action=read subject=d50b5b34-92c2-41b3-8144-2199cf7fd846 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B71A290B action=read subject=d50b5b34-92c2-41b3-8144-2199cf7fd846 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B71A290B action=read subject=d50b5b34-92c2-41b3-8144-2199cf7fd846 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B71A290B action=read subject=d50b5b34-92c2-41b3-8144-2199cf7fd846 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B71A290B action=write subject=d50b5b34-92c2-41b3-8144-2199cf7fd846 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/session/date-column "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B71A290B action=read subject=d50b5b34-92c2-41b3-8144-2199cf7fd846 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B71A290B action=read subject=d50b5b34-92c2-41b3-8144-2199cf7fd846 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B71A290B action=read subject=d50b5b34-92c2-41b3-8144-2199cf7fd846 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B71A290B action=read subject=d50b5b34-92c2-41b3-8144-2199cf7fd846 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B71A290B action=write subject=d50b5b34-92c2-41b3-8144-2199cf7fd846 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B71A290B action=write subject=d50b5b34-92c2-41b3-8144-2199cf7fd846 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B71A290B action=write subject=d50b5b34-92c2-41b3-8144-2199cf7fd846 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/session/dataset "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B71A290B action=read subject=d50b5b34-92c2-41b3-8144-2199cf7fd846 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B71A290B action=read subject=d50b5b34-92c2-41b3-8144-2199cf7fd846 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B71A290B action=read subject=d50b5b34-92c2-41b3-8144-2199cf7fd846 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B71A290B action=read subject=d50b5b34-92c2-41b3-8144-2199cf7fd846 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/progress/trace "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/allocations "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B71A290B action=write subject=d50b5b34-92c2-41b3-8144-2199cf7fd846 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B71A290B action=write subject=d50b5b34-92c2-41b3-8144-2199cf7fd846 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B71A290B action=write subject=d50b5b34-92c2-41b3-8144-2199cf7fd846 via=auth_session reason=account_member
+INFO:apps.api.identity:Run access: ALLOW run=RUN-B71A290B action=write subject=d50b5b34-92c2-41b3-8144-2199cf7fd846 via=auth_session reason=account_member
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/documentation/runs/RUN-B71A290B/visuals "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/3f3dc5dc-58ec-49f4-a2c0-29e47e402a2c "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/3f3dc5dc-58ec-49f4-a2c0-29e47e402a2c "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/allocations "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/d9fa2fd0-490c-411b-b1d7-a887246dd7c8 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/5db9e065-0584-434d-80ed-a00292b6c669 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/ba2f7b5d-ca64-4eac-934a-21667c070719 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/3e11a452-7e2c-458b-9951-42c2bc55ef66 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/65ab585a-6fb3-471e-8726-cb6ff6855f3c "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/004b95bc-2469-4ae0-bcb3-42555ab476fb "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/76ed5c32-df3c-4084-8233-d23d700d94da "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/30fd252c-c365-4019-b93d-ecb3a59a4905 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/32193945-049d-4501-aed8-1f4dd1276ae9 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/9ed91f20-c26e-4c50-9776-2bd8291683e5 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/9dcb7290-63b0-4972-98da-0b3e76fc36bf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/b9023a44-22a2-469d-9968-add7d26a3d13 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/f48be596-3ece-4d14-a436-d277ebac2095 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/8bbf0c81-ba6e-4691-aa9c-3373e7e18bbd "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/aa83c168-9e1c-4c6a-91fe-f33dc48f37f2 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/583f10a0-85fd-4c01-b4df-1ea1ed03a0cc "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/e73bc5c1-1256-4bcb-b2d7-165ca9226813 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/b28f8c08-8a84-45a2-8b66-81ff0b2b9c62 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/080b386c-8f51-44c8-be9d-59c81ad8cbbf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/f1887c3f-1e34-4f02-b5e5-913f855e9018 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/61a7f52a-fd41-47c0-9b6f-9c68d5043ee7 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/5b28a983-340e-4550-98c2-1764563d129a "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/843c1d9e-ea2f-44f4-9e74-fbd63b07ecc1 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/6e4f91a0-a09e-4022-bd55-7bdfbc736822 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/0cd5e514-426e-4d3e-b1f0-dba9a23b8f4c "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/221f3eda-50d6-44c3-8a07-2d709cf646d6 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/c93ff110-5c29-456c-9dd3-060ba7ccd8c5 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/71879c81-f4d6-443f-9b02-25fa3ec06b0a "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/d0455a55-bab9-436f-a5ff-b1b9b68f9c57 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/19fdde04-054e-4b75-9f6f-f38603c30e41 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/2e777eb5-5ab5-48a8-a86b-b8dbe4fd2c45 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/8fe9fd7f-a260-4055-8191-81f935739073 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/7f1f0195-d73c-4198-94a9-e9e552a4e5fb "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/ea721aba-7e82-4beb-8cbf-31a36622b662 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/ca36208f-bced-4e69-a75a-4b662efd5db0 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/59c99b80-e6db-4d6d-873a-fea104438527 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/46cf3f25-a642-4088-a8e0-8c559ced0621 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/3c2dd83f-929e-4a2f-9d05-2343e354f6d9 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/7520da57-9e58-44eb-a6ec-c59d9b358bf0 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/e34ebab4-7b3c-433d-9edb-5909842c87e5 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/1a61301c-de0c-469d-9af3-57ca9f3e2dc5 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/6cf3a103-7cce-479a-95e3-3d9dc33ea073 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/bbdbd0c5-9cc6-4b44-9f9d-6823f330f328 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/c0d4fbcf-0afd-40de-a5c5-99ba50e4e9c1 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/a0943d7c-5306-4214-b714-21669746f7c1 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/b734f1a5-45b1-457e-83f1-006abf5c6701 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/93b215ea-aa89-4c6e-8630-5f8cd3c744ea "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/7e7dd7c7-0eed-43ae-a3aa-5d1b25860a08 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/08736cc4-3616-42e4-89f7-e6b9b084007b "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/81eeb3db-2afc-4428-90be-a1d67a10ff44 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/auth/csrf "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe/operations/3f3dc5dc-58ec-49f4-a2c0-29e47e402a2c/hold-decision "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://datasetup.ru/v1/admin/resources/accounts/b88dac82-0e13-4655-8e93-3c147ebdfabe "HTTP/1.1 200 OK"
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 125.313s
+
+OK
+INFO:pgserver:Running commandline:
+['/workspace/scratch/58687b259a93/CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/pgserver/pginstall/bin/pg_ctl', '-D', '/workspace/scratch/58687b259a93/pa13-pg-i0z_rn24', '-w', '-m', 'fast', 'stop']
+with kwargs: `{}`
+INFO:pgserver:Successful postgres command ['/workspace/scratch/58687b259a93/CISStat-TS-Analysis/.venv/lib/python3.12/site-packages/pgserver/pginstall/bin/pg_ctl', '-D', '/workspace/scratch/58687b259a93/pa13-pg-i0z_rn24', '-w', '-m', 'fast', 'stop'] with kwargs: `{}`
+stdout:
+waiting for server to shut down.... done
+server stopped
+
+---
+stderr:
+
+---
+

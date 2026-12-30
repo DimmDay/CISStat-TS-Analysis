@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ResourceFailure, resourcesRequest, cu, diagnosticTime, type ResourceView } from '../lib/adminResources';
 import { commandKey } from '../lib/team';
 import { ResearchActionDialog } from './ResearchActionDialog';
+import { AdminHoldDecision } from './AdminHoldDecision';
 type Job=ResourceView['jobs'][number];
 type Receipt={deleted:boolean;hold_retained:boolean};
 const kinds:Record<string,string>={render:'Формирование документа',modeling:'Расчёт модели',delivery:'Служебная доставка событий и аудита'};
@@ -38,6 +39,7 @@ function OperationDetails({job:j}:{job:Job}){
  </div>;
 }
 export function AdminOperationList({view,refresh}:{view:ResourceView;refresh:()=>Promise<unknown>}) {
+ const [hold,setHold]=useState<Job|null>(null);
  const [selected,setSelected]=useState<Job|null>(null),[reason,setReason]=useState(''),[error,setError]=useState(''),[receipt,setReceipt]=useState<Receipt|null>(null),[unknown,setUnknown]=useState(false),[busy,setBusy]=useState(false),[relogin,setRelogin]=useState(false);
  const locked=useRef(false),live=useRef(true);
  useEffect(()=>{live.current=true;return()=>{live.current=false;};},[]);
@@ -83,7 +85,7 @@ export function AdminOperationList({view,refresh}:{view:ResourceView;refresh:()=
   <h2 className="text-lg font-semibold">Незавершённые операции</h2>
   {error&&!selected&&<p role="alert">{error}</p>}
   <p>Показано {jobs.length} из {view.jobs_total??view.jobs.length} операций{filter?" этого исследования":" аккаунта"}. Максимум 50 операций за один запрос. Исследование блокируют его расчётные операции.</p>
-  <p>Удаление снимает операцию из рабочего контура и запрещает публикацию её результата. Неподтверждённые удержания и аудит сохраняются до подтверждения остановки исполнителя.</p>
+  <p>Удаление снимает операцию из рабочего контура и запрещает публикацию её результата. Удержания сохраняются до подтверждения остановки или отдельного решения администратора с принятием риска.</p>
   {filter&&<p className="break-all">Фильтр исследования: {filter}. <button disabled={busy} onClick={()=>void clearFilter()}>Показать все операции</button></p>}
   {view.operation_deletion_ready===false&&<p role="alert">{schemaMessages[view.operation_schema?.code??'migration_not_applied']??'Готовность удаления не подтверждена. Требуется обслуживание сервера.'}</p>}
   <button disabled={busy} onClick={async()=>{if(locked.current)return;locked.current=true;setBusy(true);setError('');try{await refresh();}catch{if(live.current)setError('Не удалось обновить состояние операций.');}finally{locked.current=false;if(live.current)setBusy(false);}}}>Обновить состояние операций</button>
@@ -93,12 +95,22 @@ export function AdminOperationList({view,refresh}:{view:ResourceView;refresh:()=
    {j.state==='uncertain'&&<p>Остановка исполнителя ещё не подтверждена; резерв сохраняется.</p>}
    {j.kind==='delivery'?<p>Служебная доставка событий и аудита управляется автоматически; удаление исследования она не блокирует.</p>:<button className="rounded border px-3 py-2" disabled={busy||!j.can_delete||!view.operation_deletion_ready||!Number.isSafeInteger(j.fence)} onClick={()=>open(j)}>Удалить операцию</button>}
   </li>)}</ul>
+  {!!view.retained_operations?.length&&<div className="space-y-2"><h3 className="font-semibold">Удержания, требующие решения</h3>
+   <p>Показано {view.retained_operations.length} из {view.retained_operations_total??view.retained_operations.length}. Сначала самые старые; после закрытия появятся следующие. Время истекло — это не доказательство остановки. Можно сохранить удержание, дождаться подтверждения исполнителя или закрыть его с принятием риска.</p>
+   {view.hold_schema?.ready===false&&<p role="alert">Закрытие удержаний недоступно: миграция 0043, состояние «{view.hold_schema.code}». Требуется обслуживание сервера.</p>}
+   {view.retained_operations.map(j=><div key={j.worker_id} className="rounded border p-3 break-all">
+    <OperationDetails job={j}/><p>Операция удалена: {diagnosticTime(j.deleted_at??null)} · {j.reason}</p>
+    <button className="rounded border px-3 py-2" disabled={busy||!j.can_close_hold||!Number.isSafeInteger(j.fence)||!Number.isSafeInteger(j.reservation_version)} onClick={()=>setHold(j)}>Закрыть удержание</button>
+   </div>)}
+  </div>}
   {!!view.deleted_operations?.length&&<div className="space-y-2"><h3 className="font-semibold">Удалённые из рабочего контура операции</h3>
-   <p>Показано {view.deleted_operations.length} из {view.deleted_operations_total??view.deleted_operations.length}; максимум 50. Резервы остаются в общих бюджетах аккаунта.</p>
-   {view.deleted_operations.map(j=><div key={j.worker_id} className="rounded border p-3 break-all">
+   <p>Показано {view.deleted_operations.length} из {view.deleted_operations_total??view.deleted_operations.length}; максимум 50. Текущие удержания показаны отдельно; история решений сохраняется.</p>
+   {view.deleted_operations.filter(j=>!view.retained_operations?.some(r=>r.worker_id===j.worker_id)).map(j=><div key={j.worker_id} className="rounded border p-3 break-all">
     <OperationDetails job={j}/><p>Удалена из контура: {diagnosticTime(j.deleted_at??null)} · {j.reason}</p>
     <p>{j.hold_retained?`Неподтверждённые удержания сохраняются; CU: ${cu(j.retained_micro_cu??'0')}.`:'Неподтверждённых удержаний нет.'}</p>
+    {j.hold_decision&&<p>Удержание закрыто администратором: {diagnosticTime(j.hold_decision.closed_at)} · {j.hold_decision.reason}. Расход CU: {cu(j.hold_decision.charged_micro_cu)}. Освобождено слотов: {j.hold_decision.released_slots}. Физическая остановка не подтверждена.</p>}
    </div>)}</div>}
+  {hold&&<AdminHoldDecision key={view.account.account_id+hold.worker_id} job={hold} accountId={view.account.account_id} refresh={refresh} onClose={()=>setHold(null)}><OperationDetails job={hold}/></AdminHoldDecision>}
   {selected&&<ResearchActionDialog title="Удалить операцию" onCancel={()=>{if(!locked.current)setSelected(null);}}>
    <OperationDetails job={selected}/>
    <p>Неподтверждённые удержания сохранятся. Аудит и сведения об операции останутся. Поздний результат не будет опубликован.</p>

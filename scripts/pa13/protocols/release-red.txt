@@ -1,0 +1,15 @@
+test_only_0042_readiness_cannot_start_a_release_requiring_0043 (tests.unit.test_pgv13_release.OperationSchemaReleaseTests.test_only_0042_readiness_cannot_start_a_release_requiring_0043) ... FAIL
+
+======================================================================
+FAIL: test_only_0042_readiness_cannot_start_a_release_requiring_0043 (tests.unit.test_pgv13_release.OperationSchemaReleaseTests.test_only_0042_readiness_cannot_start_a_release_requiring_0043)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/58687b259a93/CISStat-PA13/tests/unit/test_pgv13_release.py", line 199, in test_only_0042_readiness_cannot_start_a_release_requiring_0043
+    with self.assertRaises(ValueError):probe(['compose'],lambda _:json.dumps(only_old),apply=True)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

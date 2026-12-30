@@ -3957,6 +3957,10 @@ export const ACCESS_REGISTRY: AccessRegistryDTO = {
     "api:DELETE:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}": {
       "operation_id": "account.resources.admin",
       "programmatic_api": false
+    },
+    "api:POST:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}/hold-decision": {
+      "operation_id": "account.resources.admin",
+      "programmatic_api": false
     }
   }
 };

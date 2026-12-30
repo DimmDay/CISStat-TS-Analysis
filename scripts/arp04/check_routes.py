@@ -27,6 +27,8 @@ PA02_READ = (
     # PA-11: reviewed account-bound administrative computation removal.
     "api:GET:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}",
     "api:DELETE:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}",
+    # PA-13: reviewed, explicit administrative hold decision.
+    "api:POST:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}/hold-decision",
 )
 FIELDS = (
     "policy",

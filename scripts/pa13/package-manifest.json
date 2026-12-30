@@ -1,0 +1,465 @@
+{
+  "schema": "cisstat.task-patch/2",
+  "task": "PA-13 administrative hold decisions",
+  "base_commit": "0d11c68af581b61f3b543f0ec99761a3e9762845",
+  "base_tree": "54561eacad4014cab610390faf895a7d20f377db",
+  "full_replacement_bundle": false,
+  "manifest_excludes_itself": true,
+  "journal": {
+    "path": "worklog/worklog16.md",
+    "included": false,
+    "append_helper": "scripts/pa13/append_worklog.py"
+  },
+  "files": [
+    {
+      "path": "apps/api/access_registry.v1.json",
+      "previous_sha256": "d3dbdc7711b9126dd19633def83d3827d08f3006791c83473608029057fdb8c5",
+      "sha256": "55de8e7a45636b5de76c55d7068595c69938a6f251574c138a35030ae126e5b3",
+      "bytes": 99735
+    },
+    {
+      "path": "apps/api/authentication/context.py",
+      "previous_sha256": "6a562ae6a5bf3c092fd72915b802450a48e1dea803da5faffcca2c1c520428ce",
+      "sha256": "29ce10358d4b674043d0825533393eae9e0e55ccc59065985b2bf213c892dff4",
+      "bytes": 38139
+    },
+    {
+      "path": "apps/api/billing/hold_admin.py",
+      "previous_sha256": null,
+      "sha256": "ed67f1cf7c34f887b72465db39fcd3e15ff7fae64be784bac82af5fbfac90314",
+      "bytes": 6414
+    },
+    {
+      "path": "apps/api/billing/hold_migrations.py",
+      "previous_sha256": null,
+      "sha256": "5b1b6476fd6ee3631b1ffd74846cd62b63c587cdb15525356f16fe12ed6fd3a6",
+      "bytes": 2525
+    },
+    {
+      "path": "apps/api/billing/operation_admin.py",
+      "previous_sha256": "e2ef515b449b37dc6841a20a3e41ee52b1695854604835fef1471f00be2b4ca4",
+      "sha256": "e0979375588276d8f6aac8a5450761517c77caaa9e72830f9af5ef1eb021a0fb",
+      "bytes": 10438
+    },
+    {
+      "path": "apps/api/billing/resource_contract.py",
+      "previous_sha256": "0d96b28fdb96cd1f66dc11f5b420b356ebb82c0c9ed5f0bc0afa8a4638b1b67e",
+      "sha256": "bdb8648dc114e05ab2e947976cf972e8acc8ed46c030a25aba503cd5b312d410",
+      "bytes": 2304
+    },
+    {
+      "path": "apps/api/migrations/0043_admin_hold_decisions.sql",
+      "previous_sha256": null,
+      "sha256": "6ed0816eba0c6b41b9e172a0a31fb6b015aca455a6a7e9b30bd6513131282bb4",
+      "bytes": 3330
+    },
+    {
+      "path": "apps/api/routers/admin_resources.py",
+      "previous_sha256": "5900006511f46fac763a874d9592967ea9417887e9f5f29e740ea617cf8f0b19",
+      "sha256": "e673f798085d073c19de205479315f5af6b61acd598e94dd37e2e27583c9f9e9",
+      "bytes": 6424
+    },
+    {
+      "path": "docs/arp08/contract-baseline.json",
+      "previous_sha256": "f8509d9a04baf7454153cfb17dbfffd78a5033c249bfeac8ff7d12b2a8db0530",
+      "sha256": "eb9f523ca816eca2f2417a5ea9d3df8bdd06e1dfa710af022c18fedf8a7ae4a1",
+      "bytes": 73394
+    },
+    {
+      "path": "docs/auth00/inventory.json",
+      "previous_sha256": "6664c0920c6b4e1f1a06379461c34272f3869e33f722177a6a1370ac003e88f7",
+      "sha256": "ecdcb78cc2ed5ae7eda79ec8bf08ed65997f3d96c2d25b7882a5f9dcc1b5cb65",
+      "bytes": 823899
+    },
+    {
+      "path": "docs/auth00/inventory.md",
+      "previous_sha256": "c46006a26441925124a72e9355d01cf051bc23af015a42103fceb2b4ea17478e",
+      "sha256": "d2bb569fb49365badf9833d360c7ad3a9ccf9c09d3d43f7a39fe7b3046698d65",
+      "bytes": 159262
+    },
+    {
+      "path": "docs/auth00/policy_review.json",
+      "previous_sha256": "a7bf60b079493626bdf50b6dbec59658c333928b317c9048ece8ede13b138c2a",
+      "sha256": "fba66c373fbd8bc04e674456c82b24b3d0bb430a24f56ab7e9f70e8d3077c432",
+      "bytes": 385364
+    },
+    {
+      "path": "docs/auth01/openapi.json",
+      "previous_sha256": "73fed4e2e36fb3755c6ad06f084e876430af6d3e4b6bab5c89da4a5eefb6f205",
+      "sha256": "6c5dd13d0b931d9f6c902e97cb93098e5896c6dad9efa1d2611943fa40748e84",
+      "bytes": 206834
+    },
+    {
+      "path": "docs/pa13/README.md",
+      "previous_sha256": null,
+      "sha256": "66866bfd6bd396555c7d44f39531d6ca543a7674660098a679dbd5f900617fcc",
+      "bytes": 2950
+    },
+    {
+      "path": "docs/pa13/contract-extension.json",
+      "previous_sha256": null,
+      "sha256": "29eb072c2e8eb557ebdf04dc3242a107d2ef64c0801ffdbe730aa303b52670ec",
+      "bytes": 5978
+    },
+    {
+      "path": "docs/pa13/design.md",
+      "previous_sha256": null,
+      "sha256": "e59824aeca5e71e75ab2fee2326ef486719a2e72b596108d19108aa2392928e3",
+      "bytes": 6689
+    },
+    {
+      "path": "docs/pa13/validation.md",
+      "previous_sha256": null,
+      "sha256": "aefbcf011ba7139b6dc71be18a46afe94daef91a9f8d34988d14b9e7498b9247",
+      "bytes": 5334
+    },
+    {
+      "path": "docs/pa13/vm-release.md",
+      "previous_sha256": null,
+      "sha256": "3a1ee7a56cfefe999027587ebe334966dc723d4bd451497a256bb6538d234154",
+      "bytes": 30522
+    },
+    {
+      "path": "docs/pa13/worklog16_entry.md",
+      "previous_sha256": null,
+      "sha256": "28b66027b88c893481d245c39730ca3392e948e5b18d38337be896ddd00bb3d8",
+      "bytes": 2479
+    },
+    {
+      "path": "packages/ui/components/AdminHoldDecision.test.tsx",
+      "previous_sha256": null,
+      "sha256": "3f3d50e28c3bdfb5beda2fdc53c36aaa4d556542d857eda8f35a77f235f3ac91",
+      "bytes": 5207
+    },
+    {
+      "path": "packages/ui/components/AdminHoldDecision.tsx",
+      "previous_sha256": null,
+      "sha256": "5040c1a975d5614602c07b6e5de13286caef44ec3b2a6942d2a52dd2a71c6fab",
+      "bytes": 7100
+    },
+    {
+      "path": "packages/ui/components/AdminOperationList.test.tsx",
+      "previous_sha256": "015cd3b07e8d9aa29f406de9c25d6d0e20d5e2d546290b97eaea76f8c8c8ebb4",
+      "sha256": "37efbb4d687a31043f7f432d8854d4571c999dc3d6c61ec60de1c08d21117b87",
+      "bytes": 7616
+    },
+    {
+      "path": "packages/ui/components/AdminOperationList.tsx",
+      "previous_sha256": "6262fd8b7eb7829aefb3065fab3c66bb9b35db4b3e3b5bb54730eaf368e7dfa0",
+      "sha256": "d945c91632678ec1b70136540222dc536d2f43332ccb23af8330332ec686662b",
+      "bytes": 15491
+    },
+    {
+      "path": "packages/ui/lib/access-contract.generated.ts",
+      "previous_sha256": "cb6de6455abdf8bef9e05a73f4b6423f8722177b6f0664f8f59ebb40dc6b971d",
+      "sha256": "a5f0d38d7bb304355b7ef655e79d0bdbb6533282e583d83f8fae8dfe6d2905b5",
+      "bytes": 138862
+    },
+    {
+      "path": "packages/ui/lib/adminResources.ts",
+      "previous_sha256": "76d6a715fe3fe0bfe69526a7aa382ab696b2448cc91d49f5a21e80bdfbf9396e",
+      "sha256": "0c0381ed7e79e687cf88aecad368e62bab210c985aeb0f82879d68346060af28",
+      "bytes": 14630
+    },
+    {
+      "path": "packages/ui/server/proxy-routes.generated.json",
+      "previous_sha256": "cba73c401ed96fc5b13435ff600fd90d2c12cd3151f514557c4cd62267af90ea",
+      "sha256": "60e11c68af03be1d3cfe9986b914bf1be063138c16102b67826b7e57667bfc2a",
+      "bytes": 24398
+    },
+    {
+      "path": "regular_release/08_december_2026.md",
+      "previous_sha256": "15a4f1d47fd054ba3eac4bda7f1b414a145cbc15dede38a7e006d1e9272d26dd",
+      "sha256": "85af3c318d1cd179f462db91f862e18250f0b74021c04548339928e4d633874e",
+      "bytes": 39749
+    },
+    {
+      "path": "scripts/admin_resources/check_routes.py",
+      "previous_sha256": "128b08a20f890bb4efa9716a79fba2a3d351dac53ff58641f404b96513ee3523",
+      "sha256": "2f6ba411d4c87781bb370c77f149c7e5060b138a5abb08d966acb26bc58fe808",
+      "bytes": 3051
+    },
+    {
+      "path": "scripts/admin_resources/verify_postgres.py",
+      "previous_sha256": "9c5fd0bc1a67d645f182990044e19a6e1e5bb3d280d0cf824327125b87efb24a",
+      "sha256": "1008721c282cbc15e1fdd3678133092ac3cd809ee121e0e2126d36cad1f7605a",
+      "bytes": 1509
+    },
+    {
+      "path": "scripts/arp04/check_routes.py",
+      "previous_sha256": "fc3c677619c74c22b4f17424f69bf7251fba82d53196c6c26281a91d41c935ec",
+      "sha256": "0ee31afcd8b06e4e3a65783b31975499e53228dba52dad8272ca521adaf69f86",
+      "bytes": 2757
+    },
+    {
+      "path": "scripts/arp05/check_routes.py",
+      "previous_sha256": "69d4b4a90a61e93b540f5f525845db66014a7ba8e8dc553246f3b47223b89c85",
+      "sha256": "663445657792465d4817d2a5a3474e89aab12a84495d68baa361442b85b3de2d",
+      "bytes": 2572
+    },
+    {
+      "path": "scripts/local_gates.md",
+      "previous_sha256": "86f5e29de02849d2da2f25e1aa5f36b78200dc8ff5bc205d96dc611b100c678f",
+      "sha256": "1a036438aefc7ce5449a3e9f6ab9f8e1d0e267668e61cde0a38efb0b55860e54",
+      "bytes": 191439
+    },
+    {
+      "path": "scripts/pa12/operation_schema.py",
+      "previous_sha256": "ac2de7abd19bb39eb363946abbb2b2bfff08fd758e103ca2c8f83b2ebf8a8c2e",
+      "sha256": "2b3ba528702644fec016834ba5efd750a94203191550ccdaa5124a56e4b6531a",
+      "bytes": 2943
+    },
+    {
+      "path": "scripts/pa13/append_worklog.py",
+      "previous_sha256": null,
+      "sha256": "53f7f4f73eaae88fc9c8fbe17c3ac37891eb20e08568e3cfb8119d1e0661c6d7",
+      "bytes": 1226
+    },
+    {
+      "path": "scripts/pa13/files.txt",
+      "previous_sha256": null,
+      "sha256": "5d4d4732b3e6087313f78624bfcff2260d8c335f62c025e39e2dd34ca687c438",
+      "bytes": 2805
+    },
+    {
+      "path": "scripts/pa13/migrate_vm.py",
+      "previous_sha256": null,
+      "sha256": "87e3edfd157917b3352bf4908ca587ca7d4cb4ba993fe0113fe02991718758fd",
+      "bytes": 1649
+    },
+    {
+      "path": "scripts/pa13/protocols/auth00-final.txt",
+      "previous_sha256": null,
+      "sha256": "3dac2df4f266a3d7624ad403c698da6875c2652f14d7b2f64557e30557246eae",
+      "bytes": 352
+    },
+    {
+      "path": "scripts/pa13/protocols/browser.json",
+      "previous_sha256": null,
+      "sha256": "f1204dcc703aae50f13ccb47ed5e858166073681e8cfe8d356e3d5d8b6ce734e",
+      "bytes": 2396
+    },
+    {
+      "path": "scripts/pa13/protocols/browser.txt",
+      "previous_sha256": null,
+      "sha256": "5dbb91611ce2cdfb67edbada8be411666e2659eba9cf23ce6bd20e0957a83485",
+      "bytes": 2241
+    },
+    {
+      "path": "scripts/pa13/protocols/builds.txt",
+      "previous_sha256": null,
+      "sha256": "a92ff5a24fd009f7aeb890ff2b6c390b51198d4e5959d42520f43385b23004b7",
+      "bytes": 14045
+    },
+    {
+      "path": "scripts/pa13/protocols/contracts-green.txt",
+      "previous_sha256": null,
+      "sha256": "d65bc787adef3cc0f614e834ee9ca147a9fd42f149d759145a34f7de53b53cae",
+      "bytes": 7837
+    },
+    {
+      "path": "scripts/pa13/protocols/gates-recheck.txt",
+      "previous_sha256": null,
+      "sha256": "20fd50deb762376679b65bcec4d72c63c5710dd662fb880f43be5f2bf94aea30",
+      "bytes": 52910
+    },
+    {
+      "path": "scripts/pa13/protocols/gates.txt",
+      "previous_sha256": null,
+      "sha256": "111a29abbb6977ccbc24b19acda090a20836b0d9e2efaacee38c8ccb3c1f898b",
+      "bytes": 750
+    },
+    {
+      "path": "scripts/pa13/protocols/gates/admin-resources.txt",
+      "previous_sha256": null,
+      "sha256": "82b168fd16e034598d4dd3e357f1f885bc9709db9f850ca33a2bebbf0fc97b88",
+      "bytes": 20780
+    },
+    {
+      "path": "scripts/pa13/protocols/gates/auth00.txt",
+      "previous_sha256": null,
+      "sha256": "e7df91734c254b689ca29486c0a33b183b378f06d92ba6ff0f5076c198925aa6",
+      "bytes": 12103
+    },
+    {
+      "path": "scripts/pa13/protocols/gates/auth01.txt",
+      "previous_sha256": null,
+      "sha256": "b9c8c8f2998e6eea990f1b3dd642774b5b103f402d9c51c9fe4c2d821a722e1a",
+      "bytes": 13700
+    },
+    {
+      "path": "scripts/pa13/protocols/gates/auth06.txt",
+      "previous_sha256": null,
+      "sha256": "2378ec8fb056f55ebd63fbebbb91f61f08eca8f71ef0568caf3ef8fcef4c3b96",
+      "bytes": 1771
+    },
+    {
+      "path": "scripts/pa13/protocols/gates/auth11.txt",
+      "previous_sha256": null,
+      "sha256": "b2a2be12011c27cfe76566066dda945a73b3301973d24c537e676a2e85a4ce19",
+      "bytes": 1982
+    },
+    {
+      "path": "scripts/pa13/protocols/gates/auth19.txt",
+      "previous_sha256": null,
+      "sha256": "8dff202a6082ce0b1e52ae31e56a094a3f3029154f3f9d4e50fba0328b55b43f",
+      "bytes": 18631
+    },
+    {
+      "path": "scripts/pa13/protocols/gates/personal-account.txt",
+      "previous_sha256": null,
+      "sha256": "e697f2f4fd584adf9da8573533adc45e376f57a2a9b594766fff36a4d6e280e8",
+      "bytes": 38604
+    },
+    {
+      "path": "scripts/pa13/protocols/gates/pgv-png-overflow.txt",
+      "previous_sha256": null,
+      "sha256": "109107cd8c4203c3aca9e5caf9cb9038ee3958bee178b2a56acf5c43acf6e57f",
+      "bytes": 5731
+    },
+    {
+      "path": "scripts/pa13/protocols/jest.txt",
+      "previous_sha256": null,
+      "sha256": "ee9c16669c851c83c6d1c7f75020be2335a53388425a37d9ce90a1c4bff2fc50",
+      "bytes": 2767
+    },
+    {
+      "path": "scripts/pa13/protocols/native-full.txt",
+      "previous_sha256": null,
+      "sha256": "ec190d8af0e3824a598ecec8dd45565503e2ff6a2d9667976ca1fd95d40c0a6b",
+      "bytes": 528602
+    },
+    {
+      "path": "scripts/pa13/protocols/native-gate-contracts.txt",
+      "previous_sha256": null,
+      "sha256": "76284433fcd17a5f1cf4fb2081b75a568e843cdc64e6c3360f40a60c2e15ee4c",
+      "bytes": 2049
+    },
+    {
+      "path": "scripts/pa13/protocols/native-green.txt",
+      "previous_sha256": null,
+      "sha256": "c0091b93147e48aebc41bb61f9f07b3247e95ebf000ab3d8cfd58bc20193eb43",
+      "bytes": 100090
+    },
+    {
+      "path": "scripts/pa13/protocols/native-history.txt",
+      "previous_sha256": null,
+      "sha256": "9b3fcbb20421aa7ac80e6d313eb4f83be560a242e03ef09cf9d8d8b7d47730bd",
+      "bytes": 21894
+    },
+    {
+      "path": "scripts/pa13/protocols/native-red.txt",
+      "previous_sha256": null,
+      "sha256": "51509684308ef231ac84eca9b62acb0600ca8dcc287aa43e3f1af36f44a2ffb7",
+      "bytes": 6789
+    },
+    {
+      "path": "scripts/pa13/protocols/native-schema-final.txt",
+      "previous_sha256": null,
+      "sha256": "2b1e68bf23561c86a6169c97d5443f258f3dcbebda2f67369ecf4d5cb2ea813e",
+      "bytes": 522
+    },
+    {
+      "path": "scripts/pa13/protocols/release-green.txt",
+      "previous_sha256": null,
+      "sha256": "67ed9556428ea7392674ba35cdffe8b8e1acff33843515f69403a114ff8c70a4",
+      "bytes": 4127
+    },
+    {
+      "path": "scripts/pa13/protocols/release-red.txt",
+      "previous_sha256": null,
+      "sha256": "818edce1e0a6bfa32a250670539ba8f5a71d1417f801bd512ebf7bbef01dad2a",
+      "bytes": 1019
+    },
+    {
+      "path": "scripts/pa13/protocols/source-pin.json",
+      "previous_sha256": null,
+      "sha256": "59fed103e85cc95d6d7608cda07f77d58097b47a83d8e8f6ce8f3d8fb76924af",
+      "bytes": 316
+    },
+    {
+      "path": "scripts/pa13/protocols/summary.json",
+      "previous_sha256": null,
+      "sha256": "5d0c9eafc34a7a932122fad649b19dc44b8f6f99fe848857b1522debefc9ac03",
+      "bytes": 1877
+    },
+    {
+      "path": "scripts/pa13/protocols/typecheck-renderer.txt",
+      "previous_sha256": null,
+      "sha256": "a7fbcf4844337b5e9fad9dfa8d739a0f3f8dad73ede6de06f333a4931d76aa67",
+      "bytes": 2535
+    },
+    {
+      "path": "scripts/pa13/protocols/ui-green.txt",
+      "previous_sha256": null,
+      "sha256": "9a1765ced7e615934bd8f7c66b283f1b17b9134207da79bbbf8236d92f8b2170",
+      "bytes": 460
+    },
+    {
+      "path": "scripts/pa13/protocols/ui-red.txt",
+      "previous_sha256": null,
+      "sha256": "b41a3139638eac4da3bebff292bd9aa1281f159ad7b67a90d9b8b5859ead199b",
+      "bytes": 8526
+    },
+    {
+      "path": "scripts/pa13/run_postgres.py",
+      "previous_sha256": null,
+      "sha256": "90e004b20719089b720c2852e57395e20affd767c543546d02e89361eccccd7d",
+      "bytes": 2464
+    },
+    {
+      "path": "scripts/pa13/verify_ui.cjs",
+      "previous_sha256": null,
+      "sha256": "17b153082d83bd026718ed807d75dc59f0be2d8646eb29bc4b4efc7e727f556c",
+      "bytes": 11404
+    },
+    {
+      "path": "scripts/pgv_png_overflow/check_routes.py",
+      "previous_sha256": "b8bce8357aed0f93713a6052aa6c99966963f905fe1e2dfe80f22dc3f0080cd6",
+      "sha256": "82b855a19a10124014f6283e83736e9646a6c9d803b93880354ca1796ab78996",
+      "bytes": 3307
+    },
+    {
+      "path": "tests/integration/test_admin_hold_decisions.py",
+      "previous_sha256": null,
+      "sha256": "81644cb632d56f6937fbd40f2f0ad50216335c0e247034567dcc14c652a066eb",
+      "bytes": 16868
+    },
+    {
+      "path": "tests/integration/test_arp01_schema_constraints.py",
+      "previous_sha256": "34963a75281af82a46adaffd796f5f79654be17274a234dc6e605f93733c0ed3",
+      "sha256": "92b2fe37573a34b02a6764f035453a4738189fc68c60beab8689f0138ce45282",
+      "bytes": 4674
+    },
+    {
+      "path": "tests/unit/test_admin_resources_gates.py",
+      "previous_sha256": "227376957a4db449c5f923c2fad683e3496ac999bb286b7b5c231d861f7b83bd",
+      "sha256": "32e4086deb28d65ddb72df097ec6bbd3ec86866e6b140f8ce117233d7cc8a6c4",
+      "bytes": 1523
+    },
+    {
+      "path": "tests/unit/test_arp00_diagnostics.py",
+      "previous_sha256": "e1121daed7b971175843912056e6ccd535b81651c847a40d548f80abdedb1a02",
+      "sha256": "789b6ea2dd0381794f960b2d2eaf83b977f9a137ef3bda72be6fe2c0141e7b8b",
+      "bytes": 5598
+    },
+    {
+      "path": "tests/unit/test_auth19_pa02_http.py",
+      "previous_sha256": "8a684152a2170348c5cf644b925dea7cca247a45b83468ed3bd772aa24b4346d",
+      "sha256": "89c22e044863dc13971d35664bedffcd5fb2448aaeba6d00aebe59424539e248",
+      "bytes": 14248
+    },
+    {
+      "path": "tests/unit/test_auth19_pa08_admin.py",
+      "previous_sha256": "5e1e3e9128f10a5b0029eba9ef65e7fd427eeeef42ee4d6b825e2ae4907cefa1",
+      "sha256": "14bf5a2838a4d78fdaeae57d878fcc1a6957aeee57bdcede06dc6e10a60da3e4",
+      "bytes": 9616
+    },
+    {
+      "path": "tests/unit/test_pgv13_release.py",
+      "previous_sha256": "5e520d2d2c2ee420e79bddf9c8aa39ac71628d5abb4dd60bb960a4af346e8dbd",
+      "sha256": "43b1f8fd81d8d9bc96cc46afb9850560d038f9ae83b325ed0f676ae3beff1f79",
+      "bytes": 17213
+    }
+  ]
+}

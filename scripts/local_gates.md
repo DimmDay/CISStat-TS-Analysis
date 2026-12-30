@@ -1,3 +1,19 @@
+# PA-13 — решения по удержаниям (30.12.2026)
+
+База 0d11c68. Один новый named ADMIN/MFA POST hold-decision и аддитивная0043;
+обновлены AUTH00/01/proxy/ARP08 и отдельный PA13 review без переписывания frozen PA08/11/12.
+Native admin-resources-postgres обязательно включает test_admin_hold_decisions.py:
+CU0, release/charge/accrued floor, CAS/replay/concurrency, audit rollback,
+late result/stop и immutable receipt. Локальный helper scripts/pa13/run_postgres.py --full
+создаёт disposable loopback PG; production DSN ему не передаётся.
+Полные штатные гейты сохраняются. Профиль: admin-resources, auth19, auth06,
+auth01, auth00, pgv-png-overflow, personal-account, jest. Сборки обеих оболочек,
+затем scripts/pa13/verify_ui.cjs (fixture browser; native отдельно).
+Журнал — python scripts/pa13/append_worklog.py. После review staging manifest
+scripts/pa13/files.txt и отдельно worklog/worklog16.md; AUTH00 INDEX до commit,
+--auth00-target head после. Новые API/web и обязательная0043 внутри coherent
+release по docs/pa13/vm-release.md. Автоматического release/Actions агент не делает.
+
 # PA-10 — подтверждение удаления и обновления списка (29.12.2026)
 
 База a936b7fd2438f6352787fffad7a64a9ab5afc407. DELETE200 подтверждает

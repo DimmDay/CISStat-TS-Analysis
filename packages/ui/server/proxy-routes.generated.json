@@ -613,6 +613,10 @@
   },
   {
     "method": "POST",
+    "path": "/v1/admin/resources/accounts/{account_id}/operations/{worker_id}/hold-decision"
+  },
+  {
+    "method": "POST",
     "path": "/v1/admin/resources/diagnostics"
   },
   {

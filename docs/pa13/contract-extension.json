@@ -1,0 +1,134 @@
+{
+  "schema": "pa13.reviewed-extension/1",
+  "base_commit": "0d11c68af581b61f3b543f0ec99761a3e9762845",
+  "entries": {
+    "api:POST:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}/hold-decision": {
+      "kind": "api",
+      "method": "POST",
+      "path": "/v1/admin/resources/accounts/{account_id}/operations/{worker_id}/hold-decision",
+      "operation": "apps.api.routers.admin_resources:decide_hold",
+      "evidence": [
+        {
+          "source": "apps/api/routers/admin_resources.py",
+          "line": 149,
+          "symbol": "decide_hold"
+        },
+        {
+          "source": "apps/api/main.py",
+          "line": 280,
+          "symbol": "include_router"
+        }
+      ],
+      "dependencies": [
+        "named_resource_admin"
+      ],
+      "direct_guard_mentions": [
+        "HoldAdminService(getattr(request.app.state, 'auth_access_store', None)).decide",
+        "auth_cookie",
+        "auth_error"
+      ],
+      "id": "api:POST:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}/hold-decision",
+      "discovery": "automatic",
+      "policy": "admin.resources",
+      "stage": "platform",
+      "stage_namespace": "service",
+      "resource": "Account-bound closure of retained worker reservation by explicit administrative risk acceptance; source-aware CU settlement and logical slot release",
+      "effects": [
+        "write"
+      ],
+      "canonical_operation": "api:POST:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}/hold-decision",
+      "admission": "named personal ADMIN auth_session; fresh MFA/Origin/CSRF; account binding; archived computation only; worker fence + reservation version CAS; mandatory reason, strict risk acceptance, idempotency and immutable audit; no stop proof fabricated"
+    },
+    "storage:admin.resources.0043": {
+      "id": "storage:admin.resources.0043",
+      "kind": "storage",
+      "method": "INTERNAL",
+      "path": "Explicit additive immutable administrative computation removal",
+      "operation": "storage:admin.resources.0043",
+      "evidence": [
+        {
+          "source": "apps/api/migrations/0043_admin_hold_decisions.sql",
+          "line": 2,
+          "symbol": "0043_admin_hold_decisions"
+        }
+      ],
+      "discovery": "manual-reviewed",
+      "policy": "admin.resources",
+      "stage": "platform",
+      "stage_namespace": "service",
+      "resource": "Immutable administrative hold decisions linked to worker removal, reservation, actor and command receipt",
+      "effects": [
+        "write"
+      ],
+      "canonical_operation": "storage:admin.resources.0043",
+      "admission": "reviewed additive migration 0043 in pinned new API after publishers stop; atomic named-admin risk decision, additive usage/wallet postings; immutable guard; no audit deletion"
+    }
+  },
+  "replaced_entries": {
+    "internal_operation:pgv13.coordinated_release": {
+      "before": {
+        "id": "internal_operation:pgv13.coordinated_release",
+        "kind": "internal_operation",
+        "method": "CLI",
+        "path": "build/capture/prepare-ipc/check/apply/rollback, OS Docker access",
+        "operation": "pgv13.release",
+        "evidence": [
+          {
+            "source": "scripts/pgv13release/release.py",
+            "line": 415,
+            "symbol": "main"
+          }
+        ],
+        "discovery": "manual-reviewed",
+        "policy": "ops.renderer_release",
+        "stage": "platform",
+        "stage_namespace": "service",
+        "resource": "api/web/renderer images, dedicated IPC volumes and reviewed additive operation-deletion schema 0042",
+        "effects": [
+          "image_build",
+          "service_recreate",
+          "ipc_lifecycle",
+          "baseline_restore",
+          "reviewed_additive_schema_migration"
+        ],
+        "canonical_operation": "pgv13.release.operator",
+        "admission": "privileged host operator; immutable source/image/evidence/config checks; quiesced apply/rollback; apply installs and verifies reviewed 0042 through pinned new API after publishers stop; no financial/credential writer or guard/checksum overwrite"
+      },
+      "after": {
+        "id": "internal_operation:pgv13.coordinated_release",
+        "kind": "internal_operation",
+        "method": "CLI",
+        "path": "build/capture/prepare-ipc/check/apply/rollback, OS Docker access",
+        "operation": "pgv13.release",
+        "evidence": [
+          {
+            "source": "scripts/pgv13release/release.py",
+            "line": 415,
+            "symbol": "main"
+          }
+        ],
+        "discovery": "manual-reviewed",
+        "policy": "ops.renderer_release",
+        "stage": "platform",
+        "stage_namespace": "service",
+        "resource": "api/web/renderer images, dedicated IPC volumes and reviewed additive operation-deletion schema 0042/0043",
+        "effects": [
+          "image_build",
+          "service_recreate",
+          "ipc_lifecycle",
+          "baseline_restore",
+          "reviewed_additive_schema_migration"
+        ],
+        "canonical_operation": "pgv13.release.operator",
+        "admission": "privileged host operator; immutable source/image/evidence/config checks; quiesced apply/rollback; apply installs and verifies reviewed 0042/0043 through pinned new API after publishers stop; no financial/credential writer or guard/checksum overwrite"
+      }
+    }
+  },
+  "files_lf_sha256": {
+    "apps/api/access_registry.v1.json": "55de8e7a45636b5de76c55d7068595c69938a6f251574c138a35030ae126e5b3",
+    "docs/auth01/openapi.json": "6c5dd13d0b931d9f6c902e97cb93098e5896c6dad9efa1d2611943fa40748e84",
+    "packages/ui/lib/access-contract.generated.ts": "a5f0d38d7bb304355b7ef655e79d0bdbb6533282e583d83f8fae8dfe6d2905b5",
+    "packages/ui/server/proxy-routes.generated.json": "60e11c68af03be1d3cfe9986b914bf1be063138c16102b67826b7e57667bfc2a",
+    "apps/api/migrations/0043_admin_hold_decisions.sql": "6ed0816eba0c6b41b9e172a0a31fb6b015aca455a6a7e9b30bd6513131282bb4"
+  }
+}

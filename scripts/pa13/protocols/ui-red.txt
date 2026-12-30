@@ -1,0 +1,231 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL packages/ui/components/AdminOperationList.test.tsx (7.607 s)
+  ● offers a separate decision for an archived uncertain hold
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Закрыть удержание"
+
+    Here are the accessible roles:
+
+      region:
+
+      Name "Операции аккаунта":
+      [36m<section[39m
+        [33maria-label[39m=[32m"Операции аккаунта"[39m
+        [33mclass[39m=[32m"space-y-3 min-w-0"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      heading:
+
+      Name "Незавершённые операции":
+      [36m<h2[39m
+        [33mclass[39m=[32m"text-lg font-semibold"[39m
+      [36m/>[39m
+
+      Name "Удалённые из рабочего контура операции":
+      [36m<h3[39m
+        [33mclass[39m=[32m"font-semibold"[39m
+      [36m/>[39m
+
+      Name "Формирование документа":
+      [36m<h3[39m
+        [33mclass[39m=[32m"font-semibold"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      paragraph:
+
+      Name "":
+      [36m<p />[39m
+
+      Name "":
+      [36m<p />[39m
+
+      Name "":
+      [36m<p />[39m
+
+      Name "":
+      [36m<p />[39m
+
+      Name "":
+      [36m<p />[39m
+
+      Name "":
+      [36m<p />[39m
+
+      Name "":
+      [36m<p />[39m
+
+      Name "":
+      [36m<p />[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"break-all"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p />[39m
+
+      Name "":
+      [36m<p />[39m
+
+      --------------------------------------------------
+      button:
+
+      Name "Обновить состояние операций":
+      [36m<button />[39m
+
+      --------------------------------------------------
+      list:
+
+      Name "":
+      [36m<ul[39m
+        [33mclass[39m=[32m"space-y-3"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      strong:
+
+      Name "":
+      [36m<strong />[39m
+
+      --------------------------------------------------
+      group:
+
+      Name "":
+      [36m<details />[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Операции аккаунта"[39m
+          [33mclass[39m=[32m"space-y-3 min-w-0"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"text-lg font-semibold"[39m
+          [36m>[39m
+            [0mНезавершённые операции[0m
+          [36m</h2>[39m
+          [36m<p>[39m
+            [0mПоказано [0m
+            [0m0[0m
+            [0m из [0m
+            [0m1[0m
+            [0m операций[0m
+            [0m аккаунта[0m
+            [0m. Максимум 50 операций за один запрос. Исследование блокируют его расчётные операции.[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0mУдаление снимает операцию из рабочего контура и запрещает публикацию её результата. Неподтверждённые удержания и аудит сохраняются до подтверждения остановки исполнителя.[0m
+          [36m</p>[39m
+          [36m<button>[39m
+            [0mОбновить состояние операций[0m
+          [36m</button>[39m
+          [36m<p>[39m
+            [0mНезавершённых операций в показанном списке нет.[0m
+          [36m</p>[39m
+          [36m<ul[39m
+            [33mclass[39m=[32m"space-y-3"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"space-y-2"[39m
+          [36m>[39m
+            [36m<h3[39m
+              [33mclass[39m=[32m"font-semibold"[39m
+            [36m>[39m
+              [0mУдалённые из рабочего контура операции[0m
+            [36m</h3>[39m
+            [36m<p>[39m
+              [0mПоказано [0m
+              [0m1[0m
+              [0m из [0m
+              [0m1[0m
+              [0m; максимум 50. Резервы остаются в общих бюджетах аккаунта.[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"rounded border p-3 break-all"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"space-y-1 break-words [overflow-wrap:anywhere]"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"font-semibold"[39m
+                [36m>[39m
+                  [0mФормирование документа[0m
+                [36m</h3>[39m
+                [36m<p>[39m
+                  [0mДатасет: [0m
+                  [36m<strong>[39m
+                    [0mНазвание не сохранено или исследование недоступно[0m
+                  [36m</strong>[39m
+                [36m</p>[39m
+                [36m<p>[39m
+                  [0mСостояние: [0m
+                  [0mОстановка не подтверждена[0m
+                [36m</p>[39m
+                [36m<p>[39m
+                  [0mСоздана: [0m
+                  [0mвремя не сохранено[0m
+                [36m</p>[39m
+                [36m<p>[39m
+                  [0mУдерживается слотов: [0m
+                  [0m1[0m
+                  [0m; CU: [0m
+                  [0m0.000000[0m
+                  [0m.[0m
+                [36m</p>[39m
+                [36m<details>[39m
+                  [36m<summary[39m
+                    [33mclass[39m=[32m"cursor-pointer"[39m
+                  [36m>[39m
+                    [0mТехнические идентификаторы[0m
+                  [36m</summary>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"break-all"[39m
+                  [36m>[39m
+                    [0mИсследование: [0m
+                    [0mRUN-1[0m
+                    [0m · Операция: [0m
+                    [0mworker-1[0m
+                    [0m · Задание: [0m
+                    [0mdocument-1[0m
+                  [36m</p>[39m
+                [36m</details>[39m
+              [36m</div>[39m
+              [36m<p>[39m
+                [0mУдалена из контура: [0m
+                [0mбез срока[0m
+                [0m · [0m
+              [36m</p>[39m
+              [36m<p>[39m
+                [0mНеподтверждённые удержания сохраняются; CU: 0.000000.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      70 |  const retained={...job,deleted:true,can_delete:false,can_close_hold:true,hold_retained:true,retained_slots:1,retained_micro_cu:'0',reservation_version:2};
+      71 |  render(<AdminOperationList view={{...view,jobs:[],deleted_operations:[retained],retained_operations:[retained],retained_operations_total:1,hold_schema:{ready:true,code:'ready'}} as unknown as ResourceView} refresh={jest.fn()}/>);
+    > 72 |  expect(screen.getByRole('button',{name:'Закрыть удержание'})).toBeEnabled();
+         |                ^
+      73 | });
+      74 |
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (packages/ui/components/AdminOperationList.test.tsx:72:16)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 9 passed, 10 total
+Snapshots:   0 total
+Time:        9.377 s
+Ran all test suites matching packages/ui/components/AdminOperationList.test.tsx.

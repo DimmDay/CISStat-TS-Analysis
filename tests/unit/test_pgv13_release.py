@@ -132,7 +132,7 @@ class ReleaseTests(unittest.TestCase):
                 calls.append(argv)
                 if 'up' in argv:raise ValueError('controlled up failure')
                 if 'run' in argv:
-                    if 'operation_migrations' in argv[-1]:return '{"contract":"admin.operation-removal/1","ready":true,"code":"ready"}'
+                    if 'operation_migrations' in argv[-1]:return json.dumps({'contract':'admin.operation-removal/1','ready':True,'code':'ready','hold_schema':hold_schema_status()})
                     return '{"period_heads":0,"research_workspaces":0}'
                 return ''
             with patch.object(R,'bundle_load',return_value=(Path(d),m)),patch.object(R,'load_baseline',return_value=old),patch.object(R,'command',side_effect=execute):
@@ -192,7 +192,16 @@ class ReleaseTests(unittest.TestCase):
 if __name__=='__main__':unittest.main()
 
 
+
+def hold_schema_status(ready=True):
+    return {'contract':'admin.hold-decision/1','migration':'0043_admin_hold_decisions','ready':ready,'code':'ready' if ready else 'migration_not_applied'}
+
 class OperationSchemaReleaseTests(unittest.TestCase):
+    def test_only_0042_readiness_cannot_start_a_release_requiring_0043(self):
+        from scripts.pa12.operation_schema import probe
+        only_old={'contract':'admin.operation-removal/1','ready':True,'code':'ready'}
+        with self.assertRaises(ValueError):probe(['compose'],lambda _:json.dumps(only_old),apply=True)
+
     def test_pending_schema_must_be_applied_and_verified_before_services_start(self):
         m=manifest();old={'stack_project':'stack','renderer_project':'renderer','stack_files':['base.yml'],'images':{k:'sha256:'+'9'*64 for k in R.ROLES}}
         with tempfile.TemporaryDirectory() as d:
@@ -200,7 +209,7 @@ class OperationSchemaReleaseTests(unittest.TestCase):
             def run(args,**kw):
                 calls.append(args)
                 if 'run' in args:
-                    if 'operation_migrations' in args[-1]:return json.dumps({'contract':'admin.operation-removal/1','ready':True,'code':'ready','migration_applied':True})
+                    if 'operation_migrations' in args[-1]:return json.dumps({'contract':'admin.operation-removal/1','ready':True,'code':'ready','migration_applied':True,'hold_schema':hold_schema_status()})
                     return '{"period_heads":0,"research_workspaces":0}'
                 return ''
             with patch.object(R,'bundle_load',return_value=(Path(d),m)),patch.object(R,'load_baseline',return_value=old),patch.object(R,'command',side_effect=run),patch.object(R,'current_state',return_value=(m['images'],{},{})):
@@ -235,7 +244,7 @@ class OperationSchemaReleaseTests(unittest.TestCase):
 
     def test_probe_rejects_malformed_or_corrupt_schema_status(self):
         from scripts.pa12.operation_schema import probe
-        base={'contract':'admin.operation-removal/1','ready':False,'code':'migration_not_applied'}
+        base={'contract':'admin.operation-removal/1','ready':False,'code':'migration_not_applied','hold_schema':hold_schema_status(False)}
         self.assertEqual(probe(['compose'],lambda _:json.dumps(base))['code'],'migration_not_applied')
         for data in [{},{**base,'contract':'untrusted'},{**base,'ready':True},{**base,'code':'guard_disabled'},{**base,'ready':0}]:
             with self.subTest(data=data),self.assertRaises(ValueError):probe(['compose'],lambda _:json.dumps(data))

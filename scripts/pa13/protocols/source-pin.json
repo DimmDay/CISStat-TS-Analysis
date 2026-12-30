@@ -1,0 +1,9 @@
+{
+  "commit": "0d11c68af581b61f3b543f0ec99761a3e9762845",
+  "tree": "54561eacad4014cab610390faf895a7d20f377db",
+  "isolated_detached_worktree": true,
+  "user_confirmed_vm_base": true,
+  "auth00_final_source_gate": true,
+  "contract_extension": "docs/pa13/contract-extension.json",
+  "old_migrations_unchanged": 42
+}

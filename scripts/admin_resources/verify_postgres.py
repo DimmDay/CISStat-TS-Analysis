@@ -20,6 +20,7 @@ def main():
     for pattern in (
         "test_admin_resources.py",
         "test_admin_operations.py",
+        "test_admin_hold_decisions.py",
         "test_arp00_diagnostics.py",
         "test_arp01_schema_constraints.py",
         "test_arp02_diagnostics.py",

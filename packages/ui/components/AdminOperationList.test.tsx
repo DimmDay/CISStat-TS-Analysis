@@ -66,3 +66,8 @@ it('distinguishes a disabled guard from an unapplied migration',()=>{
  render(<AdminOperationList view={{...view,operation_deletion_ready:false,operation_schema:{ready:false,code:'guard_disabled',contract:'admin.operation-removal/1'}} as ResourceView} refresh={jest.fn()}/>);
  expect(screen.getByRole('alert')).toHaveTextContent('Защитный триггер');expect(screen.getByRole('alert')).not.toHaveTextContent('не применена');
 });
+it('offers a separate decision for an archived uncertain hold',()=>{
+ const retained={...job,deleted:true,can_delete:false,can_close_hold:true,hold_retained:true,retained_slots:1,retained_micro_cu:'0',reservation_version:2};
+ render(<AdminOperationList view={{...view,jobs:[],deleted_operations:[retained],retained_operations:[retained],retained_operations_total:1,hold_schema:{ready:true,code:'ready'}} as unknown as ResourceView} refresh={jest.fn()}/>);
+ expect(screen.getByRole('button',{name:'Закрыть удержание'})).toBeEnabled();
+});

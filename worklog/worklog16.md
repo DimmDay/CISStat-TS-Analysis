@@ -1802,3 +1802,22 @@ raw descriptor/данные/ключи не выдаются. Подтвержд
 Новых HTTP-маршрутов нет; изменение внутренней release boundary отражено отдельным review PA12 без переписывания замороженных PA08/PA11 baseline.
 
 TDD и фактические результаты: docs/pa12/validation.md, scripts/pa12/protocols/.
+
+---
+
+## Task ID: PA-13 - решения администратора по неподтверждённым удержаниям (30.12.2026)
+
+База 0d11c68af581b61f3b543f0ec99761a3e9762845 (PA-12), подтверждена тимлидом как VM release. Новый изолированный checkout без изменения main/исходных
+рабочих деревьев. Для старого PNG со слотом1 и CU0 нужен отдельный административный выбор: удаление операции не означало освобождение резерва.
+
+Добавлены «Удержания, требующие решения» (отдельная выборка старых резервов, не только последние50 удалений), контекст, отдельное подтверждение с обязательным
+основанием и явным принятием риска. Для CU>0 выбор: вернуть неиспользованное с сохранением accrued либо учесть весь резерв как расход. CU0 освобождает слот без
+расхода CU. Аудит и receipt сохраняются; физическая остановка не объявляется подтверждённой.
+
+Новый named ADMIN/MFA POST hold-decision: Origin/CSRF, строгий body без дублей, Account/worker/reservation binding, fence+reservation_version CAS, idempotency,
+mandatory audit. Аддитивные resource/wallet postings сохраняют source/expiry; terminal cancelled/admin_hold_closed освобождает логический глобальный слот.
+Поздний результат и повторный расход блокируются. 0043 immutable decisions; 0042/0043 обязательны внутри штатного pinned release apply до up. HTTP DDL не выполняет;
+rollback историю не стирает. Новая boundary явно отражена в AUTH00/registry/proxy и PA13 contract extension.
+
+TDD RED/GREEN и фактические результаты: docs/pa13/validation.md, scripts/pa13/protocols/. Агент VM/секреты не трогал, commit/push/Actions не выполнял.
+Согласие тимлида на риск и выбор возврат/расход получено в чате.

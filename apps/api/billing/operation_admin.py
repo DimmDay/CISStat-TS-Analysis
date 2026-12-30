@@ -14,40 +14,57 @@ def require_schema(c):
     if not schema_ready(c): auth_error(503, 'operation_schema_not_ready')
 
 
-def operation_view(c, account_id, worker_id, *, ready=None):
+def operation_view(c, account_id, worker_id, *, ready=None, hold_ready=None):
+    from apps.api.billing.hold_migrations import readiness as hold_readiness
+    if hold_ready is None:hold_ready=hold_readiness(c)['ready']
     if ready is None:ready=schema_ready(c)
     archived="d.deleted_at,d.reason,d.command_id" if ready else "NULL AS deleted_at,NULL AS reason,NULL AS command_id"
     join=" LEFT JOIN auth_worker_operation_deletions d USING(worker_id)" if ready else ''
-    row=c.execute('SELECT j.*,'+archived+",r.state AS reservation_state,CASE WHEN r.state IN ('pending','running') THEN r.held_cu ELSE 0 END AS retained_micro_cu FROM auth_worker_jobs j"+join+' LEFT JOIN auth_reservations r ON r.reservation_id=j.reservation_id WHERE j.worker_id=%s AND j.account_id=%s',(worker_id,account_id)).fetchone()
+    row=c.execute('SELECT j.*,'+archived+",r.state AS reservation_state,r.version AS reservation_version,CASE WHEN r.state IN ('pending','running') THEN r.held_cu ELSE 0 END AS retained_micro_cu FROM auth_worker_jobs j"+join+' LEFT JOIN auth_reservations r ON r.reservation_id=j.reservation_id WHERE j.worker_id=%s AND j.account_id=%s',(worker_id,account_id)).fetchone()
     if not row:auth_error(404,'operation_not_found')
     public=('worker_id','external_id','run_id','kind','state','fence','error_code','created_at','deadline','lease_until','deleted_at','reason','command_id','reservation_state')
     result={k:str(row[k]) if isinstance(row[k],UUID) else row[k].isoformat() if hasattr(row[k],'isoformat') else row[k] for k in public}
+    result['reservation_version']=row['reservation_version']
+    result['accrued_micro_cu']=str(row['accrued_cu'])
     result['deleted']=row['deleted_at'] is not None
     result['hold_retained']=row['reservation_state'] in ('pending','running')
     result['retained_micro_cu']=str(row['retained_micro_cu'] or 0)
     slots=c.execute("SELECT COALESCE(max(units),0) AS n FROM auth_reservation_allocations WHERE reservation_id=%s AND metric='concurrency'",(row['reservation_id'],)).fetchone()['n'] if row['reservation_id'] and result['hold_retained'] else 0
     result['retained_slots']=int(slots)
     result['can_delete']=ready and not result['deleted'] and row['kind'] in ('modeling','render') and row['state'] in ('queued','running','uncertain')
+    decision=c.execute('SELECT r.response FROM auth_worker_hold_decisions h JOIN auth_resource_commands r USING(command_id) WHERE h.worker_id=%s AND h.account_id=%s',(worker_id,account_id)).fetchone() if hold_ready else None
+    result['hold_decision']=decision['response'] if decision else None
+    result['can_close_hold']=bool(hold_ready and result['deleted'] and result['hold_retained'] and row['kind'] in ('render','modeling') and row['state']=='uncertain' and not decision)
     result.update(context(c,row))
     if result['deleted']:result['blocks_research_deletion']=False
     return result
 
 
 def operations_view(c, account_id, run_id=None):
-    schema=readiness(c);ready=schema['ready']
+    from apps.api.billing.hold_migrations import readiness as hold_readiness
+    schema=readiness(c);ready=schema['ready'];hold_schema=hold_readiness(c);hold_ready=hold_schema['ready']
     exclusion='AND NOT EXISTS(SELECT 1 FROM auth_worker_operation_deletions d WHERE d.worker_id=j.worker_id)' if ready else ''
     query="FROM auth_worker_jobs j WHERE j.account_id=%s AND j.state IN ('queued','running','uncertain') "+exclusion
     params=(account_id,)
     if run_id is not None:query+=' AND j.run_id=%s';params+=(run_id,)
     count=c.execute('SELECT count(*) AS n '+query,params).fetchone()['n']
     ids=c.execute('SELECT j.worker_id '+query+' ORDER BY j.created_at,j.worker_id LIMIT 50',params).fetchall()
-    jobs=[operation_view(c,account_id,r['worker_id'],ready=ready) for r in ids]
+    jobs=[operation_view(c,account_id,r['worker_id'],ready=ready,hold_ready=hold_ready) for r in ids]
     history=[];total=0
     if ready:
         total=c.execute('SELECT count(*) AS n FROM auth_worker_operation_deletions WHERE account_id=%s',(account_id,)).fetchone()['n']
-        archived=c.execute('SELECT worker_id FROM auth_worker_operation_deletions WHERE account_id=%s ORDER BY deleted_at DESC,worker_id LIMIT 50',(account_id,)).fetchall()
-        history=[operation_view(c,account_id,r['worker_id'],ready=True) for r in archived]
-    return dict(jobs=jobs,jobs_total=count,deleted_operations=history,deleted_operations_total=total,operation_deletion_ready=ready,operation_schema=schema)
+        history_query=('SELECT d.worker_id FROM auth_worker_operation_deletions d LEFT JOIN auth_worker_hold_decisions h USING(worker_id) WHERE d.account_id=%s ORDER BY COALESCE(h.closed_at,d.deleted_at) DESC,d.worker_id LIMIT 50' if hold_ready else 'SELECT worker_id FROM auth_worker_operation_deletions WHERE account_id=%s ORDER BY deleted_at DESC,worker_id LIMIT 50')
+        archived=c.execute(history_query,(account_id,)).fetchall()
+        history=[operation_view(c,account_id,r['worker_id'],ready=True,hold_ready=hold_ready) for r in archived]
+    retained=[];retained_total=0
+    if ready:
+        q="FROM auth_worker_operation_deletions d JOIN auth_worker_jobs j USING(worker_id) JOIN auth_reservations r ON r.reservation_id=j.reservation_id WHERE d.account_id=%s AND r.state IN ('pending','running')"
+        args=(account_id,)
+        if run_id is not None:q+=' AND j.run_id=%s';args+=(run_id,)
+        retained_total=c.execute('SELECT count(*) AS n '+q,args).fetchone()['n']
+        ids=c.execute('SELECT j.worker_id '+q+' ORDER BY j.created_at,j.worker_id LIMIT 50',args).fetchall()
+        retained=[operation_view(c,account_id,r['worker_id'],ready=True,hold_ready=hold_ready) for r in ids]
+    return dict(jobs=jobs,jobs_total=count,deleted_operations=history,deleted_operations_total=total,operation_deletion_ready=ready,operation_schema=schema,hold_schema=hold_schema,retained_operations=retained,retained_operations_total=retained_total)
 
 
 class OperationAdminService(ResourceAdminService):

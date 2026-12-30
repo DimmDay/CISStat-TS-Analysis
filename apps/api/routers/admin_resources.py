@@ -140,3 +140,22 @@ def remove_operation(request: Request, account_id: UUID, worker_id: UUID, payloa
         auth_error(422,'invalid_operation_removal')
     return OperationAdminService(getattr(request.app.state,'auth_access_store',None)).remove(
         auth_cookie(request),_origin(request,True),account_id,worker_id,command)
+
+
+from apps.api.billing.resource_contract import HoldDecision
+from apps.api.billing.hold_admin import HoldAdminService
+
+
+@router.post('/accounts/{account_id}/operations/{worker_id}/hold-decision')
+def decide_hold(request: Request, account_id: UUID, worker_id: UUID, payload: HoldDecision):
+    import json
+    def unique(pairs):
+        result={}
+        for key,value in pairs:
+            if key in result:raise ValueError('duplicate command field')
+            result[key]=value
+        return result
+    try:command=HoldDecision.model_validate(json.loads(request._body.decode('utf8'),object_pairs_hook=unique))
+    except (ValueError,UnicodeError):auth_error(422,'invalid_hold_decision')
+    return HoldAdminService(getattr(request.app.state,'auth_access_store',None)).decide(
+        auth_cookie(request),_origin(request,True),account_id,worker_id,command)

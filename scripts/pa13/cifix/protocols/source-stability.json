@@ -1,0 +1,11 @@
+{
+  "reviewed_files_checked": 1113,
+  "changed_during_gate": [],
+  "real_indices_unchanged": 4,
+  "runtime_files_unchanged": 1024,
+  "critical_hashes_before_and_after": {
+    "tests/unit/test_pgv_overflow_route_delta.py": "6c9a3d8fec3cc5d058d4456fd0ee51b5c4fcdd3a20cbc50e06b1caed52a1e46e",
+    "scripts/pgv_png_overflow/check_routes.py": "82b855a19a10124014f6283e83736e9646a6c9d803b93880354ca1796ab78996",
+    "docs/auth00/inventory.json": "2904af60972e14c6bbdbe5535bea751504bf999f15e486680ca5a203eea2e273"
+  }
+}

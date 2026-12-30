@@ -1,6 +1,7 @@
 """Named-admin resource commands, never client-supplied actor or holds."""
 
 from pydantic import AwareDatetime, Field, field_validator, model_validator
+from typing import Literal
 from apps.api.accounts.resource_limits import ResourceLimits
 from apps.api.accounts.team_contract import Body, normalize_email
 
@@ -44,3 +45,15 @@ class OperationRemoval(Body):
     expected_fence: int = Field(ge=1, le=9007199254740991, strict=True)
     idempotency_key: str = Field(min_length=1, max_length=128, repr=False)
     reason: str = Field(min_length=1, max_length=256, pattern=r'\S')
+
+
+class HoldDecision(OperationRemoval):
+    expected_reservation_version: int = Field(ge=1, le=9007199254740991, strict=True)
+    decision: Literal['release','charge']
+    accept_risk: bool = Field(strict=True)
+
+    @field_validator('accept_risk')
+    @classmethod
+    def explicit_risk(cls,value):
+        if not value:raise ValueError('explicit administrative acceptance required')
+        return value

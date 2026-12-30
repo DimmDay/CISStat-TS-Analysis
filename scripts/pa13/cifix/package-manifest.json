@@ -1,0 +1,90 @@
+{
+  "schema": "cisstat.task-patch/2",
+  "task": "PA13 pgv fixture CIFIX",
+  "requires_original_pa13_sha256": "e648f62ae87bdfd0d655b04e94790cbd3fac4cc94f4b80d21de1bc66a38ac84d",
+  "runtime_delta": [],
+  "api_delta": [],
+  "journal_replacement": false,
+  "journal_append_helper": "scripts/pa13/cifix/append_worklog.py",
+  "manifest_excludes_itself": true,
+  "files": [
+    {
+      "path": "docs/auth00/inventory.json",
+      "previous_sha256": "ecdcb78cc2ed5ae7eda79ec8bf08ed65997f3d96c2d25b7882a5f9dcc1b5cb65",
+      "sha256": "2904af60972e14c6bbdbe5535bea751504bf999f15e486680ca5a203eea2e273",
+      "bytes": 823899
+    },
+    {
+      "path": "docs/pa13/cifix/README.md",
+      "previous_sha256": null,
+      "sha256": "6e9711df5b574e20aa3155f8bb6b1a71c7b32be9f7de6aedd4c72bc3850b4912",
+      "bytes": 3736
+    },
+    {
+      "path": "docs/pa13/cifix/worklog16_entry.md",
+      "previous_sha256": null,
+      "sha256": "e5e9f071b196680e53fc357f212bd0a9512b8bae79e72f1a0f33d498c1302b00",
+      "bytes": 1648
+    },
+    {
+      "path": "scripts/pa13/cifix/append_worklog.py",
+      "previous_sha256": null,
+      "sha256": "aa2e816acd92e1586cf24c6d6aa3ac3c0fa55e348099b4d700025a3816dd4393",
+      "bytes": 1235
+    },
+    {
+      "path": "scripts/pa13/cifix/files.txt",
+      "previous_sha256": null,
+      "sha256": "f1e832fa6b80bf4150b39ac21d160bded98a079384161e86ee0f37c5ce26152e",
+      "bytes": 546
+    },
+    {
+      "path": "scripts/pa13/cifix/protocols/auth00-gate-final.txt",
+      "previous_sha256": null,
+      "sha256": "0d557d5e7b9d4fb00fa5bc7f3b04a737533f999bf3c225473470949fddf4da3e",
+      "bytes": 12346
+    },
+    {
+      "path": "scripts/pa13/cifix/protocols/gates.txt",
+      "previous_sha256": null,
+      "sha256": "a125978150935f8f3385c68e6e3b29c65856895919aabce31578ae7570dba148",
+      "bytes": 273
+    },
+    {
+      "path": "scripts/pa13/cifix/protocols/green.txt",
+      "previous_sha256": null,
+      "sha256": "d932319a46c96c9ff7a3c27b16046f8eec0cd001be6d183a98c642641ab697ed",
+      "bytes": 3530
+    },
+    {
+      "path": "scripts/pa13/cifix/protocols/pgv-gate-final.txt",
+      "previous_sha256": null,
+      "sha256": "337f4cd74e57189f6baeb2df11a64c54b75df0d1d775fad22b823bd29d2ca760",
+      "bytes": 6421
+    },
+    {
+      "path": "scripts/pa13/cifix/protocols/red.txt",
+      "previous_sha256": null,
+      "sha256": "8572b56e45fa4f5a7c96a99729685785a3a70b6337c51b2eab24fabd94393c53",
+      "bytes": 4290
+    },
+    {
+      "path": "scripts/pa13/cifix/protocols/source-stability.json",
+      "previous_sha256": null,
+      "sha256": "d4f5c95c0d06be742a4003d1dda575535a3afe94abfda500b30030042c17fb7a",
+      "bytes": 513
+    },
+    {
+      "path": "scripts/pa13/cifix/protocols/summary.json",
+      "previous_sha256": null,
+      "sha256": "8bc7fc6328d5ad7b77a4a97c263ed762dbb2fd82139d35f9ecb3dc385bca01be",
+      "bytes": 1215
+    },
+    {
+      "path": "tests/unit/test_pgv_overflow_route_delta.py",
+      "previous_sha256": "59be7e96fc62e6a1bbf3b281bd39e1b26f8179835ac1aae92982c35ac9282d52",
+      "sha256": "6c9a3d8fec3cc5d058d4456fd0ee51b5c4fcdd3a20cbc50e06b1caed52a1e46e",
+      "bytes": 4498
+    }
+  ]
+}

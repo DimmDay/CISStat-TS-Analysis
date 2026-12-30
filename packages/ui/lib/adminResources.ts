@@ -47,6 +47,9 @@ export type ResourceView = {
   };
   operation_deletion_ready?: boolean;
   operation_schema?: {ready:boolean;code:string;contract:string};
+  hold_schema?: {ready:boolean;code:string;migration?:string};
+  retained_operations?: ResourceView['jobs'];
+  retained_operations_total?: number;
   jobs_total?: number;
   deleted_operations_total?: number;
   deleted_operations?: ResourceView["jobs"];
@@ -61,6 +64,10 @@ export type ResourceView = {
     deadline?: string | null;
     lease_until?: string | null;
     retained_slots?: number;
+    accrued_micro_cu?: string;
+    reservation_version?: number;
+    can_close_hold?: boolean;
+    hold_decision?: HoldReceipt | null;
     blocks_research_deletion?: boolean;
     context_available?: boolean;
     research?: {run_id:string;dataset_name:string;target_column:string|null;status:string;created_at?:string;deleted:boolean}|null;
@@ -72,6 +79,12 @@ export type ResourceView = {
     deleted_at?: string | null;
     reason?: string;
   }[];
+};
+export type HoldReceipt = {
+  hold_closed: true;worker_id:string;account_id:string;command_id:string;
+  decision:'release'|'charge';reason:string;closed_at:string;
+  released_slots:number;held_micro_cu:string;charged_micro_cu:string;released_micro_cu:string;
+  execution_stop_confirmed:false;fence:number;
 };
 export class ResourceFailure extends Error {
   constructor(
@@ -86,6 +99,10 @@ export class ResourceFailure extends Error {
   }
 }
 const messages: Record<string, string> = {
+  hold_schema_not_ready: 'Решения по удержаниям недоступны: проверьте миграцию 0043.',
+  hold_accounting_mismatch: "Резерв CU не согласован с историей источников. Закрытие заблокировано; требуется проверка учёта.",
+  hold_changed: 'Удержание изменилось или уже закрыто. Закройте диалог и обновите состояние.',
+  invalid_hold_decision: 'Проверьте решение, основание и принятие риска.',
   operation_schema_not_ready: "Миграция удаления операций ещё не применена. Требуется миграция 0042.",
   operation_changed: "Операция изменилась или уже удалена. Перечитайте состояние перед новым подтверждением.",
   operation_not_found: "Операция в выбранном аккаунте не найдена.",

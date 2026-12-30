@@ -1,0 +1,7 @@
+test_latest_schema_and_legacy_uniqueness_are_real_not_assumed (tests.integration.test_arp01_schema_constraints.LegacySchemaDecisionTests.test_latest_schema_and_legacy_uniqueness_are_real_not_assumed) ... ok
+test_new_period_cannot_be_a_rewritten_trial_or_second_legacy_grant (tests.integration.test_arp01_schema_constraints.LegacySchemaDecisionTests.test_new_period_cannot_be_a_rewritten_trial_or_second_legacy_grant) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.149s
+
+OK

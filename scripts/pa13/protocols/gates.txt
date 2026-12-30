@@ -1,0 +1,37 @@
+PA-13 FINAL COMBINED GATE EVIDENCE
+Initial profile plus final admin-resources/auth19/auth00 rerun. Individual final command output: protocols/gates/.
+{
+  "pgv-png-overflow": {
+    "status": "PASS",
+    "seconds": 62.9
+  },
+  "admin-resources": {
+    "status": "PASS",
+    "seconds": 149.2
+  },
+  "auth19": {
+    "status": "PASS",
+    "seconds": 13.9
+  },
+  "auth11": {
+    "status": "PASS",
+    "seconds": 11.5
+  },
+  "auth06": {
+    "status": "PASS",
+    "seconds": 71.3
+  },
+  "auth01": {
+    "status": "PASS",
+    "seconds": 12.6
+  },
+  "auth00": {
+    "status": "PASS",
+    "seconds": 257.1
+  },
+  "personal-account": {
+    "status": "PASS",
+    "seconds": 23.8
+  }
+}
+All eight selected gates PASS; this is not a full-project or GitHub CI claim.

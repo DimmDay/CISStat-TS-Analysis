@@ -124,7 +124,7 @@ class StrictRegressionGateTests(unittest.TestCase):
             "unittest.defaultTestLoader.discover",
             side_effect=[
                 unittest.TestSuite([unittest.FunctionTestCase(lambda: None)])
-                for _ in range(9)  # PA-11 adds the mandatory operation-removal native suite
+                for _ in range(10)  # PA-13 adds mandatory native hold decisions.
             ],
         ), patch(
             "unittest.TextTestRunner.run",

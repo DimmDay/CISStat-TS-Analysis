@@ -113,6 +113,10 @@ class RequestContext:
 
 _MESSAGES = {
     'operation_changed': 'Операция изменилась или уже удалена',
+    'hold_schema_not_ready': 'Требуется исправная миграция решений по удержаниям 0043',
+    'hold_accounting_mismatch': 'История резерва CU требует проверки',
+    'hold_changed': 'Удержание изменилось или уже закрыто. Перечитайте состояние.',
+    'invalid_hold_decision': 'Проверьте решение, основание и принятие риска.',
     'operation_schema_not_ready': 'Требуется миграция удаления операций 0042',
     'operation_not_found': 'Операция в выбранном аккаунте не найдена',
     'operation_service_managed': 'Служебная доставка управляется автоматически',

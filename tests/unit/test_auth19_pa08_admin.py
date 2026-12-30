@@ -36,6 +36,16 @@ def reviewed_pa12():
     return json.loads(raw)
 
 
+PA13_EXTENSION = "docs/pa13/contract-extension.json"
+PA13_SHA256 = "29eb072c2e8eb557ebdf04dc3242a107d2ef64c0801ffdbe730aa303b52670ec"
+
+
+def reviewed_pa13():
+    raw=(ROOT/PA13_EXTENSION).read_bytes()
+    if lf_digest(raw)!=PA13_SHA256: raise AssertionError("PA-13 reviewed extension changed")
+    return json.loads(raw)
+
+
 FIXED_CONTRACTS = {
     "apps/api/access_registry.v1.json",
     "docs/auth01/openapi.json",
@@ -71,9 +81,14 @@ class AdminResearchRoutes(unittest.TestCase):
         by_id = {entry["id"]: entry for entry in new["entries"]}
         self.assertEqual(len(by_id), len(new["entries"]), "Duplicate inventory IDs")
         self.assertTrue(PAGES <= set(by_id))
+        pa13=reviewed_pa13()
+        for key,entry in pa13['entries'].items(): self.assertEqual(by_id.get(key),entry)
         extension=reviewed_extension()
         for key,entry in extension['entries'].items(): self.assertEqual(by_id.get(key),entry)
-        legacy = {key: entry for key, entry in by_id.items() if key not in PAGES and key not in extension['entries']}
+        legacy = {key: entry for key, entry in by_id.items() if key not in PAGES and key not in extension['entries'] and key not in pa13['entries']}
+        for key,delta in pa13['replaced_entries'].items():
+            self.assertEqual(legacy.get(key),delta['after'])
+            legacy[key]=delta['before']
         for key,delta in reviewed_pa12()['replaced_entries'].items():
             self.assertEqual(legacy.get(key),delta['after'])
             legacy[key]=delta['before']
@@ -86,10 +101,10 @@ class AdminResearchRoutes(unittest.TestCase):
             self.assertEqual(by_id[key]["path"], "/admin/research")
             self.assertEqual(by_id[key]["effects"], ["navigation"])
             self.assertEqual(by_id[key]["policy"], "ui.admin")
-        self.assertEqual(new["counts"]["api"], baseline["api_routes"]+2)
+        self.assertEqual(new["counts"]["api"], baseline["api_routes"]+3)
 
     def test_dto_proxy_registry_and_all_migrations_match_the_base(self):
-        expected = {**reviewed_baseline()["files_lf_sha256"],**reviewed_extension()["files_lf_sha256"]}
+        expected = {**reviewed_baseline()["files_lf_sha256"],**reviewed_extension()["files_lf_sha256"],**reviewed_pa13()["files_lf_sha256"]}
         migrations = {
             p.relative_to(ROOT).as_posix()
             for p in (ROOT / "apps/api/migrations").glob("*.sql")
@@ -102,7 +117,7 @@ class AdminResearchRoutes(unittest.TestCase):
 
     def export(self, target):
         """Only the pinned sources, no .git; expected values stay in the fixture."""
-        paths = {BASELINE, EXTENSION, PA12_EXTENSION, "docs/auth00/inventory.json", *reviewed_baseline()["files_lf_sha256"], *reviewed_extension()["files_lf_sha256"]}
+        paths = {BASELINE, EXTENSION, PA12_EXTENSION, PA13_EXTENSION, "docs/auth00/inventory.json", *reviewed_baseline()["files_lf_sha256"], *reviewed_extension()["files_lf_sha256"], *reviewed_pa13()["files_lf_sha256"]}
         for rel in paths:
             dest = target / rel
             dest.parent.mkdir(parents=True, exist_ok=True)

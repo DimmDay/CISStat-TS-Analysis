@@ -1,0 +1,6 @@
+FINAL RESULTS: separate full gate invocations on identical reviewed sources.
+{
+  "pgv-png-overflow": "PASS",
+  "auth00": "PASS"
+}
+Raw command output: auth00-gate-final.txt and pgv-gate-final.txt. The isolated Node dependency setup was completed before the final PGV rerun.
