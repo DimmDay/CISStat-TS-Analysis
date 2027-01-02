@@ -8833,6 +8833,17 @@
    ],
    "canonical_operation": "storage:admin.resources.0043",
    "admission": "reviewed additive migration 0043 in pinned new API after publishers stop; atomic named-admin risk decision, additive usage/wallet postings; immutable guard; no audit deletion"
+  },
+  "page:standalone:/pricing": {
+   "policy": "ui.page",
+   "stage": "platform",
+   "stage_namespace": "service",
+   "resource": "UI navigation only",
+   "effects": [
+    "navigation"
+   ],
+   "canonical_operation": "ui:standalone:/pricing",
+   "admission": "UI does not replace backend enforcement"
   }
  },
  "extra_surfaces": [

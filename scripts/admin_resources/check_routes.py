@@ -56,6 +56,10 @@ def main():
     # PA-11: reviewed account-bound administrative computation removal.
     "api:GET:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}",
     "api:DELETE:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}",
+    # ACCESS-TARIFFS-PAGE (02.01.2027): reviewed standalone public navigation
+    # page «Доступ и тарифы» (badge on the landing page). Static page,
+    # no API additions; entry policy ui.page, effects [navigation].
+    "page:standalone:/pricing",
     }
     assert set(new) - set(old) == expected
     assert not set(old) - set(new)

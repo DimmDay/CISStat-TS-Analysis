@@ -1821,3 +1821,181 @@ rollback историю не стирает. Новая boundary явно отр
 
 TDD RED/GREEN и фактические результаты: docs/pa13/validation.md, scripts/pa13/protocols/. Агент VM/секреты не трогал, commit/push/Actions не выполнял.
 Согласие тимлида на риск и выбор возврат/расход получено в чате.
+
+---
+
+## Task ID: ACCESS-TARIFFS-PAGE — реализация страницы «Доступ и тарифы» (/pricing), 02.01.2027
+
+Реализация по дизайн-постановке docs/access_tariffs_page_design.md после ответов тимлида:
+(1) v1 — статическая страница БЕЗ API (персонализация — отдельная задача, страница
+кешируемая, без новых API-поверхностей); (2) коммерческий CTA — admin@datasetup.ru
+(PRICING_COMMERCIAL_EMAIL, mailto в S1 и S6; cisstat@cisstat.org отклонён); (3) числа
+пробного профиля задаются ЯВНО и точно — 14 дней / 100 CU / 10 исследований /
+1 одновременное вычисление / 50 000 строк (PERSONAL_TRIAL_FACTS == PROFILE из
+apps/api/authentication/personal_demo.py, без «порядка» и «до»); (4) терминология
+«микро-CU» в публичном тексте сохраняется (1 CU = 1 000 000 микро-CU).
+
+TDD: контракты страницы зафиксированы тестами — pricing.plan-facts.test.ts (литеральный
+пин всех 12 строк таблицы тарифов; строки ВЫВОДЯТСЯ из PLAN_DEFINITIONS сгенерированного
+контракта auth01 — ручного копирования чисел нет, изменение тарифов plans.py падает
+осознанно; пин конверта, пин коммерческого контакта, запрет ₽ в таблице), PricingPage.test.tsx
+(H1, 6 H2-секций, таблица 4×12 с семантикой th scope, примечания, MULTI, CU-карточки,
+пополнение с формулировкой тестового контура BillingPanel, dl Q/A ×6 без упоминаний админ-
+контура, mailto ×2, aria-hidden иконки, три именованные role="list"), PricingPageBackground.test.tsx
+(клон контракта EducationPageBackground: aria-hidden, absolute inset-0 -z-10, rounded-2xl,
+токен --wave-home-2 без hex-литералов, пин #EFF6FD/#17212C), page.test.tsx (обёртка
+-mt-6/pt-6 симметрична, фон — первый ребёнок, HomeFooter — последний, metadata title /
+robots index:true / no-referrer).
+
+Код: packages/ui/lib/pricing.ts (данные страницы: hero, 4 маршрута доступа, PLAN_COLUMNS +
+planFactsRows() из PLAN_DEFINITIONS, notes, MULTI, CU_INTRO + 4 карточки, topup, Q/A ×6,
+финальные маршруты; иконки lucide), packages/ui/components/PricingPage.tsx (композиция
+S0–S6; H1/подзаголовок + шаблон H2 — канон индиго; секции с чертой border-t border-brand
+по паттерну PlatformIntroduction; RouteCard без правок компонента; статичные карточки —
+паттерн CapabilityCard главной; таблица min-w-[720px] в overflow-x-auto коробке, thead
+bg-brand-light/60, text-отметки «Да»/«—»; без "use client" — полностью статичный),
+packages/ui/components/PricingPageBackground.tsx (1:1 клон EducationPageBackground под
+новым именем — сертифицированные тесты /education не тронуты),
+apps/standalone/app/pricing/page.tsx (каркас + metadata, standalone-only), экспорты в
+packages/ui/index.ts. Гейты: инвентарь heading-indigo-calibration пополнен осознанно
+(13→16 исходных вхождений класса в 7 файлах: +3 в PricingPage — h1, p-подзаголовок,
+шаблон H2 секции, одна строка рендерит 6 H2; скан считает исходные вхождения, литералы
+класса из комментариев убраны); PGV-00 coverage-оракул: PricingPage.tsx исключён из
+scientific render-sites записью reason_class "info_content" (таблица тарифов —
+информационный маркетинговый контент без научных данных), реестр 14→15 исключений,
+JSON-твин config/visual_registry.json перегенерирован export_registry.ts.
+
+Роуты и карта роутов (AUTH-00): дельта API = 0 (301 API, 2 proxy, 2+2 рендера — без
+изменений); новая запись page:standalone:/pricing (kind page 45→46, 700 записей),
+биндинг в policy_review.json по прецеденту /education (policy ui.page, stage platform,
+effects navigation, admission "UI does not replace backend enforcement"); инвентарь
+регенерирован inventory.py --write, --check зелёный; check_committed.py --target index
+ok (624 discovery surfaces); unittest test_auth00* — 73 ok. Бейдж «Доступ и тарифы»
+главной (HOME_ROUTES[3]), пункт шапки «Тарифы», подменю «О платформе» и ссылка
+«Обновить план →» оживлены одной страницей без правки существующих компонентов.
+
+Гейты поставки: локальный полный jest (test:ci) — 346 suites, 3898 passed / 2 skipped /
+0 failed (два осознанных обновления пинов PGV-00: coverage-исключение и счётчик
+исключений); typecheck:all — ok; сборки обеих оболочек npm run build:all — ok,
+/pricing — статический маршрут (○, 664 B / 631 kB). Chromium-верификация собранной
+standalone (scripts/access_tariffs_page/verify_ui.cjs по прецеденту pa10/pa13,
+playwright-core + CISSTAT_TEST_CHROMIUM_PATH): сценарии «прямой вход /pricing», «клик
+по бейджу главной → /pricing», «пункт шапки Тарифы → /pricing» на 320/1440 в light/dark
+— все зелёные, pageerror = 0; скриншоты scripts/access_tariffs_page/shots/ (визуальная
+проверка: каркас/таблица/карточки/футер в обеих темах, мобильная компенсация обёртки,
+горизонтальный скролл таблицы на 320). prefers-reduced-motion не затронут — анимаций нет.
+
+Риски/границы: цены планов и пакетов CU на странице отсутствуют (честные границы 1–2),
+формулировка оплаты синхронна BillingPanel (граница 3), «Без тарифного ограничения» с
+примечанием о BaselineLimits (граница 4), конверт и план не смешиваются (граница 5),
+внутренний пользователь — один пункт Q/A без админ-контура (постановка). Числа конверта —
+дефолтный PROFILE; live-лимиты показывает /demo (drift-тест пиннирует значения — изменение
+профиля оператором рвётся осознанно). ENG-версия — отдельное решение. Секреты VM не
+читались; commit/push/Actions не выполнялись.
+
+---
+
+## Task ID: ACCESS-TARIFFS-PAGE-FIX — доводка обозреваемых базлайнов после локальных гейтов, 02.01.2027
+
+Прогон local_gates на машине оператора дал 5 красных шагов (pgv-png-overflow,
+admin-resources, pgv16, auth19, personal-account) при 45 PASS. Первопричина одна:
+реализация ACCESS-TARIFFS-PAGE добавила обозреваемую запись page:standalone:/pricing
+в AUTH-00-инвентарь и исключение в реестр PGV-00, но пинненные «reviewed»-базлайны
+дельты не были доведены. Ни один красный шаг не связан с логикой страницы; весь код
+страницы, бейдж главной, роуты и Chromium-верификация из impl-записи не менялись.
+
+Исправления по шагам (все — доведение базлайнов, код не тронут):
+1) pgv-png-overflow: scripts/pgv_png_overflow/check_routes.py — в EXPECTED_ADDITIONS
+   добавлен "page:standalone:/pricing" (статическая страница без API, policy ui.page,
+   effects [navigation]; комментарий с датой ревью). validate_changes на реальных
+   константах модуля: added ровно 16 обозреваемых маршрутов, удалений нет,
+   семантические поля сохранены. ASGI-часть (auth06 actual) — 301==301,
+   registry_bindings 305 — подтверждена оператором в логе до упавшего assert.
+2) admin-resources (ARP08): docs/arp08/contract-baseline.json —
+   inventory_entries_sha256 обновлён b8e33937… → 1295ded2… (канонический sha256 по
+   scripts/arp08/verify.canonical инвентаря с +1 записью страницы). Значение совпало
+   с фактически вычисленным в логе оператора — перекрёстная сверка машин сошлась.
+   test_arp08_delivery: 6 ok.
+3) pgv16: причина — reason_class "info_content" исключения PricingPage не входит в
+   закрытый каталог KNOWN_REASON_CLASSES гейта. Каталог НЕ расширялся (сознательно:
+   расширение закрытого каталога — отдельное ревью); исключение переведено на
+   обозреваемый класс "controls" (контентные таблицы/блоки интерфейса — семантически
+   точный существующий класс) в config/visual_registry.json, TS-твине
+   visualExportRegistry.ts и комментариях двух оракулов; причина exclusion'а
+   сохранена честной. registry_version не менялся: FNV-хеш считается только по
+   sites, exclusions в версию не входят. coverage_gate.py — PASS;
+   unittest test_pgv16_coverage_gate — 14 ok (в т.ч. pristine-зелёность и
+   тампер-оракулы). «total_sites: 97 != 92» в логе — намеренный тампер
+   test_main_exits_nonzero_on_violations (шаг пройден), к репозиторию отношения
+   не имеет.
+4) auth19: test_auth19_pa02_http.py — пин 699 → 700 с комментарием (PA-13 +
+   ACCESS-TARIFFS-PAGE). docs/pa08/contracts-baseline.json — legacy_entries_count
+   692 → 693, legacy_entries_sha256 43790c43… → c465216b… (legacy включает новую
+   страницу; вычисление воспроизведено 1:1 по логике теста, replaced_entries
+   PA-12/PA-13 сверены). BASELINE_SHA256 в test_auth19_pa08_admin.py обновлён
+   939b66aa… → d3216e29… — повторное ревью зафиксировано комментарием в тесте
+   (ревьюируемое изменение одобрено: страница входит в утверждённую постановку).
+   auth19-discovery: 118 ok; test_auth19_pa08_admin: 5 ok.
+5) personal-account: scripts/pa06/windows_locale_check.py — зелёный транзитивно
+   (auth19 под cp1251/cp1252: 118 ok × 2, exit 0).
+
+AUTH-00: source_fingerprints 7 изменившихся пинненных файлов перевязаны штатно
+inventory.py --write (ровно 7 замен, counts без изменений: api 301, page 46,
+700 записей), --check зелёный, unittest test_auth00* — 73 ok. Jest по изменённым
+оракулам (visualExportRegistry.coverage/pgv00fix, heading-indigo-calibration):
+3 suites, 35 passed. Гигиена: в рабочем клоне разработки случайно оказались удалены
+два unstaged-файла app/upload/page.tsx (не входят в поставку, files.txt impl-ZIP
+это подтверждает) — восстановлены из git; в поставку fix не включены.
+
+Поставка: CISStat-ACCESS-TARIFFS-PAGE-FIX.zip поверх impl-ZIP (13 payload-файлов +
+files.txt + package-manifest.json, побайтная сверка read-back). ВМ: пересборка
+только образа web (API не менялся). Секреты ВМ не читались; commit/push/Actions
+не выполнялись. Границы: закрытый каталог reason_class не расширялся; личный
+кабинет, API и миграции не затронуты.
+
+---
+
+## Task ID: ACCESS-TARIFFS-PAGE-FIX2 — доведение остальных пинов route-delta, 02.01.2027
+
+После FIX1 локальный прогон оператора оставил 2 красных шага (pgv-png-overflow,
+admin-resources) при 48 PASS — pgv16, auth19, personal-account, ARP08 и auth00
+стали зелёными. Первопричина та же: в репозитории несколько независимых пинов
+обозреваемой route-delta, и в FIX1 был доведён только scripts/pgv_png_overflow/
+check_routes.py. Полный grep по `EXPECTED_ADDITIONS | set(new)-set(old) |
+set(b)-set(a) | == reviewed_added | == expected` подтверждает: других живых пинов
+дельты инвентаря нет (auth05/auth06 сверяют актуальный ASGI с ТЕКУЩИМ инвентарём
+и зелёные, oracle-скрипты — другой домен).
+
+Исправления (только пины дельты, код страницы не тронут):
+1) scripts/admin_resources/check_routes.py — "page:standalone:/pricing" добавлен
+   в expected-набор (снимок с шага: unittest 74 ok прошёл, упал следующий подшаг
+   check_routes на assert set(new)-set(old)==expected).
+2) scripts/arp04/check_routes.py — добавлен в кортеж соседних обозреваемых
+   добавлений (PA02_READ); reviewed-семантика ARP-04 не изменилась: дельта полей
+   по-прежнему ровно lifecycle resource/admission.
+3) scripts/arp05/check_routes.py — аналогично; ARP-05 семантика без изменений.
+   Оба скрипта — подшаги того же шага admin-resources (local_gates строки 212-213),
+   упали бы следом за п.1 и были доведены за один заход.
+4) tests/unit/test_pgv_overflow_route_delta.py — фикстура documents() синхронна
+   с EXPECTED_ADDITIONS (прецедент PA-02-комментария «the reviewed set stays in
+   sync»); pricing добавлен в additions последним (pop()-тампер оракула остаётся
+   красным по замыслу). Модуль: 4 ok, включая оба тампер-оракула.
+
+Фактические прогоны дельт (ASGI-паритет не воспроизводим в среде разработки без
+научного runtime; на машине оператора 301==301 подтверждён в логах): все четыре
+check_routes — DELTA-OK, page:standalone:/pricing в каждом обозреваемом наборе,
+удалений нет, семантика существующих маршрутов сохранена.
+
+AUTH-00: source_fingerprints 4 изменившихся файлов перевязаны штатно
+inventory.py --write (итого 11 пинов за две fix-фазы), --check зелёный, counts
+без изменений (api 301, page 46, 700 записей), test_auth00* — 73 ok. Контроль:
+ARP08/PA-08/PA-02-пины и PGV-16 — 31 ok, coverage_gate PASS, pa06 locale-check —
+exit 0. Базлайны PA-08/ARP08 не задеты (entries не менялись с FIX1).
+
+Гигиена: в клоне разработки повторно пропали два unstaged-файла app/upload/page.tsx
+(первое восстановление не сработало — статус был обрезан при проверке); файлы
+восстановлены из git. На поставку не влияет: у оператора файлы на месте (auth00
+зелёный в обоих его прогонах, инвентарь 700 записей включает обе upload-страницы).
+Поставка: CISStat-ACCESS-TARIFFS-PAGE-FIX2.zip поверх FIX1 (5 payload-файлов +
+files.txt + package-manifest.json, побайтная сверка). ВМ: пересборка только образа
+web. Секреты VM не читались; commit/push/Actions не выполнялись.

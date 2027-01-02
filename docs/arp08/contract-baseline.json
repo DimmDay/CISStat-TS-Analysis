@@ -2615,7 +2615,7 @@
     "0042_admin_worker_deletions.sql": "06ddf12cc8b2bfe42b27d867dd91946f604c4ebe8839f73abd96b4f89dc36f3f",
     "0043_admin_hold_decisions.sql": "6ed0816eba0c6b41b9e172a0a31fb6b015aca455a6a7e9b30bd6513131282bb4"
   },
-  "inventory_entries_sha256": "b8e33937d1226a0d8c466f81d36c4ec68e0ae8e4b24897668dd7a9852da3e7a2",
+  "inventory_entries_sha256": "1295ded2273b21c32142ff367162c21147b3f8bd17173e4a75441cdf63ed0ca7",
   "pa11_base": "024c26d47038325e4256810009863e825cd2a820",
   "pa12_base": "be41261c9e9db19e0b37776808ad669c51dc9ed1",
   "pa13_base": "0d11c68af581b61f3b543f0ec99761a3e9762845"

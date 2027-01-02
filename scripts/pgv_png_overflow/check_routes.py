@@ -30,6 +30,10 @@ EXPECTED_ADDITIONS = frozenset(
     "api:DELETE:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}",
     # PA-13: reviewed, explicit administrative hold decision.
     "api:POST:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}/hold-decision",
+    # ACCESS-TARIFFS-PAGE (02.01.2027): reviewed standalone public navigation
+    # page «Доступ и тарифы» (badge on the landing page). Static page,
+    # no API additions; entry policy ui.page, effects [navigation].
+    "page:standalone:/pricing",
     }
 )
 SEMANTIC_FIELDS = (

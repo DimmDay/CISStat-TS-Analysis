@@ -27,6 +27,10 @@ PA02_READ = (
     "api:DELETE:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}",
     # PA-13: reviewed, explicit administrative hold decision.
     "api:POST:/v1/admin/resources/accounts/{account_id}/operations/{worker_id}/hold-decision",
+    # ACCESS-TARIFFS-PAGE (02.01.2027): reviewed standalone public navigation
+    # page «Доступ и тарифы»; static page, no API additions, ARP-05 profile
+    # semantics unchanged.
+    "page:standalone:/pricing",
 )
 FIELDS = (
     "policy",

@@ -14,11 +14,17 @@
 //    237°, ≥ 4.5:1 на всех тёмных поверхностях; прецедент text-brand
 //    DKT-2 §3).
 //
-// Инвентарь (программный скан, произвольные hex-классы текста): ровно
-// 11 инстансов text-[#1e3a8a] в 5 файлах — hero-заголовки (h1/h2) и
+// Инвентарь (программный скан, произвольные hex-классы текста):
+// ровно 16 инстансов text-[#1e3a8a] в 7 файлах — hero-заголовки (h1/h2) и
 // подзаголовки (p) home / navigator / tasks / platform-introduction /
 // tasks-causes (TasksCauses добавлен срезом TSKV2-1, тот же hero-паттерн,
-// тёмная ревизия общая — класс-уровневая).
+// тёмная ревизия общая — класс-уровневая) / education / pricing
+// (PricingPage добавлена ACCESS-TARIFFS-PAGE 02.01.2027: h1 +
+// p-подзаголовок по паттерну EducationKnowledgeBase + ШАБЛОН H2 секции
+// в PricingSection по канону PlatformIntroduction — одна исходная
+// строка рендерит 6 H2 страниц «Доступ и тарифы»; тёмная ревизия
+// общая — класс-уровневая, та же utility-ревизия §6.2 — отдельных
+// правок не требует).
 // Это единственные произвольные цветовые классы платформы — тест
 // инвентаря запрещает появление новых без тёмной ревизии.
 //
@@ -42,12 +48,17 @@ const HERO_FILES = [
   "packages/ui/components/PlatformIntroduction.tsx",
   "packages/ui/components/TasksCauses.tsx",
   "packages/ui/components/education/EducationKnowledgeBase.tsx",
+  "packages/ui/components/PricingPage.tsx",
 ] as const;
 
 const HERO_CLASS = "text-[#1e3a8a]";
-const HERO_INSTANCES_TOTAL = 13; // 2 + 4 + 2 + 1 + 2 + 2 (EducationKnowledgeBase — EDU-1:
-// hero-паттерн TasksHub: h1 + p-подзаголовок; тёмная ревизия класс-уровневая,
-// та же utility-ревизия §6.2 — отдельных правок не требует)
+const HERO_INSTANCES_TOTAL = 16; // 2 + 4 + 2 + 1 + 2 + 2 + 3 (EducationKnowledgeBase — EDU-1:
+// hero-паттерн TasksHub: h1 + p-подзаголовок; PricingPage —
+// ACCESS-TARIFFS-PAGE 02.01.2027: h1 + p-подзаголовок + шаблон H2
+// секции в PricingSection — одна исходная строка рендерит 6 H2;
+// скан считает ИСХОДНЫЕ вхождения, не отрендеренные элементы;
+// тёмная ревизия класс-уровневая, та же utility-ревизия §6.2 —
+// отдельных правок не требует)
 
 // ── инфраструктура (те же примитивы, что в dark-catalog-contrast.test.ts) ──
 
@@ -149,7 +160,7 @@ describe("DKT-2R: инвентарь произвольных цветовых �
     expect(missing).toEqual([]);
   });
 
-  it("инвентарь hero-заголовков зафиксирован: 11 инстансов text-[#1e3a8a] в 5 файлах", () => {
+  it("инвентарь hero-заголовков зафиксирован: 16 инстансов text-[#1e3a8a] в 7 файлах", () => {
     const perFile = found.get(HERO_CLASS) ?? [];
     expect(perFile).toHaveLength(HERO_INSTANCES_TOTAL);
     for (const rel of HERO_FILES) {

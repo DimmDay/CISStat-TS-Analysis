@@ -1,8 +1,8 @@
 {
   "schema": "pa08.reviewed-baseline/1",
   "base_commit": "ca0c4c790151f8715ec39af03272108f5d505083",
-  "legacy_entries_count": 692,
-  "legacy_entries_sha256": "43790c43117fba5fa207b094cb1c41d33558da69cd3f87393bf601832a25ceaa",
+  "legacy_entries_count": 693,
+  "legacy_entries_sha256": "c465216ba37a5dab28460e54d863f3ac07b5ea1d5d5334fec5691a88bab2727d",
   "api_routes": 298,
   "files_lf_sha256": {
     "apps/api/access_registry.v1.json": "090ce81885d43e5cc6e9bddbcc3270f311e28358e6d4bae49d556ece355e075c",

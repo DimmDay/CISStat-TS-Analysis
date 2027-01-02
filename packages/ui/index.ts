@@ -731,3 +731,19 @@ export {
 } from "./context/ThemeContext";
 export type { Theme, ThemeContextValue } from "./context/ThemeContext";
 export { ThemeToaster } from "./components/ThemeToaster";
+
+// ── «Доступ и тарифы» (/pricing, Task ACCESS-TARIFFS-PAGE) ─────
+// Публичная страница (четвёртый бейдж первого ряда главной,
+// HOME_ROUTES[3]; та же цель у пункта шапки «Тарифы», подменю
+// «О платформе» и ссылки «Обновить план →»). v1 — статическая
+// информационная поверхность без API (постановка тимлида 02.01.2027):
+// данные — lib/pricing.ts, строки таблицы тарифов выводятся из
+// PLAN_DEFINITIONS (generated контракт), литеральных цен нет.
+// Standalone-only: embedded маршрут не использует.
+export { PricingPage } from "./components/PricingPage";
+export { PricingPageBackground } from "./components/PricingPageBackground";
+export {
+  planFactsRows,
+  PERSONAL_TRIAL_FACTS,
+  PRICING_COMMERCIAL_EMAIL,
+} from "./lib/pricing";

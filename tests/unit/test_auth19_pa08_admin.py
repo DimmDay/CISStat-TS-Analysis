@@ -13,7 +13,9 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = "ca0c4c790151f8715ec39af03272108f5d505083"
 BASELINE = "docs/pa08/contracts-baseline.json"
 # Reviewed once against BASE. Never derive the expected digest from current files.
-BASELINE_SHA256 = "939b66aa27bb53294e810c054f2e6d641bacb2365c0b327f80cc270d7d022b4b"
+# Re-reviewed 02.01.2027 (ACCESS-TARIFFS-PAGE): +1 reviewed standalone
+# navigation page; legacy now includes page:standalone:/pricing.
+BASELINE_SHA256 = "d3216e29658d46f44e2ed22347ab8987b823c11d27f633ea66e49d56c94371bb"
 PAGES = {f"page:{shell}:/admin/research" for shell in ("standalone", "embedded")}
 EXTENSION = "docs/pa11/contract-extension.json"
 EXTENSION_SHA256 = "518ccceac3c6306f678be7662ec1b6d2a2d5c5d5118db0d7f9058f6a0e478f9a"

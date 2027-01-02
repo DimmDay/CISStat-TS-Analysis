@@ -42,6 +42,10 @@ def documents():
         )
     ]
     additions += [dict(id=f"page:{shell}:/admin/research", kind="page", method="GET", path="/admin/research") for shell in ("standalone", "embedded")]
+    # ACCESS-TARIFFS-PAGE (02.01.2027): reviewed standalone public navigation
+    # page «Доступ и тарифы»; the fixture stays in sync with
+    # scripts/pgv_png_overflow/check_routes.py EXPECTED_ADDITIONS.
+    additions.append(dict(id="page:standalone:/pricing", kind="page", method="GET", path="/pricing"))
     return {"entries": [shared]}, {"entries": [copy.deepcopy(shared), *additions]}
 
 

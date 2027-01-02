@@ -1,0 +1,48 @@
+{
+  "task": "ACCESS-TARIFFS-PAGE-FIX2",
+  "base": "a9a483fd",
+  "applies_on_top_of": "CISStat-ACCESS-TARIFFS-PAGE-FIX.zip (fix1)",
+  "phase": "fix-up 2: remaining reviewed route-delta pins (admin_resources/arp04/arp05 + delta fixture)",
+  "files": [
+    {
+      "path": "docs/access_tariffs_page/worklog16_entry_fix2.md",
+      "size": 4321,
+      "sha256": "70e4c736073fde50e017eeb6dc6bdde14c06a17cfe973ee9d585c0ad7eb82e48"
+    },
+    {
+      "path": "docs/auth00/inventory.json",
+      "size": 824687,
+      "sha256": "8af90878aad61554897edd4afd8b98888f1dda75620b1858a5206c648d64286e"
+    },
+    {
+      "path": "scripts/access_tariffs_page/append_worklog_fix2.py",
+      "size": 1497,
+      "sha256": "10356477eb96efa930470284f4da2363d2f87b4ba5efad98143c3137bc31a298"
+    },
+    {
+      "path": "scripts/admin_resources/check_routes.py",
+      "size": 3315,
+      "sha256": "b25ce0801cb579224e8ef37d9966c976541a31a7723bbf15d338aac15ef14ef1"
+    },
+    {
+      "path": "scripts/arp04/check_routes.py",
+      "size": 2999,
+      "sha256": "00eebddff9da232dcb44107aa404671d1ab8cf9a026c22e45958d05a161835fc"
+    },
+    {
+      "path": "scripts/arp05/check_routes.py",
+      "size": 2800,
+      "sha256": "85023373ff7a2f3b3136dc4d43240a5311b715a3bb7a9cdd0fe3fa63b5e555f6"
+    },
+    {
+      "path": "tests/unit/test_pgv_overflow_route_delta.py",
+      "size": 4821,
+      "sha256": "48a437c134da2a63973d10378111ed176f87112047cda18c6bc4be52d1a18add"
+    },
+    {
+      "path": "scripts/access_tariffs_page/files.txt",
+      "size": 271,
+      "sha256": "2c0008902181de328b3b7f513306e07e2ce89f2ff5b3f9d1fb2410afee100063"
+    }
+  ]
+}

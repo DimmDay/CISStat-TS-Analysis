@@ -169,7 +169,7 @@ class RegistryAndMapTests(unittest.TestCase):
             self.assertEqual(entry["policy"], "account.personal.read")
             self.assertEqual(entry["effects"], ["read"])
         self.assertEqual(report["counts"]["api"], 301)
-        self.assertEqual(len(report["entries"]), 699)  # PA-13: one reviewed API and one immutable decision storage boundary
+        self.assertEqual(len(report["entries"]), 700)  # PA-13: one reviewed API and one immutable decision storage boundary; ACCESS-TARIFFS-PAGE (02.01.2027): one reviewed standalone navigation page
 
     def test_policy_review_declares_the_new_policy(self):
         review = load_json("docs/auth00/policy_review.json")

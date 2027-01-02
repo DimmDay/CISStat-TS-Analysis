@@ -16,7 +16,7 @@
 | internal_operation | 45 |
 | legacy_authority | 1 |
 | legacy_widget | 250 |
-| page | 45 |
+| page | 46 |
 | proxy | 2 |
 | renderer | 4 |
 | static_asset | 1 |
@@ -755,6 +755,7 @@
 | page:standalone:/modeling | ui:standalone:/modeling / scientific:modeling | ui.page / UI navigation only | apps/standalone/app/modeling/page.tsx:1 |
 | page:standalone:/navigator | ui:standalone:/navigator / service:navigator | ui.page / UI navigation only | apps/standalone/app/navigator/page.tsx:1 |
 | page:standalone:/preprocessing | ui:standalone:/preprocessing / scientific:preprocessing | ui.page / UI navigation only | apps/standalone/app/preprocessing/page.tsx:1 |
+| page:standalone:/pricing | ui:standalone:/pricing / service:platform | ui.page / UI navigation only | apps/standalone/app/pricing/page.tsx:1 |
 | page:standalone:/tasks | ui:standalone:/tasks / service:tasks | ui.page / UI navigation only | apps/standalone/app/tasks/page.tsx:1 |
 | page:standalone:/tasks/causes | ui:standalone:/tasks/causes / application:causal | ui.page / UI navigation only | apps/standalone/app/tasks/causes/page.tsx:1 |
 | page:standalone:/tasks/decisions | ui:standalone:/tasks/decisions / application:decision | ui.page / UI navigation only | apps/standalone/app/tasks/decisions/page.tsx:1 |
